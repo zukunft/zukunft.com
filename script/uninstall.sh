@@ -270,6 +270,15 @@ removeDatabase() {
             showError "the docker volume of the database cannot be removed, see docker volume ls"
             return
         fi
+        # also remove the sibling user_log volume with archived user sessions if present
+        if [[ "$DOCKER_VOLUME" == *_pgdata ]]; then
+            local user_log_volume="${DOCKER_VOLUME%_pgdata}_user_log"
+            if docker volume inspect "$user_log_volume" >/dev/null 2>&1; then
+                if ! docker volume rm "$user_log_volume"; then
+                    showError "the docker volume $user_log_volume cannot be removed, see docker volume ls"
+                fi
+            fi
+        fi
         DOCKER_VOLUME=""
     else
         for name in "$DATABASE" "${DATABASE}_old"; do
@@ -285,7 +294,11 @@ removeDatabase() {
         done
         sql="DROP ROLE IF EXISTS $DB_USER, ${DB_USER}_setup, ${DB_USER}_cache, ${DB_USER}_read, ${DB_USER}_admin"
         if [[ "$DB" == "MySQL" ]]; then
-            sql="DROP USER IF EXISTS '$DB_USER'@'localhost', '$DB_USER'@'127.0.0.1'"
+            sql="DROP USER IF EXISTS '$DB_USER'@'localhost', '$DB_USER'@'127.0.0.1',"
+            sql+=" '${DB_USER}_setup'@'localhost', '${DB_USER}_setup'@'127.0.0.1',"
+            sql+=" '${DB_USER}_cache'@'localhost', '${DB_USER}_cache'@'127.0.0.1',"
+            sql+=" '${DB_USER}_read'@'localhost', '${DB_USER}_read'@'127.0.0.1',"
+            sql+=" '${DB_USER}_admin'@'localhost', '${DB_USER}_admin'@'127.0.0.1'"
         fi
         if ! runSql "$sql"; then
             showError "the users of the database cannot be removed"

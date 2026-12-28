@@ -306,7 +306,7 @@ class change_link extends change_log
             $values[] = $this->old_to_id;
         }
         if ($this->new_from_id > 0) {
-            $qp->name .= '_old_to';
+            $qp->name .= '_new_from';
             $fields[] = self::FLD_NEW_FROM_ID;
             $values[] = $this->new_from_id;
         }

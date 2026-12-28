@@ -734,7 +734,14 @@ class sandbox extends db_object_seq_id_user
      */
     function set_from_api(string $api_json, user_message $msg): bool
     {
-        return $this->api_mapper(json_decode($api_json, true), $msg);
+        $decoded = json_decode($api_json, true);
+        $result = false;
+        if (is_array($decoded)) {
+            $result = $this->api_mapper($decoded, $msg);
+        } else {
+            log_err_msg('Invalid API JSON passed to ' . static::class . '->set_from_api', $msg);
+        }
+        return $result;
     }
 
     /**

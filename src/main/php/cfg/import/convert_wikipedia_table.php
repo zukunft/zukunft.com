@@ -241,10 +241,15 @@ class convert_wikipedia_table
         $ignore_names = []; // list of phrase names that indicate a columns should not be included in the result
         $phr_lst = new phrase_list($msg->usr);
         if ($context != '') {
-            $phr_lst->import_context(json_decode($context, true), $msg);
-            $list_of_symbols = $phr_lst->get_names_by_type(phrase_types::SYMBOL);
-            $rank_names = $phr_lst->get_names_by_type(phrase_types::RANK);
-            $ignore_names = $phr_lst->get_names_by_type(phrase_types::IGNORE);
+            $context_json = json_decode($context, true);
+            if (is_array($context_json)) {
+                $phr_lst->import_context($context_json, $msg);
+                $list_of_symbols = $phr_lst->get_names_by_type(phrase_types::SYMBOL);
+                $rank_names = $phr_lst->get_names_by_type(phrase_types::RANK);
+                $ignore_names = $phr_lst->get_names_by_type(phrase_types::IGNORE);
+            } else {
+                log_err_msg('Invalid context JSON in wikipedia table converter', $msg);
+            }
         }
         $exclude_col_names = array_merge($rank_names, $ignore_names);
 

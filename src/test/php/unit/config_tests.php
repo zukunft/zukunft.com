@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'config_tree.php';
 include_once paths::DB . 'sql.php';
@@ -56,6 +57,7 @@ include_once test_paths::CREATE . 'test_words.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -176,6 +178,38 @@ class config_tests
         $t->assert_true($test_name, $t_val->config_cache_switch($names, false)->cache_allowed(db_cache_types::SYSTEM_CONFIG));
         $test_name = 'an unknown cache switch is reported and the cache is not used';
         $t->assert_false($test_name, $t_val->config_empty()->cache_allowed('unexpected_cache_type'));
+
+        $t->subheader($ts . 'cache files');
+
+        // e.g. an import of config.yaml into the database makes the cached config of every user outdated
+        $test_name = 'the drop of the cache files removes the config of every user, but not another cache';
+        $folder = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('zukunft_config_cache_') . DIRECTORY_SEPARATOR;
+        mkdir($folder, 0700);
+        $cfg_file = files::CACHE_CONFIG . files::SEP . $t->usr1->id();
+        $cfg_files = [$cfg_file . files::JSON, $cfg_file . files::SEP . words::FRONTEND . files::JSON];
+        foreach ([...$cfg_files, files::CACHE_KNOWN_PHRASES] as $file_name) {
+            file_put_contents($folder . $file_name, '');
+        }
+        config_numbers::del_file_cache($msg, $folder);
+        $left = array_values(array_diff(scandir($folder), ['.', '..']));
+        $t->assert($test_name, $left, [files::CACHE_KNOWN_PHRASES]);
+        // negative: a drop without a cached config finds nothing to remove and reports no error
+        $test_name = '... and a second drop reports no error';
+        config_numbers::del_file_cache($msg, $folder);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        // negative: a cached config that stays would be read instead of the imported one
+        $test_name = 'a cached config that cannot be removed is reported';
+        $usr_cfg_file = $cfg_files[0];
+        file_put_contents($folder . $usr_cfg_file, '');
+        // a read only folder, because the tests never run as root, who could remove the file anyway
+        chmod($folder, 0500);
+        config_numbers::del_file_cache($msg, $folder);
+        $t->assert_msg_false($test_name, $msg, $usr_cfg_file);
+        chmod($folder, 0700);
+        unlink($folder . $usr_cfg_file);
+        unlink($folder . files::CACHE_KNOWN_PHRASES);
+        rmdir($folder);
 
         $t->subheader($ts . 'cached json lookup');
 

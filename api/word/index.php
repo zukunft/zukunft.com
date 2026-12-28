@@ -123,27 +123,26 @@ if ($db_con->is_open()) {
 
             if ($wrd_id > 0) {
                 $wrd->load_by_id($wrd_id, $msg);
-                // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
-                new ref_link_wikipedia()->refresh_from_url($wrd, $_GET, $msg);
-                // a failed refresh is answered with its message only (see controller::get_json)
-                if ($msg->is_ok()) {
-                    $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                if ($wrd->is_readable_by($load_usr)) {
+                    // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
+                    new ref_link_wikipedia()->refresh_from_url($wrd, $_GET, $msg);
+                    // a failed refresh is answered with its message only (see controller::get_json)
+                    if ($msg->is_ok()) {
+                        $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                    }
+                } else {
+                    $msg->add_message_text('word id or name is missing');
                 }
             } elseif ($wrd_name != '') {
                 $wrd->load_by_name($wrd_name, $msg);
                 // the add word button of a search asks for the suggestions of a word that does not exist yet
                 new ref_link_wikipedia()->suggest_from_url($wrd, $wrd_name, $_GET, $msg);
-                $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                if ($wrd->is_readable_by($load_usr)) {
+                    $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                } else {
+                    $msg->add_message_text('word id or name is missing');
+                }
             } else {
-                $msg->add_message_text('word id or name is missing');
-            }
-
-            // do not disclose another user's private word loaded by id/name (idor); the same
-            // neutral message as a missing id so the response does not confirm the word exists;
-            // checked against the data user, because for a trusted pod call the data user is
-            // the browsing user who must be able to see the own private words
-            if ($result != '' and !$wrd->is_readable_by($load_usr)) {
-                $result = '';
                 $msg->add_message_text('word id or name is missing');
             }
 

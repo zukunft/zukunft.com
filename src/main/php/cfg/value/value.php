@@ -243,7 +243,7 @@ class value extends value_base
             if ($typ_lst->incl_related() and $this->get_source()->name() == '' and !$typ_lst->test_mode()) {
                 $this->load_source($msg);
             }
-            if ($this->get_source()->name() != '') {
+            if ($this->get_source()->name() != '' and $this->get_source()->is_readable_by($usr)) {
                 $vars[json_fields::SOURCE] = $this->get_source()->api_json_array([], $msg, $usr);
             }
         }

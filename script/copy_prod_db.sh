@@ -6,7 +6,7 @@
 # Started by root on the test server; it stops unless the .env has ENV=test. It only reads from prod: one pg_dump via
 # ssh to PROD_DB_SSH of the .env (the setup of the key is in docs/deployment.md).
 # The copy is loaded and cleaned next to the current database and used only if it is complete; if the upgrade or the
-# installation check of the copy fails, the database of before is used again. After a successful copy the database of
+# check of the pages of the copy fails, the database of before is used again. After a successful copy the database of
 # before is kept as <name>_old until the next copy.
 #
 # This file is part of zukunft.com - calc with words, GNU AGPL v3.
@@ -117,7 +117,16 @@ endLogins() {
     local session_path
     session_path=$(runuser -u "$WEB_USER" -- php -r 'echo session_save_path();')
     session_path="${session_path##*;}"
-    find "${session_path:-/tmp}" -maxdepth 1 -type f -name 'sess_*' -user "$WEB_USER" -delete
+    if [[ -z "$session_path" || ! -d "$session_path" ]]; then
+        # Debian apache/fpm often uses /var/lib/php/sessions even when CLI php.ini leaves session.save_path empty
+        if [[ -d /var/lib/php/sessions ]]; then
+            session_path=/var/lib/php/sessions
+        else
+            echo "ERROR: cannot determine web session directory to invalidate logins" >&2
+            return 1
+        fi
+    fi
+    find "$session_path" -maxdepth 1 -type f -name 'sess_*' -user "$WEB_USER" -delete
 }
 
 # use the new database and keep the current one
@@ -135,11 +144,12 @@ switchDatabase() {
     adminSql "BEGIN; ALTER DATABASE $DB_NAME RENAME TO $DB_OLD; ALTER DATABASE $DB_NEW RENAME TO $DB_NAME; COMMIT;"
 }
 
-# the errors of the summary of the check, because the test scripts end with the exit code 0 also after an error
+# the pages of the pod and not test_installation.php, because that expects the rows of the setup and not the data of the
+# users; the errors of the summary, because the check ends with the exit code 0 also after an error
 checkCopy() {
     local check_log errors
-    log "checking the copy ..."
-    check_log=$(runuser -u "$WEB_USER" -- php "$ROOT/test/test_installation.php") || { echo "$check_log"; return 1; }
+    log "checking the pages of the copy ..."
+    check_log=$(runuser -u "$WEB_USER" -- php "$ROOT/bin/pod_check.php") || { echo "$check_log"; return 1; }
     echo "$check_log"
     # a run without summary is no successful check
     errors=$(awk '/^[0-9]+ (test|internal) errors[[:space:]]*$/ {sum += $1; found = 1}
@@ -198,6 +208,7 @@ copyProdDb() {
     trap finishCopy EXIT
     loadCopy
     switchDatabase
+    # this also removes the maintenance page and writes the start pages with the ids of the copy, which checkCopy reads
     "$SCRIPT_DIR/server_admin.sh" upgrade-database
     checkCopy
     STEP=""

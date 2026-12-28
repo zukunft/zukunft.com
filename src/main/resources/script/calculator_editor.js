@@ -184,6 +184,7 @@ const TXT = {
     warnNoPhrase: "calc_editor_warn_no_phrase",
     keyRowTip: "calc_editor_key_row_tip",
     chipKey: "calc_editor_chip_key",
+    chipSimple: "calc_editor_chip_simple",
     signTip: "calc_editor_sign_tip",
     chipSelect: "calc_editor_chip_select",
     phraseSelector: "calc_editor_phrase_selector",
@@ -218,6 +219,11 @@ const TXT = {
     keyRowPage: "calc_editor_key_row_page",
     showSign: "calc_editor_show_sign",
     signNote: "calc_editor_sign_note",
+    simplePage: "calc_editor_simple_page",
+    simpleShow: "calc_editor_simple_show",
+    simpleNote: "calc_editor_simple_note",
+    simpleLabel: "calc_editor_simple_label",
+    simpleText: "calc_editor_simple_text",
     tripleName: "calc_editor_triple_name",
     followsPhrase: "calc_editor_follows_phrase",
     tripleNameNote: "calc_editor_triple_name_note",
@@ -425,7 +431,8 @@ const KW = {
     note: "calculator note",
     more: "calculator more",
     highlight: "calculator highlight",
-    signed: "calculator signed"
+    signed: "calculator signed",
+    simple: "calculator simple"
 };
 const KW_SET = new Set(Object.values(KW));
 /* every keyword is a triple from this root, also a proposed one that the editor does not edit yet */
@@ -457,43 +464,47 @@ const ARGUMENT_SIDES = [{verb: "supports", txt: TXT.argumentPro}, {verb: "limits
 const PAGE_SETTINGS_ID = "calcPageSettings";
 /* the host of the preview has the style of the calculator page, the same as view_styles USE_CASE */
 const PREVIEW_STYLE = "use-case";
+/* ... and of the simple page, the same as view_styles USE_CASE_SIMPLE */
+const PREVIEW_STYLE_SIMPLE = "use-case simple";
 /* the attribute of a part of the preview with the name of the triple that defines it, the same as in calculator_json.js */
 const PART_ATTR = "data-part";
 
 /* the ten lists of a calculator page, in the order of the page: the arguments are below the title above the inputs,
    the presets in the panel of the inputs, the verdict on top of the results, the sensitivity table below them and the
-   notes below the detail tables; a list without heading on the page has none in the page settings */
+   notes below the detail tables; a list without heading on the page has none in the page settings;
+   simple: the simple page shows the short label of the list, simpleText: also its short text */
 const LISTS = [
-    {key: "argument", kw: KW.argument, title: txt(TXT.listArguments), suffix: "arguments", fallback: ""},
-    {key: "input", kw: KW.input, title: txt(TXT.inputs), suffix: "inputs", fallback: txt(TXT.inputs)},
+    {key: "argument", kw: KW.argument, title: txt(TXT.listArguments), suffix: "arguments", fallback: "", simple: true},
+    {key: "input", kw: KW.input, title: txt(TXT.inputs), suffix: "inputs", fallback: txt(TXT.inputs), simple: true},
     {key: "preset", kw: KW.preset, title: txt(TXT.listPresets), suffix: "presets", fallback: "", noHeading: true},
-    {key: "assumption", kw: KW.assumption, title: txt(TXT.assumptions), suffix: "assumptions", fallback: txt(TXT.assumptions)},
-    {key: "verdict", kw: KW.verdict, title: txt(TXT.listVerdict), suffix: "verdict", fallback: "", noHeading: true},
-    {key: "column", kw: KW.column, title: txt(TXT.listColumns), suffix: "result columns", fallback: ""},
+    {key: "assumption", kw: KW.assumption, title: txt(TXT.assumptions), suffix: "assumptions", fallback: txt(TXT.assumptions), simple: true, simpleText: true},
+    {key: "verdict", kw: KW.verdict, title: txt(TXT.listVerdict), suffix: "verdict", fallback: "", noHeading: true, simple: true},
+    {key: "column", kw: KW.column, title: txt(TXT.listColumns), suffix: "result columns", fallback: "", simple: true},
     {key: "rowgroup", kw: KW.rowgroup, title: txt(TXT.listRowgroups), suffix: "row groups", fallback: ""},
     {key: "sensitivity", kw: KW.sensitivity, title: txt(TXT.listSensitivity), suffix: "sensitivity", fallback: ""},
     {key: "detail", kw: KW.detail, title: txt(TXT.listDetails), suffix: "detail tables", fallback: ""},
     {key: "note", kw: KW.note, title: txt(TXT.listNotes), suffix: "notes", fallback: ""}
 ];
 
-/* what each kind of item is, which verb links it to its parent and which sub-items it can have */
+/* what each kind of item is, which verb links it to its parent, which sub-items it can have and if the simple page
+   can show it (simple) with a short text (simpleText) */
 const KIND = {
-    input: {name: txt(TXT.kindInput), verb: HAS, kids: [], prefix: "input", field: true, hint: true},
-    assumption: {name: txt(TXT.kindAssumption), verb: HAS, kids: [], prefix: "assumption", field: true, hint: true},
+    input: {name: txt(TXT.kindInput), verb: HAS, kids: [], prefix: "input", field: true, hint: true, simple: true},
+    assumption: {name: txt(TXT.kindAssumption), verb: HAS, kids: [], prefix: "assumption", field: true, hint: true, simple: true},
     column: {name: txt(TXT.kindColumn), verb: HAS, kids: [], prefix: "column"},
     rowgroup: {name: txt(TXT.kindRowgroup), verb: HAS, kids: ["row"], prefix: "rows", signed: true},
-    row: {name: txt(TXT.kindRow), verb: HAS, kids: ["filter"], prefix: "row", hint: true, highlight: true, side: true},
+    row: {name: txt(TXT.kindRow), verb: HAS, kids: ["filter"], prefix: "row", hint: true, highlight: true, side: true, simple: true},
     filter: {name: txt(TXT.kindFilter), verb: WITH, kids: [], prefix: null, highlight: false, side: true},
     detail: {name: txt(TXT.kindDetail), verb: HAS, kids: ["dcol", "dextra"], prefix: "detail"},
     dcol: {name: txt(TXT.kindDcol), verb: HAS, kids: ["dfilter"], prefix: "detail column"},
     dextra: {name: txt(TXT.kindDextra), verb: WITH, kids: [], prefix: null, highlight: true},
     dfilter: {name: txt(TXT.kindDfilter), verb: WITH, kids: [], prefix: null},
     sub: {name: txt(TXT.kindSub), verb: HAS, kids: [], prefix: null},
-    argument: {name: txt(TXT.kindArgument), verb: HAS, kids: [], prefix: "argument"},
-    verdict: {name: txt(TXT.kindVerdict), verb: HAS, kids: [], prefix: "verdict", hint: true},
+    argument: {name: txt(TXT.kindArgument), verb: HAS, kids: [], prefix: "argument", simple: true, simpleText: true},
+    verdict: {name: txt(TXT.kindVerdict), verb: HAS, kids: [], prefix: "verdict", hint: true, simple: true},
     sensitivity: {name: txt(TXT.kindSaxis), verb: HAS, kids: ["slevel"], prefix: "sensitivity"},
     slevel: {name: txt(TXT.kindSlevel), verb: HAS, kids: [], prefix: null},
-    preset: {name: txt(TXT.kindPreset), verb: HAS, kids: [], prefix: "preset", hint: true},
+    preset: {name: txt(TXT.kindPreset), verb: HAS, kids: [], prefix: "preset", hint: true, simple: true, simpleText: true},
     // the text of a note is the description of its triple
     note: {name: txt(TXT.kindNote), verb: HAS, kids: [], prefix: "note", text: true}
 };
@@ -551,6 +562,12 @@ function newProp(src, name, text) {
 
 function newFlag(src, name, on) {
     const result = {src: src, name: name, on: Boolean(on)};
+    return result;
+}
+
+/* the simple page setting of an item, a list or the page: if it is shown there, its short label and its short text */
+function newSimple(src, name, on, text) {
+    const result = {src: src, name: name, on: on, label: text || "", hint: newProp(null, null, "")};
     return result;
 }
 
@@ -713,6 +730,7 @@ function emptyPhrase() {
         label: newProp(null, null, ""),
         hint: newProp(null, null, ""),
         more: newProp(null, null, ""),
+        simple: newSimple(null, null, false, ""),
         highlight: newFlag(null, null, false),
         side: [],
         field: {
@@ -796,13 +814,28 @@ function isKeyword(name) {
     return result;
 }
 
+/* the simple page setting of the triple i of the owner with the short label as its description and its short text */
+function parseSimple(i, owner, used) {
+    const t = IDX.T[i];
+    const result = newSimple(i, customName(t.name, owner + " simple"), true, t.description);
+    used.add(i);
+    fromList(t.name).forEach(function (j) {
+        const c = IDX.T[j];
+        if (c.verb === HAS && c.to === KW.hint) {
+            result.hint = newProp(j, customName(c.name, t.name + " hint"), c.description || "");
+            used.add(j);
+        }
+    });
+    return result;
+}
+
 function parseNode(i, kind, used) {
     const T = IDX.T;
     const t = T[i];
     used.add(i);
     const node = {
         uid: uid(), kind: kind, src: i, name: t.name || "", nameAuto: false, verb: t.verb, to: t.to,
-        label: newProp(null, null, ""), hint: newProp(null, null, ""),
+        label: newProp(null, null, ""), hint: newProp(null, null, ""), simple: newSimple(null, null, false, ""),
         highlight: newFlag(null, null, false), signed: newFlag(null, null, false),
         orderSrc: null, orderName: null, orderPrev: null, children: []
     };
@@ -826,6 +859,8 @@ function parseNode(i, kind, used) {
         } else if (c.verb === HAS && c.to === KW.signed) {
             node.signed = newFlag(j, customName(c.name, t.name + " signed"), true);
             used.add(j);
+        } else if (c.verb === HAS && c.to === KW.simple) {
+            node.simple = parseSimple(j, t.name, used);
         } else if ((c.verb === HAS || c.verb === WITH) && !isKeyword(c.to) && c.name) {
             kidIdx.push(j);
         }
@@ -926,6 +961,7 @@ function parseDoc(doc) {
         // the hint and the results of a cell to the sensitivity table
         const group = {
             src: null, name: null, label: newProp(null, null, ""), hint: newProp(null, null, ""),
+            simple: newSimple(null, null, false, ""),
             scale: newProp(null, null, ""), note: newProp(null, null, ""), compared: [],
             cellSrc: null, cellName: null, cells: [], items: []
         };
@@ -948,6 +984,8 @@ function parseDoc(doc) {
                 if (c.verb === HAS && c.to === KW.label) {
                     group.label = newProp(j, customName(c.name, gname + " label"), c.description || "");
                     used.add(j);
+                } else if (c.verb === HAS && c.to === KW.simple) {
+                    group.simple = parseSimple(j, gname, used);
                 } else if (c.verb === HAS && c.to === KW.scale) {
                     group.scale = newProp(j, customName(c.name, gname + " scale"), c.description || "");
                     used.add(j);
@@ -1133,6 +1171,12 @@ function parseDoc(doc) {
                 to: t.to
             });
             used.add(i);
+        }
+    });
+    /* the simple page settings first, because their short text is a hint triple too */
+    T.forEach(function (t, i) {
+        if (!used.has(i) && t.verb === HAS && t.to === KW.simple && !itemNames.has(t.from)) {
+            phrase(t.from).simple = parseSimple(i, t.from, used);
         }
     });
     T.forEach(function (t, i) {
@@ -1469,6 +1513,16 @@ function emitAll() {
         }
     }
 
+    /* the triple with the short label, which an empty label leaves out unless the stored triple has one to clear */
+    function emitSimple(s, owner) {
+        if (s && s.on) {
+            const name = s.name || (owner + " simple");
+            const textManaged = s.label !== "" || (s.src !== null && IDX.T[s.src].description !== undefined);
+            triple(s.src, name, owner, HAS, KW.simple, s.label, textManaged, TXT_ORDER);
+            emitProp(s.hint, name, KW.hint, "hint");
+        }
+    }
+
     function emitClaim(c) {
         triple(c.src, c.name, c.from, c.verb, c.to, c.text, true, TXT_ORDER);
         emitProp(c.label, c.name, KW.label, "label");
@@ -1491,6 +1545,7 @@ function emitAll() {
                 emitProp(n.hint, n.name, KW.hint, "hint");
                 emitFlag(n.highlight, n.name, KW.highlight, "highlight");
                 emitFlag(n.signed, n.name, KW.signed, "signed");
+                emitSimple(n.simple, n.name);
                 if (prev) {
                     triple(n.orderSrc, n.orderName || (n.name + " order"), n.name, FOLLOW, prev.name, "", false);
                 }
@@ -1504,7 +1559,7 @@ function emitAll() {
         const g = state.lists[L.key];
         const hasContent = g.items.some(function (n) {
             return n.to;
-        }) || g.label.text;
+        }) || g.label.text || g.simple.on;
         if (g.src !== null || hasContent) {
             const gname = groupName(L.key);
             triple(g.src, gname, base, HAS, L.kw, "", false);
@@ -1512,6 +1567,7 @@ function emitAll() {
             emitProp(g.scale, gname, KW.scale, "scale");
             emitProp(g.note, gname, KW.note, "note");
             emitProp(g.hint, gname, KW.hint, "hint");
+            emitSimple(g.simple, gname);
             emitNodes(g.compared, gname);
             emitNodes(g.items, gname);
             const hasCells = g.cells.some(function (n) {
@@ -1531,6 +1587,7 @@ function emitAll() {
         emitProp(p.label, x, KW.label, "label");
         emitProp(p.hint, x, KW.hint, "hint");
         emitProp(p.more, x, KW.more, "more");
+        emitSimple(p.simple, x);
         emitFlag(p.highlight, x, KW.highlight, "highlight");
         p.side.forEach(function (s, i) {
             if (s.to) {
@@ -2142,6 +2199,9 @@ function nodeRow(n, parent, listKey, arr, i) {
     if (n.signed.on) {
         chips.push('<span class="chip" title="' + txtHtml(TXT.signTip) + '">±</span>');
     }
+    if (n.simple.on) {
+        chips.push('<span class="chip" title="' + txtHtml(TXT.simpleShow) + '">' + txtHtml(TXT.chipSimple) + "</span>");
+    }
     const side = n.claim ? ARGUMENT_SIDES.find(function (s) {
         return s.verb === n.claim.verb;
     }) : undefined;
@@ -2248,6 +2308,49 @@ function checkHtml(bind, on, text, small) {
     return result;
 }
 
+/* the check box "show on the simple page" and, if it is set, the short label and the short text
+   @param owner the binding of the item, the list or the page phrase, which setBound changes
+   @param heading the text of the check box e.g. the title of a list
+   @param small the explanation below the text of the check box
+   @param hasText true if the simple page shows the short text */
+function simpleHtml(owner, s, heading, small, hasText) {
+    const bind = function (f) {
+        return Object.assign({t: "simple", f: f}, owner);
+    };
+    let html = checkHtml(bind("on"), s.on, heading, small);
+    if (s.on) {
+        html += inputHtml(bind("label"), s.label, {label: txtHtml(TXT.simpleLabel)});
+    }
+    if (s.on && (hasText || s.hint.text)) {
+        html += inputHtml(bind("hint"), s.hint.text, {label: txtHtml(TXT.simpleText), area: true});
+    }
+    return html;
+}
+
+/* the simple page setting of an item with an explanation, empty for a kind that the simple page never shows */
+function nodeSimpleHtml(n) {
+    const K = KIND[n.kind];
+    let html = "";
+    if (K.simple || n.simple.on) {
+        html = simpleHtml({uid: n.uid}, n.simple, txtHtml(TXT.simpleShow), txtHtml(TXT.simpleNote), K.simpleText);
+    }
+    return html;
+}
+
+/* the simple page settings of the page and of the lists that the simple page shows with a heading */
+function pageSimpleHtml() {
+    let html = '<div class="box"><div class="box-head"><h4>' + txtHtml(TXT.simplePage) + "</h4><p>" + txtHtml(TXT.simpleNote) + "</p></div>";
+    const p = state.phrases[state.base] || emptyPhrase();
+    html += simpleHtml({p: state.base}, p.simple, txtHtml(TXT.pageTitle), "", true);
+    LISTS.filter(function (L) {
+        return L.simple;
+    }).forEach(function (L) {
+        html += simpleHtml({l: L.key}, state.lists[L.key].simple, esc(L.title), "", L.simpleText);
+    });
+    html += "</div>";
+    return html;
+}
+
 function renderInspector() {
     const host = document.getElementById("insp");
     let html = "";
@@ -2305,6 +2408,7 @@ function pageInspector() {
         });
     });
     html += "</div>";
+    html += pageSimpleHtml();
     html += '<div class="note" style="font-size:12px;color:var(--muted)">' + txtHtml(TXT.pageHelp) + "</div>";
     return html;
 }
@@ -2356,6 +2460,7 @@ function nodeInspector(hit) {
             f: "signed"
         }, n.signed.on, txtHtml(TXT.showSign), txtHtml(TXT.signNote));
     }
+    html += nodeSimpleHtml(n);
     html += '<div class="triple"><b>' + esc(n.name || "—") + "</b> = " + esc(parentName) + " <i>" + esc(n.verb) + "</i> " + esc(n.to || "…") + "</div>";
     html += inputHtml({t: "node", uid: n.uid, f: "name"}, n.name, {
         label: txtHtml(TXT.tripleName) + (n.nameAuto ? ' <span class="chip">' + txtHtml(TXT.followsPhrase) + "</span>" : ""), mono: true,
@@ -2406,6 +2511,7 @@ function argumentInspector(hit) {
     html += inputHtml(bind("to"), c.to, {label: txtHtml(TXT.argumentTarget), phrases: true, mono: true});
     html += inputHtml(bind("label"), c.label.text, {label: txtHtml(TXT.labelPage), placeholder: c.label.text ? "" : info.text});
     html += inputHtml(bind("text"), c.text, {label: txtHtml(TXT.argumentText), area: true, note: txtHtml(TXT.argumentTextNote)});
+    html += nodeSimpleHtml(n);
     html += '<div class="triple"><b>' + esc(c.name || "—") + "</b> = " + esc(c.from || "…") + " <i>" + esc(c.verb) + "</i> " + esc(c.to || "…") + "</div>";
     html += '<div class="triple"><b>' + esc(n.name || "—") + "</b> = " + esc(parentNameOf(hit)) + " <i>" + esc(n.verb) + "</i> " + esc(n.to || "…") + "</div>";
     html += '<div class="danger-zone"><button class="btn danger" data-act="remove" data-uid="' + n.uid + '">' + txtHtml(TXT.removeItem) + "</button></div>";
@@ -2690,12 +2796,20 @@ function pageSettings() {
     return result;
 }
 
+/* true for the editor of the simple page, whose settings have the url of the full page */
+function isSimplePage() {
+    const settings = pageSettings();
+    const result = settings !== null && Boolean(settings.simple);
+    return result;
+}
+
 /* the preview is the calculator page itself: the script of the page builds it from the data with the unsaved changes,
    so that it calculates its results again like the page; the blocks that the user has opened stay open after a change
    @param pageHost the element of the pane that gets the page
    @param open per collapsed block of the page before the change true if it was open */
 function previewPage(pageHost, open) {
     const settings = pageSettings();
+    pageHost.className = isSimplePage() ? PREVIEW_STYLE_SIMPLE : PREVIEW_STYLE;
     if (typeof renderCalculatorPage === "function" && settings !== null) {
         renderCalculatorPage(pageHost, editedDoc(), settings, true);
         pageHost.querySelectorAll("details").forEach(function (d, i) {
@@ -2941,6 +3055,31 @@ function textsPane() {
         text: phraseText(state.base, "hint"),
         shared: false
     });
+
+    /* the short label and the short text of an item, a list or the page that the simple page shows */
+    function addSimple(s, owner, bind, hasText) {
+        const name = s.name || (owner + " simple");
+        if (s.on) {
+            rows.push({
+                own: name,
+                where: txt(TXT.simpleLabel),
+                bind: Object.assign({t: "simple", f: "label"}, bind),
+                text: s.label,
+                shared: false
+            });
+        }
+        if (s.on && (hasText || s.hint.text)) {
+            rows.push({
+                own: name + " hint",
+                where: txt(TXT.simpleText),
+                bind: Object.assign({t: "simple", f: "hint"}, bind),
+                text: s.hint.text,
+                shared: false
+            });
+        }
+    }
+
+    addSimple((state.phrases[state.base] || emptyPhrase()).simple, state.base, {p: state.base}, true);
     LISTS.forEach(function (L) {
         rows.push({
             own: groupName(L.key) + " label",
@@ -2950,6 +3089,7 @@ function textsPane() {
             shared: false,
             ph: L.fallback
         });
+        addSimple(state.lists[L.key].simple, groupName(L.key), {l: L.key}, L.simpleText);
     });
     walkAll(function (n, parent) {
         const info = labelInfo(n, parent);
@@ -2971,6 +3111,7 @@ function textsPane() {
                 ph: hintInfo(n).from === FROM_ITEM ? "" : hintInfo(n).text
             });
         }
+        addSimple(n.simple, n.name, {uid: n.uid}, KIND[n.kind].simpleText);
     });
     Object.keys(state.phrases).sort().forEach(function (x) {
         const p = state.phrases[x];
@@ -3016,7 +3157,8 @@ function textsPane() {
 }
 
 function tripleLine(t) {
-    const result = (t.name ? t.name + " = " : "") + t.from + " · " + t.verb + " · " + t.to + (t.description && (t.to === KW.label || t.to === KW.hint) ? " → “" + t.description + "”" : "");
+    const hasText = t.description && [KW.label, KW.hint, KW.simple].indexOf(t.to) >= 0;
+    const result = (t.name ? t.name + " = " : "") + t.from + " · " + t.verb + " · " + t.to + (hasText ? " → “" + t.description + "”" : "");
     return result;
 }
 
@@ -3195,7 +3337,7 @@ function renderPane() {
     if (activeTab === "page") {
         previewPage(host.firstChild, open);
     }
-    host.querySelectorAll('[data-sel="' + selected + '"]').forEach(function (el) {
+    host.querySelectorAll('[data-sel="' + CSS.escape(String(selected)) + '"]').forEach(function (el) {
         el.classList.add("is-sel");
     });
     document.querySelectorAll(".tab").forEach(function (t) {
@@ -3235,7 +3377,7 @@ function renderAll() {
     chip.title = DOC_NAME;
     const view = document.getElementById("btnView");
     view.hidden = SOURCE.mode !== "api" || !SOURCE.pageId;
-    view.href = SOURCE.root + "http/view.php?m=calculator&id=" + SOURCE.pageId;
+    view.href = SOURCE.root + "http/view.php?m=" + (isSimplePage() ? "simple_calculator" : "calculator") + "&id=" + SOURCE.pageId;
     document.getElementById("btnExport").disabled = !state.page;
 }
 
@@ -3245,7 +3387,7 @@ function renderAll() {
 function newNode(kind) {
     const result = {
         uid: uid(), kind: kind, src: null, name: "", nameAuto: true, verb: KIND[kind].verb, to: "",
-        label: newProp(null, null, ""), hint: newProp(null, null, ""),
+        label: newProp(null, null, ""), hint: newProp(null, null, ""), simple: newSimple(null, null, false, ""),
         highlight: newFlag(null, null, false), signed: newFlag(null, null, false),
         orderSrc: null, orderName: null, orderPrev: null, children: []
     };
@@ -3437,6 +3579,8 @@ function setBound(b, value) {
         if (hit && hit.node.claim) {
             setClaimField(hit, b.f, value);
         }
+    } else if (b.t === "simple") {
+        setSimpleField(b, value);
     } else if (b.t === "src") {
         setSourceField(b.id, b.f, value);
     } else if (b.t === "cmp") {
@@ -3530,6 +3674,37 @@ function setNodeField(hit, f, value) {
         n.highlight.on = Boolean(value);
     } else if (f === "signed") {
         n.signed.on = Boolean(value);
+    }
+}
+
+/* a field of the simple page setting of an item (b.uid), a list (b.l) or the page phrase (b.p); an item, a list or a
+   page shown for the first time gets the label of the full page as its short label, because the simple page shows
+   no other label */
+function setSimpleField(b, value) {
+    const hit = b.uid ? findNode(b.uid) : null;
+    let s = null;
+    let label = "";
+    if (hit) {
+        s = hit.node.simple;
+        label = labelInfo(hit.node, hit.parent).text;
+    } else if (b.l) {
+        const L = LISTS.find(function (x) {
+            return x.key === b.l;
+        });
+        s = state.lists[b.l].simple;
+        // the simple page has a heading per side of the arguments
+        label = b.l === "argument" ? txt(TXT.argumentPro) + " | " + txt(TXT.argumentContra) : state.lists[b.l].label.text || L.fallback;
+    } else if (b.p) {
+        s = phrase(b.p).simple;
+        label = phraseText(b.p, "label") || cap(b.p);
+    }
+    if (s !== null && b.f === "on") {
+        s.on = Boolean(value);
+        s.label = s.label || label;
+    } else if (s !== null && b.f === "label") {
+        s.label = value;
+    } else if (s !== null && b.f === "hint") {
+        s.hint.text = value;
     }
 }
 
@@ -3680,7 +3855,7 @@ async function apiCall(method, route, params, body) {
         opts.body = JSON.stringify(body);
     }
     const token = document.querySelector('input[name="' + SESSION_TOKEN_NAME + '"]');
-    if (method !== "GET" && token) {
+    if (method !== "GET" && token && new URL(url, location.href).origin === location.origin) {
         opts.headers[CSRF_HEADER] = token.value;
     }
     let result = {ok: false, status: 0, json: null, message: ""};
@@ -3957,23 +4132,27 @@ function loadDoc(doc, name, savedState) {
     if (savedState) {
         state = savedState;
         // a draft of an older editor has no list of the arguments, of the verdict or of the sensitivity table, no parts
-        // of the verdict box or of the table and no hideable lead text, which would else be saved as removed
+        // of the verdict box or of the table, no hideable lead text and no simple page, which would else be saved as removed
         LISTS.forEach(function (L) {
             if (state.lists[L.key] === undefined) {
                 state.lists[L.key] = parsed.lists[L.key];
             }
-            ["hint", "scale", "note", "compared", "cellSrc", "cellName", "cells"].forEach(function (k) {
+            ["hint", "simple", "scale", "note", "compared", "cellSrc", "cellName", "cells"].forEach(function (k) {
                 if (state.lists[L.key][k] === undefined) {
                     state.lists[L.key][k] = parsed.lists[L.key][k];
                 }
             });
         });
         Object.keys(state.phrases).forEach(function (x) {
-            if (state.phrases[x].more === undefined) {
-                state.phrases[x].more = (parsed.phrases[x] || emptyPhrase()).more;
-            }
+            ["more", "simple"].forEach(function (k) {
+                if (state.phrases[x][k] === undefined) {
+                    state.phrases[x][k] = (parsed.phrases[x] || emptyPhrase())[k];
+                }
+            });
         });
         walkAll(function (n) {
+            // the draft is only offered for unchanged data, which had no simple item for an older editor
+            n.simple = n.simple || newSimple(null, null, false, "");
             const k = Number(String(n.uid).slice(1));
             if (k > uidCounter) {
                 uidCounter = k;
@@ -4638,7 +4817,8 @@ async function boot() {
     /* only a copy served by a pod below /http/ reads the database; a file or the preview of an IDE shows the demo data */
     SOURCE.online = (location.protocol === "http:" || location.protocol === "https:") && cut >= 0;
     SOURCE.root = cut >= 0 ? path.slice(0, cut + 1) : "/";
-    SOURCE.base = params.get("api") || (SOURCE.root + "api/");
+    const rawApi = params.get("api");
+    SOURCE.base = (rawApi ? rawApi.replace(/\/?$/, "/") : (SOURCE.root + "api/"));
     let loaded = false;
     if (SOURCE.online && id !== 0) {
         SOURCE.mode = "api";

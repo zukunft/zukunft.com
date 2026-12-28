@@ -181,6 +181,14 @@ class phrase_data_read_tests
         $test_name = '... with the description of each value';
         $val_descriptions = $this->value_descriptions($vars[json_fields::VALUES] ?? []);
         $t->assert_contains($test_name, $val_descriptions, $this->value_descriptions($sample[json_fields::VALUES]));
+        // the values are exported without a reload, so the walk sets the source of each value
+        $test_name = '... with the source of each value';
+        $val_sources = $this->value_sources($vars[json_fields::VALUES] ?? []);
+        $t->assert_contains($test_name, $val_sources, $this->value_sources($sample[json_fields::VALUES]));
+        // negative: neither a value without source nor a value whose source the list has not loaded names an empty one
+        $test_name = '... but never an empty source';
+        $empty_sources = $this->count_empty_field($vars[json_fields::VALUES] ?? [], json_fields::SOURCE_NAME);
+        $t->assert($test_name, $empty_sources, 0);
         $test_name = '... and the database id of each object';
         $objects = $this->objects($vars);
         $without_id = $this->names_without_id($objects);
@@ -197,7 +205,7 @@ class phrase_data_read_tests
         $t->assert($test_name, $selection, [triple_names::EXAMPLE_PV_INSTALLATION]);
         $test_name = '... and the results because they are requested';
         $t->assert_key_exists($test_name, json_fields::RESULTS, $vars);
-        // a result is reloaded for the export by its own id, because its group id selects all results of the group
+        // the results are exported without a reload, so their list load sets their phrases and the walk their formula
         $test_name = '... and each exported result names its phrases';
         $res_objs = $vars[json_fields::RESULTS] ?? [];
         $without_words = $this->count_without_field($res_objs, json_fields::WORDS);
@@ -667,6 +675,24 @@ class phrase_data_read_tests
     }
 
     /**
+     * @param array $objects the json of values
+     * @return array the sorted phrase names and the source name of each value with a source
+     */
+    private function value_sources(array $objects): array
+    {
+        $result = [];
+        foreach ($objects as $obj) {
+            if (array_key_exists(json_fields::SOURCE_NAME, $obj)) {
+                $phr_names = $obj[json_fields::WORDS] ?? [];
+                sort($phr_names);
+                $result[] = implode(self::KEY_SEP, $phr_names) . self::KEY_SEP . $obj[json_fields::SOURCE_NAME];
+            }
+        }
+        sort($result);
+        return $result;
+    }
+
+    /**
      * @param array $values the json of values
      * @param string $phr_name the name of a phrase e.g. example PV installation
      * @param bool $with_phrase true for the values that name the phrase, false for the other values
@@ -920,6 +946,22 @@ class phrase_data_read_tests
         $result = 0;
         foreach ($objects as $obj) {
             if (empty($obj[$fld] ?? null)) {
+                $result++;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $objects the json of the objects of the data e.g. the values
+     * @param string $fld the json field that an object has only with a text e.g. the source
+     * @return int the number of objects that have the field, but with an empty text
+     */
+    private function count_empty_field(array $objects, string $fld): int
+    {
+        $result = 0;
+        foreach ($objects as $obj) {
+            if (array_key_exists($fld, $obj) and $obj[$fld] == '') {
                 $result++;
             }
         }

@@ -34,7 +34,9 @@ namespace Zukunft\ZukunftCom\test\php\unit;
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -61,6 +63,7 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
+use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
@@ -79,6 +82,8 @@ class user_tests
     const string POD_SECRET_OTHER = 'system test other dummy pod secret';
     // the api of another server, which never gets the pod secret (see rest_call::frontend_headers)
     const string URL_OTHER_SERVER = 'https://system-test.example.com/api/';
+    // a dummy password below user::PW_MIN_LEN, no real secret
+    const string PW_TOO_SHORT = 'dummy';
 
     function run(test_cleanup $t): void
     {
@@ -271,6 +276,9 @@ class user_tests
             $sc->reset($db_type);
             $qp = $usr_test->load_sql_without_critical($sc, users::SYSTEM_TEST_ID);
             $t->assert_qp($qp, $db_type);
+            $sc->reset($db_type);
+            $qp = $usr_test->load_sql_by_code_id_without_critical($sc, users::LOCALHOST_CODE_ID);
+            $t->assert_qp($qp, $db_type);
         }
         $qp = $usr_test->load_sql_ids_by_ip(users::TEST_USER_IP);
         $t->assert_qp($qp, sql_db::POSTGRES);
@@ -297,6 +305,32 @@ class user_tests
         $usr_changed->created = $usr_test->created;
         $t->assert_sql_update($sc, $usr_changed, $usr_test, [sql_type::LOG]);
         $t->assert_sql_update($sc, $usr_changed, $usr_test);
+        // the admin changes the own row
+        $usr_own = clone $usr_test;
+        $usr_own->id = $t->usr_admin->id();
+        $usr_own_changed = clone $usr_changed;
+        $usr_own_changed->id = $usr_own->id();
+        $t->assert_sql_update($sc, $usr_own_changed, $usr_own, [sql_type::LOG]);
+        $log_lst = new sql_type_list([sql_type::LOG]);
+        $where_id = 'WHERE ' . user_db::FLD_ID . ' = ' . sql::PAR_PREFIX . user_db::FLD_ID . ';';
+        $req_par = sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER;
+        foreach (sql_db::DB_LIST as $db_type) {
+            $sc->reset($db_type);
+            $qp = $usr_changed->sql_update($sc, $usr_test, new user_message($t->usr_admin), $log_lst);
+            $test_name = 'the change of a user by the admin selects the row of the user in ' . $db_type;
+            $t->assert_text_contains($test_name, $qp->sql, $where_id);
+            $test_name = '... with the id of the user';
+            $t->assert_true($test_name, in_array($usr_changed->id(), $qp->par, true));
+            $test_name = '... and the change log names the admin';
+            $t->assert_text_contains($test_name, $qp->sql, 'SELECT  ' . $req_par . ',');
+            // negative: a user who changes the own row needs no second id
+            $sc->reset($db_type);
+            $qp = $usr_changed->sql_update($sc, $usr_test, new user_message($usr_test), $log_lst);
+            $test_name = '... but a user who changes the own row is also the user of the change log';
+            $t->assert_text_not_contains($test_name, $qp->sql, $req_par);
+            $test_name = '... and is selected by the own id';
+            $t->assert($test_name, (string)$qp->par[0], (string)$usr_changed->id());
+        }
 
         $t->subheader($ts . 'sql write delete');
         $t->assert_sql_delete($sc, $usr_test, [sql_type::LOG]);
@@ -620,6 +654,34 @@ class user_tests
         $t->assert_false($test_name, $usr->uses_sandbox);
 
 
+        $t->subheader($ts . 'the password of a user of 0.0.2 is not moved');
+
+        $name = users::TEST_USER_NAME;
+        $mail = users::SYSTEM_TEST_EMAIL;
+        $test_name = 'a user without a password is told why the reset is needed if the name and the email match';
+        $old_usr = new user();
+        $old_usr->set(users::SYSTEM_TEST_ID, $name, $mail);
+        $t->assert_true($test_name, $old_usr->is_password_not_moved($name, $mail));
+        // negative: the reset loads the account also by the name or the email alone, which must not confirm the account
+        $test_name = '... but not with the email of another user';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved($name, users::SYSTEM_TEST_PARTNER_EMAIL));
+        $test_name = '... nor with the name of another user';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved(users::TEST_USER_NAME_UPDATED, $mail));
+        $test_name = '... nor with the name only';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved($name, ''));
+        $test_name = '... nor with the email only';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved('', $mail));
+        $test_name = '... nor for an unknown user';
+        $t->assert_false($test_name, new user()->is_password_not_moved($name, $mail));
+        $test_name = '... nor for a system user';
+        $code_usr = clone $old_usr;
+        $code_usr->code_id = users::SYSTEM_TEST_CODE_ID;
+        $t->assert_false($test_name, $code_usr->is_password_not_moved($name, $mail));
+        $test_name = '... nor after the password reset';
+        $old_usr->set_password_hash(user::DUMMY_PW_HASH);
+        $t->assert_false($test_name, $old_usr->is_password_not_moved($name, $mail));
+
+
         $t->subheader($ts . 'logon secrets preserved on save');
 
         // the api json never carries the logon secrets, so in a user rebuilt from it the
@@ -862,6 +924,23 @@ class user_tests
         $test_name = '... and not the anonymous user of another ip';
         $t->assert_false($test_name, $t_usr->user_anonymous()->is_anonymous_of(users::TEST_IP));
 
+        // the pod itself is one fixed visitor, so that no user is added for e.g. the ip ::1
+        $test_name = 'the user localhost is the visitor for the requests of the pod itself';
+        $pod_usr = new user();
+        $pod_usr->set(users::TEST_USER_ID, users::LOCALHOST_NAME);
+        $pod_usr->code_id = users::LOCALHOST_CODE_ID;
+        $pod_usr->profile_id = user_profiles::NORMAL_ID;
+        $t->assert_true($test_name, $pod_usr->is_pod_visitor());
+        $test_name = '... but not with the profile of an admin';
+        $pod_usr->profile_id = user_profiles::ADMIN_ID;
+        $t->assert_false($test_name, $pod_usr->is_pod_visitor());
+        $test_name = '... nor another anonymous user';
+        $t->assert_false($test_name, $t_usr->user_anonymous()->is_pod_visitor());
+        $test_name = 'the setup creates the user localhost only with the rights of an anonymous user';
+        $sys_users = json_decode(file_get_contents(files::SYSTEM_USERS), true)[json_fields::USERS];
+        $pod_rows = array_filter($sys_users, fn(array $row) => $row[json_fields::CODE_ID] == users::LOCALHOST_CODE_ID);
+        $t->assert($test_name, array_column($pod_rows, json_fields::PROFILE), [user_profiles::IP_ONLY]);
+
 
         $t->subheader($ts . 'call of the own frontend');
 
@@ -1040,6 +1119,32 @@ class user_tests
         $t->assert_false($test_name, $usr_key->activation_key_valid($key));
 
 
+        $t->subheader($ts . 'a system user never logs in');
+
+        $log_usr = new user();
+        $log_usr->set(users::TEST_USER_ID, users::TEST_SIGNUP_NAME, users::TEST_SIGNUP_EMAIL);
+        $log_usr->set_activation_key($key);
+        $test_name = 'an admin can log in';
+        $log_usr->profile_id = user_profiles::ADMIN_ID;
+        $t->assert_true($test_name, $log_usr->can_login());
+        $test_name = '... and use the key of a password reset';
+        $t->assert_true($test_name, $log_usr->activation_key_valid($key));
+        $test_name = '... but not a user with a profile above the admin';
+        $log_usr->profile_id = user_profiles::ADMIN_ID + 1;
+        $t->assert_false($test_name, $log_usr->can_login());
+        $test_name = '... also not with a valid key';
+        $t->assert_false($test_name, $log_usr->activation_key_valid($key));
+        $log_usr->profile_id = user_profiles::NORMAL_ID;
+        foreach ([users::SYSTEM_ADMIN_NAME, strtoupper(users::SYSTEM_NAME), users::LOCALHOST_NAME] as $sys_name) {
+            $test_name = '... nor the system user ' . $sys_name . ' with any profile';
+            $log_usr->name = $sys_name;
+            $t->assert_false($test_name, $log_usr->can_login());
+        }
+        $test_name = '... but a user with the pod name within the name';
+        $log_usr->name = 'fan of ' . users::SYSTEM_NAME_PREFIX;
+        $t->assert_true($test_name, $log_usr->can_login());
+
+
         $t->subheader($ts . 'activation key expiry without db_now');
 
         // a loaded user never has db_now set (it is not among the queried fields), so the expiry check
@@ -1159,6 +1264,12 @@ class user_tests
         $dsp = $usr->dsp_id();
         $id_txt = (string)users::TEST_USER_ID;
         $t->assert_text_not_contains($test_name, $dsp, $id_txt);
+
+
+        $t->subheader($ts . 'rights and fields');
+        $this->right_tests($t);
+        $this->profile_tests($t);
+        $this->field_tests($t);
 
     }
 
@@ -1309,6 +1420,244 @@ class user_tests
         $test_name = 'an import without requesting user is refused';
         $t->assert_false($test_name, $imp_usr->import_permitted(null, $nrm_msg));
         $nrm_msg->reset();
+    }
+
+    /**
+     * the rights of a user, which derive from the profile only (see docs/llm/coding.md "Users & code ids")
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function right_tests(test_cleanup $t): void
+    {
+        $t_usr = new test_users($t);
+
+        // an admin imports e.g. the base data of a pod
+        $test_name = 'an admin may import data';
+        $result = $t->usr_admin->can_import();
+        $t->assert_true($test_name, $result);
+
+        // negative: a confirmed email gives no admin rights
+        $test_name = 'a user with a confirmed email may not import data';
+        $result = $t->usr_normal->can_import();
+        $t->assert_false($test_name, $result);
+
+        // a replaced code id can disconnect the program code from its database row, so only the system and test profile may
+        $test_name = 'a system test user may overwrite a code id';
+        $usr_tst = $t_usr->user_sys_test();
+        $result = $usr_tst->can_overwrite_code_id();
+        $t->assert_true($test_name, $result);
+
+        // negative: a developer may set a missing code id but not replace an existing one
+        $test_name = 'a developer may not overwrite a code id';
+        $result = $t->usr_dev->can_overwrite_code_id();
+        $t->assert_false($test_name, $result);
+
+        // the message id is used for online corrections that are not critical, so also an admin may set it
+        $test_name = 'an admin may set the message id of an object';
+        $result = $t->usr_admin->can_set_ui_msg_id();
+        $t->assert_true($test_name, $result);
+
+        // negative: a user without admin, developer or system profile
+        $test_name = 'a user with a confirmed email may not set the message id';
+        $result = $t->usr_normal->can_set_ui_msg_id();
+        $t->assert_false($test_name, $result);
+
+        // an admin may add any user
+        $test_name = 'an admin may add a user';
+        $usr_new = $t_usr->user_add();
+        $result = $usr_new->can_add($t->usr_admin);
+        $t->assert_true($test_name, $result);
+
+        // negative: a user without admin profile cannot add an admin
+        $test_name = 'a user with a confirmed email cannot add an admin';
+        $usr_adm = $t_usr->user_sys_admin();
+        $result = $usr_adm->can_add($t->usr_normal);
+        $t->assert_false($test_name, $result);
+
+        // e.g. the admin of a development pod may delete a type without code id
+        $test_name = 'an admin from the local host is a local admin';
+        $usr_loc = $t_usr->user_sys_admin();
+        $usr_loc->ip_addr = SYSTEM_ADMIN_IP_FALLBACK;
+        $result = $usr_loc->is_admin_local();
+        $t->assert_true($test_name, $result);
+
+        // negative: the local host gives no admin rights, which once ended in a type error
+        $test_name = 'a user without admin profile from the local host is no local admin';
+        $usr_loc = $t_usr->user_sys_normal();
+        $usr_loc->ip_addr = SYSTEM_ADMIN_IP_FALLBACK;
+        $result = $usr_loc->is_admin_local();
+        $t->assert_false($test_name, $result);
+    }
+
+    /**
+     * the profile of a user, which a json without the profile leaves not specified (see critical_field_tests)
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function profile_tests(test_cleanup $t): void
+    {
+        global $sys;
+
+        $t_usr = new test_users($t);
+        $msg = new user_message($t->usr_admin);
+        $nrm_msg = new user_message($t->usr_normal);
+        // e.g. the json of the user edit page without the profile
+        $usr_no_pro = $t_usr->without_profile();
+
+        // the normal profile is the ip only profile of a user without login
+        $test_name = 'a user without login has the normal profile';
+        $usr_ip = $t_usr->user_ip_loaded();
+        $result = $usr_ip->is_normal();
+        $t->assert_true($test_name, $result);
+
+        // negative: e.g. an admin has a login
+        $test_name = 'an admin has not the normal profile';
+        $result = $t->usr_admin->is_normal();
+        $t->assert_false($test_name, $result);
+
+        // the profile id selects the rights of the user
+        $test_name = 'the profile id of an admin';
+        $result = $t->usr_admin->profile_id();
+        $t->assert_same($test_name, $result, user_profiles::ADMIN_ID);
+
+        // negative: not specified, so that a save keeps the stored profile
+        $test_name = 'no profile id of a user from a json without profile';
+        $result = $usr_no_pro->profile_id();
+        $t->assert_null($test_name, $result);
+
+        // the code id of the profile e.g. to name the profile in a message
+        $test_name = 'the profile code id of an admin';
+        $result = $t->usr_admin->profile_code_id();
+        $t->assert($test_name, $result, user_profiles::ADMIN);
+
+        // negative: without profile id no profile is guessed
+        $test_name = 'no profile code id of a user without profile';
+        $result = $usr_no_pro->profile_code_id();
+        $t->assert_same($test_name, $result, '');
+
+        // the name with the profile e.g. to explain a missing privilege
+        $test_name = 'name and profile of an admin';
+        $expected = users::SYSTEM_ADMIN_NAME . ' ' . user_profiles::ADMIN;
+        $result = $t->usr_admin->name_and_profile();
+        $t->assert($test_name, $result, $expected);
+
+        // negative: a user without profile is named without a profile
+        $test_name = 'name without profile';
+        $expected = users::TEST_USER_NAME . ' ';
+        $result = $usr_no_pro->name_and_profile();
+        $t->assert_same($test_name, $result, $expected);
+
+        // an admin sets e.g. the confirmed email profile of an imported user
+        $test_name = 'an admin sets the profile of a user';
+        $pro_id = $sys->typ_lst->usr_pro->id(user_profiles::EMAIL);
+        $usr_pro = $t_usr->user_add();
+        $usr_pro->set_profile(user_profiles::EMAIL, $msg);
+        $t->assert_same($test_name, $usr_pro->profile_id, $pro_id);
+        $msg->reset();
+
+        // negative: a user without admin profile cannot raise a user to admin
+        $test_name = 'a user with a confirmed email cannot set the admin profile';
+        $usr_pro = $t_usr->user_add();
+        $usr_pro->set_profile(user_profiles::ADMIN, $nrm_msg);
+        $t->assert_msg_false($test_name, $nrm_msg, users::TEST_USER_NAME);
+        $test_name = '... and keeps the default profile';
+        $t->assert_same($test_name, $usr_pro->profile_id, user_profiles::NORMAL_ID);
+
+        // e.g. the virtual system user gets the system profile before the profiles are loaded
+        $test_name = 'the system profile is set directly';
+        $usr_pro = $t_usr->user_add();
+        $usr_pro->set_profile_id(user_profiles::SYSTEM_ID);
+        $result = $usr_pro->is_system();
+        $t->assert_true($test_name, $result);
+
+        // negative: the direct set replaces the system profile
+        $test_name = 'the default profile set directly removes the system rights';
+        $usr_pro = $t_usr->system_user();
+        $usr_pro->set_profile_id(user_profiles::NORMAL_ID);
+        $result = $usr_pro->is_system();
+        $t->assert_false($test_name, $result);
+    }
+
+    /**
+     * the single fields of a user that need no database
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function field_tests(test_cleanup $t): void
+    {
+        $t_usr = new test_users($t);
+        $msg = new user_message($t->usr_admin);
+
+        // a user loaded from the database has an id
+        $test_name = 'a user with a database id is set';
+        $usr_set = $t_usr->user_sys_test();
+        $result = $usr_set->is_set();
+        $t->assert_true($test_name, $result);
+
+        // negative: e.g. a user known only by the ip of the request is not yet saved
+        $test_name = 'a user without database id is not set';
+        $usr_set = $t_usr->user_ip();
+        $result = $usr_set->is_set();
+        $t->assert_false($test_name, $result);
+
+        // the public core fields of a user e.g. for the user page title
+        $test_name = 'the core api array contains the name';
+        $usr_core = $t_usr->user_filled($t);
+        $vars = $usr_core->api_json_array_core([], $msg);
+        $name = $vars[json_fields::NAME];
+        $t->assert($test_name, $name, users::TEST_USER_NAME);
+        $msg->reset();
+
+        // negative: an ip user has no name, which is sent as an empty name
+        $test_name = 'the core api array of an ip user has an empty name';
+        $usr_core = $t_usr->user_ip();
+        $vars = $usr_core->api_json_array_core([], $msg);
+        $name = $vars[json_fields::NAME];
+        $t->assert_same($test_name, $name, '');
+        $msg->reset();
+
+        // the last used term e.g. to preselect the term of the next page
+        $test_name = 'the name of the last used term';
+        $usr_trm = $t_usr->user_filled($t);
+        $result = $usr_trm->term_name();
+        $t->assert($test_name, $result, word_names::MATH);
+
+        // negative: a user that has not used any term yet
+        $test_name = 'no name of a last used term';
+        $usr_trm = $t_usr->user_ip();
+        $result = $usr_trm->term_name();
+        $t->assert_null($test_name, $result);
+
+        // the virtual user that stands for the standard of all users e.g. in the list of the active users
+        $test_name = 'the virtual user for all users';
+        $usr_all = $t_usr->user_sys_test();
+        $usr_all->dummy_all();
+        $result = $usr_all->name();
+        $t->assert($test_name, $result, users::TEST_NAME);
+
+        // negative: the virtual user has no database row
+        $test_name = 'the virtual user for all users has no database id';
+        $usr_all = $t_usr->user_sys_test();
+        $usr_all->dummy_all();
+        $result = $usr_all->id();
+        $t->assert_same($test_name, $result, 0);
+
+        // only the hash of the password is stored, which the login compares with the typed password
+        $test_name = 'the hash of a set password matches the password';
+        $usr_pw = $t_usr->user_add();
+        $usr_pw->set_password(users::TEST_USER_PASSWORD, $msg);
+        $pw_ok = password_verify(users::TEST_USER_PASSWORD, $usr_pw->get_password());
+        $t->assert_true($test_name, $pw_ok);
+        $msg->reset();
+
+        // negative: a too short password is refused with the minimal length
+        $test_name = 'a too short password is refused';
+        $usr_pw = $t_usr->user_add();
+        $usr_pw->set_password(self::PW_TOO_SHORT, $msg);
+        $t->assert_msg_false($test_name, $msg, (string)user::PW_MIN_LEN);
+        $test_name = '... and no hash is set';
+        $pw_hash = $usr_pw->get_password();
+        $t->assert_null($test_name, $pw_hash);
     }
 
     /*

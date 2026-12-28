@@ -392,6 +392,18 @@ class word_tests
         $wrd = $t_wrd->word_filled();
         $t->assert_reset($wrd);
 
+        // the name of a word that the user has not excluded is shown
+        $test_name = 'name_dsp shows the name';
+        $wrd = $t_wrd->word();
+        $name = $wrd->name_dsp();
+        $t->assert($test_name, $name, word_names::MATH);
+
+        // negative: an excluded word shows no name
+        $test_name = 'name_dsp of an excluded word is empty';
+        $wrd = $t_wrd->word_excluded();
+        $name = $wrd->name_dsp();
+        $t->assert($test_name, $name, '');
+
         $t->subheader($ts . 'type check');
         $test_name = 'a word with the scaling type is a scaling word';
         $t->assert_true($test_name, $t_wrd->word_mio()->is_scaling());
@@ -827,6 +839,32 @@ class word_tests
         $exp = $wrd->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::IMPACT, $exp);
         $msg->reset();
+
+        // a word with a not default type gets a full entry in the export
+        $test_name = 'a word with a type has a configuration';
+        $wrd = $t_wrd->word_mio();
+        $has_cfg = $wrd->has_cfg();
+        $t->assert_true($test_name, $has_cfg);
+
+        // negative: a word with only a name goes into the compact word list of the export
+        $test_name = 'a word with only a name has no configuration';
+        $wrd = $t_wrd->word_mio_unscaled();
+        $has_cfg = $wrd->has_cfg();
+        $t->assert_false($test_name, $has_cfg);
+
+        // the impact is part of the export, so a word with only an impact gets a full entry
+        $test_name = 'a word with only an impact has a configuration';
+        $wrd = $t_wrd->word_mio_unscaled();
+        $wrd->impact = test_const::DUMMY_IMPACT;
+        $has_cfg = $wrd->has_cfg();
+        $t->assert_true($test_name, $has_cfg);
+
+        // the refs are part of the export, so a word with only a reference gets a full entry
+        $test_name = 'a word with only a reference has a configuration';
+        $wrd = $t_wrd->word_mio_unscaled();
+        $wrd->ref_lst = $t_wrd->word_with_ref()->ref_lst;
+        $has_cfg = $wrd->has_cfg();
+        $t->assert_true($test_name, $has_cfg);
 
         $t->subheader($ts . 'sync and fill');
         $test_name = 'check if the word fill function set all database fields';

@@ -6,7 +6,7 @@
   "selection": [
     "the calculator view with its three components"
   ],
-  "description": "The calculator page of a phrase (docs/llm/new_view_sample_pv_balance.md): the title, the inputs and the results are the same three components for every calculator, and what they show is selected by the calculator triples of the phrase (calculator_keywords.json). The view style use-case shows the title as the header and the inputs beside the results. The calculator view itself is created by system_views.json, so that it keeps its database id, and gets its components here; the comparison table, which shows the values of a phrase with the defined columns, is created here, and its two components of system_views.json are repeated unchanged, because the import links a view only to the components of its own file. The formula editor and its three components, the formula selector, the editor of the selected formula and the result compare, are appended at the end. This file is imported as the last step of the db setup, so that no database id of a tested view or component moves.",
+  "description": "The calculator page of a phrase (docs/llm/new_view_sample_pv_balance.md): the title, the inputs and the results are the same three components for every calculator, and what they show is selected by the calculator triples of the phrase (calculator_keywords.json). The view style use-case shows the title as the header and the inputs beside the results. The calculator view itself is created by system_views.json, so that it keeps its database id, and gets its components here; the comparison table, which shows the values of a phrase with the defined columns, is created here, and its two components of system_views.json are repeated unchanged, because the import links a view only to the components of its own file. The formula editor and its three components, the formula selector, the editor of the selected formula and the result compare, are appended at the end, followed by the simple calculator with its three components and its editor, whose component of editor_views.json is repeated unchanged. This file is imported as the last step of the db setup, so that no database id of a tested view or component moves.",
   "components": [
     {
       "name": "phrase title",
@@ -211,6 +211,107 @@
           "description": "نتائج صفحة العبارة حتى الآن مقارنةً بالنتائج بعد الحفظ في محرر الصيغ"
         }
       }
+    },
+    {
+      "name": "simple calculator title",
+      "description": "the short title, the short lead text and the short arguments that the calculator simple triples of the phrase select",
+      "type": "simple_calculator_title",
+      "code_id": "simple_calculator_title",
+      "translations": {
+        "de": {
+          "name": "Titel des einfachen Rechners",
+          "description": "der kurze Titel, der kurze Einleitungstext und die kurzen Argumente, die die „calculator simple“-Tripel der Phrase auswählen"
+        },
+        "it": {
+          "name": "titolo del calcolatore semplice",
+          "description": "il titolo breve, il testo introduttivo breve e gli argomenti brevi che le triple «calculator simple» della frase selezionano"
+        },
+        "fr": {
+          "name": "titre du calculateur simple",
+          "description": "le titre court, le texte d'introduction court et les arguments courts que sélectionnent les triplets « calculator simple » de la phrase"
+        },
+        "es": {
+          "name": "título de la calculadora simple",
+          "description": "el título corto, el texto introductorio corto y los argumentos cortos que seleccionan los triples «calculator simple» de la frase"
+        },
+        "zh": {
+          "name": "简易计算器标题",
+          "description": "由短语的“calculator simple”三元组选择的简短标题、简短导语和简短论据"
+        },
+        "ar": {
+          "name": "عنوان الحاسبة البسيطة",
+          "description": "العنوان المختصر والنص التمهيدي المختصر والحجج المختصرة التي تختارها ثلاثيات «calculator simple» الخاصة بالعبارة"
+        }
+      }
+    },
+    {
+      "name": "simple calculator input",
+      "description": "the presets and the sliders that the calculator simple triples of the phrase select, without a save button",
+      "type": "simple_calculator_input",
+      "code_id": "simple_calculator_input",
+      "translations": {
+        "de": {
+          "name": "Eingabe des einfachen Rechners",
+          "description": "die Voreinstellungen und die Schieberegler, die die „calculator simple“-Tripel der Phrase auswählen, ohne Speichern-Schaltfläche"
+        },
+        "it": {
+          "name": "input del calcolatore semplice",
+          "description": "le preimpostazioni e i cursori che le triple «calculator simple» della frase selezionano, senza pulsante di salvataggio"
+        },
+        "fr": {
+          "name": "saisie du calculateur simple",
+          "description": "les préréglages et les curseurs que sélectionnent les triplets « calculator simple » de la phrase, sans bouton d'enregistrement"
+        },
+        "es": {
+          "name": "entrada de la calculadora simple",
+          "description": "los preajustes y los controles deslizantes que seleccionan los triples «calculator simple» de la frase, sin botón de guardar"
+        },
+        "zh": {
+          "name": "简易计算器输入",
+          "description": "由短语的“calculator simple”三元组选择的预设和滑块，没有保存按钮"
+        },
+        "ar": {
+          "name": "مدخلات الحاسبة البسيطة",
+          "description": "الإعدادات المسبقة وأشرطة التمرير التي تختارها ثلاثيات «calculator simple» الخاصة بالعبارة، دون زر حفظ"
+        }
+      }
+    },
+    {
+      "name": "simple calculation result",
+      "description": "the results and the verdict that the calculator simple triples of the phrase select, without the detail tables",
+      "type": "simple_calculation_result",
+      "code_id": "simple_calculation_result",
+      "translations": {
+        "de": {
+          "name": "Ergebnis des einfachen Rechners",
+          "description": "die Ergebnisse und das Fazit, die die „calculator simple“-Tripel der Phrase auswählen, ohne die Detailtabellen"
+        },
+        "it": {
+          "name": "risultato del calcolatore semplice",
+          "description": "i risultati e il verdetto che le triple «calculator simple» della frase selezionano, senza le tabelle di dettaglio"
+        },
+        "fr": {
+          "name": "résultat du calculateur simple",
+          "description": "les résultats et le verdict que sélectionnent les triplets « calculator simple » de la phrase, sans les tableaux de détail"
+        },
+        "es": {
+          "name": "resultado de la calculadora simple",
+          "description": "los resultados y el veredicto que seleccionan los triples «calculator simple» de la frase, sin las tablas de detalle"
+        },
+        "zh": {
+          "name": "简易计算结果",
+          "description": "由短语的“calculator simple”三元组选择的结果和结论，不含明细表"
+        },
+        "ar": {
+          "name": "نتيجة الحاسبة البسيطة",
+          "description": "النتائج والخلاصة التي تختارها ثلاثيات «calculator simple» الخاصة بالعبارة، دون جداول التفاصيل"
+        }
+      }
+    },
+    {
+      "name": "calculator editor",
+      "description": "the editor of the calculator page of the phrase with its own phrase selector, built by a script from the phrase data of the phrase",
+      "type": "calculator_editor"
     }
   ],
   "views": [
@@ -329,6 +430,92 @@
           "description": "محرر الصيغ التي تستخدمها صفحة الحاسبة لكلمة أو ثلاثية، مع النتائج حتى الآن وبعد الحفظ"
         }
       }
+    },
+    {
+      "name": "Simple calculator",
+      "description": "the short version of the calculator of a word or triple with the few inputs and results that its calculator simple triples select",
+      "code_id": "simple_calculator",
+      "type": "phrase",
+      "style": "use-case simple",
+      "components": [
+        {
+          "position": "1",
+          "name": "simple calculator title"
+        },
+        {
+          "position": "2",
+          "name": "simple calculator input"
+        },
+        {
+          "position": "3",
+          "name": "simple calculation result",
+          "position_type": "side_or_last_below"
+        }
+      ],
+      "translations": {
+        "de": {
+          "name": "Einfacher Rechner",
+          "description": "die Kurzfassung des Rechners eines Wortes oder Tripels mit den wenigen Eingaben und Ergebnissen, die seine „calculator simple“-Tripel auswählen"
+        },
+        "it": {
+          "name": "calcolatore semplice",
+          "description": "la versione breve del calcolatore di una parola o tripla con i pochi input e risultati che le sue triple «calculator simple» selezionano"
+        },
+        "fr": {
+          "name": "calculateur simple",
+          "description": "la version courte du calculateur d'un mot ou d'un triplet avec les quelques saisies et résultats que sélectionnent ses triplets « calculator simple »"
+        },
+        "es": {
+          "name": "calculadora simple",
+          "description": "la versión corta de la calculadora de una palabra o un triple con las pocas entradas y resultados que seleccionan sus triples «calculator simple»"
+        },
+        "zh": {
+          "name": "简易计算器",
+          "description": "某个词或三元组的计算器的简短版本，仅含其“calculator simple”三元组选择的少量输入和结果"
+        },
+        "ar": {
+          "name": "الحاسبة البسيطة",
+          "description": "النسخة المختصرة من حاسبة كلمة أو ثلاثية مع المدخلات والنتائج القليلة التي تختارها ثلاثيات «calculator simple» الخاصة بها"
+        }
+      }
+    },
+    {
+      "name": "Simple calculator editor",
+      "description": "the calculator editor of a word or triple with the simple calculator as its page preview",
+      "code_id": "simple_calculator_editor",
+      "type": "editor",
+      "components": [
+        {
+          "position": "1",
+          "name": "calculator editor"
+        }
+      ],
+      "translations": {
+        "de": {
+          "name": "Editor des einfachen Rechners",
+          "description": "der Rechnereditor eines Wortes oder Tripels mit dem einfachen Rechner als Seitenvorschau"
+        },
+        "it": {
+          "name": "editor del calcolatore semplice",
+          "description": "l'editor del calcolatore di una parola o tripla con il calcolatore semplice come anteprima della pagina"
+        },
+        "fr": {
+          "name": "éditeur du calculateur simple",
+          "description": "l'éditeur de calculateur d'un mot ou d'un triplet avec le calculateur simple comme aperçu de la page"
+        },
+        "es": {
+          "name": "editor de la calculadora simple",
+          "description": "el editor de calculadora de una palabra o un triple con la calculadora simple como vista previa de la página"
+        },
+        "zh": {
+          "name": "简易计算器编辑器",
+          "description": "某个词或三元组的计算器编辑器，以简易计算器作为页面预览"
+        },
+        "ar": {
+          "name": "محرر الحاسبة البسيطة",
+          "description": "محرر الحاسبة لكلمة أو ثلاثية مع الحاسبة البسيطة كمعاينة للصفحة"
+        }
+      }
     }
   ],
   "view_relations": [
@@ -355,6 +542,32 @@
         },
         "ar": {
           "description": "تعرض قائمة التحرير في الحاسبة محرر الحاسبة بالعبارة نفسها"
+        }
+      }
+    },
+    {
+      "parent": "Simple calculator",
+      "child": "Simple calculator editor",
+      "type": "editor",
+      "description": "the edit menu of the simple calculator offers the simple calculator editor with the same phrase",
+      "translations": {
+        "de": {
+          "description": "das Bearbeitungsmenü des einfachen Rechners bietet den Editor des einfachen Rechners mit derselben Phrase an"
+        },
+        "it": {
+          "description": "il menu di modifica del calcolatore semplice offre l'editor del calcolatore semplice con la stessa frase"
+        },
+        "fr": {
+          "description": "le menu d'édition du calculateur simple propose l'éditeur du calculateur simple avec la même phrase"
+        },
+        "es": {
+          "description": "el menú de edición de la calculadora simple ofrece el editor de la calculadora simple con la misma frase"
+        },
+        "zh": {
+          "description": "简易计算器的编辑菜单提供使用同一短语的简易计算器编辑器"
+        },
+        "ar": {
+          "description": "تعرض قائمة التحرير في الحاسبة البسيطة محرر الحاسبة البسيطة بالعبارة نفسها"
         }
       }
     }

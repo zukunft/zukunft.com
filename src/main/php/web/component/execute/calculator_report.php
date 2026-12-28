@@ -152,6 +152,8 @@ class calculator_report
     // the html wrapper to read a part of a page as utf-8
     const string DOM_PREFIX = '<?xml encoding="UTF-8"><div>';
     const string DOM_SUFFIX = '</div>';
+    // the name of the pod in the footer of each page
+    public string $pod_name = POD_NAME;
 
     /**
      * @param word|triple|null $dbo the phrase of the page
@@ -245,7 +247,7 @@ class calculator_report
     {
         global $mtr;
         $lib = new library();
-        $pdf->set_footer(POD_NAME, $name . self::FOOTER_TIME_SEPARATOR . $time_txt,
+        $pdf->set_footer($this->pod_name, $name . self::FOOTER_TIME_SEPARATOR . $time_txt,
             fn(int $page, int $count): string => $lib->msg_var_text([[msg_id::CALCULATOR_DEFINITION_PAGE, [
                 msg_id::VAR_VALUE => (string)$page,
                 msg_id::VAR_VALUE_COUNT => (string)$count

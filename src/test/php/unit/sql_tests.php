@@ -46,29 +46,40 @@ include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_LOG . 'change_field.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_list.php';
+include_once paths::MODEL_USER . 'user_log.php';
+include_once paths::MODEL_VALUE . 'value.php';
+include_once paths::MODEL_VALUE . 'value_db.php';
+include_once paths::MODEL_VALUE . 'value_geo.php';
+include_once paths::MODEL_VALUE . 'value_text.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_VIEW . 'view_relation_list.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_list.php';
+include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'sys_log_levels.php';
+include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_components.php';
 include_once test_paths::CREATE . 'test_groups.php';
 include_once test_paths::CREATE . 'test_sources.php';
 include_once test_paths::CREATE . 'test_sql.php';
 include_once test_paths::CREATE . 'test_triples.php';
+include_once test_paths::CREATE . 'test_types.php';
 include_once test_paths::CREATE . 'test_views.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::MODEL_USER . 'user_db.php';
@@ -86,20 +97,29 @@ use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_log;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_db;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_geo;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_types;
 use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
@@ -108,6 +128,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_message;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
@@ -128,8 +149,10 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -905,6 +928,775 @@ class sql_tests
         $test_name = '... and an empty list none';
         $t->assert($test_name, new sql_par_list()->blocks(words::INSERT, def::FALLBACK_DB_BLOCK_INSERT), []);
 
+        $this->type_list_info_tests($t);
+        $this->type_list_extension_tests($t);
+        $this->par_field_list_add_tests($t);
+        $this->par_field_list_read_tests($t);
+    }
+
+    /**
+     * the sql type list tells the sql creator which statement it creates
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function type_list_info_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql type list');
+
+        // e.g. a new field of the change log is added without change log (see change_log::add_field)
+        $test_name = 'no_log';
+        $result = new sql_type_list([sql_type::NO_LOG])->no_log();
+        $t->assert_true($test_name, $result);
+
+        // negative: a logged change is not written without change log
+        $test_name = 'no_log of a logged change';
+        $result = new sql_type_list([sql_type::LOG])->no_log();
+        $t->assert_false($test_name, $result);
+
+        // the field list of a pure insert has no id field
+        $test_name = 'no_id_field';
+        $result = new sql_type_list([sql_type::NO_ID_FIELD])->no_id_field();
+        $t->assert_true($test_name, $result);
+
+        // negative: a normal insert keeps the id field
+        $test_name = 'no_id_field of an insert';
+        $result = new sql_type_list([sql_type::INSERT])->no_id_field();
+        $t->assert_false($test_name, $result);
+
+        // only the call of the sql function with its parameters is created
+        $test_name = 'is_call_only';
+        $result = new sql_type_list([sql_type::CALL_AND_PAR_ONLY])->is_call_only();
+        $t->assert_true($test_name, $result);
+
+        // negative: the creation of the sql function is more than the call
+        $test_name = 'is_call_only of a function';
+        $result = new sql_type_list([sql_type::FUNCTION])->is_call_only();
+        $t->assert_false($test_name, $result);
+
+        // the insert type creates an insert statement
+        $test_name = 'is_insert';
+        $result = new sql_type_list([sql_type::INSERT])->is_insert();
+        $t->assert_true($test_name, $result);
+
+        // negative: a statement that is only part of an insert function is no insert of its own
+        $test_name = 'is_insert of an insert part';
+        $result = new sql_type_list([sql_type::INSERT_PART])->is_insert();
+        $t->assert_false($test_name, $result);
+
+        // the part of an insert function implies that a new row id is added
+        $test_name = 'is_insert_part';
+        $result = new sql_type_list([sql_type::INSERT_PART])->is_insert_part();
+        $t->assert_true($test_name, $result);
+
+        // negative: an insert of its own is no part
+        $test_name = 'is_insert_part of an insert';
+        $result = new sql_type_list([sql_type::INSERT])->is_insert_part();
+        $t->assert_false($test_name, $result);
+
+        // the update type creates an update statement
+        $test_name = 'is_update';
+        $result = new sql_type_list([sql_type::UPDATE])->is_update();
+        $t->assert_true($test_name, $result);
+
+        // negative: a statement that is only part of an update function is no update of its own
+        $test_name = 'is_update of an update part';
+        $result = new sql_type_list([sql_type::UPDATE_PART])->is_update();
+        $t->assert_false($test_name, $result);
+
+        // the part of an update function implies that no new row id is added
+        $test_name = 'is_update_part';
+        $result = new sql_type_list([sql_type::UPDATE_PART])->is_update_part();
+        $t->assert_true($test_name, $result);
+
+        // negative: an update of its own is no part
+        $test_name = 'is_update_part of an update';
+        $result = new sql_type_list([sql_type::UPDATE])->is_update_part();
+        $t->assert_false($test_name, $result);
+
+        // the delete type creates a delete statement
+        $test_name = 'is_delete';
+        $result = new sql_type_list([sql_type::DELETE])->is_delete();
+        $t->assert_true($test_name, $result);
+
+        // negative: a statement that is only part of a delete function is no delete of its own
+        $test_name = 'is_delete of a delete part';
+        $result = new sql_type_list([sql_type::DELETE_PART])->is_delete();
+        $t->assert_false($test_name, $result);
+
+        // the part of a delete function implies that only the old fields are used
+        $test_name = 'is_delete_part';
+        $result = new sql_type_list([sql_type::DELETE_PART])->is_delete_part();
+        $t->assert_true($test_name, $result);
+
+        // negative: a delete of its own is no part
+        $test_name = 'is_delete_part of a delete';
+        $result = new sql_type_list([sql_type::DELETE])->is_delete_part();
+        $t->assert_false($test_name, $result);
+
+        // the change log of an excluded row logs only the name before the exclusion (see sandbox::sql_update_named_and_log)
+        $test_name = 'exclude_name_only';
+        $result = new sql_type_list([sql_type::EXCL_NAME_ONLY])->exclude_name_only();
+        $t->assert_true($test_name, $result);
+
+        // negative: the exclusion itself does not limit the log to the name
+        $test_name = 'exclude_name_only of an exclusion';
+        $result = new sql_type_list([sql_type::EXCLUDE])->exclude_name_only();
+        $t->assert_false($test_name, $result);
+
+        // a list without insert, update or delete creates a select e.g. of the user row
+        $test_name = 'is_select';
+        $result = new sql_type_list([sql_type::USER])->is_select();
+        $t->assert_true($test_name, $result);
+
+        // negative: the update of the user row is no select
+        $test_name = 'is_select of an update';
+        $result = new sql_type_list([sql_type::UPDATE, sql_type::USER])->is_select();
+        $t->assert_false($test_name, $result);
+
+        // a value with only a few phrases is in the prime table
+        $test_name = 'value_table_type';
+        $tbl_typ = new sql_type_list([sql_type::PRIME])->value_table_type();
+        $t->assert($test_name, $tbl_typ->value, sql_type::PRIME->value);
+
+        // a value with many phrases is in the big table
+        $test_name = 'value_table_type big';
+        $tbl_typ = new sql_type_list([sql_type::BIG])->value_table_type();
+        $t->assert($test_name, $tbl_typ->value, sql_type::BIG->value);
+
+        // negative: without a table type the table for the most values is used
+        $test_name = 'value_table_type without table type';
+        $tbl_typ = new sql_type_list()->value_table_type();
+        $t->assert($test_name, $tbl_typ->value, sql_type::MOST->value);
+
+        // the table of the user rows without selecting the rows of one user
+        $test_name = 'is_usr_tbl';
+        $result = new sql_type_list([sql_type::USER_TBL])->is_usr_tbl();
+        $t->assert_true($test_name, $result);
+
+        // the user rows of one user are in the user table too
+        $test_name = 'is_usr_tbl of the user rows';
+        $result = new sql_type_list([sql_type::USER])->is_usr_tbl();
+        $t->assert_true($test_name, $result);
+
+        // negative: a public and unprotected value is in the standard table
+        $test_name = 'is_usr_tbl of a standard value';
+        $result = new sql_type_list([sql_type::STANDARD])->is_usr_tbl();
+        $t->assert_false($test_name, $result);
+
+        // only the rows of the given user are selected
+        $test_name = 'is_usr_tbl_and_select';
+        $result = new sql_type_list([sql_type::USER])->is_usr_tbl_and_select();
+        $t->assert_true($test_name, $result);
+
+        // negative: the user table without selecting the rows of one user
+        $test_name = 'is_usr_tbl_and_select of the user table';
+        $result = new sql_type_list([sql_type::USER_TBL])->is_usr_tbl_and_select();
+        $t->assert_false($test_name, $result);
+
+        // the values that most users see instead of the user-specific ones
+        $test_name = 'is_norm';
+        $result = new sql_type_list([sql_type::NORM])->is_norm();
+        $t->assert_true($test_name, $result);
+
+        // negative: the user rows are not the norm
+        $test_name = 'is_norm of the user rows';
+        $result = new sql_type_list([sql_type::USER])->is_norm();
+        $t->assert_false($test_name, $result);
+
+        // e.g. all rows of a short list are loaded to the cache at once
+        $test_name = 'get_all';
+        $result = new sql_type_list([sql_type::COMPLETE])->get_all();
+        $t->assert_true($test_name, $result);
+
+        // negative: a normal load selects only the requested rows
+        $test_name = 'get_all of a normal load';
+        $result = new sql_type_list()->get_all();
+        $t->assert_false($test_name, $result);
+
+        // the statement is part of another prepared sql statement
+        $test_name = 'is_sub_tbl';
+        $result = new sql_type_list([sql_type::SUB])->is_sub_tbl();
+        $t->assert_true($test_name, $result);
+
+        // negative: a part of a with statement is no sub statement
+        $test_name = 'is_sub_tbl of a list';
+        $result = new sql_type_list([sql_type::LIST])->is_sub_tbl();
+        $t->assert_false($test_name, $result);
+
+        // the statement is part of a with statement
+        $test_name = 'is_list_tbl';
+        $result = new sql_type_list([sql_type::LIST])->is_list_tbl();
+        $t->assert_true($test_name, $result);
+
+        // negative: a sub statement is no part of a with statement
+        $test_name = 'is_list_tbl of a sub statement';
+        $result = new sql_type_list([sql_type::SUB])->is_list_tbl();
+        $t->assert_false($test_name, $result);
+
+        // the values of the insert are selected
+        $test_name = 'use_select_for_insert';
+        $result = new sql_type_list([sql_type::SELECT_FOR_INSERT])->use_select_for_insert();
+        $t->assert_true($test_name, $result);
+
+        // negative: a normal insert has the values as parameters
+        $test_name = 'use_select_for_insert of an insert';
+        $result = new sql_type_list([sql_type::INSERT])->use_select_for_insert();
+        $t->assert_false($test_name, $result);
+
+        // e.g. _user_id instead of $1 in the prepared statement
+        $test_name = 'use_named_par';
+        $result = new sql_type_list([sql_type::NAMED_PAR])->use_named_par();
+        $t->assert_true($test_name, $result);
+
+        // negative: the placeholders are numbered by default
+        $test_name = 'use_named_par by default';
+        $result = new sql_type_list()->use_named_par();
+        $t->assert_false($test_name, $result);
+
+        // the sql function writes also the change log entries
+        $test_name = 'incl_log';
+        $result = new sql_type_list([sql_type::LOG])->incl_log();
+        $t->assert_true($test_name, $result);
+
+        // negative: a change without log has no change log entries
+        $test_name = 'incl_log without log';
+        $result = new sql_type_list([sql_type::NO_LOG])->incl_log();
+        $t->assert_false($test_name, $result);
+
+        // a sql function combines a list of sql statements
+        $test_name = 'create_function';
+        $result = new sql_type_list([sql_type::FUNCTION])->create_function();
+        $t->assert_true($test_name, $result);
+
+        // negative: a single insert needs no sql function
+        $test_name = 'create_function of an insert';
+        $result = new sql_type_list([sql_type::INSERT])->create_function();
+        $t->assert_false($test_name, $result);
+
+        // the row is excluded instead of deleted
+        $test_name = 'exclude_sql';
+        $result = new sql_type_list([sql_type::EXCLUDE])->exclude_sql();
+        $t->assert_true($test_name, $result);
+
+        // negative: a delete removes the row
+        $test_name = 'exclude_sql of a delete';
+        $result = new sql_type_list([sql_type::DELETE])->exclude_sql();
+        $t->assert_false($test_name, $result);
+
+        // e.g. a type has a smallint as the prime key
+        $test_name = 'has_key_int_small';
+        $result = new sql_type_list([sql_type::KEY_SMALL_INT])->has_key_int_small();
+        $t->assert_true($test_name, $result);
+
+        // negative: the prime key is a bigint by default
+        $test_name = 'has_key_int_small by default';
+        $result = new sql_type_list()->has_key_int_small();
+        $t->assert_false($test_name, $result);
+
+        // e.g. the delete of a user separates the requesting user from the deleted one
+        $test_name = 'has_requesting_user';
+        $result = new sql_type_list([sql_type::REQUESTING_USER])->has_requesting_user();
+        $t->assert_true($test_name, $result);
+
+        // negative: the user of the user rows is not the requesting user
+        $test_name = 'has_requesting_user of the user rows';
+        $result = new sql_type_list([sql_type::USER])->has_requesting_user();
+        $t->assert_false($test_name, $result);
+
+        // the standard sandbox fields e.g. share and protection are added
+        $test_name = 'use_sandbox_fields';
+        $result = new sql_type_list([sql_type::SANDBOX])->use_sandbox_fields();
+        $t->assert_true($test_name, $result);
+
+        // negative: without the type the sandbox fields are not added
+        $test_name = 'use_sandbox_fields by default';
+        $result = new sql_type_list()->use_sandbox_fields();
+        $t->assert_false($test_name, $result);
+
+        // the statement does not return the id of the created row
+        $test_name = 'no_id_return';
+        $result = new sql_type_list([sql_type::NO_ID_RETURN])->no_id_return();
+        $t->assert_true($test_name, $result);
+
+        // negative: a field list without the id field still returns the created id
+        $test_name = 'no_id_return without id field';
+        $result = new sql_type_list([sql_type::NO_ID_FIELD])->no_id_return();
+        $t->assert_false($test_name, $result);
+
+        // e.g. the delete of a user row changes the database
+        $test_name = 'is_cur_not_l';
+        $result = new sql_type_list([sql_type::DELETE, sql_type::USER])->is_cur_not_l();
+        $t->assert_true($test_name, $result);
+
+        // negative: the select of the norm row changes nothing
+        $test_name = 'is_cur_not_l of a select';
+        $result = new sql_type_list([sql_type::USER, sql_type::NORM])->is_cur_not_l();
+        $t->assert_false($test_name, $result);
+    }
+
+    /**
+     * the parts of the query name and the value fields that a sql type list selects
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function type_list_extension_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql type list extension');
+
+        // the table name extension starts with the value type and has no user indication
+        $test_name = 'ext_ex_user';
+        $ext = new sql_type_list([sql_type::PRIME, sql_type::USER])->ext_ex_user();
+        $t->assert($test_name, $ext, '_prime');
+
+        // negative: the user rows alone have no extension
+        $test_name = 'ext_ex_user of the user rows';
+        $ext = new sql_type_list([sql_type::USER])->ext_ex_user();
+        $t->assert($test_name, $ext, '');
+
+        // the query name keeps the table type but not the insert and the log
+        $test_name = 'ext_query';
+        $ext = new sql_type_list([sql_type::INSERT, sql_type::PRIME, sql_type::LOG])->ext_query();
+        $t->assert($test_name, $ext, '_prime');
+
+        // negative: the update of a user row with log adds nothing to the query name
+        $test_name = 'ext_query of a logged user update';
+        $ext = new sql_type_list([sql_type::UPDATE, sql_type::USER, sql_type::LOG])->ext_query();
+        $t->assert($test_name, $ext, '');
+
+        // the select keeps the table type but not the user indication
+        $test_name = 'ext_select';
+        $ext = new sql_type_list([sql_type::PRIME, sql_type::USER])->ext_select();
+        $t->assert($test_name, $ext, '_prime');
+
+        // negative: a changed reference and the norm row have no table name extension
+        $test_name = 'ext_select of a reference and the norm';
+        $ext = new sql_type_list([sql_type::REF, sql_type::NORM])->ext_select();
+        $t->assert($test_name, $ext, '');
+
+        // the norm row has its own table name extension
+        $test_name = 'ext_norm';
+        $ext = new sql_type_list([sql_type::NORM, sql_type::USER])->ext_norm();
+        $t->assert($test_name, $ext, '_norm');
+
+        // negative: the user rows are not the norm
+        $test_name = 'ext_norm of the user rows';
+        $ext = new sql_type_list([sql_type::USER])->ext_norm();
+        $t->assert($test_name, $ext, '');
+
+        // the query name of a logged update ends with the type and the log
+        $test_name = 'ext_type';
+        $ext = new sql_type_list([sql_type::UPDATE, sql_type::LOG, sql_type::USER])->ext_type();
+        $t->assert($test_name, $ext, '_update_log');
+
+        // an excluding delete has its own query name
+        $test_name = 'ext_type of an exclusion';
+        $ext = new sql_type_list([sql_type::DELETE, sql_type::EXCLUDE])->ext_type();
+        $t->assert($test_name, $ext, '_delete_excluded');
+
+        // negative: a select has no type extension
+        $test_name = 'ext_type of a select';
+        $ext = new sql_type_list([sql_type::USER])->ext_type();
+        $t->assert($test_name, $ext, '');
+
+        // e.g. word_by_name for the load of a word
+        $test_name = 'ext_by';
+        $ext = new sql_type_list()->ext_by();
+        $t->assert($test_name, $ext, '_by_');
+
+        // the load of all rows has no selection to name
+        $test_name = 'ext_by of all rows';
+        $ext = new sql_type_list([sql_type::COMPLETE])->ext_by();
+        $t->assert($test_name, $ext, '_');
+
+        // negative: an insert selects nothing
+        $test_name = 'ext_by of an insert';
+        $ext = new sql_type_list([sql_type::INSERT])->ext_by();
+        $t->assert($test_name, $ext, '');
+
+        // the value object matches the table of the value type
+        $test_name = 'value_object';
+        $val = new sql_type_list([sql_type::TEXT])->value_object($t->usr1);
+        $t->assert($test_name, $val::class, value_text::class);
+
+        // a geo point has its own value object
+        $test_name = 'value_object of a geo point';
+        $val = new sql_type_list([sql_type::GEO])->value_object($t->usr1);
+        $t->assert($test_name, $val::class, value_geo::class);
+
+        // negative: without value type the value is a number
+        $test_name = 'value_object without value type';
+        $val = new sql_type_list()->value_object($t->usr1);
+        $t->assert($test_name, $val::class, value::class);
+
+        // the user fields of a text value have no number
+        $test_name = 'num_user_fields';
+        $fld_names = new sql_type_list([sql_type::TEXT])->num_user_fields();
+        $t->assert($test_name, $fld_names, value_db::FLD_NAMES_NUM_USR_TEXT);
+
+        // negative: without value type the user fields include the number
+        $test_name = 'num_user_fields without value type';
+        $fld_names = new sql_type_list()->num_user_fields();
+        $t->assert($test_name, $fld_names, value_db::FLD_NAMES_NUM_USR);
+
+        // a text value has its text as user field
+        $test_name = 'txt_user_fields';
+        $fld_names = new sql_type_list([sql_type::TEXT])->txt_user_fields();
+        $t->assert($test_name, $fld_names, value_db::FLD_NAMES_USR_TEXT);
+
+        // negative: a geo point has no text field
+        $test_name = 'txt_user_fields of a geo point';
+        $fld_names = new sql_type_list([sql_type::GEO])->txt_user_fields();
+        $t->assert($test_name, $fld_names, []);
+
+        // a geo value has its point as user field
+        $test_name = 'geo_user_fields';
+        $fld_names = new sql_type_list([sql_type::GEO])->geo_user_fields();
+        $t->assert($test_name, $fld_names, value_db::FLD_NAMES_USR_GEO);
+
+        // negative: a text has no geo point field
+        $test_name = 'geo_user_fields of a text';
+        $fld_names = new sql_type_list([sql_type::TEXT])->geo_user_fields();
+        $t->assert($test_name, $fld_names, []);
+    }
+
+    /**
+     * the fields that an object adds to the parameter list of its sql statement
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function par_field_list_add_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql par field list');
+        $typ_lst = new test_types($t)->sys_log_status_list();
+        $msk = new test_views($t)->view();
+        $wrd = new test_words($t)->word();
+        $wrd_db = new test_words($t)->word();
+        $wrd_pi = new test_words($t)->word_pi();
+        $wrd_fill = new test_words($t)->word_filled();
+        // the status of a system log entry with its id and its name as the update of the entry adds it
+        $fvt_lst = new sql_par_field_list();
+        $fvt_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, sys_log_statuum::OPEN_ID, null, $typ_lst);
+        $fld = $fvt_lst->lst[0];
+        $fld_lst = new sql_par_field_list();
+        $fld_lst->add_field(word_fields::FLD_NAME, word_names::MATH, sql_par_type::TEXT);
+        $fld_lst->add_field(word_fields::FLD_ID, word_names::MATH_ID, sql_par_type::INT);
+
+        // a type field is split into the name for the change log and the id for the database
+        $test_name = 'add_with_split';
+        $fvt_split_list = new sql_par_field_list();
+        $fvt_split_list->add_with_split($fld);
+        $names = $fvt_split_list->names();
+        $t->assert($test_name, $names, [sys_log_status::FLD_NAME, sys_log_status::FLD_ID]);
+
+        // negative: a type that is neither set now nor has been set before adds nothing
+        $test_name = 'add_with_split of an unset type';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, null, null, $typ_lst);
+        $fld_unset = $par_fld_lst->lst[0];
+        $fvt_split_list = new sql_par_field_list();
+        $fvt_split_list->add_with_split($fld_unset);
+        $result = $fvt_split_list->is_empty();
+        $t->assert_true($test_name, $result);
+
+        // the id part of a type field is the id that the database row links to
+        $test_name = 'add_id_part';
+        $fvt_insert_list = new sql_par_field_list();
+        $fvt_insert_list->add_id_part($fld);
+        $sta_id = $fvt_insert_list->get_value(sys_log_status::FLD_ID);
+        $t->assert_same($test_name, $sta_id, sys_log_statuum::OPEN_ID);
+
+        // negative: a missing link adds no field
+        $test_name = 'add_id_part of null';
+        $fvt_insert_list = new sql_par_field_list();
+        $fvt_insert_list->add_id_part(null);
+        $result = $fvt_insert_list->is_empty();
+        $t->assert_true($test_name, $result);
+
+        // the name part of a type field is the name that the change log shows
+        $test_name = 'add_name_part';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_name_part($fld);
+        $sta_name = $par_fld_lst->get_value(sys_log_status::FLD_NAME);
+        $t->assert($test_name, $sta_name, sys_log_statuum::OPEN_NAME);
+
+        // negative: the name part does not write the id field
+        $test_name = 'add_name_part without the id';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_name_part($fld);
+        $result = $par_fld_lst->has_name(sys_log_status::FLD_ID);
+        $t->assert_false($test_name, $result);
+
+        // the fields of another list are added
+        $test_name = 'add_list';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_list($fld_lst);
+        $names = $par_fld_lst->names();
+        $t->assert($test_name, $names, [word_fields::FLD_NAME, word_fields::FLD_ID]);
+
+        // negative: a field that is already in the list is not replaced
+        $test_name = 'add_list of a field already in the list';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_field(word_fields::FLD_NAME, word_names::PI, sql_par_type::TEXT);
+        $par_fld_lst->add_list($fld_lst);
+        $wrd_name = $par_fld_lst->get_value(word_fields::FLD_NAME);
+        $t->assert($test_name, $wrd_name, word_names::PI);
+
+        // the requests of two sessions written at the same time are added to the database value
+        $test_name = 'add_increment';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_increment(user_log::FLD_REQUESTS, 1, sql_field_type::INT);
+        $fld_req = $par_fld_lst->lst[0];
+        $t->assert_true($test_name, $fld_req->increment);
+
+        // negative: a field that is already in the list still replaces the database value
+        $test_name = 'add_increment of a field already in the list';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_field(user_log::FLD_REQUESTS, 1, sql_field_type::INT);
+        $par_fld_lst->add_increment(user_log::FLD_REQUESTS, 1, sql_field_type::INT);
+        $fld_req = $par_fld_lst->lst[0];
+        $t->assert_false($test_name, $fld_req->increment);
+
+        // the link to a view is logged with the name of the view
+        $test_name = 'add_link_field';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_link_field(fields::FLD_VIEW, view_fields::FLD_NAME, $msk, null);
+        $msk_name = $par_fld_lst->get_value(fields::FLD_VIEW);
+        $t->assert($test_name, $msk_name, views::START_NAME);
+
+        // negative: a removed link has no new view name
+        $test_name = 'add_link_field of a removed view';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_link_field(fields::FLD_VIEW, view_fields::FLD_NAME, null, $msk);
+        $msk_name = $par_fld_lst->get_value(fields::FLD_VIEW);
+        $t->assert_null($test_name, $msk_name);
+
+        // the status of a system log entry is logged with the name of the status
+        $test_name = 'add_type_field';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, sys_log_statuum::OPEN_ID, null, $typ_lst);
+        $sta_name = $par_fld_lst->get_value(sys_log_status::FLD_ID);
+        $t->assert($test_name, $sta_name, sys_log_statuum::OPEN_NAME);
+
+        // negative: a removed status has no new name
+        $test_name = 'add_type_field of a removed status';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, null, sys_log_statuum::OPEN_ID, $typ_lst);
+        $sta_name = $par_fld_lst->get_value(sys_log_status::FLD_ID);
+        $t->assert_null($test_name, $sta_name);
+
+        // the update of a word selects the row by the id and the user
+        $test_name = 'add_id_and_user';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_id_and_user($wrd);
+        $names = $par_fld_lst->names();
+        $t->assert($test_name, $names, [word_fields::FLD_ID, user_db::FLD_ID]);
+
+        // negative: a second call adds neither the id nor the user again
+        $test_name = 'add_id_and_user twice';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_id_and_user($wrd);
+        $par_fld_lst->add_id_and_user($wrd);
+        $names = $par_fld_lst->names();
+        $t->assert($test_name, $names, [word_fields::FLD_ID, user_db::FLD_ID]);
+
+        // a renamed word writes the new name (without the field of the change log, which the save adds)
+        $test_name = 'add_name_and_description';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_name_and_description($wrd_pi, $wrd_db, false, change_tables::WORD_ID);
+        $wrd_name = $par_fld_lst->get_value(word_fields::FLD_NAME);
+        $t->assert($test_name, $wrd_name, word_names::PI);
+
+        // negative: an unchanged word writes neither the name nor the description
+        $test_name = 'add_name_and_description of an unchanged word';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_name_and_description($wrd, $wrd_db, false, change_tables::WORD_ID);
+        $result = $par_fld_lst->is_empty();
+        $t->assert_true($test_name, $result);
+
+        // a plural that the database row does not have yet is written
+        $test_name = 'add_plural';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_plural($wrd_fill, $wrd_db, false, change_tables::WORD_ID);
+        $plural = $par_fld_lst->get_value(word_fields::FLD_PLURAL);
+        $t->assert($test_name, $plural, word_names::MATH_PLURAL);
+
+        // negative: an unchanged plural is not written
+        $test_name = 'add_plural of an unchanged word';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_plural($wrd, $wrd_db, false, change_tables::WORD_ID);
+        $result = $par_fld_lst->is_empty();
+        $t->assert_true($test_name, $result);
+    }
+
+    /**
+     * the parts of the parameter list that the sql creator reads e.g. for the call of a sql function
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function par_field_list_read_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql par field list read');
+        $sc = new sql_creator();
+        $sc_my = new sql_creator(sql_db::MYSQL);
+        $typ_lst = new test_types($t)->sys_log_status_list();
+        $msk = new test_views($t)->view();
+        // the status of a system log entry that is set for the first time
+        $fvt_lst = new sql_par_field_list();
+        $fvt_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, sys_log_statuum::OPEN_ID, null, $typ_lst);
+        $fld_lst = new sql_par_field_list();
+        $fld_lst->add_field(word_fields::FLD_NAME, word_names::MATH, sql_par_type::TEXT);
+        $fld_lst->add_field(word_fields::FLD_ID, word_names::MATH_ID, sql_par_type::INT);
+
+        // e.g. only the fields that are neither logged nor part of the key are written to the user row
+        $test_name = 'get_intersect';
+        $par_fld_lst = $fld_lst->get_intersect([word_fields::FLD_NAME]);
+        $names = $par_fld_lst->names();
+        $t->assert($test_name, $names, [word_fields::FLD_NAME]);
+
+        // negative: a name that is not in the list selects nothing
+        $test_name = 'get_intersect without match';
+        $par_fld_lst = $fld_lst->get_intersect([fields::FLD_DESCRIPTION]);
+        $result = $par_fld_lst->is_empty();
+        $t->assert_true($test_name, $result);
+
+        // the change log of a removed status shows the name of the status before
+        $test_name = 'get_old';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, null, sys_log_statuum::OPEN_ID, $typ_lst);
+        $sta_name = $par_fld_lst->get_old(sys_log_status::FLD_ID);
+        $t->assert($test_name, $sta_name, sys_log_statuum::OPEN_NAME);
+
+        // negative: a status that is set for the first time has no name before
+        $test_name = 'get_old of a new status';
+        $sta_name = $fvt_lst->get_old(sys_log_status::FLD_ID);
+        $t->assert_null($test_name, $sta_name);
+
+        // negative: a field that is not in the list has no old value, even if another field has one
+        $test_name = 'get_old of a field that is not in the list';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, null, sys_log_statuum::OPEN_ID, $typ_lst);
+        $sta_name = $par_fld_lst->get_old(word_fields::FLD_NAME);
+        $t->assert_null($test_name, $sta_name);
+
+        // the change log of a removed status keeps the id of the status before
+        $test_name = 'get_old_id';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_type_field(sys_log_status::FLD_ID, sys_log_status::FLD_NAME, null, sys_log_statuum::OPEN_ID, $typ_lst);
+        $sta_id = $par_fld_lst->get_old_id(sys_log_status::FLD_ID);
+        $t->assert_same($test_name, $sta_id, sys_log_statuum::OPEN_ID);
+
+        // negative: a status that is set for the first time has no id before
+        $test_name = 'get_old_id of a new status';
+        $sta_id = $fvt_lst->get_old_id(sys_log_status::FLD_ID);
+        $t->assert_null($test_name, $sta_id);
+
+        // the change log names the status field as the user sees it
+        $test_name = 'get_par_name';
+        $par_name = $fvt_lst->get_par_name(sys_log_status::FLD_ID);
+        $t->assert($test_name, $par_name, sys_log_status::FLD_NAME);
+
+        // negative: a field without link has no name of its own for the change log
+        $test_name = 'get_par_name without link';
+        $par_name = $fld_lst->get_par_name(word_fields::FLD_NAME);
+        $t->assert($test_name, $par_name, '');
+
+        // the type of the field selects the type of the sql parameter
+        $test_name = 'get_type';
+        $par_typ = $fld_lst->get_type(word_fields::FLD_NAME);
+        $t->assert($test_name, $par_typ->value, sql_par_type::TEXT->value);
+
+        // negative: the id of the word is no text
+        $test_name = 'get_type of an id';
+        $par_typ = $fld_lst->get_type(word_fields::FLD_ID);
+        $t->assert($test_name, $par_typ->value, sql_par_type::INT->value);
+
+        // a type is linked by a small int id
+        $test_name = 'get_type_id';
+        $par_typ = $fvt_lst->get_type_id(sys_log_status::FLD_ID);
+        $t->assert($test_name, $par_typ->value, sql_par_type::INT_SMALL->value);
+
+        // negative: a view is linked by a normal int id
+        $test_name = 'get_type_id of a view link';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_link_field(fields::FLD_VIEW, view_fields::FLD_NAME, $msk, null);
+        $par_typ = $par_fld_lst->get_type_id(fields::FLD_VIEW);
+        $t->assert($test_name, $par_typ->value, sql_par_type::INT->value);
+
+        // negative: a field without link has no type of an id
+        $test_name = 'get_type_id of a field without link';
+        $par_typ = $fld_lst->get_type_id(word_fields::FLD_NAME);
+        $t->assert_null($test_name, $par_typ);
+
+        // the user and the last update alone need no update of the database row
+        $test_name = 'is_empty_except_id_and_internal_fields';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_field(user_db::FLD_ID, $t->usr1->id(), sql_par_type::INT);
+        $par_fld_lst->add_field(fields::FLD_LAST_UPDATE, sql::NOW, sql_par_type::TIME);
+        $result = $par_fld_lst->is_empty_except_id_and_internal_fields();
+        $t->assert_true($test_name, $result);
+
+        // negative: a changed name needs an update
+        $test_name = 'is_empty_except_id_and_internal_fields of a name';
+        $par_fld_lst = new sql_par_field_list();
+        $par_fld_lst->add_field(user_db::FLD_ID, $t->usr1->id(), sql_par_type::INT);
+        $par_fld_lst->add_field(word_fields::FLD_NAME, word_names::MATH, sql_par_type::TEXT);
+        $result = $par_fld_lst->is_empty_except_id_and_internal_fields();
+        $t->assert_false($test_name, $result);
+
+        // the sample call of a sql function for testing quotes the text and casts each value for postgres
+        $test_name = 'par_sql';
+        $expected = "'" . word_names::MATH . "'::text, " . word_names::MATH_ID . '::bigint';
+        $par_sql = $fld_lst->par_sql($sc);
+        $t->assert($test_name, $par_sql, $expected);
+
+        // negative: mysql has no type cast
+        $test_name = 'par_sql of mysql';
+        $expected = "'" . word_names::MATH . "', " . word_names::MATH_ID;
+        $par_sql = $fld_lst->par_sql($sc_my);
+        $t->assert($test_name, $par_sql, $expected);
+
+        // the types of the parameters of the prepared postgres call of a sql function
+        $test_name = 'par_types';
+        $par_types = $fld_lst->par_types($sc);
+        $t->assert($test_name, $par_types, 'text, bigint');
+
+        // negative: a call without parameter has no type
+        $test_name = 'par_types without parameter';
+        $par_types = new sql_par_field_list()->par_types($sc);
+        $t->assert($test_name, $par_types, '');
+
+        // postgres numbers the placeholders of the prepared call
+        $test_name = 'par_vars';
+        $par_vars = $fld_lst->par_vars($sc);
+        $t->assert($test_name, $par_vars, '$1, $2');
+
+        // negative: mysql uses a question mark for each parameter
+        $test_name = 'par_vars of mysql';
+        $par_vars = $fld_lst->par_vars($sc_my);
+        $t->assert($test_name, $par_vars, '?, ?');
+
+        // the parameters of a sql function are named by the field with an underscore
+        $test_name = 'sql_par_names';
+        $expected = '_' . word_fields::FLD_NAME . ' text, _' . word_fields::FLD_ID . ' bigint';
+        $par_names = $fld_lst->sql_par_names($sc);
+        $t->assert($test_name, $par_names, $expected);
+
+        // negative: a sql function without parameter has no parameter names
+        $test_name = 'sql_par_names without parameter';
+        $par_names = new sql_par_field_list()->sql_par_names($sc);
+        $t->assert($test_name, $par_names, '');
+
+        // the parameter fields are used as the fields of the sql statement
+        $test_name = 'sql_field_list';
+        $sql_fld_lst = $fld_lst->sql_field_list();
+        $names = $sql_fld_lst->names();
+        $t->assert($test_name, $names, [word_fields::FLD_NAME, word_fields::FLD_ID]);
+
+        // negative: an empty parameter list has no fields
+        $test_name = 'sql_field_list without parameter';
+        $sql_fld_lst = new sql_par_field_list()->sql_field_list();
+        $names = $sql_fld_lst->names();
+        $t->assert($test_name, $names, []);
     }
 
     /**

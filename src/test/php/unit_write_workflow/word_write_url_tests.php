@@ -116,9 +116,9 @@ class word_write_url_tests extends word_url_tests
         // effect - the changing user (usr2) gets the change as an overlay, the owner (usr1) does not
         $this->change_word_by_other_user($t);
 
-        // the same change wrapped in real logins: the first save of a user flips uses_sandbox, which
-        // once nulled the stored password hash (a user rebuilt from the api json carried no hash),
-        // so the re-login after the change is the regression check for that data loss
+        // the same change with the session of a login: the first save of a user flips uses_sandbox, which
+        // must keep the stored password hash (a user rebuilt from the api json carries no hash),
+        // so the check of the hash after the change is the regression check for that data loss
         $this->change_word_by_other_user_with_login($t);
 
         // a rename by a user that does not own the word: the view shown after the rename must
@@ -131,7 +131,7 @@ class word_write_url_tests extends word_url_tests
         $this->change_word_all_sandbox_fields_write($t);
 
         // usr1 creates the filled test word, the word page is shown without a login and again
-        // after a real login of usr2: the snapshots show the page before and after the login
+        // with the session of usr2: the snapshots show the page before and after the login
         // and reproduce a page that is (almost) empty after a login
         $this->word_login_workflow(workflows::WF_WORD_LOGIN_NBR, $t);
 
@@ -355,12 +355,11 @@ class word_write_url_tests extends word_url_tests
     }
 
     /**
-     * the change_word_by_other_user scenario wrapped in real logins and logouts: usr2 logs in with the
-     * fixed test password, changes the word owned by usr1 (which flips and persists the usr2
-     * uses_sandbox flag), and must still be able to log in again afterwards - the re-login is the
-     * regression check that the sandbox flag save never touches the stored password hash (a user
-     * rebuilt from the api json carried no hash and the save once nulled it, see user::db_fields_changed);
-     * after the re-login usr2 sees the changed description, and the owner login still sees the original
+     * the change_word_by_other_user scenario with the sessions of a login (see login_as): usr2 changes the
+     * word owned by usr1 (which flips and persists the usr2 uses_sandbox flag), and the fixed test
+     * password must still be valid afterwards, which is the regression check that the sandbox flag
+     * save never touches the stored password hash (see user::db_fields_changed);
+     * in a new session usr2 sees the changed description, and the owner still sees the original
      *
      * @param test_cleanup $t the test environment
      */
@@ -484,12 +483,12 @@ class word_write_url_tests extends word_url_tests
         $test_name = 'the base word is created for the owner';
         $t->assert_msg($test_name, $owner_msg);
 
-        // a wrong password is rejected and reported before any change
-        $test_name = 'a wrong password is rejected';
+        // a system user never logs in by the login view, so login_as sets only the session
+        $test_name = 'the right password of a system user is rejected';
         $fail_usr = new user();
         $fail_msg = new user_message();
         $failed_login = $fail_usr->login(
-            users::SYSTEM_TEST_PARTNER_NAME, users::TEST_USER_PASSWORD . ' wrong', $fail_msg);
+            users::SYSTEM_TEST_PARTNER_NAME, users::TEST_USER_PASSWORD, $fail_msg);
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_false($test_name, $failed_login);
@@ -556,7 +555,7 @@ class word_write_url_tests extends word_url_tests
 
     /**
      * the word_login workflow: usr1 creates and owns the all-fields-filled test word, then the
-     * word page is shown without a login, and after a real login of usr2 (like in the browser)
+     * word page is shown without a login, and with the session of usr2 (see login_as)
      * the same page is shown again, so the snapshot files show the page and the url before and
      * after the login (e.g. the dark blue person icon) and a page that is (almost) empty after
      * a login is reproduced and kept visible in the snapshot
@@ -592,8 +591,7 @@ class word_write_url_tests extends word_url_tests
         $t->assert_text_contains($test_name, $html, word_names::TEST_ADD);
         $this->msg->usr = $usr_keep;
 
-        // login: log in usr2 for real like the browser, which also sets the session logged flag
-        $this->ensure_test_password($t, users::SYSTEM_TEST_PARTNER_NAME);
+        // login: set the session of usr2 including the session logged flag
         $this->login_as($t, 'user 2 can log in to view the word page', users::SYSTEM_TEST_PARTNER_NAME);
         $this->step_path .= workflows::NAME_SEP . workflows::STEP_LOGIN;
 
@@ -711,8 +709,8 @@ class word_write_url_tests extends word_url_tests
     }
 
     /**
-     * log in the given user with the fixed test password via the login action of the login form, like
-     * the browser, so the session vars are set by frontend::start_user_session, and report the result
+     * set the session of the given system test user like frontend::start_user_session, because a system user never logs
+     * in by the login view (see user::can_login); login_write_url_tests checks the login of a normal user
      *
      * @param test_cleanup $t the test environment
      * @param string $test_name the name of the login check shown in the test log
@@ -721,21 +719,13 @@ class word_write_url_tests extends word_url_tests
      */
     private function login_as(test_cleanup $t, string $test_name, string $usr_name): user_ui
     {
-        $login_url = [
-            url_var::MASK => views::LOGIN_ID,
-            url_var::USERNAME => $usr_name,
-            url_var::USER_PASSWORD => users::TEST_USER_PASSWORD,
-        ];
-        $login_msg = new user_message_ui();
-        $this->ui->url_to_action($login_url, $login_msg, $this->ui->dto, true);
-        // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
-        $t->reset_section_timer();
-        // assert via the login message so a failed login shows the reason, not just a false
-        $t->assert_msg($test_name, $login_msg);
-        $usr_ui = $login_msg->usr;
+        $db_usr = new user();
+        $db_usr->load_by_name($usr_name, new user_message());
+        $_SESSION[url_var::SESSION_USER_ID] = $db_usr->id();
+        $_SESSION[url_var::USERNAME_HUMAN] = $usr_name;
+        $_SESSION[url_var::SESSION_LOGGED] = true;
+        $usr_ui = new user_ui($db_usr->api_json());
         $t->assert($test_name . ' as the requesting user', $usr_ui->name(), $usr_name);
-        $session_usr_id = $_SESSION[url_var::SESSION_USER_ID] ?? 0;
-        $t->assert($test_name . ' for the next requests', $session_usr_id, $usr_ui->id());
         return $usr_ui;
     }
 

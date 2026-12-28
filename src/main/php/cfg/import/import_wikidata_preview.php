@@ -130,14 +130,21 @@ class import_wikidata_preview
     {
         $result = [];
         $phr = new phrase($this->usr);
-        $phr->load_by_id($phr_id, $msg);
-        $ref_lst = new ref_list($this->usr);
-        $ref_lst->load_by_phr_id($phr_id, $msg);
-        $key = $ref_lst->get_by_type_code_id(ref_types::WIKIDATA)?->get_external_key() ?? '';
-        if ($key == '') {
-            $msg->add(msg_id::WIKIDATA_REF_MISSING, [msg_id::VAR_NAME => $phr->name()]);
+        if ($phr->load_by_id($phr_id, $msg) == 0 or !$phr->is_readable_by($this->usr)) {
+            $msg->add(msg_id::OBJECT_NOT_FOUND, [
+                msg_id::VAR_CLASS_NAME => phrase::class,
+                msg_id::VAR_ID => (string)$phr_id
+            ]);
         } else {
-            $result = $this->preview_of_key($key, $phr->name() ?? $key, $msg);
+            $ref_lst = new ref_list($this->usr);
+            $ref_lst->load_by_phr_id($phr_id, $msg);
+            $ref_lst->filter_readable_by($this->usr);
+            $key = $ref_lst->get_by_type_code_id(ref_types::WIKIDATA)?->get_external_key() ?? '';
+            if ($key == '') {
+                $msg->add(msg_id::WIKIDATA_REF_MISSING, [msg_id::VAR_NAME => $phr->name()]);
+            } else {
+                $result = $this->preview_of_key($key, $phr->name() ?? $key, $msg);
+            }
         }
         return $result;
     }
@@ -232,7 +239,7 @@ class import_wikidata_preview
         $ref_lst->load_by_type_and_keys($sys->typ_lst->ref_typ->id($type_code_id), $keys, $msg);
         foreach ($ref_lst->lst() as $ref) {
             $phr = new phrase($this->usr);
-            if ($phr->load_by_id($ref->phrase_id(), $msg) != 0) {
+            if ($phr->load_by_id($ref->phrase_id(), $msg) != 0 and $phr->is_readable_by($this->usr)) {
                 $result[$ref->get_external_key()][] = $phr;
             }
         }

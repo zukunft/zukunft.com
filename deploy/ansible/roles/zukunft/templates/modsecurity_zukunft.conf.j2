@@ -25,7 +25,8 @@ SecAction "id:1000,phase:1,pass,nolog,setvar:'tx.allowed_methods=GET HEAD POST O
 # no check of the api calls of the own frontend, which are the ones of server_guard::from_own_pod
 SecRule REMOTE_ADDR "@ipMatch 127.0.0.1,::1" "id:1001,phase:1,pass,nolog,chain"
     SecRule &REQUEST_HEADERS:X-Forwarded-For "@eq 0" "chain"
-        SecRule &REQUEST_HEADERS:X-Real-IP "@eq 0" "ctl:ruleEngine=Off"
+        SecRule &REQUEST_HEADERS:X-Real-IP "@eq 0" "chain"
+            SecRule &REQUEST_HEADERS:Forwarded "@eq 0" "ctl:ruleEngine=Off"
 
 # a password can have any sign and must never be written to the log
 SecAction "id:1002,phase:1,pass,nolog,\

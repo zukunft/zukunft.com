@@ -563,7 +563,7 @@ class result extends sandbox_value
                 if ($this->frm->name() == '' and !$typ_lst->test_mode()) {
                     $this->frm->load_by_id($this->formula_id(), $msg);
                 }
-                if ($this->frm->name() != '') {
+                if ($this->frm->name() != '' and $this->frm->is_readable_by($usr)) {
                     // with the terms of the latex, which the page shows with a link per term
                     $vars[json_fields::FORMULA] = array_merge(
                         $this->frm->api_json_array([], $msg, $usr),

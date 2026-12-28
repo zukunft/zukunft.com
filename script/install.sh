@@ -57,8 +57,12 @@ ENV_COPY=""
 # the .env of this install and its folder that only root can read
 ENV_FILE=""
 ENV_DIR=""
+# the copy of the json files of 0.0.2 for the web user
+IMPORT_DIR=""
 # the answers and the created passwords for the last message (set_env.sh)
 SELECTED_SETTINGS=""
+# the mail settings that still have the placeholder of .env.example
+OPEN_MAILS=""
 # what script/uninstall.sh may remove; the ansible role writes the same files (tasks/remember_*.yml)
 STATE_DIR="/var/lib/zukunft"
 PACKAGES_FILE="$STATE_DIR/installed_packages"
@@ -113,6 +117,7 @@ main() {
         installZukunft
         configureServerAdmin
         testZukunft
+        testDatabase
         loadZukunft
         installBackendJobScheduler
         testInstallation
@@ -147,12 +152,14 @@ rootCheck() {
 }
 
 displayIntro() {
-    clear > "$(tty)"
+    if [[ -t 1 ]]; then
+        clear > "$(tty)"
+    fi
 
     # Initial prompt
     echo -e "${GREEN}ZUKUNFT INSTALLER${NC}"
     printf "\n"
-    echo "This script will install a debian based LAPP stack and a zukunft.com pod"
+    echo "This script will install a debian based LAPP / LAMP stack and a zukunft.com pod"
     printf "\n"
     echo "If a pod is installed already, it asks whether to upgrade or to reinstall it"
     printf "\n\n"
@@ -170,7 +177,11 @@ countErrors() {
 startLog() {
     install -d -m 0755 "$(dirname "$LOG_FILE")"
     # the mode also for the log of an earlier install, which is continued
-    if ! touch "$LOG_FILE" || ! chmod 0600 "$LOG_FILE"; then
+    if [[ ! -e "$LOG_FILE" ]]; then
+        if ! install -m 0600 /dev/null "$LOG_FILE"; then
+            stopInstall "the log $LOG_FILE cannot be written"
+        fi
+    elif ! chmod 0600 "$LOG_FILE"; then
         stopInstall "the log $LOG_FILE cannot be written"
     fi
     echo -e "\nThe complete output is in $LOG_FILE, to follow it use in another terminal: sudo tail -f $LOG_FILE"
@@ -333,6 +344,9 @@ showSettings() {
     if [[ -n "$SELECTED_SETTINGS" ]]; then
         echo "Save the created passwords now, because they are shown only here."
     fi
+    if [[ -n "$OPEN_MAILS" ]]; then
+        echo "Still to set in the .env, because mails with the placeholder address get lost: $OPEN_MAILS"
+    fi
     if [[ "$FINISHED" != true ]]; then
         echo "The install has stopped, so a login works only if the database has been set up before."
     fi
@@ -343,6 +357,9 @@ showResult() {
     stopProgress
     if [[ -n "$ENV_DIR" ]]; then
         rm -rf "$ENV_DIR"
+    fi
+    if [[ -n "$IMPORT_DIR" ]]; then
+        rm -rf "$IMPORT_DIR"
     fi
     # e.g. after a CTRL+C during the uninstall or an apt-get install
     restoreEnv
@@ -376,7 +393,13 @@ parseArguments() {
     while [[ "$#" -gt 0 ]]; do
         case $1 in
             --os=*) OS="${1#*=}" ;;
-            --os) OS="$2"; shift ;;
+            --os)
+                if [[ "$#" -lt 2 ]]; then
+                    stopInstall "missing value for --os"
+                fi
+                OS="$2"
+                shift
+                ;;
             # the install by the ansible role (deploy/ansible) on this server or e.g. with --host=pod.example.org by ssh
             ansible) ANSIBLE=true ;;
             --host=*) TARGET_HOST="${1#*=}" ;;
@@ -576,6 +599,7 @@ upgradePod() {
         runAndCountErrors script/server_admin.sh update-program
         stopAfterFailedUpgrade
     fi
+    # without testDatabase, because it expects the rows of the setup and not the data of the users
     testInstallation
 }
 
@@ -832,6 +856,7 @@ initEnvironment() {
         stopInstall "\nthe .env is not complete, see the message above"
     fi
     readVar "$ENV_FILE"
+    OPEN_MAILS=$(sed -n 's/^\([A-Z_]*MAIL\)=.*@your-server-name\.tld.*/\1/p' "$ENV_FILE" | paste -sd ' ')
     sleep 3
 }
 
@@ -861,13 +886,13 @@ checkEnv() {
         if [[ "$ENV" == "test" ]]; then
             echo -e "\n${GREEN}user acceptance test install of zukunft.com on${NC}"
             if [[ "$BRANCH" != "release" ]]; then
-               stopInstall "branch $BRANCH not expected for a production instance"
+               stopInstall "branch $BRANCH not expected for a test instance"
             fi
         else
             if [[ "$ENV" == "dev" ]]; then
                 echo -e "\n${GREEN}development install of zukunft.com on${NC}"
                 if [[ "$BRANCH" != "develop" ]]; then
-                    stopInstall "branch $BRANCH not expected for a production instance"
+                    stopInstall "branch $BRANCH not expected for a development instance"
                 fi
             else
                 stopInstall "\nenvironment $ENV not yet supported by zukunft.com"
@@ -958,6 +983,9 @@ updateDebian() {
 # the ansible role does
 setPostgresUser() {
     local password quote="'"
+    if [[ ! "$1" =~ ^[a-z_][a-z0-9_]*$ ]]; then
+        stopInstall "invalid postgres role name: $1"
+    fi
     read -r password
     # sql reads a doubled quote as one
     password="${password//$quote/$quote$quote}"
@@ -1039,6 +1067,9 @@ installAndConfigurePostgresql() {
         if [[ -n "${PGSQL_POD_ADMIN_PASSWORD:-}" ]]; then
             setPostgresUser "${PGSQL_USERNAME}_admin" <<< "$PGSQL_POD_ADMIN_PASSWORD"
         fi
+    fi
+    if [[ ! "$PGSQL_DATABASE" =~ ^[a-z_][a-z0-9_]*$ ]]; then
+        stopInstall "invalid postgres database name: $PGSQL_DATABASE"
     fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
     if [[ "$ENV" == "dev" ]]; then
@@ -1151,8 +1182,13 @@ prepareWwwRoot() {
     # server_guard::from_own_frontend); created per pod unless the .env sets one, so it is never part of
     # the repository; hex, because the .env reads everything from a # as a comment
     if ! grep -qE '^POD_SECRET=[^#[:space:]]' "${WWW_ROOT%/}/../.env"; then
-        sed -i '/^POD_SECRET=/d' "${WWW_ROOT%/}/../.env"
-        printf '\nPOD_SECRET=%s\n' "$(php -r 'echo bin2hex(random_bytes(32));')" >> "${WWW_ROOT%/}/../.env"
+        local env_target="${WWW_ROOT%/}/../.env"
+        local env_tmp
+        env_tmp=$(mktemp "${env_target}.XXXXXX")
+        grep -v '^POD_SECRET=' "$env_target" > "$env_tmp" || true
+        printf '\nPOD_SECRET=%s\n' "$(php -r 'echo bin2hex(random_bytes(32));')" >> "$env_tmp"
+        install -m 0640 -o root -g "$WEB_USER" "$env_tmp" "$env_target"
+        rm -f "$env_tmp"
     fi
 
 }
@@ -1260,6 +1296,30 @@ testZukunft() {
     sleep 3
 }
 
+# the check of the installed pod without a change of its database, so that the result of the install names e.g. a view
+# with another id than the pinned one; before the full load, the import of 0.0.2 and the start of the scheduler, because
+# it expects the rows of the setup and a job that is not yet executed
+testDatabase() {
+    show "\n${GREEN}Check the database of zukunft.com ...${NC}"
+
+    # in docker like the reset of the database; downloadProgram has changed to the web root for docker compose
+    if [[ "$OS" == "docker" ]]; then
+        runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
+    else
+        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
+    fi
+}
+
+# the folder with the files of 0.0.2 (docs/install.md): zukunft_0_0_2_data in the folder in which install.sh is started,
+# or without it the start folder itself
+dataFolderV002() {
+    if [[ -d "$CURRENT_DIR/zukunft_0_0_2_data" ]]; then
+        echo "$CURRENT_DIR/zukunft_0_0_2_data"
+    else
+        echo "$CURRENT_DIR"
+    fi
+}
+
 # the same steps as the end of the ansible role (deploy/ansible/roles/zukunft/tasks/main.yml)
 loadZukunft() {
     show "\n${GREEN}Load the full initial setup data of zukunft.com ...${NC}"
@@ -1270,9 +1330,26 @@ loadZukunft() {
         runAndCountErrors runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
 
-    # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (README.md), also on prod; without
-    # files in its folder (paths::UPGRADE_IMPORT_V002) it imports nothing
-    runAndCountErrors runPhp "$WWW_ROOT/bin/import_v0.0.2.php"
+    # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (docs/install.md), also on prod and
+    # additional to the sample of the full load; the web user cannot read the folder of the files, so it gets a copy
+    # of the json files until the end of the install and the hashes by stdin; without json files there the folder
+    # paths::UPGRADE_IMPORT_V002 is used
+    local data_dir
+    data_dir=$(dataFolderV002)
+    local import_dir="/var/lib/zukunft/import_v0.0.2" user_hash="$data_dir/zukunft_v0.0.2_user_hash.csv"
+    if compgen -G "$data_dir/zukunft_v0.0.2_*.json" > /dev/null; then
+        show "import the users and the data of 0.0.2 from $data_dir"
+        IMPORT_DIR=$(mktemp -d)
+        import_dir="$IMPORT_DIR"
+        if ! install -d -m 0750 -o root -g "$WEB_USER" "$import_dir" \
+            || ! install -m 0640 -o root -g "$WEB_USER" "$data_dir"/zukunft_v0.0.2_*.json "$import_dir/"; then
+            stopInstall "the json files of 0.0.2 cannot be copied from $data_dir, so they are not imported"
+        fi
+    fi
+    if [[ ! -f "$user_hash" ]]; then
+        user_hash="/dev/null"
+    fi
+    runAndCountErrors runPhp "$WWW_ROOT/bin/import_v0.0.2.php" "--user-hash=php://stdin" "$import_dir" < "$user_hash"
 
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
     # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
@@ -1321,22 +1398,21 @@ installBackendJobScheduler() {
     sleep 3
 }
 
-# the last step, like the end of the ansible role: the check of the installed pod without a change of its database,
-# so that the result of the install names e.g. a view with another id than the pinned one, and then the check of its
-# pages by http GET without a form, after the check of the database, because a page call may write e.g. the page cache
+# the last step, like the end of the ansible role: the check of the pages of the pod by http GET without a form, after
+# the check of the database (testDatabase), because a page call may write e.g. the page cache; at the end a job that the
+# timer or the docker service jobs must execute, so the scheduler is started before
 testInstallation() {
     show "\n${GREEN}Check the installed zukunft.com ...${NC}"
 
-    # in docker like the reset of the database; downloadProgram has changed to the web root for docker compose
     if [[ "$OS" == "docker" ]]; then
-        runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
         # inside the container the pod answers on localhost and not on the port of the host of THIS_URL
         local docker_url="http://localhost/"
         runAndCountErrors docker compose exec -u www-data app php bin/pod_check.php "$docker_url"
+        runAndCountErrors docker compose exec -u www-data app php bin/job_check.php
     else
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
         # the url of the pod of the .env (readVar), so that also e.g. the https and the dns of the pod are checked
         runAndCountErrors runPhp "$WWW_ROOT/bin/pod_check.php" "$THIS_URL"
+        runAndCountErrors runPhp "$WWW_ROOT/bin/job_check.php"
     fi
 }
 
@@ -1368,6 +1444,8 @@ installZukunftInDocker() {
     runAndCountErrors docker compose exec -u www-data app php test/reset_db.php
     stopAfterFailedReset
     blankLogins .env
+
+    testDatabase
 
     # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
     if [[ "$ENV" != "prod" ]]; then
@@ -1402,8 +1480,9 @@ runAnsible() {
     writeAnsibleInventory "$ANSIBLE_INVENTORY" "$playbook" "$TARGET_HOST"
     writeAnsibleVars .env "$ANSIBLE_VARS"
     writeVault .env "$ANSIBLE_VAULT"
+    # the folder of 0.0.2 as json, because the path may have a blank
     runAndCountErrors ansible-playbook -i "$ANSIBLE_INVENTORY" -e "@$ANSIBLE_VARS" -e "@$ANSIBLE_VAULT" \
-        "$ANSIBLE_DIR/$playbook.yml"
+        -e "{\"zukunft_v002_dir\": \"$(dataFolderV002)\"}" "$ANSIBLE_DIR/$playbook.yml"
     # like the role in the .env of the pod; after an error both files keep the logins for the next try
     if [[ "$LAST_EXIT_CODE" -eq 0 ]]; then
         blankLogins .env
