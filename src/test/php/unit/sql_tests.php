@@ -172,6 +172,8 @@ class sql_tests
     // an environment that the program does not know and the start name of test/test.php, which writes test rows
     const string ENV_UNKNOWN = 'staging';
     const string SCRIPT_WRITE_TESTS = 'unit and integration testing';
+    // a text that has been written to the log before the setup of a database
+    const string LOG_TEXT = 'warning before the setup';
     const string SQL_ANY_ROW = 'SELECT TRUE;';
     // the message of a simulated failed read and the statements that check if a database has any table
     const string READ_FAILED = 'read failed';
@@ -1789,10 +1791,14 @@ class sql_tests
         $t->assert($test_name, $con_cfg->resets, 0);
         $test_name = '... and the user is told';
         $t->assert_false($test_name, $setup_msg->is_ok());
+        $test_name = '... and a repeated log text is still not written again';
+        $t->assert_contains($test_name, $con_cfg->log_texts, self::LOG_TEXT);
         $test_name = 'the setup of a database without config table starts with the reset';
         $con_empty = $this->setup_stub(false);
         $this->setup_db_stubbed($con_empty, new user_message($t->usr1));
         $t->assert($test_name, $con_empty->resets, 1);
+        $test_name = '... and the new database gets each log text again';
+        $t->assert($test_name, $con_empty->log_texts, []);
         // negative: e.g. a page call during an install would else drop the tables that the install has just created
         $test_name = '... but not while another process sets up the database';
         $con_running = $this->setup_stub(false, true);
@@ -2159,6 +2165,7 @@ class sql_tests
     {
         return new class($has_config, $is_locked, $has_tables) extends sql_db {
             public int $resets = 0;
+            public array $log_texts = []; // the texts that are not logged again after the setup
 
             function __construct(
                 private readonly bool $has_config,
@@ -2211,6 +2218,8 @@ class sql_tests
         putenv(ENVIRONMENT . '=' . $env);
         // the setup switches the sys log off until it is filled again, which the stopped setup never does
         $log_ready = $sys->sys_log_ready;
+        $log_texts = $sys->log_msg_lst;
+        $sys->log_msg_lst = [self::LOG_TEXT];
         try {
             $result = $con->setup_db($msg);
         } catch (RuntimeException) {
@@ -2220,6 +2229,8 @@ class sql_tests
             putenv(ENVIRONMENT . '=' . $pod_env);
         }
         $sys->sys_log_ready = $log_ready;
+        $con->log_texts = $sys->log_msg_lst;
+        $sys->log_msg_lst = $log_texts;
         return $result;
     }
 

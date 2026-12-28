@@ -366,15 +366,6 @@ class all_unit_write_tests extends all_unit_read_tests
             $msg->merge($imp_msg);
         }
 
-        // TODO Prio 2 complete data object base import and move these file to TEST_IMPORT_FILES
-        // import JSON files that cannot jet be fully imported via data object
-        foreach (test_files::TEST_DATA_FILES_DIRECT as $filename) {
-            // TODO Prio 1 fix error reports
-            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
-            $imf->json_file($filename, $usr, $imp_msg, true, true);
-            $msg->merge($imp_msg);
-        }
-
         // TODO Prio 3 test the import and if fine move these file to TEST_IMPORT_FILES
         // import JSON files that are not jet reviewed
         foreach (test_files::TEST_DATA_FILES_NOT_REVIEWED as $filename) {

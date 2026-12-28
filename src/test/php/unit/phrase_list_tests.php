@@ -901,6 +901,15 @@ class phrase_list_tests
         // negative: a phrase that is itself a symbol has none
         $test_name = 'a symbol has no symbol';
         $t->assert($test_name, $sym_lst->symbols_of($sym_lst->get(word_names::M_ID))->ids(), []);
+        $test_name = 'the phrase that a symbol stands for';
+        $mio_short = $sym_lst->get(word_names::MIO_SHORT_ID);
+        $t->assert($test_name, $sym_lst->stands_for($mio_short)?->id(), word_names::MIO_ID);
+        $test_name = '... but not of a symbol triple that is removed later';
+        $sym_lst->unset_by_id($mio_symbol->id());
+        $t->assert_null($test_name, $sym_lst->stands_for($mio_short));
+        // negative: a phrase that is no symbol stands only for itself
+        $test_name = 'a phrase that is no symbol stands for no other phrase';
+        $t->assert_null($test_name, $sym_lst->stands_for($mio));
 
 
         $t->subheader($ts . 'import names');

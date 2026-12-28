@@ -2653,6 +2653,19 @@ class import_tests
         $test_name = '... and adds no triple that the database does not have';
         $triples = $ivn->converted(self::V002_NAMES)[json_fields::TRIPLES];
         $t->assert($test_name, count($triples), count(self::V002_NAMES[json_fields::TRIPLES]));
+        // e.g. the country json, which is loaded later, has "South Sudan" as a triple
+        $test_name = 'a word of 0.0.2 that is a triple in a later loaded file is added as this triple';
+        $json = [json_fields::WORDS => [[json_fields::NAME => 'Sauce Hollandaise']]];
+        $new_json = $ivn->converted($json);
+        $trp = [json_fields::NAME => 'sauce hollandaise'] + import_v002_file::NEW_TRIPLES['sauce hollandaise'];
+        $t->assert($test_name, $new_json[json_fields::TRIPLES], [$trp]);
+        $test_name = '... with its parts as words';
+        $wrd_names = array_column($new_json[json_fields::WORDS], json_fields::NAME);
+        $t->assert($test_name, $wrd_names, [$trp[json_fields::EX_FROM], $trp[json_fields::EX_TO]]);
+        // negative: e.g. a database with the 0.0.2 data of a previous import
+        $test_name = '... but not if the database has already the word';
+        $db = [json_fields::WORDS => ['sauce hollandaise']] + import_v002_file::NO_NAMES;
+        $t->assert_false($test_name, array_key_exists(json_fields::TRIPLES, $ivn->converted($json, $db)));
     }
 
     /**
