@@ -856,7 +856,8 @@ class a_selected_test extends all_unit_tests
             // only the open entries of this run count, each named after the code that has written it and no longer
             // after the log functions
             //new sys_log_read_tests()->run($this);
-            //new job_read_tests()->run($this);
+            // the import job of the setup is done
+            new job_read_tests()->run($this);
             //new type_lists_ui_tests()->run($this, $ui);
             //new word_ui_read_tests()->run($this, $ui);
             //new start_ui_read_tests()->run($this, $ui);
@@ -910,7 +911,8 @@ class a_selected_test extends all_unit_tests
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
             // a value with the source "my estimates" is assumed and lists no source
-            //new value_ui_tests()->run($this);
+            // and the name of a source that is not public is not sent to another user
+            new value_ui_tests()->run($this);
             //new value_list_ui_tests()->run($this);
             //new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
@@ -1082,9 +1084,11 @@ class a_selected_test extends all_unit_tests
             //new job_write_tests()->run($this);
             //new job_write_tests()->run_list($this);
             // the value update job of a user value as the job runner executes it, with the user results
-            //new job_write_tests()->run_value_chain($this);
+            // and a job of two values that needs a second run
+            new job_write_tests()->run_value_chain($this);
             // the daily status report with the consistency check, but without sending a mail
-            //new job_write_tests()->run_status_report($this);
+            // and no report without a mail server
+            new job_write_tests()->run_status_report($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);

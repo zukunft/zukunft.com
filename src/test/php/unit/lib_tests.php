@@ -639,6 +639,17 @@ class lib_tests
         $page = '<title>logout - ' . self::POD_OTHER . '</title>';
         $t->assert_true($test_name, $t->pod_neutral($page, self::POD_OTHER) !== $expected);
 
+        // the id of a user depends on the number of users of the .env
+        $test_name = 'the link to the user of a change has the expected id';
+        $link = '<a href="view.php?m=123&amp;ue=%s" title="x">%s</a>';
+        $usr_ids = [users::TEST_USER_NAME => 14];
+        $result = $t->user_id_neutral(sprintf($link, '12', users::TEST_USER_NAME), $usr_ids);
+        $t->assert($test_name, $result, sprintf($link, '14', users::TEST_USER_NAME));
+        // negative: a link to a user that the expected file does not have is still reported
+        $test_name = '... but the link to an unknown user is not changed';
+        $page = sprintf($link, '12', self::POD_OTHER);
+        $t->assert($test_name, $t->user_id_neutral($page, $usr_ids), $page);
+
         // the user of an installed pod cannot change the program, so the tests write no file there
         $test_name = 'a new file in a new folder can be written';
         $file = tempnam(sys_get_temp_dir(), self::FILE_PREFIX);

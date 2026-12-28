@@ -67,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
@@ -481,6 +482,10 @@ class test_api extends test_base
         if ($class == value::class) {
             $data[url_var::WITH_PHRASES] = url_var::TRUE;
         }
+        // only the owner and an admin get a job
+        if ($class == job::class) {
+            $data[url_var::USER] = users::SYSTEM_TEST_ADMIN_ID;
+        }
         // TODO Prio 2 check why for formula a double call is needed
         if ($class == formula::class) {
             $actual = json_decode($this->api_call_timed(rest_ctrl::GET, $url, $data), true);
@@ -525,6 +530,10 @@ class test_api extends test_base
         }
         if ($class == user::class) {
             $filename = 'user_via_api';
+        }
+        // the first job of the database is the completed import of the setup
+        if ($class == job::class) {
+            $filename = 'job_setup';
         }
         if ($levels > 0) {
             $filename = $class_api . '_with_component_id';

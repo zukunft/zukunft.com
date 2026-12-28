@@ -208,6 +208,12 @@ class api_tests
         $t->assert_api_get_by_text(source::class, sources::SIB);
         $t->assert_api_get(ref::class, refs::PI_ID);
         $t->assert_api_get(job::class);
+        // negative: another user gets only the message
+        $test_name = 'the job api does not send a job to a user who is neither the owner nor an admin';
+        $job_url = THIS_URL . url_var::API_PATH . new library()->class_to_api_route(job::class);
+        $job_par = [url_var::ID => 1, url_var::USER => users::SYSTEM_TEST_NORMAL_ID];
+        $job_json = json_decode($t->api_call_timed(rest_ctrl::GET, $job_url, $job_par), true) ?? [];
+        $t->assert($test_name, array_keys($job_json), [json_fields::MSG], $t::TIMEOUT_LIMIT_REST);
         $t->assert_api_get(phrase_type::class);
         $t->assert_api_get(language::class);
         $t->assert_api_get(language_form::class);
@@ -249,7 +255,7 @@ class api_tests
         $by_code_id = $t->assert_result_api_get_list(
             phrase_list::class, triples::SYSTEM_SORT_ORDER_CODE_ID, url_var::CODE_ID, $both_par);
         $t->assert_contains($test_name, array_column($by_code_id ?? [], json_fields::NAME),
-            [triples::SYSTEM_SORT_ORDER_DEFAULT]);
+            [triples::SYSTEM_SORT_ORDER_DEFAULT], $t::TIMEOUT_LIMIT_REST);
         // sorted, because the two answers are two database reads
         $test_name = '... the same as of the name';
         $by_name = $t->assert_result_api_get_list(
@@ -258,12 +264,12 @@ class api_tests
         sort($code_id_names);
         $name_names = array_column($by_name ?? [], json_fields::NAME);
         sort($name_names);
-        $t->assert($test_name, $code_id_names, $name_names);
+        $t->assert($test_name, $code_id_names, $name_names, $t::TIMEOUT_LIMIT_REST);
         // negative: the name is no code id
         $test_name = '... but none of the name as code id';
         $by_name_as_code_id = $t->assert_result_api_get_list(
             phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::CODE_ID, $both_par);
-        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), []);
+        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), [], $t::TIMEOUT_LIMIT_REST);
         $t->assert_api_get_list(term_list::class, [word_names::MATH_ID, triple_names::MATH_CONST_ID * -1, verbs::NOT_SET_ID * 2, formula_names::SCALE_TO_SEC_ID * -2]);
         $t->assert_api_get_list(formula_list::class, [formula_names::SCALE_TO_SEC_ID]);
         // the phrases assigned to a formula e.g. "minute" of "scale minute to sec" for the formula page
@@ -296,7 +302,7 @@ class api_tests
         $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, $phd_par);
         $phd_json = json_decode($phd_txt, true) ?? [];
         $err_txt = $phd_json[json_fields::MSG] ?? '';
-        $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_PHRASE_DATA_WALK);
+        $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_PHRASE_DATA_WALK, $t::TIMEOUT_LIMIT_REST);
         $msg->reset();
         $this->run_calculator_pdf($t, $ts);
         $this->run_session_check($t, $ts);

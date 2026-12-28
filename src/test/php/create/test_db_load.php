@@ -1859,7 +1859,7 @@ class test_db_load
      * @param string $value_col the name of the column with the value e.g. user_id
      * @return array the value of each user by the key
      */
-    private function csv_user_col(array $csv, string $key_col, string $value_col): array
+    function csv_user_col(array $csv, string $key_col, string $value_col): array
     {
         $lib = new library();
         $rows = array_map($lib->csv_line_to_array(...), $csv);

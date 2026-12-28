@@ -77,7 +77,7 @@ if ($db_con->is_open()) {
                 // INCL_RELATED is opt-in via the ?incl_related=1 url param, so that the default
                 // reference fetch stays small; the ref default page adds the flag to get the
                 // names of the linked phrase and of the source for the field links
-                $result = $ref->api_json(api_type_list::from_url_array($_GET), $msg);
+                $result = $ref->api_json(api_type_list::from_url_array($_GET), $msg, $load_usr);
             } else {
                 $msg->add_message_text('Cannot load ref because id is missing');
             }

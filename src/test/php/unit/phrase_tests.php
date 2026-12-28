@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::DB . 'sql.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_CONST . 'words.php';
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_table;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_table_status;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_type;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase as phrase_ui;
@@ -109,6 +111,25 @@ class phrase_tests
         $qp = $phr_other->load_sql_by_name($sc, word_names::MATH);
         $par_usr_id = $qp->par[0] ?? null;
         $t->assert($test_name, $par_usr_id, $t->usr2->id());
+
+        $t->subheader($ts . 'sql row mapper');
+        // the owner decides who may read a phrase that is not public (phrase::is_readable_by)
+        $msg = new user_message($t->usr2);
+        $db_row = [phrase::FLD_ID => word_names::PI_ID, phrase::FLD_NAME => word_names::PI,
+            user_db::FLD_ID => $t->usr1->id()];
+        $test_name = 'the owner of a word is loaded with the phrase';
+        $phr = new phrase($t->usr2);
+        $phr->row_mapper_sandbox($db_row, $msg);
+        $t->assert($test_name, $phr->owner_id(), $t->usr1->id());
+        $test_name = 'the owner of a triple is loaded with the phrase';
+        $db_row[phrase::FLD_ID] = triple_names::PI_SYMBOL_ID * -1;
+        $phr->row_mapper_sandbox($db_row, $msg);
+        $t->assert($test_name, $phr->owner_id(), $t->usr1->id());
+        // negative: e.g. the phrase of a joined row
+        $test_name = 'a row without the owner leaves the owner empty';
+        unset($db_row[user_db::FLD_ID]);
+        $phr->row_mapper_sandbox($db_row, $msg);
+        $t->assert_null($test_name, $phr->owner_id());
 
         $t->subheader($ts . 'type api');
         $phr = $t_phr->phrase();

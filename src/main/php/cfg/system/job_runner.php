@@ -76,6 +76,9 @@ class job_runner
     const int EXIT_OK = 0;
     const int EXIT_ERROR = 1;
 
+    // the line of a pod whose admin gets no mail
+    const string NO_MAIL_SERVER = 'no status mails, because ' . ENV_SIGNUP_MAIL_HOST . ' of the .env is a placeholder';
+
 
     /*
      * object vars
@@ -104,7 +107,7 @@ class job_runner
     /**
      * load the pending jobs and execute the due ones in priority order until the time budget is spent
      * must be called from the command line, because it writes the progress to stdout / stderr
-     * @param int $budget_sec the maximum number of seconds this run may use to start new jobs
+     * @param int $budget_sec the maximum number of seconds this run may use to start new jobs or values of a job
      * @param DateTime $now the reference time used to decide if a job is due (defaults to the current time)
      * @return int the shell exit code, EXIT_OK if every executed job succeeded, else EXIT_ERROR
      */
@@ -128,11 +131,11 @@ class job_runner
         $failed = 0;
         while ($pos < $count and microtime(true) < $run_until) {
             $job = $due_lst[$pos];
-            $ok = $this->run_job($job);
-            if ($ok) {
-                $done++;
-            } else {
+            $ok = $this->run_job($job, $run_until);
+            if (!$ok) {
                 $failed++;
+            } elseif (!$job->has_rest) {
+                $done++;
             }
             $pos++;
         }
@@ -159,7 +162,8 @@ class job_runner
     /**
      * select the jobs that are due at the given reference time and return them in execution order
      * a job is due if it still has the "new" status and its request time is not in the future;
-     * the due jobs are ordered by priority (highest first) and then by request time (oldest first)
+     * the due jobs are ordered by priority (highest first), then the jobs that no run has started yet
+     * and then by request time (oldest first)
      * @param job_list $jobs the pending jobs loaded from the database
      * @param DateTime $now the reference time to compare the request time against
      * @return array the due job objects sorted in the order they should be executed
@@ -178,7 +182,7 @@ class job_runner
             }
         }
 
-        // order the due jobs by priority and then by request time
+        // order the due jobs by priority, not yet started and request time
         usort($result, [$this, 'compare_jobs']);
 
         return $result;
@@ -192,11 +196,13 @@ class job_runner
     /**
      * execute a single job, update its status and log the start, the end and any error
      * the status is set to "working" before and to "done" or "failed" after the execution,
-     * so a finished (or a crashing) job is not picked up again by the next run
+     * so a finished (or a crashing) job is not picked up again by the next run;
+     * a job with values left is set back to "new", so that the next run continues it
      * @param job $job the due job to execute
+     * @param float|null $run_until the unix time at which the time budget is spent, null to run the job to its end
      * @return bool true if the job executed without an error
      */
-    function run_job(job $job): bool
+    function run_job(job $job, ?float $run_until = null): bool
     {
         $result = true;
 
@@ -207,7 +213,7 @@ class job_runner
 
         // execute the job and catch any error so one failing job does not stop the run
         try {
-            $exe_msg = $job->exe();
+            $exe_msg = $job->exe($run_until);
             if (!$exe_msg->is_ok()) {
                 $result = false;
                 log_err('job reported errors ' . $job->dsp_id() . ': ' . $exe_msg->all_message_text(), 'job_runner->run_job');
@@ -220,15 +226,32 @@ class job_runner
         }
 
         // record the final status so the job is not executed again; the end time marks the job as completed
-        $job->end_time = new DateTime();
-        if ($result) {
-            $this->set_status($job, job_statuum::STATUS_DONE);
+        if ($job->has_rest) {
+            $this->out('time over, ' . count($job->row_ids) . ' value(s) left for the next run');
         } else {
-            $this->set_status($job, job_statuum::STATUS_FAILED);
+            $job->end_time = new DateTime();
         }
+        $this->set_status($job, $this->end_status($job, $result));
         log_info('job end ' . $job->dsp_id(), 'job_runner->run_job');
         $this->out('end ' . $job->dsp_id());
 
+        return $result;
+    }
+
+    /**
+     * @param job $job the executed job
+     * @param bool $is_ok false if the job has reported an error or has crashed
+     * @return string the code id of the status after the run; a job with an error has only values left if they could
+     *                not be moved to another job (job::move_rest), so it is continued
+     */
+    function end_status(job $job, bool $is_ok): string
+    {
+        $result = job_statuum::STATUS_FAILED;
+        if ($job->has_rest) {
+            $result = job_statuum::STATUS_NEW;
+        } elseif ($is_ok) {
+            $result = job_statuum::STATUS_DONE;
+        }
         return $result;
     }
 
@@ -247,7 +270,11 @@ class job_runner
         if (!$this->run_sweep(new job_db_cleanup())) {
             $result = false;
         }
-        if (!$this->run_sweep(new job_status_report())) {
+        $job = new job_status_report();
+        if ($job->is_server_missing()) {
+            $this->out(self::NO_MAIL_SERVER);
+        }
+        if (!$this->run_sweep($job)) {
             $result = false;
         }
         if (!$this->run_sweep(new job_critical_check())) {
@@ -303,7 +330,8 @@ class job_runner
     }
 
     /**
-     * compare two due jobs to sort them by descending priority and then by ascending request time
+     * compare two due jobs to sort them by descending priority and then by ascending request time;
+     * a job that a run has not completed follows the waiting jobs of its priority, so that it does not block them
      * @param job $job_a the first job to compare
      * @param job $job_b the second job to compare
      * @return int negative if $job_a runs before $job_b, positive if after, zero if the order is equal
@@ -311,6 +339,9 @@ class job_runner
     private function compare_jobs(job $job_a, job $job_b): int
     {
         $result = ($job_b->priority ?? 0) <=> ($job_a->priority ?? 0);
+        if ($result === 0) {
+            $result = ($job_a->start_time !== null) <=> ($job_b->start_time !== null);
+        }
         if ($result === 0) {
             $result = $job_a->request_time <=> $job_b->request_time;
         }

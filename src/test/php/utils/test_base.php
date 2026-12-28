@@ -2101,8 +2101,27 @@ class test_base
         $sys->times->switch();
 
         // check if the created view matches the expected view
+        $usr_ids = new test_db_load($this)->csv_user_col(
+            file($lib->class_csv_file_path(user::class)), user_db::FLD_NAME, user_db::FLD_ID);
+        $actual = $this->user_id_neutral($actual, $usr_ids);
         return $this->assert_html_body(
             $this->name . ' view ' . $view_key, $actual, $file_path, self::TIMEOUT_LIMIT_PAGE_LONG, $title);
+    }
+
+    /**
+     * replace the user id in the link to the user of a change by the id that the expected pages have, because the id on
+     * a pod depends on the number of users of its .env
+     *
+     * @param string $html the html code of a page
+     * @param array $usr_ids the expected id by the user name
+     * @return string the html code with the expected id of each known user
+     */
+    function user_id_neutral(string $html, array $usr_ids): string
+    {
+        return preg_replace_callback(
+            '/([?;&]' . url_var::USER_TO_EDIT . '=)(\d+)("[^>]*>\s*)([^<]+)/',
+            fn(array $prt) => $prt[1] . ($usr_ids[trim($prt[4])] ?? $prt[2]) . $prt[3] . $prt[4],
+            $html);
     }
 
     /**

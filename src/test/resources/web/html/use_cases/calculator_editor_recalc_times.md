@@ -9,40 +9,40 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 834 |
-| load until the test script (ms) | 109.96 | 189.14 |
-| test call of the page load (ms) | 127.79 | 211.27 |
-| test call of the edits (ms) | 97.07 | 956.98 |
-| test call of the parts of an edit (ms) |  | 454.52 |
+| load until the test script (ms) | 96.42 | 225.56 |
+| test call of the page load (ms) | 122.32 | 279.38 |
+| test call of the edits (ms) | 109.09 | 1471.59 |
+| test call of the parts of an edit (ms) |  | 853.33 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
 ## Time of an edit (0 fields of both pages)
 
-## Most time consuming parts of the generated page by an edit of System size
+## Most time consuming parts of the generated page by an edit of Orientation
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 69.78 |
-| calc recalculate | step | 2.00 | 8.56 |
-| calc read only fields | step | 2.00 | 0.36 |
-| calc warnings | step | 2.00 | 0.32 |
+| calc result panel | step | 2.00 | 175.18 |
+| calc recalculate | step | 2.00 | 20.68 |
+| calc read only fields | step | 2.00 | 0.40 |
+| calc warnings | step | 2.00 | 0.14 |
 
-The functions and the html by their own time without the functions that they call (10 of 142):
+The functions and the html by their own time without the functions that they call (10 of 141):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 520.00 | 7.66 |
-| allKinds | function | 240.00 | 6.54 |
-| sorted | function | 1740.00 | 4.62 |
-| unitOf | function | 1152.00 | 4.04 |
-| hasType | function | 21194.00 | 3.60 |
-| isPercent | function | 8608.00 | 3.24 |
-| lowerChemicalDigits | function | 2.00 | 2.48 |
-| calculated | function | 890.00 | 2.46 |
-| hasAll | function | 15200.00 | 2.44 |
-| scaledUnit | function | 1328.00 | 2.40 |
+| decimalsOf | function | 520.00 | 32.16 |
+| allKinds | function | 240.00 | 23.62 |
+| isPercent | function | 8600.00 | 16.16 |
+| unitOf | function | 1152.00 | 13.10 |
+| detailCell | function | 182.00 | 8.76 |
+| hasType | function | 21186.00 | 8.30 |
+| property | function | 4980.00 | 7.86 |
+| hasAll | function | 15200.00 | 6.92 |
+| lowerChemicalDigits | function | 2.00 | 6.78 |
+| isPercentEntry | function | 1170.00 | 6.70 |
 
 ## Most time consuming parts of the sample
 

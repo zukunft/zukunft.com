@@ -9,11 +9,11 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 20 | 636 |
-| load until the test script (ms) | 52.42 | 126.44 |
-| - calc page build (ms) |  | 64.84 |
-| test call of the page load (ms) | 100.97 | 175.51 |
-| test call of the edits (ms) | 152.45 | 228.98 |
-| test call of the parts of an edit (ms) | 105.91 | 164.50 |
+| load until the test script (ms) | 83.66 | 188.96 |
+| - calc page build (ms) |  | 78.70 |
+| test call of the page load (ms) | 133.51 | 275.77 |
+| test call of the edits (ms) | 251.03 | 432.56 |
+| test call of the parts of an edit (ms) | 150.33 | 211.29 |
 | fields measured | 3 | 3 |
 | fields not measured | 0 | 0 |
 
@@ -21,10 +21,10 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Construction cost | 0.67 | 7.49 | 11.1 |
-| Capacity | 0.63 | 5.83 | 9.3 |
-| Interest rate | 0.67 | 5.58 | 8.3 |
-| mean | 0.66 | 6.30 | 9.6 |
+| Construction cost | 1.26 | 27.06 | 21.4 |
+| Interest rate | 0.79 | 8.67 | 11.0 |
+| Capacity | 0.59 | 7.95 | 13.4 |
+| mean | 0.88 | 14.56 | 16.5 |
 
 ## Most time consuming parts of the generated page by an edit of Construction cost
 
@@ -32,23 +32,23 @@ The steps that the page measures, each with the parts that it calls (2):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 5.84 |
-| calc recalculate | step | 2.00 | 2.56 |
+| calc result panel | step | 2.00 | 8.42 |
+| calc recalculate | step | 2.00 | 4.04 |
 
 The functions and the html by their own time without the functions that they call (10 of 106):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| searchCellCandidates | function | 74.00 | 5.74 |
-| hasAll | function | 27296.00 | 3.36 |
-| allKinds | function | 24.00 | 0.86 |
-| sorted | function | 236.00 | 0.60 |
-| calculated | function | 148.00 | 0.58 |
-| decimalsOf | function | 10.00 | 0.42 |
-| redrawSimplePage | function | 2.00 | 0.42 |
-| signed | function | 548.00 | 0.36 |
-| property | function | 714.00 | 0.32 |
-| cellEntry | function | 338.00 | 0.32 |
+| searchCellCandidates | function | 74.00 | 8.58 |
+| hasAll | function | 27296.00 | 3.72 |
+| onlyOne | function | 338.00 | 2.18 |
+| textHtml | function | 2.00 | 1.96 |
+| columnFormats | function | 4.00 | 1.28 |
+| listsArePlain | function | 64.00 | 1.20 |
+| allKinds | function | 24.00 | 1.18 |
+| calculated | function | 148.00 | 0.86 |
+| sorted | function | 236.00 | 0.66 |
+| redrawSimplePage | function | 2.00 | 0.54 |
 
 ## Most time consuming parts of the sample by an edit of Construction cost
 
