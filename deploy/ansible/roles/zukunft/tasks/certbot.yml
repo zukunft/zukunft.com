@@ -39,7 +39,7 @@
     --no-redirect
     {% if zukunft_certbot_staging | bool %}--test-cert{% endif %}
   register: zukunft_certbot_run
-  changed_when: "'Successfully received certificate' in zukunft_certbot_run.stdout or 'Successfully deployed certificate' in zukunft_certbot_run.stdout"
+  changed_when: "'Successfully received certificate' in zukunft_certbot_run.stdout"
 
 # the redirect is written into the existing http vhost after certbot has run, because certbot would add a
 # second *:80 vhost to the le-ssl file, which apache loads after 000-default.conf and so never uses;
