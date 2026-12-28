@@ -386,7 +386,7 @@ zukunft.com:
             nnp:
               languages: "en, es, zh, ar"
               url: ""
-              view name: "Calculator"
+              view name: "Simple calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
               tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
@@ -402,7 +402,7 @@ zukunft.com:
             akw:
               languages: "de"
               url: ""
-              view name: "Calculator"
+              view name: "Simple calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
               tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
@@ -412,7 +412,7 @@ zukunft.com:
             nucleaire:
               languages: "fr"
               url: ""
-              view name: "Calculator"
+              view name: "Simple calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
               tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
@@ -422,7 +422,7 @@ zukunft.com:
             nucleare:
               languages: "it"
               url: ""
-              view name: "Calculator"
+              view name: "Simple calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
               tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
@@ -805,6 +805,10 @@ zukunft.com:
             for calculator:
               sys-conf-value: true
               tooltip-comment: "the exception for the calculator pages, which recalculate the results with javascript as soon as an input changes"
+          for calculator:
+            view name:
+              sys-conf-value: "Simple calculator"
+              tooltip-comment: "the view that a link e.g. of a table opens for a phrase with a simple calculator; 'Calculator' for the full page"
           selections:
             tooltip-comment: "the default number of item to select"
             target:

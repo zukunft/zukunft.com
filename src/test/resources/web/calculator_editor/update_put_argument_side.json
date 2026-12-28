@@ -30,6 +30,18 @@
                 "from": "new NPP argument competitiveness pro",
                 "verb": "is follower of",
                 "to": "new NPP arguments has a supply gap limits lifting the NPP ban"
+            },
+            {
+                "description": "More electricity in winter",
+                "from": "new NPP arguments has a supply gap limits lifting the NPP ban",
+                "verb": "has a",
+                "to": "calculator simple"
+            },
+            {
+                "description": "A new nuclear power plant reduces the electricity imports in winter.",
+                "from": "new NPP arguments has a supply gap limits lifting the NPP ban has a calculator simple",
+                "verb": "has a",
+                "to": "calculator hint"
             }
         ],
         "formulas": [],
@@ -37,19 +49,27 @@
         "delete": [
             {
                 "class": "triple",
-                "id": 4608
+                "id": 4664
             },
             {
                 "class": "triple",
-                "id": 4499
+                "id": 4632
             },
             {
                 "class": "triple",
-                "id": 4513
+                "id": 4654
             },
             {
                 "class": "triple",
-                "id": 4280
+                "id": 4517
+            },
+            {
+                "class": "triple",
+                "id": 4531
+            },
+            {
+                "class": "triple",
+                "id": 4288
             }
         ]
     }

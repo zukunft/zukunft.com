@@ -56,7 +56,8 @@ the object structure is:
 ├── convert_wikipedia_table - convert a wikipedia table to a
 ├── import - $imp - import data - take a object from a json, yaml or XML message and trigger the object saves
 ├── import_convert_xbrl - convert an XBRL fileset to a zukunft.com import
-├── import_file - IMPORT a json in the zukunft.com exchange format
+├── import_file
+│   └── import_v002_file - $ivn - import a data json of zukunft.com 0.0.2 with the names of 0.0.3
 ├── import_v002_files - $ivf - the names of the json files of the one-time import of zukunft.com 0.0.2
 ├── import_wikidata - retrieve and capture wikidata entity data
 ├── import_wikidata_preview - what the wikidata import of a phrase would add to this pod

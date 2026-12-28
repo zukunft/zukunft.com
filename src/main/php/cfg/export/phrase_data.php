@@ -83,6 +83,7 @@ include_once paths::API_OBJECT . 'api_message.php';
 include_once paths::EXPORT . 'export_type.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
@@ -121,6 +122,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\expression;
 use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -217,7 +219,7 @@ class phrase_data
     {
         $result = [];
         $phr = new phrase($msg->usr);
-        if ($phr->load_by_id($phr_id, $msg) == 0) {
+        if ($phr->load_by_id($phr_id, $msg) == 0 or !$phr->is_readable_by($msg->usr)) {
             $lib = new library();
             $msg->add(msg_id::OBJECT_NOT_FOUND, [
                 msg_id::VAR_CLASS_NAME => $lib->class_to_name(phrase::class),
@@ -334,10 +336,15 @@ class phrase_data
         $src_lst = $this->sources($val_lst, $phr_lst, $trp_lst, $msg);
         $vars[json_fields::SOURCES] = $this->with_ids($src_lst, $msg);
         $this->debug_step('sources exported', count($vars[json_fields::SOURCES]));
-        $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg, $phr_lst);
+        // the values and results without a reload of each one, which takes longer than the time limit of the api
+        // for a page with many numbers; value_phrase_ids has loaded the group of each value with its name, description
+        // and phrases, the result list load the phrases of the results, so only the sources and formulas are set
+        $this->set_sources($val_lst, $src_lst, $msg);
+        $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg, $phr_lst, false);
         $this->debug_step('values exported', count($vars[json_fields::VALUES]));
         if ($incl_res) {
-            $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg, $phr_lst);
+            $this->set_formulas($res_lst, $frm_lst, $msg);
+            $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg, $phr_lst, false);
             $this->debug_step('results exported', count($vars[json_fields::RESULTS]));
         }
         if ($lan_id != languages::DEFAULT_ID) {
@@ -1281,7 +1288,7 @@ class phrase_data
             if (!in_array($name, $names)) {
                 $src = new source($msg->usr);
                 // a placeholder of a source that does not exist is shown without a number by the client
-                if ($src->load_by_name($name, $msg) != 0) {
+                if ($src->load_by_name($name, $msg) != 0 and $src->is_readable_by($msg->usr)) {
                     $result[] = $src;
                     $names[] = $name;
                 }
@@ -1359,21 +1366,85 @@ class phrase_data
      * @param user_message $msg to collect the export problems
      * @param phrase_list|null $phr_lst all phrases of the data, so that the status line names the phrases of a value
      *                                  or a result while it is exported (status_names)
+     * @param bool $do_load false for the values and results, whose walk has loaded what their export needs
      * @return array the export json of each object with its database id as the first field
      */
-    private function with_ids(array $lst, user_message $msg, ?phrase_list $phr_lst = null): array
+    private function with_ids(array $lst, user_message $msg, ?phrase_list $phr_lst = null, bool $do_load = true): array
     {
         global $sys;
         usort($lst, fn($a, $b) => $this->compare_ids($this->client_id($a), $this->client_id($b)));
         $exp_typ = [export_type::EXCL_TRANSLATIONS];
         $result = [];
         foreach ($lst as $obj) {
-            // e.g. the export of a value reads its group again, so a slow export names the phrases of the group
+            // e.g. the export of a word reads its refs, so a slow export names the object or the phrases of a value
             $sys->times->start_read($this->status_names($obj, $phr_lst));
-            $result[] = [json_fields::ID => $this->client_id($obj)] + $obj->export_json($msg, $exp_typ);
+            $result[] = [json_fields::ID => $this->client_id($obj)] + $obj->export_json($msg, $exp_typ, $do_load);
         }
         $sys->times->end_read();
         return $result;
+    }
+
+    /**
+     * set the loaded source on each value like the reload of value_base::load_source, because the values are
+     * exported without their reload and the source list has loaded each source only for its first value
+     *
+     * @param value_list $val_lst the values of the data
+     * @param array $src_lst the sources of the data with their names (sources)
+     * @param user_message $msg to report a source that cannot be loaded
+     * @return void
+     */
+    private function set_sources(value_list $val_lst, array $src_lst, user_message $msg): void
+    {
+        $src_by_id = [];
+        foreach ($src_lst as $src) {
+            $src_by_id[$src->id()] = $src;
+        }
+        foreach ($val_lst->lst() as $val) {
+            $src_id = $val->get_source_id();
+            if ($src_id <= 0) {
+                // so that the export names no empty source
+                $val->set_source(null);
+            } elseif (array_key_exists($src_id, $src_by_id)) {
+                $val->set_source($src_by_id[$src_id]);
+            } else {
+                $val->load_source($msg);
+            }
+        }
+    }
+
+    /**
+     * set the formula with its name on each result like the reload of result::export_json, because the results
+     * are exported without their reload and their list load maps only the formula id
+     *
+     * @param result_list $res_lst the results of the data
+     * @param formula_list $frm_lst the formulas of the data with their names, which most results use
+     * @param user_message $msg to report a formula that cannot be loaded
+     * @return void
+     */
+    private function set_formulas(result_list $res_lst, formula_list $frm_lst, user_message $msg): void
+    {
+        $frm_by_id = [];
+        foreach ($frm_lst->lst() as $frm) {
+            $frm_by_id[$frm->id()] = $frm;
+        }
+        foreach ($res_lst->lst() as $res) {
+            $frm_id = $res->formula_id();
+            if ($frm_id != 0) {
+                if (!array_key_exists($frm_id, $frm_by_id)) {
+                    // e.g. a formula that the data does not list, loaded once for all its results
+                    $frm = new formula($res->get_user());
+                    if ($frm->load_by_id($frm_id, $msg) != 0) {
+                        $frm_by_id[$frm_id] = $frm;
+                    } else {
+                        $frm_by_id[$frm_id] = null;
+                    }
+                }
+                // a formula that cannot be loaded leaves the id and an empty name like the reload
+                if ($frm_by_id[$frm_id] != null) {
+                    $res->set_formula($frm_by_id[$frm_id]);
+                }
+            }
+        }
     }
 
     /**
@@ -1391,7 +1462,7 @@ class phrase_data
      * @param object $obj a word, triple, formula, source, value or result of the data
      * @param phrase_list|null $phr_lst all phrases of the data to name the phrases of a value or a result without a read
      * @return array the names that the status line shows while the object is exported e.g. the phrases of the group
-     *               of a value, whose export reads the group again (sandbox_value::export_json); empty if unknown
+     *               of a value; empty if unknown
      */
     private function status_names(object $obj, ?phrase_list $phr_lst): array
     {

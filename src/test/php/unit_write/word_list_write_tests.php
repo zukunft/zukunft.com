@@ -154,7 +154,7 @@ class word_list_write_tests
         $wrd_lst = new word_list($t->usr1);
         $wrd_lst->load_by_names(array(word_names::ZH), $msg);
         $wrd_lst_linked = $wrd_lst->load_linked_words($sys->verb(verbs::IS), foaf_direction::UP, $msg);
-        // the complete names, because the display of more than six e.g. with the "Canton" of the 0.0.2 sample is cut
+        // the complete names, because the display of more than six is cut
         $target = [word_names::CANTON, word_names::CITY, word_names::COMPANY];
         $t->assert_contains('word_list->load_linked_words for "' . word_names::ZH . '" "' . verbs::IS . '" up', $wrd_lst_linked->names(), $target);
 

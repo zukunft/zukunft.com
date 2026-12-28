@@ -1290,14 +1290,13 @@ class data_object
         $vars[json_fields::VERSION] = def::PRG_VERSION;
 
         // a word with only a name goes into the compact word-list to keep the json short;
-        // a word with refs needs a full entry, because has_cfg does not cover the refs
-        // and a name-only entry would lose them; a word with translations needs it too,
-        // which has_cfg covers, because this export without load has only the translations in memory
+        // a word with refs or translations needs a full entry, which has_cfg covers,
+        // because this export without load has only the refs and translations in memory
         $wrd_vars = [];
         $wrd_names = [];
         $wrd_ref_keys = [];
         foreach ($this->word_list()->lst() as $wrd) {
-            if ($wrd->has_cfg() or count($wrd->ref_lst) > 0) {
+            if ($wrd->has_cfg()) {
                 $wrd_vars[] = $wrd->export_json($msg, [], false);
                 foreach ($wrd->ref_lst as $ref) {
                     $wrd_ref_keys[] = $ref->get_key();

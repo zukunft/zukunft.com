@@ -278,6 +278,15 @@
     {
       "name": "assumed",
       "description": "a conjecture or estimate from the dialogue, not directly measured."
+    },
+    {
+      "name": "retained"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "net"
     }
   ],
 
@@ -602,6 +611,18 @@
       "to": "martyr"
     },
     {
+      "name": "retained attention",
+      "from": "attention",
+      "verb": "kind of",
+      "to": "retained"
+    },
+    {
+      "name": "net reduction",
+      "from": "reduction",
+      "verb": "kind of",
+      "to": "net"
+    },
+    {
       "name": "power concentration",
       "from": "concentration",
       "verb": "of",
@@ -682,32 +703,32 @@
   "formulas": [
     {
       "name": "expected empirical ostracism studies",
-      "expression": "modern implementations of political ostracism * empirical studies per implemented removal institution",
+      "expression": "\"ostracism (institution)\",\"empirical studies\" = \"modern\",\"jurisdictions\" * \"implemented removal institution\",\"empirical studies\"",
       "description": "0 implementations x 20 studies per institution = 0 expected empirical studies. Core of the research-gap explanation: the empirical literature tracks implemented institutions, and ostracism has none. Expected result: 0 studies."
     },
     {
       "name": "annual naming risk, top tier",
-      "expression": "ostracisms per year / top-tier exposure group size",
+      "expression": "\"top-tier exposure group\",\"risk\",\"year\" = \"persons per year\" / \"top-tier exposure group\",\"persons\"",
       "description": "Expected result: 0.02 probability per year, range 0.005 to 0.05."
     },
     {
       "name": "career naming risk, top tier",
-      "expression": "annual naming risk, top tier * exposed career length",
+      "expression": "\"top-tier exposure group\",\"risk\",\"exposed career\" = \"risk\",\"year\" * \"exposed career\",\"years\"",
       "description": "Linear approximation of cumulative risk over the exposed career; acceptable for small annual probabilities. Expected result: 0.2 probability, range 0.05 to 0.5."
     },
     {
       "name": "gross deterrence fraction, top tier",
-      "expression": "career naming risk, top tier * risk aversion multiplier",
+      "expression": "\"top-tier exposure group\",\"deterrence\",\"fraction\" = \"risk\",\"exposed career\" * \"risk aversion multiplier\"",
       "description": "Fraction of top-tier aspirants expected to abandon or substantially moderate prominence-seeking when a credible ostracism with communication ban exists. Supports the dialogue hypothesis at the top tier. Expected result: 0.4 fraction, range 0.1 to 0.7."
     },
     {
       "name": "attention retained after substitution",
-      "expression": "1 - attention substitution fraction",
+      "expression": "\"retained attention\",\"fraction\" = 1 - \"attention substitution\",\"fraction\"",
       "description": "Expected result: 0.2 fraction, range 0.05 to 0.5."
     },
     {
       "name": "net reduction in prominence-seeking supply",
-      "expression": "gross deterrence fraction, top tier * attention retained after substitution",
+      "expression": "\"prominence seeker\",\"net reduction\",\"fraction\" = \"deterrence\",\"fraction\" * \"retained attention\",\"fraction\"",
       "description": "Net system-level effect after replacement figures fill vacated attention. The gross effect on individuals is large; the net effect on total prominence is roughly 5 to 10 times smaller because of attention substitution. Expected result: 0.08 fraction, range 0.01 to 0.35."
     }
   ],
@@ -1290,6 +1311,44 @@
       ],
       "number": 0.7,
       "source": "dialogue 2026-10-10"
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": ["ostracism (institution)", "modern", "jurisdictions", "implemented removal institution", "empirical studies", "assumed"],
+      "formula": "expected empirical ostracism studies",
+      "words": ["ostracism (institution)", "empirical studies", "assumed"],
+      "number": "0"
+    },
+    {
+      "context": ["ostracism (institution)", "persons per year", "top-tier exposure group", "persons", "assumed"],
+      "formula": "annual naming risk, top tier",
+      "words": ["top-tier exposure group", "risk", "year", "assumed"],
+      "number": "0.02"
+    },
+    {
+      "context": ["top-tier exposure group", "risk", "year", "exposed career", "years", "assumed"],
+      "formula": "career naming risk, top tier",
+      "words": ["top-tier exposure group", "risk", "exposed career", "assumed"],
+      "number": "0.2"
+    },
+    {
+      "context": ["top-tier exposure group", "risk", "exposed career", "risk aversion multiplier", "assumed"],
+      "formula": "gross deterrence fraction, top tier",
+      "words": ["top-tier exposure group", "deterrence", "fraction", "assumed"],
+      "number": "0.4"
+    },
+    {
+      "context": ["attention substitution", "fraction", "assumed"],
+      "formula": "attention retained after substitution",
+      "words": ["retained attention", "fraction", "assumed"],
+      "number": "0.2"
+    },
+    {
+      "context": ["top-tier exposure group", "deterrence", "retained attention", "fraction", "assumed"],
+      "formula": "net reduction in prominence-seeking supply",
+      "words": ["prominence seeker", "net reduction", "fraction", "assumed"],
+      "number": "0.08"
     }
   ]
 }

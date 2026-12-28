@@ -1951,6 +1951,13 @@ class word extends sandbox_code_id
         if ($this->get_view_id() > 0) {
             $has_cfg = true;
         }
+        // the impact and the refs are part of the export (see export_json), so a name-only entry would lose them
+        if ($this->impact != null) {
+            $has_cfg = true;
+        }
+        if (count($this->ref_lst) > 0) {
+            $has_cfg = true;
+        }
         // only the translations in memory e.g. of an import, because a check of the database
         // would load them a second time in the export (see word_list::export_json)
         if ($this->trl_lst != null) {

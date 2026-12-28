@@ -241,6 +241,8 @@ class system_page extends component
     // behind the id of the save form of the inputs for the own form of the assumptions
     const string CALC_ASSUMPTION_FORM_SUFFIX = '_assumptions';
     const string CALC_PAGE_REPORT = 'report';
+    // the url of the full page, which only the simple page has, so that the script shows the simple layout
+    const string CALC_PAGE_SIMPLE = 'simple';
     // the page of a word and of a triple without the id, which a unit links to (ui_list::unit_url)
     const string CALC_PAGE_UNIT_URL = 'unit_url';
     const string CALC_PAGE_UNIT_URL_WORD = 'word';
@@ -326,6 +328,7 @@ class system_page extends component
         'difference' => triples::CALCULATOR_DIFFERENCE,
         'cell' => triples::CALCULATOR_CELL,
         'sensitivity' => triples::CALCULATOR_SENSITIVITY,
+        'simple' => triples::CALCULATOR_SIMPLE,
     ];
     // the code ids of the verbs by the key that the script reads, which gets their names from the type cache
     const array CALC_PAGE_VERB_CODE_IDS = [
@@ -372,6 +375,9 @@ class system_page extends component
         msg_id::CALCULATOR_CHECK_STATUS,
         msg_id::CALCULATOR_CHECK_MATCH,
         msg_id::CALCULATOR_CHECK_DIFFERS,
+        msg_id::CALCULATOR_SCENARIOS,
+        msg_id::CALCULATOR_OWN_NUMBERS,
+        msg_id::CALCULATOR_INSTEAD_OF,
         msg_id::FIELD_TAG_MEASURED,
         msg_id::FIELD_TAG_ASSUMED,
         msg_id::QUALITY_MARK_CONVERTED,
@@ -1779,6 +1785,113 @@ class system_page extends component
     }
 
     /**
+     * the title of the simple calculator page with the short texts of the page phrase and one argument box per side
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @param data_object|null $cfg the request cache with the calculator triples of the page
+     * @return string the html code of the title, with the title of the full page for a phrase without the short texts
+     */
+    function simple_calculator_title(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        user_message                                          $msg,
+        ?data_object                                          $cfg
+    ): string
+    {
+        $result = '';
+        if (($dbo instanceof word or $dbo instanceof triple) and $dbo->name() != '' and $cfg != null) {
+            $html = new html_base();
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
+            $page = $calc->simple_page();
+            $lead = $calc->simple_hint($page);
+            $result = $html->block(html_base::H4, $html->esc($calc->simple_label($page) ?: $calc->title()))
+                . ($lead == '' ? '' : $html->p($html->esc($lead)))
+                . new ui_list()->simple_arguments($calc, $dbo, $cfg, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * the input panel of the simple calculator page of the server: links for the presets and the numbers of the
+     * sliders, without a save (ui_list::simple_inputs)
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @param user_message $msg to report a problem of the load
+     * @param data_object|null $cfg the request cache with the calculator triples and the values of the page
+     * @param array $url_arr the url parameters of the page with the numbers of a preset
+     * @return string the html code of the inputs or an empty string if the simple page has none
+     */
+    function simple_calculator_input(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        user_message                                          $msg,
+        ?data_object                                          $cfg,
+        array                                                 $url_arr
+    ): string
+    {
+        global $mtr;
+        $result = '';
+        if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
+            $html = new html_base();
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
+            $inputs = new ui_list()->simple_inputs($calc, $dbo, $cfg, $url_arr, $msg);
+            if ($inputs != '') {
+                $heading = $calc->simple_label($calc->group(triples::CALCULATOR_INPUT))
+                    ?: $mtr->txt(msg_id::CALCULATOR_INPUTS);
+                $result = $html->block(html_base::H2, $html->esc($heading)) . $inputs;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the result panel of the simple calculator page of the server with the link to the full page
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @param user_message $msg to report a problem of the load or a stored result that differs
+     * @param data_object|null $cfg the request cache with the calculator triples, the values and the results
+     * @param array $url_arr the url parameters of the page with the numbers of a preset and url_var::JAVASCRIPT
+     * @return string the html code of the results or an empty string for a phrase without a calculator
+     */
+    function simple_calculation_result(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        user_message                                          $msg,
+        ?data_object                                          $cfg,
+        array                                                 $url_arr
+    ): string
+    {
+        global $mtr;
+        $result = '';
+        $calc = null;
+        if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
+        }
+        if ($calc?->is_calculator()) {
+            $html = new html_base();
+            $heading = $calc->simple_label($calc->group(triples::CALCULATOR_RESULT_COLUMN));
+            // a user who has asked for the page of the server gets also the full page of the server
+            $url = $this->calculator_url($dbo);
+            if (($url_arr[url_var::JAVASCRIPT] ?? '') == url_var::FALSE) {
+                $url = html_base::url_set_par($url, url_var::JAVASCRIPT, url_var::FALSE);
+            }
+            $more = $html->ref($url, $mtr->txt(msg_id::AND_MORE));
+            $result = ($heading == '' ? '' : $html->block(html_base::H2, $html->esc($heading)))
+                . new ui_list()->simple_results($calc, $dbo, $cfg, $url_arr, $msg)
+                . $html->block(html_base::P, $more, styles::TEXT_CENTER);
+        }
+        return $result;
+    }
+
+    /**
+     * @param word|triple $dbo the phrase of the page
+     * @return string the url of the full calculator page of the phrase
+     */
+    private function calculator_url(word|triple $dbo): string
+    {
+        $msk = html_base::view_for_url(views::CALCULATOR);
+        return new html_base()->page_url([url_var::MASK => $msk, url_var::ID => $dbo->phrase()->id()]);
+    }
+
+    /**
      * the button that saves the changed numbers of a calculator page and then shows the page again
      * (see frontend::action_calculator_save); a post form, because it changes data, which every
      * number field joins by its form attribute
@@ -1865,13 +1978,15 @@ class system_page extends component
      * @param user_message $msg with the requesting user and to report an api answer without the phrase data
      * @param data_object|null $cfg the request cache, which says if the phrase data may be read from the api
      * @param array $url_arr the url parameters of the editor page, which the login link returns to after a refused save
+     * @param bool $is_simple true if the preview is the simple page (views::SIMPLE_CALCULATOR)
      * @return string the html code of the editor or an empty string if the page has no phrase or no javascript is allowed
      */
     function calculator_editor(
         db_object|type_object|combine_named|sandbox_list|null $dbo,
         user_message                                          $msg,
         ?data_object                                          $cfg,
-        array                                                 $url_arr = []
+        array                                                 $url_arr = [],
+        bool                                                  $is_simple = false
     ): string
     {
         $result = '';
@@ -1879,6 +1994,11 @@ class system_page extends component
         if ($is_phrase and $dbo->name() != '' and $this->calculator_uses_javascript($msg)) {
             $html = new html_base();
             $seed = $this->calculator_editor_seed($dbo->phrase(), $msg, $cfg);
+            // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
+            $settings = $this->calculator_page_settings($dbo, null, '', '', $msg);
+            if ($is_simple) {
+                $settings[self::CALC_PAGE_SIMPLE] = $html->url_with_user($this->calculator_url($dbo));
+            }
             // the session token, which the save of the editor sends to the api in the csrf header
             $result = $html->link_style(files::CALCULATOR_EDITOR_STYLE)
                 . $html->link_style(files::FORMULA_EDITOR_STYLE)
@@ -1892,8 +2012,7 @@ class system_page extends component
                     self::CALC_EDITOR_LOGIN => $html->url_with_back($html->view_url(views::LOGIN), $url_arr),
                     self::CALC_EDITOR_DOCS => new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON)])
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
-                // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
-                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, null, '', '', $msg))
+                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $settings)
                 . $this->api_status_script()
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT)
                 . $html->script_src(files::FORMULA_EDITOR_SCRIPT)
@@ -2275,6 +2394,34 @@ class system_page extends component
                 . $this->calculator_page_data($cfg, $msg)
                 . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $settings)
                 . $this->api_status_script()
+                . $html->script_src(files::CALCULATOR_JSON_SCRIPT);
+        }
+        return $result;
+    }
+
+    /**
+     * the simple calculator page that the browser builds with the script and the data of the calculator page, but
+     * without a save
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @param user_message $msg with the requesting user to read the phrase types
+     * @param data_object|null $cfg the request cache with the phraseData answer of the page
+     * @return string the html code of the host, the json data and the script
+     */
+    function simple_calculator_json(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        user_message                                          $msg,
+        ?data_object                                          $cfg
+    ): string
+    {
+        $result = '';
+        if ($this->is_javascript_calculator($dbo, $msg, $cfg)) {
+            $html = new html_base();
+            $settings = $this->calculator_page_settings($dbo, null, '', '', $msg);
+            $settings[self::CALC_PAGE_SIMPLE] = $html->url_with_user($this->calculator_url($dbo));
+            $result = $html->div('', view_styles::USE_CASE_SIMPLE, self::CALC_PAGE_HOST_ID)
+                . $this->calculator_page_data($cfg, $msg)
+                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $settings)
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT);
         }
         return $result;

@@ -32,7 +32,8 @@ sudo /var/www/html/script/copy_prod_db.sh
 
 The script only reads from prod. It replaces the emails and ip addresses and removes the passwords, keys, phone numbers,
 official ids, sessions, system log and open jobs of prod; only the admins keep these user data. The user names, first and
-last names and the data of the users stay, so the test pod needs the same access protection as prod. If a step fails,
+last names and the data of the users stay, so the test pod needs the same access protection as prod. As the last step
+`bin/pod_check.php` checks the pages of the test pod with the copy. If a step fails or a page is wrong,
 the database of before is used again, else it is kept as `<name>_old` until the next copy. It works only with
 `ENV=test`, postgres and the database on the test server.
 
@@ -84,6 +85,7 @@ two pages yourself in a browser, unless the page has the sample setup of the tab
 | CBAM_tree_calculator_sample.html | CBAM_tree_calculator.html | use_cases/cbam_calculator.json with its view CBAM Part Tree Calculator | none yet | none yet | none yet |
 | ahv_vat_vote_sample.html | ahv_vat_vote.html, ahv_vat_vote_single.html (no test writes them yet) | use_cases/ahv_vat_vote.json, calculator files | none yet | none yet | none yet |
 | npp_ch_vote_sample.html | npp_ch_vote.html, npp_ch_vote_js.html, npp_ch_vote_editor.html | use_cases/npp_ch_vote.json, calculator files, editor_views.json | npp_ch_vote_diff.md, npp_ch_vote_editor_diff.md | the presets optimistic, base, recent, pessimistic | npp_ch_vote_diff_optimistic.md, _base.md, _recent.md, _pessimistic.md |
+| npp_ch_vote_simple_sample.html | npp_ch_vote_simple.html, npp_ch_vote_simple_js.html, npp_ch_vote_simple_de.html, npp_ch_vote_simple_editor.html | use_cases/npp_ch_vote.json, calculator files | npp_ch_vote_simple_diff.md, npp_ch_vote_simple_editor_diff.md | the presets base, recent, pessimistic | npp_ch_vote_simple_diff_base.md, _recent.md, _pessimistic.md |
 | share_buy_sell_abb_sample.html | share_buy_sell_abb_no_js.html, share_buy_sell_abb_js.html | use_cases/share_buy_sell_abb.json, calculator files | share_buy_sell_abb_diff.md | standard, high, low | share_buy_sell_abb_diff_standard.md, _high.md, _low.md |
 | calculator_editor_sample.html | calculator_editor.html | use_cases/pv_lifetime_balance.json, editor_views.json, calculator_views.json | none yet | none yet | none yet |
 | formula_editor_sample.html | formula_editor.html | use_cases/pv_lifetime_balance.json, calculator_views.json | none yet | none yet | none yet |
@@ -215,6 +217,14 @@ systemctl status zukunft-jobs.timer        # is the timer active and when is the
 systemctl list-timers zukunft-jobs.timer   # last and next elapse
 journalctl -u zukunft-jobs                 # the start, end and errors of the past job runs
 journalctl -u zukunft-jobs -f              # follow the output of the next run live
+```
+
+To check that the scheduler executes a new job, which takes up to five minutes (also the last step of each install):
+
+```bash
+sudo -u www-data php /var/www/html/bin/job_check.php              # use your WEB_USER and WWW_ROOT
+docker compose exec -u www-data app php bin/job_check.php         # docker, whose scheduler is the service jobs
+docker compose logs jobs                                          # docker, the output of the past job runs
 ```
 
 ### run the dispatcher once by hand

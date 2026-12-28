@@ -7,20 +7,20 @@
         "class": "word"
     },
     {
-        "id": 4001,
-        "name": "Asset Class",
+        "id": 8984,
+        "name": "asset class",
+        "description": "a group of investments with the same kind of risk and return that a bank lists together e.g. equities or bonds",
+        "class": "triple"
+    },
+    {
+        "id": 2592,
+        "name": "bank",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 3777,
-        "name": "Bank",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 4009,
-        "name": "Banks",
+        "id": 3953,
+        "name": "banks",
         "type_id": 1,
         "class": "word"
     },
@@ -55,14 +55,14 @@
         "class": "triple"
     },
     {
-        "id": 4640,
+        "id": 4668,
         "name": "bond (finance)",
         "description": "the finance reading of the ambiguous word 'bond': a debt security under which the issuer owes the holders the face value and the interest",
         "class": "triple"
     },
     {
-        "id": 3782,
-        "name": "Brand",
+        "id": 717,
+        "name": "brand",
         "type_id": 1,
         "class": "word"
     },
@@ -70,12 +70,6 @@
         "id": 268,
         "name": "canton",
         "description": "a member state of the Swiss federation",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3758,
-        "name": "Canton",
         "type_id": 1,
         "class": "word"
     },
@@ -92,7 +86,7 @@
         "class": "triple"
     },
     {
-        "id": 4727,
+        "id": 4755,
         "name": "child portfolio",
         "description": "the part of the original portfolio that one child receives; every child portfolio is a child portfolio, so that the page shows one input and one column per child",
         "class": "triple"
@@ -142,17 +136,10 @@
         "class": "word"
     },
     {
-        "id": 3957,
-        "name": "Company",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3732,
-        "name": "Company main ratio",
-        "description": "The main ratio relevant for a company",
-        "type_id": 1,
-        "class": "word"
+        "id": 825,
+        "name": "company main ratio",
+        "description": "the ratios that are shown for every company e.g. in the column of the company list",
+        "class": "triple"
     },
     {
         "id": 417,
@@ -182,12 +169,6 @@
         "class": "word"
     },
     {
-        "id": 4004,
-        "name": "Country",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
         "id": 3040,
         "name": "country code",
         "description": "the two-letter ISO 3166-1 alpha-2 code of a country, used as the prefix of its postal codes",
@@ -197,12 +178,6 @@
         "id": 495,
         "name": "currency",
         "description": "A currency is a system of money in common use within a specific environment over time, especially for people in a nation state. It is typically issued and controlled by a central bank or monetary authority and serves as a medium of exchange, unit of account, and store of value.",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3961,
-        "name": "Currency",
         "type_id": 1,
         "class": "word"
     },
@@ -252,7 +227,7 @@
         "class": "word"
     },
     {
-        "id": 4044,
+        "id": 4045,
         "name": "existing NPP",
         "description": "Beznau 1 and 2, G\u00f6sgen and Leibstadt",
         "class": "triple"
@@ -325,7 +300,7 @@
         "class": "word"
     },
     {
-        "id": 11664,
+        "id": 11692,
         "name": "income decile",
         "class": "triple"
     },
@@ -357,7 +332,7 @@
         "class": "word"
     },
     {
-        "id": 9007,
+        "id": 9035,
         "name": "major currency",
         "description": "one of the most traded currencies of the foreign exchange market: the US dollar, the euro, the Japanese yen, the pound sterling, the Australian dollar, the Canadian dollar and the Swiss franc",
         "class": "triple"
@@ -383,7 +358,7 @@
         "class": "triple"
     },
     {
-        "id": 12598,
+        "id": 12626,
         "name": "micro market",
         "description": "the smallest market segment in which a consumer chooses between offers, e.g. online book retail and not online retail, or Internet search and not Internet services",
         "class": "triple"
@@ -409,13 +384,13 @@
         "class": "triple"
     },
     {
-        "id": 4043,
+        "id": 4044,
         "name": "new NPP",
         "description": "a nuclear power plant built after the vote of 2027, in operation from about 2050",
         "class": "triple"
     },
     {
-        "id": 12384,
+        "id": 12412,
         "name": "online encyclopedia",
         "class": "triple"
     },
@@ -457,13 +432,14 @@
         "class": "word"
     },
     {
-        "id": 12383,
+        "id": 12411,
         "name": "printed encyclopedia",
         "class": "triple"
     },
     {
-        "id": 3784,
-        "name": "Product",
+        "id": 1100,
+        "name": "product",
+        "description": "the goods and services that are produced",
         "type_id": 1,
         "class": "word"
     },
@@ -508,13 +484,7 @@
         "class": "word"
     },
     {
-        "id": 4005,
-        "name": "Region",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3831,
+        "id": 3832,
         "name": "replacement mix",
         "description": "the mix of the electricity that the PV electricity replaces at the margin, the second reference next to the Swiss consumption mix",
         "class": "triple"
@@ -541,13 +511,13 @@
         "class": "word"
     },
     {
-        "id": 11885,
+        "id": 11913,
         "name": "scenario period",
         "description": "the convergence period of a fixed scenario of the page",
         "class": "triple"
     },
     {
-        "id": 12927,
+        "id": 12955,
         "name": "scenario price",
         "description": "a CO2 price to compare the climate cost of a trip",
         "class": "triple"
@@ -568,13 +538,7 @@
         "class": "word"
     },
     {
-        "id": 4003,
-        "name": "Sector",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 5960,
+        "id": 5988,
         "name": "sector of revenue",
         "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case",
         "class": "triple"
@@ -621,7 +585,7 @@
         "class": "word"
     },
     {
-        "id": 11862,
+        "id": 11890,
         "name": "wealth cap level",
         "description": "the net wealth that one person keeps in the long run; the part above it is taxed away over the convergence period",
         "class": "triple"
@@ -644,12 +608,6 @@
         "name": "year",
         "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.",
         "type_id": 11,
-        "class": "word"
-    },
-    {
-        "id": 3701,
-        "name": "Year",
-        "type_id": 1,
         "class": "word"
     },
     {
