@@ -80,14 +80,14 @@ class display_list extends html_base
             $result .= $this->ref_view($msk_id, $entry->id, $entry->name) . ' ';
             // add a link to move this item up if not the first item
             if ($row_nbr > 1) {
-                $result = $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::UP), url_var::UP) . ' ';
+                $result .= $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::UP), url_var::UP) . ' ';
             }
             if ($row_nbr > 1 and $row_nbr < $num_rows) {
                 $result .= '/';
             }
             // add a link to move this item down if not the last item
             if ($row_nbr < $num_rows) {
-                $result = $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::DOWN), url_var::DOWN) . ' ';
+                $result .= $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::DOWN), url_var::DOWN) . ' ';
             }
             if (html_base::UI_USE_BOOTSTRAP) {
                 $result .= '</td><td>';
