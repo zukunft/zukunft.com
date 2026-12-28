@@ -90,9 +90,12 @@ class json_io
         foreach ($phr_names as $phr_name) {
             $this->phr_lst->add_name($phr_name, $msg);
         }
-        $file_name = $path . implode('_', $phr_names) . files::JSON;
-        file_put_contents($file_name, $this->export($msg));
-        return $file_name;
+        $result = $path . implode('_', $phr_names) . files::JSON;
+        if (file_put_contents($result, $this->export($msg)) === false) {
+            log_err_msg('Failed to write export file ' . $result, $msg);
+            $result = '';
+        }
+        return $result;
     }
 
     // import zukunft.com data from json
