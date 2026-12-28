@@ -115,7 +115,7 @@ class job_runner
 
         // read the pending jobs from the existing job structure
         $jobs = new job_list($this->usr);
-        $jobs->load_by_status(job_statuum::STATUS_NEW, $msg);
+        $jobs->load_next($msg);
 
         // select the due jobs in execution order
         $due_lst = $this->due_jobs($jobs, $now);

@@ -69,6 +69,7 @@ use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 global $db_con;
@@ -144,7 +145,7 @@ if ($db_con->is_open()) {
                 $msg->usr = $t->usr1;
                 $t_db->update_files_with_not_yet_fixed_db_id($t, $msg);
 
-                // as the last step verify the type list api message against the fully reset database
+                // as the last check verify the type list api message against the fully reset database
                 // because src/test/resources/api/type_lists/type_lists.json is used by the unit tests
                 // if the type_list created by this reset_db script differs
                 // from the type_list created by test.php
@@ -152,6 +153,9 @@ if ($db_con->is_open()) {
                 // src/main/resources/db_code_links/change_fields.csv of the predefined fields
                 $msg->usr = $t->usr1;
                 $t_db->type_list_check($t, $msg);
+
+                // the passwords of the 0.0.2 sample users like at the end of test.php
+                new import_write_tests()->run_v002_user_hash($t);
 
                // end the admin session used for the api calls of the test scripts
                 $t->api_logout();

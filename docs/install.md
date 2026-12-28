@@ -78,7 +78,7 @@ With `--host` there is no such question. The install asks only for the database 
 the `.env` of the checkout beside `install.sh` as default, and uses its other settings as they are. It stops if `dev` is
 selected for the `.env` of a test or prod pod.
 
-To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wiki.debian.org/LaMp) and
+To install this version 0.0.3 use a LAPP / LAMP server (https://wiki.debian.org/LaMp) and
 1) copy all files to the www root path (e.g. /var/www/html/)
 2) copy all files of bootstrap 4.1.3 or higher to /var/www/html/external_lib/bootstrap/4.1.3/
 3) copy all files of fontawesome to /var/www/html/external_lib/fontawesome/
@@ -123,6 +123,24 @@ database exists.
 Always kept are `sudo`, a web root that is not the program of the install, the copies of a replaced `.env`, the files of the
 import of 0.0.2 and the settings of the removed packages in `/etc`.
 
+## Upgrade from 0.0.2
+
+Only once, for the first prod installation of the release 0.0.3: the direct install and the ansible role import the files
+of `~/zukunft_0_0_2_data/` on the computer where the install is started in `~/`. Docker has no import of 0.0.2.
+
+- `zukunft_v0.0.2_users.json` and e.g. `zukunft_v0.0.2_data_justus.json`, created by `php bin/convert_v0.0.2.php --out=...`
+- `zukunft_v0.0.2_user_hash.csv` with the new passwords; every other user sets a new one by the password reset:
+```csv
+user_name,password_hash
+justus,$2y$12$...
+```
+A hash is created with `php -r 'echo password_hash(readline("password: "), PASSWORD_BCRYPT), PHP_EOL;'`, the password has
+8 to 72 characters.
+
+The import changes the names to small letters, but not proper names and symbols, and uses the existing words and triples.
+
+Delete the folder after the check of the new pod, because it holds personal data.
+
 ## Environment file (.env) location
 
 The `.env` file holds the deployment secrets (database credentials, the initial login passwords,
@@ -142,6 +160,10 @@ passwords (`ADMIN_PW`, `CO_ADMIN_PW`, `USER_PW`, `CO_USER_PW`) in that `.env` ri
 initial users have been created (they are stored bcrypt-hashed in the database); the database
 connection passwords are kept because the app needs them, and the database admin passwords for a later setup
 of the database e.g. with `DB_SETUP=true`.
+
+The names `ADMIN_USER`, `CO_ADMIN_USER`, `USER_NAME` and `CO_USER_NAME` must not start with `zukunft.com`, because a
+system user, which is each user with such a name or with a profile above the admin (id 12), never logs in by the login
+view, the activation link or the password reset (`user::can_login`). The server admin page is not affected.
 
 `install.sh` starts with the first `.env` that it finds and names it: the one of the installed pod
 (`/var/lib/zukunft/installed_pod`), the one above the web root, the one in the web root, then the one of a checkout beside
@@ -238,7 +260,8 @@ The cached pages without login are in the view `db_cache_pages_public`. It is em
 of the access log of the web server, but not of the user log and the system times.
 
 A visitor cannot change data, with one exception: the first request of a new ip that is not answered by `zukunft_cache`
-adds a row to `users` with its change log, because the limits and the user log are counted per ip.
+adds a row to `users` with its change log, because the limits and the user log are counted per ip. The requests of the pod
+itself e.g. from `::1` use the fixed user `localhost`.
 
 `script/install.sh` and the ansible role (`vault_db_cache_password`, `vault_db_read_password`,
 `vault_db_pod_admin_password`) create the users that have a password. To add them to an existing pod with a setup user,

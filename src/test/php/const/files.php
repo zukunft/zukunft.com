@@ -151,6 +151,17 @@ class files
     CONST string NPP_CASE_PESSIMISTIC = 'pessimistic';
     CONST array NPP_CASES = [self::NPP_CASE_OPTIMISTIC, self::NPP_CASE_BASE, self::NPP_CASE_RECENT,
         self::NPP_CASE_PESSIMISTIC];
+    // the same for the simple page of the Swiss NPP vote, whose three presets have the names of the full page
+    CONST string NPP_CH_VOTE_SIMPLE_NO_JS = 'npp_ch_vote_simple';
+    CONST string NPP_CH_VOTE_SIMPLE_JS = 'npp_ch_vote_simple_js';
+    CONST string NPP_CH_VOTE_SIMPLE_SAMPLE = 'npp_ch_vote_simple_sample';
+    CONST string NPP_CH_VOTE_SIMPLE_DIFF = 'npp_ch_vote_simple_diff';
+    CONST string NPP_CH_VOTE_SIMPLE_CASES = test_paths::JS . 'npp_ch_vote_simple_cases' . self::JS;
+    CONST string NPP_SIMPLE_CASE_DIFF_PREFIX = self::NPP_CH_VOTE_SIMPLE_DIFF . '_';
+    CONST array NPP_SIMPLE_CASES = [self::NPP_CASE_BASE, self::NPP_CASE_RECENT, self::NPP_CASE_PESSIMISTIC];
+    // ... and its editor with the report of the differences of the page preview to the simple page
+    CONST string NPP_CH_VOTE_SIMPLE_EDITOR = 'npp_ch_vote_simple_editor';
+    CONST string NPP_CH_VOTE_SIMPLE_EDITOR_DIFF = 'npp_ch_vote_simple_editor_diff';
     // the calculator page of the example portfolio split that the server renders without javascript
     CONST string PORTFOLIO_SPLIT_CALCULATOR_NO_JS ='portfolio_split_calculator_no_js';
     // the same page that the browser builds with javascript from the database
@@ -287,6 +298,11 @@ class files
     // ... of the notes
     CONST string SCENARIO_NOTE_TEXT = 'note_text';
     CONST string SCENARIO_NOTE_TEXT_UNCHANGED = 'note_text_unchanged';
+    // ... of the items of the simple page
+    CONST string SCENARIO_SIMPLE_LABEL = 'simple_label';
+    CONST string SCENARIO_SIMPLE_SHOW = 'simple_show';
+    CONST string SCENARIO_SIMPLE_HIDE = 'simple_hide';
+    CONST string SCENARIO_SIMPLE_HIDE_SHOW = 'simple_hide_show';
     // ... of the sources
     CONST string SCENARIO_SOURCE_DESCRIPTION = 'source_description';
     CONST string SCENARIO_SOURCE_RENAME = 'source_rename';
@@ -409,6 +425,8 @@ class files
     CONST string ANSIBLE_MAIN_TASKS = test_paths::ANSIBLE_TASKS . 'main.yml';
     // the tasks of the role that install the program with the sudoers entry of the web user
     CONST string ANSIBLE_PROGRAM_TASKS = test_paths::ANSIBLE_TASKS . 'program.yml';
+    // the tasks of the role for the one-time import of the users and the data of 0.0.2
+    CONST string ANSIBLE_IMPORT_V002_TASKS = test_paths::ANSIBLE_TASKS . 'import_v002.yml';
     // the .env of a pod by its placeholders, the template of the .env of the role, whose vars "install.sh ansible"
     // writes from the .env (set_env.sh), and the services of the docker install
     CONST string SET_ENV_SCRIPT = test_paths::SHELL_SCRIPTS . 'set_env.sh';
@@ -693,6 +711,8 @@ class files
     CONST string IMPORT_WTW_SAMPLE = test_paths::IMPORT_V_DEM . 'wtw_sample' . self::JSON;
     // the users json of the 0.0.2 sample, next to the data json of each user (import_v002_files::data_file)
     CONST string IMPORT_V002_SAMPLE_USERS = test_paths::IMPORT_V002 . 'zukunft_v0.0.2_sample_users' . self::JSON;
+    // the csv with the new password hashes in the home folder of the developer, which is never part of the repository
+    CONST string IMPORT_V002_USER_HASH = 'zukunft_0_0_2_data' . DIRECTORY_SEPARATOR . 'zukunft_v0.0.2_user_hash.csv';
     CONST string IMPORT_CURRENCY_WIKIPEDIA = test_paths::IMPORT_WIKIPEDIA . 'currency' . self::JSON;
     // the summary of the Zurich page with a pronunciation in the lead text for the wikipedia refresh tests
     CONST string IMPORT_WIKIPEDIA_SUMMARY_ZURICH = test_paths::IMPORT_WIKIPEDIA_CACHE . 'summary_Zurich' . self::JSON;

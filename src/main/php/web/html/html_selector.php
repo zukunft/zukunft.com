@@ -75,7 +75,7 @@ class html_selector
             // a datalist gets no dummy entry, because the datalist options are suggested input
             // values and the 'please select' text must never be posted as an object name
             if ($this->type != self::TYPE_DATALIST) {
-                $result .= '<option value="0" selected>' . $this->dummy_text . '</option>';
+                $result .= '<option value="0" selected>' . htmlspecialchars($this->dummy_text, ENT_QUOTES) . '</option>';
             }
         }
 
@@ -95,7 +95,7 @@ class html_selector
                     // option cannot be preselected, the prefill is done via the value of the text
                     // input (see start_selector)
                     $result .= '<option ' . html_names::VALUE . '="' . $option_text . '"'
-                        . ' ' . html_names::DATA_VALUE . '="' . $key . '"></option>';
+                        . ' ' . html_names::DATA_VALUE . '="' . htmlspecialchars((string)$key, ENT_QUOTES) . '"></option>';
                 } else {
                     // escaped, because a key can be a text e.g. a css font family with a quoted font name
                     $result .= '<option value="' . htmlspecialchars((string)$key, ENT_QUOTES) . '" ' . $row_option . ' >' . $option_text . '</option>';
@@ -154,7 +154,7 @@ class html_selector
             */
             if ($this->type == self::TYPE_DATALIST) {
                 $result .= '<' . html_names::INPUT . ' type="' . html_base::INPUT_TEXT . '" list="' . $dom_id . '_list" class="' . $bs_class . '" name="' . $this->name . '" form="' . $this->form . '" id="' . $dom_id . '" ' . $this->attribute . $tip;
-                if (array_key_exists($this->selected, $this->lst)) {
+                if ($this->lst !== null and $this->selected !== null and array_key_exists($this->selected, $this->lst)) {
                     // the pre-filled value is the submitted field value (e.g. a phrase name)
                     // so escape it like every other form field value (see html_base::input)
                     $result .= ' ' . html_names::VALUE . '="' . htmlspecialchars($this->lst[$this->selected], ENT_QUOTES) . '"';

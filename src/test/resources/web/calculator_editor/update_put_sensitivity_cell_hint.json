@@ -19,7 +19,7 @@
                 "to": "new NPP sensitivity cell levelised cost"
             },
             {
-                "id": 4241,
+                "id": 4243,
                 "name": "new NPP sensitivity hint",
                 "description": "each cell: the levelised cost and the change of the household bill",
                 "from": "new NPP sensitivity",
@@ -32,11 +32,11 @@
         "delete": [
             {
                 "class": "triple",
-                "id": 4579
+                "id": 4597
             },
             {
                 "class": "triple",
-                "id": 4432
+                "id": 4440
             }
         ]
     }

@@ -30,10 +30,10 @@ SecRule REMOTE_ADDR "@ipMatch 127.0.0.1,::1" "id:1001,phase:1,pass,nolog,chain"
 
 # a password can have any sign and must never be written to the log
 SecAction "id:1002,phase:1,pass,nolog,\
-    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS_POST:uw,\
-    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS_POST:uwr,\
-    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS_POST:password,\
-    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS_POST:re_password"
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:uw,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:uwr,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:password,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:re_password"
 
 # the exceptions of the fields whose signs look like an attack, each for one field and one rule; the fields are
 # url_var::USER_EXPRESSION and DESCRIPTION, with 8 in front for the value before the change

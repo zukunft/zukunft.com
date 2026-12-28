@@ -77,16 +77,10 @@ sudo /var/www/html/script/uninstall.sh
 
 ### Upgrade from 0.0.2
 
-Only once, for the release 0.0.3: the last step of `install.sh` that changes the pod imports the users and their data
-of zukunft.com 0.0.2 from `/var/lib/zukunft/import_v0.0.2/`, the users json before the data json of each user. Before
-the start of `install.sh`, copy the files of `php bin/convert_v0.0.2.php --out=...` e.g. `zukunft_v0.0.2_users.json` and
-`zukunft_v0.0.2_data_justus.json` there:
-```bash
-install -d -m 0750 -o root -g www-data /var/lib/zukunft/import_v0.0.2
-install -m 0640 -o root -g www-data zukunft_v0.0.2_*.json /var/lib/zukunft/import_v0.0.2/
-```
-The folder is outside the docroot, because the users json holds personal data, so delete the files after the install.
-The install in docker has no such step. Each later release upgrades the database by a script instead.
+Only once, for the first prod installation of the release 0.0.3: **before the installation is started in `~/`,
+store the production user and data files of zukunft.com 0.0.2 in `~/zukunft_0_0_2_data/`**.
+
+After a successful install, delete the `zukunft_0_0_2_data` folder and the files from the server.
 
 ### Samples of the .env
 

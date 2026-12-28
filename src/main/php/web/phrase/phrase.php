@@ -890,18 +890,24 @@ class phrase extends combine_named
     /**
      * the default view of the phrase e.g. the calculator of example PV installation, which a link
      * calls with the phrase id, negative for a triple (see frontend::dbo_for_url); only a phrase
-     * view takes a phrase id, so any other default view is not used
+     * view takes a phrase id, so any other default view is not used; instead of the simple calculator
+     * the full page is used if the config of the user asks for it (config::links_simple_calculator)
      *
      * @return int the database id of the default phrase view of the phrase or 0 if it has none
      */
     function own_view_id(): int
     {
+        global $ui_sys;
         $msk_id = $this->obj()?->view_id() ?? 0;
-        return in_array(url_var::view_code_id($msk_id), views::PHRASE_MASKS_CODE_IDS, true) ? $msk_id : 0;
+        $code_id = url_var::view_code_id($msk_id);
+        if ($code_id === views::SIMPLE_CALCULATOR and $ui_sys?->cfg?->links_simple_calculator() === false) {
+            $msk_id = url_var::view_id(views::CALCULATOR);
+        }
+        return in_array($code_id, views::PHRASE_MASKS_CODE_IDS, true) ? $msk_id : 0;
     }
 
     /**
-     * @return bool true if this phrase is a triple by which a phrase with the calculator view refines
+     * @return bool true if this phrase is a triple by which a phrase with a calculator view refines
      *              another phrase, e.g. "global climate change cost 2026" refines "potential loss",
      *              so that the calculator explains the numbers of that phrase (phrase_list::calculator_url)
      */
@@ -910,7 +916,7 @@ class phrase extends combine_named
         $refines = ($this->get_verb()?->get_code_id() == verbs::REFINES);
         $refines_phrase = ($refines and $this->get_to() != null);
         $from_view_id = $refines_phrase ? ($this->get_from()?->own_view_id() ?? 0) : 0;
-        return url_var::view_code_id($from_view_id) === views::CALCULATOR;
+        return in_array(url_var::view_code_id($from_view_id), views::CALCULATOR_VIEWS, true);
     }
 
     /**

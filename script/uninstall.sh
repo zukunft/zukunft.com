@@ -285,7 +285,11 @@ removeDatabase() {
         done
         sql="DROP ROLE IF EXISTS $DB_USER, ${DB_USER}_setup, ${DB_USER}_cache, ${DB_USER}_read, ${DB_USER}_admin"
         if [[ "$DB" == "MySQL" ]]; then
-            sql="DROP USER IF EXISTS '$DB_USER'@'localhost', '$DB_USER'@'127.0.0.1'"
+            sql="DROP USER IF EXISTS '$DB_USER'@'localhost', '$DB_USER'@'127.0.0.1',"
+            sql+=" '${DB_USER}_setup'@'localhost', '${DB_USER}_setup'@'127.0.0.1',"
+            sql+=" '${DB_USER}_cache'@'localhost', '${DB_USER}_cache'@'127.0.0.1',"
+            sql+=" '${DB_USER}_read'@'localhost', '${DB_USER}_read'@'127.0.0.1',"
+            sql+=" '${DB_USER}_admin'@'localhost', '${DB_USER}_admin'@'127.0.0.1'"
         fi
         if ! runSql "$sql"; then
             showError "the users of the database cannot be removed"

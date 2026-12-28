@@ -545,6 +545,8 @@ class test_pinned_ids
         [views::TABLE_EDITOR, views::TABLE_EDITOR_ID],
         [views::CALCULATOR_EDITOR, views::CALCULATOR_EDITOR_ID],
         [views::FORMULA_EDITOR, views::FORMULA_EDITOR_ID],
+        [views::SIMPLE_CALCULATOR, views::SIMPLE_CALCULATOR_ID],
+        [views::SIMPLE_CALCULATOR_EDITOR, views::SIMPLE_CALCULATOR_EDITOR_ID],
         [views::VALUE_OVERWRITE, views::VALUE_OVERWRITE_ID],
         [views::RESULT_OVERWRITE, views::RESULT_OVERWRITE_ID],
         [views::VALUE_ADD_NO_JS, views::VALUE_ADD_NO_JS_ID],

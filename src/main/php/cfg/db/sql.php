@@ -167,6 +167,8 @@ class sql
     const string NAME_EXT_COUNT = '_count';
     // the logged delete of a value without a number, which logs no old value and so has a parameter less
     const string NAME_EXT_NO_VALUE = '_no_value';
+    // the logged change of a user by another user, which has a parameter more: the id of the requesting user
+    const string NAME_EXT_REQ_USER = '_req';
     const string NAME_EXT_MEDIAN_USER = 'median_user'; // to get the user that is owner of the most often used db row
     const string NAME_EXT_EX_OWNER = 'ex_owner'; // excluding the owner of the loaded db row
     const string NAME_EXT_USER_CONFIG = 'usr_cfg';

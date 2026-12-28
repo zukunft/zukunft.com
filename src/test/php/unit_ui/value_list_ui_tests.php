@@ -915,11 +915,22 @@ class value_list_ui_tests
         $test_name = '... and the quality mark stays behind the link of the number';
         $t->assert_text_contains($test_name, $tbl_one_each, '31.5</' . html_base::A . '><' . html_names::SUP . '>');
         $test_name = 'a refining phrase without the calculator view opens no calculator';
-        $gw_no_calc = $t_phr->list_global_warming_calculator_ui(false);
+        $gw_no_calc = $t_phr->list_global_warming_calculator_ui(0);
         $tbl_no_calc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $gw_no_calc->column_ids(), false, true, $gw_no_calc,
             value_list_ui::LIMIT_ALL, $start_url);
         $t->assert_text_not_contains($test_name, $tbl_no_calc, url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;');
+        // a phrase with a simple calculator has it as its default view, so the same links open the simple page
+        $test_name = 'a problem with a simple calculator opens it from its name, its loss and its gain';
+        $gw_simple = $t_phr->list_global_warming_calculator_ui(views::SIMPLE_CALCULATOR_ID);
+        $tbl_simple = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $gw_simple->column_ids(), false, true, $gw_simple,
+            value_list_ui::LIMIT_ALL, $start_url);
+        $simple_links = substr_count($tbl_simple, url_var::MASK . '=' . views::SIMPLE_CALCULATOR_ID . '&amp;'
+            . url_var::ID . '=-' . triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID);
+        $t->assert($test_name, $simple_links, 3);
+        $test_name = '... and not the full calculator';
+        $t->assert_text_not_contains($test_name, $tbl_simple, $calc_url);
 
         // like climate_change_costs.json each calculator refines the problem and the measure of its
         // number, so each number opens its own calculator and the row name the one of its first number
@@ -950,7 +961,7 @@ class value_list_ui_tests
         // the calculator that refines the most phrases of a number wins, so the gain opens the gain
         // calculator, although the calculator that refines only the problem matches it too
         $test_name = 'the gain opens the calculator that refines more of its phrases';
-        $gw_most = $t_phr->list_global_warming_calculator_ui(true, true);
+        $gw_most = $t_phr->list_global_warming_calculator_ui(views::CALCULATOR_ID, true);
         $tbl_most = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $gw_most->column_ids(), false, true, $gw_most,
             value_list_ui::LIMIT_ALL, $start_url);

@@ -159,9 +159,11 @@ class view_exe extends view_base
             // javascript for the calculator, so that the page of the server is shown
             $js_page = '';
             if ($this->is_javascript_page($url_array)) {
-                $js_page = $this->code_id == views::TABLE_EDITOR
-                    ? new system_page()->table_editor($dbo, $msg, $cfg)
-                    : new system_page()->calculator_json($dbo, $msg, $cfg, $form_name, $this->id());
+                $js_page = match ($this->code_id) {
+                    views::TABLE_EDITOR => new system_page()->table_editor($dbo, $msg, $cfg),
+                    views::SIMPLE_CALCULATOR => new system_page()->simple_calculator_json($dbo, $msg, $cfg),
+                    default => new system_page()->calculator_json($dbo, $msg, $cfg, $form_name, $this->id())
+                };
             }
             if ($js_page != '') {
                 $result .= $js_page;
@@ -268,7 +270,7 @@ class view_exe extends view_base
             $col_lst = [];
             // a use case page e.g. the calculator shows its first row as the header and its
             // side-or-below group as panels in one grid instead of the bootstrap rows and columns
-            $use_case = $html->get_style_code($this->get_style_id()) == view_styles::USE_CASE;
+            $use_case = in_array($html->get_style_code($this->get_style_id()), view_styles::USE_CASE_PAGES);
             foreach ($this->cmp_lst->lst() as $cmp) {
                 $pos_type = $cmp->pos_type_code_id($cfg->typ_lst_cache);
                 // add previous collected components to the final result
@@ -418,7 +420,7 @@ class view_exe extends view_base
         ?data_object                                     $dto
     ): void
     {
-        if ($this->code_id == views::CALCULATOR and $dto != null and $dto->online
+        if (in_array($this->code_id, views::CALCULATOR_VIEWS) and $dto != null and $dto->online
             and ($dbo instanceof word or $dbo instanceof triple)) {
             $this->add_calculator_data($dbo->phrase(), $dto, $msg);
         }

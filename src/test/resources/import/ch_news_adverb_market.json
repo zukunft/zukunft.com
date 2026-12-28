@@ -349,9 +349,9 @@
     },
     {
       "name": "operating income",
-      "from": "income",
-      "verb": "kind of",
-      "to": "operating"
+      "from": "operating",
+      "verb": "and",
+      "to": "income"
     },
     {
       "name": "total operating income",

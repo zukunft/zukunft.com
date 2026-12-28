@@ -4,7 +4,7 @@ CREATE OR REPLACE FUNCTION config_update_log_1021
      _field_id_config_name smallint,
      _config_name_old      text,
      _config_name          text,
-     _config_id            smallint,
+     _config_id            bigint,
      _field_id_value       smallint,
      _value_old            text,
      _value                text,
@@ -31,7 +31,7 @@ END
 $$ LANGUAGE plpgsql;
 
 PREPARE config_update_log_1021_call
-        (bigint, smallint, smallint, text, text, smallint, smallint, text, text, smallint, text, text) AS
+        (bigint, smallint, smallint, text, text, bigint, smallint, text, text, smallint, text, text) AS
 SELECT config_update_log_1021
         ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12);
 
@@ -41,7 +41,7 @@ SELECT config_update_log_1021
         2::smallint,
         null::text,
         'Database version'::text,
-        0::smallint,
+        0::bigint,
         4::smallint,
         '0.0.2'::text,
         '0.0.3'::text,

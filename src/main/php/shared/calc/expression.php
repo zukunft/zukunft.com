@@ -484,7 +484,7 @@ class expression
      * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be preferred used for the conversion
      * @return string the expression text in the database ref format
      */
-    private function get_usr_part(string $frm_part_text, term_list|term_list_ui|null $trm_lst = null, user_message|user_message_ui $msg): string
+    private function get_usr_part(string $frm_part_text, term_list|term_list_ui|null $trm_lst, user_message|user_message_ui $msg): string
     {
         $result = $frm_part_text;
 

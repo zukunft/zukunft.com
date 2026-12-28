@@ -87,7 +87,7 @@ class paths
     const string USER_LOG_ARCHIVE = DIRECTORY_SEPARATOR . 'var' . DIRECTORY_SEPARATOR . 'log'
         . DIRECTORY_SEPARATOR . 'zukunft' . DIRECTORY_SEPARATOR . 'user_log' . DIRECTORY_SEPARATOR;
     // outside the web root, because the users json of the one-time import of 0.0.2 for the release 0.0.3 holds
-    // personal data (README.md); a later release upgrades the database by a script
+    // personal data (docs/install.md); a later release upgrades the database by a script
     const string UPGRADE_IMPORT_V002 = DIRECTORY_SEPARATOR . 'var' . DIRECTORY_SEPARATOR . 'lib'
         . DIRECTORY_SEPARATOR . 'zukunft' . DIRECTORY_SEPARATOR . 'import_v0.0.2' . DIRECTORY_SEPARATOR;
 

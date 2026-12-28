@@ -43,7 +43,7 @@ class sql_par_field
 
     public string $name;  // the name of the sql field
     public string|int|float|DateTime|null $value;  // the value that should be used e.g. for a function
-    public string|int|float|DateTime|null $old;  // the value that is in the database until now
+    public string|int|float|DateTime|null $old = null;  // the value that is in the database until now
     public string|int|null $id = null;  // the id related to the value e.g. in case of a type
     public string|int|null $old_id = null;  // the old id related to the value e.g. in case of a type
     public sql_par_type|string $type;  // the type of the sql field
