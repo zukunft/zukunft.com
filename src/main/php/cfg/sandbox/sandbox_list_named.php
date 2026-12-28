@@ -958,7 +958,7 @@ class sandbox_list_named extends sandbox_list
             $added = parent::add_obj($obj_to_add, $allow_duplicates, $msg);
         } else {
             $msg->merge($this->add_user_check($obj_to_add));
-            parent::add_direct($obj_to_add);
+            $this->add_direct($obj_to_add);
             $added = true;
         }
 
@@ -977,7 +977,7 @@ class sandbox_list_named extends sandbox_list
         if ($obj_to_add->id() != 0) {
             $result = array_key_exists($obj_to_add->id(), $this->id_pos_lst());
         } else {
-            $result = in_array($obj_to_add->name(), $this->names());
+            $result = array_key_exists($obj_to_add->name(), $this->name_pos_lst());
         }
         return $result;
     }

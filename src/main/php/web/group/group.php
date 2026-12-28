@@ -161,7 +161,7 @@ class group extends sandbox_named
         $result = array();
         if ($this->lst_dirty) {
             foreach ($this->lst as $key => $phr) {
-                if (!in_array($phr->name(), array_keys($result))) {
+                if (!array_key_exists($phr->name(), $result)) {
                     $result[$phr->name()] = $key;
                 }
             }

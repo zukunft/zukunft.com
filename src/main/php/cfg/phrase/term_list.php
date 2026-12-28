@@ -650,9 +650,10 @@ class term_list extends sandbox_list_named
             } else {
                 // next line would work if array_intersect could handle objects
                 // $this->lst() = array_intersect($this->lst(), $new_lst->lst());
+                $own_ids = array_flip($this->id_lst());
                 $found_lst = new term_list($this->get_user());
                 foreach ($new_lst->lst() as $trm) {
-                    if (in_array($trm->id(), $this->id_lst())) {
+                    if (isset($own_ids[$trm->id()])) {
                         $found_lst->add($trm);
                     }
                 }
@@ -672,9 +673,10 @@ class term_list extends sandbox_list_named
         if (!$del_lst->is_empty()) {
             // next line would work if array_intersect could handle objects
             // $this->lst() = array_intersect($this->lst(), $new_lst->lst());
+            $del_ids = array_flip($del_lst->id_lst());
             $remain_lst = new term_list($this->get_user());
             foreach ($this->lst() as $trm) {
-                if (!in_array($trm->id(), $del_lst->id_lst())) {
+                if (!isset($del_ids[$trm->id()])) {
                     $remain_lst->add($trm);
                 }
             }

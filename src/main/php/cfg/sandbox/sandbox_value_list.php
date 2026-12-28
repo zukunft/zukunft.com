@@ -954,15 +954,11 @@ class sandbox_value_list extends sandbox_list
         if ($val_to_add != null) {
             if ($allow_duplicates) {
                 parent::add_obj($val_to_add, $allow_duplicates);
+                $result = true;
             } else {
                 if ($val_to_add->is_id_set() or $val_to_add->grp()->name() != '') {
                     $id = $val_to_add->id();
-                    if (count($this->id_lst()) > 0) {
-                        if (!in_array($id, $this->id_lst())) {
-                            parent::add_obj($val_to_add);
-                            $result = true;
-                        }
-                    } else {
+                    if (!$this->has_id($id)) {
                         parent::add_obj($val_to_add);
                         $result = true;
                     }

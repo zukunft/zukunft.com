@@ -2431,9 +2431,7 @@ class phrase_list extends sandbox_list_named
         $lib = new library();
         $result = clone $this;
         foreach ($join_phr_lst->lst() as $phr) {
-            if (!in_array($phr, $result->lst())) {
-                $result->add_by_key($phr);
-            }
+            $result->add_by_key($phr);
         }
         log_debug($lib->dsp_count($result->lst()));
         return $result;
