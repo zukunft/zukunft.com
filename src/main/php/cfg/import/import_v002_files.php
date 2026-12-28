@@ -90,18 +90,12 @@ class import_v002_files
     {
         $result = [];
         foreach ($this->users_files($imp_dir) as $usr_file) {
-            $raw = file_get_contents($usr_file);
-            $usr_json = $raw !== false ? json_decode($raw, true) : null;
-            if (is_array($usr_json)) {
-                foreach (array_column($usr_json[json_fields::USERS] ?? [], json_fields::NAME) as $usr_name) {
-                    $file = $this->data_file($usr_name, $usr_file);
-                    // a user who has created no object has no data json
-                    if (file_exists($file)) {
-                        $result[$file] = $usr_name;
-                    }
+            foreach ($this->user_names($usr_file) as $usr_name) {
+                $file = $this->data_file($usr_name, $usr_file);
+                // a user who has created no object has no data json
+                if (file_exists($file)) {
+                    $result[$file] = $usr_name;
                 }
-            } else {
-                log_err('Cannot read or decode v0.0.2 users file: ' . $usr_file);
             }
         }
         return $result;
@@ -189,8 +183,15 @@ class import_v002_files
      */
     private function user_names(string $usr_file): array
     {
-        $usr_json = json_decode(file_get_contents($usr_file), true);
-        return array_column($usr_json[json_fields::USERS] ?? [], json_fields::NAME);
+        $result = [];
+        $raw = file_get_contents($usr_file);
+        $usr_json = $raw !== false ? json_decode($raw, true) : null;
+        if (is_array($usr_json)) {
+            $result = array_column($usr_json[json_fields::USERS] ?? [], json_fields::NAME);
+        } else {
+            log_err('Cannot read or decode v0.0.2 users file: ' . $usr_file);
+        }
+        return $result;
     }
 
 }

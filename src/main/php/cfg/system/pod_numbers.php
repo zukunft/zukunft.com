@@ -368,9 +368,9 @@ class pod_numbers
             msg_id::ADMIN_HEAD_UPDATES => $this->sql_user_log_sum($sc, user_log::FLD_UPDATED),
             msg_id::STATUS_CRITICAL_USERS => $this->sql_critical_users($sc),
             msg_id::STATUS_DATABASE_SIZE => $this->sql_database_size($sc),
-            default => '',
+            default => 'NULL',
         };
-        if ($result == '') {
+        if ($result == 'NULL') {
             log_err('Unsupported pod number id ' . $id->name);
         }
         return $result;
