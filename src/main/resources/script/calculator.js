@@ -119,7 +119,7 @@
             while (valid && isOp(['+', '-'])) {
                 const op = tokens[pos++][TOKEN_OP];
                 const right = product();
-                result = op === '+' ? result + right : result - right;
+                result = finite(op === '+' ? result + right : result - right);
             }
             return result;
         }
@@ -130,7 +130,7 @@
                 const op = tokens[pos++][TOKEN_OP];
                 const right = power();
                 if (op === '*') {
-                    result = result * right;
+                    result = finite(result * right);
                 } else if (right === 0) {
                     noNumber = true;
                 } else {
@@ -206,10 +206,11 @@
         // two sums compared by = or a sum that is true if it is not zero
         function compare() {
             const left = sum();
-            let result = left !== 0;
+            let result = Number.isFinite(left) && left !== 0;
             if (valid && isOp(['='])) {
                 pos++;
-                result = left === sum();
+                const right = sum();
+                result = Number.isFinite(left) && Number.isFinite(right) && left === right;
             }
             return result;
         }
@@ -450,7 +451,7 @@
             while (walker.nextNode()) {
                 nodes.push(walker.currentNode);
             }
-            nodes.filter((node) => node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null).forEach((node) => {
+            nodes.filter((node) => node.parentElement !== null && node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null).forEach((node) => {
                 const parts = node.nodeValue.split(pattern);
                 const found = node.nodeValue.match(pattern) || [];
                 if (found.length > 0) {
@@ -535,23 +536,38 @@
                 const wid = DIAGRAM.width - DIAGRAM.left - DIAGRAM.right;
                 const groups = host.querySelectorAll('g');
                 lines.forEach((nums, pos) => {
+                    if (groups[pos] === undefined) {
+                        return;
+                    }
                     const line = diagram.lines[pos];
                     const circles = groups[pos].querySelectorAll('circle');
                     const points = nums.map((num, k) => {
                         const x = (DIAGRAM.left + k * wid / Math.max(1, nums.length - 1)).toFixed(1);
                         const y = (DIAGRAM.top + half * (1 - num / max)).toFixed(1);
-                        circles[k].setAttribute('cx', x);
-                        circles[k].setAttribute('cy', y);
-                        circles[k].querySelector('title').textContent = line.titles[k] + fixed(num, 2) + line.unit;
+                        if (circles[k] !== undefined) {
+                            circles[k].setAttribute('cx', x);
+                            circles[k].setAttribute('cy', y);
+                            const title = circles[k].querySelector('title');
+                            if (title !== null) {
+                                title.textContent = line.titles[k] + fixed(num, 2) + line.unit;
+                            }
+                        }
                         return x + ',' + y;
                     });
-                    groups[pos].querySelector('polyline').setAttribute('points', points.join(' '));
+                    const polyline = groups[pos].querySelector('polyline');
+                    if (polyline !== null) {
+                        polyline.setAttribute('points', points.join(' '));
+                    }
                     const legend = document.getElementById(diagram.id + LEGEND_SUFFIX + pos);
-                    legend.textContent = line.label + fixed(nums[nums.length - 1], 2) + line.unit;
+                    if (legend !== null) {
+                        legend.textContent = line.label + fixed(nums[nums.length - 1], 2) + line.unit;
+                    }
                 });
                 const texts = host.querySelectorAll('text');
-                texts[0].textContent = '+' + fixed(max, 0);
-                texts[2].textContent = '-' + fixed(max, 0);
+                if (texts.length >= 3) {
+                    texts[0].textContent = '+' + fixed(max, 0);
+                    texts[2].textContent = '-' + fixed(max, 0);
+                }
             }
         });
     }
