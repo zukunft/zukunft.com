@@ -151,6 +151,17 @@ class files
     CONST string NPP_CASE_PESSIMISTIC = 'pessimistic';
     CONST array NPP_CASES = [self::NPP_CASE_OPTIMISTIC, self::NPP_CASE_BASE, self::NPP_CASE_RECENT,
         self::NPP_CASE_PESSIMISTIC];
+    // the same for the simple page of the Swiss NPP vote, whose three presets have the names of the full page
+    CONST string NPP_CH_VOTE_SIMPLE_NO_JS = 'npp_ch_vote_simple';
+    CONST string NPP_CH_VOTE_SIMPLE_JS = 'npp_ch_vote_simple_js';
+    CONST string NPP_CH_VOTE_SIMPLE_SAMPLE = 'npp_ch_vote_simple_sample';
+    CONST string NPP_CH_VOTE_SIMPLE_DIFF = 'npp_ch_vote_simple_diff';
+    CONST string NPP_CH_VOTE_SIMPLE_CASES = test_paths::JS . 'npp_ch_vote_simple_cases' . self::JS;
+    CONST string NPP_SIMPLE_CASE_DIFF_PREFIX = self::NPP_CH_VOTE_SIMPLE_DIFF . '_';
+    CONST array NPP_SIMPLE_CASES = [self::NPP_CASE_BASE, self::NPP_CASE_RECENT, self::NPP_CASE_PESSIMISTIC];
+    // ... and its editor with the report of the differences of the page preview to the simple page
+    CONST string NPP_CH_VOTE_SIMPLE_EDITOR = 'npp_ch_vote_simple_editor';
+    CONST string NPP_CH_VOTE_SIMPLE_EDITOR_DIFF = 'npp_ch_vote_simple_editor_diff';
     // the calculator page of the example portfolio split that the server renders without javascript
     CONST string PORTFOLIO_SPLIT_CALCULATOR_NO_JS ='portfolio_split_calculator_no_js';
     // the same page that the browser builds with javascript from the database
@@ -287,6 +298,11 @@ class files
     // ... of the notes
     CONST string SCENARIO_NOTE_TEXT = 'note_text';
     CONST string SCENARIO_NOTE_TEXT_UNCHANGED = 'note_text_unchanged';
+    // ... of the items of the simple page
+    CONST string SCENARIO_SIMPLE_LABEL = 'simple_label';
+    CONST string SCENARIO_SIMPLE_SHOW = 'simple_show';
+    CONST string SCENARIO_SIMPLE_HIDE = 'simple_hide';
+    CONST string SCENARIO_SIMPLE_HIDE_SHOW = 'simple_hide_show';
     // ... of the sources
     CONST string SCENARIO_SOURCE_DESCRIPTION = 'source_description';
     CONST string SCENARIO_SOURCE_RENAME = 'source_rename';

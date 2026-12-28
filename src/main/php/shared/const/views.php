@@ -124,11 +124,21 @@ class views
     const string FORMULA_EDITOR = 'formula_editor';
     const int FORMULA_EDITOR_ID = 201;
     const string FORMULA_EDITOR_NAME = 'Formula editor';
+    // the short version of the calculator page with the items that have a triples::CALCULATOR_SIMPLE triple
+    const string SIMPLE_CALCULATOR = 'simple_calculator';
+    const int SIMPLE_CALCULATOR_ID = 202;
+    const string SIMPLE_CALCULATOR_NAME = 'Simple calculator';
+    // the calculator editor with the simple page as its preview
+    const string SIMPLE_CALCULATOR_EDITOR = 'simple_calculator_editor';
+    const int SIMPLE_CALCULATOR_EDITOR_ID = 203;
+    const string SIMPLE_CALCULATOR_EDITOR_NAME = 'Simple calculator editor';
+    // the views that show a phrase with its calculator triples from one phraseData answer
+    const array CALCULATOR_VIEWS = [self::CALCULATOR, self::SIMPLE_CALCULATOR];
     // the views whose phrase selector sends the name of the phrase that the view shows next
     // (see frontend::url_with_selected_phrase)
-    const array PHRASE_SELECT_VIEWS = [self::TABLE_EDITOR, self::CALCULATOR_EDITOR];
+    const array PHRASE_SELECT_VIEWS = [self::TABLE_EDITOR, self::CALCULATOR_EDITOR, self::SIMPLE_CALCULATOR_EDITOR];
     // the views that the browser builds from json data unless the url asks for the page of the server
-    const array JAVASCRIPT_PAGES = [self::CALCULATOR, self::TABLE_EDITOR];
+    const array JAVASCRIPT_PAGES = [self::CALCULATOR, self::SIMPLE_CALCULATOR, self::TABLE_EDITOR];
     // the four pages of a process catch, which guide the user of a question phrase e.g. the PV
     // calculator from one easy question to the result (process_catch_views.json)
     const string PROCESS_CATCH_START = 'process_catch_start';
@@ -819,6 +829,7 @@ class views
         self::TERM,
         self::TABLE,
         self::CALCULATOR,
+        self::SIMPLE_CALCULATOR,
         self::COMPARISON_TABLE,
         ...views::EDITOR_MASKS_CODE_IDS,
     ];
@@ -828,6 +839,7 @@ class views
         self::TABLE_EDITOR,
         self::CALCULATOR_EDITOR,
         self::FORMULA_EDITOR,
+        self::SIMPLE_CALCULATOR_EDITOR,
     ];
 
     // the code ids of the editors, which are no test views, so TEST_VIEW_IDS does not have them
@@ -835,6 +847,7 @@ class views
         self::TABLE_EDITOR_ID => self::TABLE_EDITOR,
         self::CALCULATOR_EDITOR_ID => self::CALCULATOR_EDITOR,
         self::FORMULA_EDITOR_ID => self::FORMULA_EDITOR,
+        self::SIMPLE_CALCULATOR_EDITOR_ID => self::SIMPLE_CALCULATOR_EDITOR,
     ];
 
     // system masks that have a source as the main object
@@ -1162,6 +1175,7 @@ class views
         self::PHRASE_VALUES_ID,
         self::TABLE_ID,
         self::CALCULATOR_ID,
+        self::SIMPLE_CALCULATOR_ID,
         self::COMPARISON_TABLE_ID,
         self::CURRENCY_ID,
         self::VIEW_DEFAULT_ID,
@@ -1563,6 +1577,7 @@ class views
         self::PHRASE_VALUES_ID => self::PHRASE_VALUES,
         self::TABLE_ID => self::TABLE,
         self::CALCULATOR_ID => self::CALCULATOR,
+        self::SIMPLE_CALCULATOR_ID => self::SIMPLE_CALCULATOR,
         self::COMPARISON_TABLE_ID => self::COMPARISON_TABLE,
         self::CURRENCY_ID => self::CURRENCY,
         self::VIEW_DEFAULT_ID => self::VIEW,
@@ -1900,6 +1915,7 @@ class views
             self::VIEW_RELATION_ADD, self::VIEW_RELATION_EDIT, self::VIEW_RELATION_DEL => self::VIEW_RELATION_DEFAULT,
             self::TABLE_EDITOR => self::TABLE,
             self::CALCULATOR_EDITOR, self::FORMULA_EDITOR => self::CALCULATOR,
+            self::SIMPLE_CALCULATOR_EDITOR => self::SIMPLE_CALCULATOR,
             default => self::START_CODE
         };
     }

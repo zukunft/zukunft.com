@@ -116,6 +116,12 @@ const NOTE_MODEL_LIMITS = "model limits";
 const NOTE_MODEL_LIMITS_ITEM = "new NPP note model limits";
 const FIELD_NOTE_TEXT = "Text on the page";
 const NOTE_TEXT = "annual balance in prices of 2024, no hourly dispatch";
+/* the check box and the short label of an item on the simple page, an input that is on it and one that is not */
+const FIELD_SIMPLE_SHOW = "Show on the simple page";
+const FIELD_SIMPLE_LABEL = "Short label";
+const SIMPLE_INPUT = "overnight construction cost";
+const SIMPLE_INPUT_LABEL = "Cost of the plant";
+const FULL_INPUT = "construction time";
 /* the parts of the page preview that a click selects: an argument, the hideable lead text and a result row without a part */
 const SUPPLY_GAP_ARGUMENT = "new NPP argument supply gap";
 
@@ -179,6 +185,14 @@ function typeField(label, text) {
 
 function click(selector) {
     document.querySelector(selector).click();
+}
+
+/* set or clear the check box of the settings with the label */
+function toggleCheck(label) {
+    const check = Array.from(document.querySelectorAll("#insp .check")).find(function (c) {
+        return c.textContent.indexOf(label) === 0;
+    });
+    check.querySelector("input").click();
 }
 
 /* the kind and the label of what the settings show e.g. "Argument: Winter supply gap" */
@@ -679,6 +693,31 @@ const SCENARIOS = {
             return t.name === NOTE_MODEL_LIMITS_ITEM;
         });
         typeField(FIELD_NOTE_TEXT, note.description);
+        pressSave();
+    },
+    /* the user changes the short label of an input on the simple page, which is the description of its simple triple */
+    simple_label: function () {
+        selectItem(SIMPLE_INPUT);
+        typeField(FIELD_SIMPLE_LABEL, SIMPLE_INPUT_LABEL);
+        pressSave();
+    },
+    /* the user shows an input of the full page also on the simple page, by default with the label of the full page */
+    simple_show: function () {
+        selectItem(FULL_INPUT);
+        toggleCheck(FIELD_SIMPLE_SHOW);
+        pressSave();
+    },
+    /* the user removes a preset from the simple page, which removes its short label and its short text */
+    simple_hide: function () {
+        itemOf(PRESET_ACADEMIES, KIND_PRESET).click();
+        toggleCheck(FIELD_SIMPLE_SHOW);
+        pressSave();
+    },
+    /* the user removes a preset from the simple page and shows it again, so there is nothing to save */
+    simple_hide_show: function () {
+        itemOf(PRESET_ACADEMIES, KIND_PRESET).click();
+        toggleCheck(FIELD_SIMPLE_SHOW);
+        toggleCheck(FIELD_SIMPLE_SHOW);
         pressSave();
     },
     /* the user changes the description of a source, which is sent as the changed field of the source */

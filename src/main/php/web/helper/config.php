@@ -223,6 +223,15 @@ class config extends value_list
     }
 
     /**
+     * @return bool true if a link to a phrase with a simple calculator opens the simple page, false for the full page
+     *              (config.yaml user > default > frontend > for calculator > view name), true without a config value
+     */
+    function links_simple_calculator(): bool
+    {
+        return $this->text_by([triples::FOR_CALCULATOR, triples::VIEW_NAME]) !== views::CALCULATOR_NAME;
+    }
+
+    /**
      * the raw text of a frontend config value e.g. a font or a colour of the page head, because
      * get_by returns the html escaped text e.g. &quot; for the quotes of "Segoe UI"; the most specific
      * value, because e.g. the names of a light editor colour are also the names of its dark colour

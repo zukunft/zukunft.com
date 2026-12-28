@@ -149,6 +149,25 @@ class system_views_read_tests
     const string NPP_VERDICT_UNDECIDED = html_page_diff::KIND_VERDICT . ': Undecided on cost - decide on the other arguments';
     // the case of npp_ch_vote_sensitivity_cases.js that presses the base case after the optimistic preset
     const string NPP_CASE_OPTIMISTIC_THEN_BASE = 'optimistic_then_base';
+    // ... and of npp_ch_vote_simple_cases.js that presses the base case after the preset of the Academies and that
+    // moves a slider
+    const string NPP_CASE_PESSIMISTIC_THEN_BASE = 'pessimistic_then_base';
+    const string NPP_CASE_MOVED = 'moved';
+    // the result rows of the simple page of the Swiss NPP vote with the row of the full page that has the same number
+    const array NPP_SIMPLE_ROWS = [
+        html_page_diff::KIND_ROW . ':  / Investment'
+        => html_page_diff::KIND_ROW . ': New nuclear plant / Investment incl. interest during construction',
+        html_page_diff::KIND_ROW . ':  / Electricity imports in winter'
+        => html_page_diff::KIND_ROW . ': Winter balance / Winter net import',
+        html_page_diff::KIND_ROW . ':  / Electricity bill per household and year'
+        => html_page_diff::KIND_ROW . ": Cost for the consumers / Household bill at 4'500 kWh"
+    ];
+    const string NPP_SAVE_BUTTON = html_page_diff::KIND_BUTTON . ': Save';
+    // the end of the source of the inputs after a slider has been moved
+    const string NPP_OWN_NUMBERS = 'your own numbers.';
+    // a slider of a page and the phrases of the highest construction cost in the json data of the page
+    const string SLIDER = 'type="range"';
+    const string NPP_COST_LIMIT_UP = '/"' . triples::FIELD_LIMIT_UP . '"(,\s*"overnight construction cost")/';
     // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
     const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
@@ -169,6 +188,12 @@ class system_views_read_tests
     const string PV_PRODUCTION_ROW = html_page_diff::KIND_ROW . ': Electricity / PV production';
     // the element of calculator_editor.js that holds the page preview
     const string EDITOR_PREVIEW_ID = 'pane';
+    // ... and the one that holds the page structure
+    const string EDITOR_TREE_ID = 'tree';
+    // an item of the simple NPP vote page and an input that only the full page shows, which the tree names by its phrase
+    const string NPP_SIMPLE_FIELD = html_page_diff::KIND_FIELD . ': Capacity';
+    const string NPP_FULL_FIELD = html_page_diff::KIND_FIELD . ': Construction time';
+    const string NPP_FULL_PHRASE = 'construction time';
     // the text of the toggle of the csv box of a detail table, which the compare reads as a button
     const string COPY_CSV = 'Copy as CSV';
     // the weight fields of the first and of the added child of the portfolio split page, the weight of each child after
@@ -365,7 +390,10 @@ class system_views_read_tests
     {
         $this->run_npp_ch_vote($t);
         $this->run_npp_ch_vote_cases($t);
+        $this->run_npp_ch_vote_simple($t);
+        $this->run_npp_ch_vote_simple_cases($t);
         $this->run_npp_ch_vote_editor($t);
+        $this->run_npp_ch_vote_simple_editor($t);
         $this->run_npp_sensitivity($t);
         $this->run_npp_system_cost($t);
     }
@@ -1823,6 +1851,114 @@ class system_views_read_tests
     }
 
     /**
+     * the simple page of the Swiss NPP vote as the server renders it without javascript and as the browser builds it,
+     * and the differences of the server page to the hand made sample as a report
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_simple(test_cleanup $t): void
+    {
+        $dir = test_paths::HTML . test_paths::USE_CASES;
+        $t->assert_view_by_name(views::SIMPLE_CALCULATOR_NAME, $t->usr1, new triple($t->usr1),
+            triple_names::NEW_NPP_VOTE, $t->view_context(), $dir . test_files::NPP_CH_VOTE_SIMPLE_NO_JS,
+            [url_var::JAVASCRIPT => url_var::FALSE]);
+        $t->assert_view_by_name(views::SIMPLE_CALCULATOR_NAME, $t->usr1, new triple($t->usr1),
+            triple_names::NEW_NPP_VOTE, $t->view_context(), $dir . test_files::NPP_CH_VOTE_SIMPLE_JS);
+        $this->assert_sample_diff($t, test_files::NPP_CH_VOTE_SIMPLE_SAMPLE, test_files::NPP_CH_VOTE_SIMPLE_NO_JS,
+            test_files::NPP_CH_VOTE_SIMPLE_DIFF, test_files::NPP_CH_VOTE_SIMPLE_CASES);
+    }
+
+    /**
+     * press the presets and move a slider of the simple page of the Swiss NPP vote like a user and compare it with the
+     * sample and with the full page, which must show the same results; without a headless browser it is skipped
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_simple_cases(test_cleanup $t): void
+    {
+        $brw = new headless_browser();
+        $browser_name = $brw->start();
+        if ($browser_name == '') {
+            $t->dsp_warning('no headless browser found, so the cases of the simple NPP vote page are skipped');
+        } else {
+            $hpd = new html_page_diff();
+            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+            $sample_html = $t->path_file($dir . test_files::NPP_CH_VOTE_SIMPLE_SAMPLE . test_files::HTML);
+            $page_html = $t->path_file($dir . test_files::NPP_CH_VOTE_SIMPLE_JS . test_files::HTML);
+            $full_html = $t->path_file($dir . test_files::NPP_CH_VOTE_JS . test_files::HTML);
+            $sample = $brw->page_copy($sample_html, test_files::NPP_CH_VOTE_SIMPLE_CASES, test_files::USE_CASE_CASES);
+            $page = $brw->page_copy($page_html, test_files::NPP_CH_VOTE_SIMPLE_CASES, test_files::USE_CASE_CASES);
+            $full = $brw->page_copy($full_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
+            $numbers = [];
+            $full_items = [];
+            foreach (test_files::NPP_SIMPLE_CASES as $case) {
+                $page_items = $this->assert_sample_case($t, $brw, $sample, $page, test_files::NPP_CH_VOTE_SIMPLE_SAMPLE,
+                    test_files::NPP_CH_VOTE_SIMPLE_JS, test_files::NPP_SIMPLE_CASE_DIFF_PREFIX, $case, true);
+                $full_items = $hpd->page_items($this->page_case($brw, $full, $case)[self::CASE_PAGE]);
+                $numbers[$case] = $this->first_numbers($page_items, array_keys(self::NPP_SIMPLE_ROWS));
+                $test_name = 'the simple and the full NPP vote page show the same results of the preset ' . $case;
+                $full_numbers = $this->first_numbers($full_items, self::NPP_SIMPLE_ROWS);
+                $t->assert($test_name, $numbers[$case], $full_numbers);
+            }
+            // negative: rows that are missing on both pages would be the same too
+            $test_name = '... but not the same results of each preset';
+            $is_same = $numbers[test_files::NPP_CASE_BASE] == $numbers[test_files::NPP_CASE_PESSIMISTIC];
+            $t->assert_false($test_name, $is_same);
+            $test_name = 'the full NPP vote page has a save button';
+            $t->assert_key_exists($test_name, self::NPP_SAVE_BUTTON, $full_items);
+            // negative: the simple page saves nothing
+            $test_name = '... but the simple page has none';
+            $unchanged = $hpd->page_items($this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+            $t->assert_key_not_exists($test_name, self::NPP_SAVE_BUTTON, $unchanged);
+            // the construction time has no slider, but the preset pressed before has changed it
+            $test_name = 'the base case after another preset shows the simple page without a preset';
+            $reset_html = $this->page_case($brw, $page, self::NPP_CASE_PESSIMISTIC_THEN_BASE)[self::CASE_PAGE];
+            $t->assert($test_name, $this->differing_items($unchanged, $hpd->page_items($reset_html)), []);
+            $test_name = 'a moved slider is named as an own number';
+            $moved = $this->page_case($brw, $page, self::NPP_CASE_MOVED);
+            $moved_notes = implode(' ', array_keys($hpd->page_items($moved[self::CASE_PAGE])));
+            $t->assert_text_contains($test_name, $moved_notes, self::NPP_OWN_NUMBERS);
+            $test_name = '... and is found by its label';
+            $t->assert($test_name, $moved[self::CASE_MISSING], []);
+            // negative: the numbers of a preset have the source of the preset
+            $test_name = '... but not the numbers of the page without a change';
+            $t->assert_text_not_contains($test_name, implode(' ', array_keys($unchanged)), self::NPP_OWN_NUMBERS);
+            // the browser would limit a slider without the highest number to 100
+            $test_name = 'the simple page has a slider for each input with limits';
+            $recent = $this->page_case($brw, $page, test_files::NPP_CASE_RECENT)[self::CASE_PAGE];
+            $t->assert($test_name, substr_count($recent, self::SLIDER), 3);
+            $no_limit_html = preg_replace(self::NPP_COST_LIMIT_UP, '"' . triples::FIELD_LIMIT_DOWN . '"$1', $page_html);
+            $no_limit = $brw->page_copy(
+                $no_limit_html, test_files::NPP_CH_VOTE_SIMPLE_CASES, test_files::USE_CASE_CASES);
+            $number = $this->page_case($brw, $no_limit, test_files::NPP_CASE_RECENT)[self::CASE_PAGE];
+            // negative: an input without the highest number has no slider
+            $test_name = '... but not for an input without the highest number';
+            $t->assert($test_name, substr_count($number, self::SLIDER), 2);
+            $test_name = '... which shows the number of a preset without a slider';
+            $t->assert($test_name, $this->differing_items($hpd->page_items($recent), $hpd->page_items($number)), []);
+            unlink($sample);
+            unlink($page);
+            unlink($full);
+            unlink($no_limit);
+        }
+        $brw->stop();
+    }
+
+    /**
+     * @param array $items the items of a page by their key (html_page_diff::page_items)
+     * @param array $keys the keys of some rows
+     * @return array the number at the start of the first cell of each of these rows, '' for a missing row
+     */
+    private function first_numbers(array $items, array $keys): array
+    {
+        // without the keys of the rows, which differ from page to page
+        return array_map(fn($key) => explode(' ', $items[$key][html_page_diff::PROP_CELLS] ?? '')[0],
+            array_values($keys));
+    }
+
+    /**
      * the calculator editor of the Swiss NPP vote and the differences of its page preview to the calculator page
      * as the browser builds it (run_npp_ch_vote), because the preview should show the same page; both are read
      * after their script has run in a headless browser, because the html of both holds only the json data, and
@@ -1856,6 +1992,7 @@ class system_views_read_tests
             $no_preview = $hpd->element_page($page_html, self::EDITOR_PREVIEW_ID);
             $t->assert($test_name, $no_preview, '');
             $this->assert_verdict_items($t, $hpd);
+            $this->assert_slider_items($t, $hpd);
             // the opened sensitivity table calculates the page again per cell, also with other numbers than the inputs
             $test_name = 'the opened sensitivity table of the preview has the cell of the inputs';
             $t->assert_text_contains($test_name, $preview_html, self::NPP_SENSITIVITY_INPUT_CELL);
@@ -1868,6 +2005,43 @@ class system_views_read_tests
             $test_name = 'the differences of the preview of ' . $editor_file . ' to the page are reported';
             $report = $hpd->report($page, $preview, $page_file, $editor_file, html_page_diff::PROMPT_PREVIEW);
             $t->assert_file($test_name, $report, $dir . test_files::NPP_CH_VOTE_EDITOR_DIFF . test_files::MD, test_files::MD);
+        }
+    }
+
+    /**
+     * the editor of the simple page of the Swiss NPP vote and the differences of its page preview to the simple page
+     * as the browser builds it (run_npp_ch_vote_simple); the tree has all items, but the preview only the simple ones
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_simple_editor(test_cleanup $t): void
+    {
+        $this->assert_editor_view($t, views::SIMPLE_CALCULATOR_EDITOR_NAME, test_files::NPP_CH_VOTE_SIMPLE_EDITOR,
+            triple_names::NEW_NPP_VOTE);
+        $hpd = new html_page_diff();
+        $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+        $page_file = test_files::NPP_CH_VOTE_SIMPLE_JS . test_files::HTML;
+        $editor_file = test_files::NPP_CH_VOTE_SIMPLE_EDITOR . test_files::HTML;
+        $page_html = $this->sample_in_browser($t->path_file($dir . $page_file), test_files::NPP_CH_VOTE_SIMPLE_CASES);
+        $editor_html = $this->sample_in_browser($t->path_file($dir . $editor_file), test_files::NPP_CH_VOTE_SIMPLE_CASES);
+        if ($page_html === null or $editor_html === null) {
+            $t->dsp_warning('no headless browser found, so the differences of the preview of ' . $editor_file . ' are not reported');
+        } else {
+            $preview = $hpd->page_items($hpd->element_page($editor_html, self::EDITOR_PREVIEW_ID));
+            $test_name = 'the preview of ' . $editor_file . ' shows an item of the simple page';
+            $t->assert_key_exists($test_name, self::NPP_SIMPLE_FIELD, $preview);
+            // negative: an item without the keyword is only in the tree, where it can be added to the simple page
+            $test_name = '... but not an item of only the full page';
+            $t->assert_key_not_exists($test_name, self::NPP_FULL_FIELD, $preview);
+            $test_name = '... which is in the page structure';
+            $tree_html = $hpd->element_page($editor_html, self::EDITOR_TREE_ID);
+            $t->assert_text_contains($test_name, $tree_html, self::NPP_FULL_PHRASE);
+            $test_name = 'the differences of the preview of ' . $editor_file . ' to the page are reported';
+            $report = $hpd->report($hpd->page_items($page_html), $preview, $page_file, $editor_file,
+                html_page_diff::PROMPT_PREVIEW);
+            $t->assert_file($test_name, $report, $dir . test_files::NPP_CH_VOTE_SIMPLE_EDITOR_DIFF . test_files::MD,
+                test_files::MD);
         }
     }
 
@@ -1892,6 +2066,37 @@ class system_views_read_tests
         $test_name = '... but another text of it is a difference';
         $other_verdict = $hpd->page_items(sprintf($verdict_html, 'within 0.5'));
         $t->assert_false($test_name, $verdict == $other_verdict);
+    }
+
+    /**
+     * a slider of the simple page has its number in the label, which must not be part of the field name
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param html_page_diff $hpd the compare that reads the items of a page
+     * @return void
+     */
+    private function assert_slider_items(test_cleanup $t, html_page_diff $hpd): void
+    {
+        $test_name = 'the compare reads a slider without a number field by its label';
+        $slider_html = '<main><div class="use-case simple">'
+            . '<div class="field"><label>Capacity <output>%s</output></label><input type="range"></div>'
+            . '<div class="notes"><p>the source</p></div></div></main>';
+        $slider = $hpd->page_items(sprintf($slider_html, '1.63 GW'));
+        $slider_key = html_page_diff::KIND_FIELD . ': Capacity';
+        $t->assert_key_exists($test_name, $slider_key, $slider);
+        $test_name = '... with the number of the label';
+        $t->assert($test_name, $slider[$slider_key][html_page_diff::PROP_VALUE] ?? '', '1.63 GW');
+        // negative: another number of the same slider stays a difference
+        $test_name = '... but another number of it is a difference';
+        $other_slider = $hpd->page_items(sprintf($slider_html, '2.50 GW'));
+        $t->assert($test_name, $this->differing_items($slider, $other_slider), [$slider_key]);
+        $test_name = 'the compare reads the notes of a simple page';
+        $note_key = html_page_diff::KIND_NOTE . ': the source';
+        $t->assert_key_exists($test_name, $note_key, $slider);
+        // negative: the full page shows its sources as a list
+        $test_name = '... but not of another page';
+        $full_page = $hpd->page_items(str_replace(' simple', '', sprintf($slider_html, '1.63 GW')));
+        $t->assert_key_not_exists($test_name, $note_key, $full_page);
     }
 
     /**
@@ -2161,7 +2366,7 @@ class system_views_read_tests
                 $name = basename($sample_path, test_files::SAMPLE_SUFFIX . test_files::HTML);
                 $sample_file = basename($sample_path);
                 $page_file = $this->page_of_sample($dir, $name);
-                // a sample can be the design of a page that no view creates yet e.g. npp_ch_vote_simple_sample.html
+                // the sample of a new page exists before the first test run has written the page
                 if ($page_file != '') {
                     $sample = $this->recalc_measure($t, $brw, $rct, $sample_file, $t->path_file($sample_path));
                     $page = $this->recalc_measure($t, $brw, $rct, $page_file, $t->path_file($dir . $page_file));
@@ -2176,7 +2381,7 @@ class system_views_read_tests
     /**
      * @param string $dir the folder of the use case pages with a separator at the end
      * @param string $name the name of the sample without the suffix e.g. portfolio_split_calculator
-     * @return string the file name of the page that the browser builds, else of the one of the server, '' without a page
+     * @return string the file name of the page that the browser builds, else of the server page, '' without a page
      */
     private function page_of_sample(string $dir, string $name): string
     {
