@@ -2408,7 +2408,7 @@ class test_base
      * point every root relative url of a snapshot page to the pod, so that the saved page opened
      * from the file system or from an ide preview server links to the pod and not to the file path
      * resp. to the preview port (e.g. localhost:63343); beside the links this also covers the
-     * images, the stylesheets and the form actions
+     * images, the stylesheets, the form actions and the page links in the json settings of a script
      *
      * a fragment link (e.g. the '#changes' of the css tab box) and an already absolute link stay
      * as they are, so the tabs of the saved page still work - which a html base tag would break,
@@ -2424,8 +2424,9 @@ class test_base
     function link_to_pod(string $html, string $base_url): string
     {
         $url = rtrim($base_url, '/');
-        $relative = [];
-        $absolute = [];
+        // a page link in the json settings e.g. the "... more" of the simple calculator (html_base::script_data)
+        $relative = ['":"' . api::SCRIPT_PATH];
+        $absolute = ['":"' . $url . api::SCRIPT_PATH];
         foreach (self::POD_URL_ATTRIBUTES as $attribute) {
             $relative[] = $attribute . '="/';
             $absolute[] = $attribute . '="' . $url . '/';

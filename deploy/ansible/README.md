@@ -144,13 +144,15 @@ ansible, by default `~/zukunft_0_0_2_data` ([upgrade from 0.0.2](../../docs/inst
 import is counted and does not stop the install; add `--tags zukunft_import_v002` to the command above to repeat only the
 import.
 
-Every run, also on prod and without `zukunft_initial_install`, ends with `test/test_installation.php`, which checks
-the installed pod without a change of its database: the pinned ids and the rows with a code id, the unit tests and
-the database read tests that need no test row, and then with `bin/pod_check.php` of `zukunft_this_url`, which calls
-the pages of the pod by http GET without a form and names each wrong page: the views by their code id and by their
-id, the start pages and the short urls of the pinned views. With `zukunft_manage_jobs` the last step is
-`bin/job_check.php`, which creates a job and waits up to five minutes until the timer has executed it. `--tags
-zukunft_check` runs only these checks e.g. after a program update via the server admin page.
+With `zukunft_initial_install`, also on prod, `test/test_installation.php` checks the installed pod without a change of
+its database: the pinned ids and the rows with a code id, the unit tests and the database read tests that need no test
+row. It runs before the full load, the import of 0.0.2 and the start of the job scheduler and not in a later run,
+because it expects the rows of the setup. Every run ends
+with `bin/pod_check.php` of `zukunft_this_url`, which calls the pages of the pod by http GET without a form and names
+each wrong page: the views by their code id and by their id, the start pages and the short urls of the pinned views.
+With `zukunft_manage_jobs` the last step is `bin/job_check.php`, which creates a job and waits up to five minutes until
+the timer has executed it. `--tags zukunft_check` runs only the checks of the pages and of the job e.g. after a program
+update via the server admin page.
 
 The run ends with the result of the install: "zukunft.com installation finished successfully", "finished with x
 error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php`,
@@ -165,7 +167,7 @@ ansible-playbook -i inventory.ini prod.yml --ask-vault-pass
 
 A run without `zukunft_initial_install` keeps the `.env` and the database and only brings the
 packages, the apache rules, the server admin rules and the job scheduler up to date and checks the pod with
-`test/test_installation.php`, `bin/pod_check.php` and `bin/job_check.php`. The program
+`bin/pod_check.php` and `bin/job_check.php`. The program
 itself is updated via the server admin page (`script/update.sh`), which also upgrades the database.
 
 ## tests

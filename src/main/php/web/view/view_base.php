@@ -346,8 +346,11 @@ class view_base extends sandbox_code_id
             $name = $dbo->title_name($msg);
         }
         $view_name = $this->name();
-        if ($this->code_id == views::CALCULATOR and $dto != null and ($dbo instanceof word or $dbo instanceof triple)) {
-            $view_name = new calculator($dbo->phrase(), $dto->phr_lst)->page_label() ?: $view_name;
+        $is_calculator = in_array($this->code_id, views::CALCULATOR_VIEWS);
+        if ($is_calculator and $dto != null and ($dbo instanceof word or $dbo instanceof triple)) {
+            $calc = new calculator($dbo->phrase(), $dto->phr_lst);
+            $label = $this->code_id == views::SIMPLE_CALCULATOR ? $calc->simple_label($calc->simple_page()) : '';
+            $view_name = $label ?: $calc->page_label() ?: $view_name;
         }
         return $html->concat_title_text($name, $view_name, $msg);
     }

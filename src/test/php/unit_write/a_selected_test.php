@@ -784,6 +784,7 @@ class a_selected_test extends all_unit_tests
             // the four presets of the NPP vote pressed on the sample and on the page of the browser
             //$msk_tests->run_npp_ch_vote_cases($this);
             //$msk_tests->run_npp_ch_vote_editor($this);
+            //$msk_tests->run_npp_ch_vote_simple_editor($this);
             // the sensitivity table filled by the server with one calculation for all cells and the time of its steps
             //$msk_tests->run_npp_sensitivity($this);
             // the system cost of the renewable alternative as the read only sum of its four parts

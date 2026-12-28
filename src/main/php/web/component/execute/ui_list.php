@@ -5803,6 +5803,423 @@ class ui_list extends ui_base
     }
 
     /**
+     * the arguments of the simple page: one box per side with the short label and the short text of its arguments
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of both sides, empty if the simple page has no argument
+     */
+    function simple_arguments(calculator $calc, word|triple $dbo, data_object $dto, user_message $msg): string
+    {
+        global $mtr;
+        $html = new html_base();
+        $heads = explode('|', $calc->simple_label($calc->group(triples::CALCULATOR_ARGUMENT)));
+        $sides = '';
+        foreach ([true, false] as $pos => $pro) {
+            $items = [];
+            foreach ($calc->simple_items($calc->arguments($pro)) as $item) {
+                $text = $this->calculator_text($calc->simple_hint($item), $dbo, $dto, $dto->val_lst, [], $msg);
+                $items[] = $html->block(html_base::LI, $html->bold($calc->simple_label($item)) . ' ' . $text);
+            }
+            if ($items != []) {
+                $sides .= $this->calculator_argument_side(
+                    trim($heads[$pos] ?? ''), $items, $pro, $mtr->txt(msg_id::AND_MORE));
+            }
+        }
+        return $sides == '' ? '' : $html->div($sides, styles::CALC_ARGUMENTS);
+    }
+
+    /**
+     * the input panel of the simple page of the server: the presets as links, the sliders with the button that shows
+     * the page with their numbers and the notes; the browser page needs no button (calculator_json.js simpleInputs)
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page
+     * @param array $url_arr the url parameters with the numbers of a preset or of the sliders
+     * @param user_message $msg to report a problem of the load
+     * @return string the html code of the presets, the sliders and the notes, empty if the simple page has no input
+     */
+    function simple_inputs(
+        calculator   $calc,
+        word|triple  $dbo,
+        data_object  $dto,
+        array        $url_arr,
+        user_message $msg
+    ): string
+    {
+        // the notes may show a result e.g. the system cost
+        $this->add_phrase_results($dto, $dbo->phrase(), $msg);
+        $lst = $this->values_and_results($dto, $msg);
+        $draw = function () use ($calc, $dbo, $dto, $lst, $url_arr, $msg) {
+            $html = new html_base();
+            $fields = '';
+            $labels = [];
+            // by the url var, because an input and an assumption can have the same phrase
+            $sliders = [];
+            $hidden = [];
+            foreach ($this->number_items($calc, $dto, $msg) as [$item, $phr]) {
+                $name = url_var::NUMERIC_VALUE . $phr->id();
+                $val = $calc->simple_items([$item]) == [] ? null : $this->calculator_value($phr, $dbo, $dto, $msg);
+                if ($val != null) {
+                    $label = $calc->simple_label($item);
+                    $labels[] = $label;
+                    $number = $html->esc($this->slider_text($item, $phr, $val, $dto, $msg));
+                    $slider = $this->simple_slider($item, $phr, $name, $val, $dto, $msg);
+                    if ($slider == '') {
+                        $field = $html->label_no_for($html->esc($label)) . $html->div($number, styles::INPUT_READ_ONLY);
+                    } else {
+                        $output = $html->block(html_base::OUTPUT, $number, styles::CALC_NUM);
+                        $field = $html->label($html->esc($label) . ' ' . $output, $name)
+                            . $html->div($slider, styles::INPUT_ROW);
+                        $sliders[$name] = $slider;
+                    }
+                    $fields .= $html->div($field, styles::INPUT_FIELD);
+                }
+                // a number of the preset without a slider e.g. the construction time stays
+                if (is_numeric($url_arr[$name] ?? '')) {
+                    $hidden[$name] = $html->form_hidden($name, (string)$url_arr[$name]);
+                }
+            }
+            $result = '';
+            if ($fields != '') {
+                $active = $this->active_preset($calc, $dbo, $dto, $msg);
+                $inputs = $html->div($fields, styles::CALC_SLIDERS);
+                $others = implode('', array_diff_key($hidden, $sliders));
+                $result = $this->simple_presets($calc, $active, $dbo, $dto, $msg)
+                    . ($sliders == [] ? $inputs : $this->simple_form($inputs, $others, $dbo))
+                    . $this->simple_notes($calc, $active, $labels, $dbo, $dto, $lst, $msg);
+            }
+            return $result;
+        };
+        return $this->simple_with_url($calc, $dbo, $dto, $lst, $url_arr, $draw, $msg);
+    }
+
+    /**
+     * @param phrase $item the item of the slider e.g. new NPP input WACC
+     * @param phrase $phr the phrase of the item e.g. WACC
+     * @param string $name the url var of the number e.g. "n2509"
+     * @param sandbox_value $val the value that the slider shows
+     * @param data_object $dto the request cache with the limits and the step of the slider
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the slider, empty without a lowest and a highest number, because the browser
+     *                would use 0 to 100
+     */
+    private function simple_slider(
+        phrase        $item,
+        phrase        $phr,
+        string        $name,
+        sandbox_value $val,
+        data_object   $dto,
+        user_message  $msg
+    ): string
+    {
+        $num = (float)$this->field_shown($val->number(), $val, $msg);
+        $min = $this->field_shown($this->item_property($item, $phr, triples::FIELD_LIMIT_DOWN, $dto), $val, $msg);
+        $max = $this->field_shown($this->item_property($item, $phr, triples::FIELD_LIMIT_UP, $dto), $val, $msg);
+        $step = $this->field_shown($this->item_property($item, $phr, triples::FIELD_STEP, $dto), $val, $msg);
+        $has_limits = ($min !== null and $max !== null);
+        return $has_limits ? new html_base()->input_range($name, $num, $min, $max, $step) : '';
+    }
+
+    /**
+     * a get form, because the simple page saves nothing
+     *
+     * @param string $inputs the html code of the sliders
+     * @param string $hidden the html code of the numbers of the url without a slider
+     * @param word|triple $dbo the phrase of the page
+     * @return string the html code of the form that shows the simple page of the server with the numbers of the sliders
+     */
+    private function simple_form(string $inputs, string $hidden, word|triple $dbo): string
+    {
+        global $mtr;
+        $html = new html_base();
+        $page_vars = $html->form_hidden(url_var::MASK, (string)html_base::view_for_url(views::SIMPLE_CALCULATOR))
+            . $html->form_hidden(url_var::ID, (string)$dbo->phrase()->id())
+            . $html->form_hidden(url_var::JAVASCRIPT, url_var::FALSE);
+        $text = mb_ucfirst($mtr->txt(msg_id::PROCESS_CATCH_BUTTON_REFRESH));
+        $button = $html->button($html->esc($text), html_base::INPUT_SUBMIT, styles::PROCESS_CATCH_BUTTON_REFRESH);
+        return $html->form_get(views::SIMPLE_CALCULATOR, $page_vars . $hidden . $inputs . $button);
+    }
+
+    /**
+     * the result panel of the simple page: one row per simple row with both scenarios in one cell and the verdict
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page
+     * @param array $url_arr the url parameters with the numbers of a preset
+     * @param user_message $msg to report a problem of the load
+     * @return string the html code of the rows and the verdict, empty if the simple page has none
+     */
+    function simple_results(
+        calculator   $calc,
+        word|triple  $dbo,
+        data_object  $dto,
+        array        $url_arr,
+        user_message $msg
+    ): string
+    {
+        $lst = $this->calculator_numbers($dbo, $dto, $msg);
+        return $this->simple_with_url($calc, $dbo, $dto, $lst, $url_arr,
+            fn() => $this->simple_table($calc, $dbo, $lst, $dto, $msg)
+                . $this->simple_verdict($calc, $dbo, $dto, $lst, $msg), $msg);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page
+     * @param value_list $lst the values and the results of the page
+     * @param array $url_arr the url parameters with the numbers of a preset, because the simple page has no save
+     * @param Closure $show gives the html code of a part of the page
+     * @param user_message $msg to report a problem of the calculation
+     * @return string the html code that $show gives while the page has the numbers of the url
+     */
+    private function simple_with_url(
+        calculator   $calc,
+        word|triple  $dbo,
+        data_object  $dto,
+        value_list   $lst,
+        array        $url_arr,
+        Closure      $show,
+        user_message $msg
+    ): string
+    {
+        $changes = [];
+        foreach ($this->number_items($calc, $dto, $msg) as [, $phr]) {
+            $num = $url_arr[url_var::NUMERIC_VALUE . $phr->id()] ?? '';
+            $val = is_numeric($num) ? $this->calculator_value($phr, $dbo, $dto, $msg) : null;
+            if ($val != null) {
+                $changes[] = [$val, $this->shows_percent($val, $msg) ? (float)$num / 100 : (float)$num];
+            }
+        }
+        return $changes == [] ? $show() : $this->calculated_with($changes, $lst, $dto, $show, $msg);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase|null $active the preset whose numbers the page has, null for other numbers
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache with the values of the presets
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the links to the simple page with the numbers of each preset, empty without one
+     */
+    private function simple_presets(
+        calculator   $calc,
+        ?phrase      $active,
+        word|triple  $dbo,
+        data_object  $dto,
+        user_message $msg
+    ): string
+    {
+        $html = new html_base();
+        $msk = html_base::view_for_url(views::SIMPLE_CALCULATOR);
+        $page_url = $html->page_url([url_var::MASK => $msk, url_var::ID => $dbo->phrase()->id()]);
+        $links = '';
+        foreach ($calc->simple_items($calc->items(triples::CALCULATOR_PRESET)) as $item) {
+            $url = $page_url . $this->calculator_preset_query($calc, $calc->item_phrase($item), $dto, $html, $msg);
+            $is_active = $item->id() === $active?->id();
+            $style = styles::CALC_PRESET . ($is_active ? ' ' . styles::CALC_PRESET_ACTIVE : '');
+            $links .= $html->ref($url, $calc->simple_label($item), '', $style);
+        }
+        return $links == '' ? '' : $html->div($links, styles::CALC_PRESETS);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache with the values of the presets
+     * @param user_message $msg to report a problem of the phrase types
+     * @return phrase|null the first simple preset whose numbers are all the numbers of the page, null if none
+     */
+    private function active_preset(calculator $calc, word|triple $dbo, data_object $dto, user_message $msg): ?phrase
+    {
+        return array_find($calc->simple_items($calc->items(triples::CALCULATOR_PRESET)),
+            function (phrase $item) use ($calc, $dbo, $dto, $msg) {
+                $preset = $calc->item_phrase($item);
+                $numbers = $preset == null ? [] : $this->preset_values($calc, $preset, $dto, $msg);
+                return $numbers != [] and array_all($numbers, function (array $number) use ($dbo, $dto, $msg) {
+                    [$phr, $val] = $number;
+                    $field = $this->calculator_value($phr, $dbo, $dto, $msg);
+                    return $field == null
+                        or $this->calculator_check_same((float)$field->number(), (float)$val->number());
+                });
+            });
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase|null $active the preset whose numbers the page has, null for other numbers
+     * @param string[] $labels the short labels of the sliders
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page
+     * @param value_list $lst the values and the results of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the source of the numbers and of the assumptions without a slider
+     */
+    private function simple_notes(
+        calculator   $calc,
+        ?phrase      $active,
+        array        $labels,
+        word|triple  $dbo,
+        data_object  $dto,
+        value_list   $lst,
+        user_message $msg
+    ): string
+    {
+        global $mtr;
+        $html = new html_base();
+        $texts = [];
+        if ($active != null) {
+            $texts[] = $html->esc($calc->simple_hint($active));
+        } elseif ($calc->simple_items($calc->items(triples::CALCULATOR_PRESET)) != []) {
+            $texts[] = $html->esc(implode(', ', $labels) . ': ' . $mtr->txt(msg_id::CALCULATOR_OWN_NUMBERS));
+        }
+        $assumptions = $calc->group(triples::CALCULATOR_ASSUMPTION);
+        if ($calc->simple_hint($assumptions) != '') {
+            $texts[] = $html->esc($calc->simple_label($assumptions)) . ': '
+                . $this->calculator_text($calc->simple_hint($assumptions), $dbo, $dto, $lst, [], $msg);
+        }
+        return $texts == [] ? '' : $html->div($html->p(implode(' ', $texts)), styles::CALC_NOTES);
+    }
+
+    /**
+     * @param phrase $item the item of the slider e.g. new NPP input WACC
+     * @param phrase $phr the phrase of the item e.g. WACC
+     * @param sandbox_value $val the value that the slider shows
+     * @param data_object $dto the request cache with the step of the slider
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the number with the decimals of the step or, if it has more, its own, and the unit e.g. "5.0 %"
+     */
+    private function slider_text(
+        phrase        $item,
+        phrase        $phr,
+        sandbox_value $val,
+        data_object   $dto,
+        user_message  $msg
+    ): string
+    {
+        $num = (float)$this->field_shown($val->number(), $val, $msg);
+        $step = (float)$this->field_shown($this->item_property($item, $phr, triples::FIELD_STEP, $dto), $val, $msg);
+        $decimals = max(array_map(
+            fn(float $number) => $this->shown_decimals($number, number_format::NOISE_DECIMALS), [$num, $step]));
+        $unit = $this->field_unit_text($val, $msg);
+        return $this->calculator_fixed_number($num, $decimals)
+            . ($unit == '' ? '' : sandbox_value::UNIT_SEPARATOR . $unit);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param value_list $lst the values and the results of the page
+     * @param data_object $dto the request cache with the decimals of the rows
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the table with the numbers like on the full page, empty without a simple row
+     */
+    private function simple_table(
+        calculator   $calc,
+        word|triple  $dbo,
+        value_list   $lst,
+        data_object  $dto,
+        user_message $msg
+    ): string
+    {
+        $html = new html_base();
+        // the scenario of the page and the one to compare with, but not their difference
+        $cols = array_slice(array_values(array_filter($calc->columns($calc->items(triples::CALCULATOR_RESULT_COLUMN)),
+            fn(array $col) => !$calc->is_difference($col[calculator::COLUMN_PHRASE]))), 0, 2);
+        $grps = $calc->items(triples::CALCULATOR_ROW_GROUP);
+        $vals = $this->calculation_table_values($calc, $dbo, $cols, $grps, $lst, $msg);
+        $fmts = $this->calculator_formats(
+            array_merge(...array_values($vals)), true, $this->calculator_digits(words::DEFAULT), $msg);
+        $rows = '';
+        foreach ($grps as $g => $grp) {
+            // with the index of the row in the full table, because the numbers of all rows set the format
+            foreach ($calc->simple_items($calc->sub_items($grp, verbs::HAS)) as $r => $row) {
+                $decimals = [];
+                foreach ($cols as $c => $col) {
+                    $cell = $calc->cell_item($row, $col[calculator::COLUMN_PHRASE]);
+                    $decimals[$c] = $this->calculator_cell_decimals($calc, $row, $cell, $col, $dto->val_lst);
+                }
+                $form = $calc->unit_form($row, $grp);
+                $txt = $this->simple_cell_text($vals[$g][$r] ?? [], $fmts, $decimals, $form, $msg);
+                $rows .= $html->block(html_base::TR, $html->block(html_base::TD, $html->esc($calc->simple_label($row)))
+                    . $html->block(html_base::TD, $html->esc($txt), styles::CALC_NUMBER . ' ' . styles::CALC_NUM));
+            }
+        }
+        return $rows == '' ? '' : $html->block(html_base::TABLE, $html->block(html_base::TBODY, $rows));
+    }
+
+    /**
+     * @param array $cells per scenario the number of the row or null
+     * @param array $fmts per scenario and unit name the format of the numbers (calculator_formats)
+     * @param array $decimals per scenario the decimals that the row sets, null for the decimals of the format
+     * @param string $unit_form the form of the unit that the row sets, '' for the default
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string both numbers with a shared unit only once e.g. "4.5 instead of 7.5 TWh", or the only number
+     */
+    private function simple_cell_text(
+        array        $cells,
+        array        $fmts,
+        array        $decimals,
+        string       $unit_form,
+        user_message $msg
+    ): string
+    {
+        global $mtr;
+        $numbers = [];
+        $units = [];
+        foreach ($cells as $c => $val) {
+            if ($val != null and !$val->is_null()) {
+                $fmt = clone $fmts[$c][$this->unit_name($val, $msg)];
+                $fmt->decimals = $decimals[$c] ?? $fmt->decimals;
+                $number = $this->calculator_cell_text($val, $fmt, false, $msg, $decimals[$c], $unit_form);
+                $text = $this->calculator_cell_text($val, $fmt, true, $msg, $decimals[$c], $unit_form);
+                $numbers[] = $number;
+                $units[] = substr($text, strlen($number));
+            }
+        }
+        if (count($units) == 2 and $units[0] == $units[1]) {
+            $units[0] = '';
+        }
+        $texts = array_map(fn(string $number, string $unit) => $number . $unit, $numbers, $units);
+        return implode(' ' . $mtr->txt(msg_id::CALCULATOR_INSTEAD_OF) . ' ', $texts);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page
+     * @param value_list $lst the values and the results of the page
+     * @param user_message $msg to report a problem of the load
+     * @return string the html code of the state in one line without the meter, empty without a simple verdict
+     */
+    private function simple_verdict(
+        calculator   $calc,
+        word|triple  $dbo,
+        data_object  $dto,
+        value_list   $lst,
+        user_message $msg
+    ): string
+    {
+        $html = new html_base();
+        $grp = $calc->group(triples::CALCULATOR_VERDICT);
+        $states = $calc->simple_label($grp) == '' ? [] : $calc->sub_items($grp, verbs::HAS);
+        $verdict = $states == [] ? null : $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
+        $result = '';
+        if ($verdict != null and count($states) >= 3) {
+            [, $idx] = $verdict;
+            $result = $html->div($html->p($html->esc($calc->simple_label($grp)))
+                . $html->block(html_base::P, $html->esc($calc->simple_label($states[$idx])), styles::CALC_HEADLINE),
+                styles::CALC_VERDICT . ' ' . self::CALC_VERDICT_STATES[$idx]);
+        }
+        return $result;
+    }
+
+    /**
      * a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of its fields,
      * e.g. each preset of the Swiss NPP vote in the editor pdf; afterward each number has its number before again
      *
@@ -5846,7 +6263,8 @@ class ui_list extends ui_base
      * @param data_object $dto the request cache with the values of the preset
      * @param html_base $html the html builder of the page that formats the numbers
      * @param user_message $msg to report a problem of the phrase types
-     * @return string the numbers of the preset as url vars behind the page url e.g. "&n-5371=4.2", empty if it has none
+     * @return string the numbers of the preset as url vars behind the page url e.g. "&sc=0&n-5371=4.2", which ask for
+     *                the page of the server, because the page of the browser does not read the numbers of the url
      */
     private function calculator_preset_query(
         calculator   $calc,
@@ -5856,19 +6274,13 @@ class ui_list extends ui_base
         user_message $msg
     ): string
     {
-        if ($preset == null) {
-            return '';
-        }
-        $result = '';
-        $numbers = [];
-        foreach ($this->preset_values($calc, $preset, $dto, $msg) as [$phr, $val]) {
+        $url_vars = [url_var::JAVASCRIPT => url_var::FALSE];
+        $values = $preset == null ? [] : $this->preset_values($calc, $preset, $dto, $msg);
+        foreach ($values as [$phr, $val]) {
             $shown = $this->field_shown($val->number(), $val, $msg);
-            $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($shown);
+            $url_vars[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($shown);
         }
-        if ($numbers != []) {
-            $result = url_var::ADD . http_build_query($numbers);
-        }
-        return $result;
+        return url_var::ADD . http_build_query($url_vars);
     }
 
     /**
@@ -5882,15 +6294,30 @@ class ui_list extends ui_base
     private function preset_values(calculator $calc, phrase $preset, data_object $dto, user_message $msg): array
     {
         $result = [];
-        $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
-        foreach ($fields as $field) {
-            $phr = $this->preset_field_phrase($calc, $field, $dto, $msg);
+        foreach ($this->number_items($calc, $dto, $msg) as [, $phr]) {
+            // the fewest phrases like cellEntry of calculator_json.js, because a source may repeat the number
+            $val = $this->calculator_result([$preset, $phr], $dto->val_lst, $msg);
+            if ($val != null) {
+                $result[] = [$phr, $val];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param data_object $dto the request cache with the field triples
+     * @param user_message $msg to report a problem of the phrase types
+     * @return array per input and assumption that is shown as a number field the item and its phrase
+     */
+    private function number_items(calculator $calc, data_object $dto, user_message $msg): array
+    {
+        $result = [];
+        $items = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
+        foreach ($items as $item) {
+            $phr = $this->preset_field_phrase($calc, $item, $dto, $msg);
             if ($phr != null) {
-                // the fewest phrases like the browser (calculator_json.js cellEntry), because a source may repeat the number
-                $val = $this->calculator_result([$preset, $phr], $dto->val_lst, $msg);
-                if ($val != null) {
-                    $result[] = [$phr, $val];
-                }
+                $result[] = [$item, $phr];
             }
         }
         return $result;

@@ -81,11 +81,6 @@
       ansible.builtin.import_tasks: setup.yml
       tags: [zukunft, zukunft_setup]
 
-    - name: Install the backend job scheduler
-      ansible.builtin.import_tasks: jobs.yml
-      when: zukunft_manage_jobs | bool
-      tags: [zukunft, zukunft_jobs]
-
     # the php scripts of the program by runuser as the web user, because they write e.g. its cache, in which root would
     # follow a link of the web user; not by become_user, because async writes its status into the home of the user
     # e.g. /var/www, which belongs to root
@@ -96,6 +91,17 @@
       register: zukunft_test_run
       when: zukunft_run_tests | bool
       tags: [zukunft, zukunft_tests]
+
+    # like testDatabase of script/install.sh, in every initial install, also on prod, because it changes no row of the
+    # database: the pinned ids, the rows with a code id, the unit tests and the db read tests without test rows;
+    # before the full load, the import of 0.0.2 and the start of the scheduler and not in a later run, because it expects
+    # the rows of the setup and a job that is not yet executed; its errors are counted in the result of the install
+    - name: Check the installed pod without a change of its database
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php
+      register: zukunft_installation_run
+      changed_when: false
+      when: zukunft_initial_install | bool
+      tags: [zukunft, zukunft_setup]
 
     # the full load runs the tests without the database read and write tests again and imports the sample data
     # e.g. the base data of the start page, so only once on a new pod that is tested and never on prod
@@ -121,14 +127,11 @@
       when: zukunft_initial_install | bool
       tags: [zukunft, zukunft_setup]
 
-    # the last step, like the end of script/install.sh, and in every run, also on prod and after an update, because
-    # it changes no row of the database: the pinned ids, the rows with a code id, the unit tests and the db read tests
-    # without test rows; its errors are counted in the result of the install
-    - name: Check the installed pod without a change of its database
-      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php
-      register: zukunft_installation_run
-      changed_when: false
-      tags: [zukunft, zukunft_check]
+    # like script/install.sh after the tests and the full load, so that no job changes the database at the same time
+    - name: Install the backend job scheduler
+      ansible.builtin.import_tasks: jobs.yml
+      when: zukunft_manage_jobs | bool
+      tags: [zukunft, zukunft_jobs]
 
     # the last step, like the end of script/install.sh, and in every run, also on prod, because it only reads the pages
     # by http GET without a form: the views, the start pages and the short urls of the pinned views; after the check

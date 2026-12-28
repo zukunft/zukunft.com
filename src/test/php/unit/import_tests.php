@@ -164,6 +164,30 @@ class import_tests
         [self::V002_USER_WITHOUT_DATA, user::DUMMY_PW_HASH],
         [self::V002_FILE_USER, ''],
     ];
+    // the items of use_cases/npp_ch_vote.json that the simple page shows and an input that only the full page shows
+    const array NPP_SIMPLE_ITEMS = [
+        'new NPP',
+        'new NPP arguments',
+        'new NPP argument supply gap',
+        'new NPP argument subsidy need',
+        'new NPP inputs',
+        'new NPP input overnight construction cost',
+        'new NPP input WACC',
+        'new NPP input capacity',
+        'new NPP assumptions',
+        'new NPP preset BAK base',
+        'new NPP preset ETH high',
+        'new NPP preset Academies',
+        'new NPP scenario columns',
+        'new NPP row investment',
+        'new NPP row winter net import',
+        'new NPP row household bill',
+        'new NPP verdict',
+        'new NPP verdict yes',
+        'new NPP verdict no',
+        'new NPP verdict undecided',
+    ];
+    const string NPP_FULL_ITEM = 'new NPP input construction time';
     // import files of the full load with a calc validation that needs only the values of the file
     const array CALC_FILES = [
         test_files::IMPORT_CBAM_SETUP,
@@ -758,7 +782,8 @@ class import_tests
             triples::CALCULATOR_DECIMALS => triples::CALCULATOR_DECIMALS_CODE_ID,
             triples::CALCULATOR_RESULT_WIDTH => triples::CALCULATOR_RESULT_WIDTH_CODE_ID,
             triples::CALCULATOR_SOURCES => triples::CALCULATOR_SOURCES_CODE_ID,
-            triples::CALCULATOR_ALTERNATIVE_ORDER => triples::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID
+            triples::CALCULATOR_ALTERNATIVE_ORDER => triples::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID,
+            triples::CALCULATOR_SIMPLE => triples::CALCULATOR_SIMPLE_CODE_ID
         ];
         foreach ($by_code_id as $name => $code_id) {
             $test_name = 'the import sets the code id of the calculator keyword ' . $name;
@@ -839,14 +864,61 @@ class import_tests
         // the comparison table is created by this file, so that the calculator keeps the id of the former view
         $test_name = 'the import sets the code id of the comparison table';
         $t->assert($test_name, $dto->get_view_by_name(views::COMPARISON_TABLE_NAME, $msg)?->get_code_id(), views::COMPARISON_TABLE);
+        // the simple calculator has components of its own, so that it never shows e.g. the save of the calculator
+        $msk = $dto->get_view_by_name(views::SIMPLE_CALCULATOR_NAME, $msg);
+        $test_name = 'the import sets the code id of the simple calculator view';
+        $t->assert($test_name, $msk?->get_code_id(), views::SIMPLE_CALCULATOR);
+        $test_name = '... and links the title, the input and the result component';
+        $t->assert($test_name, $msk?->component_links() ?? 0, 3);
+        $test_name = '... and sets the style with the panels below each other';
+        $t->assert($test_name, $msk?->get_style()?->get_code_id(), view_styles::USE_CASE_SIMPLE);
+        foreach ([
+                     components::SIMPLE_CALCULATOR_TITLE_NAME =>
+                         [components::SIMPLE_CALCULATOR_TITLE, component_types::SIMPLE_CALCULATOR_TITLE],
+                     components::SIMPLE_CALCULATOR_INPUT_NAME =>
+                         [components::SIMPLE_CALCULATOR_INPUT, component_types::SIMPLE_CALCULATOR_INPUT],
+                     components::SIMPLE_CALCULATION_RESULT_NAME =>
+                         [components::SIMPLE_CALCULATION_RESULT, component_types::SIMPLE_CALCULATION_RESULT],
+                 ] as $name => [$code_id, $type_code_id]) {
+            $cmp = $dto->get_component_by_name($name, $msg);
+            $test_name = 'the import sets the code id of the component ' . $name;
+            $t->assert($test_name, $cmp?->get_code_id(), $code_id);
+            $test_name = '... and its type';
+            $t->assert($test_name, $cmp?->type_code_id(), $type_code_id);
+        }
         $mrl = $dto->view_relation_list()->lst()[0] ?? null;
         $test_name = 'the edit menu of the calculator offers the calculator editor';
         $t->assert($test_name, $mrl?->get_predicate_code_id(), view_relation_types::EDITOR);
         $t->assert($test_name, $mrl?->child()?->name(), views::CALCULATOR_EDITOR_NAME);
+        $msk = $dto->get_view_by_name(views::SIMPLE_CALCULATOR_EDITOR_NAME, $msg);
+        $test_name = 'the import sets the code id of the simple calculator editor view';
+        $t->assert($test_name, $msk?->get_code_id(), views::SIMPLE_CALCULATOR_EDITOR);
+        $test_name = '... and links the calculator editor component';
+        $t->assert($test_name, $msk?->component_links() ?? 0, 1);
+        $mrl = $dto->view_relation_list()->lst()[1] ?? null;
+        $test_name = '... and the edit menu of the simple calculator offers it';
+        $t->assert($test_name, $mrl?->get_predicate_code_id(), view_relation_types::EDITOR);
+        $t->assert($test_name, $mrl?->child()?->name(), views::SIMPLE_CALCULATOR_EDITOR_NAME);
         $test_name = 'a normal user cannot import the code id of the calculator view';
         $msg = new user_message($t->usr_normal);
         $imp->get_data_object($json_array, $msg);
         $t->assert_false($test_name, $msg->is_ok());
+
+        // the items of the simple page of the Swiss NPP vote, each with a short label
+        $json_array = json_decode(file_get_contents(cfg_files::NPP_CH_VOTE_FILE), true);
+        $trp_json = $json_array[json_fields::TRIPLES] ?? [];
+        $simple = array_filter($trp_json, fn($trp) => $trp[json_fields::EX_TO] == triples::CALCULATOR_SIMPLE);
+        $test_name = 'the NPP vote has the items of the simple page';
+        $t->assert($test_name, array_column($simple, json_fields::EX_FROM), self::NPP_SIMPLE_ITEMS);
+        $test_name = '... each with a short label';
+        $t->assert($test_name, count(array_column($simple, json_fields::DESCRIPTION)), count(self::NPP_SIMPLE_ITEMS));
+        $test_name = '... that are items or lists of the file';
+        $missing = array_diff(self::NPP_SIMPLE_ITEMS, array_column($trp_json, json_fields::NAME));
+        $t->assert($test_name, implode(', ', $missing), '');
+        // negative: an input of the full page without the keyword is no item of the simple page
+        $test_name = '... but not the construction time, which is only an input of the full page';
+        $t->assert_true($test_name, in_array(self::NPP_FULL_ITEM, array_column($trp_json, json_fields::NAME)));
+        $t->assert_false($test_name, in_array(self::NPP_FULL_ITEM, array_column($simple, json_fields::EX_FROM)));
 
         $test_name = 'JSON import source count';
         $msg = new user_message($t->usr_dev);

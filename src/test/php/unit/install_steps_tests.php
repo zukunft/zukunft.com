@@ -7,9 +7,9 @@
 
     script/install.sh installs a pod on the server itself and the ansible role of deploy/ansible from another computer,
     so both run the same scripts of the program in the same order e.g. the update of the pinned pages as the last step
-    that changes the pod and the check of the installed pod (test/test_installation.php), of its pages
-    (bin/pod_check.php) and of its job scheduler (bin/job_check.php) as the last steps; the check names each row with a
-    code id that differs from the list.csv of its class
+    that changes the pod and the check of its pages (bin/pod_check.php) and of its job scheduler (bin/job_check.php) as
+    the last steps; the check of the database (test/test_installation.php) runs before the full load and the scheduler
+    and names each row with a code id that differs from the list.csv of its class
 
 
     This file is part of zukunft.com - calc with words
@@ -130,13 +130,16 @@ class install_steps_tests
     // the check of the installed pod without a change of its database and the check of its pages by http
     const string INSTALLATION_CHECK_STEP = 'test/test_installation.php';
     const string POD_CHECK_STEP = 'bin/pod_check.php';
-    // the last steps of an install, because they check the pod as the install has left it: first its database, then
-    // its pages, whose call may write e.g. a session or the page cache, and then a job that the scheduler must execute
+    // the last steps of an install, because they check the pod as the install has left it: first its pages and then a
+    // job that the scheduler must execute
     const string JOB_CHECK_STEP = 'bin/job_check.php';
-    const array CHECK_STEPS = [self::INSTALLATION_CHECK_STEP, self::POD_CHECK_STEP, self::JOB_CHECK_STEP];
-    // the functions of install.sh that start the scheduler and that check the pod, and the condition of the role
+    const array CHECK_STEPS = [self::POD_CHECK_STEP, self::JOB_CHECK_STEP];
+    // the functions of install.sh that start the scheduler, that check the database and that check the pod, and the
+    // task file and the condition of the role for the scheduler
     const string INSTALL_JOBS = 'installBackendJobScheduler';
+    const string INSTALL_CHECK_DB = 'testDatabase';
     const string INSTALL_CHECK = 'testInstallation';
+    const string ROLE_JOBS = self::ANSIBLE_IMPORT . ': jobs.yml';
     const string WHEN_JOBS = 'zukunft_manage_jobs | bool';
     const string TEST_STEP = 'test/test.php';
     const string FULL_LOAD_STEP = 'test/test_full_load.php';
@@ -242,12 +245,12 @@ class install_steps_tests
     const string VARS_RESET_ON = 'zukunft_reset_existing_db: true';
     const string VARS_RESET_OFF = 'zukunft_reset_existing_db: false';
     // the copy of the prod database to test, run with commands that only write their parameters: runuser answers the
-    // installation check with the given summary and the question for a database with one
+    // check of the pages with the given summary and the question for a database with one
     const string COPY_PROD_DB = 'script' . DIRECTORY_SEPARATOR . 'copy_prod_db.sh';
     const string COPY_PROD_DB_ADMIN = 'script' . DIRECTORY_SEPARATOR . 'server_admin.sh';
     const string COPY_PROD_DB_STUBS = 'id() { echo 0; }; find() { :; }; systemctl() { :; }' . "\n"
         . 'ssh() { echo "ssh $*" >&2; }; psql() { echo "psql $*"; }; pg_restore() { :; }' . "\n"
-        . 'runuser() { echo "runuser $*" >&2; case "$*" in *test_installation*) echo "$CHECK" ;;'
+        . 'runuser() { echo "runuser $*" >&2; case "$*" in *pod_check*) echo "$CHECK" ;;'
         . ' *pg_database*) echo 1 ;; esac; }' . "\n";
     const string SAMPLE_PROD_SSH = 'copy@prod.example.org';
     // a complete .env of a test pod with a dummy password
@@ -278,9 +281,11 @@ class install_steps_tests
     const string COPY_CLEAN = 'clean_prod_copy.sql';
     const string COPY_SWITCH = 'RENAME TO zukunft_old';
     const string COPY_SWITCH_BACK = 'ALTER DATABASE zukunft_old RENAME TO zukunft;';
-    const string CHECK_FINE = "0 test errors\n0 internal errors";
-    const string CHECK_ERRORS = "0 test errors\n1 internal errors";
-    const string CHECK_STOPPED = 'The system admin is missing';
+    // the upgrade removes the maintenance page, which the check would else find instead of the start page
+    const array COPY_CHECK_ORDER = ['server_admin.sh upgrade-database', self::POD_CHECK_STEP];
+    const string CHECK_FINE = "392 pages checked of http://localhost/\n0 test errors";
+    const string CHECK_ERRORS = "392 pages checked of http://localhost/\n1 test errors";
+    const string CHECK_STOPPED = 'check the pages of http://localhost/';
     // what the clean-up of the copy has to change
     const array COPY_CLEAN_PARTS = ['email ', 'email_alternative ', 'ip_address ', 'password ', 'activation_key ',
         'official_id ', "'official_id'",
@@ -469,11 +474,14 @@ class install_steps_tests
     const string SAMPLE_POD_SCRIPT_START = '#!/bin/bash' . "\n" . 'echo "${0##*/} $*"' . "\n";
     const string SAMPLE_POD_SCRIPT = self::SAMPLE_POD_SCRIPT_START . 'exit "${POD_EXIT:-0}"' . "\n";
     const string POD_UPGRADE_CALL = 'docker() { echo "docker $*"; }; testInstallation() { echo "check $OS"; }; '
+        . 'testDatabase() { echo "database $OS"; }; '
         . 'startLog() { :; }; BASE_ENV=$PWD/.env; ACTION=upgrade; upgradePod';
     const array UPGRADE_DIRECT = ['server_admin.sh update-program', 'check debian'];
     const array UPGRADE_DOCKER = ['update.sh --branch=master', 'docker compose up -d --build --scale jobs=0',
         'docker compose exec app bash script/server_admin.sh upgrade-database', 'docker compose up -d jobs',
         'check docker'];
+    // the output of testDatabase, which an upgrade does not call
+    const array UPGRADE_NO_DB_CHECK = ['database debian', 'database docker'];
     // the uninstall of the reinstall, which removes the .env above the web root like uninstall.sh --with-data
     const string SAMPLE_UNINSTALL = self::SAMPLE_POD_SCRIPT_START . 'rm -f "$(dirname "$0")/../../.env"' . "\n";
     const string SAMPLE_UNINSTALL_REFUSED = self::SAMPLE_POD_SCRIPT_START . "exit 1\n";
@@ -632,6 +640,8 @@ class install_steps_tests
     // the check and the copy of the .env before the start of the container, because docker would else create a folder
     // for the mount of the missing .env, and a docker install that copies it only after the start
     const string DOCKER_UP = 'docker compose up';
+    // the start of the job scheduler in docker
+    const string DOCKER_JOBS_UP = self::DOCKER_UP . ' -d jobs';
     const array DOCKER_ENV_STEPS = ['if [ ! -f "$env_file" ]; then', 'install -m 0640 -o root -g 33 "$env_file" .env'];
     const string SAMPLE_DOCKER_ENV_AFTER_UP = self::INSTALL_DOCKER . "() {\n    docker compose up -d\n"
         . '    if [ ! -f "$env_file" ]; then' . "\n" . '    install -m 0640 -o root -g 33 "$env_file" .env' . "\n}\n";
@@ -769,8 +779,8 @@ class install_steps_tests
         $load_parts = explode(self::INSTALL_IF_END, $load_lines);
         $prod_steps = $this->install_steps((string)end($load_parts));
         $t->assert($test_name, $prod_steps, [self::IMPORT_V002_STEP, self::PINNED_PAGES_STEP]);
-        // e.g. the ids of the views and the pages that the update of the pinned pages has written are checked after it
-        $test_name = '... followed by the check of the installed pod, its pages and its job scheduler as the last steps';
+        // e.g. the pages that the update of the pinned pages has written are checked after it
+        $test_name = '... followed by the check of the pages of the installed pod and its job scheduler as last steps';
         $check_steps = array_slice($role_steps, -count(self::CHECK_STEPS));
         $t->assert($test_name, $check_steps, self::CHECK_STEPS);
         // e.g. a job would else wait in vain, because the timer is started only after the check
@@ -785,6 +795,26 @@ class install_steps_tests
         $test_name = '... but the pages always';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::POD_CHECK_STEP);
         $t->assert($test_name, $condition, '');
+        // e.g. the read tests would else find the phrases of the full load and a job that is already executed
+        $test_name = 'install.sh checks the database after the tests and before the full load and the job scheduler';
+        $main_order = [self::INSTALL_TEST, self::INSTALL_CHECK_DB, self::INSTALL_LOAD, self::INSTALL_JOBS];
+        $t->assert_true($test_name, $this->is_in_order($main_lines, $main_order));
+        $test_name = '... and the ansible role the same';
+        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
+        $role_order = [self::TEST_STEP, self::INSTALLATION_CHECK_STEP, self::FULL_LOAD_STEP, self::ROLE_JOBS];
+        $t->assert_true($test_name, $this->is_in_order($role_text, $role_order));
+        // negative: a later run would find the data of the users instead of the rows of the setup
+        $test_name = '... but only in an initial install';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::INSTALLATION_CHECK_STEP);
+        $t->assert($test_name, $condition, self::WHEN_INITIAL);
+        // negative: a check after the full load is found
+        $test_name = '... but not a script that checks the database after the full load';
+        $wrong_order = [self::INSTALL_TEST, self::INSTALL_LOAD, self::INSTALL_CHECK_DB, self::INSTALL_JOBS];
+        $wrong_lines = implode("\n", $wrong_order);
+        $t->assert_false($test_name, $this->is_in_order($wrong_lines, $main_order));
+        $test_name = '... and not a script without the check';
+        $wrong_lines = implode("\n", [self::INSTALL_TEST, self::INSTALL_LOAD, self::INSTALL_JOBS]);
+        $t->assert_false($test_name, $this->is_in_order($wrong_lines, $main_order));
         // e.g. the check of the installed pod, whose call was switched off, still counted as a step of install.sh
         $test_name = 'main of install.sh calls each function that runs a script of the program';
         $uncalled = $this->uncalled_step_functions($install_text);
@@ -1119,6 +1149,11 @@ class install_steps_tests
         $t->assert_text_contains($test_name, $before_switch, self::COPY_CLEAN);
         $test_name = '... and stays in use after a check without errors';
         $t->assert_text_not_contains($test_name, $calls, self::COPY_SWITCH_BACK);
+        $test_name = '... of the pages after the upgrade of the database';
+        $t->assert_true($test_name, $this->is_in_order($calls, self::COPY_CHECK_ORDER));
+        // negative: the data of the users differ from the rows of the setup, so this check would refuse each copy
+        $test_name = '... but not of the rows of the setup';
+        $t->assert_text_not_contains($test_name, $calls, self::INSTALLATION_CHECK_STEP);
         // negative: a failed check or one without a summary must not leave a broken database
         foreach ([self::CHECK_ERRORS, self::CHECK_STOPPED] as $check) {
             $test_name = 'the database of before is used again after the check "' . $check . '"';
@@ -1331,6 +1366,9 @@ class install_steps_tests
         [$exit_code, $output] = $this->run_install($folder, self::POD_UPGRADE_CALL);
         $t->assert($test_name, $exit_code, 0, $t::TIMEOUT_LIMIT_FILE);
         $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_DIRECT), []);
+        // negative: the check of the database expects the rows of the setup and not the data of the users
+        $test_name = '... but not its database';
+        $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_NO_DB_CHECK), self::UPGRADE_NO_DB_CHECK);
         $test_name = '... and stops after an error without the check';
         [$exit_code, $output] = $this->run_install($folder, 'export POD_EXIT=1; ' . self::POD_UPGRADE_CALL);
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED, $t::TIMEOUT_LIMIT_FILE);
@@ -1339,6 +1377,8 @@ class install_steps_tests
         file_put_contents($folder . self::POD_FILE, "INSTALL_TYPE=docker\n");
         [, $output] = $this->run_install($folder, self::POD_UPGRADE_CALL);
         $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_DOCKER), [], $t::TIMEOUT_LIMIT_FILE);
+        $test_name = '... also without the check of the database';
+        $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_NO_DB_CHECK), self::UPGRADE_NO_DB_CHECK);
 
         $test_name = 'the reinstall of a prod pod stops without the list of the install';
         unlink($folder . self::POD_FILE);
@@ -1761,6 +1801,13 @@ class install_steps_tests
         $t->assert($test_name, $this->docker_steps(self::SAMPLE_DOCKER_RESET_ONLY), [self::RESET_STEP]);
         $test_name = 'the checks at the end of the install run also in docker';
         $t->assert($test_name, $this->docker_steps($install_text, self::INSTALL_CHECK), self::CHECK_STEPS);
+        $test_name = '... and the check of the database';
+        $steps = $this->docker_steps($install_text, self::INSTALL_CHECK_DB);
+        $t->assert($test_name, $steps, [self::INSTALLATION_CHECK_STEP]);
+        $test_name = '... after the reset and before the full load and the job scheduler';
+        $docker_lines = $this->install_function($install_text, self::INSTALL_DOCKER);
+        $docker_order = [self::RESET_STEP, self::INSTALL_CHECK_DB, self::FULL_LOAD_STEP, self::DOCKER_JOBS_UP];
+        $t->assert_true($test_name, $this->is_in_order($docker_lines, $docker_order));
         // negative: the checks of a server without docker run in no container
         $test_name = '... but not those of a server without docker';
         $steps = $this->docker_steps(self::INSTALL_FUNCTION_COMMENTED, self::INSTALL_CHECK);
@@ -2300,6 +2347,19 @@ class install_steps_tests
     }
 
     /**
+     * @param string $text the text of a script or a task file
+     * @param array $parts the texts that should follow each other
+     * @return bool true if the text has each part and the first place of each part is after the one of the part before
+     */
+    private function is_in_order(string $text, array $parts): bool
+    {
+        $places = array_map(fn(string $part) => strpos($text, $part), $parts);
+        $sorted = $places;
+        sort($sorted);
+        return !in_array(false, $places, true) and $places === $sorted;
+    }
+
+    /**
      * @return string the text of all task files of the ansible role
      */
     private function role_tasks_text(): string
@@ -2555,14 +2615,14 @@ class install_steps_tests
     /**
      * run copy_prod_db.sh in a temp folder, but with commands that change nothing
      * @param array $env the values that differ from the .env of a test pod
-     * @param string $check the output of the installation check of the copy
+     * @param string $check the output of the check of the pages of the copy
      * @return array the exit code and the output with the parameters of the calls
      */
     private function copy_prod_db(array $env, string $check): array
     {
         $folder = $this->set_env_copy();
         copy(test_files::COPY_PROD_DB_SCRIPT, $folder . self::COPY_PROD_DB);
-        file_put_contents($folder . self::COPY_PROD_DB_ADMIN, "#!/bin/bash\n");
+        file_put_contents($folder . self::COPY_PROD_DB_ADMIN, self::SAMPLE_POD_SCRIPT);
         chmod($folder . self::COPY_PROD_DB_ADMIN, 0700);
         $env_text = '';
         foreach (array_merge(self::SAMPLE_COPY_ENV, $env) as $key => $value) {

@@ -130,6 +130,9 @@ class phrase_list extends sandbox_list_named
     const int SORT_LEVELS = 2;
     // the internal error of a caller that asks for the group of an empty list, followed by the callers
     const string MSG_EMPTY_GROUP = 'Cannot create phrase group for an empty list called by ';
+    // the keys of a calculator of calculator_refines(): the view that shows it and the phrases that it refines
+    const string CALC_VIEW = 'view';
+    const string CALC_REFINED = 'refined';
 
     // the linked phrases keyed by their id by direction and phrase id of a copy for the build of
     // one table (see with_link_index) or null if each request scans the list
@@ -789,9 +792,9 @@ class phrase_list extends sandbox_list_named
      * refines "global warming" and "potential loss", read once for a table, so that each number
      * opens the calculator that explains it best (calculator_url)
      *
-     * @return array per phrase id of a phrase with the calculator view the ids of the phrases that
-     *               it refines, sorted by the calculator id, so that the pick never depends on the
-     *               order of the api answer
+     * @return array per phrase id of a phrase with a calculator view the id of its view (CALC_VIEW)
+     *               and the ids of the phrases that it refines (CALC_REFINED), sorted by the calculator
+     *               id, so that the pick never depends on the order of the api answer
      */
     function calculator_refines(): array
     {
@@ -800,9 +803,10 @@ class phrase_list extends sandbox_list_named
             if ($lnk->is_calculator_refinement()) {
                 $calc_id = $lnk->get_from()->id();
                 $refined_id = $lnk->get_to()->id();
+                $result[$calc_id][self::CALC_VIEW] = $lnk->get_from()->own_view_id();
                 // a list may hold a triple twice, e.g. once from each of two api calls
-                if (!in_array($refined_id, $result[$calc_id] ?? [])) {
-                    $result[$calc_id][] = $refined_id;
+                if (!in_array($refined_id, $result[$calc_id][self::CALC_REFINED] ?? [])) {
+                    $result[$calc_id][self::CALC_REFINED][] = $refined_id;
                 }
             }
         }
@@ -817,7 +821,7 @@ class phrase_list extends sandbox_list_named
      * that refines only the phrase of a table row explains every number of the row that no other
      * calculator explains better
      *
-     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (calculator_refines)
+     * @param array $calc_refines the view and the refined phrases of each calculator (calculator_refines)
      * @param array $url_arr the url parameters of the calling page for the back link
      * @return string the url of the calculator page, '' if no calculator explains the number
      */
@@ -825,7 +829,8 @@ class phrase_list extends sandbox_list_named
     {
         $calc_id = 0;
         $most = 0;
-        foreach ($calc_refines as $id => $refined_ids) {
+        foreach ($calc_refines as $id => $calc) {
+            $refined_ids = $calc[self::CALC_REFINED];
             if (count($refined_ids) > $most and $this->has_all_ids($refined_ids)) {
                 $calc_id = $id;
                 $most = count($refined_ids);
@@ -835,7 +840,7 @@ class phrase_list extends sandbox_list_named
         if ($calc_id != 0) {
             $html = new html_base();
             // the calculator is a phrase view, so it is called with the phrase id, which is negative for a triple
-            $result = $html->url_back(views::CALCULATOR, $calc_id, $url_arr);
+            $result = $html->url_back($calc_refines[$calc_id][self::CALC_VIEW], $calc_id, $url_arr);
         }
         return $result;
     }

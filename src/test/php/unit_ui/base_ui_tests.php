@@ -1682,6 +1682,15 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $free_input, html_base::VALUE . '=');
         $t->assert_text_not_contains($test_name, $free_input, 'min=');
         $t->assert_text_not_contains($test_name, $free_input, html_base::FORM . '=');
+        // a slider that is not moved would else send 8800, because the browser only offers full steps
+        $test_name = 'the steps of a slider include the shown number';
+        $t->assert_text_contains($test_name, $html->input_range(url_var::NUMERIC_VALUE, 8826, 3000, 20000, 100),
+            'type="range" name="n" id="n" value="8826" min="3026" max="20000" step="100"');
+        // negative: a number on a step keeps the limit, also if the division has a rounding error
+        $test_name = '... but the lowest number stays for a number on a step';
+        $t->assert_text_contains($test_name, $html->input_range(url_var::NUMERIC_VALUE, 1.63, 0.5, 5, 0.01), 'min="0.5"');
+        $test_name = '... and for a number below it';
+        $t->assert_text_contains($test_name, $html->input_range(url_var::NUMERIC_VALUE, 0, 0.5, 5, 0.01), 'min="0.5"');
 
         // the link to an object escapes the name, so a name with a tag cannot inject html
         $test_name = 'the link to an object shows the name';

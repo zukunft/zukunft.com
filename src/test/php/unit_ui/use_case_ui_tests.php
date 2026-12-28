@@ -1078,6 +1078,14 @@ class use_case_ui_tests
         // negative: a save of the preview would store its inputs as a case of the page
         $test_name = '... but without the save of the calculator page';
         $t->assert_text_contains($test_name, $editor_html, '"' . system_page::CALC_PAGE_SAVE . '":""');
+        // the setting with the url of the full page lets the page preview show the simple page
+        $test_name = '... and the editor of the simple page with the url of the full page';
+        // with the start of the url, because the keywords of each page have the same key
+        $simple_setting = '"' . system_page::CALC_PAGE_SIMPLE . '":"' . api::MAIN_SCRIPT;
+        $simple_editor = new system_page()->calculator_editor($wrd, $msg, $dto, $editor_url, true);
+        $t->assert_text_contains($test_name, $simple_editor, $simple_setting);
+        $test_name = '... but the editor of the full page without it';
+        $t->assert_text_not_contains($test_name, $editor_html, $simple_setting);
         $test_name = '... and the style of the formula editor';
         $t->assert_text_contains($test_name, $editor_html, $html->link_style(files::FORMULA_EDITOR_STYLE));
         // negative: the host of the formula editor view would start the editor a second time without the calculator editor
@@ -1168,6 +1176,16 @@ class use_case_ui_tests
         $t->assert($test_name, $frm_compare_html, $html->div('', styles::FORMULA_EDITOR, system_page::FORMULA_COMPARE_HOST_ID));
         $test_name = '... and nothing for a component without a phrase';
         $t->assert($test_name, $this->render($t_cmp->component_formula_result_compare(), new word_ui(), $msk, $dto, $msg), '');
+        // a snapshot opened in the ide would else link e.g. "... more" to the ide preview server
+        $test_name = 'the snapshot links a page of the json settings to the pod';
+        $settings_html = $html->script_data(system_page::CALC_PAGE_SETTINGS_ID,
+            [system_page::CALC_PAGE_SIMPLE => api::MAIN_SCRIPT]);
+        $pod_html = $html->script_data(system_page::CALC_PAGE_SETTINGS_ID,
+            [system_page::CALC_PAGE_SIMPLE => rtrim(THIS_URL, '/') . api::MAIN_SCRIPT]);
+        $t->assert($test_name, $t->link_to_pod($settings_html, THIS_URL), $pod_html);
+        // negative: a second host in front of the url would break the link
+        $test_name = '... but keeps an url with a host';
+        $t->assert($test_name, $t->link_to_pod($pod_html, THIS_URL), $pod_html);
         // the seed carries the time of the phrase data, which the snapshot replaces by the fixed test time
         $test_name = 'the snapshot replaces the time of the phrase data seed by the test time';
         $later = (new DateTime(test_const::DUMMY_DATETIME_LATER))->format(phrase_data::TIME_FORMAT);
@@ -2546,6 +2564,53 @@ class use_case_ui_tests
         $inh_id = $dto->phr_lst->get_by_name(word_names::INHABITANTS, $msg)->id();
         $pre_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
         $t->assert_text_contains($test_name, $pre_html, url_var::NUMERIC_VALUE . $inh_id . '=' . values::SAMPLE_INT);
+        // the page of the browser would not read the number
+        $test_name = '... to the page of the server';
+        $no_js = url_var::JAVASCRIPT . url_var::EQ . url_var::FALSE;
+        $t->assert_text_contains($test_name, $pre_html, $no_js);
+        $test_name = 'the simple page of the server links to the full page of the server';
+        $url_arr = [url_var::JAVASCRIPT => url_var::FALSE];
+        $t->assert_text_contains($test_name, $page->simple_calculation_result($zh_city, $msg, $dto, $url_arr), $no_js);
+        // negative: e.g. a pod without javascript shows this page also if the url does not ask for it
+        $test_name = '... but only if the user has asked for it';
+        $t->assert_text_not_contains($test_name, $page->simple_calculation_result($zh_city, $msg, $dto, []), $no_js);
+        // the sliders of the simple page of the server work by a form without a script
+        $dto_simple = clone $dto;
+        $dto_simple->phr_lst = $t_phr->list_calculator_simple_ui();
+        $dto_simple->val_lst = $t_val->value_list_calculator_slider_ui();
+        $calc_simple = new calculator($zh_city->phrase(), $dto_simple->phr_lst);
+        $inh_name = url_var::NUMERIC_VALUE . $inh_id;
+        $num = values::CITY_ZH_INHABITANTS_2019;
+        $simple_html = $list->simple_inputs($calc_simple, $zh_city, $dto_simple, [], $msg);
+        $test_name = 'the simple page of the server shows an input with both limits as a slider';
+        $slider_html = $html->input_range($inh_name, $num, 0, $num * 2, 100);
+        $t->assert_text_contains($test_name, $simple_html, $slider_html);
+        $test_name = '... with a button that shows the page of the server with its number';
+        $button_text = mb_ucfirst($mtr->txt(msg_id::PROCESS_CATCH_BUTTON_REFRESH));
+        $t->assert_text_contains($test_name, $simple_html, '>' . $button_text . '</' . html_base::BUTTON . '>');
+        $t->assert_text_contains($test_name, $simple_html, $html->form_hidden(url_var::JAVASCRIPT, url_var::FALSE));
+        $test_name = '... and shows the number of the url';
+        $moved = $num + 100;
+        $moved_html = $list->simple_inputs($calc_simple, $zh_city, $dto_simple, [$inh_name => (string)$moved], $msg);
+        $t->assert_text_contains($test_name, $moved_html, $html->input_range($inh_name, $moved, 0, $num * 2, 100));
+        // negative: a text in the url is no number
+        $test_name = '... but not a text of the url';
+        $text_html = $list->simple_inputs($calc_simple, $zh_city, $dto_simple, [$inh_name => 'many'], $msg);
+        $t->assert($test_name, $text_html, $simple_html);
+        // e.g. the construction time of the NPP vote, which a preset sets and which has no slider
+        $test_name = 'the form of the sliders sends a number of the url without a slider';
+        $year_name = url_var::NUMERIC_VALUE . $dto->phr_lst->get_by_name(word_names::YEAR_2019, $msg)->id();
+        $year_html = $list->simple_inputs($calc_simple, $zh_city, $dto_simple, [$year_name => '2021'], $msg);
+        $t->assert_text_contains($test_name, $year_html, $html->form_hidden($year_name, '2021'));
+        // negative: two fields with the same name would send two numbers
+        $test_name = '... but not the number of a slider';
+        $t->assert_text_not_contains($test_name, $moved_html, $html->form_hidden($inh_name, (string)$moved));
+        // negative: the browser would limit the slider to 100
+        $test_name = 'an input without the highest number is shown as a number without a button';
+        $dto_simple->val_lst = $t_val->value_list_calculator_input_ui();
+        $no_max_html = $list->simple_inputs($calc_simple, $zh_city, $dto_simple, [], $msg);
+        $t->assert_text_contains($test_name, $no_max_html, styles::INPUT_READ_ONLY);
+        $t->assert_text_not_contains($test_name, $no_max_html, '<' . html_base::FORM);
         // negative: a preset without a number of a field leaves the field as it is
         $test_name = '... but no number without a value of the preset';
         $dto_pre->val_lst = new value_list_ui();
@@ -3140,9 +3205,10 @@ class use_case_ui_tests
             $no_json_var = [msg_id::VAR_NAME => self::NO_JSON_NAME];
             $no_json_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_IMPORT_NO_JSON, $no_json_var]], $mtr);
             $t->assert($test_name, $no_json[self::IMPORT_NOTICE] ?? '', $no_json_txt);
-            // the import button links the format of the file, but only on a pod, because the url is on the pod
+            // the import button links the format of the file, but only on a pod, because the url is on the pod, to which
+            // the snapshot links (test_base::link_to_pod)
             $test_name = 'the link to the format of the file is next to the import button';
-            $docs_url = new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON);
+            $docs_url = rtrim(THIS_URL, '/') . new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON);
             $t->assert($test_name, $import[self::IMPORT_DOCS] ?? '', $docs_url);
             $offline = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_IMPORT_OFFLINE), true) ?? [];
             $test_name = '... but neither the link nor the import button without a pod';
@@ -3224,6 +3290,9 @@ class use_case_ui_tests
                 test_files::SCENARIO_ADD_PRESET => 'a new preset is sent as a new word, its triples and its numbers',
                 test_files::SCENARIO_REMOVE_PRESET => 'a removed preset is sent as its deleted triples, while the numbers of its scenario stay',
                 test_files::SCENARIO_NOTE_TEXT => 'the changed text of a note is sent as the description of its triple',
+                test_files::SCENARIO_SIMPLE_LABEL => 'the changed short label of an input is sent as the description of its simple triple',
+                test_files::SCENARIO_SIMPLE_SHOW => 'an input added to the simple page is sent as its new simple triple',
+                test_files::SCENARIO_SIMPLE_HIDE => 'a preset removed from the simple page is sent as its deleted simple triple and short text',
                 test_files::SCENARIO_SOURCE_DESCRIPTION => 'the changed description of a source is sent as the changed field of the source',
                 test_files::SCENARIO_SOURCE_RENAME => 'a renamed source is sent with the texts that name it by its placeholder',
             ];
@@ -3249,6 +3318,8 @@ class use_case_ui_tests
             $t->assert($test_name, $this->scenario_message($brw, $page, test_files::SCENARIO_ADD_PRESET_WITHOUT_PHRASE), '');
             $test_name = '... nor for the loaded text of a note typed again';
             $t->assert($test_name, $this->scenario_message($brw, $page, test_files::SCENARIO_NOTE_TEXT_UNCHANGED), '');
+            $test_name = '... nor for a preset removed from the simple page and shown again';
+            $t->assert($test_name, $this->scenario_message($brw, $page, test_files::SCENARIO_SIMPLE_HIDE_SHOW), '');
             $test_name = '... nor for the loaded link of a source typed again';
             $t->assert($test_name, $this->scenario_message($brw, $page, test_files::SCENARIO_SOURCE_URL_UNCHANGED), '');
             $this->assert_preview_parts($t, $brw, $page);

@@ -82,14 +82,12 @@ class view_styles
     const string USE_CASE = 'use-case';
     const string USE_CASE_NAME = 'use case page';
     const int USE_CASE_ID = 8;
-
-
-    // list of the styles used for unit testing
-    const array TEST_TYPES = array(
-        [view_styles::COL_SM_4, 1],
-        [view_styles::COL_SM_8, 2],
-        [view_styles::ALL_ROWS, 7],
-        [view_styles::USE_CASE, 8],
-    );
+    // the page class of the simple calculator: a use case page that is narrow and has its panels below each other
+    const string USE_CASE_SIMPLE_COM = 'a narrow use case page with the inputs and the results below each other';
+    const string USE_CASE_SIMPLE = 'use-case simple';
+    const string USE_CASE_SIMPLE_NAME = 'simple use case page';
+    const int USE_CASE_SIMPLE_ID = 11;
+    // the styles of a page with a header and a grid of panels
+    const array USE_CASE_PAGES = [self::USE_CASE, self::USE_CASE_SIMPLE];
 
 }

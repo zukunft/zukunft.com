@@ -8,11 +8,11 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 550 | 832 |
-| load until the test script (ms) | 115.32 | 176.02 |
-| test call of the page load (ms) | 138.45 | 192.56 |
-| test call of the edits (ms) | 101.00 | 790.12 |
-| test call of the parts of an edit (ms) |  | 353.60 |
+| html size (kB) | 550 | 834 |
+| load until the test script (ms) | 109.96 | 189.14 |
+| test call of the page load (ms) | 127.79 | 211.27 |
+| test call of the edits (ms) | 97.07 | 956.98 |
+| test call of the parts of an edit (ms) |  | 454.52 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 50.22 |
-| calc recalculate | step | 2.00 | 6.36 |
-| calc read only fields | step | 2.00 | 0.28 |
-| calc warnings | step | 2.00 | 0.10 |
+| calc result panel | step | 2.00 | 69.78 |
+| calc recalculate | step | 2.00 | 8.56 |
+| calc read only fields | step | 2.00 | 0.36 |
+| calc warnings | step | 2.00 | 0.32 |
 
-The functions and the html by their own time without the functions that they call (10 of 139):
+The functions and the html by their own time without the functions that they call (10 of 142):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 5.82 |
-| allKinds | function | 240.00 | 5.18 |
-| unitOf | function | 1152.00 | 2.92 |
-| hasType | function | 21194.00 | 2.86 |
-| sorted | function | 1740.00 | 2.16 |
-| scaledUnit | function | 1328.00 | 2.14 |
-| isPercent | function | 8608.00 | 2.14 |
-| calculated | function | 890.00 | 1.96 |
-| generalEntry | function | 24.00 | 1.80 |
-| property | function | 4920.00 | 1.70 |
+| decimalsOf | function | 520.00 | 7.66 |
+| allKinds | function | 240.00 | 6.54 |
+| sorted | function | 1740.00 | 4.62 |
+| unitOf | function | 1152.00 | 4.04 |
+| hasType | function | 21194.00 | 3.60 |
+| isPercent | function | 8608.00 | 3.24 |
+| lowerChemicalDigits | function | 2.00 | 2.48 |
+| calculated | function | 890.00 | 2.46 |
+| hasAll | function | 15200.00 | 2.44 |
+| scaledUnit | function | 1328.00 | 2.40 |
 
 ## Most time consuming parts of the sample
 

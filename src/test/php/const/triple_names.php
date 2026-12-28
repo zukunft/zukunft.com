@@ -447,6 +447,10 @@ class triple_names
     // the triples of the number note test, which follow the 2 other triples of the proposed keyword test
     const int CALC_NOTE_FIRST_ID = 939;
     const string CALC_INHABITANTS_NOTE_COM = 'by census';
+    // the highest number and the short label of the slider of the simple page test
+    const int CALC_SIMPLE_LIMIT_UP_ID = 1850;
+    const int CALC_SIMPLE_FIRST_ID = 1849;
+    const string CALC_SIMPLE_LABEL = 'Residents';
     const string INITIAL_EFFORT = 'initial effort';
     const int INITIAL_EFFORT_ID = 267;
     // the minor and marginal columns of the ranking and the unit of the initial effort
@@ -861,9 +865,9 @@ class triple_names
     const int EURO_SIGN_SYMBOL_ID = 521;
     // the percent typed share unit of use_cases/pv_lifetime_balance.json and its symbol "share"
     const string SHARE_RATIO = 'share (ratio)';
-    const int SHARE_RATIO_ID = 3843;
+    const int SHARE_RATIO_ID = 3844;
     const string SHARE_SYMBOL = 'share is symbol for share (ratio)';
-    const int SHARE_SYMBOL_ID = 3894;
+    const int SHARE_SYMBOL_ID = 3895;
     const string EURO_SIGN_ALIAS = "€ is alias of Euro";
     const int EURO_SIGN_ALIAS_ID = 526;
     const string IN_EUR = "in EUR";

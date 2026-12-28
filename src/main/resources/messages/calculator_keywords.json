@@ -860,6 +860,9 @@
     },
     {
       "name": "right"
+    },
+    {
+      "name": "simple"
     }
   ],
   "triples": [
@@ -3291,6 +3294,40 @@
         "ar": {
           "name": "calculator alternative order",
           "description": "علامة: خيار المحدِّد الذي له ثلاثية إلى هذه الكلمة المفتاحية يمر على صفوف جدول التفاصيل وعلى المعامل السابق عبر ثلاثيات «is alternative follower of» ما دام المستخدم قد اختاره، مثلًا ترتيب الحيازات في تقرير المصرف؛ والعبارة التي ليس لها مثل هذه الثلاثية تحتفظ بثلاثية «is follower of» الخاصة بها، ولا يُرتَّب الجدول حسب عبارة «is ranked by» الخاصة به، لأن الترتيب يحدد تسلسل السلسلة الرئيسية"
+        }
+      }
+    },
+    {
+      "name": "calculator simple",
+      "description": "flag: an item or a list with a triple to this keyword is also shown on the simple calculator page; the description of the triple is the short label and the calculator hint of the triple the short text, e.g. the source of a preset",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "simple",
+      "code_id": "system_calculator_simple",
+      "translations": {
+        "de": {
+          "name": "calculator simple",
+          "description": "Flag: ein Element oder eine Liste mit einem Tripel zu diesem Schlüsselwort wird auch auf der Seite des einfachen Rechners gezeigt; die Beschreibung des Tripels ist die kurze Beschriftung und der „calculator hint“ des Tripels der kurze Text, z. B. die Quelle einer Voreinstellung"
+        },
+        "it": {
+          "name": "calculator simple",
+          "description": "flag: un elemento o una lista con una tripla verso questa parola chiave viene mostrato anche nella pagina del calcolatore semplice; la descrizione della tripla è l'etichetta breve e il «calculator hint» della tripla è il testo breve, ad es. la fonte di una preimpostazione"
+        },
+        "fr": {
+          "name": "calculator simple",
+          "description": "indicateur : un élément ou une liste ayant un triplet vers ce mot-clé est aussi affiché sur la page du calculateur simple ; la description du triplet est le libellé court et le « calculator hint » du triplet le texte court, p. ex. la source d'un préréglage"
+        },
+        "es": {
+          "name": "calculator simple",
+          "description": "indicador: un elemento o una lista con un triple hacia esta palabra clave se muestra también en la página de la calculadora simple; la descripción del triple es la etiqueta corta y el «calculator hint» del triple el texto corto, p. ej. la fuente de un preajuste"
+        },
+        "zh": {
+          "name": "calculator simple",
+          "description": "标志：带有指向此关键词的三元组的项或列表也显示在简易计算器页面上；该三元组的描述是简短标签，该三元组的“calculator hint”是简短文本，例如预设的来源"
+        },
+        "ar": {
+          "name": "calculator simple",
+          "description": "علامة: يُعرض أيضًا في صفحة الحاسبة البسيطة العنصر أو القائمة التي لها ثلاثية إلى هذه الكلمة المفتاحية؛ ووصف الثلاثية هو التسمية المختصرة، و«calculator hint» الخاص بالثلاثية هو النص المختصر، مثلًا مصدر إعداد مسبق"
         }
       }
     }
