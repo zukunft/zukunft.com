@@ -267,6 +267,16 @@ class group_tests
         $t->assert_false($test_name, preg_match($any_pattern, '10U+') == 1);
         $t->assert_false($test_name, preg_match($any_pattern, '11A-') == 1);
 
+        // each phrase id of a group id ends with its sign char
+        $test_name = 'phrase_count of a group id with two phrases';
+        $result = group_id_url::phrase_count('1-0U+');
+        $t->assert_same($test_name, $result, 2);
+
+        // negative: an empty group id has no phrase
+        $test_name = 'phrase_count of an empty group id';
+        $result = group_id_url::phrase_count('');
+        $t->assert_same($test_name, $result, 0);
+
         // the prime and big check of a group follow the database id like the table selection, because the phrase
         // list of a loaded group can be incomplete, and only a group without an id is checked by its phrase list
         $test_name = 'a group with the text id of 16 phrases is not prime although its phrase list has one phrase';

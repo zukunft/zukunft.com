@@ -629,6 +629,28 @@ class config_numbers extends value_list
     }
 
     /**
+     * remove the cached config files of every user, because is_file_cache_valid can see a newer config.yaml,
+     * but not an import of config.yaml into the database after the cache has been written
+     *
+     * @param user_message $msg to report a cache file that cannot be removed
+     * @param string $folder the folder of the cache files, which only a unit test changes
+     * @return bool true if no cached config file is left
+     */
+    static function del_file_cache(user_message $msg, string $folder = paths::CACHE): bool
+    {
+        $result = true;
+        $files = glob($folder . files::CACHE_CONFIG . files::SEP . '*' . files::JSON) ?: [];
+        foreach ($files as $file_name) {
+            // a file is removed by the right to write its folder
+            if (!is_writable($folder) or !unlink($file_name)) {
+                $msg->add(msg_id::FILE_REMOVE_FAILED, [msg_id::VAR_FILE_NAME => $file_name]);
+                $result = false;
+            }
+        }
+        return $result;
+    }
+
+    /**
      * read the config part of the given user from the cache
      *
      * @param db_cache_type|type_object $typ the config cache type e.g. the frontend config

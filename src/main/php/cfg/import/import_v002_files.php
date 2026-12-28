@@ -40,9 +40,13 @@ namespace Zukunft\ZukunftCom\main\php\cfg\import;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED . 'json_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
 class import_v002_files
@@ -52,6 +56,8 @@ class import_v002_files
     // e.g. zukunft_v0.0.2_users.json and zukunft_v0.0.2_data_timon.json
     const string USERS_END = '_users.json';
     const string DATA_PART = '_data_';
+    // the header of the csv with the new password hashes e.g. zukunft_v0.0.2_user_hash.csv
+    const array HASH_HEADER = ['user_name', 'password_hash'];
 
     /**
      * the name is url encoded, so that two users never share a file e.g. "Jörg" and "Jürg"; only the case is ignored,
@@ -110,6 +116,81 @@ class import_v002_files
         $imported = array_merge($this->users_files($imp_dir), array_keys($this->data_files($imp_dir)));
         $all = glob($imp_dir . '*') ?: [];
         return array_values(array_diff($all, $imported));
+    }
+
+    /**
+     * @param string $csv the text of the csv with the new password hashes, '' if the admin has given none
+     * @return array the name of the user and the password hash of each row, also of a row that cannot be used
+     */
+    function user_hashes(string $csv): array
+    {
+        $result = [];
+        foreach (preg_split('/\R/', $csv, -1, PREG_SPLIT_NO_EMPTY) as $line) {
+            $cells = array_map(trim(...), str_getcsv($line, ',', '"', '\\'));
+            if ($cells !== self::HASH_HEADER) {
+                $result[] = [$cells[0], $cells[1] ?? ''];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $usr_name the name of a row of the csv
+     * @param string $pw_hash the password hash of the row
+     * @param string $imp_dir the folder of the import with a separator at the end
+     * @return string why the hash is not used, '' if it can be saved
+     */
+    function user_hash_problem(string $usr_name, string $pw_hash, string $imp_dir): string
+    {
+        $usr_names = array_merge(...array_map($this->user_names(...), $this->users_files($imp_dir)));
+        $result = '';
+        if (!in_array($usr_name, $usr_names, true)) {
+            // e.g. the system user never gets a password
+            $result = 'the user is not in a users json of 0.0.2';
+        } elseif (password_get_info($pw_hash)['algo'] !== PASSWORD_BCRYPT) {
+            // e.g. the sha256 hash of 0.0.2, which the login cannot check
+            $result = 'the hash is not a bcrypt hash of the php function password_hash';
+        }
+        return $result;
+    }
+
+    /**
+     * set the new password of one row of the csv
+     *
+     * @param string $usr_name the name of a row of the csv
+     * @param string $pw_hash the password hash of the row
+     * @param string $imp_dir the folder of the import with a separator at the end
+     * @param user_message $msg with the system user as the requesting user to collect the problems of the save
+     * @return string why the password has not been set, '' if it has been saved
+     */
+    function save_user_hash(string $usr_name, string $pw_hash, string $imp_dir, user_message $msg): string
+    {
+        $result = $this->user_hash_problem($usr_name, $pw_hash, $imp_dir);
+        if ($result == '') {
+            $usr = new user();
+            $pw_msg = new user_message($msg->usr); // only the problems of this user, merged below
+            $usr->load_by_name($usr_name, $pw_msg);
+            if ($usr->id() > 0) {
+                $usr->set_password_hash($pw_hash);
+                if (!$usr->save($pw_msg)) {
+                    $result = 'the user cannot be saved';
+                }
+            } else {
+                $result = 'the user is not in the database';
+            }
+            $msg->merge($pw_msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $usr_file a users json
+     * @return array the names of its users
+     */
+    private function user_names(string $usr_file): array
+    {
+        $usr_json = json_decode(file_get_contents($usr_file), true);
+        return array_column($usr_json[json_fields::USERS] ?? [], json_fields::NAME);
     }
 
 }

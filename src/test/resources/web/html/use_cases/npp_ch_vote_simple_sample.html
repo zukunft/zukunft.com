@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New nuclear power plants in Switzerland? - zukunft.com</title>
+    <meta name="claude:search" content="Short version of the decision calculator for the Swiss vote on new nuclear power plants of 28 February 2027. One argument for, one against, three scenario buttons, three sliders for construction cost, interest rate and capacity and three result rows with the decision yes, no or undecided. Header, footer and layout like the calculators of zukunft.com.">
+    <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+    <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+    <!-- the font and the colours that html_base::theme_style sets in the head of every page -->
+    <style>
+        :root { --font-page: sans-serif; }
+        :root { --page-grey: #9ea09e; --page-link: #385eb7; --page-deep: #274b8f; --page-border: #b9c6d6; --page-white: #ffffff; --page-rule: #dee2e6; --page-panel: #f9fafb; --page-input: #ccc; --page-changed: #6b86c2; --page-tab: #f8f9fa; --page-highlight: #dbe4f5; --page-shadow: rgba(0, 0, 0, 0.1); --page-menu: #f0f0f0; --page-faint: #aaa; --page-label: #777; --page-file: #6e706e; --page-negative: #dc3545; --page-success: #198754; --page-warning: #ffc107; --page-hover: #7a9fbf; --page-black: black; color-scheme: light; }
+    </style>
+    <!--
+        Short version of npp_ch_vote_sample.html with one argument per side and three sliders. The header, the footer
+        and the panels are the standard ones of style_html.css; the style below only sets the narrow page with the
+        results below the assumptions, and the script at the end replaces calculator_json.js.
+    -->
+    <style>
+        .use-case { max-width: 760px; }
+        .use-case .sliders { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+        @media (max-width: 700px) { .use-case .sliders { grid-template-columns: minmax(0, 1fr); } }
+        .use-case .sliders label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+        /* the decision in one line at the bottom of the results */
+        .use-case .verdict { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+        .use-case .presets .btn.active { background: var(--page-link); border-color: var(--page-link); }
+    </style>
+</head>
+<body>
+<nav class="navbar site-header fixed-top">
+    <a href="http://localhost/index.html" title="zukunft.com" class="navbar-brand">
+        <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+    </a>
+    <form action="http://localhost/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+        <input type="hidden" name="m" value="107">
+        <label for="kp" class="visually-hidden">Search</label>
+        <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+        <button class="btn btn-outline-primary" type="submit">Get numbers</button>
+    </form>
+    <div class="col-md-2">
+        <ul class="nav navbar-nav">
+            <li class="active">
+                <details class="view-menu">
+                    <summary><i class="fas fa-edit"></i></summary>
+                    <ul>
+                        <li class="menu-header">alternative views</li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;id=4108">Calculator</a></li>
+                        <li><a href="http://localhost/http/view.php?m=4&amp;id=4108">Triple (default)</a></li>
+                        <li class="menu-header">customize</li>
+                        <li><a href="http://localhost/http/view.php?m=85&amp;id=16">change this view</a></li>
+                        <li><a href="http://localhost/http/view.php?m=84">add view</a></li>
+                    </ul>
+                </details>
+                <details class="lang-menu">
+                    <summary><i class="fas fa-globe"></i></summary>
+                    <ul>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=en">English</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=en_us">US English</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=de" title="German">Deutsch</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=it" title="Italian">Italiano</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=fr" title="French">Français</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=es" title="Spanish">Español</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=zh" title="Chinese">漢語</a></li>
+                        <li><a href="http://localhost/http/view.php?m=16&amp;q=ar" title="Arabic">العربية</a></li>
+                        <li><a href="http://localhost/http/view.php?m=language_select">... more</a></li>
+                    </ul>
+                </details>
+                <details class="user-menu">
+                    <summary><i class="fas fa-user-circle"></i></summary>
+                    <ul>
+                        <li><a href="http://localhost/http/view.php?m=11">Log in</a></li>
+                        <li><a href="http://localhost/http/view.php?m=13">Signup</a></li>
+                        <li><a href="http://localhost/settings">Settings</a></li>
+                    </ul>
+                </details>
+            </li>
+        </ul>
+    </div>
+</nav>
+<main class="main-container">
+    <div class="use-case simple">
+        <header>
+            <h4>New nuclear power plants in Switzerland?</h4>
+            <p>Vote of 28 February 2027: should the construction ban be lifted?</p>
+        </header>
+
+        <div class="arguments">
+            <section class="panel pro">
+                <h2>For</h2>
+                <ul class="argument-list">
+                    <li><b>More electricity in winter</b> A new nuclear power plant reduces the electricity imports in winter.</li>
+                </ul>
+            </section>
+            <section class="panel contra">
+                <h2>Against</h2>
+                <ul class="argument-list">
+                    <li><b>Too expensive</b> A new nuclear power plant does not pay off without state aid.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Your assumptions</h2>
+            <div class="presets" role="group" aria-label="Scenarios">
+                <button type="button" class="btn btn-outline-primary btn-sm active" data-case="bak" aria-pressed="true">economiesuisse</button>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-case="recent" aria-pressed="false">Recent projects</button>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-case="academies" aria-pressed="false">Academies</button>
+            </div>
+            <div class="inputs sliders">
+                <div class="field">
+                    <label for="cost">Construction cost <output class="num" id="costText" for="cost">8'826 CHF/kW</output></label>
+                    <div class="row"><input type="range" id="cost" min="3000" max="20000" step="any" value="8826"></div>
+                </div>
+                <div class="field">
+                    <label for="rate">Interest rate <output class="num" id="rateText" for="rate">5.0 %</output></label>
+                    <div class="row"><input type="range" id="rate" min="1" max="12" step="0.5" value="5"></div>
+                </div>
+                <div class="field">
+                    <label for="capacity">Capacity <output class="num" id="capacityText" for="capacity">1.63 GW</output></label>
+                    <div class="row"><input type="range" id="capacity" min="0.5" max="5" step="0.01" value="1.63"></div>
+                </div>
+            </div>
+            <div class="notes">
+                <p id="fixed">Construction cost and interest rate: BAK Economics for economiesuisse 2026. Other assumptions of this page: construction time 10 years; in CHF/MWh: storage and grid for renewables 25.6, reserve for nuclear power 12.4, value of the winter security 40.</p>
+            </div>
+        </section>
+
+        <section class="panel" aria-live="polite">
+            <h2>Result for 2050 with a new nuclear power plant</h2>
+            <table>
+                <tbody>
+                <tr><td>Investment</td><td class="n num" id="invest">17.3 billion CHF</td></tr>
+                <tr><td>Electricity imports in winter</td><td class="n num" id="winter">4.5 instead of 7.5 TWh</td></tr>
+                <tr><td>Electricity bill per household and year</td><td class="n num" id="bill">1'255 instead of 1'247 CHF/a</td></tr>
+                </tbody>
+            </table>
+            <div class="verdict open" id="verdict">
+                <p>Decision based on cost only</p>
+                <p class="headline" id="decision">Undecided</p>
+            </div>
+        </section>
+
+        <p class="text-center"><a href="https://zukunft.com/http/view.php?m=16&amp;id=4108">... more</a></p>
+    </div>
+</main>
+<footer class="site-footer">
+    <p>
+        <a href="http://localhost/http/about.php">About</a>
+        &middot;
+        <a href="http://localhost/http/docs.php?doc=privacy_policy">Privacy Policy</a>
+        &middot;
+        All structured data is available under the
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">Creative Commons CC0</a>
+        Licence unless otherwise stated and the
+        <a href="https://github.com/zukunft/zukunft.com">program code</a>
+        of this version 0.0.3 under the
+        <a href="https://www.gnu.org/licenses/agpl.html">AGPL3</a>
+        Licence.
+    </p>
+</footer>
+
+<script>
+    {
+        // fixed assumptions of the full page npp_ch_vote_sample.html
+        const BASE = {
+            capacityFactor: 0.85,
+            interestFactor: 0.4,
+            lifetime: 60,              // years
+            operation: 39.3,           // CHF/MWh
+            winterShare: 0.55,
+            renewableWinterShare: 0.3,
+            importPrice: 110,          // CHF/MWh
+            exportPrice: 50,           // CHF/MWh
+            winterImport: 7.5,         // TWh
+            demand: 76,                // TWh
+            energyTariff: 12.1,        // Rp./kWh
+            gridAndTaxes: 15.6,        // Rp./kWh
+            householdUse: 4500,        // kWh per year
+            threshold: 0.3             // Rp./kWh
+        };
+
+        // assumptions of the renewable alternative
+        const RENEWABLE = {
+            rate: 0.028,
+            windShare: 0.1,
+            largePvShare: 0.5,
+            smallPv: { build: 940, operation: 30, factor: 0.116, lifetime: 35 },
+            largePv: { build: 674, operation: 20, factor: 0.116, lifetime: 35 },
+            wind: { build: 1730, operation: 40, factor: 0.21, lifetime: 20 }
+        };
+
+        // the presets of the full page: build cost in CHF/kW, rate in percent, capacity in GW, the other costs in CHF/MWh
+        const CASES = {
+            bak: { source: 'Construction cost and interest rate: BAK Economics for economiesuisse 2026. ', buildCost: 8826, rate: 5, capacity: 1.63, buildYears: 10, systemCost: 25.6, reserve: 12.4, securityValue: 40 },
+            recent: { source: 'Construction cost and interest rate: ETH/PSI 2026. ', buildCost: 12000, rate: 5, capacity: 1.63, buildYears: 12, systemCost: 25.6, reserve: 12.4, securityValue: 40 },
+            academies: { source: 'Construction cost and interest rate: derived from the 43 billion CHF of the Swiss Academies of Sciences 2026. ', buildCost: 19500, rate: 5, capacity: 1.63, buildYears: 17, systemCost: 25.6, reserve: 12.4, securityValue: 40 }
+        };
+
+        const HOURS = 8760;
+
+        function annuity(rate, years) {
+            const discount = Math.pow(1 + rate, -years);
+            const result = rate / (1 - discount);
+            return result;
+        }
+
+        function plantCost(plant) {
+            const yearly = plant.build * annuity(RENEWABLE.rate, plant.lifetime);
+            const capital = yearly / (plant.factor * HOURS) * 1000;
+            const result = capital + plant.operation;
+            return result;
+        }
+
+        function alternativeCost(systemCost) {
+            const small = (1 - RENEWABLE.largePvShare) * plantCost(RENEWABLE.smallPv);
+            const large = RENEWABLE.largePvShare * plantCost(RENEWABLE.largePv);
+            const pv = (1 - RENEWABLE.windShare) * (small + large);
+            const wind = RENEWABLE.windShare * plantCost(RENEWABLE.wind);
+            const result = pv + wind + systemCost;
+            return result;
+        }
+
+        function calculate(buildCost, rate, capacity, scenario) {
+            const production = capacity * BASE.capacityFactor * HOURS / 1000;
+            const overnight = buildCost * capacity;
+            const interest = overnight * rate * scenario.buildYears * BASE.interestFactor;
+            const investment = overnight + interest;
+            const capital = investment * annuity(rate, BASE.lifetime) / production;
+            const nuclear = capital + BASE.operation + scenario.reserve;
+            const shifted = production * (BASE.winterShare - BASE.renewableWinterShare);
+            const trade = shifted * (BASE.importPrice - BASE.exportPrice);
+            const security = shifted * scenario.securityValue;
+            const alternative = alternativeCost(scenario.systemCost);
+            const difference = production * (nuclear - alternative) - trade - security;
+            const average = difference / BASE.demand / 10;
+            const priceWithout = BASE.energyTariff + BASE.gridAndTaxes;
+            const priceWith = priceWithout + average;
+            const result = {
+                investment: investment / 1000,
+                winterImport: BASE.winterImport - shifted,
+                average: average,
+                billWith: priceWith * BASE.householdUse / 100,
+                billWithout: priceWithout * BASE.householdUse / 100,
+                verdict: average / BASE.threshold
+            };
+            return result;
+        }
+
+        function decide(verdict) {
+            let result = { text: 'Undecided', style: 'open' };
+            if (verdict < -1) {
+                result = { text: 'Yes', style: 'yes' };
+            }
+            if (verdict > 1) {
+                result = { text: 'No', style: 'no' };
+            }
+            return result;
+        }
+
+        function format(number, decimals) {
+            const parts = number.toFixed(decimals).split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+$)/g, "'");
+            const result = parts.join('.');
+            return result;
+        }
+
+        function byId(id) {
+            const result = document.getElementById(id);
+            return result;
+        }
+
+        // the start value 8'826 is kept exactly, a moved slider snaps to 100
+        let buildCost = CASES.bak.buildCost;
+        let scenario = CASES.bak;
+
+        function show() {
+            const rate = Number(byId('rate').value);
+            const capacity = Number(byId('capacity').value);
+            const numbers = calculate(buildCost, rate / 100, capacity, scenario);
+            const decision = decide(numbers.verdict);
+            const costText = format(buildCost, 0) + ' CHF/kW';
+            byId('costText').textContent = costText;
+            byId('cost').setAttribute('aria-valuetext', costText);
+            byId('rateText').textContent = format(rate, 1) + ' %';
+            byId('capacityText').textContent = format(capacity, 2) + ' GW';
+            byId('invest').textContent = format(numbers.investment, 1) + ' billion CHF';
+            byId('winter').textContent = format(numbers.winterImport, 1) + ' instead of ' + format(BASE.winterImport, 1) + ' TWh';
+            byId('bill').textContent = format(numbers.billWith, 0) + ' instead of ' + format(numbers.billWithout, 0) + ' CHF/a';
+            byId('decision').textContent = decision.text;
+            byId('verdict').className = 'verdict ' + decision.style;
+            byId('fixed').textContent = fixedText();
+            markCase();
+        }
+
+        // true while all sliders still have the numbers of the scenario
+        function isUnchanged() {
+            const sameCost = buildCost === scenario.buildCost;
+            const sameRate = Number(byId('rate').value) === scenario.rate;
+            const sameCapacity = Number(byId('capacity').value) === scenario.capacity;
+            const result = sameCost && sameRate && sameCapacity;
+            return result;
+        }
+
+        // the source is named only while the sliders still have its numbers
+        function sourceText() {
+            let result = 'Construction cost, Interest rate, Capacity: your own numbers. ';
+            if (isUnchanged()) {
+                result = scenario.source;
+            }
+            return result;
+        }
+
+        function fixedText() {
+            const years = 'Other assumptions of this page: construction time ' + scenario.buildYears + ' years; in CHF/MWh: ';
+            const system = 'storage and grid for renewables ' + scenario.systemCost + ', ';
+            const reserve = 'reserve for nuclear power ' + scenario.reserve + ', ';
+            const security = 'value of the winter security ' + scenario.securityValue + '.';
+            const result = sourceText() + years + system + reserve + security;
+            return result;
+        }
+
+        // a button is marked only while all sliders still have the numbers of its scenario
+        function markCase() {
+            const unchanged = isUnchanged();
+            for (const button of document.querySelectorAll('[data-case]')) {
+                const active = CASES[button.dataset.case] === scenario;
+                const pressed = active && unchanged;
+                button.setAttribute('aria-pressed', String(pressed));
+                button.classList.toggle('active', pressed);
+            }
+        }
+
+        function selectCase(name) {
+            scenario = CASES[name];
+            buildCost = scenario.buildCost;
+            byId('cost').value = buildCost;
+            byId('rate').value = scenario.rate;
+            byId('capacity').value = scenario.capacity;
+            show();
+        }
+
+        function changeCost() {
+            const value = Number(byId('cost').value);
+            buildCost = Math.round(value / 100) * 100;
+            show();
+        }
+
+        byId('cost').addEventListener('input', changeCost);
+        byId('rate').addEventListener('input', show);
+        byId('capacity').addEventListener('input', show);
+        for (const button of document.querySelectorAll('[data-case]')) {
+            button.addEventListener('click', () => selectCase(button.dataset.case));
+        }
+        selectCase('bak');
+    }
+</script>
+</body>
+</html>

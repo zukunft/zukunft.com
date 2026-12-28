@@ -9,8 +9,9 @@
     row, and shows at the end each fixed row that a test of the run has changed; without an api or a page call,
     because a login writes a session and the type list api writes the type cache
     checks that only developers and local admin can start the tests
-    the last step of script/install.sh and of the ansible role, which count the errors of its summary and an exit
-    code other than 0, which it gives if the check could not run e.g. without the admin
+    script/install.sh and the ansible role run it before the full load and the start of the job scheduler, because it
+    expects the rows of the setup, and count the errors of its summary and an exit code other than 0, which it gives if
+    the check could not run e.g. without the admin
 
 
     This file is part of zukunft.com - calc with words

@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\test\php\unit_ui;
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\list_size;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
@@ -51,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -254,6 +256,7 @@ class phrase_ui_tests
         $test_name = '... with the phrase id';
         $t->assert_text_contains($test_name, $phr_msk->name_link(), 'id=' . $phr_msk->id());
         $t->assert_true($test_name, $phr_msk->id() < 0);
+        $this->simple_calculator_link_tests($t);
         // negative: a default view that is not a phrase view cannot take the phrase id, so the
         // phrase is linked to the triple view
         $trp_msk->set_view_id(views::MATH_CONST_ID);
@@ -273,7 +276,7 @@ class phrase_ui_tests
         // refines, e.g. the cost calculator the potential loss of global warming; which calculator
         // a number opens is tested with the start page table in value_list_ui_tests
         $calc_lst = $t_phr->list_global_warming_loss_calculator_ui(true);
-        $no_calc_lst = $t_phr->list_global_warming_calculator_ui(false);
+        $no_calc_lst = $t_phr->list_global_warming_calculator_ui(0);
         $test_name = 'a triple by which a phrase with the calculator view refines a phrase is a calculator refinement';
         $calc_lnk = $calc_lst->get_by_name(triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS, $msg);
         $t->assert_true($test_name, $calc_lnk->is_calculator_refinement());
@@ -292,8 +295,11 @@ class phrase_ui_tests
         $t->assert($test_name, $no_calc_count, 0);
         $test_name = 'a calculator refines the problem and the measure of the numbers that it explains';
         $calc_refines = $calc_lst->calculator_refines();
-        $loss_refines = $calc_refines[-triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID] ?? [];
+        $loss_calc = $calc_refines[-triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID] ?? [];
+        $loss_refines = $loss_calc[phrase_list_ui::CALC_REFINED] ?? [];
         $t->assert($test_name, $loss_refines, [-triple_names::GLOBAL_WARMING_ID, -triple_names::POTENTIAL_LOSS_ID]);
+        $test_name = '... and is opened with its own view';
+        $t->assert($test_name, $loss_calc[phrase_list_ui::CALC_VIEW] ?? 0, views::CALCULATOR_ID);
         $test_name = 'a phrase without the calculator view refines nothing for a number';
         $t->assert($test_name, $no_calc_lst->calculator_refines(), []);
 
@@ -761,6 +767,48 @@ class phrase_ui_tests
         // so check for the message id instead of the ok status
         $test_name = 'a class that is not a phrase reports that the table is not implemented';
         $t->assert_true($test_name, $msg->has_msg_id(msg_id::TABLE_COLUMNS_NOT_IMPLEMENTED));
+    }
+
+    /**
+     * the link of a phrase with a simple calculator, which the config of the user can change to the full page
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function simple_calculator_link_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+        $t_val = new test_values($t);
+        $cfg_keep = $ui_sys->cfg;
+        $simple_url = url_var::MASK . '=' . views::SIMPLE_CALCULATOR_ID . '&';
+        $full_url = url_var::MASK . '=' . views::CALCULATOR_ID . '&';
+        $trp = new test_triples($t)->triple_pi();
+        $trp->set_view_id(views::SIMPLE_CALCULATOR_ID);
+        $phr = new phrase($trp->phrase()->api_json());
+
+        $test_name = 'a phrase with a simple calculator links to it without a config value';
+        $ui_sys->cfg = new config_ui();
+        $link = $phr->name_link();
+        $t->assert_text_contains($test_name, $link, $simple_url);
+        $test_name = '... and with the config value of config.yaml';
+        $cfg_simple = $t_val->value_list_config_calculator_view(views::SIMPLE_CALCULATOR_NAME);
+        $ui_sys->cfg = new config_ui($cfg_simple->api_json([api_types::INCL_PHRASES]));
+        $link = $phr->name_link();
+        $t->assert_text_contains($test_name, $link, $simple_url);
+        // negative: a user can prefer the full page
+        $test_name = '... but to the full page if the config of the user names it';
+        $cfg_full = $t_val->value_list_config_calculator_view(views::CALCULATOR_NAME);
+        $ui_sys->cfg = new config_ui($cfg_full->api_json([api_types::INCL_PHRASES]));
+        $link = $phr->name_link();
+        $t->assert_text_contains($test_name, $link, $full_url);
+        // negative: a phrase that a user has switched to the full page keeps it with every config
+        $test_name = 'a phrase with the full calculator as its own view links to the full page';
+        $ui_sys->cfg = new config_ui($cfg_simple->api_json([api_types::INCL_PHRASES]));
+        $trp->set_view_id(views::CALCULATOR_ID);
+        $phr_full = new phrase($trp->phrase()->api_json());
+        $link = $phr_full->name_link();
+        $t->assert_text_contains($test_name, $link, $full_url);
+        $ui_sys->cfg = $cfg_keep;
     }
 
 }

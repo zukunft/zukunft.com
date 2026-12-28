@@ -140,6 +140,10 @@ const ENV_DB_UPGRADE_ON = 'true';
 const ENV_POD_SECRET = 'POD_SECRET';
 // only for a test pod: the ssh target of the prod server whose database script/copy_prod_db.sh copies
 const ENV_PROD_DB_SSH = 'PROD_DB_SSH';
+// used only by the scripts of the install: the os user of the web server
+const ENV_WEB_USER = 'WEB_USER';
+// blanked after the setup; http/setup.php checks it before this file is read, so the .env alone never opens the page
+const ENV_ALLOW_SETUP = 'ZUKUNFT_ALLOW_SETUP';
 const SIGNUP_MAIL_PORT_FALLBACK = 587;
 const POD_NAME_FALLBACK = 'zukunft.com';  // the default pod name if not defined
 const THIS_URL_FALLBACK = 'http://localhost/';  // the default pod url if not defined
@@ -212,6 +216,8 @@ const ENV_VARS = [
     ENV_DB_SETUP,
     ENV_POD_SECRET,
     ENV_PROD_DB_SSH,
+    ENV_WEB_USER,
+    ENV_ALLOW_SETUP,
 ];
 
 const ENV_SECRETS = [

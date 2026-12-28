@@ -147,7 +147,7 @@ class import_file
         // read the import file
         $imp->step_main_start(msg_id::READ, $imp->est_time_read);
         $imp->step_start(msg_id::READ, self::FILE, $size, $imp->est_time_read);
-        $json_str = file_get_contents($filename);
+        $json_str = $this->json_text($filename, $usr, $msg);
         $imp->step_end($size, $read_bytes_per_sec);
         $imp->step_main_end();
 
@@ -205,6 +205,19 @@ class import_file
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * the text of the import file, which a child class can change before the import e.g. import_v002_file
+     *
+     * @param string $filename the import file
+     * @param user $usr the user who has requested the import
+     * @param user_message $msg to report a problem of the child class
+     * @return string|false the json text or false if the file cannot be read
+     */
+    protected function json_text(string $filename, user $usr, user_message $msg): string|false
+    {
+        return file_get_contents($filename);
     }
 
     /**
@@ -372,8 +385,8 @@ class import_file
 
     /**
      * the imported values are part of the cached config of every user, which the database cache
-     * renews only after its max age (db_cache::is_outdated), so it is dropped after the import;
-     * the file cache is renewed by the time of config.yaml (config_numbers::is_file_cache_valid)
+     * renews only after its max age (db_cache::is_outdated) and the file cache only after a change
+     * of config.yaml (config_numbers::is_file_cache_valid), so both are dropped after the import
      *
      * @param user $usr who has imported the config
      * @param user_message $msg to report a failed delete
@@ -383,6 +396,9 @@ class import_file
     {
         $cac = new db_cache($usr);
         $result = $cac->del_by_types(config_numbers::CACHE_TYPES, $msg);
+        if (!config_numbers::del_file_cache($msg)) {
+            $result = false;
+        }
         // the answer of the config api is built from the cached config values (api/config)
         if (!new db_cache_page()->del_api(config_numbers::class, $msg)) {
             $result = false;

@@ -1722,7 +1722,7 @@ class value_list extends ListBase
      *
      * @param table_model $model the rows and columns of the table
      * @param string $row_key the key of the row
-     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (phrase_list::calculator_refines)
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines (phrase_list::calculator_refines)
      * @param array $url_array the url parameters of the page that shows the table, for the back link
      * @return string the url of the calculator of the first number that has one, '' if none has
      */
@@ -2181,7 +2181,7 @@ class value_list extends ListBase
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the css class of the column, which hides it on the screens its tier excludes
      * @param bool $with_variance false to leave out the variance bounds of the simple table
-     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines, so that each number opens the calculator that explains it best
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines, so that each number opens the calculator that explains it best
      * @return string the html of the cell, the centre values separated by a comma
      */
     private function cell(
@@ -2242,7 +2242,7 @@ class value_list extends ListBase
      * @param array $bound the bounds of one centre value keyed by the variance bound triple name
      * @param user_message $msg to report a problem of the value display
      * @param array $url_arr the url vars of the calling page for the back link
-     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines, so that each bound opens the calculator that explains it best
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines, so that each bound opens the calculator that explains it best
      * @return string the html of the variance in brackets
      */
     private function variance_html(array $bound, user_message $msg, array $url_arr, array $calc_refines = []): string

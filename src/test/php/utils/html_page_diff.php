@@ -77,6 +77,8 @@ class html_page_diff
     const string CLASS_VERDICT = 'verdict';
     const string CLASS_HEADLINE = 'headline';
     const string CLASS_SCALE = 'scale';
+    const string CLASS_SIMPLE = 'simple';
+    const string CLASS_NOTES = 'notes';
 
     // the kinds of the items, which start the key of an item and name the order checks
     const string KIND_TITLE = 'title';
@@ -90,6 +92,7 @@ class html_page_diff
     const string KIND_VERDICT = 'verdict';
     const string KIND_BUTTON = 'button';
     const string KIND_LIST_ITEM = 'list item';
+    const string KIND_NOTE = 'note';
     // the kinds whose order is compared, because the reader sees them in this order
     const array ORDER_KINDS = [self::KIND_HEADING, self::KIND_FIELD, self::KIND_SECTION, self::KIND_ROW];
 
@@ -146,6 +149,10 @@ class html_page_diff
             $buttons = '//main//button | //main//a[' . $button_style . '] | //main//summary[' . $button_style . ']';
             $this->add_text_items($xpath, $buttons, self::KIND_BUTTON, $result);
             $this->add_text_items($xpath, '//main//li', self::KIND_LIST_ITEM, $result);
+            // the source and the assumptions of a simple page, which has no field and no source list for them
+            $notes = '//main//div[' . $this->has_class(self::CLASS_SIMPLE) . ']'
+                . '//div[' . $this->has_class(self::CLASS_NOTES) . ']/p';
+            $this->add_text_items($xpath, $notes, self::KIND_NOTE, $result);
         }
         return $result;
     }
@@ -279,7 +286,7 @@ class html_page_diff
     /**
      * @param DOMXPath $xpath the query of the page
      * @param DOMNode $field the node of the input field
-     * @return string the number of the field or the selected option of a selector
+     * @return string the number of the field, the selected option of a selector or the text of a slider with its unit
      */
     private function field_value(DOMXPath $xpath, DOMNode $field): string
     {
@@ -290,7 +297,8 @@ class html_page_diff
         } else {
             $result = $this->first_text($xpath, './/select/option[@selected]', $field);
             if ($result == '') {
-                $result = $this->first_text($xpath, './/div[' . $this->has_class(self::CLASS_READ_ONLY) . ']', $field);
+                $shown = './/output | .//div[' . $this->has_class(self::CLASS_READ_ONLY) . ']';
+                $result = $this->first_text($xpath, $shown, $field);
             }
         }
         return $result;
@@ -442,12 +450,13 @@ class html_page_diff
      * @param DOMXPath $xpath the query of the page
      * @param DOMNode $node e.g. a label with a tag
      * @param string $cls the html class of the inner spans whose text is not part of the result e.g. self::CLASS_TAG
-     * @return string the text of the node without the text of these spans
+     * @return string the text of the node without the text of these spans and without the number of a slider
      */
     private function text_without(DOMXPath $xpath, DOMNode $node, string $cls): string
     {
         $copy = $node->cloneNode(true);
-        foreach (iterator_to_array($xpath->query('.//span[' . $this->has_class($cls) . ']', $copy)) as $span) {
+        $query = './/span[' . $this->has_class($cls) . '] | .//output';
+        foreach (iterator_to_array($xpath->query($query, $copy)) as $span) {
             $span->parentNode->removeChild($span);
         }
         return $this->text($copy);

@@ -82,6 +82,8 @@ class math_function_report
     const string FATAL = 'fatal: ';
     // the text of a result of an evaluator that could not be started e.g. because node is missing
     const string NOT_RUN = 'not run';
+    // the command that runs the javascript evaluators
+    const string NODE = 'node';
     // the part of a formula that is shown as an example, the complete formula is in the data
     const int EXAMPLE_CHARS = 90;
 
@@ -155,6 +157,15 @@ class math_function_report
     const array SYMBOLS_TO_REPLACE = ['×' => '*', '÷' => '/', '−' => '-', 'Σ' => 'sum', '∑' => 'sum'];
     // the folders with the formulas of the data
     const array DATA_PATHS = [files::MESSAGE_PATH, test_paths::IMPORT];
+
+    /**
+     * @param string $command the command that runs the javascript evaluators
+     * @return bool false if this server does not have the command, so that the report would be incomplete
+     */
+    function has_node(string $command = self::NODE): bool
+    {
+        return trim(shell_exec('command -v ' . escapeshellarg($command)) ?? '') != '';
+    }
 
     /**
      * build the markdown report
@@ -410,7 +421,7 @@ class math_function_report
         $input = json_encode(['dir' => paths::SCRIPT_RES, 'cases' => $cases]);
         $pipes = [];
         $spec = [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']];
-        $proc = @proc_open(['node', test_files::MATH_FUNCTION_REPORT_JS], $spec, $pipes);
+        $proc = @proc_open([self::NODE, test_files::MATH_FUNCTION_REPORT_JS], $spec, $pipes);
         $result = [];
         if (is_resource($proc)) {
             fwrite($pipes[0], $input);

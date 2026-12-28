@@ -392,7 +392,7 @@ class verb extends sandbox_named
         $result .= '      verb name:';
         $result .= '    </td>';
         $result .= '    <td>';
-        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="name" value="' . $this->name . '">';
+        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="name" value="' . htmlspecialchars($this->name, ENT_QUOTES) . '">';
         $result .= '    </td>';
         $result .= '  </tr>';
         $result .= '  <tr>';
@@ -400,7 +400,7 @@ class verb extends sandbox_named
         $result .= '      verb plural:';
         $result .= '    </td>';
         $result .= '    <td>';
-        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="plural" value="' . $this->get_plural() . '">';
+        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="plural" value="' . htmlspecialchars($this->get_plural(), ENT_QUOTES) . '">';
         $result .= '    </td>';
         $result .= '  </tr>';
         $result .= '  <tr>';
@@ -408,7 +408,7 @@ class verb extends sandbox_named
         $result .= '      reverse:';
         $result .= '    </td>';
         $result .= '    <td>';
-        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="reverse" value="' . $this->reverse . '">';
+        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="reverse" value="' . htmlspecialchars($this->reverse, ENT_QUOTES) . '">';
         $result .= '    </td>';
         $result .= '  </tr>';
         $result .= '  <tr>';
@@ -416,12 +416,12 @@ class verb extends sandbox_named
         $result .= '      plural_reverse:';
         $result .= '    </td>';
         $result .= '    <td>';
-        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="plural_reverse" value="' . $this->rev_plural . '">';
+        $result .= '      <input type="' . html_base::INPUT_TEXT . '" name="plural_reverse" value="' . htmlspecialchars($this->rev_plural, ENT_QUOTES) . '">';
         $result .= '    </td>';
         $result .= '  </tr>';
         // the calling page travels with the form as the '9'-prefixed hidden fields
         foreach (html_base::back_url_array($url_arr) as $key => $val) {
-            $result .= '  <input type="' . html_base::INPUT_HIDDEN . '" name="' . $key . '" value="' . $val . '">';
+            $result .= '  <input type="' . html_base::INPUT_HIDDEN . '" name="' . htmlspecialchars((string)$key, ENT_QUOTES) . '" value="' . htmlspecialchars((string)$val, ENT_QUOTES) . '">';
         }
         $result .= '  <input type="' . html_base::INPUT_HIDDEN . '" name="confirm" value="1">';
         $result .= $html->dsp_tbl_end();

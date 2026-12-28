@@ -4,8 +4,8 @@
             "pageid": 200,
             "ns": 0,
             "title": "Q72",
-            "lastrevid": 2583337173,
-            "modified": "2026-12-16T04:52:18Z",
+            "lastrevid": 2588324254,
+            "modified": "2026-12-26T09:26:15Z",
             "type": "item",
             "id": "Q72",
             "labels": {
@@ -44239,6 +44239,23 @@
                         },
                         "type": "statement",
                         "id": "Q72$61492566-E3B1-4260-B7B0-2B1979C2CD1D",
+                        "rank": "normal"
+                    }
+                ],
+                "P15156": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15156",
+                            "hash": "414fa09587f0fc5ec5f0be64b2ad9c66417a10db",
+                            "datavalue": {
+                                "value": "チューリッヒ",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q72$7D9B054E-4E27-4A89-99BC-2A6B0FADF91B",
                         "rank": "normal"
                     }
                 ]

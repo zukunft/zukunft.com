@@ -675,7 +675,7 @@
     {
       "name": "household consumption",
       "from": "consumption",
-      "verb": "of",
+      "verb": "kind of",
       "to": "household",
       "description": "spending of households on goods and services"
     },

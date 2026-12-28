@@ -142,6 +142,13 @@ class components
     const string CALCULATOR_INPUT_NAME = 'calculator input';
     const string CALCULATION_RESULT = 'calculation_result';
     const string CALCULATION_RESULT_NAME = 'calculation result';
+    // the three components of the simple calculator view (calculator_views.json)
+    const string SIMPLE_CALCULATOR_TITLE = 'simple_calculator_title';
+    const string SIMPLE_CALCULATOR_TITLE_NAME = 'simple calculator title';
+    const string SIMPLE_CALCULATOR_INPUT = 'simple_calculator_input';
+    const string SIMPLE_CALCULATOR_INPUT_NAME = 'simple calculator input';
+    const string SIMPLE_CALCULATION_RESULT = 'simple_calculation_result';
+    const string SIMPLE_CALCULATION_RESULT_NAME = 'simple calculation result';
 
     // select object types
     const string FORM_PHRASE_TYPE = 'form_field_phrase_type';
