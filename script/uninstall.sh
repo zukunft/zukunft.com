@@ -270,6 +270,15 @@ removeDatabase() {
             showError "the docker volume of the database cannot be removed, see docker volume ls"
             return
         fi
+        # also remove the sibling user_log volume with archived user sessions if present
+        if [[ "$DOCKER_VOLUME" == *_pgdata ]]; then
+            local user_log_volume="${DOCKER_VOLUME%_pgdata}_user_log"
+            if docker volume inspect "$user_log_volume" >/dev/null 2>&1; then
+                if ! docker volume rm "$user_log_volume"; then
+                    showError "the docker volume $user_log_volume cannot be removed, see docker volume ls"
+                fi
+            fi
+        fi
         DOCKER_VOLUME=""
     else
         for name in "$DATABASE" "${DATABASE}_old"; do
