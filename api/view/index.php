@@ -76,25 +76,27 @@ if ($db_con->is_open()) {
         $msk = new view($load_usr);
         if ($dsp_id > 0) {
             $msk->load_by_id($dsp_id, $msg);
-            if ($cmp_lvl > 0) {
-                $msk->load_components($msg);
+            if ($msk->is_readable_by($usr)) {
+                if ($cmp_lvl > 0) {
+                    $msk->load_components($msg);
+                }
+                $result = $msk->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('view id or name is missing');
             }
-            $result = $msk->api_json($typ_lst, $msg, $load_usr);
         } elseif ($dsp_name != '') {
             $msk->load_by_name($dsp_name, $msg);
-            if ($cmp_lvl > 0) {
-                $msk->load_components($msg);
+            if ($msk->is_readable_by($usr)) {
+                if ($cmp_lvl > 0) {
+                    $msk->load_components($msg);
+                }
+                $result = $msk->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('view id or name is missing');
             }
-            $result = $msk->api_json($typ_lst, $msg, $load_usr);
         } else {
             $msg->add_message_text('view id or name is missing');
         }
-    }
-
-    // do not disclose another user's private view loaded by id/name (idor); neutral message
-    if ($result != '' and !$msk->is_readable_by($usr)) {
-        $result = '';
-        $msg->add_message_text('view id or name is missing');
     }
 
     $ctrl = new controller();

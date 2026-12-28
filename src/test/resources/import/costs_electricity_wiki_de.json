@@ -312,7 +312,7 @@
     {
       "name": "capital cost",
       "from": "cost",
-      "verb": "kind of",
+      "verb": "of",
       "to": "capital"
     },
     {

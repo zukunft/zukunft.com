@@ -351,10 +351,22 @@
       "to": "finance"
     },
     {
-      "name": "interest and other finance expense",
-      "from": "expense",
+      "name": "other finance",
+      "from": "other",
+      "verb": "and",
+      "to": "finance"
+    },
+    {
+      "name": "other finance expense",
+      "from": "other finance",
       "verb": "kind of",
-      "to": "interest and finance"
+      "to": "expense"
+    },
+    {
+      "name": "interest and other finance expense",
+      "from": "interest",
+      "verb": "and",
+      "to": "other finance expense"
     },
     {
       "name": "non-operational",
@@ -450,9 +462,9 @@
     },
     {
       "name": "noncontrolling interests",
-      "from": "interests",
-      "verb": "kind of",
-      "to": "noncontrolling",
+      "from": "noncontrolling",
+      "verb": "and",
+      "to": "interests",
       "description": "equity ownership in a subsidiary not attributable to the parent company",
       "refs": [
         {
@@ -564,9 +576,9 @@
     },
     {
       "name": "cash flow",
-      "from": "flow",
-      "verb": "of",
-      "to": "cash"
+      "from": "cash",
+      "verb": "can",
+      "to": "flow"
     },
     {
       "name": "cash flow statement",

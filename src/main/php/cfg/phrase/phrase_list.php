@@ -750,14 +750,14 @@ class phrase_list extends sandbox_list_named
                 foreach ($json_obj as $word) {
                     $wrd = new word($msg->usr);
                     if ($wrd->import_mapper($word, $msg)) {
-                        $this->add_by_key($wrd->phrase());
+                        $this->add_context_phrase($wrd->phrase(), $word, $msg);
                     }
                 }
             } elseif ($key == json_fields::TRIPLES) {
                 foreach ($json_obj as $triple) {
                     $trp = new triple($msg->usr);
                     if ($trp->import_mapper($triple, $msg)) {
-                        $this->add_by_key($trp->phrase());
+                        $this->add_context_phrase($trp->phrase(), $triple, $msg);
                     }
                 }
             }
@@ -784,6 +784,28 @@ class phrase_list extends sandbox_list_named
             }
         }
         return $phr_lst;
+    }
+
+    /**
+     * add a phrase of an import context; the context is used by the phrase names,
+     * so a phrase without name is reported instead of dropped
+     *
+     * @param phrase $phr the mapped word or triple of the context
+     * @param array $json the json part of the phrase, which the message shows to find it
+     * @param user_message $msg to report a phrase without name
+     * @return void
+     */
+    private function add_context_phrase(phrase $phr, array $json, user_message $msg): void
+    {
+        // incl. the excluded, because only a missing name is reported here
+        $name = $phr->name(true);
+        if ($name == '') {
+            $msg->add(msg_id::IMPORT_PHRASE_NAME_EMPTY, [
+                msg_id::VAR_JSON_PART => library::dsp_array($json, true)
+            ]);
+        } else {
+            $this->add_by_key($phr, false, $msg);
+        }
     }
 
 
@@ -1756,12 +1778,12 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * remove a list of phrases from this phrase list
+     * keep only the phrases of this list that are also in the filter list
      * e.g. out of "2014", "2015", "2016", "2017"
      *      with the filter "2016", "2017","2018"
      *      the result is "2016", "2017"
-     * @param phrase_list $filter_lst a phrase list with the phrases that should be removed from this list
-     * @returns phrase_list list a phrase excluding the given phrases
+     * @param phrase_list $filter_lst a phrase list with the phrases that should be kept
+     * @returns phrase_list a copy of this list with only the phrases that are also in the filter list
      */
     function del_list(phrase_list $filter_lst): phrase_list
     {
@@ -1800,7 +1822,7 @@ class phrase_list extends sandbox_list_named
      *      with the filter 2, 3
      *      the result is "2015 (2)", "2016 (3)"
      * @param phr_ids $id_lst a list with the phrase ids that should be used from this list
-     * @returns phrase_list list a phrase excluding the given phrases
+     * @returns phrase_list a copy of this list with only the phrases of the given ids
      */
     function filter_by_ids(phr_ids $id_lst): phrase_list
     {
@@ -2408,7 +2430,7 @@ class phrase_list extends sandbox_list_named
         log_debug();
         $lib = new library();
         $result = clone $this;
-        foreach ($join_phr_lst->lst as $phr) {
+        foreach ($join_phr_lst->lst() as $phr) {
             if (!in_array($phr, $result->lst())) {
                 $result->add_by_key($phr);
             }

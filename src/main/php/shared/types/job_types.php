@@ -63,4 +63,13 @@ class job_types
     const string CRITICAL_CHECK = "critical_check"; // check the pod for critical events and send a mail to the admin
     const int CRITICAL_CHECK_ID = 29;
 
+    // the jobs for the complete pod, so they name no row that has been changed
+    const array NO_ROW = [
+        self::BASE_IMPORT,
+        self::CACHE_REFRESH,
+        self::DB_CLEANUP,
+        self::STATUS_REPORT,
+        self::CRITICAL_CHECK,
+    ];
+
 }

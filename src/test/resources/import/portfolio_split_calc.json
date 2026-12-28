@@ -131,6 +131,9 @@
     },
     {
       "name": "bond"
+    },
+    {
+      "name": "equity"
     }
   ],
   "triples": [
@@ -142,11 +145,17 @@
       "to": "round"
     },
     {
+      "name": "share (equity)",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity"
+    },
+    {
       "name": "share price",
       "description": "the per-share market price of an equity",
       "from": "price",
       "verb": "of",
-      "to": "share"
+      "to": "share (equity)"
     },
     {
       "name": "nominal value",

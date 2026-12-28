@@ -1028,7 +1028,9 @@ class phrase_data_ui_tests
         $three_msg = new user_message();
         $three_dto = $this->complete_page_cache($this->three_children_seed($seed), $three_msg);
         $three_trp = $three_dto->phr_lst->get_by_name(triple_names::EXAMPLE_PORTFOLIO_SPLIT, $three_msg)?->obj();
-        $three_report = new calculator_report()->pdf($three_trp, $three_msg, $three_dto, new DateTime(self::PDF_TIME));
+        $three_rpt = new calculator_report();
+        $three_rpt->pod_name = POD_NAME_FALLBACK;
+        $three_report = $three_rpt->pdf($three_trp, $three_msg, $three_dto, new DateTime(self::PDF_TIME));
         $three_path = test_paths::RESOURCE . test_paths::PDF . test_files::PORTFOLIO_SPLIT_REPORT_THREE_CHILDREN
             . test_files::PDF;
         $this->assert_pdf_file($t, $test_name, $three_report, $three_path);

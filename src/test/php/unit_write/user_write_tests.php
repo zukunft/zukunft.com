@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once test_paths::CONST . 'word_names.php';
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
@@ -49,6 +50,7 @@ include_once paths::SHARED_TYPES . 'verbs.php';
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
@@ -242,6 +244,17 @@ class user_write_tests
         $t->assert($test_name, $usr_cli->id(), users::SYSTEM_ADMIN_ID, $t::TIMEOUT_LIMIT_DB, $msg->text());
         $msg->reset();
 
+        // the ip of the request is set, because the test may be started by the command line or in a browser on the pod
+        $server = $_SERVER;
+        $_SERVER[rest_ctrl::REMOTE_ADDR] = users::TEST_GUEST_NAMES[0];
+        $test_name = 'a web request of the pod itself is the fixed user localhost';
+        $usr_pod = new user();
+        $usr_pod->ip_addr = users::TEST_GUEST_NAMES[0];
+        $usr_pod->get($msg, false);
+        $t->assert($test_name, $usr_pod->name(), users::LOCALHOST_NAME, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+        $_SERVER[rest_ctrl::REMOTE_ADDR] = users::TEST_USER_IP;
+
         $test_name = 'a web request from the ip of the local admin continues as the anonymous user of the ip';
         $usr_web = new user();
         $usr_web->ip_addr = users::SYSTEM_ADMIN_IP;
@@ -267,9 +280,16 @@ class user_write_tests
         $t->assert($test_name, $usr_cli->id(), users::SYSTEM_ADMIN_ID, $t::TIMEOUT_LIMIT_DB, $msg->text());
         $msg->reset();
 
+        $_SERVER = $server;
         $db_con->usr_req = $usr_req_db;
         // the anonymous row of the ip is no fixed row, like the guest users of the test calls to localhost
         $t->write_named_cleanup_user(users::SYSTEM_ADMIN_IP, $t->usr_system);
+        // else each later request of the pod itself adds a user for its ip e.g. ::1
+        $test_name = 'the cleanup keeps the fixed user localhost';
+        $usr_pod = new user();
+        $t->write_named_cleanup_user(users::LOCALHOST_NAME, $t->usr_system);
+        $usr_pod->load_by_name(users::LOCALHOST_NAME, $msg);
+        $t->assert_true($test_name, $usr_pod->is_pod_visitor());
     }
 
     /**

@@ -225,9 +225,9 @@
     },
     {
       "name": "cash flow",
-      "from": "flow",
-      "verb": "of",
-      "to": "cash"
+      "from": "cash",
+      "verb": "can",
+      "to": "flow"
     },
     {
       "name": "operating cash flow",
