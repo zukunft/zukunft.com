@@ -152,9 +152,15 @@ if ($db_con->is_open()) {
         } elseif ($method === rest_ctrl::POST) {
             $ctrl->post_json($json_body, $wrd, $msg);
         } elseif ($method === rest_ctrl::PUT) {
-            $ctrl->put_json(basename($uri), $json_body, $wrd, $msg);
+            $path = parse_url($uri, PHP_URL_PATH);
+            $last_seg = is_string($path) ? basename($path) : '';
+            $path_id = ctype_digit($last_seg) ? (int)$last_seg : (int)($_GET[url_var::ID] ?? 0);
+            $ctrl->put_json($path_id, $json_body, $wrd, $msg);
         } elseif ($method === rest_ctrl::DELETE) {
-            $ctrl->delete(basename($uri), $wrd, $msg);
+            $path = parse_url($uri, PHP_URL_PATH);
+            $last_seg = is_string($path) ? basename($path) : '';
+            $path_id = ctype_digit($last_seg) ? (int)$last_seg : (int)($_GET[url_var::ID] ?? 0);
+            $ctrl->delete($path_id, $wrd, $msg);
         }
 
     } else {
