@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 832 |
-| load until the test script (ms) | 81.14 | 123.76 |
-| test call of the page load (ms) | 104.69 | 148.41 |
-| test call of the edits (ms) | 73.67 | 505.70 |
-| test call of the parts of an edit (ms) |  | 255.05 |
+| load until the test script (ms) | 137.90 | 281.54 |
+| test call of the page load (ms) | 164.58 | 312.14 |
+| test call of the edits (ms) | 131.68 | 1081.52 |
+| test call of the parts of an edit (ms) |  | 553.11 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 33.92 |
-| calc recalculate | step | 2.00 | 4.90 |
-| calc read only fields | step | 2.00 | 0.18 |
-| calc warnings | step | 2.00 | 0.06 |
+| calc result panel | step | 2.00 | 67.34 |
+| calc recalculate | step | 2.00 | 8.48 |
+| calc read only fields | step | 2.00 | 0.46 |
+| calc warnings | step | 2.00 | 0.22 |
 
 The functions and the html by their own time without the functions that they call (10 of 139):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 3.60 |
-| allKinds | function | 240.00 | 2.96 |
-| unitOf | function | 1152.00 | 1.94 |
-| isPercent | function | 8608.00 | 1.78 |
-| sorted | function | 1740.00 | 1.66 |
-| hasType | function | 21194.00 | 1.64 |
-| isPercentEntry | function | 1172.00 | 1.42 |
-| calculated | function | 890.00 | 1.38 |
-| scaledUnit | function | 1328.00 | 1.32 |
-| generalEntry | function | 24.00 | 1.32 |
+| decimalsOf | function | 490.00 | 6.36 |
+| allKinds | function | 240.00 | 5.74 |
+| unitOf | function | 1152.00 | 3.88 |
+| hasType | function | 21194.00 | 3.68 |
+| isPercent | function | 8608.00 | 3.26 |
+| property | function | 4920.00 | 3.26 |
+| sorted | function | 1740.00 | 2.64 |
+| calculated | function | 890.00 | 2.42 |
+| hasAll | function | 14690.00 | 2.20 |
+| scaledUnit | function | 1328.00 | 2.16 |
 
 ## Most time consuming parts of the sample
 
