@@ -208,6 +208,7 @@ class api_tests
         $t->assert_api_get_by_text(source::class, sources::SIB);
         $t->assert_api_get(ref::class, refs::PI_ID);
         $t->assert_api_get(job::class);
+        $t->assert_api_get_job_not_permitted();
         $t->assert_api_get(phrase_type::class);
         $t->assert_api_get(language::class);
         $t->assert_api_get(language_form::class);
