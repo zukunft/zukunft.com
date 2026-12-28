@@ -193,6 +193,7 @@ class test_values extends test_objects
     }
 
     /**
+     * @param user_message $msg with the requesting user, because only the owner gets the name of the not public source
      * @return value_ui the standard test value with the source that test_sources::source_list_ui
      *                  offers, so that the source selector of the value form can preselect it
      *                  (the page value uses the reserved source, which is not in that list)
@@ -201,9 +202,10 @@ class test_values extends test_objects
     {
         $t_src = new test_sources($this->env);
         $val = $this->value($msg);
-        // public, because the api sends a source only to a user who may read it (see sandbox::is_readable_by)
-        $val->set_source($t_src->source());
-        return new value_ui($val->api_json([api_types::INCL_RELATED, api_types::TEST_MODE], $msg));
+        $src = $t_src->source_filled_included();
+        $src->set_owner_id($this->env->usr1->id());
+        $val->set_source($src);
+        return new value_ui($val->api_json([api_types::INCL_RELATED, api_types::TEST_MODE], $msg, $msg->usr));
     }
 
     /**

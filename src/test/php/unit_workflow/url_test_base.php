@@ -484,18 +484,32 @@ class url_test_base
             // a fixed id a replacement would erase a real id with a zero; a negative id is the
             // phrase id of a triple (see phrase_norm_ids)
             if ($db_id != 0 and $fixed_id != 0 and $db_id != $fixed_id) {
-                $content = $this->normalize_url_id($content, $db_id, $fixed_id);
-                $content = str_replace('"' . $db_id . '"', '"' . $fixed_id . '"', $content);
-                // ... and the id in the plain text of a user message e.g. 'the triple with id 809
-                // cannot be found' (msg_id::OBJECT_NOT_FOUND); the word boundary prevents that
-                // e.g. the id 809 corrupts an unrelated 8091 on the page
-                $content = preg_replace(
-                    '/\bid ' . $db_id . '\b/',
-                    'id ' . $fixed_id,
-                    $content);
+                $content = $this->normalize_id($content, $db_id, $fixed_id);
             }
         }
         return $content;
+    }
+
+    /**
+     * replace one db id by its fixed test id in the url, the json and the message form
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param string $content the url lines or the html of a workflow step
+     * @param int $db_id the volatile db id that is replaced
+     * @param int $fixed_id the fixed test id that the snapshot shows instead
+     * @return string the content with the fixed test id
+     */
+    function normalize_id(string $content, int $db_id, int $fixed_id): string
+    {
+        $content = $this->normalize_url_id($content, $db_id, $fixed_id);
+        $content = str_replace('"' . $db_id . '"', '"' . $fixed_id . '"', $content);
+        // ... and the id in the plain text of a user message e.g. 'the triple with id 809
+        // cannot be found' (msg_id::OBJECT_NOT_FOUND); the word boundary prevents that
+        // e.g. the id 809 corrupts an unrelated 8091 on the page
+        return preg_replace(
+            '/\bid ' . $db_id . '\b/',
+            'id ' . $fixed_id,
+            $content);
     }
 
     /**

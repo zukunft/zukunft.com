@@ -488,6 +488,15 @@ class triple_tests
         $trp_lnk->set_from($t_trp->triple_pi()->phrase());
         $test_name = 'a changed from phrase changes the database row identity of a triple';
         $t->assert_true($test_name, $trp_lnk->is_id_key_updated($trp_db));
+        // e.g. an import by another user of a triple without a given name
+        $test_name = 'a triple with another generated name does not block its own update';
+        $t->assert_false($test_name, $trp_ren->is_other_row($trp_db));
+        $test_name = '... but another triple does';
+        $t->assert_true($test_name, $trp_ren->is_other_row($t_trp->triple_pi()));
+        $test_name = '... and a word with the same id';
+        $wrd = new test_words($t)->word();
+        $wrd->id = $trp_ren->id();
+        $t->assert_true($test_name, $trp_ren->is_other_row($wrd));
 
         $t->subheader($ts . 'no update diff treats an unset link end as empty');
         // under ex_def (the no_upd import mode) an unset from (id 0) is empty,

@@ -484,9 +484,9 @@ class test_api extends test_base
         if ($class == value::class) {
             $data[url_var::WITH_PHRASES] = url_var::TRUE;
         }
-        // a job is sent only to the user who has requested it, an admin or the system user (see api/job)
+        // only the owner and an admin get a job
         if ($class == job::class) {
-            $data[url_var::USER] = users::SYSTEM_TEST_ID;
+            $data[url_var::USER] = users::SYSTEM_TEST_ADMIN_ID;
         }
         // TODO Prio 2 check why for formula a double call is needed
         if ($class == formula::class) {
@@ -532,6 +532,10 @@ class test_api extends test_base
         }
         if ($class == user::class) {
             $filename = 'user_via_api';
+        }
+        // the first job of the database is the completed import of the setup
+        if ($class == job::class) {
+            $filename = 'job_setup';
         }
         if ($levels > 0) {
             $filename = $class_api . '_with_component_id';

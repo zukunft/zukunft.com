@@ -861,10 +861,6 @@ class files
         self::IMPORT_TRUE_COST_BURGER,
     ];
 
-    const array TEST_DATA_FILES_DIRECT = [
-        self::IMPORT_TRAVEL_SCORING_VALUE_LIST,
-    ];
-
     const array TEST_DATA_FILES_NOT_REVIEWED = [
         self::IMPORT_TRAVEL_SCORING,
         self::IMPORT_TRAVEL_SCORING_VALUE_LIST,
