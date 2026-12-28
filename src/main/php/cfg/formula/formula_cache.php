@@ -381,7 +381,7 @@ class formula_cache
             $lst = $new_lst();
             $lst->load_by_phr_lst_multi($opr_lst, $msg, $class, false, sql_db::ROW_MAX, $page, true);
             $lst->load_phrases($msg);
-            $result = [...$result, ...$lst->lst()];
+            array_push($result, ...$lst->lst());
             $has_next = $lst->has_next_page;
             $page++;
         }

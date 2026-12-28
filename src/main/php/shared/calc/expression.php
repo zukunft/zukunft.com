@@ -301,7 +301,7 @@ class expression
                 $right_part = $this->r_part_usr();
                 $left_part = $this->get_ref_part($left_part, $trm_lst, $msg);
                 // continue with the right part of the expression only if the left part has been fine
-                if (!$this->usr_text_dirty) {
+                if (!$this->ref_text_dirty) {
                     $right_part = $this->get_ref_part($right_part, $trm_lst, $msg);
                 }
                 $result = $left_part . chars::CHAR_CALC . $right_part;
@@ -408,7 +408,7 @@ class expression
             // find the first word
             $start = 0;
             $pos = strpos($result, chars::TERM_DELIMITER, $start);
-            $end = strpos($result, chars::TERM_DELIMITER, $pos + 1);
+            $end = ($pos !== false) ? strpos($result, chars::TERM_DELIMITER, $pos + 1) : false;
             while ($end !== False) {
                 // for 12'45'78: pos = 2, end = 5, name = 45, left = 12. right = 78
                 $name = substr($result, $pos + 1, $end - $pos - 1);
