@@ -200,4 +200,6 @@ view_id,user_id,view_name,description,view_type_id,view_style_id,usage,code_id,e
 199,1,process catch result page,the last page of a process catch with the result in up to five tabs and a back button to the detail page,11,,,process_catch_result,,,
 200,1,Comparison table,"the values related to a word or triple as a table with the defined columns, so that the numbers of a question can be compared, e.g. the avoided emission of PV in Switzerland with and without the displacement mix concept",28,,,comparison_table,,,
 201,1,Formula editor,"the editor of the formulas that the calculator page of a word or triple uses, with the results until now and after the save",26,,,formula_editor,,,
-202,1,Portfolio Split Calculator,"the inheritance split of a securities depot into the parent portfolio and two child portfolios, respecting the lot sizes",13,,,,,,
+202,1,Simple calculator,the short version of the calculator of a word or triple with the few inputs and results that its calculator simple triples select,28,11,,simple_calculator,,,
+203,1,Simple calculator editor,the calculator editor of a word or triple with the simple calculator as its page preview,26,,,simple_calculator_editor,,,
+204,1,Portfolio Split Calculator,"the inheritance split of a securities depot into the parent portfolio and two child portfolios, respecting the lot sizes",13,,,,,,

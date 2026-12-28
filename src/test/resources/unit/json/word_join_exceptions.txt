@@ -39,6 +39,7 @@ The Gambia
 
 # a product or a dataset name is an external proper noun
 Big Mac
+Model Y
 One Million Posts Corpus
 
 # a variable symbol of a formula

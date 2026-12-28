@@ -131,6 +131,24 @@ the system formulas (`number_format::unit_conversions`) and the operands of each
 formula notes and the sources of the server page, checks the stored results once like
 `ui_list::check_results` and calculates every result again when an input changes.
 
+The simple page (`views::SIMPLE_CALCULATOR`, one of `views::CALCULATOR_VIEWS`) shows the same page phrase with the
+same data and calculation, but only the items with a triple to `calculator simple` (`calculator::simple_items`,
+`docs/json_structure.md`): the arguments, the presets, the inputs as sliders with the number in the label, the results
+with both scenarios in one cell, the verdict without its meter and the link "... more" to the full page. It has no save
+and no api status. The setting `simple` with the url of the full page lets `calculator_json.js` build it with
+`simplePage`; the server page (`system_page::simple_calculator_title`, `_input` and `simple_calculation_result`) shows
+the presets as links with `sc=0` and their numbers in the url, which only the page of the server reads, and the sliders
+in a get form (`ui_list::simple_form`), whose button "Calculate" shows the page again with their numbers in the url; an
+input without a lowest and a highest number is shown as a number. A preset sets also the numbers without a slider e.g.
+the construction time, which the form sends too, and it is marked while the page has all its numbers; else the source
+says "your own numbers".
+`system_views_read_tests::run_npp_ch_vote_simple_cases` compares its results per preset with the full page.
+
+A phrase with a simple page has "Simple calculator" as its default view, so its links and the numbers of a table that it
+explains (`phrase_list::calculator_url`) open the simple page. A user gets the full page with "Calculator" as the
+config.yaml value user > default > frontend > for calculator > view name (`config::links_simple_calculator`) or for one
+phrase with "Calculator" as its default view, which the edit menu offers (`sandbox::menu_views_ui`).
+
 The formula editor view (`views::FORMULA_EDITOR` of `calculator_views.json`, e.g.
 http://localhost/http/view.php?m=formula_editor&id=-2757, its symbol buttons show the basic arithmetic and
 after one press on "... more" the other math functions of `docs/math.md`) has three components side by side: the
@@ -295,6 +313,14 @@ implementation; only the parts that `calculator_json.js` marks with `data-part` 
 `use_cases/npp_ch_vote_editor.html`, reads the preview (`#pane`, `html_page_diff::element_page`) and the page
 `npp_ch_vote_js.html` after both scripts have run in a headless browser with the sensitivity table opened, and writes
 the differences to `use_cases/npp_ch_vote_editor_diff.md`, which names only the save.
+
+The view `views::SIMPLE_CALCULATOR_EDITOR` is the same editor with the same data, but its preview is the simple page: the
+page setting `simple` with the url of the full page (`system_page::calculator_editor`, `is_simple`) selects it. In both
+editors the settings of an argument, a preset, an input, an assumption, a row or a verdict have the check box "Show on the
+simple page" with the short label (the description of the `calculator simple` triple) and, where the simple page shows
+one, the short text (its `calculator hint` triple); the page settings have the same for the page and its lists, and the
+tree marks these items with "simple". Without the check both triples are deleted, never the item itself.
+`system_views_read_tests::run_npp_ch_vote_simple_editor` compares the preview with `npp_ch_vote_simple_js.html`.
 
 A phraseData answer fills the request cache of a page with `phrase_data::fill`:
 each word, triple, formula, source, value and result of the answer becomes the

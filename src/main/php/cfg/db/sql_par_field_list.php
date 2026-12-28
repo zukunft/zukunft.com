@@ -782,8 +782,7 @@ class sql_par_field_list
      */
     function get_old(string $name): string|int|float|DateTime|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->old;
+        return $this->field_by_name($name)?->old;
     }
 
     /**
@@ -793,27 +792,44 @@ class sql_par_field_list
      */
     function get_old_id(string $name): string|int|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->old_id;
+        return $this->field_by_name($name)?->old_id;
     }
 
-
-    function get_type(string $name): sql_par_type|sql_field_type
+    /**
+     * @param string $name the name of the field to select
+     * @return sql_par_type|sql_field_type|null the sql type of the field or null if the list has no field with the name
+     */
+    function get_type(string $name): sql_par_type|sql_field_type|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->type;
+        return $this->field_by_name($name)?->type;
     }
 
-    function get_type_id(string $name): sql_par_type|sql_field_type
+    /**
+     * @param string $name the name of the field to select
+     * @return sql_par_type|sql_field_type|null the sql type of the id e.g. of a type field, null for a field without id
+     */
+    function get_type_id(string $name): sql_par_type|sql_field_type|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->type_id;
+        return $this->field_by_name($name)?->type_id;
     }
 
     function get_par_name(string $name): string|null
     {
+        return $this->field_by_name($name)?->par_name;
+    }
+
+    /**
+     * @param string $name the name of the field to select
+     * @return sql_par_field|null the field or null if the list has no field with the name, never another field
+     */
+    private function field_by_name(string $name): ?sql_par_field
+    {
+        $result = null;
         $key = array_search($name, $this->names());
-        return $this->lst[$key]->par_name;
+        if ($key !== false) {
+            $result = $this->lst[$key];
+        }
+        return $result;
     }
 
     function has_name(string $name): bool

@@ -44,6 +44,13 @@
       "code_id": "log",
       "profile": "log",
       "email": "log@zukunft.com"
+    },
+    {
+      "name": "localhost",
+      "description": "the visitor without login for all requests that the pod sends to itself, so that no user is added for an ip of the pod",
+      "code_id": "localhost",
+      "profile": "ip",
+      "email": "localhost@zukunft.com"
     }
   ]
 }

@@ -159,6 +159,56 @@ class calculator
 
 
     /*
+     * simple page
+     */
+
+    /**
+     * @return phrase|null the page phrase, else the phrase it is built from, if it is shown on the simple page
+     */
+    function simple_page(): ?phrase
+    {
+        $phrases = array_filter([$this->phr, $this->base], fn(?phrase $phr) => $this->is_simple($phr));
+        return array_shift($phrases);
+    }
+
+    /**
+     * @param phrase[] $items the items of a list or of a row group
+     * @return phrase[] the items that the simple page shows, in the same order and with the same keys
+     */
+    function simple_items(array $items): array
+    {
+        return array_filter($items, fn(phrase $item) => $this->is_simple($item));
+    }
+
+    /**
+     * @param phrase|null $item an item or a list e.g. new NPP input WACC
+     * @return string the short label that the simple page shows e.g. "Interest rate", '' if the item has none
+     */
+    function simple_label(?phrase $item): string
+    {
+        return $this->own_text($item, triples::CALCULATOR_SIMPLE) ?? '';
+    }
+
+    /**
+     * @param phrase|null $item an item or a list e.g. new NPP preset BAK base
+     * @return string the short text that the simple page shows e.g. the source of a preset, '' if the item has none
+     */
+    function simple_hint(?phrase $item): string
+    {
+        return $this->own_hint($this->property($item, triples::CALCULATOR_SIMPLE));
+    }
+
+    /**
+     * @param phrase|null $item an item or a list of the page
+     * @return bool true if the simple page shows it
+     */
+    private function is_simple(?phrase $item): bool
+    {
+        return $this->property($item, triples::CALCULATOR_SIMPLE) != null;
+    }
+
+
+    /*
      * lists
      */
 

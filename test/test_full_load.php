@@ -154,6 +154,13 @@ if ($db_con->is_open()) {
 
             // additionally load the complete initial setup data into the database
             $t->header('Load the full initial setup data');
+            // the unit tests have replaced the users and the types by dummies, which miss e.g. most of the verbs
+            $t->set_users();
+            $msg->usr = $t->usr_system;
+            $sys->load_type_lists($db_con, $msg);
+            // the errors of the tests are already in the summary above
+            $sys->errors = 0;
+            $sys->error_texts = [];
             // as the owner of the system data, because the import of another user changes it only for this user
             $result = $t->import_base_data($t->usr_system);
             // the requesting user of the test data import like in test_re_pin.php, because a save refuses a change
@@ -169,6 +176,8 @@ if ($db_con->is_open()) {
             // the 0.0.2 sample as the data of its public users also on a tested pod without a reset in test.php,
             // until the real 0.0.2 users and their data are imported in prod (docs/llm/pending.md)
             new import_write_tests()->run_v002_sample($t);
+            // install.sh counts the files that cannot be imported by this line
+            $t->dsp_internal_errors();
 
         } else {
             echo 'Only admin users are allowed to start the system testing. Login as an admin for system testing.' . "\n";

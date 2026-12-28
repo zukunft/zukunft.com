@@ -44,48 +44,43 @@ More in the detailed [object description](docs/code_objects.md) and [functions](
 To install this version 0.0.3 on a [debian](https://wiki.debian.org/) 13 system (needed for PHP 8.4) do as root
 e.g. in /home/your_user/:
 
-1. Clone the repository with the branch of the environment: `develop` for dev, `release` for test, `master` for prod:
-   ```bash
-   git clone -b develop https://github.com/zukunft/zukunft.com.git
-   ```
+Download only `install.sh` from the branch of the environment (`develop` for dev, `release` for test, `master` for prod),
+read it and start it:
+```bash
+wget https://raw.githubusercontent.com/zukunft/zukunft.com/develop/script/install.sh
+sudo bash install.sh
+```
+It asks for the settings and downloads the program. An empty answer selects the default, which is in brackets:
+- how to install: `[direct]`, `docker` or `ansible`
+- database: `[postgres]` or, only with `ansible`, `MySQL`
+- environment: `[dev]`, `test` or `prod`, which also sets the branch
+- each other setting that the pod needs e.g. `THIS_URL`; an empty answer creates a password
 
-2. Create the `.env` with the passwords:
-   ```bash
-   bash zukunft.com/script/set_env.sh
-   ```
-   It starts from `.env.example`, asks for each placeholder e.g. `THIS_URL`, creates a password or the pod secret for
-   an empty answer and writes the `.env` only readable for root. Set the environment and its branch in the `.env`
-   e.g. with `nano zukunft.com/.env` (samples below).
+If a pod is installed already, `install.sh` asks whether to `[upgrade]` or to `reinstall` it. The reinstall removes the pod
+with its database and asks all questions again. The default answers are the values of the existing `.env` (samples below),
+e.g. of `/var/www/.env`.
 
-3. Install the pod, either with the steps of `install.sh`:
-   ```bash
-   sudo ./zukunft.com/script/install.sh
-   ```
-   or with the [ansible role](deploy/ansible/README.md), which uses the playbook `test.yml` for `ENV=test` and
-   `prod.yml` for `ENV=prod`, on this server:
-   ```bash
-   sudo ./zukunft.com/script/install.sh ansible
-   ```
-   or from this computer by ssh on another server:
-   ```bash
-   sudo ./zukunft.com/script/install.sh ansible --host=pod.example.org
-   ```
+With the [ansible role](deploy/ansible/README.md) from this computer by ssh on another server:
+```bash
+sudo bash install.sh ansible --host=pod.example.org
+```
 
-The install ends with e.g. "zukunft.com installation finished with 0 error(s)". On a dev pod the start page is at
+At the end the install repeats the settings with the created passwords in clear text. Save them, because the `.env` has
+only the hash of the server admin password and none of the other login passwords.
+The last line is e.g. "zukunft.com installation finished successfully". On a dev pod the start page is at
 [localhost/http/view.php](http://localhost/http/view.php). More in [install](docs/install.md), also for docker.
+
+To remove the pod, but not its database and its `.env` (more in [uninstall](docs/install.md#uninstall)):
+```bash
+sudo /var/www/html/script/uninstall.sh
+```
 
 ### Upgrade from 0.0.2
 
-Only once, for the release 0.0.3: the last step of `install.sh` that changes the pod imports the users and their data
-of zukunft.com 0.0.2 from `/var/lib/zukunft/import_v0.0.2/`, the users json before the data json of each user. Before
-step 3, copy the files of `php bin/convert_v0.0.2.php --out=...` e.g. `zukunft_v0.0.2_users.json` and
-`zukunft_v0.0.2_data_justus.json` there:
-```bash
-install -d -m 0750 -o root -g www-data /var/lib/zukunft/import_v0.0.2
-install -m 0640 -o root -g www-data zukunft_v0.0.2_*.json /var/lib/zukunft/import_v0.0.2/
-```
-The folder is outside the docroot, because the users json holds personal data, so delete the files after the install.
-The install in docker has no such step. Each later release upgrades the database by a script instead.
+Only once, for the first prod installation of the release 0.0.3: **before the installation is started in `~/`,
+store the production user and data files of zukunft.com 0.0.2 in `~/zukunft_0_0_2_data/`**.
+
+After a successful install, delete the `zukunft_0_0_2_data` folder and the files from the server.
 
 ### Samples of the .env
 
@@ -124,7 +119,7 @@ SERVER_ADMIN_IP=203.0.113.10
 SERVER_ADMIN_MAIL=admin@example.org
 ```
 
-The passwords e.g. `PGSQL_PASSWORD`, `POD_SECRET` and `ADMIN_PW` come from `set_env.sh`. The login passwords are used only for
+The passwords e.g. `PGSQL_PASSWORD`, `POD_SECRET` and `ADMIN_PW` come from `install.sh`. The login passwords are used only for
 the setup, so the install removes them from the deployed `.env`; the database admin password stays for a later
 setup of the database.
 `SERVER_ADMIN_IP` is the fixed ip of the admin who may open the server admin page.

@@ -4,6 +4,8 @@
 # must be in current project directory
 # e.g. /home/user/PhpProjects/zukunft.com
 # prepare once with: chmod u+x update_external.sh
+GREEN='\033[0;32m'
+NC='\033[0m'
 CURRENT_DIR=$(pwd)
 
 if [[ "$CURRENT_DIR" == */zukunft.com ]]; then
@@ -20,14 +22,14 @@ if [[ "$CURRENT_DIR" == */zukunft.com ]]; then
 
     echo -e "\n${GREEN}Updating bootstrap ...${NC}"
     cd bootstrap || exit
-    git pull
+    git pull || { echo "ERROR: bootstrap git pull failed" >&2; exit 1; }
 
     # go back to external_lib
     cd "$LIB_LINK_DIR" || exit
 
     echo -e "\n${GREEN}Updating fontawesome ...${NC}"
     cd fontawesome || exit
-    git pull
+    git pull || { echo "ERROR: fontawesome git pull failed" >&2; exit 1; }
 
     # copy the relevant parts of the bootstrap
     rsync -av --delete "$LIB_LINK_DIR/bootstrap/dist/css" "$ZUKUNFT_LIB_DIR/bootstrap/"

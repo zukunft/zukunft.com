@@ -595,7 +595,11 @@
       "to": "Aargau"
     },
     {
-      "name": "Zurich (canton)",
+      "from": "Zurich",
+      "verb": "is a",
+      "to": "canton"
+    },
+    {
       "from": "Zurich",
       "verb": "is part of",
       "to": "Switzerland"

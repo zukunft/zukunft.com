@@ -110,6 +110,11 @@ class language_ui_tests
     // the label of the NPP vote page in English and in German (use_cases/npp_ch_vote.json)
     const string NPP_LABEL = 'New nuclear power plants in Switzerland: the vote of 28 February 2027';
     const string NPP_LABEL_DE = 'Neue Kernkraftwerke in der Schweiz: die Abstimmung vom 28. Februar 2027';
+    // the same for the simple page of the vote
+    const string NPP_CH_VOTE_SIMPLE_DE_FILE = test_paths::HTML . test_paths::USE_CASES
+        . test_files::NPP_CH_VOTE_SIMPLE_NO_JS . '_' . languages::TRANSLATE;
+    const string NPP_SIMPLE_LABEL = 'New nuclear power plants in Switzerland?';
+    const string NPP_SIMPLE_LABEL_DE = 'Neue Kernkraftwerke in der Schweiz?';
     // an exception for the slow NPP page until task 6 of docs/llm/pending.md (the NPP page within the 30 s of php) is done
     const float NPP_POD_TIMEOUT = 120;
 
@@ -468,17 +473,42 @@ class language_ui_tests
     }
 
     /**
-     * the Swiss NPP vote page in German without javascript fetched from the pod, which writes a warning for each
-     * name of the page without German translation (translation::log_missing), so the page is fully translated if
-     * it has written none; after run_page_language_pod, which has closed the warnings of the start page, because
-     * an open warning of the same name would hide the new one
+     * the full and the simple page of the Swiss NPP vote in German
      *
      * @param test_cleanup $t the test environment
      */
     function run_npp_ch_vote_pod(test_cleanup $t): void
     {
+        $this->assert_npp_page_pod($t, 'NPP vote page', views::CALCULATOR_ID,
+            self::NPP_CH_VOTE_DE_FILE, self::NPP_LABEL_DE, self::NPP_LABEL);
+        $this->assert_npp_page_pod($t, 'simple NPP vote page', views::SIMPLE_CALCULATOR_ID,
+            self::NPP_CH_VOTE_SIMPLE_DE_FILE, self::NPP_SIMPLE_LABEL_DE, self::NPP_SIMPLE_LABEL);
+    }
+
+    /**
+     * a page of the Swiss NPP vote in German without javascript fetched from the pod, which writes a warning for each
+     * name of the page without German translation (translation::log_missing), so the page is fully translated if
+     * it has written none; after run_page_language_pod, which has closed the warnings of the start page, because
+     * an open warning of the same name would hide the new one
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $name the name of the page in the test names
+     * @param int $msk_id the id of the view of the page
+     * @param string $file the snapshot of the page
+     * @param string $label_de the title of the page in German
+     * @param string $label the title of the page in English, which the page must not show
+     */
+    private function assert_npp_page_pod(
+        test_cleanup $t,
+        string       $name,
+        int          $msk_id,
+        string       $file,
+        string       $label_de,
+        string       $label
+    ): void
+    {
         // start the test section (ts)
-        $ts = 'unit ui NPP vote page in German ';
+        $ts = 'unit ui ' . $name . ' in German ';
         $t->header($ts);
         $msg_adm = new user_message($t->usr_admin); // the admin who reads and closes the warnings
         $log_id_before = $t->newest_open_log_id($msg_adm);
@@ -486,7 +516,7 @@ class language_ui_tests
         $phr = new phrase($t->usr1);
         $phr->load_by_name(triple_names::NEW_NPP_VOTE, new user_message($t->usr1));
         // without javascript like the English snapshot of system_views_read_tests::run_npp_ch_vote
-        $url = api::URL_DEV . views::CALCULATOR_ID
+        $url = api::URL_DEV . $msk_id
             . url_var::ADD . url_var::ID . url_var::EQ . $phr->id()
             . url_var::ADD . url_var::JAVASCRIPT . url_var::EQ . url_var::FALSE
             . url_var::ADD . url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
@@ -497,29 +527,29 @@ class language_ui_tests
             . url_var::ADD . url_var::NO_CACHE . url_var::EQ . url_var::NO_CACHE_ON;
         $t->step('pod cache warm-up from ' . $cac_url);
         $t->pod_page($cac_url);
-        $t->step('NPP vote page in German fetch from ' . $url);
+        $t->step($name . ' in German fetch from ' . $url);
         $page = $t->link_to_pod($t->pod_page($url), THIS_URL);
         // the token of the form, the time and the guest of the phrase data differ with each call of the pod
         $page = new library()->fix_volatile_in_html($page, test_const::DUMMY_SESSION_TOKEN);
         $page = $t->fix_volatile_phrase_data_time($page);
         $page = $t->fix_volatile_phrase_data_user($page);
-        $test_name = 'the NPP vote page in German is complete';
+        $test_name = 'the ' . $name . ' in German is complete';
         $is_complete = $t->assert_page_complete($test_name, $page, self::NPP_POD_TIMEOUT);
         // the checks of a cut page would only repeat its error or pass because of the cut (docs/llm/dependent-errors.md)
         if ($is_complete) {
-            $test_name = 'the NPP vote page in German matches the snapshot';
-            $t->assert_html_page($test_name, $page, self::NPP_CH_VOTE_DE_FILE, test_base::TIMEOUT_LIMIT_IMPORT);
+            $test_name = 'the ' . $name . ' in German matches the snapshot';
+            $t->assert_html_page($test_name, $page, $file, test_base::TIMEOUT_LIMIT_IMPORT);
             $test_name = '... and shows the label in German';
-            $t->assert_text_contains($test_name, $page, self::NPP_LABEL_DE);
+            $t->assert_text_contains($test_name, $page, $label_de);
             // negative: the English label is replaced, also in the json data of the page
             $test_name = '... but not the label in English';
-            $t->assert_text_not_contains($test_name, $page, self::NPP_LABEL);
+            $t->assert_text_not_contains($test_name, $page, $label);
             $test_name = '... and every name of the page has a German translation';
             $missing = $t->open_missing_since($log_id_before, $msg_adm);
             $log_texts = implode(', ', array_column($missing, 'log_text'));
             $t->assert($test_name, count($missing), 0, $t::TIMEOUT_LIMIT_DB, $log_texts);
         } else {
-            $t->step('the snapshot, the labels and the translations of the cut NPP vote page in German are not checked');
+            $t->step('the snapshot, labels and translations of the cut ' . $name . ' in German are not checked');
         }
         // the read tests of the next run would find the open warnings as leftovers (sys_log_read_tests)
         $t->close_missing_since($log_id_before, $msg_adm);

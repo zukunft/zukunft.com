@@ -153,6 +153,17 @@ class sys_log_tests
     CONST string TV_TRACE_CALLER = '#2 /var/www/html/src/main/php/cfg/word/word.php(55): log_warning_msg()' . "\n" . '#3 {main}';
     CONST string TV_TRACE = '#0 ' . self::TV_TRACE_LOG_FILE . '(270): log_msg()' . "\n"
         . '#1 ' . self::TV_TRACE_LOG_FILE . '(480): log_warning()' . "\n" . self::TV_TRACE_CALLER;
+    // a script file with the exception handler of the test scripts, that throws if it is called with a parameter;
+    // a file, because php ends the code of "php -r" with another exit code
+    CONST string TV_SCRIPT_PREFIX = 'zukunft_test_exit_code_';
+    CONST string TV_SCRIPT = <<<'PHP'
+        <?php
+        include_once 'test_const.php';
+        set_exception_handler('log_php_exception_timestamped');
+        if (isset($argv[1])) {
+            throw new Exception($argv[1]);
+        }
+        PHP;
 
     function run(test_cleanup $t): void
     {
@@ -198,6 +209,21 @@ class sys_log_tests
         $t->assert_true($test_name, system_object::echo_errors_default(ENV_DEV));
         $test_name = '... and if no environment is set';
         $t->assert_true($test_name, system_object::echo_errors_default(''));
+
+        $t->subheader($ts . 'exit code of a test script');
+
+        // install.sh counts a crashed test script by its exit code
+        $script_file = tempnam(sys_get_temp_dir(), self::TV_SCRIPT_PREFIX);
+        file_put_contents($script_file, self::TV_SCRIPT);
+        [$crash_code, $crash_text] = $this->run_script($script_file, self::TV_LOG_TEXT);
+        [$fine_code] = $this->run_script($script_file);
+        unlink($script_file);
+        $test_name = 'a script with an uncaught exception ends with an error';
+        $t->assert($test_name, $crash_code, text_log::EXIT_UNCAUGHT);
+        $test_name = '... after it has written the message';
+        $t->assert_text_contains($test_name, $crash_text, self::TV_LOG_TEXT);
+        $test_name = '... but a script without exception ends without an error';
+        $t->assert($test_name, $fine_code, 0);
 
         $t->subheader($ts . 'debug step time');
 
@@ -1046,6 +1072,20 @@ class sys_log_tests
         $upd = new DateTime(self::TV_TIME_ASSIGNED)->format(DateTimeInterface::ATOM);
         $t->assert_text_not_contains($test_name, $dsp, $upd);
 
+    }
+
+    /**
+     * @param string $file the path of a php script e.g. with the code TV_SCRIPT
+     * @param string ...$parameters the parameters of the script
+     * @return array the exit code of the script and its output
+     */
+    private function run_script(string $file, string ...$parameters): array
+    {
+        $spec = [1 => ['pipe', 'w'], 2 => ['redirect', 1]];
+        $process = proc_open([PHP_BINARY, $file, ...$parameters], $spec, $pipes, test_paths::SCRIPTS);
+        $output = (string)stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        return [proc_close($process), $output];
     }
 
     /**

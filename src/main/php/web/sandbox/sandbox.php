@@ -280,7 +280,8 @@ class sandbox extends db_object
      * first the views directly linked to the object (its own default view and the views assigned to
      * it), second the related views e.g. of the parents of a word and third the default views of its
      * type e.g. the default, detail, range and detail with range view of a triple; a view is offered
-     * only once in its first group, which is expected and no problem e.g. the own view is also related
+     * only once in its first group, which is expected and no problem e.g. the own view is also related;
+     * an object with the simple calculator as its view gets also the full one, so that a user can switch to it
      *
      * @param type_lists $typ_lst the frontend cache with the system views
      * @param user_message $msg to report a view that cannot be added
@@ -292,7 +293,11 @@ class sandbox extends db_object
         $this->add_view_once_ui($msk_lst, $this->own_view_ui(), $msg);
         $this->add_views_by_name_ui($msk_lst, $this->view_assigned_lst, $msg);
         $this->add_views_by_name_ui($msk_lst, $this->view_lst, $msg);
-        foreach ($this->type_view_code_ids_ui() as $msk_code_id) {
+        $code_ids = $this->type_view_code_ids_ui();
+        if (url_var::view_code_id($this->view_id) === views::SIMPLE_CALCULATOR) {
+            array_unshift($code_ids, views::CALCULATOR);
+        }
+        foreach ($code_ids as $msk_code_id) {
             $msk = $typ_lst->get_view($msk_code_id);
             // get_view returns an empty view if this pod does not have the view
             if ($msk != null and $msk->id() != 0) {

@@ -76,7 +76,7 @@ seen in the editor, which shows the page phrase after the import.
 | part | rule | checked by |
 |---|---|---|
 | names | a word and a triple never share a name, and no two triples share their name or their `from` · `verb` · `to` | editor |
-| page phrase | the first entry of `selection` is a word or a triple of the file, e.g. `global climate change cost 2026` = `climate change cost` · `kind of` · `example` with `"view": "Calculator"`, so that its link opens the calculator | editor after the import |
+| page phrase | the first entry of `selection` is a word or a triple of the file, e.g. `global climate change cost 2026` = `climate change cost` · `kind of` · `example` with `"view": "Calculator"`, so that its link opens the calculator, or `"view": "Simple calculator"` if it has the items of a simple page | editor after the import |
 | lists | a phrase of the file, usually the base phrase, has at least one list, e.g. `climate change cost` · `has a` · `calculator row group`; without a list the page is empty | editor after the import |
 | complete file | every phrase that a triple, a value or a formula uses is a word or a triple of the file; a keyword e.g. `calculator input` is repeated with the `from`, `verb` and `to` of `calculator_keywords.json`, but without its `code_id` | pod |
 | values | the words of a value are exactly the phrases that select it, e.g. the page phrase and the phrase of the field; a share is the ratio, so 18 % is `"0.18"` | pod |
@@ -240,6 +240,7 @@ A repeated input:
 | difference column | `house heating column difference` · `has a` · `calculator difference` | the result column shows the first column minus the second column of its row; the cell stays empty if one of them has no number |
 | cell | `house heating row annual heat demand` · `has a` · `calculator cell` | a list: an item with a `with` triple to a column phrase shows the number of the page phrase and the item phrase in this column of the row, e.g. the cost of the alternative in the column without the plant; the first column shows the number of the row phrase also without the column phrase if no number has both; a cell of an item shows the plus sign only if the item has `calculator signed`, not by the flag of its column, and the label of the item behind the number e.g. "+1.4 x vs. fair" |
 | sensitivity | `house heating` · `has a` · `calculator sensitivity` | a collapsed table that the browser calculates per cell while it is open: its first `has a` item names the input of the rows, the second the input of the columns; their `has a` items are the levels with a label, and the value of the table phrase and the level replaces the input; the items of its `calculator cell` list are the numbers of a cell, the first without decimals and the others as a change in brackets, a share in whole percent e.g. "59 (-18 %)", and the verdict colours the cell; without javascript the page of the server fills the cells |
+| simple | `new NPP input WACC` · `has a` · `calculator simple` | the item or the list is also part of the page of the view "Simple calculator": the description of the triple is the short label, and its own `calculator hint` triple is the short text e.g. the source of a preset |
 
 Two proposed rules for the detail tables need no keyword:
 

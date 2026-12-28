@@ -187,32 +187,47 @@ class controller
         }
 
         $result = ''; // reset the json message string
-        // the texts of a page in another language than the default are the translation of the user, and the
-        // standard row is saved in the default language (docs/llm/dev-log/2026-12-09_language_L4b.md)
-        $upd = new update_put();
-        $trl_lst = new translation_list();
-        $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);
-        $sav_msg = $upd->in_default_language($msg); // the problems of the save, merged into $msg below
-        $dbo->api_mapper($api_json, $sav_msg);
-        $upd->expression_in_language($dbo, $msg);
-        $dbo->id = $id;
-        // set after the mapper, which starts from an object without translation
-        if ($dbo instanceof sandbox and !$trl_lst->is_empty()) {
-            $dbo->trl_lst = $trl_lst;
-        }
-
-        // update the db object e.g. word
-        $dbo->save($sav_msg);
-        $msg->merge($sav_msg);
-
-        // if update was fine ...
-        if ($msg->is_ok()) {
-            // the answer with the texts in the language of the request, which the save has written as the translation
-            if (!$trl_lst->is_empty()) {
-                $dbo->load_by_id($dbo->id(), $msg);
+        $readable = true;
+        if ($id > 0 and $dbo instanceof sandbox) {
+            $class = $dbo::class;
+            $db_obj = new $class($msg->usr);
+            $readable = ($db_obj->load_by_id($id, $msg) != 0 and $db_obj->is_readable_by($msg->usr));
+            if (!$readable and $msg->is_ok()) {
+                $lib = new library();
+                $msg->add(msg_id::OBJECT_NOT_FOUND, [
+                    msg_id::VAR_CLASS_NAME => $lib->class_to_name($class),
+                    msg_id::VAR_ID => (string)$id
+                ]);
             }
-            // TODO Prio 1 return only the id of the added word?
-            $result = $dbo->api_json([api_types::HEADER], $msg);
+        }
+        if ($readable and $msg->is_ok()) {
+            // the texts of a page in another language than the default are the translation of the user, and the
+            // standard row is saved in the default language (docs/llm/dev-log/2026-12-09_language_L4b.md)
+            $upd = new update_put();
+            $trl_lst = new translation_list();
+            $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);
+            $sav_msg = $upd->in_default_language($msg); // the problems of the save, merged into $msg below
+            $dbo->api_mapper($api_json, $sav_msg);
+            $upd->expression_in_language($dbo, $msg);
+            $dbo->id = $id;
+            // set after the mapper, which starts from an object without translation
+            if ($dbo instanceof sandbox and !$trl_lst->is_empty()) {
+                $dbo->trl_lst = $trl_lst;
+            }
+
+            // update the db object e.g. word
+            $dbo->save($sav_msg);
+            $msg->merge($sav_msg);
+
+            // if update was fine ...
+            if ($msg->is_ok()) {
+                // the answer with the texts in the language of the request, which the save has written as the translation
+                if (!$trl_lst->is_empty()) {
+                    $dbo->load_by_id($dbo->id(), $msg);
+                }
+                // TODO Prio 1 return only the id of the added word?
+                $result = $dbo->api_json([api_types::HEADER], $msg);
+            }
         }
         // return either the api json with the id of the created word
         // or the message why the adding of the word has failed
@@ -242,17 +257,21 @@ class controller
         }
 
         $result = ''; // reset the json message string
+        $lib = new library();
         if ($id > 0) {
             $dbo->load_by_id($id, $msg);
+            $readable = ($dbo->id() > 0 and (!($dbo instanceof sandbox) or $dbo->is_readable_by($msg->usr)));
+            if ($readable) {
+                // delete or exclude the word
+                $dbo->del($msg);
 
-            // delete or exclude the word
-            $dbo->del($msg);
-
-            if ($msg->is_ok()) {
-                $result = $dbo->api_json([api_types::HEADER], $msg);
+                if ($msg->is_ok()) {
+                    $result = $dbo->api_json([api_types::HEADER], $msg);
+                }
+            } elseif ($msg->is_ok()) {
+                $msg->add_message_text($lib->class_to_name($dbo::class) . ' id is missing');
             }
         } else {
-            $lib = new library();
             $msg->add_message_text($lib->class_to_name($dbo::class) . ' id is missing');
         }
 

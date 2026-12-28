@@ -105,13 +105,22 @@ systemd `certbot.timer` of the Debian package.
 
 ## install by script/install.sh
 
-`script/install.sh ansible`, started as root in the parent folder of the clone, installs ansible and the collections,
-asks with `script/set_env.sh` for the placeholders of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
+`script/install.sh ansible`, started as root, clones the program to the folder `zukunft.com` beside it if this folder does
+not exist (without a host the folder of an earlier install is moved to e.g. `zukunft.com.2026-12-31_235959`), installs ansible and the collections, asks for the settings of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
 `install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
 `ENV=prod`) as a first install, which recreates an existing database only with `ENV=dev` and else stops if the database
 has tables, with the tests and the full load except on prod.
 Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
-The passwords are only in `install_vault.yml` (mode 0600), never in the inventory.
+The passwords are only in `zukunft.com/.env` and `install_vault.yml` (mode 0600), never in the inventory. After an install
+without error both keep no login password, only the hash of the server admin password.
+
+## uninstall
+
+The role writes the same lists as `script/install.sh`, so `script/uninstall.sh`, started on the server of the pod, removes
+its packages and files ([uninstall](../../docs/install.md#uninstall)). It keeps the certificate of certbot and the `ServerName`
+and the redirect in `/etc/apache2/sites-available/000-default.conf`. On the computer that has run
+`script/install.sh ansible` for another server it removes only the packages that this install has added there e.g. ansible
+and its `install.log`.
 
 ## first install
 
@@ -120,26 +129,35 @@ ansible-playbook -i inventory.ini test.yml --ask-vault-pass -e zukunft_initial_i
 ```
 
 With `zukunft_initial_install` the role writes the `.env` one level above the docroot
-(`/var/www/.env`), creates the tables and the initial users with `test/reset_db.php` and blanks
-the one-time login passwords in the `.env` again. It stops if the database already has tables,
-because a recreate removes all its data; with `zukunft_env: dev` add `-e zukunft_reset_existing_db=true` to recreate
+(`/var/www/.env`, a replaced one is kept beside it as a copy that only root can read), creates the tables and
+the initial users with `test/reset_db.php` and blanks the one-time login passwords in the `.env` again.
+It stops if the database already has tables, because a recreate removes all its data; with
+`zukunft_env: dev` add `-e zukunft_reset_existing_db=true` to recreate
 a database on purpose (the role refuses it for prod and test), which then drops all tables (postgres)
 or the database (mariadb) before `reset_db.php` lets the db check set it up again. As the last step
 that changes the pod it writes the start pages e.g. `index_de.html` and the short urls
 e.g. `/pv` of the pinned views with the ids of the new database (`script/server_admin.sh
 update-pinned-pages`); a program update via the server admin page writes them again. `script/install.sh` does the same steps on the server itself.
 
-Every run, also on prod and without `zukunft_initial_install`, ends with `test/test_installation.php`, which checks
-the installed pod without a change of its database: the pinned ids and the rows with a code id, the unit tests and
-the database read tests that need no test row, and then with `bin/pod_check.php` of `zukunft_this_url`, which calls
-the pages of the pod by http GET without a form and names each wrong page: the views by their code id and by their
-id, the start pages and the short urls of the pinned views. `--tags zukunft_check` runs only these checks e.g. after
-a program update via the server admin page.
+Before these pages it imports the users and the data of 0.0.2 from the folder `zukunft_v002_dir` of the computer that runs
+ansible, by default `~/zukunft_0_0_2_data` ([upgrade from 0.0.2](../../docs/install.md#upgrade-from-002)). An error of this
+import is counted and does not stop the install; add `--tags zukunft_import_v002` to the command above to repeat only the
+import.
+
+With `zukunft_initial_install`, also on prod, `test/test_installation.php` checks the installed pod without a change of
+its database: the pinned ids and the rows with a code id, the unit tests and the database read tests that need no test
+row. It runs before the full load, the import of 0.0.2 and the start of the job scheduler and not in a later run,
+because it expects the rows of the setup. Every run ends
+with `bin/pod_check.php` of `zukunft_this_url`, which calls the pages of the pod by http GET without a form and names
+each wrong page: the views by their code id and by their id, the start pages and the short urls of the pinned views.
+With `zukunft_manage_jobs` the last step is `bin/job_check.php`, which creates a job and waits up to five minutes until
+the timer has executed it. `--tags zukunft_check` runs only the checks of the pages and of the job e.g. after a program
+update via the server admin page.
 
 The run ends with the result of the install: "zukunft.com installation finished successfully", "finished with x
 error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php`,
-`test_full_load.php`, `test_installation.php` and `pod_check.php`, or, if a task fails, "stopped with x error(s)" with
-the name of the failed task, e.g. the check of the installed pod if the admin is missing.
+`test_full_load.php`, `test_installation.php`, `pod_check.php` and `job_check.php`, or, if a task fails, "stopped with x
+error(s)" with the name of the failed task, e.g. the check of the installed pod if the admin is missing.
 
 ## later runs
 
@@ -149,7 +167,7 @@ ansible-playbook -i inventory.ini prod.yml --ask-vault-pass
 
 A run without `zukunft_initial_install` keeps the `.env` and the database and only brings the
 packages, the apache rules, the server admin rules and the job scheduler up to date and checks the pod with
-`test/test_installation.php` and `bin/pod_check.php`. The program
+`bin/pod_check.php` and `bin/job_check.php`. The program
 itself is updated via the server admin page (`script/update.sh`), which also upgrades the database.
 
 ## tests

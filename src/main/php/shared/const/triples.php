@@ -732,6 +732,10 @@ class triples
     // a selector option that walks the "is alternative follower of" order e.g. the bank report order of the holdings
     const string CALCULATOR_ALTERNATIVE_ORDER = 'calculator alternative order';
     const string CALCULATOR_ALTERNATIVE_ORDER_CODE_ID = 'system_calculator_alternative_order';
+    // an item that is also shown on the simple page (views::SIMPLE_CALCULATOR): the description of the triple is its
+    // short label and the calculator hint of the triple its short text
+    const string CALCULATOR_SIMPLE = 'calculator simple';
+    const string CALCULATOR_SIMPLE_CODE_ID = 'system_calculator_simple';
     // the buttons of a calculator list or table by their code id
     const array CALCULATOR_BUTTONS = [
         self::CALCULATOR_FILE_IMPORT => self::CALCULATOR_FILE_IMPORT_CODE_ID,
@@ -846,6 +850,7 @@ class triples
         // not proposed, because the calculator editor cannot change it yet (docs/llm/pending.md)
         self::CALCULATOR_SOURCES => self::CALCULATOR_SOURCES_CODE_ID,
         self::CALCULATOR_ALTERNATIVE_ORDER => self::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID,
+        self::CALCULATOR_SIMPLE => self::CALCULATOR_SIMPLE_CODE_ID,
         self::CALCULATOR_DECIMALS => self::CALCULATOR_DECIMALS_CODE_ID,
         self::CALCULATOR_RESULT_WIDTH => self::CALCULATOR_RESULT_WIDTH_CODE_ID,
         // not proposed, because no renderer reads it yet (docs/llm/pending.md)

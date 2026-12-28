@@ -167,6 +167,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\all_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\all_workflow_tests;
 use Zukunft\ZukunftCom\test\php\unit_write\a_selected_test;
 use Zukunft\ZukunftCom\test\php\unit_write\all_unit_write_tests;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
@@ -295,6 +296,11 @@ class all_tests extends all_unit_write_tests
                 // their duration is not charged to the first snapshot check as a false timeout
                 $this->reset_section_timer();
                 new coding_rule_tests()->run_html_snapshots($this);
+            }
+
+            // only for the database that this run may recreate, so never on a test or prod pod
+            if ($this->db_reset_allowed() and !$this->only_unit_tests()) {
+                new import_write_tests()->run_v002_user_hash($this);
             }
         }
 

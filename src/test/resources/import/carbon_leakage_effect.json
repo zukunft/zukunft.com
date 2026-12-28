@@ -301,8 +301,8 @@
     },
     {
       "name": "negative net effect condition",
-      "expression": "( \"m\" - \"m0\" ) * ( \"eB\" - \"eA\" ) > ( 1 - \"m0\" ) * ( \"e0\" - \"eA\" )",
-      "description": "the net effect is negative if and only if the shift term exceeds the absolute abatement term; abatement therefore does not need to be zero, only smaller than the shift",
+      "expression": "\"shift-exceeds-abatement\" = if( max( round( ( ( \"m\" - \"m0\" ) * ( \"eB\" - \"eA\" ) - ( 1 - \"m0\" ) * ( \"e0\" - \"eA\" ) ) * 1000 ) ; 0 ) = 0 ; 0 ; 1 )",
+      "description": "1 if the net effect is negative, else 0: it is negative if and only if the shift term exceeds the absolute abatement term, compared with three decimals; abatement therefore does not need to be zero, only smaller than the shift",
       "assigned": [
         "example"
       ]
@@ -426,6 +426,20 @@
     {"words": ["steel-like moderate intensity ratio", "leakage rate", "assumed"],"number": 1.125},
     {"words": ["steel-like moderate intensity ratio", "net effect", "direction", "assumed"],"number": -1},
     {"words": ["assumption count", "assumed"], "number": 4, "description": "the conditions this model takes as given, one triple each above"}
+  ],
+  "calc-validation": [
+    {
+      "context": ["tipping point with partial abatement", "m", "m0", "e0", "eA", "eB", "share", "kgCO2eq/kg", "assumed"],
+      "formula": "negative net effect condition",
+      "words": ["tipping point with partial abatement", "shift-exceeds-abatement", "assumed"],
+      "number": "0"
+    },
+    {
+      "context": ["shift dominates despite abatement", "m", "m0", "e0", "eA", "eB", "share", "kgCO2eq/kg", "assumed"],
+      "formula": "negative net effect condition",
+      "words": ["shift dominates despite abatement", "shift-exceeds-abatement", "assumed"],
+      "number": "1"
+    }
   ],
   "sources": [
     {

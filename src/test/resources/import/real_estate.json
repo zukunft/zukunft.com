@@ -39,7 +39,7 @@
     {
       "name": "square metre",
       "from": "metre",
-      "verb": "kind of",
+      "verb": "can be",
       "to": "square",
       "refs": [
         {

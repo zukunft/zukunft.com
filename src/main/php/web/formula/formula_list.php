@@ -184,8 +184,9 @@ class formula_list extends ListBase
 
     /**
      * sort this formula list in place so that the formula with the highest impact is first
-     * formulas with the same (or no) impact are sorted by name so that the order is always
-     * deterministic and the html does not change between runs e.g. for the snapshot tests
+     * formulas with the same (or no) impact are sorted by id, so that a formula of the base data is shown before
+     * a similar formula that a user has added later, and by name if not yet saved, so that the order is always
+     * deterministic
      * @return void
      */
     function sort_by_impact(): void
@@ -193,6 +194,7 @@ class formula_list extends ListBase
         $lst = $this->lst();
         usort($lst, function (formula $a, formula $b) {
             return $b->impact() <=> $a->impact()
+                ?: $a->id() <=> $b->id()
                 ?: strcmp($a->name() ?? '', $b->name() ?? '');
         });
         $this->set_lst($lst);
