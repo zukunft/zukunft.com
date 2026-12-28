@@ -3403,7 +3403,7 @@ class sql_db
         string $sql_call_name = '',
         int    $log_level = sys_log_levels::ERROR_ID,
         string $debug_txt = ''
-    ): \PgSql\Result|mysqli_result|null
+    ): \PgSql\Result|mysqli_result|bool|null
     {
         global $debug;
 
@@ -5691,7 +5691,7 @@ class sql_db
             } elseif ($forced_format == sql_db::FLD_FORMAT_TEXT or !is_numeric($result)) {
 
                 // escape the text value for MySQL
-                if (!isset($this->mysql)) {
+                if (!($this->mysql instanceof mysqli)) {
                     $result = $this->sql_escape($result);
                 } else {
                     $result = mysqli_real_escape_string($this->mysql, (string)$result);
