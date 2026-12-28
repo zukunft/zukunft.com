@@ -127,6 +127,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         warnings: 'warnings', warning: 'warn', actions: 'input-actions', reportFrame: 'report-frame',
         copy: 'copy', copyActions: 'copy-actions', fullWidth: 'w-100', rateBox: 'fx',
         button: 'btn btn-outline-primary', chart: 'chart', legend: 'legend', statusOk: 'pill ok', statusFail: 'pill fail',
+        // the active preset and the sliders of the simple page
+        active: 'active', sliders: 'inputs sliders', center: 'text-center',
         // the colours of the flagged columns, the first for a single column, the others cycling for the instances (styles::CALC_COLUMN_COLOURS)
         colours: ['col-first', 'col-1', 'col-2', 'col-3', 'col-4'],
         // the grey of a quality mark or a note behind a number (styles::STYLE_GREY)
@@ -197,6 +199,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         check_value: 'calculator_check_value', check_expected: 'calculator_check_expected',
         check_calculated: 'calculator_check_calculated', check_status: 'calculator_check_status',
         check_match: 'calculator_check_match', check_differs: 'calculator_check_differs',
+        scenarios: 'calculator_scenarios', own_numbers: 'calculator_own_numbers', instead_of: 'calculator_instead_of',
         measured: 'field_tag_measured', assumed: 'field_tag_assumed', converted: 'quality_mark_converted'
     };
 
@@ -3273,34 +3276,53 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
+    /* the rows of the groups with the number of each column (ui_list::calculation_table_values) */
+    function resultRows(cols, grps) {
+        const rows = [];
+        grps.forEach(function (g) {
+            subItems(g.name, VERB.has).forEach(function (r) {
+                const ctx = [page.name, chosen(r.to), filterOf(r)];
+                const cells = [];
+                cols.forEach(function (c, i) {
+                    cells.push(resultCell(r, ctx, c, i, cells));
+                });
+                rows.push({grp: g, row: r, ctx: ctx, cells: cells});
+            });
+        });
+        return rows;
+    }
+
+    /* per column the formats of its numbers by their unit */
+    function resultFormats(cols, rows, withUnit) {
+        return cols.map(function (c, i) {
+            return columnFormats(rows.map(function (r) {
+                return r.cells[i];
+            }), withUnit, FMT.digits);
+        });
+    }
+
+    /* the decimals of a cell: of the row, else of the cell item, else of the column item
+       (ui_list::calculator_cell_decimals) */
+    function resultDecimals(row, col) {
+        const cell = cellItem(row, col);
+        const decimals = decimalsOf([row.to]);
+        return decimals !== null ? decimals : decimalsOf([cell === undefined ? col.name : cell.name]);
+    }
+
     function resultTable() {
         const cols = columns(items(KW.column));
         const grps = items(KW.rowgroup);
         let result = '';
         if (cols.length > 0 || grps.length > 0) {
             // the numbers first, so that the numbers of one column and unit share their decimals
-            const rows = [];
-            grps.forEach(function (g) {
-                subItems(g.name, VERB.has).forEach(function (r) {
-                    const ctx = [page.name, chosen(r.to), filterOf(r)];
-                    const cells = [];
-                    cols.forEach(function (c, i) {
-                        cells.push(resultCell(r, ctx, c, i, cells));
-                    });
-                    rows.push({grp: g, row: r, ctx: ctx, cells: cells});
-                });
-            });
+            const rows = resultRows(cols, grps);
             // one unit of all numbers is named by the first header instead of each cell
             const unit = tableUnit(rows);
             const withUnit = unit === '';
             const head = block('th', esc(withUnit ? TEXTS[TXT.result] : unit)) + cols.map(function (c) {
                 return block('th', esc(c.text), (STYLE.number + ' ' + c.colour).trim(), c.name);
             }).join('');
-            const formats = cols.map(function (c, i) {
-                return columnFormats(rows.map(function (r) {
-                    return r.cells[i];
-                }), withUnit, FMT.digits);
-            });
+            const formats = resultFormats(cols, rows, withUnit);
             let body = '';
             grps.forEach(function (g) {
                 body += block('tr', '<td colspan="' + (cols.length + 1) + '">' + esc(label(g)) + '</td>', STYLE.section, g.name);
@@ -3311,7 +3333,6 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     // a flagged row shows the plus sign like a flagged column, a flagged group only the style of the sign
                     const plus = hasFlag(r.row, KW.signed);
                     const signed = groupSigned && !plus;
-                    const decimals = decimalsOf([r.row.to]);
                     const unitForm = unitSetting(UNIT_FORMS, r.row, g);
                     const unitLink = unitSetting([KW.unit_link], r.row, g) !== '';
                     const places = rowUnitPlaces(unitSetting(UNIT_PLACES, r.row, g), r.cells, formats, withUnit, hint(r.row), unitForm);
@@ -3321,7 +3342,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                         // calculator_cell_decimals, calculator::own_label)
                         const cell = cellItem(r.row, cols[i]);
                         const cellPlus = cell === undefined ? cols[i].plus : hasFlag(cell, KW.signed);
-                        const cellDecimals = decimals !== null ? decimals : decimalsOf([cell === undefined ? cols[i].name : cell.name]);
+                        const cellDecimals = resultDecimals(r.row, cols[i]);
                         const sub = cell === undefined ? '' : (ownText(cell.name, KW.label) || '');
                         return cellHtml(e, formats[i], signed && !cellPlus, places.cellUnits[i], cellDecimals, plus || cellPlus, sub,
                             '', unitForm, unitLink);
@@ -4174,12 +4195,258 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return block('section', result, STYLE.panel);
     }
 
+    /* ------------------------------------------------------------------ */
+    /* the simple page (settings.simple is the url of the full page)       */
+    /* ------------------------------------------------------------------ */
+
+    /* true if the simple page shows the item or the list (calculator::simple_items) */
+    function isSimple(item) {
+        return item !== null && property(item.name, KW.simple) !== null;
+    }
+
+    /* the short label of an item or a list, '' if it has none (calculator::simple_label) */
+    function simpleLabel(name) {
+        return ownText(name, KW.simple) || '';
+    }
+
+    /* the short text of an item or a list, '' if it has none (calculator::simple_hint) */
+    function simpleHint(name) {
+        const prop = property(name, KW.simple);
+        return prop === null ? '' : ownText(prop.name, KW.hint) || '';
+    }
+
+    /* the title and one argument per side (system_page::simple_calculator_title) */
+    function simpleTitle() {
+        const name = property(page.name, KW.simple) === null ? base : page.name;
+        const lead = simpleHint(name);
+        const heads = simpleLabel((group(KW.argument) || {}).name).split('|');
+        const sides = [VERB.supports, VERB.limits].map(function (verb, pos) {
+            const lis = items(KW.argument).filter(function (item) {
+                return isSimple(item) && (phrases.get(item.to) || {}).verb === verb;
+            }).map(function (item) {
+                const text = block('b', esc(simpleLabel(item.name))) + ' ' + textHtml(simpleHint(item.name));
+                return block('li', text, '', item.name);
+            }).join('');
+            const body = block('h2', esc((heads[pos] || '').trim())) + block('ul', lis, STYLE.argumentList);
+            return lis === '' ? '' : block('section', body, STYLE.panel + ' ' + (pos === 0 ? 'pro' : 'contra'));
+        }).join('');
+        return block('header', block('h4', esc(simpleLabel(name) || pageLabel()))
+            + (lead === '' ? '' : block('p', esc(lead)))
+            + (sides === '' ? '' : block('div', sides, STYLE.arguments)), '', page.name);
+    }
+
+    /* the inputs and the assumptions that are a number field, which a preset can set, by the name of the field with
+       their item and value (ui_list::number_items) */
+    function numberItems() {
+        const result = new Map();
+        items(KW.input).concat(items(KW.assumption)).filter(function (item) {
+            return !hasFlag(item, KW.read_only) && !hasFlag(item, KW.repeat)
+                && [KW.checkbox, KW.selector].indexOf(fieldType(item.to)) < 0;
+        }).forEach(function (item) {
+            const entry = fieldEntry(item.to);
+            if (entry !== null) {
+                result.set(NUMBER_VAR + idOf(item.to), {item: item, entry: entry});
+            }
+        });
+        return result;
+    }
+
+    /* the number fields that the simple page shows, by the name of the field */
+    function simpleSliders() {
+        return new Map(Array.from(simpleFields).filter(function (field) {
+            return isSimple(field[1].item);
+        }));
+    }
+
+    /* false for a field that is shown as a number, because the browser would limit its slider to 0 to 100
+       (ui_list::simple_slider) */
+    function hasLimits(field) {
+        return [KW.limit_down, KW.limit_up].every(function (limit) {
+            return itemProperty(field.item, field.item.to, limit) !== null;
+        });
+    }
+
+    /* the number of a slider with the decimals of its step or, if it has more, its own, and the unit
+       (ui_list::slider_text) */
+    function sliderText(field) {
+        const num = Number(fieldShown(field.entry.number, field.entry));
+        const step = Number(fieldShown(itemProperty(field.item, field.item.to, KW.step), field.entry));
+        const decimals = Math.max(shownDecimals(num, NOISE_DECIMALS), shownDecimals(step, NOISE_DECIMALS));
+        const unit = fieldUnitText(field.entry);
+        return formatNumber(num, decimals) + (unit === '' ? '' : FMT.unit_sep + unit);
+    }
+
+    /* the presets as buttons, the sliders with their number behind the label and the notes (ui_list::simple_inputs) */
+    function simpleInputs() {
+        const active = activePreset();
+        const buttons = items(KW.preset).filter(isSimple).map(function (item) {
+            const isActive = item === active;
+            return '<button type="button" class="' + STYLE.addButton + (isActive ? ' ' + STYLE.active : '')
+                + '" data-preset="' + esc(item.to) + '" aria-pressed="' + isActive + '" '
+                + PART_ATTR + '="' + esc(item.name) + '">' + esc(simpleLabel(item.name)) + '</button>';
+        }).join('');
+        const presets = '<div class="' + STYLE.presets + '" role="group" aria-label="'
+            + esc(TEXTS[TXT.scenarios]) + '">' + buttons + '</div>';
+        let sliders = '';
+        simpleSliders().forEach(function (field, id) {
+            const text = esc(sliderText(field));
+            const name = esc(simpleLabel(field.item.name));
+            let html = '<label>' + name + '</label><div class="' + STYLE.readOnly + '" id="' + id + '">' + text + '</div>';
+            if (hasLimits(field)) {
+                inputEntries.set(id, field.entry);
+                const label = '<label for="' + id + '">' + name
+                    + ' <output class="' + STYLE.num + '" for="' + id + '">' + text + '</output></label>';
+                const slider = '<input type="range" name="' + id + '" id="' + id + '"'
+                    + limitAttrs(field.item, field.item.to, field.entry)
+                    + ' value="' + esc(fieldShown(field.entry.number, field.entry)) + '" aria-valuetext="' + text + '">';
+                html = label + block('div', slider, STYLE.row);
+            }
+            sliders += block('div', html, STYLE.field, field.item.name);
+        });
+        const heading = simpleLabel((group(KW.input) || {}).name) || TEXTS[TXT.inputs];
+        return sliders === '' ? '' : block('aside', block('h2', esc(heading))
+            + (buttons === '' ? '' : presets)
+            + block('div', sliders, STYLE.sliders) + block('div', simpleNotes(active), STYLE.notes), STYLE.panel);
+    }
+
+    /* the first simple preset whose numbers are all the numbers of the page, null if none (ui_list::active_preset) */
+    function activePreset() {
+        return items(KW.preset).filter(isSimple).find(function (item) {
+            const numbers = presetNumbers(item.to);
+            return numbers.length > 0 && numbers.every(function (n) {
+                return checkSame(Number(n.entry.number), Number(n.preset.number));
+            });
+        }) || null;
+    }
+
+    /* per number field that the preset sets the value of the page and of the preset (ui_list::preset_values) */
+    function presetNumbers(preset) {
+        return Array.from(simpleFields.values()).map(function (field) {
+            return {entry: field.entry, preset: cellEntry([preset, field.item.to])};
+        }).filter(function (n) {
+            return n.preset !== null;
+        });
+    }
+
+    /* the source of the numbers and the assumptions without a slider (ui_list::simple_notes) */
+    function simpleNotes(active) {
+        const texts = [];
+        if (active !== null) {
+            texts.push(esc(simpleHint(active.name)));
+        } else if (items(KW.preset).some(isSimple)) {
+            texts.push(esc(Array.from(simpleSliders().values()).map(function (field) {
+                return simpleLabel(field.item.name);
+            }).join(', ') + ': ' + TEXTS[TXT.own_numbers]));
+        }
+        const grp = group(KW.assumption);
+        if (grp !== null && simpleHint(grp.name) !== '') {
+            texts.push(esc(simpleLabel(grp.name)) + ': ' + textHtml(simpleHint(grp.name)));
+        }
+        return texts.length === 0 ? '' : block('p', texts.join(' '));
+    }
+
+    /* the simple rows with both scenarios in one cell and the verdict (ui_list::simple_results) */
+    function simpleResults() {
+        const heading = simpleLabel((group(KW.column) || {}).name);
+        // the scenario of the page and the one to compare with, but not their difference
+        const cols = columns(items(KW.column)).filter(function (c) {
+            return !c.difference;
+        }).slice(0, 2);
+        const rows = resultRows(cols, items(KW.rowgroup));
+        // the numbers of all rows set the format, so that the simple page shows the numbers of the full page
+        const formats = resultFormats(cols, rows, true);
+        const body = rows.filter(function (r) {
+            return isSimple(r.row);
+        }).map(function (r) {
+            const cell = block('td', esc(simpleCellText(r, cols, formats)), STYLE.number + ' ' + STYLE.num);
+            return block('tr', block('td', esc(simpleLabel(r.row.name))) + cell, '', r.row.name);
+        }).join('');
+        return (heading === '' ? '' : block('h2', esc(heading)))
+            + (body === '' ? '' : block('table', block('tbody', body))) + simpleVerdict();
+    }
+
+    /* both numbers of a row with a shared unit only once e.g. "4.5 instead of 7.5 TWh" (ui_list::simple_cell_text) */
+    function simpleCellText(r, cols, formats) {
+        const form = unitSetting(UNIT_FORMS, r.row, r.grp);
+        const parts = [];
+        r.cells.forEach(function (e, i) {
+            if (e !== null && e.number !== null) {
+                const decimals = resultDecimals(r.row, cols[i]);
+                const number = numberText(e, formats[i], false, decimals, form);
+                const withUnit = numberText(e, formats[i], true, decimals, form);
+                parts.push({number: number, unit: withUnit.slice(number.length)});
+            }
+        });
+        if (parts.length === 2 && parts[0].unit === parts[1].unit) {
+            parts[0].unit = '';
+        }
+        return parts.map(function (part) {
+            return part.number + part.unit;
+        }).join(' ' + TEXTS[TXT.instead_of] + ' ');
+    }
+
+    /* the state of the verdict in one line without the meter (ui_list::simple_verdict) */
+    function simpleVerdict() {
+        const grp = group(KW.verdict);
+        const state = isSimple(grp) ? verdictState(grp) : null;
+        const states = grp === null ? [] : subItems(grp.name, VERB.has);
+        return state === null || states.length < 3 ? '' : block('div', block('p', esc(simpleLabel(grp.name)))
+            + block('p', esc(simpleLabel(states[state.idx].name)), STYLE.headline),
+            'verdict ' + VERDICT_STATES[state.idx], grp.name);
+    }
+
+    /* the simple page with the link to the full page below the panels */
+    function simplePage() {
+        return simpleTitle() + block('div', simpleInputs()
+            + '<section class="' + STYLE.panel + '" aria-live="polite">' + simpleResults() + '</section>', STYLE.grid)
+            + block('p', '<a href="' + esc(safeUrl(settings.simple)) + '">' + esc(TEXTS[TXT.more]) + '</a>',
+                STYLE.center);
+    }
+
+    /* a preset of the simple page sets also the numbers without a slider e.g. the construction time and keeps a
+       number that is no step of its slider */
+    function applySimplePreset(preset) {
+        presetNumbers(preset).forEach(function (n) {
+            n.entry.number = n.preset.number;
+        });
+        redrawSimplePage();
+    }
+
+    /* the changed parts only, because a new slider would end the move of the user */
+    function redrawSimplePage() {
+        measured(MEASURE.recalculate, recalculate);
+        const panel = host.querySelector('.' + STYLE.grid + ' > section.' + STYLE.panel);
+        panel.innerHTML = measured(MEASURE.panel, simpleResults);
+        const active = activePreset();
+        host.querySelectorAll('[data-preset]').forEach(function (button) {
+            const isActive = active !== null && active.to === button.dataset.preset;
+            button.classList.toggle(STYLE.active, isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+        });
+        simpleSliders().forEach(function (field, id) {
+            const input = document.getElementById(id);
+            const text = sliderText(field);
+            if (hasLimits(field)) {
+                input.value = fieldShown(field.entry.number, field.entry);
+                input.setAttribute('aria-valuetext', text);
+                host.querySelector('output[for="' + id + '"]').textContent = text;
+            } else {
+                input.textContent = text;
+            }
+        });
+        const notes = host.querySelector('.' + STYLE.notes);
+        if (notes !== null) {
+            notes.innerHTML = simpleNotes(active);
+        }
+        lowerChemicalDigits(host);
+    }
+
     /* the number of an input for the calculation: the value of a checkbox stays 1 also if it is unchecked, and a number field of a share shows percent */
     function enteredNumber(input, entry) {
         let result = Number(input.value);
         if (input.type === 'checkbox') {
             result = Number(input.checked);
-        } else if (input.type === 'number' && entry !== undefined && showsPercent(entry)) {
+        } else if ((input.type === 'number' || input.type === 'range') && entry !== undefined && showsPercent(entry)) {
             result = result / 100;
         }
         return result;
@@ -4219,7 +4486,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const inPanel = event.target.closest('section.' + STYLE.panel) !== null;
         const typing = event.type === 'input' && inPanel;
         if (!typing && applyInput(event.target)) {
-            redrawResults();
+            if (settings.simple) {
+                redrawSimplePage();
+            } else {
+                redrawResults();
+            }
         }
     }
 
@@ -4252,7 +4523,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* a preset sets each input that has a value of the preset phrase */
     function applyPreset(event) {
         const name = event.target.dataset ? event.target.dataset.preset : undefined;
-        if (name) {
+        if (name && settings.simple) {
+            applySimplePreset(name);
+        } else if (name) {
             let changed = false;
             inputPhrases.forEach(function (phrase, field) {
                 const entry = cellEntry([name, phrase]);
@@ -4304,7 +4577,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     pageOperands = new Set(operandValues());
     pageSources = sourceNames();
     // the host has the style of the use case page (system_page::calculator_json), so it gets only its content
-    host.innerHTML = title() + block('div', inputPanel() + resultPanel(), STYLE.grid);
+    const simpleFields = settings.simple ? numberItems() : new Map();
+    host.innerHTML = settings.simple ? simplePage() : title() + block('div', inputPanel() + resultPanel(), STYLE.grid);
     lowerChemicalDigits(host);
     host.addEventListener('input', refreshResults);
     host.addEventListener('change', refreshResults);

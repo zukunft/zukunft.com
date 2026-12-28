@@ -2239,6 +2239,32 @@ class test_triples extends test_objects
     }
 
     /**
+     * @return triple[] the keyword and the short label of the inhabitants that the simple page test adds to the decision test
+     */
+    function calculator_zh_simple(): array
+    {
+        $item = array_find($this->calculator_zh(), fn(triple $trp) => $trp->name() == triple_names::CALC_ZH_INPUT_INHABITANTS);
+        $id = triple_names::CALC_SIMPLE_FIRST_ID;
+        $trp_kw = new triple($this->env->usr1);
+        $trp_kw->set($id--, triples::CALCULATOR_SIMPLE);
+        return [
+            $trp_kw,
+            $this->calc_triple($id, 'Zurich input inhabitants simple', $item->phrase(),
+                new test_verbs($this->env)->verb_has(), $trp_kw, triple_names::CALC_SIMPLE_LABEL),
+        ];
+    }
+
+    /**
+     * @return triple "field limit up" - the property phrase of the highest number of a field
+     */
+    function field_limit_up(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CALC_SIMPLE_LIMIT_UP_ID, triples::FIELD_LIMIT_UP);
+        return $trp;
+    }
+
+    /**
      * the triples that the number note test adds to the result test (calculator_zh_result): the
      * keyword calculator number note and the note of the row inhabitants, which the label of the
      * row shows behind the unit of its number
@@ -2557,27 +2583,27 @@ class test_triples extends test_objects
     }
 
     /**
-     * @param bool $with_calculator false for the same phrase without the calculator view
+     * @param int $msk_id the id of the default view e.g. of the simple calculator, 0 for the same phrase without one
      * @return triple "global climate change cost 2026", the page phrase of the cost calculator of climate_change_costs.json
      */
-    function global_climate_change_cost(bool $with_calculator = true): triple
+    function global_climate_change_cost(int $msk_id = views::CALCULATOR_ID): triple
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID, triple_names::GLOBAL_CLIMATE_CHANGE_COST);
-        if ($with_calculator) {
-            $trp->set_view_id(views::CALCULATOR_ID);
+        if ($msk_id != 0) {
+            $trp->set_view_id($msk_id);
         }
         return $trp;
     }
 
     /**
-     * @param bool $with_calculator false if the refining phrase has no calculator view
+     * @param int $msk_id the id of the default view of the refining phrase, 0 if it has none
      * @return triple "global warming cost calculator": "global climate change cost 2026" "refines"
      *         "global warming", so that the cost calculator explains the numbers of global warming
      */
-    function global_warming_cost_calculator(bool $with_calculator = true): triple
+    function global_warming_cost_calculator(int $msk_id = views::CALCULATOR_ID): triple
     {
-        return $this->calculator_refines($this->global_climate_change_cost($with_calculator),
+        return $this->calculator_refines($this->global_climate_change_cost($msk_id),
             $this->global_warming(), triple_names::GLOBAL_WARMING_COST_CALCULATOR_ID,
             triple_names::GLOBAL_WARMING_COST_CALCULATOR);
     }

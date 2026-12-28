@@ -117,6 +117,7 @@ main() {
         installZukunft
         configureServerAdmin
         testZukunft
+        testDatabase
         loadZukunft
         installBackendJobScheduler
         testInstallation
@@ -586,6 +587,7 @@ upgradePod() {
         runAndCountErrors script/server_admin.sh update-program
         stopAfterFailedUpgrade
     fi
+    # without testDatabase, because it expects the rows of the setup and not the data of the users
     testInstallation
 }
 
@@ -1271,6 +1273,20 @@ testZukunft() {
     sleep 3
 }
 
+# the check of the installed pod without a change of its database, so that the result of the install names e.g. a view
+# with another id than the pinned one; before the full load, the import of 0.0.2 and the start of the scheduler, because
+# it expects the rows of the setup and a job that is not yet executed
+testDatabase() {
+    show "\n${GREEN}Check the database of zukunft.com ...${NC}"
+
+    # in docker like the reset of the database; downloadProgram has changed to the web root for docker compose
+    if [[ "$OS" == "docker" ]]; then
+        runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
+    else
+        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
+    fi
+}
+
 # the folder with the files of 0.0.2 (docs/install.md): zukunft_0_0_2_data in the folder in which install.sh is started,
 # or without it the start folder itself
 dataFolderV002() {
@@ -1359,22 +1375,18 @@ installBackendJobScheduler() {
     sleep 3
 }
 
-# the last step, like the end of the ansible role: the check of the installed pod without a change of its database,
-# so that the result of the install names e.g. a view with another id than the pinned one, and then the check of its
-# pages by http GET without a form, after the check of the database, because a page call may write e.g. the page cache;
-# at the end a job that the timer or the docker service jobs must execute, so the scheduler is started before
+# the last step, like the end of the ansible role: the check of the pages of the pod by http GET without a form, after
+# the check of the database (testDatabase), because a page call may write e.g. the page cache; at the end a job that the
+# timer or the docker service jobs must execute, so the scheduler is started before
 testInstallation() {
     show "\n${GREEN}Check the installed zukunft.com ...${NC}"
 
-    # in docker like the reset of the database; downloadProgram has changed to the web root for docker compose
     if [[ "$OS" == "docker" ]]; then
-        runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
         # inside the container the pod answers on localhost and not on the port of the host of THIS_URL
         local docker_url="http://localhost/"
         runAndCountErrors docker compose exec -u www-data app php bin/pod_check.php "$docker_url"
         runAndCountErrors docker compose exec -u www-data app php bin/job_check.php
     else
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
         # the url of the pod of the .env (readVar), so that also e.g. the https and the dns of the pod are checked
         runAndCountErrors runPhp "$WWW_ROOT/bin/pod_check.php" "$THIS_URL"
         runAndCountErrors runPhp "$WWW_ROOT/bin/job_check.php"
@@ -1409,6 +1421,8 @@ installZukunftInDocker() {
     runAndCountErrors docker compose exec -u www-data app php test/reset_db.php
     stopAfterFailedReset
     blankLogins .env
+
+    testDatabase
 
     # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
     if [[ "$ENV" != "prod" ]]; then

@@ -664,6 +664,13 @@ class component_types
     const int FORMULA_SELECTOR_ID = 292;
     const string FORMULA_RESULT_COMPARE = "formula_result_compare";
     const int FORMULA_RESULT_COMPARE_ID = 293;
+    // the three components of the simple calculator view with the items that have a triples::CALCULATOR_SIMPLE triple
+    const string SIMPLE_CALCULATOR_TITLE = "simple_calculator_title";
+    const int SIMPLE_CALCULATOR_TITLE_ID = 299;
+    const string SIMPLE_CALCULATOR_INPUT = "simple_calculator_input";
+    const int SIMPLE_CALCULATOR_INPUT_ID = 300;
+    const string SIMPLE_CALCULATION_RESULT = "simple_calculation_result";
+    const int SIMPLE_CALCULATION_RESULT_ID = 301;
     const string FORM_TABLE_LINKED_VIEWS = "system_form_link_table";
     const int FORM_TABLE_LINKED_VIEWS_ID = 189;
 
@@ -1295,6 +1302,9 @@ class component_types
         [self::FORMULA_EDITOR, self::FORMULA_EDITOR_ID],
         [self::FORMULA_SELECTOR, self::FORMULA_SELECTOR_ID],
         [self::FORMULA_RESULT_COMPARE, self::FORMULA_RESULT_COMPARE_ID],
+        [self::SIMPLE_CALCULATOR_TITLE, self::SIMPLE_CALCULATOR_TITLE_ID],
+        [self::SIMPLE_CALCULATOR_INPUT, self::SIMPLE_CALCULATOR_INPUT_ID],
+        [self::SIMPLE_CALCULATION_RESULT, self::SIMPLE_CALCULATION_RESULT_ID],
         [self::SHOW_NAME, self::SHOW_NAME_ID],
         [self::SHOW_NAME_BIG, self::SHOW_NAME_BIG_ID],
         [self::SHOW_DESCRIPTION, self::SHOW_DESCRIPTION_ID],

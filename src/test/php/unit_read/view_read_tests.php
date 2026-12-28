@@ -196,6 +196,9 @@ class view_read_tests
         $test_name = 'the calculator editor is an editor view';
         $msk_typ_code = $lst->get_by_code_id(view_shared::CALCULATOR_EDITOR)?->type_code_id();
         $t->assert($test_name, $msk_typ_code, view_type_shared::EDITOR);
+        $test_name = 'the simple calculator editor is an editor view';
+        $msk_typ_code = $lst->get_by_code_id(view_shared::SIMPLE_CALCULATOR_EDITOR)?->type_code_id();
+        $t->assert($test_name, $msk_typ_code, view_type_shared::EDITOR);
         $test_name = 'the table editor is an editor view';
         $msk_typ_code = $lst->get_by_code_id(view_shared::TABLE_EDITOR)?->type_code_id();
         $t->assert($test_name, $msk_typ_code, view_type_shared::EDITOR);
