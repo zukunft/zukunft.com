@@ -1171,7 +1171,13 @@ class url_var
      */
     static function back_par(array $url_array): array
     {
-        return array_filter($url_array, fn($k) => str_starts_with($k, self::BACK), ARRAY_FILTER_USE_KEY);
+        return array_filter(
+            $url_array,
+            fn($v, $k) => is_string($k)
+                and preg_match('/^' . self::BACK . '[A-Za-z0-9_]+$/D', $k) === 1
+                and (is_scalar($v) or $v === null),
+            ARRAY_FILTER_USE_BOTH
+        );
     }
 
     /**
