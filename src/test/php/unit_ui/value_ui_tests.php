@@ -47,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
+use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_preview;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_select;
@@ -57,6 +58,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
+use Zukunft\ZukunftCom\main\php\web\ref\source as source_ui;
 use Zukunft\ZukunftCom\main\php\web\ref\source_list as source_list_ui;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
@@ -80,8 +82,10 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_log;
 use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_views;
@@ -237,13 +241,13 @@ class value_ui_tests
         $t->subheader($ts . 'add value view');
         $test_name = 'a pure html frontend adds a value by selecting its phrases step by step';
         $pure_view = config::value_add_view(shared_config::FRONTEND_PURE_HTML);
-        $t->assert($test_name, $pure_view, views::VALUE_ADD_NO_JS_ID);
+        $t->assert($test_name, $pure_view, views::VALUE_ADD_NO_JS);
         $test_name = 'a frontend with js phrase selection adds a value in the add value form';
         $js_phr_view = config::value_add_view(shared_config::FRONTEND_HTML_JS_PHRASE);
-        $t->assert($test_name, $js_phr_view, views::VALUE_ADD_DETAIL_ID);
+        $t->assert($test_name, $js_phr_view, views::VALUE_ADD_DETAIL);
         $test_name = 'a full js frontend adds a value in the add value form';
         $full_js_view = config::value_add_view(shared_config::FRONTEND_FULL_JS);
-        $t->assert($test_name, $full_js_view, views::VALUE_ADD_DETAIL_ID);
+        $t->assert($test_name, $full_js_view, views::VALUE_ADD_DETAIL);
 
         // the form that selects the phrases of a new value step by step, in the test mode with the phrases of
         // the request cache instead of the backend
@@ -453,6 +457,10 @@ class value_ui_tests
         $t->subheader($ts . 'confirm change preview');
         $preview = new ui_preview();
         $val_chg = $t_val->value_form_ui($msg);
+        // a test render names a source only from the request cache (see ui_preview::source_name_by_id),
+        // so the source of the test is set here and not taken from what a previous test has left
+        $src_lst_keep = $ui_sys->source_list();
+        $ui_sys->set_source_list(new test_sources($t)->source_bfs_list_ui());
         $chg_url = [
             url_var::NUMERIC_VALUE => (string)values::SAMPLE_INT,
             url_var::PRE . url_var::NUMERIC_VALUE => (string)$val_chg->number(),
@@ -470,6 +478,10 @@ class value_ui_tests
         $same_url[url_var::SOURCE] = (string)sources::BFS_ID;
         $same_html = $preview->popup_changes($msg_ui, $same_url, $val_chg, true);
         $t->assert_text_not_contains($test_name, $same_html, $mtr->text_db_field(source_fields::FLD_ID));
+        $test_name = 'the confirm page posts the old value again, so that after a failed write it still lists only the changes';
+        $pre_source = $html->form_hidden(url_var::PRE . url_var::SOURCE, (string)sources::BFS_ID);
+        $t->assert_text_contains($test_name, $chg_html, $pre_source);
+        $ui_sys->set_source_list($src_lst_keep);
 
         // the overwrite form writes the changed number of the value without the confirm view
         $t->subheader($ts . 'value overwrite');
@@ -707,6 +719,66 @@ class value_ui_tests
         $src_lst->load_for_selector('', $msg_ui, true);
         $t->assert_true($test_name, $src_lst->is_empty());
 
+        // the source of a value without external source is the user, which the user can also select
+        $test_name = 'the source selector offers "my estimates"';
+        $src_lst = $t_src->source_list_ui();
+        $src_usr = new source_ui();
+        $src_usr->set_id(sources::TRUST_ME_BRO_ID);
+        $src_usr->set_name(sources::TRUST_ME_BRO);
+        $src_usr->code_id = sources::TRUST_ME_BRO_CODE;
+        $src_lst->add($src_usr, $msg_ui);
+        $sel_usr = $src_lst->selector(views::VALUE_EDIT, 0, url_var::SOURCE, msg_id::FORM_SELECT_SOURCE);
+        $t->assert_text_contains($test_name, $sel_usr, sources::TRUST_ME_BRO);
+        $test_name = '... next to the external sources';
+        $t->assert_text_contains($test_name, $sel_usr, sources::BFS);
+
+        // "my estimates" means that the user is the source, so a calculator shows such a value as assumed
+        // and does not list it as a source, e.g. the threshold of the NPP vote after a user changed it
+        $test_name = 'a value with an external source has an external source';
+        $src_ext = new source_ui();
+        $src_ext->set_id(sources::BFS_ID);
+        $src_ext->set_name(sources::BFS);
+        $val_ext = clone $val_src;
+        $val_ext->src = $src_ext;
+        $t->assert_true($test_name, $val_ext->has_external_source());
+        $test_name = '... so the calculator tags it measured';
+        $t->assert($test_name, new ui_list()->read_only_tag_style($val_ext), styles::INPUT_TAG_MEASURED);
+        // negative: the source "my estimates" is no external source
+        $test_name = 'a value with the source "my estimates" has no external source';
+        $val_est = clone $val_src;
+        $val_est->src = $src_usr;
+        $t->assert_false($test_name, $val_est->has_external_source());
+        $test_name = '... so the calculator tags it assumed';
+        $t->assert($test_name, new ui_list()->read_only_tag_style($val_est), styles::INPUT_TAG_ASSUMED);
+        $test_name = '... like a value without source';
+        $val_none = clone $val_src;
+        $val_none->src = null;
+        $t->assert_false($test_name, $val_none->has_external_source());
+
+        // the seed of a calculator page is the same with and without a value of the user, e.g. the NPP threshold
+        $test_name = 'the calculator seed drops the source "my estimates"';
+        $seed = [
+            json_fields::SOURCES => [
+                [json_fields::ID => sources::TRUST_ME_BRO_ID, json_fields::NAME => sources::TRUST_ME_BRO,
+                    json_fields::CODE_ID => sources::TRUST_ME_BRO_CODE],
+                [json_fields::ID => sources::BFS_ID, json_fields::NAME => sources::BFS]
+            ],
+            json_fields::VALUES => [
+                [json_fields::ID => 1, json_fields::SOURCE => sources::TRUST_ME_BRO, json_fields::NUMBER => 0.3],
+                [json_fields::ID => 2, json_fields::SOURCE => sources::BFS, json_fields::NUMBER => 40]
+            ]
+        ];
+        $seed_clean = new system_page()->seed_without_own_estimates($seed);
+        $t->assert($test_name, array_column($seed_clean[json_fields::SOURCES], json_fields::NAME), [sources::BFS]);
+        $test_name = '... and from the value of the user, which is assumed';
+        $t->assert_false($test_name, array_key_exists(json_fields::SOURCE, $seed_clean[json_fields::VALUES][0]));
+        // negative: an external source stays, also in its value
+        $test_name = '... but keeps the external source of a value';
+        $t->assert($test_name, $seed_clean[json_fields::VALUES][1][json_fields::SOURCE], sources::BFS);
+        $test_name = '... and a seed without "my estimates" is unchanged';
+        $seed_ext = [json_fields::SOURCES => [$seed[json_fields::SOURCES][1]], json_fields::VALUES => [$seed[json_fields::VALUES][1]]];
+        $t->assert($test_name, new system_page()->seed_without_own_estimates($seed_ext), $seed_ext);
+
         $test_name = 'the source selector links to the add source view';
         $t->assert_text_contains($test_name, $sel_html, url_var::MASK . '=' . views::SOURCE_ADD_ID);
         $test_name = '... with the add icon';
@@ -736,6 +808,24 @@ class value_ui_tests
         $t->assert_text_contains($test_name, $sel_no_src, url_var::MASK . '=' . views::SOURCE_ADD_ID);
         $test_name = '... and sends no source as the pre value';
         $t->assert_text_contains($test_name, $sel_no_src, $html->form_hidden(url_var::PRE . url_var::SOURCE, '0'));
+
+        // a value without a source preselects the last used source of the user (see user::save_last_used)
+        $t_usr = new test_users();
+        $msg_last = new user_message_ui($t_usr->user_last_used_ui());
+        $last_selected = '<option value="' . sources::SIB_ID . '"  selected >';
+        $test_name = 'a new value preselects the last used source of the user';
+        $sel_new = new value()->source_selector(views::VALUE_ADD, $msg_last, '', $t_src->source_list_ui());
+        $t->assert_text_contains($test_name, $sel_new, $last_selected);
+        $test_name = '... and sends no source as the pre value, so the confirm view shows the preselected source';
+        $t->assert_text_contains($test_name, $sel_new, $html->form_hidden(url_var::PRE . url_var::SOURCE, '0'));
+        // negative: a value with its own source keeps it
+        $test_name = 'a value with a source keeps its source instead of the last used one';
+        $sel_own = $val_src->source_selector(views::VALUE_EDIT, $msg_last, '', $t_src->source_list_ui());
+        $t->assert_text_not_contains($test_name, $sel_own, $last_selected);
+        // negative: a user without a last used source gets no source preselected
+        $test_name = 'a user without a last used source gets the please select entry';
+        $sel_none = new value()->source_selector(views::VALUE_ADD, $msg_ui, '', $t_src->source_list_ui());
+        $t->assert_text_not_contains($test_name, $sel_none, $last_selected);
 
         // the reference selector has the same layout as the source selector and offers the references of
         // the frontend cache instead of an always empty list
@@ -803,7 +893,7 @@ class value_ui_tests
 
         // a value is never listed among its own similar values (see value_list::remove)
         $test_name = 'pi is not listed among its own similar values';
-        $t->assert_text_not_contains($test_name, $sim_html, triple_names::PI_SYMBOL_NAME);
+        $t->assert_text_not_contains($test_name, $sim_html, word_names::PI_SYMBOL);
 
         // the results column lists the results that use the value like a value list, each with
         // its phrase and its formatted number
@@ -863,6 +953,48 @@ class value_ui_tests
             $mtr->txt(msg_id::INFO_NOT_USED_FOR_RESULTS));
 
 
+        $t->subheader($ts . 'value detail');
+
+        // the value detail page shows the fields of the value, the formulas whose results use it, the change
+        // history and the numbers of the other users; the test mode takes the formulas from the cache
+        $t_frm = new test_formulas($t);
+        $page = new system_page();
+        $dto_frm = new data_object();
+        $dto_frm->frm_lst = $t_frm->formula_list_ui();
+        $val_frm = $t_val->value_page_formula_ui($msg);
+        $dtl_html = $page->value_details($val_frm, $msg_ui, $dto_frm, true, []);
+        $test_name = 'the value detail page names the formula whose result uses the value';
+        $t->assert_text_contains($test_name, $dtl_html, formula_names::SCALE_TO_SEC);
+        $test_name = '... and shows the number of the value with its label';
+        $t->assert_text_contains($test_name, $dtl_html, $mtr->txt(msg_id::FORM_FIELD_VALUE));
+        $test_name = '... and the phrases of the value';
+        $t->assert_text_order($test_name, $dtl_html,
+            $mtr->txt(msg_id::FORM_SELECT_MULTI_PHRASES), word_names::PI_SYMBOL);
+        $test_name = '... and the share and the protection, also if they are the default';
+        $t->assert_text_order($test_name, $dtl_html,
+            $mtr->txt(msg_id::FORM_SELECT_SHARE_TYPE), $mtr->txt(msg_id::FORM_SELECT_PROTECTION_TYPE));
+        $test_name = '... and the owner';
+        $t->assert_text_contains($test_name, $dtl_html, $mtr->txt(msg_id::FORM_FIELD_OWNER));
+        $test_name = '... and the change history and the values of the other users';
+        $t->assert_text_order($test_name, $dtl_html,
+            $mtr->txt(msg_id::FORM_SUB_TITLE_LOG), $mtr->txt(msg_id::FORM_SUB_TITLE_OTHERS));
+        $msg_ui->reset();
+
+        // negative: a value whose results have no formula is not used for formulas
+        $test_name = 'a value without a formula result says that it is not used for formulas';
+        $t->assert_text_contains($test_name,
+            $page->value_details($val_rel, $msg_ui, $dto_frm, true, []),
+            $mtr->txt(msg_id::INFO_NOT_USED_FOR_FORMULAS));
+        $msg_ui->reset();
+
+        // negative: an object that is no value shows no details and reports why
+        $test_name = 'the value detail page of a word reports that it is no value';
+        $wrd_no_val = $t_wrd->zh_ui();
+        $call = fn() => $page->value_details($wrd_no_val, $msg_ui, $dto_frm, true, []);
+        $t->assert_log_err($test_name, $call, system_page::VALUE_DETAILS_NO_VALUE, $msg_ui);
+        $msg_ui->reset();
+
+
         $t->subheader($ts . 'view tab box');
 
         // the value default page shows the views that can show a value, the change log and the
@@ -909,37 +1041,37 @@ class value_ui_tests
         $ui_sys->usr = new user_ui($t_usr->user_sys_normal()->api_json());
         $tab_html = $list->view_tab_box($val_tab, $msg_ui, true);
 
-        $test_name = 'the value page shows the views tab';
-        $t->assert_text_contains($test_name, $tab_html, $views_tab_ref);
-        $test_name = '... with the name of a view that can show the value';
-        $t->assert_text_contains($test_name, $tab_html, views::SCIENCE);
+        // the views of the value are offered by the edit menu of the navbar, so the page has no views tab
+        $test_name = 'the value page shows no views tab';
+        $t->assert_text_not_contains($test_name, $tab_html, $views_tab_ref);
+        $test_name = '... but the edit menu offers a view that can show the value';
+        $menu_html = $val_tab->menu_view_items_ui($val_tab->view_lst);
+        $t->assert_text_contains($test_name, $menu_html, views::SCIENCE);
         // the switch button must open the edit view of the shown object, so on a value page the
         // value edit view and never the word edit view (see view::switch_link)
-        $test_name = '... and a switch button that opens the value edit view';
-        $t->assert_text_contains($test_name, $tab_html, url_var::MASK . '=' . views::VALUE_EDIT_ID);
+        $test_name = '... with a switch button that opens the value edit view';
+        $t->assert_text_contains($test_name, $menu_html, url_var::MASK . '=' . views::VALUE_EDIT_ID);
         // the switch preselects the view as the default view of the value in the edit form, so the
         // switch is a one-click action, and it is an icon with the view and the value in the tooltip
         // the escaped url separator in front keeps 'd=' apart from the 'id=' of the object
         $test_name = '... which preselects the view as the default view of the value';
-        $t->assert_text_contains($test_name, $tab_html, '&amp;' . url_var::VIEW . url_var::EQ);
+        $t->assert_text_contains($test_name, $menu_html, '&amp;' . url_var::VIEW . url_var::EQ);
         $test_name = '... shown as a switch icon';
-        $t->assert_text_contains($test_name, $tab_html, icons::VIEW_SWITCH);
+        $t->assert_text_contains($test_name, $menu_html, icons::VIEW_SWITCH);
         // the tooltips name the value and the view; the link builder escapes the tooltip, so the
         // expected text is escaped the same way (the quotes around the names become entities)
-        $test_name = 'the value of the tab box carries its name for the tooltips';
+        $test_name = 'the value of the edit menu carries its name for the tooltips';
         $t->assert_true($test_name, $val_tab->name() != '');
         $test_name = '... with the value and the view name in the switch tooltip';
-        $t->assert_text_contains($test_name, $tab_html, htmlspecialchars(
+        $t->assert_text_contains($test_name, $menu_html, htmlspecialchars(
             "adjust '" . $val_tab->name() . "' so that it is always shown with the '" . views::SCIENCE . "' view", ENT_QUOTES));
         // the view name itself links to the value shown with that view
         $test_name = '... and the view name links to the value shown with the view';
-        $t->assert_text_contains($test_name, $tab_html, htmlspecialchars(
+        $t->assert_text_contains($test_name, $menu_html, htmlspecialchars(
             "show '" . $val_tab->name() . "' with the '" . views::SCIENCE . "' view", ENT_QUOTES) . '">' . views::SCIENCE . '</a>');
-        // the edit icon opens the view edit form for the view, not for the value
-        $test_name = '... and an edit icon that opens the edit form of the view';
-        $t->assert_text_contains($test_name, $tab_html, url_var::MASK . '=' . views::VIEW_EDIT_ID);
-        $t->assert_text_contains($test_name, $tab_html, htmlspecialchars(
-            "change the '" . views::SCIENCE . "' view", ENT_QUOTES));
+        // negative: the view itself is changed by the "change this view" entry of the navbar
+        $test_name = '... but no edit icon that opens the edit form of the view';
+        $t->assert_text_not_contains($test_name, $menu_html, url_var::MASK . '=' . views::VIEW_EDIT_ID);
 
         $test_name = 'the value page shows the changes tab';
         $t->assert_text_contains($test_name, $tab_html, $log_tab_ref);
@@ -964,11 +1096,9 @@ class value_ui_tests
             url_var::PRE . url_var::NUMERIC_VALUE . '=' . values::SAMPLE_INT);
         $t->assert_text_contains($test_name, $tab_html, url_var::STEP . '=' . url_var::STEP_CONFIRM);
 
-        // a value loaded without the related data has neither a views nor a my tab
+        // a value loaded without the related data has no my tab
         $val_plain = new value($t_val->value($msg)->api_json());
         $plain_html = $list->view_tab_box($val_plain, $msg_ui, true);
-        $test_name = 'a value without views shows no views tab';
-        $t->assert_text_not_contains($test_name, $plain_html, $views_tab_ref);
         $test_name = 'a value without overwrites shows no my tab';
         $t->assert_text_not_contains($test_name, $plain_html, $my_tab_ref);
 
@@ -1027,9 +1157,9 @@ class value_ui_tests
         $phr_lst_ch->add_name(words::TN_CH);
         $phr_lst_added->add_name(words::TN_RENAMED);
         $val_added = new value($t->usr1);
-        $val_added->load_by_grp($phr_lst_added->get_grp_id());
+        $val_added->load_by_grp($phr_lst_added->get_grp_id($msg));
         $val_ch = new value($t->usr1);
-        $val_ch->load_by_grp($phr_lst_ch->get_grp_id());
+        $val_ch->load_by_grp($phr_lst_ch->get_grp_id($msg));
 
 
         $t->subheader($ts . 'Test the value list class (classes/value_list.php)');

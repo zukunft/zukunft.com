@@ -38,6 +38,7 @@ include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
@@ -47,13 +48,16 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\phrase\term_list as term_list_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_verbs;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -92,6 +96,16 @@ class term_list_tests
         $dsp = $trm_lst->dsp_id();
         $t->assert_empty($test_name, $dsp);
 
+        // the terms of a list selected by their ids e.g. the terms of a formula from the loaded terms
+        $test_name = 'get the terms of a list by their ids';
+        $trm_lst = $t_trm->term_list();
+        $sel_lst = $trm_lst->get_by_ids(new trm_ids([$t_trm->term()->id()]));
+        $t->assert($test_name, $sel_lst->names(), [word_names::MATH]);
+        // negative: an id that is not in the list selects nothing
+        $test_name = '... but not a term that is not in the list';
+        $sel_lst = $trm_lst->get_by_ids(new trm_ids([$t_trm->term_triple()->id()]));
+        $t->assert($test_name, $sel_lst->names(), []);
+
 
         $t->subheader($ts . 'sql statement creation');
 
@@ -106,6 +120,17 @@ class term_list_tests
         $t->assert_sql_by_ids($test_name, $sc, $trm_lst, $trm_ids);
         $lst = $t_trm->term_list();
         $t->assert_sql_like($sc, $lst);
+        $test_name = 'the terms are read with the changes of the user of the list';
+        $sc->reset(sql_db::POSTGRES);
+        $trm_lst = new term_list($t->usr2);
+        $qp = $trm_lst->load_sql_by_ids($sc, $trm_ids);
+        $usr_id = intval(reset($qp->par));
+        $t->assert($test_name, $usr_id, $t->usr2->id());
+        // negative: not with the changes of a fixed user, e.g. the default user of the sql creator
+        $test_name = '... and not with the changes of another user';
+        $other_qp = new term_list($t->usr1)->load_sql_by_ids($sc, $trm_ids);
+        $other_usr_id = intval(reset($other_qp->par));
+        $t->assert_not($test_name, $other_usr_id, $t->usr2->id());
 
         /*
          * TODO Prio 2 activate
@@ -172,7 +197,7 @@ class term_list_tests
             $wrd->impact = 6.0 - $i;
             $col_lst->add($wrd->term(), $msg);
         }
-        $cols_html = $col_lst->links_with_context();
+        $cols_html = $col_lst->links_with_context($msg);
 
         // positive: the result is spread over exactly three balanced columns (col-md-4)
         $test_name = 'term_list->links_with_context shows three columns';
@@ -194,7 +219,7 @@ class term_list_tests
         // with the url_var::BACK ('9') prefix so the edit mask can return to the calling page
         // e.g. if the pod blocks the change of an ip user (see /http/view.php)
         $test_name = 'term_list->links_with_context edit link carries the back params of the calling page';
-        $back_html = $col_lst->links_with_context([url_var::MASK => views::WORD_FIND_ID, url_var::PATTERN => 'term']);
+        $back_html = $col_lst->links_with_context($msg, [url_var::MASK => views::WORD_FIND_ID, url_var::PATTERN => 'term']);
         $t->assert_text_contains($test_name, $back_html,
             url_var::BACK . url_var::MASK . '=' . views::WORD_FIND_ID);
         $test_name = 'term_list->links_with_context edit link keeps the search pattern for the back';
@@ -208,7 +233,7 @@ class term_list_tests
             url_var::BACK . url_var::MASK => views::WORD_ID,
             url_var::PRE . url_var::NAME => 'old name'
         ];
-        $back_html = $col_lst->links_with_context($dirty_url);
+        $back_html = $col_lst->links_with_context($msg, $dirty_url);
         $t->assert_text_not_contains($test_name, $back_html,
             url_var::BACK . url_var::BACK . url_var::MASK . '=');
         $test_name = 'term_list->links_with_context back part skips a form state param';
@@ -217,7 +242,20 @@ class term_list_tests
 
         // negative: an empty term list renders no columns
         $test_name = 'term_list->links_with_context of an empty list is empty';
-        $t->assert($test_name, (new term_list_ui())->links_with_context(), '');
+        $t->assert($test_name, (new term_list_ui())->links_with_context($msg), '');
+
+        // the verbs are changed only by an admin (views::ADMIN_MASK_CODE_IDS), so only an admin gets the edit link
+        $test_name = 'term_list->links_with_context offers an admin the edit link of a verb';
+        $vrb_lst = new term_list_ui();
+        $vrb_lst->add(test_verbs::verb_ui()->term(), $msg);
+        $msg_admin = new user_message(new user_ui($t->usr_admin->api_json()));
+        $vrb_html = $vrb_lst->links_with_context($msg_admin);
+        $t->assert_text_contains($test_name, $vrb_html, icons::EDIT);
+        // negative: e.g. the search page of a normal user
+        $test_name = '... but not a normal user';
+        $msg_normal = new user_message(new user_ui($t->usr_normal->api_json()));
+        $vrb_html = $vrb_lst->links_with_context($msg_normal);
+        $t->assert_text_not_contains($test_name, $vrb_html, icons::EDIT);
 
     }
 

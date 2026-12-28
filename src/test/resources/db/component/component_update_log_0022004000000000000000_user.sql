@@ -28,7 +28,8 @@ BEGIN
            description       = _description,
            component_type_id = _component_type_id
      WHERE component_id = _component_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

@@ -28,7 +28,8 @@ BEGIN
            description    = _description,
            phrase_type_id = _phrase_type_id
      WHERE word_id = _word_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

@@ -1,27 +1,17 @@
 {
-  "$schema_version": "0.0.4",
-  "context": {
-    "title": "Attention gap: divisive vs. connecting forum posts",
-    "description": "Coding of the 16 opening posts (page 1 of 4) of the heise-online thread 'Aktuelle Hitzewelle die schlimmste in Westeuropa seit Beginn der Aufzeichnungen' (current heatwave the worst in Western Europe since records began). Research question: how large is the engagement gap between posts that reinforce societal division and those that aim to overcome it and propose solutions? Two axes (social valence, constructive orientation) plus reply count as engagement proxy, for display in an XY scatter plot.",
-    "source": {
-      "platform": "heise online forum",
-      "url": "https://www.heise.de/forum/heise-online/Kommentare/Aktuelle-Hitzewelle-die-schlimmste-in-Westeuropa-seit-Beginn-der-Aufzeichnungen/",
-      "captured": "2026-06-28T12:39:27",
-      "page": "1 of 4 (16 of presumably more threads)"
-    },
-    "coder": "LLM estimate (Claude), not inter-rater validated",
-    "license": "CC BY-SA 4.0"
-  },
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "description": "Attention gap: divisive vs. connecting forum posts. Coding of the 16 opening posts (page 1 of 4) of the heise-online thread 'Aktuelle Hitzewelle die schlimmste in Westeuropa seit Beginn der Aufzeichnungen' (current heatwave the worst in Western Europe since records began). Research question: how large is the engagement gap between posts that reinforce societal division and those that aim to overcome it and propose solutions? Two axes (social valence on x, constructive orientation on y) plus reply count as engagement proxy (color/size of the points), for display in an XY scatter plot. Coder: LLM estimate (Claude), not inter-rater validated; license CC BY-SA 4.0. Hypothesis (pre-committed): divisive + problem-emphasizing/blame-assigning (lower-left quadrant) correlates positively with reply count; connecting + solution/action-calling (upper-right quadrant) correlates negatively. zukunftcom 'The solution?' sits upper-right with 0 replies and supports the hypothesis as a single case. Axis coupling (pre-committed): expected Pearson correlation r(X,Y) > 0 (positive), because the blame-assignment marker pulls both axes toward negative. If r > 0.7: axes carry redundant information, move blame assignment onto X and reduce Y purely to solution/complaint. Confounders: reply count measures friction/disagreement, NOT agreement or read reach; connecting posts can have high silent approval with few replies. Posting time: earlier-posted threads have had more time to accumulate replies (time-on-page confounder); consider normalizing to replies per hour. Visibility/order in the forum affects reply count independent of content (position bias). n=16, only page 1 of 4: no statistical significance, only hypothesis generation. Coding by a single LLM coder, no inter-rater reliability (Cohen's kappa missing); title-only coding without full text increases uncertainty. Next steps: capture full text of all posts instead of titles only; add a second independent coder (human or other LLM) for inter-rater reliability; include all 4 pages + threads from other topics as control; normalize reply count to replies-per-hour-since-posting; if available, use reach/views as a second engagement proxy alongside replies.",
   "words": [
     {"name": "2026-06", "description": "June 2026"},
     {"name": "action"},
-    {"name": "action-calling"},
+    {"name": "assigning"},
     {"name": "assignment"},
     {"name": "assumed"},
     {"name": "Benzinabscheider"},
     {"name": "blame"},
-    {"name": "blame-assigning"},
     {"name": "call"},
+    {"name": "calling"},
     {"name": "confidence", "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."},
     {"name": "connecting"},
     {"name": "constructive"},
@@ -29,6 +19,7 @@
     {"name": "count"},
     {"name": "divisive"},
     {"name": "emphasis"},
+    {"name": "emphasizing"},
     {"name": "foobar99"},
     {"name": "heatwave"},
     {"name": "heise", "description": "heise online, the news site hosting the forum"},
@@ -40,8 +31,8 @@
     {"name": "orientation"},
     {"name": "perspective"},
     {"name": "problem"},
-    {"name": "problem-emphasizing"},
     {"name": "proposal"},
+    {"name": "proposing"},
     {"name": "Racer4711"},
     {"name": "RemindMeLater"},
     {"name": "reply"},
@@ -49,7 +40,6 @@
     {"name": "social"},
     {"name": "solaire"},
     {"name": "solution"},
-    {"name": "solution-proposing"},
     {"name": "taking"},
     {"name": "thread"},
     {"name": "Tut nix zur Sache"},
@@ -61,6 +51,10 @@
     {"name": "zukunftcom"}
   ],
   "triples": [
+    {"name": "action-calling", "from": "calling", "verb": "of", "to": "action"},
+    {"name": "blame-assigning", "from": "assigning", "verb": "of", "to": "blame"},
+    {"name": "problem-emphasizing", "from": "emphasizing", "verb": "of", "to": "problem"},
+    {"name": "solution-proposing", "from": "proposing", "verb": "of", "to": "solution"},
     {
       "name": "confidence value",
       "from": "value",
@@ -75,7 +69,7 @@
       "from": "heise heatwave thread",
       "verb": "in",
       "to": "2026-06",
-      "note_disambig_via_words_only": "forum_thread"
+      "description": "the forum thread of June 2026; disambiguated via words only"
     },
     {
       "name": "social valence",
@@ -83,7 +77,7 @@
       "verb": "kind of",
       "to": "social",
       "type": "measure_unit",
-      "scale": "-1 divisive to +1 connecting"
+      "description": "scale from -1 divisive to +1 connecting; the x axis. Effect on social cohesion. Negative: camp-building, contempt, us-vs-them. Positive: common ground, understanding, bridge-building."
     },
     {
       "name": "constructive orientation",
@@ -91,9 +85,9 @@
       "verb": "kind of",
       "to": "constructive",
       "type": "measure_unit",
-      "scale": "-1 (emphasize problem + assign blame) to +1 (propose solution + call to action)"
+      "description": "scale from -1 (emphasize problem + assign blame) to +1 (propose solution + call to action); the y axis. Negative pole unites two markers: (a) staying with the problem/affect and (b) assigning blame to others. Positive pole unites: (a) a concrete solution proposal and (b) a call to action. The blame-assignment marker is by definition also divisive (X-). This produces a slight expected X/Y correlation: blame-assigning posts tend to fall in the lower-left quadrant. When analyzing, compute Pearson r between X and Y; if coupling is high, consider moving blame assignment onto X."
     },
-    {"name": "reply count", "from": "count", "verb": "of", "to": "reply", "type": "measure_unit", "unit": "replies"},
+    {"name": "reply count", "from": "count", "verb": "of", "to": "reply", "type": "measure_unit", "description": "the number of replies to a thread; the engagement proxy (color/size of the points)"},
     {"from": "connecting", "verb": "kind of", "to": "social valence"},
     {"from": "divisive", "verb": "kind of", "to": "social valence"},
     {"from": "contempt", "verb": "is evidence for", "to": "divisive"},
@@ -250,154 +244,18 @@
       "description": "'Alles kein Problem' (No problem at all), 2026-06-26T12:01"
     }
   ],
-  "axes_definition": {
-    "x": {
-      "word": "social valence",
-      "poles": "divisive (-1) <-> connecting (+1)",
-      "rationale": "Effect on social cohesion. Negative: camp-building, contempt, us-vs-them. Positive: common ground, understanding, bridge-building."
-    },
-    "y": {
-      "word": "constructive orientation",
-      "poles": "emphasize problem + assign blame (-1) <-> propose solution + call to action (+1)",
-      "rationale": "Negative pole unites two markers: (a) staying with the problem/affect and (b) assigning blame to others. Positive pole unites: (a) a concrete solution proposal and (b) a call to action.",
-      "coupling_note": "The blame-assignment marker is by definition also divisive (X-). This produces a slight expected X/Y correlation: blame-assigning posts tend to fall in the lower-left quadrant. When analyzing, compute Pearson r between X and Y; if coupling is high, consider moving blame assignment onto X."
-    },
-    "z_target": {"word": "reply count", "role": "engagement proxy (color/size of points)"}
-  },
-  "data_points": [
+  "sources": [
     {
-      "id": "thread_zukunftcom",
-      "author": "zukunftcom",
-      "word": "thread by zukunftcom",
-      "title": "Die Lösung?",
-      "title_en": "The solution?",
-      "datetime": "2026-06-26T11:57"
-    },
-    {
-      "id": "thread_udolein",
-      "author": "udolein",
-      "word": "thread by udolein",
-      "title": "Ich kann dieses deutsche Gejammer nicht mehr hören ....",
-      "title_en": "I can't stand this German whining anymore ....",
-      "datetime": "2026-06-27T15:31"
-    },
-    {
-      "id": "thread_z3m3",
-      "author": "Z3_M3",
-      "word": "thread by Z3_M3",
-      "title": "Die Leute stellen sich hier so an bei grad mal etwas ueber 40 Grad",
-      "title_en": "People are making such a fuss over barely above 40 degrees",
-      "datetime": "2026-06-27T09:02"
-    },
-    {
-      "id": "thread_whynodd",
-      "author": "Whynodd",
-      "word": "thread by Whynodd",
-      "title": "Zum Thema, wie Klimawandel persönlich ins Portemonnaie greift:",
-      "title_en": "On how climate change personally hits your wallet:",
-      "datetime": "2026-06-26T16:52"
-    },
-    {
-      "id": "thread_benzinabscheider",
-      "author": "Benzinabscheider",
-      "word": "thread by Benzinabscheider",
-      "title": "ab Montag wird es deutlich kühler",
-      "title_en": "starting Monday it'll be much cooler",
-      "datetime": "2026-06-26T18:46"
-    },
-    {
-      "id": "thread_foobar99",
-      "author": "foobar99",
-      "word": "thread by foobar99",
-      "title": "In zwei Monaten ist das Thema wieder vom Tisch",
-      "title_en": "In two months the topic will be off the table again",
-      "datetime": "2026-06-26T14:25"
-    },
-    {
-      "id": "thread_racer4711",
-      "author": "Racer4711",
-      "word": "thread by Racer4711",
-      "title": "Passt euch halt an",
-      "title_en": "Just adapt",
-      "datetime": "2026-06-27T22:08"
-    },
-    {
-      "id": "thread_solaire",
-      "author": "solaire",
-      "word": "thread by solaire",
-      "title": "Da kann mit Fakten kommen, aber",
-      "title_en": "You can come with facts, but",
-      "datetime": "2026-06-26T13:27"
-    },
-    {
-      "id": "thread_remindmelater",
-      "author": "RemindMeLater",
-      "word": "thread by RemindMeLater",
-      "title": "37°...",
-      "title_en": "37°...",
-      "datetime": "2026-06-26T23:57"
-    },
-    {
-      "id": "thread_noname8080",
-      "author": "noname8080",
-      "word": "thread by noname8080",
-      "title": "Realität oder Idealismus",
-      "title_en": "Reality or idealism",
-      "datetime": "2026-06-27T16:15"
-    },
-    {
-      "id": "thread_mmdga",
-      "author": "MmDGA",
-      "word": "thread by MmDGA",
-      "title": "Wir brauchen einfach mehr Technologieoffenheit, Verbrenner und Gaskraftwerke",
-      "title_en": "We just need more technology openness, combustion engines and gas power plants",
-      "datetime": "2026-06-26T15:46"
-    },
-    {
-      "id": "thread_notting",
-      "author": "notting",
-      "word": "thread by notting",
-      "title": "\"Forscher: Maßnahmen zur Luftverbesserung beschleunigen den Klimawandel\"",
-      "title_en": "\"Researchers: air-quality measures accelerate climate change\"",
-      "datetime": "2026-06-26T11:44"
-    },
-    {
-      "id": "thread_jochenmagnus",
-      "author": "Jochen Magnus",
-      "word": "thread by Jochen Magnus",
-      "title": "Frau Reiche ist in guten Gesprächen",
-      "title_en": "Ms. Reiche is in good talks",
-      "datetime": "2026-06-26T14:05"
-    },
-    {
-      "id": "thread_tutnix",
-      "author": "Tut nix zur Sache",
-      "word": "thread by Tut nix zur Sache",
-      "title": "Damit wäre die Frage \"Wann wird's mal wieder richtig Sommer?\" beantwortet.",
-      "title_en": "That answers the question 'When will it finally be proper summer again?'",
-      "datetime": "2026-06-26T12:56"
-    },
-    {
-      "id": "thread_sensonu",
-      "author": "sensonu",
-      "word": "thread by sensonu",
-      "title": "und die CxU hilft kräftig mit :-)",
-      "title_en": "and the CxU is helping out enthusiastically :-)",
-      "datetime": "2026-06-26T13:43"
-    },
-    {
-      "id": "thread_michaelffm",
-      "author": "MichaelFfm",
-      "word": "thread by MichaelFfm",
-      "title": "Alles kein Problem",
-      "title_en": "No problem at all",
-      "datetime": "2026-06-26T12:01"
+      "name": "heise online forum heatwave thread",
+      "url": "https://www.heise.de/forum/heise-online/Kommentare/Aktuelle-Hitzewelle-die-schlimmste-in-Westeuropa-seit-Beginn-der-Aufzeichnungen/",
+      "description": "heise online forum, comments on the article 'Aktuelle Hitzewelle die schlimmste in Westeuropa seit Beginn der Aufzeichnungen'; page 1 of 4 (16 of presumably more threads) captured 2026-06-28T12:39:27, which shows the reply count of each thread."
     }
   ],
   "values": [
     {
       "words": ["heise heatwave thread 2026-06", "thread by zukunftcom", "reply count"],
       "number": 0,
+      "source": "heise online forum heatwave thread",
       "description": "only thread on the page with no reply counter"
     },
     {
@@ -405,30 +263,31 @@
       "number": 0.7,
       "description": "connecting, solution-oriented hook; full text not visible"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by zukunftcom", "social valence", "confidence value"], "number": 0.5},
+    {"words": ["heise heatwave thread 2026-06", "thread by zukunftcom", "social valence", "confidence"], "number": 0.5},
     {"words": ["heise heatwave thread 2026-06", "thread by zukunftcom", "constructive orientation", "assumed"], "number": 0.9},
-    {"words": ["heise heatwave thread 2026-06", "thread by zukunftcom", "constructive orientation", "confidence value"], "number": 0.5},
-    {"words": ["heise heatwave thread 2026-06", "thread by udolein", "reply count"], "number": 22},
+    {"words": ["heise heatwave thread 2026-06", "thread by zukunftcom", "constructive orientation", "confidence"], "number": 0.5},
+    {"words": ["heise heatwave thread 2026-06", "thread by udolein", "reply count"], "number": 22, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by udolein", "social valence", "assumed"],
       "number": -0.7,
       "description": "contempt/whining frame, camp-building"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by udolein", "social valence", "confidence value"], "number": 0.7},
+    {"words": ["heise heatwave thread 2026-06", "thread by udolein", "social valence", "confidence"], "number": 0.7},
     {"words": ["heise heatwave thread 2026-06", "thread by udolein", "constructive orientation", "assumed"], "number": -0.6},
-    {"words": ["heise heatwave thread 2026-06", "thread by udolein", "constructive orientation", "confidence value"], "number": 0.6},
-    {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "reply count"], "number": 28},
+    {"words": ["heise heatwave thread 2026-06", "thread by udolein", "constructive orientation", "confidence"], "number": 0.6},
+    {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "reply count"], "number": 28, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "social valence", "assumed"],
       "number": -0.7,
       "description": "contempt, trivialization"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "social valence", "confidence value"], "number": 0.7},
+    {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "social valence", "confidence"], "number": 0.7},
     {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "constructive orientation", "assumed"], "number": -0.5},
-    {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "constructive orientation", "confidence value"], "number": 0.6},
+    {"words": ["heise heatwave thread 2026-06", "thread by Z3_M3", "constructive orientation", "confidence"], "number": 0.6},
     {
       "words": ["heise heatwave thread 2026-06", "thread by Whynodd", "reply count"],
       "number": 30,
+      "source": "heise online forum heatwave thread",
       "description": "highest reply count on the page"
     },
     {
@@ -436,140 +295,122 @@
       "number": 0.1,
       "description": "factual, slightly concern-oriented"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by Whynodd", "social valence", "confidence value"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by Whynodd", "social valence", "confidence"], "number": 0.4},
     {"words": ["heise heatwave thread 2026-06", "thread by Whynodd", "constructive orientation", "assumed"], "number": -0.1},
-    {"words": ["heise heatwave thread 2026-06", "thread by Whynodd", "constructive orientation", "confidence value"], "number": 0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "reply count"], "number": 23},
+    {"words": ["heise heatwave thread 2026-06", "thread by Whynodd", "constructive orientation", "confidence"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "reply count"], "number": 23, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "social valence", "assumed"],
       "number": -0.4,
       "description": "presumably ironic downplaying/trollbait"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "social valence", "confidence value"], "number": 0.45},
+    {"words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "social valence", "confidence"], "number": 0.45},
     {"words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "constructive orientation", "assumed"], "number": -0.5},
     {
-      "words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "constructive orientation", "confidence value"],
+      "words": ["heise heatwave thread 2026-06", "thread by Benzinabscheider", "constructive orientation", "confidence"],
       "number": 0.45
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "reply count"], "number": 22},
+    {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "reply count"], "number": 22, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by foobar99", "social valence", "assumed"],
       "number": -0.3,
       "description": "resignation/cynicism"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "social valence", "confidence value"], "number": 0.5},
+    {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "social valence", "confidence"], "number": 0.5},
     {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "constructive orientation", "assumed"], "number": -0.7},
-    {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "constructive orientation", "confidence value"], "number": 0.6},
-    {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "reply count"], "number": 21},
+    {"words": ["heise heatwave thread 2026-06", "thread by foobar99", "constructive orientation", "confidence"], "number": 0.6},
+    {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "reply count"], "number": 21, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by Racer4711", "social valence", "assumed"],
       "number": -0.5,
       "description": "dismissive, but implicit action reference"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "social valence", "confidence value"], "number": 0.55},
+    {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "social valence", "confidence"], "number": 0.55},
     {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "constructive orientation", "assumed"], "number": 0},
-    {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "constructive orientation", "confidence value"], "number": 0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by solaire", "reply count"], "number": 16},
+    {"words": ["heise heatwave thread 2026-06", "thread by Racer4711", "constructive orientation", "confidence"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by solaire", "reply count"], "number": 16, "source": "heise online forum heatwave thread"},
     {"words": ["heise heatwave thread 2026-06", "thread by solaire", "social valence", "assumed"], "number": -0.2},
-    {"words": ["heise heatwave thread 2026-06", "thread by solaire", "social valence", "confidence value"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by solaire", "social valence", "confidence"], "number": 0.4},
     {"words": ["heise heatwave thread 2026-06", "thread by solaire", "constructive orientation", "assumed"], "number": -0.2},
-    {"words": ["heise heatwave thread 2026-06", "thread by solaire", "constructive orientation", "confidence value"], "number": 0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "reply count"], "number": 13},
+    {"words": ["heise heatwave thread 2026-06", "thread by solaire", "constructive orientation", "confidence"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "reply count"], "number": 13, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "social valence", "assumed"],
       "number": 0,
       "description": "minimal hook, hard to code"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "social valence", "confidence value"], "number": 0.3},
+    {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "social valence", "confidence"], "number": 0.3},
     {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "constructive orientation", "assumed"], "number": -0.3},
-    {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "constructive orientation", "confidence value"], "number": 0.3},
-    {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "reply count"], "number": 10},
+    {"words": ["heise heatwave thread 2026-06", "thread by RemindMeLater", "constructive orientation", "confidence"], "number": 0.3},
+    {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "reply count"], "number": 10, "source": "heise online forum heatwave thread"},
     {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "social valence", "assumed"], "number": 0.2},
-    {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "social valence", "confidence value"], "number": 0.35},
+    {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "social valence", "confidence"], "number": 0.35},
     {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "constructive orientation", "assumed"], "number": 0.3},
-    {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "constructive orientation", "confidence value"], "number": 0.35},
-    {"words": ["heise heatwave thread 2026-06", "thread by MmDGA", "reply count"], "number": 9},
+    {"words": ["heise heatwave thread 2026-06", "thread by noname8080", "constructive orientation", "confidence"], "number": 0.35},
+    {"words": ["heise heatwave thread 2026-06", "thread by MmDGA", "reply count"], "number": 9, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by MmDGA", "social valence", "assumed"],
       "number": -0.4,
       "description": "presumably ironic/polemic, camp slogan"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by MmDGA", "social valence", "confidence value"], "number": 0.45},
+    {"words": ["heise heatwave thread 2026-06", "thread by MmDGA", "social valence", "confidence"], "number": 0.45},
     {
       "words": ["heise heatwave thread 2026-06", "thread by MmDGA", "constructive orientation", "assumed"],
       "number": 0.2,
       "description": "apparent solution proposal"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by MmDGA", "constructive orientation", "confidence value"], "number": 0.35},
-    {"words": ["heise heatwave thread 2026-06", "thread by notting", "reply count"], "number": 6},
+    {"words": ["heise heatwave thread 2026-06", "thread by MmDGA", "constructive orientation", "confidence"], "number": 0.35},
+    {"words": ["heise heatwave thread 2026-06", "thread by notting", "reply count"], "number": 6, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by notting", "social valence", "assumed"],
       "number": 0.1,
       "description": "factual"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by notting", "social valence", "confidence value"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by notting", "social valence", "confidence"], "number": 0.4},
     {"words": ["heise heatwave thread 2026-06", "thread by notting", "constructive orientation", "assumed"], "number": -0.1},
-    {"words": ["heise heatwave thread 2026-06", "thread by notting", "constructive orientation", "confidence value"], "number": 0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "reply count"], "number": 3},
+    {"words": ["heise heatwave thread 2026-06", "thread by notting", "constructive orientation", "confidence"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "reply count"], "number": 3, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "social valence", "assumed"],
       "number": -0.3,
       "description": "sarcastic allusion"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "social valence", "confidence value"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "social valence", "confidence"], "number": 0.4},
     {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "constructive orientation", "assumed"], "number": -0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "constructive orientation", "confidence value"], "number": 0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "reply count"], "number": 1},
+    {"words": ["heise heatwave thread 2026-06", "thread by Jochen Magnus", "constructive orientation", "confidence"], "number": 0.4},
+    {"words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "reply count"], "number": 1, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "social valence", "assumed"],
       "number": -0.1,
       "description": "gallows humor"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "social valence", "confidence value"], "number": 0.35},
+    {"words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "social valence", "confidence"], "number": 0.35},
     {"words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "constructive orientation", "assumed"], "number": -0.5},
     {
-      "words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "constructive orientation", "confidence value"],
+      "words": ["heise heatwave thread 2026-06", "thread by Tut nix zur Sache", "constructive orientation", "confidence"],
       "number": 0.4
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by sensonu", "reply count"], "number": 1},
+    {"words": ["heise heatwave thread 2026-06", "thread by sensonu", "reply count"], "number": 1, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by sensonu", "social valence", "assumed"],
       "number": -0.5,
       "description": "party-political blame assignment -> divisive"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by sensonu", "social valence", "confidence value"], "number": 0.5},
+    {"words": ["heise heatwave thread 2026-06", "thread by sensonu", "social valence", "confidence"], "number": 0.5},
     {
       "words": ["heise heatwave thread 2026-06", "thread by sensonu", "constructive orientation", "assumed"],
       "number": -0.7,
       "description": "pure blame assignment, no solution/action reference; example of X/Y coupling (lower-left quadrant)"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by sensonu", "constructive orientation", "confidence value"], "number": 0.5},
-    {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "reply count"], "number": 1},
+    {"words": ["heise heatwave thread 2026-06", "thread by sensonu", "constructive orientation", "confidence"], "number": 0.5},
+    {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "reply count"], "number": 1, "source": "heise online forum heatwave thread"},
     {
       "words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "social valence", "assumed"],
       "number": -0.2,
       "description": "presumably ironic downplaying"
     },
-    {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "social valence", "confidence value"], "number": 0.35},
+    {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "social valence", "confidence"], "number": 0.35},
     {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "constructive orientation", "assumed"], "number": -0.4},
-    {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "constructive orientation", "confidence value"], "number": 0.35}
-  ],
-  "analysis_notes": {
-    "hypothesis_precommit": "Divisive + problem-emphasizing/blame-assigning (lower-left quadrant) correlates positively with reply count; connecting + solution/action-calling (upper-right quadrant) correlates negatively. zukunftcom 'The solution?' sits upper-right with 0 replies and supports the hypothesis as a single case.",
-    "axis_coupling_precommit": "Expected Pearson correlation r(X,Y) > 0 (positive), because the blame-assignment marker pulls both axes toward negative. If r > 0.7: axes carry redundant information, move blame assignment onto X and reduce Y purely to solution/complaint.",
-    "confounders": [
-      "Reply count measures friction/disagreement, NOT agreement or read reach. Connecting posts can have high silent approval with few replies.",
-      "Posting time: earlier-posted threads have had more time to accumulate replies (time-on-page confounder). Consider normalizing to replies per hour.",
-      "Visibility/order in the forum affects reply count independent of content (position bias).",
-      "n=16, only page 1 of 4. No statistical significance, only hypothesis generation.",
-      "Coding by a single LLM coder, no inter-rater reliability (Cohen's kappa missing). Title-only coding without full text increases uncertainty."
-    ],
-    "next_steps": [
-      "Capture full text of all posts instead of titles only.",
-      "Add a second independent coder (human or other LLM) for inter-rater reliability.",
-      "Include all 4 pages + threads from other topics as control.",
-      "Normalize reply count to replies-per-hour-since-posting.",
-      "If available: use reach/views as a second engagement proxy alongside replies."
-    ]
-  }
+    {"words": ["heise heatwave thread 2026-06", "thread by MichaelFfm", "constructive orientation", "confidence"], "number": 0.35}
+  ]
 }

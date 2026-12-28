@@ -21,7 +21,7 @@
       "user_id": 3,
       "user": "zukunft.com system test",
       "function_id": 4,
-      "trace": "import_test_config",
+      "trace": "import_pod_config",
       "type_id": 3,
       "text": "pod setup",
       "description": "import of the pod base setup",

@@ -92,15 +92,57 @@ class url_mapper
         // the group id of a value or result is written short in a url (also as a '9'-prefixed
         // back target), but every object is loaded by the id as the database uses it; only the
         // id of a mask with a group id is read this way, because a short name of another object
-        // could look like a short group id (see views::GROUP_ID_MASKS_IDS)
+        // could look like a short group id (see views::GROUP_ID_MASKS_CODE_IDS)
         foreach ($std_array as $key => $value) {
             [$prefix, $base_key] = url_var::split_prefix((string)$key);
-            $msk_id = (int)($std_array[$prefix . url_var::MASK] ?? 0);
-            if ($base_key == url_var::ID and is_string($value) and in_array($msk_id, views::GROUP_ID_MASKS_IDS)) {
+            $msk_code_id = url_var::view_code_id($std_array[$prefix . url_var::MASK] ?? 0);
+            if ($base_key == url_var::ID and is_string($value)
+                and in_array($msk_code_id, views::GROUP_ID_MASKS_CODE_IDS, true)) {
                 $std_array[$key] = group_id_url::from_url($value);
             }
         }
         return $std_array;
+    }
+
+    /**
+     * the language that a url names in its own format, detected like url_to_standard does, but
+     * without the mapping of the other keys, because the language is needed before the database
+     * is opened (see frontend::start)
+     * e.g. "de" for the standard url "?m=1&q=de" and for the human url "?mask_id=entry_view&language=de"
+     *
+     * @param array $url_array the url in any possible format of the array keys
+     * @return string|null the code id of the language e.g. "de" or null if the url names none
+     */
+    function language_of_url(array $url_array): ?string
+    {
+        $key = url_var::LANGUAGE;
+        if (array_key_exists(url_var::MASK_HUMAN, $url_array)) {
+            $key = $this->format_key(url_var::LANGUAGE, url_var::HUMAN_TO_STD);
+        } elseif (array_key_exists(url_var::MASK_POD, $url_array)) {
+            $key = $this->format_key(url_var::LANGUAGE, url_var::POD_TO_STD);
+        }
+        $lan = $url_array[$key] ?? '';
+        $result = null;
+        if (is_string($lan) and $lan != '') {
+            $result = $lan;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $std_key the key of the standard url e.g. url_var::LANGUAGE
+     * @param array $map_lst the mapping of a url format to the standard keys e.g. url_var::HUMAN_TO_STD
+     * @return string the key of the url format e.g. url_var::LANGUAGE_HUMAN or an empty string if the format has none
+     */
+    private function format_key(string $std_key, array $map_lst): string
+    {
+        $result = '';
+        foreach ($map_lst as $map) {
+            if ($result == '' and ($map[1] ?? '') == $std_key) {
+                $result = $map[0];
+            }
+        }
+        return $result;
     }
 
     private function human_url_to_standard(array $url_array, user_message $msg): array
@@ -171,6 +213,22 @@ class url_mapper
                 $json[$json_fld] = $this->to_human_assoc($part, $msg);
             }
         }
+        // the reference rows by their row number, because the same url var is used in each row
+        $ref_rows = [];
+        foreach (url_var::ref_rows($url_array) as $row => $fields) {
+            $ref_rows[$row] = $this->to_human_assoc($fields, $msg);
+        }
+        if ($ref_rows != []) {
+            $json[json_fields::URL_PART_REF_ROW] = $ref_rows;
+        }
+        // the triple rows of a new word in the same way
+        $triple_rows = [];
+        foreach (url_var::triple_rows($url_array) as $row => $fields) {
+            $triple_rows[$row] = $this->to_human_assoc($fields, $msg);
+        }
+        if ($triple_rows != []) {
+            $json[json_fields::URL_PART_TRIPLE_ROW] = $triple_rows;
+        }
         return json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
     }
 
@@ -221,10 +279,11 @@ class url_mapper
                 // mapped (and the action / step / mask value converted) and re-apply the prefix to the
                 // human key, so the human url shows e.g. 8name / 9mask_id instead of reporting the
                 // prefixed key as missing
-                [$prefix, $base_key] = url_var::split_prefix((string)$std_key);
+                // a '6'-prefixed reference row keeps its row number at the end of the human key too
+                [$prefix, $base_key, $row] = url_var::split_ref_row((string)$std_key);
                 if (array_key_exists($base_key, $map_pos)) {
                     $pos = $map_pos[$base_key];
-                    $target_key = $prefix . $map_lst[$pos][0];
+                    $target_key = $prefix . $map_lst[$pos][0] . $row;
                     if ($base_key == url_var::ACTION) {
                         $value = $this->map_std_action_to($value, $msg);
                     }
@@ -236,6 +295,9 @@ class url_mapper
                     }
                     if ($base_key == url_var::PHRASE_DATA_WALK) {
                         $value = $this->map_std_phrase_data_walk_to($value, $msg);
+                    }
+                    if ($base_key == url_var::EXPORT_FORMAT) {
+                        $value = $this->map_std_export_format_to($value, $msg);
                     }
                     if ($base_key == url_var::MASK) {
                         $value = $this->map_std_mask_to($value);
@@ -382,6 +444,24 @@ class url_mapper
         );
     }
 
+    /**
+     * @param string $std_value the export format of a url e.g. json of a human url or efj
+     * @param user_message $msg to report a format that the map does not know
+     * @return string the export format as the standard url value e.g. efj
+     */
+    private function map_human_export_format_to_std(
+        string       $std_value,
+        user_message $msg
+    ): string
+    {
+        return $this->map_value_to_std(
+            $std_value,
+            $msg,
+            url_var::HUMAN_TO_STD_EXPORT_FORMAT_VAL,
+            'url_var::HUMAN_TO_STD_EXPORT_FORMAT_VAL'
+        );
+    }
+
     private function map_std_action_to(
         string       $std_value,
         user_message $msg
@@ -431,6 +511,24 @@ class url_mapper
             $msg,
             url_var::HUMAN_TO_STD_PHRASE_DATA_WALK_VAL,
             'url_var::HUMAN_TO_STD_PHRASE_DATA_WALK_VAL'
+        );
+    }
+
+    /**
+     * @param string $std_value the export format as the standard url value e.g. efj
+     * @param user_message $msg to report a format that the map does not know
+     * @return string the export format of the human url e.g. json
+     */
+    private function map_std_export_format_to(
+        string       $std_value,
+        user_message $msg
+    ): string
+    {
+        return $this->map_std_value_to(
+            $std_value,
+            $msg,
+            url_var::HUMAN_TO_STD_EXPORT_FORMAT_VAL,
+            'url_var::HUMAN_TO_STD_EXPORT_FORMAT_VAL'
         );
     }
 
@@ -523,6 +621,10 @@ class url_mapper
         $key = url_var::PHRASE_DATA_WALK;
         if (array_key_exists($key, $std_array)) {
             $std_array[$key] = $this->map_human_phrase_data_walk_to_std($std_array[$key], $msg);
+        }
+        $key = url_var::EXPORT_FORMAT;
+        if (array_key_exists($key, $std_array)) {
+            $std_array[$key] = $this->map_human_export_format_to_std($std_array[$key], $msg);
         }
         return $std_array;
     }

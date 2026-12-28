@@ -122,8 +122,11 @@ class view_sys_list extends type_list
         if ($db_lst != null) {
             foreach ($db_lst as $db_row) {
                 $msk = new view($this->usr);
-                $msk->row_mapper_sandbox($db_row, $msg);
-                $msk_lst[] = $msk;
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($msk->row_mapper_sandbox($db_row, $row_msg)) {
+                    $msk_lst[] = $msk;
+                }
+                $msg->merge($row_msg);
             }
         }
         // the component links and the components of all system views are loaded with one query each
@@ -164,6 +167,40 @@ class view_sys_list extends type_list
         $sc->add_where(fields::FLD_CODE_ID, '', sql_par_type::NOT_NULL);
         $sc->set_order(view_fields::FLD_ID);
         $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
+     * read only the code ids of the system views, i.e. without the components that load_list adds to each view
+     * @param sql_db $db_con the open database connection
+     * @param user_message $msg to report a problem of the load
+     * @return array the code id of each system view by its database id
+     */
+    function load_code_ids(sql_db $db_con, user_message $msg): array
+    {
+        $qp = $this->load_sql_code_ids($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'system view code ids');
+        return array_column($db_rows === false ? [] : $db_rows, fields::FLD_CODE_ID, view_fields::FLD_ID);
+    }
+
+    /**
+     * set the SQL query parameters to load only the id and the code id of the system views,
+     * which are the only fields of a view that the cache user of the database can read
+     * @param sql_creator $sc with the target db_type set
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_code_ids(sql_creator $sc): sql_par
+    {
+        $sc->set_class(view::class);
+        $qp = new sql_par(self::class);
+        $qp->name .= 'code_ids';
+        $sc->set_name($qp->name);
+        $sc->set_fields([view_fields::FLD_ID, fields::FLD_CODE_ID]);
+        $sc->add_where(fields::FLD_CODE_ID, '', sql_par_type::NOT_NULL);
+        $sc->set_order(view_fields::FLD_ID);
+        // the view name would be added with the id
+        $qp->sql = $sc->sql(has_id: false);
         $qp->par = $sc->get_par();
         return $qp;
     }

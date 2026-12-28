@@ -52,8 +52,10 @@ namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
+include_once paths::SHARED . 'api.php';
 include_once paths::SHARED . 'url_var.php';
 
+use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
@@ -65,6 +67,9 @@ class server_guard
     // the loopback addresses that mark a server-to-server call on the same host (see from_own_pod)
     private const array LOOPBACK_ADDRESSES = ['127.0.0.1', '::1'];
 
+    // the switches of the whitelists, which only the server admin page changes
+    private const string STATE_FILE = ROOT_PATH . 'server_admin' . DIRECTORY_SEPARATOR . 'state.json';
+
     /**
      * reject the current request if it violates an active whitelist.
      * safe to call on every request: it does nothing unless a whitelist is on.
@@ -75,7 +80,7 @@ class server_guard
         if (!defined('ROOT_PATH')) {
             return;
         }
-        $state = self::read_state(ROOT_PATH . 'server_admin' . DIRECTORY_SEPARATOR . 'state.json');
+        $state = self::read_state(self::STATE_FILE);
 
         // IP whitelist works for every request, even anonymous ones
         if ($state['ip_whitelist_active'] ?? false) {
@@ -120,7 +125,7 @@ class server_guard
         if (!defined('ROOT_PATH')) {
             return false;
         }
-        $state = self::read_state(ROOT_PATH . 'server_admin' . DIRECTORY_SEPARATOR . 'state.json');
+        $state = self::read_state(self::STATE_FILE);
         if (!($state['user_whitelist_active'] ?? false)) {
             return false;
         }
@@ -287,11 +292,59 @@ class server_guard
      */
     public static function from_own_pod(): bool
     {
-        $forwarded = isset($_SERVER['HTTP_X_FORWARDED_FOR']) || isset($_SERVER['HTTP_X_REAL_IP']);
+        $forwarded = isset($_SERVER['HTTP_X_FORWARDED_FOR'])
+            || isset($_SERVER['HTTP_X_REAL_IP'])
+            || isset($_SERVER['HTTP_FORWARDED']);
         return self::is_own_pod_call(
             $_SERVER['REMOTE_ADDR'] ?? '',
             $_SERVER['SERVER_ADDR'] ?? '',
             $forwarded);
+    }
+
+    /**
+     * true if the request is an api call of the own html frontend: sent by this pod itself with the
+     * pod secret of the .env, so that the api acts for the visitor that the frontend names (see
+     * frontend_user_id) and needs no anti csrf token of a session, because the frontend has checked
+     * the token of the form of the visitor before and calls the api without the session
+     * $_SERVER is read here because this is the request boundary, like same_origin / enforce
+     * @return bool true if the request has been sent by the own frontend
+     */
+    public static function from_own_frontend(): bool
+    {
+        $sent_secret = $_SERVER[api::POD_SECRET_SERVER_KEY] ?? '';
+        $result = self::is_frontend_call($sent_secret, POD_SECRET, self::from_own_pod());
+        return $result;
+    }
+
+    /**
+     * pure decision of from_own_frontend
+     * @param string $sent_secret the pod secret sent with the request ('' if none)
+     * @param string $pod_secret the pod secret of the .env ('' for a pod without secret)
+     * @param bool $own_pod true if the request has been sent by this pod itself (see from_own_pod)
+     * @return bool true if the request has been sent by the own frontend
+     */
+    public static function is_frontend_call(string $sent_secret, string $pod_secret, bool $own_pod): bool
+    {
+        $result = false;
+        // an empty pod secret never matches, so that a call without the header is no call of the frontend
+        if ($own_pod and $pod_secret !== '') {
+            $result = hash_equals($pod_secret, $sent_secret);
+        }
+        return $result;
+    }
+
+    /**
+     * the visitor for whom the own html frontend calls the api, because such a call comes from the ip
+     * of the pod and has no session (see user::get)
+     * @return int the id of the visitor or 0 if the request is no call of the own frontend
+     */
+    public static function frontend_user_id(): int
+    {
+        $result = 0;
+        if (self::from_own_frontend()) {
+            $result = (int)($_SERVER[api::POD_USER_SERVER_KEY] ?? 0);
+        }
+        return $result;
     }
 
     /**
@@ -329,7 +382,7 @@ class server_guard
      */
     public static function csrf_token_valid(): bool
     {
-        $sent_token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+        $sent_token = $_SERVER[api::CSRF_TOKEN_SERVER_KEY] ?? '';
         $session_token = $_SESSION[url_var::SESSION_TOKEN] ?? '';
         return $session_token !== '' && hash_equals($session_token, $sent_token);
     }
@@ -375,6 +428,21 @@ class server_guard
                 'server_guard'
             );
         }
+    }
+
+    /**
+     * the whitelists that have been switched on, e.g. to inform the admin once (see job_critical_check)
+     * @param int $since the unix time from which a change of the switches is relevant
+     * @param string $file the file with the switches, given for the unit test
+     * @return int the number of the active whitelists or zero if the switches have not been changed since the time
+     */
+    public static function whitelists_switched_on(int $since, string $file = self::STATE_FILE): int
+    {
+        $result = 0;
+        if (is_readable($file) and filemtime($file) >= $since) {
+            $result = count(array_filter(self::read_state($file)));
+        }
+        return $result;
     }
 
     /** @return array{user_whitelist_active:bool,ip_whitelist_active:bool} */
@@ -443,7 +511,14 @@ class server_guard
             if ($bin_net === false || strlen($bin_net) !== strlen($bin_ip)) {
                 return false;
             }
+            if (!ctype_digit((string)$bits)) {
+                return false;
+            }
             $bits = (int)$bits;
+            $max_bits = strlen($bin_ip) * 8;
+            if ($bits < 0 || $bits > $max_bits) {
+                return false;
+            }
             $bytes = intdiv($bits, 8);
             $rem = $bits % 8;
             if ($bytes > 0 && substr($bin_ip, 0, $bytes) !== substr($bin_net, 0, $bytes)) {

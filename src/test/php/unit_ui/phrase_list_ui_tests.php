@@ -111,6 +111,23 @@ class phrase_list_ui_tests
 
         $t->html_page_test($test_page, 'phrase_list', 'phrase_list', $msg);
 
+        // a word and a triple with the same name e.g. "operating income" in the datalist of an add form
+        $t->subheader($ts . 'sort by name');
+        $test_name = 'two phrases with the same name are sorted by their id';
+        $same_trp = new phrase($phr_city->api_json());
+        $same_trp->set_name($phr_ch_ui->name());
+        $tie_lst = new phrase_list();
+        $tie_lst->add_phrase($phr_ch_ui);
+        $tie_lst->add_phrase($same_trp);
+        $tie_ids = [$same_trp->id(), $phr_ch_ui->id()];
+        $t->assert($test_name, array_keys($tie_lst->lst_key_sort_by_name()), $tie_ids);
+        // negative: the order of the load does not change the order
+        $test_name = '... also if they are added the other way round';
+        $rev_lst = new phrase_list();
+        $rev_lst->add_phrase($same_trp);
+        $rev_lst->add_phrase($phr_ch_ui);
+        $t->assert($test_name, array_keys($rev_lst->lst_key_sort_by_name()), $tie_ids);
+
         // the phrase list uses the add function of sandbox_list_named
         $t->subheader($ts . 'add');
 
@@ -129,6 +146,18 @@ class phrase_list_ui_tests
         $t->assert_false($test_name, $added);
         $msg->reset();
 
+        // the loading step of a slow page names the first phrases of a load as plain text
+        $t->subheader($ts . 'short names');
+        $test_name = 'the short names of a long list end with the number of the other phrases';
+        $long_names = $t_phr->list_zh_ui()->short_names();
+        $t->assert_text_contains($test_name, $long_names, msg_id::MORE->text());
+        $test_name = '... and leave out the phrases after the name list limit';
+        $t->assert_text_not_contains($test_name, $long_names, word_names::COMPANY);
+        // negative: a list within the limit names all phrases without the tail
+        $test_name = 'the short names of a short list have no tail';
+        $short_names = $lst->short_names();
+        $t->assert_text_not_contains($test_name, $short_names, msg_id::MORE->text());
+
         // the related words and triples of a page split a phrase list by the class of the phrase
         $t->subheader($ts . 'filter');
         $test_name = 'the words of the currency list include the word Euro';
@@ -143,6 +172,13 @@ class phrase_list_ui_tests
         $test_name = '... but not the word Euro';
         $trp_names = $t_phr->list_currency_ui()->only_triples($msg)->names();
         $t->assert_contains_not($test_name, $trp_names, word_names::EURO);
+        $msg->reset();
+        // every page lowers the digits of the chemical formulas of the system phrases (view_exe::show)
+        $test_name = 'the chemical formulas of the system phrases include CO2';
+        $chm_names = $t_phr->list_chemical_formula_cache_ui()->chemical_formula_names($msg);
+        $t->assert_contains($test_name, $chm_names, word_names::CO2);
+        $test_name = '... but not the unit kWh';
+        $t->assert_contains_not($test_name, $chm_names, word_names::KWH);
         $msg->reset();
 
         /*

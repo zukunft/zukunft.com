@@ -56,6 +56,7 @@ include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::MODEL_IMPORT . 'json_key_scan.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_VALUE . 'value_text.php';
@@ -66,20 +67,27 @@ include_once paths::MODEL_VIEW . 'view_list.php';
 include_once paths::MODEL_VIEW . 'view_relation.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::SHARED_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'files.php';
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
@@ -98,13 +106,17 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\files;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use WeakReference;
 
 class import
 {
@@ -119,6 +131,9 @@ class import
 
     // the bytes speeds of config.yaml are in MB per second, but the file size is in bytes
     const int BYTES_PER_MB = 1000000;
+    // an import that is expected to take longer writes the start and the end of each step,
+    // so that a hang shows the step that has started but not ended e.g. of the XBRL fileset
+    const float LONG_IMPORT_SEC = 30.0;
 
     // the config.yaml name of the store speed of the objects of a section of the import json,
     // so that the time of a direct import is estimated by the number of objects and not by the
@@ -206,6 +221,32 @@ class import
 
     // timestamp of the last message shown to the user
     public float $last_display_time;
+    // the seconds between two messages, read once per import because display_due is called for each object
+    private int|float|string|null $response_time = null;
+    // the last step note that the throttle has skipped, shown by the note timer if the step is still
+    // running after a second, so that the throttle never hides a step that hangs
+    private string $pending_note = '';
+    // the note of the step that runs at the moment and its start, repeated by the note timer with the
+    // functions that run, so that a step that loops shows where it loops
+    private string $running_note = '';
+    private float $running_time = 0;
+    // the import whose skipped note the timer shows, weak so that a freed import cancels its timer
+    private static ?WeakReference $pending_imp = null;
+    // the seconds after a skipped note until the timer shows it, an int because the timer counts seconds
+    const int NOTE_TIMER_SEC = 1;
+    // the seconds until the timer repeats the note of a step that is still running
+    const int NOTE_REPEAT_SEC = 10;
+    // the number of functions that the timer names, starting with the one that runs
+    const int NOTE_TRACE_DEPTH = 6;
+    // the frames of the timer itself at the start of the trace: the location function, the timer
+    // function and the signal handler closure
+    const int NOTE_TRACE_SKIP = 3;
+    // the seconds of the php garbage collection since the last line from which the next line names it,
+    // because during a collection no php code and no note timer runs, so a long one looks like a hang
+    const float GC_NOTE_SEC = 1.0;
+    // the garbage collection time and runs until the last line, to name only the part since then
+    private float $gc_time_shown = 0;
+    private int $gc_runs_shown = 0;
 
     // statistic data
     public ?int $users_done = 0;
@@ -236,11 +277,16 @@ class import
     public ?int $view_validations_failed = 0;
     public ?int $system_done = 0;
     public ?int $system_failed = 0;
+    // the number of objects of the json of put_json by the change table of their type e.g. [words => 2],
+    // which are all saved only if put_json returns true
+    public array $counts = [];
 
     function __construct(string $file_name = '')
     {
         $this->start_time = microtime(true);
         $this->last_display_time = microtime(true);
+        // the garbage collection counts for the whole process, so only the part of this import is named
+        $this->gc_note();
         $this->msg_id = msg_id::IMPORT_JSON;
         if ($file_name != '') {
             $this->file_name = $file_name;
@@ -252,6 +298,14 @@ class import
         $this->est_time_create = 0.5;
         $this->est_time_store = 2.4;
         $this->time_exp_act = 3;
+    }
+
+    /**
+     * stop the note timer, so that a finished import never shows its skipped step note
+     */
+    function __destruct()
+    {
+        $this->stop_note_timer();
     }
 
 
@@ -270,14 +324,13 @@ class import
     private function time_stamp(): string
     {
         global $sys;
-        // align the displayed timestamp with the test / script log start so that, when the import is
-        // called from a test run, its lines continue the runtime timestamp of the test instead of
-        // restarting at zero; the internal time counting (progress and estimates) keeps $this->start_time
-        $ref = $this->start_time;
+        // the timestamp of the test / script log, so that, when the import is called from a test run, its lines
+        // continue the runtime timestamp of the test instead of restarting at zero and count as a line of the log
+        // e.g. for its progress; the internal time counting (progress and estimates) keeps $this->start_time
         if (isset($sys->log_txt)) {
-            $ref = $sys->log_txt->start_time();
+            return $sys->log_txt->time_stamp();
         }
-        return sprintf('%08.4f', microtime(true) - $ref) . ' ';
+        return sprintf('%08.4f', microtime(true) - $this->start_time) . ' ';
     }
 
 
@@ -286,7 +339,7 @@ class import
      * @param int $processed the number of processed objects until now
      * @param float $per_sec the expected number of words that can be analysed per second
      * @param string $sample a sample text what is imported at the moment
-     * @param bool $show if true the message should be preferred shown to the user
+     * @param bool $show if true the message of a long import is shown without the throttle
      * @param bool $stat if true the statistic of the import should be shown
      * @return void
      */
@@ -299,21 +352,19 @@ class import
     ): void
     {
         global $mtr;
-        global $cfg;
 
         $lib = new library();
 
         // fix the time
         $check_time = microtime(true);
-
-        // get the updated configuration settings
-        $ui_response_time = $cfg->get_by([triples::RESPONSE_TIME, words::MIN, words::FRONTEND, words::BEHAVIOUR]);
+        // a forced line only for a long import, so that the many short imports of a test run write at most one line
+        // per response time target
+        $due = $this->display_due($check_time, ($show and $this->is_long()));
 
         // calc the time statistics
-        $time_since_last_display = $check_time - $this->last_display_time;
         $total_time = 0;
         $processed_per_sec = 0;
-        if ($stat or $show or ($time_since_last_display > $ui_response_time)) {
+        if ($stat or $due) {
             $total_time = $check_time - $this->start_time;
             $step_time = $check_time - $this->start_time_step;
             if ($step_time > 0) {
@@ -333,7 +384,7 @@ class import
         $times = '';
         $part = '';
         $speed = '';
-        if ($stat or $show or ($time_since_last_display > $ui_response_time)) {
+        if ($stat or $due) {
             $name = $mtr->txt($this->msg_id) . ' ' . basename($this->file_name);
             if (!is_string($this->step)) {
                 $step = ' ' . $this->step->text();
@@ -369,11 +420,47 @@ class import
 
         if ($stat) {
             echo $this->time_stamp() . $name . $final_time . $step . $speed . "\n";
-        } elseif ($show or ($time_since_last_display > $ui_response_time)) {
+        } elseif ($due) {
             //echo '<br><br>import' . $progress . ' done<br>';
-            echo $this->time_stamp() . $name . $progress . $times . $part . $speed . $sample . "\n";
+            echo $this->time_stamp() . $name . $progress . $times . $part . $speed . $sample . $this->gc_note() . "\n";
             $this->last_display_time = microtime(true);
         }
+        if ($stat) {
+            // the statistic is the end of the import, so the timer has nothing to repeat anymore
+            $this->end_notes();
+        } elseif ($due) {
+            // a shown line tells where the import is, so a skipped note before it is no longer needed,
+            // but the step is still running, so the timer repeats its note if no newer line follows
+            $this->pending_note = '';
+            $this->start_note_timer(self::NOTE_REPEAT_SEC);
+        }
+    }
+
+    /**
+     * the throttle of the progress messages: a message is due only if the last message has been
+     * shown longer ago than the response time target of config.yaml e.g. one second
+     *
+     * @param float $check_time the timestamp of the check e.g. microtime(true)
+     * @param bool $forced true to show the message without the throttle e.g. the real speed of a section of a long import
+     * @return bool true if the next progress message should be shown
+     */
+    private function display_due(float $check_time, bool $forced = false): bool
+    {
+        global $cfg;
+        $this->response_time ??= $cfg->get_by([triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR],
+            def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        return self::progress_due($check_time - $this->last_display_time, (float)$this->response_time, $forced);
+    }
+
+    /**
+     * @param float $since_last the seconds since the last message of the import
+     * @param float $after_sec the response time target of config.yaml
+     * @param bool $forced true to show the message without the throttle
+     * @return bool true if the next progress message should be shown
+     */
+    static function progress_due(float $since_last, float $after_sec, bool $forced): bool
+    {
+        return ($forced or $since_last > $after_sec);
     }
 
     /**
@@ -417,6 +504,8 @@ class import
             // analyse the import file
             $this->step_main_start(msg_id::COUNT, $this->est_time_create);
             $dto = $this->get_data_object_yaml($yaml_array, $msg);
+            // a yaml key only names a triple, so an existing triple keeps its link
+            $dto->triple_list()->set_links_by_db_name($msg);
             $this->step_main_end();
 
             // write to the database
@@ -463,6 +552,7 @@ class import
             triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_BYTE_PER_SEC);
 
         $size = strlen($json_str);
+        $imp_msg = $this->import_message($msg);
 
         // read the import file
         $this->step_main_start(msg_id::READ, $this->est_time_decode);
@@ -472,27 +562,177 @@ class import
         $this->step_main_end();
 
         if ($json_array == null) {
-            $msg->add(msg_id::JSON_DECODE,
+            $imp_msg->add(msg_id::JSON_DECODE,
                 [msg_id::VAR_JSON_TEXT => $json_str]);
         } else {
 
             // analyse the import file
             $this->step_main_start(msg_id::COUNT, $this->est_time_create);
-            $dto = $this->get_data_object($json_array, $msg, $size);
+            $dto = $this->get_data_object($json_array, $imp_msg, $size);
             $this->step_main_end();
 
             // write to the database
             $this->step_main_start(msg_id::SAVE, $this->est_time_store);
-            $dto->save($msg, $this);
+            $dto->save($imp_msg, $this);
+            $this->counts = $dto->counts_by_table();
             $this->step_main_end();
 
+            // also after a problem, because the objects before the problem are saved
+            $this->drop_cached_answers();
         }
 
         // show the import result
-        $this->end($msg, $size, $store_per_sec);
+        $this->end($imp_msg, $size, $store_per_sec);
+        $msg->merge($imp_msg);
 
         $sys->times->switch();
         return $msg->is_ok();
+    }
+
+    /**
+     * the message of an import: a buffer in the default language, because the names of an import file are in the
+     * default language and its translations are explicit, so an upload from a page with ?q=de must not compare the
+     * file with the German texts; the message of the request keeps its language for the rest of the request
+     *
+     * @param user_message $msg the message of the request e.g. with the language of the page
+     * @return user_message the buffer of the import, which the caller merges into $msg after the import
+     */
+    function import_message(user_message $msg): user_message
+    {
+        $imp_msg = $msg->clone_reset(); // a buffer in the default language, merged by the caller after the import
+        $imp_msg->lan_id = languages::DEFAULT_ID;
+        return $imp_msg;
+    }
+
+    /**
+     * import the json file that a user has uploaded on the import view as the requesting user, like the put of
+     * api/json, but only for a user who may import (put_permitted) and only a json file of this request within the
+     * size limit
+     *
+     * @param array $upload the entry of the uploaded file as php gives it in $_FILES e.g. with the name, the size and the tmp name
+     * @param bool $is_uploaded true if php has received the file with this request (is_uploaded_file of the entry point)
+     * @param user_message $msg with the requesting user, who imports, and to report why the file is refused
+     * @return bool true if the file has been imported; the number of objects per type is in $this->counts
+     */
+    function put_upload(array $upload, bool $is_uploaded, user_message $msg): bool
+    {
+        $result = false;
+        if (!$this->upload_refused($upload, $is_uploaded, $msg)) {
+            $this->file_name = $upload[rest_ctrl::UPLOAD_NAME];
+            $json_str = file_get_contents($upload[rest_ctrl::UPLOAD_TMP_NAME]);
+            if ($json_str === false) {
+                $msg->add(msg_id::IMPORT_READ_ERROR, [
+                    msg_id::VAR_FILE_TYPE => files::JSON,
+                    msg_id::VAR_FILE_NAME => $this->file_name
+                ]);
+            } elseif (new json_key_scan()->has_unique_keys($this->file_name, $json_str, $msg)) {
+                // the import writes its progress for the console, which is no part of the page
+                ob_start();
+                $result = $this->put_json($json_str, $msg);
+                ob_end_clean();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
+     * @param user_message $msg with the requesting user
+     * @return bool true if the requesting user may import, which is the same right as for the upload of a file:
+     *              every user who may change data, because the save refuses the users, the ip ranges and the verbs
+     *              of a user who is no admin (user::import_permitted, ip_range::save, verb::save)
+     */
+    function put_permitted(user_message $msg): bool
+    {
+        return ($msg->usr !== null and $msg->usr->id() > 0 and !$msg->usr->is_blocked());
+    }
+
+    /**
+     * @param array $upload the entry of the uploaded file as php gives it in $_FILES
+     * @param bool $is_uploaded true if php has received the file with this request
+     * @param user_message $msg with the requesting user and to report why the file is refused
+     * @return bool true if the file must not be imported, which $msg explains
+     */
+    private function upload_refused(array $upload, bool $is_uploaded, user_message $msg): bool
+    {
+        $file_name = $upload[rest_ctrl::UPLOAD_NAME] ?? '';
+        $size = (int)($upload[rest_ctrl::UPLOAD_SIZE] ?? 0);
+        $limit_mb = $this->limit_mb();
+        $is_json = str_ends_with(strtolower($file_name), files::JSON);
+        $vars = [msg_id::VAR_FILE_NAME => $file_name];
+        $refused = true;
+        if (!$this->put_permitted($msg)) {
+            $msg->add(msg_id::IMPORT_UPLOAD_NOT_PERMITTED, $vars);
+        } elseif (!$is_uploaded) {
+            $msg->add(msg_id::IMPORT_UPLOAD_MISSING, $vars);
+        } elseif (!$is_json) {
+            $msg->add(msg_id::IMPORT_UPLOAD_NO_JSON, $vars);
+        } elseif ($size <= 0) {
+            $msg->add(msg_id::IMPORT_UPLOAD_EMPTY, $vars);
+        } elseif ($size > $this->limit_bytes($limit_mb)) {
+            $vars[msg_id::VAR_VALUE] = $size;
+            $vars[msg_id::VAR_VALUE_CHK] = $limit_mb;
+            $msg->add(msg_id::IMPORT_UPLOAD_TOO_BIG, $vars);
+        } else {
+            $refused = false;
+        }
+        return $refused;
+    }
+
+    /**
+     * @return float the import limit of this pod in MB, the same for an uploaded file and the json of api/json PUT
+     */
+    function limit_mb(): float
+    {
+        global $cfg;
+        return (float)$cfg->get_by([triples::FILE_SIZE, words::LIMIT, words::IMPORT], def::FALLBACK_IMPORT_FILE_MB);
+    }
+
+    /**
+     * @param float $limit_mb the import limit e.g. of limit_mb()
+     * @return int the import limit in bytes e.g. to read not more of a request body than needed to refuse it
+     */
+    function limit_bytes(float $limit_mb): int
+    {
+        // round, because e.g. 0.3 * 1000000 is 299999.99999999994 as a float
+        return (int)round($limit_mb * self::BYTES_PER_MB);
+    }
+
+    /**
+     * public, because it decides if the json of api/json PUT is imported, so it is unit tested
+     * @param string $json_str the json of the request body, read up to one byte more than the limit
+     * @param float $limit_mb the import limit e.g. of limit_mb()
+     * @param user_message $msg to report why the json is refused
+     * @return bool true if the json must not be imported, which $msg explains
+     */
+    function body_refused(string $json_str, float $limit_mb, user_message $msg): bool
+    {
+        $refused = strlen($json_str) > $this->limit_bytes($limit_mb);
+        if ($refused) {
+            $msg->add(msg_id::IMPORT_BODY_TOO_BIG, [msg_id::VAR_VALUE_CHK => $limit_mb]);
+        }
+        return $refused;
+    }
+
+    /**
+     * remove the cached pages and api answers of all users, because an import changes the standard
+     * data that every user sees; a failure is only logged, because a page that is cleared too late
+     * is a stale page, not a lost import
+     *
+     * @return void
+     */
+    private function drop_cached_answers(): void
+    {
+        global $db_con;
+
+        // the unit tests check the import messages without a database, so there is no cache to remove
+        if ($db_con->is_open()) {
+            $del_msg = new user_message(user::system()); // not reported, see above
+            new db_cache_page()->del_data_answers($del_msg);
+            if (!$del_msg->is_ok()) {
+                log_warning('removing the cached pages after an import failed because ' . $del_msg->get_message());
+            }
+        }
     }
 
     /**
@@ -511,16 +751,21 @@ class import
 
         // the work of the import itself; the database steps are counted in their own sections
         $sys->times->switch(system_time_type::IMPORT);
+        $imp_msg = $this->import_message($msg);
         $json_array = json_decode($json_str, true);
         if ($json_array == null) {
             if ($json_str != '') {
-                $msg->add(msg_id::JSON_DECODE_FAILED, [msg_id::VAR_JSON_TEXT => $json_str]);
+                $imp_msg->add(msg_id::JSON_DECODE_FAILED, [msg_id::VAR_JSON_TEXT => $json_str]);
             } else {
-                $msg->add_id(msg_id::JSON_STRING_EMPTY);
+                $imp_msg->add_id(msg_id::JSON_STRING_EMPTY);
             }
         } else {
-            $this->put($json_array, $msg);
+            $this->put($json_array, $imp_msg);
+            $this->drop_cached_answers();
         }
+        $msg->merge($imp_msg);
+        // no step runs anymore, so the note timer has nothing to show or to repeat
+        $this->end_notes();
         $sys->times->switch();
         return $msg->is_ok();
     }
@@ -544,6 +789,10 @@ class import
 
         if ($dto == null) {
             $dto = new data_object($msg->usr);
+        }
+        // without an import user set by the caller the requesting user of the message imports
+        if ($this->usr == null) {
+            $this->usr = $msg->usr;
         }
 
         // get the user first to allow user-specific validation
@@ -601,14 +850,14 @@ class import
                 // program version; it is accepted here, so that it is not an unknown element
             } elseif ($key == json_fields::POD) {
                 // TODO Prio 2 set the source pod
-                // a standard export carries these metadata sections; not importing them yet is a known
-                // limitation, so only log it for the admin - do not warn the user on every import
+                // the envelope of every import file (docs/llm/json_structure.md) is accepted like in message_check;
+                // the gap is in docs/llm/pending_prio_2.md
                 log_warning('import of pod details not yet implemented');
             } elseif ($key == json_fields::TIME) {
                 // TODO Prio 2 set the time of the export
                 log_warning('import of time not yet implemented');
             } elseif ($key == json_fields::SELECTION) {
-                // TODO Prio 2 set the selection as context
+                // TODO Prio 1 set the selection as context, because the warning is an open entry of the system log
                 log_warning('import of selection not yet implemented');
             } elseif ($key == json_fields::DESCRIPTION) {
                 // TODO Prio 2 remember the description for the log
@@ -648,7 +897,8 @@ class import
                 }
                 // a unit or scaling word is part of the system phrases of the cached types api message
                 if ($has_preload_type) {
-                    new db_cache($this->usr)->del_types($msg);
+                    // TODO Prio 2 is the system user actually needed here
+                    new db_cache(user::system())->del_types($msg);
                 }
             } elseif ($key == json_fields::WORD_LIST) {
                 $this->step_start(msg_id::SAVE_LIST, word::class, $sec_cnt, $sec_est);
@@ -683,7 +933,8 @@ class import
                 }
                 // a symbol triple is part of the system phrases of the cached types api message
                 if ($has_preload_verb) {
-                    new db_cache($this->usr)->del_types($msg);
+                    // TODO Prio 2 is the system user actually needed here
+                    new db_cache(user::system())->del_types($msg);
                 }
             } elseif ($key == json_fields::FORMULAS) {
                 $this->step_start(msg_id::SAVE_SINGLE, formula::class, $sec_cnt, $sec_est);
@@ -832,7 +1083,7 @@ class import
             } else {
                 $msg->add(msg_id::IMPORT_UNKNOWN_ELEMENT, [msg_id::VAR_NAME => $key]);
             }
-            // the real speed of each stored section is always shown next to the expected speed,
+            // the real speed of each stored section of a long import is shown next to the expected speed,
             // because it is the base to adjust the store speeds of config.yaml
             if ($sec_per_sec > 0) {
                 $this->step_end($sec_cnt, $sec_per_sec, true);
@@ -1016,9 +1267,13 @@ class import
         // check that the pre-calculated results can be reproduced
         // based on the values and formulas of the import file
         if (!$dto->result_check_list()->is_empty()) {
+            // a step of its own, so that a long calculation of a check shows up in the log of a long import
+            $chk_count = $dto->result_check_list()->count();
+            $this->step_start(msg_id::CHECK, result::class, $chk_count, $step_time);
             $failed = $dto->validate_results($msg);
+            $this->step_end($chk_count, $res_per_sec);
             $this->calc_validations_failed += $failed;
-            $this->calc_validations_done += $dto->result_check_list()->count() - $failed;
+            $this->calc_validations_done += $chk_count - $failed;
         }
 
         $sys->times->switch();
@@ -1069,6 +1324,208 @@ class import
             $name = $mtr->txt($this->msg_id) . ' ' . basename($this->file_name);
             $speed = '(' . round($total / 1000) . ' kBytes)';
             echo $this->time_stamp() . $name . ' ' . $speed . "\n";
+        } else {
+            $this->step_note($step, $class, $total);
+        }
+    }
+
+    /**
+     * @return bool true if the import is expected to take so long that each step should be shown
+     */
+    private function is_long(): bool
+    {
+        return isset($this->est_time_total) and $this->est_time_total > self::LONG_IMPORT_SEC;
+    }
+
+    /**
+     * write the start of a step of a long import, so that a hang shows the step that has not ended
+     * e.g. "import abb-2013-xbrl_fileset-20131231.json start save 2405 values"
+     * also used for the work between two steps e.g. the resolve of the phrase ids of the values
+     * a short import writes nothing, so that the many small files of the setup do not fill the log
+     * throttled like the progress messages, so a start shortly after the last message is skipped,
+     * but kept as pending note, which the note timer shows if the step is still running after
+     * NOTE_TIMER_SEC, so that a hang always shows its step; while the step runs, the timer repeats
+     * the note every NOTE_REPEAT_SEC with the functions that run (see on_note_timer)
+     *
+     * @param string|msg_id $step the step that starts e.g. count or save
+     * @param string $class the class of the objects of the step e.g. value
+     * @param float $total the number of objects of the step
+     * @return void
+     */
+    function step_note(string|msg_id $step, string $class = '', float $total = 0): void
+    {
+        if ($this->is_long()) {
+            global $mtr;
+            $lib = new library();
+            $name = $mtr->txt($this->msg_id) . ' ' . basename($this->file_name);
+            $step_txt = is_string($step) ? $step : $step->text();
+            $objects = $class == '' ? '' : ' ' . round($total) . ' ' . $lib->class_to_table($class);
+            $note = $name . ' start ' . $step_txt . $objects;
+            $this->running_note = $note;
+            $this->running_time = microtime(true);
+            if ($this->display_due(microtime(true))) {
+                echo $this->time_stamp() . $note . $this->gc_note() . "\n";
+                $this->last_display_time = microtime(true);
+                $this->pending_note = '';
+                $this->start_note_timer(self::NOTE_REPEAT_SEC);
+            } else {
+                $this->pending_note = $note;
+                $this->start_note_timer(self::NOTE_TIMER_SEC);
+            }
+        }
+    }
+
+    /**
+     * show the step note that the throttle has skipped, if its step is still running; called by the
+     * note timer, public only so that the unit tests can check it without waiting for the timer
+     *
+     * @param string $location the functions that run at the moment e.g. "triple_list->update_list@..."
+     * @return void
+     */
+    function show_pending_note(string $location = ''): void
+    {
+        if ($this->pending_note != '') {
+            $this->echo_running($this->pending_note, $location);
+            $this->pending_note = '';
+        }
+    }
+
+    /**
+     * called by the note timer: show the skipped note or repeat the note of the step that is still
+     * running, both with the functions that run, and restart the timer for the next repeat, so that
+     * a loop shows a changing line or function and a single long call e.g. of the database no repeat
+     *
+     * @return void
+     */
+    private function on_note_timer(): void
+    {
+        $location = $this->note_location();
+        if ($this->pending_note != '') {
+            $this->show_pending_note($location);
+        } elseif ($this->running_note != '') {
+            $this->echo_running($this->running_note, $location);
+        }
+        if ($this->running_note != '') {
+            $this->start_note_timer(self::NOTE_REPEAT_SEC);
+        }
+    }
+
+    /**
+     * @param string $note the note of the step that is still running
+     * @param string $location the functions that run at the moment, empty if not known
+     * @return void
+     */
+    private function echo_running(string $note, string $location): void
+    {
+        $running = round(microtime(true) - $this->running_time, 1);
+        $where = $location == '' ? '' : ' in ' . $location;
+        echo $this->time_stamp() . $note . ' (running since ' . $running . 's' . $where . ')' . $this->gc_note() . "\n";
+        $this->last_display_time = microtime(true);
+    }
+
+    /**
+     * the php garbage collection since the last line, if it has taken long enough to explain a gap
+     * in the log, e.g. " (garbage collection 990.2s in 3 runs since the last line)"
+     *
+     * @return string the note of the collection time or an empty string if it has been short
+     */
+    private function gc_note(): string
+    {
+        $gc = gc_status();
+        $time = ($gc['collector_time'] ?? 0) + ($gc['destructor_time'] ?? 0) + ($gc['free_time'] ?? 0);
+        $runs = $gc['runs'] ?? 0;
+        $result = '';
+        if ($time - $this->gc_time_shown > self::GC_NOTE_SEC) {
+            $result = ' (garbage collection ' . round($time - $this->gc_time_shown, 1) . 's in '
+                . ($runs - $this->gc_runs_shown) . ' runs since the last line)';
+        }
+        $this->gc_time_shown = $time;
+        $this->gc_runs_shown = $runs;
+        return $result;
+    }
+
+    /**
+     * the functions that the note timer has interrupted, each with the file and line where it has
+     * been called, e.g. "microtime@triple_list.php:1055 < triple_list->update_list@sandbox_list_named.php:1195"
+     *
+     * @return string the innermost NOTE_TRACE_DEPTH functions without the frames of the timer itself
+     */
+    private function note_location(): string
+    {
+        $frames = array_slice(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS), self::NOTE_TRACE_SKIP, self::NOTE_TRACE_DEPTH);
+        $parts = [];
+        foreach ($frames as $frame) {
+            $parts[] = ($frame['class'] ?? '') . ($frame['type'] ?? '') . $frame['function']
+                . '@' . basename($frame['file'] ?? '') . ':' . ($frame['line'] ?? '');
+        }
+        return implode(' < ', $parts);
+    }
+
+    /**
+     * restart the note timer of this import, so that it fires only if no newer note follows within
+     * the given seconds; without pcntl e.g. on the web server nothing is shown by a timer
+     *
+     * @param int $sec the seconds until the timer fires e.g. NOTE_TIMER_SEC for a skipped note
+     * @return void
+     */
+    private function start_note_timer(int $sec): void
+    {
+        if (PHP_SAPI === 'cli' and function_exists('pcntl_alarm')) {
+            self::$pending_imp = WeakReference::create($this);
+            // the handler is set again on each restart, because another import may have set it
+            pcntl_async_signals(true);
+            pcntl_signal(SIGALRM, static fn() => self::$pending_imp?->get()?->on_note_timer());
+            pcntl_alarm($sec);
+        }
+    }
+
+    /**
+     * run a call that the alarm signal of the note timer would break, e.g. a request to wikidata,
+     * which fails if the signal interrupts its wait for the answer, or the pause before its retry,
+     * which the signal ends early; the signal is only held back, so the timer shows its note
+     * right after the call
+     *
+     * @param callable $call the blocking call e.g. fn() => @file_get_contents($url, false, $context)
+     * @return mixed the result of the call
+     */
+    static function without_note_timer(callable $call): mixed
+    {
+        if (!function_exists('pcntl_sigprocmask')) {
+            return $call();
+        }
+        $blocked_before = [];
+        pcntl_sigprocmask(SIG_BLOCK, [SIGALRM], $blocked_before);
+        try {
+            return $call();
+        } finally {
+            // the mask before the call, so that a nested call never releases the signal of the outer one
+            pcntl_sigprocmask(SIG_SETMASK, $blocked_before);
+        }
+    }
+
+    /**
+     * forget the notes of the steps and stop the note timer at the end of the import, so that the
+     * timer never repeats the note of a step of a finished import
+     *
+     * @return void
+     */
+    private function end_notes(): void
+    {
+        $this->running_note = '';
+        $this->pending_note = '';
+        $this->stop_note_timer();
+    }
+
+    /**
+     * stop the note timer of this import, so that it never shows a note of another or a finished import
+     *
+     * @return void
+     */
+    private function stop_note_timer(): void
+    {
+        if (self::$pending_imp?->get() === $this and function_exists('pcntl_alarm')) {
+            pcntl_alarm(0);
+            self::$pending_imp = null;
         }
     }
 
@@ -1101,6 +1558,7 @@ class import
             if ($used_est_per_sec != 0) {
                 $this->time_exp_act = $this->calc_total_time($end_time, $nbr);
             }
+            // the end of a step is throttled like the progress, unless the caller forces it
             $this->display_progress($nbr, $est_per_sec, '', $show);
         }
     }
@@ -1264,13 +1722,17 @@ class import
     ): void
     {
         global $mtr;
+        global $cfg;
 
         $end_time = microtime(true);
+        // no step runs anymore, so the note timer has nothing to show or to repeat
+        $this->end_notes();
 
         if ($msg->is_ok()) {
             $step = $mtr->txt(msg_id::DONE);
         } else {
-            $step = $msg->all_message_text();
+            $max_errors = $cfg->get_by([triples::MAX_ERRORS, words::IMPORT], def::FALLBACK_IMPORT_MAX_ERRORS);
+            $step = $msg->error_text($max_errors);
         }
 
         if ($nbr > 0) {
@@ -1555,7 +2017,7 @@ class import
      * @param user_message $msg to report an entry that has neither of the two expected formats
      * @return array a list of [string the entity name, mixed the number] pairs
      */
-    private function value_list_entries(array $values, user_message $msg): array
+    function value_list_entries(array $values, user_message $msg): array
     {
         $result = [];
         if (array_is_list($values)) {
@@ -1846,6 +2308,16 @@ class import
         return $dto;
     }
 
+    /**
+     * @param mixed $value a yaml setting that is not a sub array e.g. "Calculator" or 20
+     * @return bool false for an empty text, which has nothing to store and is sent without a text
+     *              field in the api message, so the frontend could not read the config at all
+     */
+    private function is_yaml_value(mixed $value): bool
+    {
+        return $value !== '';
+    }
+
     private function get_data_object_yaml_loop(
         data_object  $dto,
         phrase_list  $phr_lst,
@@ -1939,7 +2411,7 @@ class import
                 // add the sub array
                 if (is_array($value)) {
                     $dto = $this->get_data_object_yaml_loop($dto, $sub_phr_lst, $value, $msg, $wrd, $trp, $val, $src);
-                } else {
+                } elseif ($this->is_yaml_value($value)) {
                     // remember the value
                     // TODO Prio 2 add percent, geo and time
                     if (is_string($value)) {

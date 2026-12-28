@@ -1,4 +1,1 @@
-PREPARE formula_delete_user FROM
-    'DELETE FROM user_formulas
-           WHERE formula_id = ?
-             AND user_id = ?';
+PREPARE formula_delete_user FROM 'DELETE FROM user_formulas WHERE formula_id = ? AND user_id = ? AND language_id = 1'; 

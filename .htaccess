@@ -25,7 +25,7 @@ RedirectMatch 404 ^/src/test/
 
 # the static offline fallback pages and the short urls of the pinned views of config.yaml
 # in the docroot have no file extension, so they are allowed by their exact names
-<FilesMatch "^(login|login_activate|logout|signup|settings|find|problems|pv|panels|cbam|portfolio_split|company_sheet)$">
+<FilesMatch "^(login|login_activate|logout|signup|settings|find|problems|pv|nnp|akw|nucleaire|nucleare|portfolio_split|company_sheet)$">
     Require all granted
 </FilesMatch>
 
@@ -50,6 +50,9 @@ RedirectMatch 404 ^/server_admin/
 # whole folder as well). Return 404 so it looks non-existent.
 RedirectMatch 404 ^/script/
 
+# The /bin folder holds CLI-only scripts; hide the whole folder over the web as defense-in-depth.
+RedirectMatch 404 ^/bin/
+
 # The /vendor folder holds the composer packages that are only used by the backend
 # php code; direct web access could execute library code out of context, so the
 # whole folder is hidden (composer.json at the root is blocked by the allow-list)
@@ -59,11 +62,6 @@ RedirectMatch 404 ^/vendor/
 # cache) that are never fetched by a browser. Return 404 so the folder looks
 # non-existent even if a cache file gets an allowed file extension.
 RedirectMatch 404 ^/cache/
-
-# The /http_old folder holds legacy controllers no longer used by the frontend
-# (the modern UI routes through /http/view.php). They are kept for reference
-# only and must never be served. Return 404 so the folder looks non-existent.
-RedirectMatch 404 ^/http_old/
 
 # The top-level /test folder holds the CLI test runners (test.php, test_unit.php, ...) and
 # helpers that reset the database. They run only from a shell (each script additionally

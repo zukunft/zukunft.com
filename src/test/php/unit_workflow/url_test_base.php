@@ -44,8 +44,12 @@ include_once html_paths::PHRASE . 'phrase_list.php';
 include_once test_paths::CONST . 'workflows.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
+include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'users.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message as backend_user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 
@@ -95,6 +99,14 @@ class url_test_base
         url_var::USER_TO_EDIT,
     ];
 
+    // a list of at least two ids as an url value or a json text e.g. 'pl=999%2C2935', 'pl=999,3272&amp;'
+    // or '"phrase_ids": "2934,2935"', whose ids after the first are not behind a '=' (see normalize_ids)
+    const string ID_LIST_PATTERN = '/(?<=[="])-?\d+(?:(?:,|%2C)-?\d+)+(?=[&"\s]|$)/';
+    // the separator of the ids in such a list, kept by the split, so that the list keeps its form
+    const string ID_LIST_SEPARATOR = '/(,|%2C)/';
+    // a view field e.g. 'm=71', '9m=71' or 'dm=71' names a view and never the workflow object (see normalize_url_id)
+    const string NO_VIEW_FIELD_BEFORE = '(?<![^a-z]' . url_var::MASK . '|^' . url_var::MASK . '|' . url_var::VIEW_CHILD . ')';
+
     // the run state shared by all workflow steps so the step calls stay short (see docs/llm/testing.md)
     protected test_cleanup $t;         // the test environment
     protected string $ts;              // the test section prefix used in the headers
@@ -108,6 +120,7 @@ class url_test_base
     protected string $step_path;       // the snapshot file path grown by the cumulative spine steps
     protected string $http_method;     // the form method of the most recently rendered page, used as the method of the next save / confirm form submit
     protected string $url;             // the last call url of the workflow
+    protected array $next_url = [];    // the url that the action of the last step returns, from which http/view.php builds the redirect
 
 
     /**
@@ -185,7 +198,7 @@ class url_test_base
         // a write run ($do_it) is a real deployment with a real object row, so it renders the real
         // pages including the backend filled views, my and others tabs, and the snapshot
         // reproducibility comes from the normalizers (normalize_ids, normalize_change_log_time, ...)
-        $this->req = new user_request($this->t->usr1, $this->msg, $this->ui->dto, $do_it, !$do_it);
+        $this->req = new user_request($this->msg, $this->ui->dto, $do_it, !$do_it);
         // no page has been rendered yet; default the form method to get until the first render updates it
         $this->http_method = rest_ctrl::GET;
         // a write run (do_it true) persists the change and snapshots into the parallel workflow_write
@@ -215,6 +228,17 @@ class url_test_base
                 $lst->add($wrd->phrase());
             }
         }
+        $this->add_phrases_to_cache($lst);
+    }
+
+    /**
+     * add phrases to the request cache, because a read run renders without backend calls, so a page
+     * would else link e.g. the from and the to phrase of a triple without a name
+     *
+     * @param phrase_list $lst the phrases that the pages of the workflow show by their name
+     */
+    protected function add_phrases_to_cache(phrase_list $lst): void
+    {
         if (!$lst->is_empty()) {
             $cac_msg = new user_message(); // a test setup without a user action, so nothing to report
             $this->req->dto->add_phrases(new phrase_list_ui($lst->api_json()), $cac_msg);
@@ -260,10 +284,10 @@ class url_test_base
         $sys->times->switch(system_time_type::URL_TO_ACTION);
         $next_url = $url_arr;
         if (!$submit_acts or workflows::is_form_submit($step)) {
-            $next_url = $this->ui->url_to_action($url_arr,
-                $this->req->usr_backend, $this->req->msg,
+            $next_url = $this->ui->url_to_action($url_arr, $this->req->msg,
                 $this->req->dto, $this->req->do_it);
         }
+        $this->next_url = $next_url;
         $this->after_action($step);
         $sys->times->switch();
         // render in test mode so that the snapshot is reproducible without backend calls;
@@ -420,6 +444,27 @@ class url_test_base
     }
 
     /**
+     * the db ids that normalize_ids replaces, each with its fixed test id: beside the id of the step url
+     * also the workflow object id itself, because e.g. the back step after a delete has no id in the
+     * url anymore, but the page can still name the removed object by its volatile id (e.g. 'the triple
+     * with id 809 cannot be found'); both only with a fixed id, because the first key wins, so e.g. the
+     * shown new value of an add value workflow, which has no fixed id, would else hide the fixed group
+     * id of value_url_tests::set_value_norm_id
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param int $id the current db id of the prime object of the workflow (0 if not known)
+     * @param int $wf_id the db id of the workflow object (0 for an add workflow)
+     * @param int $fixed_id the fixed test id of the workflow object (0 if the workflow has none)
+     * @param array $more_ids the other db ids => their fixed test ids e.g. of the test words
+     * @return array the db id => the fixed test id
+     */
+    function norm_id_map(int $id, int $wf_id, int $fixed_id, array $more_ids): array
+    {
+        $prime_ids = $fixed_id != 0 ? [$id => $fixed_id, $wf_id => $fixed_id] : [];
+        return $prime_ids + $more_ids;
+    }
+
+    /**
      * replace the volatile db ids with the fixed test ids so the snapshot file is stable: the prime
      * object id of the workflow and the additional ids of the related objects (e.g. the from and to
      * words of the test triple), each both in the url form ('=999') and in the json form ('"999"')
@@ -430,20 +475,16 @@ class url_test_base
      */
     private function normalize_ids(string $content, int $id): string
     {
-        // beside the id of the step url also normalize the workflow object id itself, because
-        // e.g. the back step after a delete has no id in the url anymore, but the page can still
-        // name the removed object by its volatile id (e.g. 'the triple with id 809 cannot be found')
-        $norm_ids = [$id => $this->wf_fixed_id, $this->wf_id => $this->wf_fixed_id] + $this->wf_norm_ids;
+        $norm_ids = $this->norm_id_map($id, $this->wf_id, $this->wf_fixed_id,
+            $this->wf_norm_ids + $this->phrase_norm_ids($id));
+        // first the ids within a list, because below only the first id of a list follows the '='
+        $content = $this->normalize_id_lists($content, $norm_ids);
         foreach ($norm_ids as $db_id => $fixed_id) {
             // both ids must be known: without a db id there is nothing to replace and without
-            // a fixed id a replacement would erase a real id with a zero
-            if ($db_id > 0 and $fixed_id > 0 and $db_id != $fixed_id) {
-                // the url form only up to a word boundary, so that e.g. the id 15 does not
-                // corrupt the unrelated id=159 of another link on the same page
-                $content = preg_replace(
-                    '/' . url_var::EQ . $db_id . '\b/',
-                    url_var::EQ . $fixed_id,
-                    $content);
+            // a fixed id a replacement would erase a real id with a zero; a negative id is the
+            // phrase id of a triple (see phrase_norm_ids)
+            if ($db_id != 0 and $fixed_id != 0 and $db_id != $fixed_id) {
+                $content = $this->normalize_url_id($content, $db_id, $fixed_id);
                 $content = str_replace('"' . $db_id . '"', '"' . $fixed_id . '"', $content);
                 // ... and the id in the plain text of a user message e.g. 'the triple with id 809
                 // cannot be found' (msg_id::OBJECT_NOT_FOUND); the word boundary prevents that
@@ -455,6 +496,91 @@ class url_test_base
             }
         }
         return $content;
+    }
+
+    /**
+     * replace a db id in the url form e.g. 'id=809' by its fixed test id, but not the number of a view field
+     * e.g. 'm=71', because the db id of the workflow object can be the same number as the id of a view
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param string $content the url lines or the html of a workflow step
+     * @param int $db_id the volatile db id that is replaced
+     * @param int $fixed_id the fixed test id that the snapshot shows instead
+     * @return string the content with the db id of each object field replaced by the fixed test id
+     */
+    function normalize_url_id(string $content, int $db_id, int $fixed_id): string
+    {
+        // only up to a word boundary, so that e.g. the id 15 does not corrupt the unrelated id=159 of another link
+        $pattern = '/' . self::NO_VIEW_FIELD_BEFORE . url_var::EQ . $db_id . '\b/';
+        return preg_replace($pattern, url_var::EQ . $fixed_id, $content);
+    }
+
+    /**
+     * replace the db ids within each list of ids of the content, e.g. the phrase ids of a value in
+     * 'pl=999%2C2935' or '"phrase_ids": "2934,2935"', whose ids after the first are not behind a '='
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param string $content the url lines or the html of a workflow step
+     * @param array $norm_ids the db id => the fixed test id, like in normalize_ids
+     * @return string the content with the db ids of each list replaced by the fixed test ids
+     */
+    function normalize_id_lists(string $content, array $norm_ids): string
+    {
+        return preg_replace_callback(self::ID_LIST_PATTERN,
+            fn(array $match) => $this->normalize_list_ids($match[0], $norm_ids), $content);
+    }
+
+    /**
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param string $list a list of ids e.g. "2934,2935" of the phrase ids of a value
+     * @param array $norm_ids the db id => the fixed test id, like in normalize_ids
+     * @return string the list with each known db id replaced by its fixed test id e.g. "999,997"
+     */
+    function normalize_list_ids(string $list, array $norm_ids): string
+    {
+        $parts = preg_split(self::ID_LIST_SEPARATOR, $list, -1, PREG_SPLIT_DELIM_CAPTURE);
+        foreach ($parts as $pos => $part) {
+            $db_id = (int)$part;
+            // only an id is replaced and never a separator, with the same checks as normalize_ids
+            if ((string)$db_id === $part and $db_id != 0
+                and array_key_exists($db_id, $norm_ids) and $norm_ids[$db_id] != 0) {
+                $parts[$pos] = (string)$norm_ids[$db_id];
+            }
+        }
+        return implode('', $parts);
+    }
+
+    /**
+     * the phrase ids of the workflow object that are normalized beside its own id; empty here,
+     * because the phrase id of a word is the word id itself, which is already normalized
+     *
+     * @param int $id the current db id of the prime object of the workflow (0 if not known)
+     * @return array the real phrase id => the fixed phrase id
+     */
+    protected function phrase_norm_ids(int $id): array
+    {
+        return [];
+    }
+
+    /**
+     * remove the change log of the workflow object after the confirmed delete of a write run,
+     * because the cleanup resets e.g. the word and source sequence (test_cleanup::cleanup), so the
+     * next run adds the test object again with the same id and its history would show e.g. the
+     * changes of this run; the entries without the test name e.g. a changed url are not removed by
+     * the cleanup (cleanup_change_log_deleted), so they are removed by the id of the deleted object
+     * an object that still exists keeps its log (see test_base::cleanup_change_log_of_deleted)
+     *
+     * @param object $dbo the workflow object as loaded before its delete
+     * @return void
+     */
+    protected function cleanup_change_log_of_removed(object $dbo): void
+    {
+        // without a db id the object has never been written, so there is no log to remove and a
+        // delete by the id 0 must never be sent
+        if ($dbo->id() > 0) {
+            $this->t->cleanup_change_log_of_deleted([$dbo]);
+        }
     }
 
     /**
@@ -630,6 +756,41 @@ class url_test_base
             }
         }
         return $result;
+    }
+
+    /**
+     * make sure the user with the given name can log in with the fixed test password
+     * (users::TEST_USER_PASSWORD) without rewriting an already matching hash on every run;
+     * the user is loaded fresh by name - the same key user::login uses - so the check and the
+     * login always read the same database row, independent of the shared test user objects
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $usr_name the name of the test user that needs the fixed test password
+     * @return void
+     */
+    protected function ensure_test_password(test_cleanup $t, string $usr_name): void
+    {
+        $msg = new backend_user_message();
+        $db_usr = new user();
+        $db_usr->load_by_name($usr_name, $msg);
+        $pw_hash = $db_usr->get_password();
+        if ($pw_hash == null or !password_verify(users::TEST_USER_PASSWORD, $pw_hash)) {
+            $pw_msg = new backend_user_message($db_usr);
+            $db_usr->set_password(users::TEST_USER_PASSWORD, $pw_msg);
+            $db_usr->save($pw_msg);
+            $test_name = 'the test password is set for ' . $usr_name;
+            $t->assert_msg($test_name, $pw_msg);
+        }
+        // check the written state the way the login will read it, so a later login failure
+        // can be separated into a setup problem (this fails too) or a change in between
+        $chk_usr = new user();
+        $chk_usr->load_by_name($usr_name, $msg);
+        $pw_ok = password_verify(users::TEST_USER_PASSWORD, $chk_usr->get_password() ?? '');
+        // the bcrypt hash checks and creation are intentionally slow,
+        // so they are not charged to the assert timing
+        $t->reset_section_timer();
+        $test_name = 'the test password verifies for ' . $usr_name;
+        $t->assert_true($test_name, $pw_ok);
     }
 
 }

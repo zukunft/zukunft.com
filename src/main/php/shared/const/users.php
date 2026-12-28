@@ -52,8 +52,9 @@ class users
     const string SYSTEM_CODE_ID = 'system'; // unique id to select the user
     const string SYSTEM_EMAIL = 'system@zukunft.com';
 
-    // to prevent any user to use the name localhost
+    // the visitor without login for the requests of the pod itself (see user::get), which no other user can use as a name
     const string LOCALHOST_NAME = 'localhost';
+    const string LOCALHOST_CODE_ID = 'localhost'; // unique id to select the user
 
     // the system admin user that should only be used in a break-glass event to recover other admin users
     const int SYSTEM_ADMIN_ID = 2;
@@ -135,6 +136,8 @@ class users
     const string TEST_SIGNUP_EMAIL = 'system.test.signup@zukunft.com';
     // the fixed id that replaces the volatile database id of the signed up user in the snapshots
     const int TEST_SIGNUP_ID = 99;
+    // the user of the import permission test (security finding 3); the name starts with the test row name part
+    const string TEST_IMPORT_NAME = 'System Test Import User';
 
     // list of predefined usernames used for the system and for testing that are expected to be never used or changed
     const array RESERVED_NAMES = array(
@@ -158,10 +161,11 @@ class users
         self::TEST_USER_NAME,
         self::TEST_USER_NAME_UPDATED,
         self::TEST_SIGNUP_NAME,
+        self::TEST_IMPORT_NAME,
     );
 
-    // the names of the anonymous users that the test calls to localhost create, because an
-    // anonymous user carries the request ip as its name (see user::get), so the cleanup removes them
+    // the names of the anonymous users that the test calls to localhost create on a pod without the user localhost,
+    // because an anonymous user carries the request ip as its name (see user::get), so the cleanup removes them
     const array TEST_GUEST_NAMES = ['::1', '127.0.0.1'];
 
     // list of usernames that are only used for system testing and that does not create log entries
@@ -170,6 +174,19 @@ class users
         self::TEST_USER_NAME_UPDATED,
     ];
 
+
+    // the start of the names of the system users, which never log in by the login view (see user::can_login)
+    const string SYSTEM_NAME_PREFIX = 'zukunft.com';
+
+    /**
+     * @param string $name the username as typed by a visitor or as saved in the database
+     * @return bool true if the name is reserved for a system user, also in another case e.g. "Zukunft.com system"
+     */
+    static function is_system_name(string $name): bool
+    {
+        $name = strtolower(trim($name));
+        return (str_starts_with($name, self::SYSTEM_NAME_PREFIX) or $name === self::LOCALHOST_NAME);
+    }
 
     // standard email header for system-generated mails sent from the admin address
     static function mail_header(): string

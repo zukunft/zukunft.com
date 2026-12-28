@@ -44,10 +44,18 @@ include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'url_var.php';
 include_once html_paths::REF . 'ref.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::UTILS . 'headless_browser.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
+include_once paths::SHARED_ENUM . 'change_log_actions.php';
+include_once paths::SHARED_ENUM . 'chart_types.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_ENUM . 'table_forms.php';
+include_once paths::SHARED_ENUM . 'table_orders.php';
+include_once test_paths::CONST . 'triple_names.php';
+include_once test_paths::CONST . 'word_names.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
@@ -69,17 +77,25 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_log_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
+use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\ref\ref as ref_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\create\test_const;
-use Zukunft\ZukunftCom\test\php\utils\all_tests;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\utils\test_api;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
@@ -87,7 +103,15 @@ global $db_con;
 
 class lib_tests
 {
-    function run(all_tests $t): void
+
+    // the shell commands that replace a browser: one that ends at once and one that is found
+    const string BROWSER_FAILING = 'false';
+    const string BROWSER_NEXT = 'echo';
+    // the name of a pod that is not the default name of the expected files
+    const string POD_OTHER = 'dev.zukunft.com';
+    const string FILE_PREFIX = 'zukunft_test_lib_';
+
+    function run(test_cleanup $t): void
     {
         global $debug;
         global $sys;
@@ -429,6 +453,14 @@ class lib_tests
         $test_name = 'sql_format aligns the same insert once the columns and values match';
         $t->assert_text_contains($test_name, $lib->sql_format(str_replace(',,', ',', $body)),
             'INSERT INTO changes ( user_id, new_value, row_id)');
+        // a table without an index leaves its header directly before the header of the next
+        // table (e.g. results_standard before results in result_index_mysql.sql); the statement
+        // after the second header must start its own line and not be folded into a comment
+        $body = '-- -- indexes for table results_standard -- -- -- indexes for table results -- '
+            . 'ALTER TABLE results ADD KEY results_formula_idx (formula_id), ADD KEY results_user_idx (user_id);';
+        $test_name = 'sql_format keeps the statement after two headers out of the comment';
+        $t->assert_text_contains($test_name, $lib->sql_format($body),
+            "--\n-- indexes for table results\n--\n\nALTER TABLE results\n    ADD KEY results_formula_idx (formula_id),");
 
         // json_compact_format recreates the compact layout of the import files (e.g.
         // travel_scoring_value_list.json) from the standard php json pretty print
@@ -483,6 +515,28 @@ class lib_tests
         // negative: a text without a tag has nothing to indent, so it is kept as it is
         $test_name = 'format_html keeps a text without a tag';
         $t->assert($test_name, $lib->format_html('two words'), 'two words');
+        // the css of a style is text, so a "<" in it is no tag, and each rule part gets its own line
+        $test_name = 'format_html writes the css of a style one rule part per line';
+        $text = "<head><style>.a {x: 1; y: 2;} @property --n {syntax: '<integer>'; inherits: false;}</style></head>";
+        $target = "<head>\n    <style>\n        .a {x: 1;\n            y: 2;}\n"
+            . "        @property --n {syntax: '<integer>';\n            inherits: false;}\n    </style>\n</head>";
+        $t->assert($test_name, $lib->format_html($text), $target);
+        $test_name = '... which trims to the same text as the compact css';
+        $t->assert($test_name, $lib->trim_html($lib->format_html($text)), $lib->trim_html($text));
+        // negative: a "<" in a script is no tag either, so the tags after it keep their indentation
+        $test_name = '... and a script is kept as it is';
+        $text = '<body><script>if (a <b) {c();}</script><p>x</p></body>';
+        $target = "<body>\n    <script>\n        if (a <b) {c();}\n    </script>\n    <p>\n        x\n    </p>\n</body>";
+        $t->assert($test_name, $lib->format_html($text), $target);
+        // the json of a data script e.g. the seed of an editor gets one key or value per line,
+        // but a long id and an escape inside a string stay as they are
+        $test_name = 'format_html writes the json of a data script one key per line';
+        $text = '<script type="application/json" id="seed">{"id":12345678901234567890,"a":[],"b":["x, y","<\/p>"]}</script>';
+        $target = "<script type=\"application/json\" id=\"seed\">\n    {\n        \"id\": 12345678901234567890,\n"
+            . "        \"a\": [],\n        \"b\": [\n            \"x, y\",\n            \"<\\/p>\"\n        ]\n    }\n</script>";
+        $t->assert($test_name, $lib->format_html($text), $target);
+        $test_name = '... which trims to the same text as the compact json';
+        $t->assert($test_name, $lib->trim_html($lib->format_html($text)), $lib->trim_html($text));
 
         // the sql fixtures of a class are in the folder of the class, a link class shares the folder of its main class
         $test_name = 'the resource path of a class names the class';
@@ -537,6 +591,77 @@ class lib_tests
         $target = 'no tags here';
         $result = $lib->html_to_markdown($text);
         $t->assert($test_name, $result, $target);
+
+        // the space between two phrase links is shown by the browser, e.g. of the unit CO2-eq kg in a row name
+        $test_name = 'html_to_markdown keeps the space between two links';
+        $text = '<table><tr><td>emission in <a href="a">CO<sub>2</sub>-eq</a> <a href="b">kg</a></td></tr></table>';
+        $t->assert($test_name, $lib->html_to_markdown($text), '| emission in CO2-eq kg |');
+        // negative: the layout white space between the rows of a table adds no blank line, which would end the table
+        $test_name = '... but not the white space between two table rows';
+        $text = "<table>\n  <tr><th>row</th></tr>\n  <tr>\n    <td> a </td>\n  </tr>\n</table>";
+        $t->assert($test_name, $lib->html_to_markdown($text), "| row |\n| --- |\n| a |");
+
+        // the text of an element read from the dom dump of the headless browser
+        $brw = new headless_browser();
+        $id = 'putMessage';
+        $test_name = 'element_text of the element with the id';
+        $dom = '<div><pre id="' . $id . '">{"a": "x &amp; y"}</pre></div>';
+        $t->assert($test_name, $brw->element_text($dom, $id), '{"a": "x &amp; y"}');
+        $test_name = 'element_text skips an id only in another attribute';
+        $dom = '<p data-id="' . $id . '">no</p><span id="' . $id . '">yes</span>';
+        $t->assert($test_name, $brw->element_text($dom, $id), 'yes');
+        $test_name = 'element_text keeps the line breaks';
+        $dom = '<pre id="' . $id . '">' . "a\nb" . '</pre>';
+        $t->assert($test_name, $brw->element_text($dom, $id), "a\nb");
+        $test_name = 'element_text of an empty element';
+        $dom = '<pre id="' . $id . '"></pre>';
+        $t->assert($test_name, $brw->element_text($dom, $id), '');
+        $test_name = 'element_text without the element';
+        $dom = '<pre id="other">x</pre><div class="a" id="' . $id . '">no</div>';
+        $t->assert($test_name, $brw->element_text($dom, $id) === null, true);
+        // a large element that exceeds the pcre backtrack limit of a lazy regex
+        $test_name = 'element_text of a large element';
+        $text = str_repeat('{"a": "x"}', 200000);
+        $dom = '<pre id="' . $id . '">' . $text . '</pre>';
+        $t->assert($test_name, $brw->element_text($dom, $id) === $text, true);
+
+        // the expected files have the default pod name; compared by ===, because assert() itself replaces the pod name
+        $test_name = 'the page of a pod with another name is like the expected page';
+        $page = '<title>login - ' . self::POD_OTHER . '</title>';
+        $expected = '<title>login - ' . POD_NAME_FALLBACK . '</title>';
+        $t->assert_true($test_name, $t->pod_neutral($page, self::POD_OTHER) === $expected);
+        $test_name = '... also in the sub fields of an api message';
+        $api_json = [json_fields::POD => self::POD_OTHER, json_fields::WORDS => [[json_fields::DESCRIPTION => $page, json_fields::ID => 1]]];
+        $target = [json_fields::POD => POD_NAME_FALLBACK, json_fields::WORDS => [[json_fields::DESCRIPTION => $expected, json_fields::ID => 1]]];
+        $t->assert_true($test_name, $t->pod_neutral($api_json, self::POD_OTHER) === $target);
+        // negative: any other difference of the page is still reported
+        $test_name = '... but a page with another text differs';
+        $page = '<title>logout - ' . self::POD_OTHER . '</title>';
+        $t->assert_true($test_name, $t->pod_neutral($page, self::POD_OTHER) !== $expected);
+
+        // the user of an installed pod cannot change the program, so the tests write no file there
+        $test_name = 'a new file in a new folder can be written';
+        $file = tempnam(sys_get_temp_dir(), self::FILE_PREFIX);
+        $t->assert_true($test_name, $t->can_write($file . '_new' . DIRECTORY_SEPARATOR . self::POD_OTHER));
+        $test_name = '... and an existing file';
+        $t->assert_true($test_name, $t->can_write($file));
+        // a path below a file can never be written, also not by root, because the file is no directory
+        $test_name = '... but not a file below another file';
+        $t->assert_false($test_name, $t->can_write($file . DIRECTORY_SEPARATOR . self::POD_OTHER));
+        unlink($file);
+
+        // a browser that ends at once e.g. because www-data cannot write its home; the shell command is no browser
+        $test_name = 'a browser that does not start is not used';
+        $brw = new headless_browser(true);
+        $browser_name = $brw->start([self::BROWSER_FAILING => headless_browser::MARIONETTE]);
+        $t->assert($test_name, $browser_name, '');
+        $test_name = '... so no page is measured with it';
+        $t->assert_false($test_name, $brw->has_precise_time());
+        // the dump of the page is started only with the page, so any command can be the browser
+        $test_name = '... but the next browser is used';
+        $browser_name = $brw->start([
+            self::BROWSER_FAILING => headless_browser::MARIONETTE, self::BROWSER_NEXT => headless_browser::DUMP_DOM]);
+        $t->assert($test_name, $browser_name, self::BROWSER_NEXT);
 
         // replace volatile CSRF token with a fixed dummy value for snapshot tests
         $token = test_const::DUMMY_SESSION_TOKEN;
@@ -1084,6 +1209,18 @@ class lib_tests
         $result = $lib->csv_clear_col($csv, 'email');
         $t->assert($test_name, $result, ["id,password\n", "1,secret\n"]);
 
+        // the rows with one of the given values in the named column are removed
+        $test_name = 'csv_remove_rows';
+        $csv = ["user_id,user_name\n", "1,system\n", "14,::1\n", "15,127.0.0.1\n"];
+        $result = $lib->csv_remove_rows($csv, 'user_name', ['::1', '127.0.0.1']);
+        $t->assert($test_name, $result, ["user_id,user_name\n", "1,system\n"]);
+
+        // negative: a column that is not in the header changes nothing
+        $test_name = 'csv_remove_rows unknown column';
+        $csv = ["user_id,user_name\n", "14,::1\n"];
+        $result = $lib->csv_remove_rows($csv, 'ip_address', ['::1']);
+        $t->assert($test_name, $result, ["user_id,user_name\n", "14,::1\n"]);
+
         // a value with the delimiter is enclosed and the quote is doubled
         $test_name = 'csv_field';
         $result = $lib->csv_field('a,"b"');
@@ -1093,6 +1230,16 @@ class lib_tests
         $test_name = 'csv_field of null';
         $result = $lib->csv_field(null);
         $t->assert($test_name, $result, '');
+
+        // a text that a spreadsheet would run as a formula is marked as text
+        $test_name = 'csv_text marks a formula';
+        $result = $lib->csv_text([['=1+2', 'a,b']]);
+        $t->assert($test_name, $result, "'=1+2,\"a,b\"\n");
+
+        // negative: a negative number is no formula and stays a number
+        $test_name = 'csv_text keeps a negative number';
+        $result = $lib->csv_text([['-5', 'x']]);
+        $t->assert($test_name, $result, "-5,x\n");
 
         // dots and slashes are removed and commas replaced
         $test_name = 'str_to_file';
@@ -1467,11 +1614,11 @@ class lib_tests
         $t->assert($test_name, $result, $target, $t::TIMEOUT_LIMIT_FILE);
 
         $test_name = $tb . 'with position in long html string';
-        $test_result = '<a href="/http/result_edit.php?id=12&back=1" title="1.55">1.55</a>';
-        $test_target = '<a href="/http/value_edit.php?id=12&back=1" title="1.55">1.55</a>';
+        $test_result = '<a href="/http/view.php?m=result_edit&id=12&back=1" title="1.55">1.55</a>';
+        $test_target = '<a href="/http/view.php?m=value_edit&id=12&back=1" title="1.55">1.55</a>';
         $result = $lib->str_diff($test_result, $test_target);
         $result = $lib->diff_msg($test_result, $test_target);
-        $target = '<a href="/http///-value////+result//_edit.php?id=12&back=1" title="1.55">1.55</a>';
+        $target = '<a href="/http/view.php?m=//-value////+result//_edit&id=12&back=1" title="1.55">1.55</a>';
         $t->assert($test_name, $result, $target);
 
         $test_name = $tb . 'with position in short json string';
@@ -1601,6 +1748,41 @@ class lib_tests
         $target = '2//-2023-01-03 20:59:59zukunft.com system test////+2023-01-03T20:59:59+00:000//96//-////+2//197//-2////+0//';
         $t->assert($test_name, $result, $target);
 
+        $test_name = 'csv diff of the same text is empty';
+        $test_target = "id,name\n1,a\n2,b\n3,c\n";
+        $result = $lib->csv_diff_msg($test_target, $test_target);
+        $t->assert($test_name, $result, '');
+
+        $test_name = 'csv diff with a changed and an added line';
+        $test_result = "id,name\n1,a\n2,x\n3,c\n4,d\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '2 lines differ: line 3 //-2,b////+2,x//, line 5 //+4,d//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff with a removed line';
+        $test_result = "id,name\n1,a\n3,c\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '1 lines differ: line 3 //-2,b//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff counts all lines but shows only the limit';
+        $test_result = "id,name\n1,x\n2,y\n3,z\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target, 1);
+        $target = '3 lines differ, the first 1: line 2 //-1,a////+1,x//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff reports a changed order';
+        $test_result = "id,name\n2,b\n1,a\n3,c\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '2 lines differ: line 2 //-1,a////+2,b//, line 3 //-2,b////+1,a//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff reports a repeated line';
+        $test_result = "id,name\n1,a\n2,b\n3,c\n3,c\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '2 lines differ: line 5 //-////+3,c//, line 6 //+//';
+        $t->assert($test_name, $result, $target);
+
         // a target entry that the result does not have is reported
         $test_name = 'explain_missing entry';
         $test_result = ['a' => '1'];
@@ -1613,6 +1795,32 @@ class lib_tests
         $test_result = ['a' => '1', 'b' => '2'];
         $test_target = ['a' => '1'];
         $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, '');
+
+        // a target entry that the result has with another value is reported with its key
+        $test_name = 'explain_missing other value';
+        $test_result = ['a' => '1', 'b' => '3'];
+        $test_target = ['a' => '1', 'b' => '2'];
+        $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, 'b: 2 is not 3');
+
+        // a nested target entry is reported with the key of the nesting entry
+        $test_name = 'explain_missing nested entry';
+        $test_result = ['a' => ['x' => '1']];
+        $test_target = ['a' => ['x' => '1', 'y' => '2']];
+        $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, 'a: y//+2//');
+
+        // negative: a nested result with more than the target misses nothing
+        $test_name = 'explain_missing nested nothing';
+        $test_result = ['a' => ['x' => '1', 'y' => '2']];
+        $test_target = ['a' => ['x' => '1']];
+        $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, '');
+
+        // negative: the diff of two lists that differ only in the order is still empty
+        $test_name = 'diff_msg of a list in another order';
+        $result = $lib->diff_msg(['b', 'a'], ['a', 'b']);
         $t->assert($test_name, $result, '');
 
         // a result that is the same as the not expected value is reported
@@ -1915,7 +2123,7 @@ class lib_tests
         $json_text = file_get_contents(test_files::IMPORT_WIKI_DEMOCRACY);
         $json_array = json_decode($json_text, true);
         $result = $lib->count_recursive($json_array, 3);
-        $t->assert("count_recursive - count level 0", $result, 179);
+        $t->assert("count_recursive - count level 0", $result, 182);
 
         // recursive diff
         $result = json_encode($lib->array_recursive_diff(
@@ -1929,12 +2137,14 @@ class lib_tests
         $result = json_encode($lib->array_recursive_diff(
             json_decode($json_haystack_with_diff, true),
             json_decode($json_needle, true)));
-        $expected = '{"array":{"text field":"text value"}}';
+        // the diff of a list entry is listed at the position of the entry in the needle
+        $expected = '{"array":[{"text field":"text value"}]}';
         $t->assert("array_recursive_diff - diff expected", $result, $expected);
+        // the list entry with an id that the haystack does not have is listed once and complete
         $result = json_encode($lib->array_recursive_diff(
             json_decode($json_haystack_without_match, true),
             json_decode($json_needle, true)));
-        $expected = '{"array":{"id":1,"text field":"text value","0":{"id":1,"text field":"text value"}}}';
+        $expected = '{"array":[{"id":1,"text field":"text value"}]}';
         $t->assert("array_recursive_diff - without match", $result, $expected);
         $result = json_encode($lib->array_recursive_diff(
             json_decode($json_haystack_without_array, true),
@@ -1959,6 +2169,27 @@ class lib_tests
         $test_name = 'json_contains a null needle';
         $result = $lib->json_contains(null, $haystack);
         $t->assert_true($test_name, $result);
+
+        // the missing part explains a failed json_contains e.g. in the error message of an api check
+        $test_name = 'json_missing names the changed field of the needle';
+        $result = $lib->json_missing($needle, $haystack_diff);
+        $t->assert($test_name, $result, ['a' => 'x']);
+        // also if a later entry of the needle is found, which has hidden the missing entry before
+        $test_name = 'json_missing names the entry of a list that the haystack does not have';
+        $needle_lst = ['body' => [['id' => 1, 'text' => 'setup'], ['id' => 2, 'text' => 'import']]];
+        $haystack_lst = ['body' => [['id' => 2, 'text' => 'import']]];
+        $result = $lib->json_missing($needle_lst, $haystack_lst);
+        $t->assert($test_name, $result, ['body' => [['id' => 1, 'text' => 'setup']]]);
+        $test_name = '... so json_contains is false';
+        $t->assert_false($test_name, $lib->json_contains($needle_lst, $haystack_lst));
+        // negative: the same entries in another order are contained
+        $test_name = 'json_contains finds the entries of a list by their id in any order';
+        $haystack_lst_turned = ['body' => [['id' => 2, 'text' => 'import'], ['id' => 1, 'text' => 'setup']]];
+        $t->assert_true($test_name, $lib->json_contains($needle_lst, $haystack_lst_turned));
+        // negative: a contained needle has no missing part
+        $test_name = 'json_missing is empty for a contained needle';
+        $result = $lib->json_missing($needle, $haystack);
+        $t->assert($test_name, $result, []);
 
         // the developer format escapes the slash
         $test_name = 'json_for_dev pretty prints';
@@ -2022,6 +2253,29 @@ class lib_tests
         $result = $lib->trim_json($json_compact);
         $t->assert($test_name, $result, $json_compact);
 
+        // the spaces between the json tokens are removed
+        $test_name = 'compact_json_text removes the spaces';
+        $result = $lib->compact_json_text('{ "a": [ 1, 2 ] }');
+        $t->assert($test_name, $result, '{"a":[1,2]}');
+
+        // negative: a space and an escaped quote within a json string are kept
+        $test_name = 'compact_json_text keeps the text of a string';
+        $json_text = '{"a":"x \" y"}';
+        $result = $lib->compact_json_text($json_text);
+        $t->assert($test_name, $result, $json_text);
+
+        // the phrase id of a triple is negative like in the phrase ids of a value
+        $test_name = 'phrase_id_of_json of a triple';
+        $phr_json = [json_fields::ID => triple_names::PI_ID, json_fields::OBJECT_CLASS => json_fields::CLASS_TRIPLE];
+        $result = library::phrase_id_of_json($phr_json);
+        $t->assert_same($test_name, $result, -triple_names::PI_ID);
+
+        // negative: the phrase id of a word is the word id
+        $test_name = 'phrase_id_of_json of a word';
+        $phr_json = [json_fields::ID => word_names::PI_ID, json_fields::OBJECT_CLASS => json_fields::CLASS_WORD];
+        $result = library::phrase_id_of_json($phr_json);
+        $t->assert_same($test_name, $result, word_names::PI_ID);
+
 
         $t->subheader($ts . 'json remove volatile fields');
 
@@ -2080,6 +2334,20 @@ class lib_tests
         $json_with_log_fnc = [json_fields::LIST_SYS_LOG_FUNCTIONS => [['id' => 1]], 'a' => 1];
         $result = $t->json_remove_volatile($json_with_log_fnc);
         $t->assert("json remove volatile log function list", $result, ['a' => 1]);
+
+        // the auto update writes the api answer with the fields that only the frontend gets, because the ui tests
+        // read e.g. the type list cache from the expected file (test_api::assert_api_compare)
+        $test_name = 'the type list cache of the ui tests has the usage of a language';
+        $typ_json = json_decode(file_get_contents(test_files::TYPE_LISTS_CACHE), true);
+        $lan_json = $typ_json[json_fields::BODY][json_fields::LIST_LANGUAGES][0];
+        $t->assert_key_exists($test_name, json_fields::USAGE, $lan_json);
+        $test_name = '... and the ref text of a formula';
+        $frm_json = $typ_json[json_fields::BODY][json_fields::LIST_SYSTEM_FORMULAS][0];
+        $t->assert_key_exists($test_name, json_fields::REF_TEXT, $frm_json);
+        // negative: e.g. the usage, which a backend job changes, is left out of the compare
+        $test_name = '... but the compare of an api answer leaves the usage out';
+        $lan_cmp = $t->json_remove_fields_only_to_ui($lan_json);
+        $t->assert_key_not_exists($test_name, json_fields::USAGE, $lan_cmp);
 
         // the tag and attribute names of the token field are matched case-insensitive
         $test_name = 'fix_volatile_in_html of an upper case token tag';
@@ -2163,6 +2431,17 @@ class lib_tests
         $test_name = 'php_code_use_sorted without use line';
         $result = $lib->php_code_use_sorted($code_inc);
         $t->assert($test_name, $result, []);
+
+        // the callers of an internal error e.g. of an empty phrase list, without the library itself
+        $test_name = 'caller_chain names the calling test function';
+        $result = library::caller_chain();
+        $t->assert_text_contains($test_name, $result, 'lib_tests->run@');
+        $test_name = '... but not the library';
+        $t->assert_text_not_contains($test_name, $result, 'library->');
+        // negative: the calls of the skipped class are not named e.g. the internal calls of sql_db
+        $test_name = 'caller_chain without the skipped class';
+        $result = library::caller_chain(self::class);
+        $t->assert_text_not_contains($test_name, $result, 'lib_tests->');
 
         // a use line is converted to the matching include line
         $test_name = 'php_code_use_converted';
@@ -2294,9 +2573,189 @@ class lib_tests
         $future_time = $lib->get_datetime('2999-01-01 00:00:00');
         $result = $lib->is_older_than_cache_max_age($future_time);
         $t->assert_false($test_name, $result);
+
+
+        $t->subheader($ts . 'env');
+
+        // the environment of a test run is logged with the name of each var
+        $test_name = 'env_to_log starts with the os';
+        $result = $lib->env_to_log();
+        $t->assert_text_starts($test_name, $result, ENV_OS . '=');
+
+        // negative: a secret e.g. the database password is never logged
+        $test_name = 'env_to_log without the database password';
+        $result = $lib->env_to_log();
+        $t->assert_text_not_contains($test_name, $result, ENV_PGSQL_PASSWORD . '=');
+
+
+        $t->subheader($ts . 'url');
+
+        // the back part of a url is the part with the back prefix
+        $test_name = 'back_par';
+        $url_array = [url_var::MASK => views::START_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $result = url_var::back_par($url_array);
+        $t->assert($test_name, $result, [url_var::BACK . url_var::MASK => views::WORD_ID]);
+
+        // negative: a url without back prefix has no back part
+        $test_name = 'back_par without back';
+        $url_array = [url_var::MASK => views::START_ID];
+        $result = url_var::back_par($url_array);
+        $t->assert($test_name, $result, []);
+
+        // a page is cached without its back part, because the page is the same for every page that links to it
+        $test_name = 'without_back';
+        $url_array = [url_var::MASK => views::START_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $result = url_var::without_back($url_array);
+        $t->assert($test_name, $result, [url_var::MASK => views::START_ID]);
+
+        // negative: a url without back prefix stays as it is
+        $test_name = 'without_back without back';
+        $url_array = [url_var::MASK => views::START_ID];
+        $result = url_var::without_back($url_array);
+        $t->assert($test_name, $result, [url_var::MASK => views::START_ID]);
+
+        // the vars of the back part are returned without the prefix
+        $test_name = 'prefixed_vars of the back part';
+        $url_array = [
+            url_var::MASK => views::START_ID,
+            url_var::BACK . url_var::MASK => views::WORD_ID,
+            url_var::BACK . url_var::ID => word_names::PI_ID];
+        $result = url_var::prefixed_vars($url_array, url_var::BACK);
+        $t->assert($test_name, $result, [url_var::MASK => views::WORD_ID, url_var::ID => word_names::PI_ID]);
+
+        // negative: the part without prefix has none of the prefixed vars
+        $test_name = 'prefixed_vars without prefix';
+        $url_array = [url_var::MASK => views::START_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $result = url_var::prefixed_vars($url_array, '');
+        $t->assert($test_name, $result, [url_var::MASK => views::START_ID]);
+
+        // the opening value of a reference row field has the compound prefix of the pre and the row char
+        $test_name = 'split_ref_row of a pre value of a reference row';
+        $key = url_var::PRE . url_var::REF_ROW . url_var::EXTERNAL_KEY . '2';
+        $result = url_var::split_ref_row($key);
+        $t->assert($test_name, $result, [url_var::PRE . url_var::REF_ROW, url_var::EXTERNAL_KEY, '2']);
+
+        // negative: a back key has no row number
+        $test_name = 'split_ref_row of a back key';
+        $result = url_var::split_ref_row(url_var::BACK . url_var::MASK);
+        $t->assert($test_name, $result, [url_var::BACK, url_var::MASK, '']);
+
+        // the csv download is requested by the url
+        $test_name = 'is_csv_export';
+        $result = url_var::is_csv_export([url_var::DISPLAY_LIST_CSV => url_var::TRUE]);
+        $t->assert_true($test_name, $result);
+
+        // negative: a url without the csv var shows the page
+        $test_name = 'is_csv_export without csv var';
+        $result = url_var::is_csv_export([]);
+        $t->assert_false($test_name, $result);
+
+        // the export button requests the file
+        $test_name = 'is_file_export';
+        $result = url_var::is_file_export([url_var::EXPORT_FILE => url_var::TRUE]);
+        $t->assert_true($test_name, $result);
+
+        // negative: a url without the export var shows the view
+        $test_name = 'is_file_export without export var';
+        $result = url_var::is_file_export([]);
+        $t->assert_false($test_name, $result);
+
+        // the values that fit no column are shown on request
+        $test_name = 'show_unmatched';
+        $result = url_var::show_unmatched([url_var::DISPLAY_LIST_UNMATCHED => url_var::TRUE]);
+        $t->assert_true($test_name, $result);
+
+        // negative: by default the values that fit no column are hidden
+        $test_name = 'show_unmatched by default';
+        $result = url_var::show_unmatched([]);
+        $t->assert_false($test_name, $result);
+
+
+        $t->subheader($ts . 'enum');
+
+        // a numeric order sorts by the number of the cell
+        $test_name = 'table order is_numeric';
+        $result = table_orders::NUMERIC_DESC->is_numeric();
+        $t->assert_true($test_name, $result);
+
+        // negative: an alphabetic order sorts by the text
+        $test_name = 'table order is_numeric of alpha';
+        $result = table_orders::ALPHA_ASC->is_numeric();
+        $t->assert_false($test_name, $result);
+
+        // the parent order adds the names of the parent phrases
+        $test_name = 'table order with_parent';
+        $result = table_orders::ALPHA_PARENT_ASC->with_parent();
+        $t->assert_true($test_name, $result);
+
+        // negative: the alphabetic order uses only the name of the phrase
+        $test_name = 'table order with_parent of alpha';
+        $result = table_orders::ALPHA_ASC->with_parent();
+        $t->assert_false($test_name, $result);
+
+        // the descending parent order shows the last name first
+        $test_name = 'table order is_desc';
+        $result = table_orders::ALPHA_PARENT_DESC->is_desc();
+        $t->assert_true($test_name, $result);
+
+        // negative: an ascending order shows the smallest number first
+        $test_name = 'table order is_desc of numeric asc';
+        $result = table_orders::NUMERIC_ASC->is_desc();
+        $t->assert_false($test_name, $result);
+
+        // the url selects the chart form of a table
+        $test_name = 'table form by_url';
+        $url_array = [url_var::DISPLAY_LIST_AS => table_forms::CHART->value];
+        $result = table_forms::by_url($url_array)->value;
+        $t->assert($test_name, $result, table_forms::CHART->value);
+
+        // negative: a url without form shows the table
+        $test_name = 'table form by_url without form';
+        $result = table_forms::by_url([])->value;
+        $t->assert($test_name, $result, table_forms::TABLE->value);
+
+        // the table and chart form shows the table
+        $test_name = 'table form with_table';
+        $result = table_forms::TABLE_AND_CHART->with_table();
+        $t->assert_true($test_name, $result);
+
+        // negative: the chart form shows no table
+        $test_name = 'table form with_table of chart';
+        $result = table_forms::CHART->with_table();
+        $t->assert_false($test_name, $result);
+
+        // the table and chart form shows the charts
+        $test_name = 'table form with_chart';
+        $result = table_forms::TABLE_AND_CHART->with_chart();
+        $t->assert_true($test_name, $result);
+
+        // negative: the table form shows no chart
+        $test_name = 'table form with_chart of table';
+        $result = table_forms::TABLE->with_chart();
+        $t->assert_false($test_name, $result);
+
+        // a scatter chart plots two numbers per row
+        $test_name = 'chart column_count of scatter';
+        $result = chart_types::SCATTER->column_count();
+        $t->assert_same($test_name, $result, 2);
+
+        // negative: a range bar chart plots one number per row
+        $test_name = 'chart column_count of range bars';
+        $result = chart_types::RANGE_BARS->column_count();
+        $t->assert_same($test_name, $result, 1);
+
+        // the undo icon adds a column right of the what column
+        $test_name = 'change log is_action_column of undo';
+        $result = change_log_actions::UNDO->is_action_column();
+        $t->assert_true($test_name, $result);
+
+        // negative: the object type is a column left of the what column
+        $test_name = 'change log is_action_column of object type';
+        $result = change_log_actions::OBJECT_TYPE->is_action_column();
+        $t->assert_false($test_name, $result);
     }
 
-    private function assert_sql_format(string $test_name, string $file_name, all_tests $t): void
+    private function assert_sql_format(string $test_name, string $file_name, test_cleanup $t): void
     {
         $lib = new library();
         $target = $t->file($file_name);
@@ -2312,10 +2771,10 @@ class lib_tests
      *
      * @param string $test_name the description of the test
      * @param string $file_name the resource file with the expected compact format
-     * @param all_tests $t the test environment
+     * @param test_cleanup $t the test environment
      * @return void
      */
-    private function assert_json_compact_format(string $test_name, string $file_name, all_tests $t): void
+    private function assert_json_compact_format(string $test_name, string $file_name, test_cleanup $t): void
     {
         $lib = new library();
         $target = $t->file($file_name);

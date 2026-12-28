@@ -9,10 +9,65 @@
         <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
         <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
     </head>
     <body>
         <nav  class="navbar site-header fixed-top">
-            <a href="http://localhost/http/view.php" title="zukunft.com" class="navbar-brand">
+            <a href="http://localhost/" title="zukunft.com" class="navbar-brand">
                 <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
             </a>
             <form action="http://localhost/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
@@ -52,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145&amp;9m=85&amp;9id=1">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -73,6 +136,11 @@
                                 <li>
                                     <a href="http://localhost/http/view.php?m=85&amp;q=de" title="German">
                                         Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=85&amp;q=it" title="Italian">
+                                        Italiano
                                     </a>
                                 </li>
                                 <li>
@@ -281,6 +349,15 @@
                             <option value="8"  >
                                 use case page
                             </option>
+                            <option value="9"  >
+                                quarter width
+                            </option>
+                            <option value="10"  >
+                                twelfth width
+                            </option>
+                            <option value="11"  >
+                                simple use case page
+                            </option>
                         </select>
                     </div>
                     <input type="hidden" name="8cs" value="1">
@@ -431,12 +508,6 @@
                                                 <option value="139"  >
                                                     Component title
                                                 </option>
-                                                <option value="354"  >
-                                                    Export JSON
-                                                </option>
-                                                <option value="355"  >
-                                                    Export XML
-                                                </option>
                                                 <option value="220"  >
                                                     Expression
                                                 </option>
@@ -455,7 +526,7 @@
                                                 <option value="136"  >
                                                     Source title
                                                 </option>
-                                                <option value="428"  >
+                                                <option value="431"  >
                                                     Title solution priority
                                                 </option>
                                                 <option value="141"  >
@@ -533,10 +604,10 @@
                                                 <option value="330"  >
                                                     component views
                                                 </option>
-                                                <option value="416"  >
+                                                <option value="420"  >
                                                     currency formulas
                                                 </option>
-                                                <option value="415"  >
+                                                <option value="419"  >
                                                     exchange rates
                                                 </option>
                                                 <option value="486"  >
@@ -551,7 +622,7 @@
                                                 <option value="488"  >
                                                     formula result compare
                                                 </option>
-                                                <option value="421"  >
+                                                <option value="424"  >
                                                     formulas
                                                 </option>
                                                 <option value="487"  >
@@ -590,7 +661,7 @@
                                                 <option value="185"  >
                                                     parents of word
                                                 </option>
-                                                <option value="403"  >
+                                                <option value="407"  >
                                                     phrase
                                                 </option>
                                                 <option value="182"  >
@@ -605,13 +676,13 @@
                                                 <option value="140"  >
                                                     phrase title
                                                 </option>
-                                                <option value="412"  >
+                                                <option value="416"  >
                                                     problem definition
                                                 </option>
-                                                <option value="413"  >
+                                                <option value="417"  >
                                                     problem size
                                                 </option>
-                                                <option value="414"  >
+                                                <option value="418"  >
                                                     problem solutions
                                                 </option>
                                                 <option value="461"  >
@@ -680,16 +751,16 @@
                                                 <option value="476"  >
                                                     process catch result tab two fields
                                                 </option>
-                                                <option value="405"  >
+                                                <option value="409"  >
                                                     ranking list
                                                 </option>
-                                                <option value="404"  >
+                                                <option value="408"  >
                                                     ranking parameters
                                                 </option>
                                                 <option value="327"  >
                                                     ref list word
                                                 </option>
-                                                <option value="427"  >
+                                                <option value="430"  >
                                                     related phrases
                                                 </option>
                                                 <option value="186"  >
@@ -727,6 +798,15 @@
                                                 </option>
                                                 <option value="200"  >
                                                     similar values
+                                                </option>
+                                                <option value="491"  >
+                                                    simple calculation result
+                                                </option>
+                                                <option value="490"  >
+                                                    simple calculator input
+                                                </option>
+                                                <option value="489"  >
+                                                    simple calculator title
                                                 </option>
                                                 <option value="252"  >
                                                     source doi link
@@ -781,6 +861,9 @@
                                                 </option>
                                                 <option value="378"  >
                                                     system body formula test
+                                                </option>
+                                                <option value="404"  >
+                                                    system body import preview
                                                 </option>
                                                 <option value="369"  >
                                                     system body login
@@ -914,6 +997,9 @@
                                                 <option value="254"  >
                                                     system form field name
                                                 </option>
+                                                <option value="259"  >
+                                                    system form field name in formulas
+                                                </option>
                                                 <option value="256"  >
                                                     system form field plural
                                                 </option>
@@ -970,6 +1056,9 @@
                                                 </option>
                                                 <option value="336"  >
                                                     system form preview change component
+                                                </option>
+                                                <option value="403"  >
+                                                    system form ref rows
                                                 </option>
                                                 <option value="300"  >
                                                     system form select child view
@@ -1250,6 +1339,9 @@
                                                 <option value="278"  >
                                                     system form triple phrase to
                                                 </option>
+                                                <option value="406"  >
+                                                    system form triple rows
+                                                </option>
                                                 <option value="260"  >
                                                     system form triple weight
                                                 </option>
@@ -1261,6 +1353,9 @@
                                                 </option>
                                                 <option value="321"  >
                                                     system form view link priority
+                                                </option>
+                                                <option value="405"  >
+                                                    system form wikidata id
                                                 </option>
                                                 <option value="348"  >
                                                     system form word add simple
@@ -1610,7 +1705,7 @@
                                                 <option value="444"  >
                                                     table editor table
                                                 </option>
-                                                <option value="429"  >
+                                                <option value="432"  >
                                                     table problem ranking by potential loss
                                                 </option>
                                                 <option value="192"  >
@@ -1760,7 +1855,7 @@
                     About
                 </a>
                 &middot;
-                <a href="http://localhost/http/privacy_policy.html">
+                <a href="http://localhost/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

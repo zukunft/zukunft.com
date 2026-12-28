@@ -1,0 +1,82 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-08 12:00:00",
+  "user": "zukunft.com system batch job",
+  "description": "test file for the round trip of the translations: imported, exported and compared with this file; a word with a translation of all its texts, a word without translation, which the export writes without the translations key, a word whose only setting is a translation, which the export must not drop, a triple without explicit name, which has only the translation of its description, and a source, a component and a view with the translation of their name and description, which the import saves block-wise",
+  "words": [
+    {
+      "name": "System Test Word",
+      "description": "test description added to the word via import",
+      "plural": "System Test Words",
+      "translations": {
+        "de": {
+          "name": "Systemtestwort",
+          "description": "Testbeschreibung, die der Export als deutsche Übersetzung des Systemtestworts schreibt",
+          "plural": "Systemtestwörter"
+        }
+      }
+    },
+    {
+      "name": "System Test Word To",
+      "description": "the test word without translation, which the export writes without translations"
+    },
+    {
+      "name": "System Test Word only translated",
+      "translations": {
+        "de": {
+          "name": "Systemtestwort nur übersetzt"
+        }
+      }
+    }
+  ],
+  "triples": [
+    {
+      "from": "System Test Word",
+      "verb": "is a",
+      "to": "System Test Word To",
+      "description": "System Test Triple description of the translation round trip",
+      "translations": {
+        "de": {
+          "description": "System Test Triple Beschreibung, die der Export als deutsche Übersetzung schreibt"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "System Test Source",
+      "description": "System Test Source Description",
+      "translations": {
+        "de": {
+          "name": "System Test Quelle",
+          "description": "System Test Quellenbeschreibung, die der Export als deutsche Übersetzung schreibt"
+        }
+      }
+    }
+  ],
+  "components": [
+    {
+      "name": "System Test View Component",
+      "description": "System Test View Component description",
+      "translations": {
+        "de": {
+          "name": "System Test Ansichtskomponente",
+          "description": "System Test Komponentenbeschreibung, die der Export als deutsche Übersetzung schreibt"
+        }
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "System Test View",
+      "description": "System Test View Description",
+      "translations": {
+        "de": {
+          "name": "System Test Ansicht",
+          "description": "System Test Ansichtsbeschreibung, die der Export als deutsche Übersetzung schreibt"
+        }
+      }
+    }
+  ]
+}

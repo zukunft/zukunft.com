@@ -1,4 +1,4 @@
-PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
+PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint, bigint, bigint) AS
     SELECT     '' AS group_id,
                '' AS user_group_id,
                phrase_id_1,
@@ -16,6 +16,7 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                now() AS last_update,
                0 AS excluded,
                0 AS protect_id,
+               0 AS outdated,
                0 AS change_user_id,
                0 AS share_type_id
           FROM results_standard_prime
@@ -40,6 +41,7 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                now() AS last_update,
                0 AS excluded,
                0 AS protect_id,
+               0 AS outdated,
                0 AS change_user_id,
                0 AS share_type_id
           FROM results_standard_main
@@ -68,6 +70,7 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                now() AS last_update,
                0 AS excluded,
                0 AS protect_id,
+               0 AS outdated,
                0 AS change_user_id,
                0 AS share_type_id
           FROM results_standard
@@ -90,6 +93,7 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
+               CASE WHEN (u.outdated      IS     NULL) THEN s.outdated      ELSE u.outdated      END AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results s
@@ -114,6 +118,7 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
+               CASE WHEN (u.outdated      IS     NULL) THEN s.outdated      ELSE u.outdated      END AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results_prime s
@@ -144,6 +149,7 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
+               CASE WHEN (u.outdated      IS     NULL) THEN s.outdated      ELSE u.outdated      END AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results_main s
@@ -182,9 +188,22 @@ PREPARE result_list_by_phr_lst_p1 (bigint, text, bigint) AS
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
+               CASE WHEN (u.outdated      IS     NULL) THEN s.outdated      ELSE u.outdated      END AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results_big s
      LEFT JOIN user_results_big u ON s.group_id = u.group_id
                                  AND u.user_id = $3
-         WHERE s.group_id ~ $2;
+         WHERE s.group_id ~ $2
+      ORDER BY group_id,
+               phrase_id_1,
+               phrase_id_2,
+               phrase_id_3,
+               phrase_id_4,
+               phrase_id_5,
+               phrase_id_6,
+               phrase_id_7,
+               phrase_id_8,
+               formula_id
+         LIMIT $4
+        OFFSET $5;

@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Split Calculator - zukunft.com</title>
     <!-- the same stylesheets as every page of the pod, so the navbar, the footer and the colors match -->
-    <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
-    <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
-    <link rel="stylesheet" href="/main/resources/style/style_html.css">
+    <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+    <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+    <!-- the font and the colours that html_base::theme_style sets in the head of every page -->
+    <style>
+:root { --font-page: sans-serif; }
+:root { --page-grey: #9ea09e; --page-link: #385eb7; --page-deep: #274b8f; --page-border: #b9c6d6; --page-white: #ffffff; --page-rule: #dee2e6; --page-panel: #f9fafb; --page-input: #ccc; --page-changed: #6b86c2; --page-tab: #f8f9fa; --page-highlight: #dbe4f5; --page-shadow: rgba(0, 0, 0, 0.1); --page-menu: #f0f0f0; --page-faint: #aaa; --page-label: #777; --page-file: #6e706e; --page-negative: #dc3545; --page-hover: #7a9fbf; --page-black: black; --bg: #eef2f8; --surface: #ffffff; --surface-2: #f6f8fc; --ink: #1b2f5c; --ink-2: #4b5d83; --muted: #7b88a3; --line: #d2dbe9; --accent: #385eb7; --accent-deep: #274b8f; --accent-soft: #dbe4f5; --shared: #8a5a07; --shared-soft: #fbf0db; --danger: #c23b30; --danger-soft: #fbe4e1; --ok: #2f7d55; --ok-soft: #dff1e7; --pv-text: #274b8f; --pv-label: #385eb7; --pv-muted: #9ea09e; --pv-panel: #f9fafb; --pv-border: #b9c6d6; --pv-field: #ffffff; --pv-rule: #dee2e6; --pv-sec: #dbe4f5; --pv-assumed: #6b86c2; --pv-neg: #dc3545; color-scheme: light; }
+    </style>
     <style>
 /* Layout: two-column tool like the PV calculator - inputs/assumptions left, results and walk right; stacks on phones.
    The colors are the zukunft.com grey (#9ea09e) and blues (#385eb7 links, #274b8f dark,
@@ -49,7 +54,7 @@
 .wrap details[open] summary{margin-bottom:12px}
 /* the opened walk keeps the spacing of the panel between the table and the copy buttons */
 .wrap details .more{display:grid;gap:18px}
-.fx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;font-size:.85rem}
+.fx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;font-size:.85rem;margin-bottom:16px}
 .tag{font-size:.68rem;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:6px;font-weight:400;white-space:nowrap}
 .tag.m{color:var(--accent);border-color:var(--accent)}
 .tag.a{color:var(--sun);border-color:var(--sun)}
@@ -79,6 +84,8 @@
 .notes p{margin:0}
 .notes strong{color:var(--fg)}
 .imports{display:flex;flex-wrap:wrap;gap:8px}
+.input-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.input-actions .btn{width:100%;margin-left:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
     </style>
 </head>
@@ -135,15 +142,13 @@
     <aside class="panel">
       <div class="inputs" style="display:grid;gap:14px">
         <h2>Inputs</h2>
-        <!-- placement test only: the label opens the file selection of the browser, but the selected file is not read yet -->
-        <label class="btn btn-outline-primary" title="Import the portfolio of the Spot rates"><i class="fas fa-file-import"></i> Import<input type="file" hidden></label>
         <!-- one target weight per child, rendered from CHILDREN by renderChildren -->
         <div id="children"></div>
         <button id="addChild" class="btn btn-outline-primary btn-sm" type="button"><i class="fas fa-plus"></i> Add child</button>
         <div class="field">
           <label>Target weight parent</label>
           <div class="ro" id="wp">30 %</div>
-          <span class="hint">The parent keeps the remainder of every position</span>
+          <span class="hint">The parent keeps the remainder of every position [2]</span>
         </div>
         <div class="warn" id="sumWarn" hidden>The weights of the children exceed 100 %.</div>
         <label class="check"><input id="mirror" type="checkbox" checked><span>Mirror the children<span class="hint" style="font-size:.76rem;color:var(--muted)">Every child gets exactly the first child's share count; needs equal weights</span></span></label>
@@ -157,16 +162,43 @@
           <span class="hint">Large lots first lets the smaller ones repair the error</span>
         </div>
         <label class="check"><input id="cashBal" type="checkbox" checked><span>Split cash<span class="hint" style="font-size:.76rem;color:var(--muted)">Cash is divisible to 0.01 and balances the remaining drift</span></span></label>
-        <!-- placement test only: the save, the download and the report do nothing yet -->
-        <button class="btn btn-outline-primary" type="button">Save</button>
-        <button class="btn btn-outline-primary" type="button" title="Export the portfolio splitting as a spreadsheet"><i class="fas fa-download"></i> Download</button>
-        <button class="btn btn-outline-primary" type="button" title="Show the Portfolio Split as a printable PDF"><i class="fas fa-file-pdf"></i> Report</button>
+        <div class="field">
+          <label for="caseName">Case name</label>
+          <input type="text" id="caseName" value="">
+        </div>
+        <!-- placement test only: the import, the save, the download and the report do nothing yet -->
+        <div class="input-actions">
+          <button class="btn btn-outline-primary" type="button" title="Import the portfolio of the Spot rates"><i class="fas fa-file-import"></i> Import</button>
+          <button class="btn btn-outline-primary" type="button">Save</button>
+          <button class="btn btn-outline-primary" type="button" title="Export the portfolio splitting as a spreadsheet"><i class="fas fa-download"></i> Download</button>
+          <button class="btn btn-outline-primary" type="button" title="Show the Portfolio Split as a printable PDF"><i class="fas fa-file-pdf"></i> Report</button>
+        </div>
       </div>
 
       <details>
         <summary>Exchange rates</summary>
+        <!-- placement test only: the selection changes nothing yet; the options are the currencies of the portfolio
+             by their value in the portfolio currency, the biggest first, and alphabetic for the same value -->
+        <div class="field">
+          <label for="portfolioCcy">Portfolio currency</label>
+          <select id="portfolioCcy">
+            <option value="CHF" selected>CHF</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+            <option value="JPY">JPY</option>
+            <option value="DKK">DKK</option>
+            <option value="SEK">SEK</option>
+          </select>
+          <span class="hint">per unit of currency, bank report [1]</span>
+        </div>
         <div class="fx" id="fxBox"></div>
-        <p class="hint" style="font-size:.76rem;color:var(--muted);margin:8px 0 0">CHF per unit of currency, bank report <span class="tag m">measured</span></p>
+        <!-- placement test only: the import, the save and the download of the rates do nothing yet -->
+        <div class="input-actions">
+          <button class="btn btn-outline-primary" type="button"><i class="fas fa-file-import"></i> Import FX</button>
+          <button class="btn btn-outline-primary" type="button">Save FX rates</button>
+          <button class="btn btn-outline-primary" type="button"><i class="fas fa-download"></i> Download FX</button>
+        </div>
       </details>
     </aside>
 
@@ -180,14 +212,14 @@
       </div>
 
       <details>
-        <summary>Check against the sample files</summary>
+        <summary>Check against the split agreement</summary>
         <div class="scroll">
           <table id="chk">
             <thead><tr><th>Value</th><th class="n">Expected</th><th class="n">Calculated</th><th class="n">Status</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
-        <p class="hint" style="font-size:.76rem;color:var(--muted)">The sample files split the depot between the parent and two children.</p>
+        <p class="hint" style="font-size:.76rem;color:var(--muted)">The split agreement splits the depot between the parent and two children.</p>
       </details>
 
       <details>
@@ -235,12 +267,16 @@
       </div>
       </details>
 
-      <details class="src">
-        <summary>Inputs from</summary>
-        <!-- placement test only: the imports do nothing yet -->
-        <div class="imports">
-          <button class="btn btn-outline-primary" type="button"><i class="fas fa-file-import"></i> Import portfolio</button>
-          <button class="btn btn-outline-primary" type="button"><i class="fas fa-file-import"></i> Import FX rates</button>
+      <details>
+        <summary>Details and sources</summary>
+        <div class="more">
+          <div class="src">
+            <h2>Sources</h2>
+            <ol>
+              <li><a href="https://bankleu.com/api/client_xy/portfolio_reporting.json">bank reporting bank leu client xy</a></li>
+              <li>split agreement</li>
+            </ol>
+          </div>
         </div>
       </details>
     </section>
@@ -282,6 +318,13 @@ const PERCENT = 100;
 const SAME_WEIGHT_TOLERANCE = 1e-9;
 // the target weight in percent per child; preloaded with the 35 / 35 of the split agreement
 const CHILDREN = [{ w: 35 }, { w: 35 }];
+// the children of the split agreement; a child behind them is added on this page until the save
+const STORED_CHILDREN = CHILDREN.length;
+const ADDED_HINT = "Added on this page only until the save.";
+// the decimals of a percent of a split weight, the same as config.yaml number format > high round
+const HIGH_ROUND = 0;
+// per added child by its position the weights of the children before the add and the split weight (restoreWeights)
+const ADD_SPLITS = new Map();
 // [id, name, qty, price, lot]
 const STOCKS = [
   ["LISP","Lindt & Sprüngli AG (PS)",10,117000,1],["LISN","Lindt & Sprüngli AG (registered)",40,11000,1],
@@ -308,7 +351,7 @@ const BONDS = [
   ["BundDE30","Bund 0% 2030","EUR",1000000,96.0,1000],
   ["TreasuryUS27","US Treasury 2.5% 2027","USD",1200000,99.0,1000]
 ];
-const CASH = [["CHF",1000000],["EUR",1800000],["USD",500000],["GBP",200000],["JPY",30000000],["DKK",1000000],["SEK",1000000]];
+const CASH = [["GBP",200000],["CHF",1000000],["EUR",1800000],["USD",500000],["DKK",1000000],["SEK",1000000],["JPY",30000000]];
 
 function buildPositions() {
   const list = [];
@@ -336,9 +379,12 @@ function num(id) {
   return result;
 }
 
+// without the float noise of the calculation, so that e.g. 1224.5625 rounds up and a number that rounds to zero has no sign
 function fmt(value, digits) {
   const options = { minimumFractionDigits: digits, maximumFractionDigits: digits };
-  const result = value.toLocaleString("de-CH", options);
+  const clean = Number(value.toFixed(8));
+  const shown = Number(clean.toFixed(digits)) === 0 ? 0 : clean;
+  const result = shown.toLocaleString("de-CH", options);
   return result;
 }
 
@@ -537,9 +583,9 @@ function checkRow(label, expected, got) {
 }
 
 function renderCheck(rows, t) {
-  const html = [];
+  const shares = [];
   const totalOk = Math.abs(t.total - BANK_TOTAL) < 1;
-  html.push("<tr><td>Portfolio value original<span class=sub>bank report</span></td><td class=n>" + fmt(BANK_TOTAL, 0) + "</td><td class=n>" + fmt(t.total, 0) + "</td><td class=n>" + statusCell(totalOk) + "</td></tr>");
+  const total = "<tr><td>Portfolio value original<span class=sub>bank reporting bank leu client xy</span></td><td class=n>" + fmt(BANK_TOTAL, 0) + "</td><td class=n>" + fmt(t.total, 0) + "</td><td class=n>" + statusCell(totalOk) + "</td></tr>";
   for (const e of EXPECTED) {
     const r = rows.find(x => x.pos.id === e.id);
     e.children.forEach((expected, k) => {
@@ -547,14 +593,17 @@ function renderCheck(rows, t) {
       if (r && k < r.counts.length) {
         got = r.counts[k];
       }
-      html.push(checkRow(e.id + " share, " + childName(k) + " portfolio", expected, got));
+      shares.push([e.id + " share, " + childName(k) + " portfolio", expected, got]);
     });
     let gotParent = NaN;
     if (r) {
       gotParent = r.parent;
     }
-    html.push(checkRow(e.id + " share, parent portfolio", e.parent, gotParent));
+    shares.push([e.id + " share, parent portfolio", e.parent, gotParent]);
   }
+  // sorted by the label like the check table of the generated page, where the portfolio value comes after the shares
+  shares.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const html = shares.map(s => checkRow(s[0], s[1], s[2])).concat([total]);
   document.querySelector("#chk tbody").innerHTML = html.join("");
 }
 
@@ -576,7 +625,7 @@ function renderWalk(p, rows) {
     html.push("<tr><td class=n>" + i + "</td><td>" + pos.id + '<span class="sub">' + pos.name + "</span></td>"
       + "<td class=n>" + fmtQty(pos, pos.qty) + '<span class="sub">' + unit + "</span></td>"
       + "<td class=n>" + fmt(lotValue, lotValue < 1 ? 4 : 2) + "</td>"
-      + "<td class=n>" + fmt(r.targets[0], pos.type === "cash" ? 2 : 3) + "</td>"
+      + "<td class=n>" + fmt(r.targets[0], 3) + "</td>"
       + counts
       + '<td class="n b-parent">' + fmtQty(pos, r.parent) + "</td>"
       + "<td class=n>" + signed(r.cum[0], 2) + "</td></tr>");
@@ -718,36 +767,75 @@ function renderChildren() {
     if (CHILDREN.length > MIN_CHILDREN) {
       remove = '<button class="btn btn-outline-secondary btn-sm" type="button" data-remove="' + k + '" title="Remove the ' + name + '" aria-label="Remove the ' + name + '"><i class="fas fa-times"></i></button>';
     }
-    html.push('<div class="field"><label for="w' + k + '">Target weight ' + name + ' <span class="tag m">split agreement</span></label>'
-      + '<div class="row"><input id="w' + k + '" type="number" min="0" max="100" step="0.5" value="' + c.w + '"><span class="unit">%</span>' + remove + "</div></div>");
+    const hint = k >= STORED_CHILDREN ? '<span class="hint">' + ADDED_HINT + '</span>' : '';
+    html.push('<div class="field"><label for="w' + k + '">Target weight ' + name + '</label>'
+      + '<div class="row"><input id="w' + k + '" type="number" min="0" max="100" step="0.5" value="' + c.w + '"><span class="unit">%</span>' + remove + '</div>' + hint + '</div>');
   });
   document.getElementById("children").innerHTML = html.join("");
   document.getElementById("addChild").disabled = CHILDREN.length >= ORDINALS.length;
 }
 
-// a new child gets the weight of the first child if the parent can still give it, otherwise what the parent has left
+// every child gets the sum of the weights of the children split by their new count, rounded down, so that the rest of
+// the rounding stays with the parent, e.g. 23 % each for three children of 70 %
 function addChild() {
-  const left = PERCENT - sumOf(CHILDREN.map(c => c.w));
-  CHILDREN.push({ w: Math.max(0, Math.min(CHILDREN[0].w, left)) });
+  const before = CHILDREN.map(c => c.w);
+  const share = roundedWeight(sumOf(before), CHILDREN.length + 1);
+  CHILDREN.push({ w: share });
+  CHILDREN.forEach(c => { c.w = share; });
+  ADD_SPLITS.set(CHILDREN.length - 1, { before: before, share: share });
   renderChildren();
   update();
 }
 
+// the children are named by their position, so the removed child is the last one of the positions
 function removeChild(event) {
   const button = event.target.closest("[data-remove]");
   if (button) {
+    const sum = sumOf(CHILDREN.map(c => c.w));
+    const last = CHILDREN.length - 1;
     CHILDREN.splice(Number(button.dataset.remove), 1);
+    restoreWeights(last, sum);
     renderChildren();
     update();
   }
+}
+
+// the weights of the children that remain after a remove: the weights from before the add of the removed child if the
+// others still have its split weight, else the sum of all children, the removed one included, split equally over the
+// others and rounded down, so that the parent keeps about its weight
+function restoreWeights(removed, sum) {
+  const split = ADD_SPLITS.get(removed);
+  const isSplit = split !== undefined && CHILDREN.every(c => c.w === split.share);
+  if (isSplit) {
+    CHILDREN.forEach((c, k) => {
+      if (k < split.before.length) {
+        c.w = split.before[k];
+      }
+    });
+  } else if (CHILDREN.length > 0) {
+    const share = roundedWeight(sum, CHILDREN.length);
+    CHILDREN.forEach(c => { c.w = share; });
+  }
+  ADD_SPLITS.delete(removed);
+}
+
+// the sum divided by the count, rounded down to the decimals of a split weight, e.g. 34 for 69 and two children
+function roundedWeight(sum, count) {
+  const scale = Math.pow(10, HIGH_ROUND);
+  const result = Math.floor(sum / count * scale) / scale;
+  return result;
 }
 
 function renderHoldings() {
   const html = [];
   POS.forEach((p, k) => {
     const lotCell = p.type === "cash" ? '<td class=n>0.01</td>' : '<td class=n><input id="lot' + k + '" type="number" step="any" value="' + p.lot + '"></td>';
-    const priceCell = p.type === "cash" ? '<td class=n>—</td>' : '<td class=n><input id="price' + k + '" type="number" step="any" value="' + p.price + '"></td>';
-    html.push("<tr><td>" + p.id + "</td><td>" + p.ccy + '</td><td class=n><input id="qty' + k + '" type="number" step="any" value="' + p.qty + '"></td>' + priceCell + lotCell + "</tr>");
+    // the price of a bond is in percent of its face value
+    const priceUnit = p.type === "bond" ? '<span class="unit">%</span>' : "";
+    const priceCell = p.type === "cash" ? '<td class=n></td>' : '<td class=n><input id="price' + k + '" type="number" step="any" value="' + p.price + '">' + priceUnit + "</td>";
+    // the amount of cash with its decimals like the other numbers of the cash
+    const qtyValue = p.type === "cash" ? p.qty.toFixed(2) : p.qty;
+    html.push("<tr><td>" + p.id + "</td><td>" + p.ccy + '</td><td class=n><input id="qty' + k + '" type="number" step="any" value="' + qtyValue + '"></td>' + priceCell + lotCell + "</tr>");
   });
   document.querySelector("#hold tbody").innerHTML = html.join("");
   const fx = [];
@@ -781,7 +869,9 @@ function syncInputs() {
 function update() {
   syncInputs();
   const p = readParams();
-  document.getElementById("wp").textContent = pct(p.wp, 1);
+  // the decimal only if the weight has one, like the weights of the children
+  const wpPercent = Number((p.wp * PERCENT).toFixed(1));
+  document.getElementById("wp").textContent = pct(p.wp, Number.isInteger(wpPercent) ? 0 : 1);
   document.getElementById("sumWarn").hidden = p.wp >= -SAME_WEIGHT_TOLERANCE;
   document.getElementById("mirrorWarn").hidden = !(p.mirrorAsked && !p.mirror);
   const rows = split(p);

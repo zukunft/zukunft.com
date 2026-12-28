@@ -9,7 +9,6 @@ CREATE PROCEDURE ref_delete_log_user
      _old_from_id      bigint,
      _old_link_id      smallint,
      _ref_id           bigint)
-
 BEGIN
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, old_text_from, old_text_link, old_text_to, old_from_id, old_link_id, row_id)
@@ -18,9 +17,13 @@ BEGIN
     DELETE
       FROM user_refs
      WHERE ref_id = _ref_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
+
+PREPARE ref_delete_log_user_call FROM
+    'SELECT ref_delete_log_user (?,?,?,?,?,?,?,?,?)';
 
 SELECT ref_delete_log_user
        (3,
@@ -29,6 +32,6 @@ SELECT ref_delete_log_user
         'global warming potential',
         null,
         'Q999999999',
-        -128,
+        -226,
         null,
         12);

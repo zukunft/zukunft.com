@@ -6,6 +6,7 @@ PREPARE word_names (bigint, bigint, bigint) AS
           FROM words s
      LEFT JOIN user_words u ON s.word_id = u.word_id
                            AND u.user_id = $1
+                           AND u.language_id = 1
          WHERE s.phrase_type_id <> 21
       ORDER BY s.word_name
          LIMIT $2

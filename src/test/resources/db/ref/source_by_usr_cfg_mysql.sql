@@ -10,4 +10,5 @@ PREPARE source_by_usr_cfg FROM
                excluded
           FROM user_sources
          WHERE source_id = ?
-           AND user_id = ?';
+           AND user_id = ?
+           AND language_id = 1';

@@ -36,7 +36,10 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_FORMULA . 'expression.php';
+include_once paths::SHARED_CALC . 'phrase_kinds.php';
+include_once paths::SHARED_CALC . 'prior_operand.php';
 include_once html_paths::ELEMENT . 'element_group.php';
+include_once html_paths::FORMULA . 'formula_calc.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\formula\expression;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
@@ -47,6 +50,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\element\element_group as element_group_ui;
 use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_calc as formula_calc_ui;
 use Zukunft\ZukunftCom\main\php\web\phrase\term_list as term_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -57,6 +61,9 @@ use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\main\php\shared\calc\phrase_kinds;
+use Zukunft\ZukunftCom\main\php\shared\calc\prior_operand;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
@@ -85,6 +92,106 @@ class formula_calc_tests
         // start the test section (ts)
         $ts = 'unit formula calc ';
         $t->header($ts);
+
+        $t->subheader($ts . 'stored result compare');
+        $test_name = 'numbers on both sides of a rounding edge are the same result';
+        $t->assert($test_name, formula_calc_ui::differs(0.035, 0.034999999), false);
+        $test_name = 'a stored result that the page calculates the same does not differ';
+        $t->assert($test_name, formula_calc_ui::differs(2.4, 2.4), false);
+        // negative: a real difference is still reported
+        $test_name = 'a result calculated from another number differs';
+        $t->assert($test_name, formula_calc_ui::differs(2.4, 8.0), true);
+        $test_name = '... also if it is only slightly bigger than the compared decimals';
+        $t->assert($test_name, formula_calc_ui::differs(1.0, 1.02), true);
+
+        $t->subheader($ts . 'prior operand');
+        // Bern follows Zurich and Geneva follows Bern e.g. in the rows of a walk
+        $pri = new prior_operand([word_names::BE => word_names::ZH, word_names::GE => word_names::BE]);
+        $names = [word_names::INHABITANTS, phrase_types::PRIOR_NAME];
+
+        $test_name = 'prior selects the previous phrase instead of the phrase of the context';
+        [$sel_names, $sel_ctx] = $pri->select($names, [word_names::INHABITANTS, word_names::GE]);
+        $t->assert($test_name, [$sel_names, $sel_ctx],
+            [[word_names::INHABITANTS, word_names::BE], [word_names::INHABITANTS, word_names::BE]]);
+        $test_name = '... and a row in the middle is no first row';
+        $is_mid_first = $pri->is_first($names, [word_names::INHABITANTS, word_names::GE]);
+        $t->assert($test_name, $is_mid_first, false);
+        $test_name = 'the first row of a chain has no previous row';
+        $is_first = $pri->is_first($names, [word_names::INHABITANTS, word_names::ZH]);
+        $t->assert($test_name, $is_first, true);
+        // negative: nothing changes for what is no row of one chain, so that the operand finds no number
+        $test_name = '... but a context outside of a chain is no first row';
+        $is_other_first = $pri->is_first($names, [word_names::INHABITANTS, word_names::CANTON]);
+        $t->assert($test_name, $is_other_first, false);
+        $test_name = '... and it selects no other phrase';
+        $other_ctx = [word_names::INHABITANTS, word_names::CANTON];
+        $other_sel = $pri->select($names, $other_ctx);
+        $t->assert($test_name, $other_sel, [$names, $other_ctx]);
+        $test_name = '... and two phrases of a chain in the context are not clear';
+        $two_ctx = [word_names::BE, word_names::GE];
+        $two_sel = $pri->select($names, $two_ctx);
+        $t->assert($test_name, $two_sel, [$names, $two_ctx]);
+        $test_name = '... and neither is a first row';
+        $is_two_first = $pri->is_first($names, [word_names::ZH, word_names::GE]);
+        $t->assert($test_name, $is_two_first, false);
+        // negative: a plain prior stays the time jump of the backend e.g. in the formula increase
+        $test_name = '... and a plain prior stays the time jump';
+        $plain = [phrase_types::PRIOR_NAME];
+        $plain_ctx = [word_names::BE];
+        $plain_sel = $pri->select($plain, $plain_ctx);
+        $t->assert($test_name, $plain_sel, [$plain, $plain_ctx]);
+        // negative: another operand with several phrases is not changed
+        $test_name = '... and an operand without prior is not changed';
+        $no_pri = [word_names::INHABITANTS, word_names::BE];
+        $no_pri_sel = $pri->select($no_pri, $plain_ctx);
+        $t->assert($test_name, $no_pri_sel, [$no_pri, $plain_ctx]);
+        // a phrase with two previous phrases has no clear row, whatever order the links are loaded in
+        $test_name = 'a second link to the same previous phrase keeps the previous phrase';
+        $one_link = prior_operand::with_link([], word_names::GE, word_names::BE);
+        $t->assert($test_name, prior_operand::with_link($one_link, word_names::GE, word_names::BE), [word_names::GE => word_names::BE]);
+        $test_name = '... but a link to another previous phrase is not clear';
+        $two_links = prior_operand::with_link($one_link, word_names::GE, word_names::ZH);
+        $three_links = prior_operand::with_link($two_links, word_names::GE, word_names::BE);
+        $pri_two = new prior_operand($three_links);
+        $unclear_ctx = [word_names::INHABITANTS, word_names::GE];
+        $t->assert($test_name, $pri_two->select($names, $unclear_ctx), [$names, $unclear_ctx]);
+        $test_name = '... and such a phrase is no first row';
+        $is_unclear_first = $pri_two->is_first($names, $unclear_ctx);
+        $t->assert($test_name, $is_unclear_first, false);
+
+        $t->subheader($ts . 'phrase kinds');
+        // Pi is a constant and a constant is a part of math, like LISP is a stock is a holding in the rows of a walk
+        $kind_links = phrase_kinds::with_link([], word_names::PI, word_names::CONST_NAME);
+        $kind_links = phrase_kinds::with_link($kind_links, word_names::CONST_NAME, word_names::MATH);
+        $knd = new phrase_kinds($kind_links);
+        $test_name = 'a number of a kind has the phrase of the kind e.g. a row of LISP is a row of the stocks';
+        $t->assert($test_name, $knd->has_all([word_names::PI, word_names::INHABITANTS], [word_names::CONST_NAME]), true);
+        $test_name = '... also over several levels of is a';
+        $t->assert($test_name, $knd->has_all([word_names::PI], [word_names::MATH, word_names::PI]), true);
+        // negative: a phrase is never a kind of its own kinds
+        $test_name = '... but a number of the kind is no number of the phrases of that kind';
+        $t->assert($test_name, $knd->has_all([word_names::CONST_NAME], [word_names::PI]), false);
+        $test_name = 'a second same is a link is kept once';
+        $t->assert($test_name, phrase_kinds::with_link($kind_links, word_names::PI, word_names::CONST_NAME), $kind_links);
+        // negative: a loop of is a links in the data ends and adds no other phrase
+        $test_name = 'a loop of is a links ends';
+        $loop_links = phrase_kinds::with_link($kind_links, word_names::MATH, word_names::PI);
+        $knd_loop = new phrase_kinds($loop_links);
+        $t->assert($test_name, $knd_loop->has_all([word_names::PI], [word_names::CITY]), false);
+        // a number with all phrases of another and more is the same fact with a qualifier e.g. the expected count
+        $test_name = 'a list leaves out a number that includes all phrases of another number';
+        $pi_sets = [
+            [word_names::PI, word_names::MATH],
+            [word_names::PI, word_names::MATH, word_names::CONST_NAME],
+            [word_names::PI, word_names::CITY]
+        ];
+        $fewest = phrase_kinds::with_fewest_phrases([1, 2, 3], $pi_sets);
+        $t->assert($test_name, $fewest, [1, 3]);
+        // negative: numbers that differ by a phrase each are both in the list
+        $test_name = '... but keeps numbers that differ by a phrase each';
+        $other_sets = [[word_names::PI, word_names::MATH], [word_names::PI, word_names::CITY]];
+        $both = phrase_kinds::with_fewest_phrases([1, 3], $other_sets);
+        $t->assert($test_name, $both, [1, 3]);
 
         $t->subheader($ts . 'expression');
 
@@ -137,7 +244,8 @@ class formula_calc_tests
             . $frm_prior->id()
             . '">'
             . word_names::PRIOR_NAME
-            . '</a> ) / <a href="' . $frm_edit_url . '20">'
+            . '</a> ) / <a href="' . $frm_edit_url
+            . $frm_prior->id() . '">'
             . word_names::PRIOR_NAME . '</a>';
         $t->assert($test_name, $result, $target);
 
@@ -163,7 +271,7 @@ class formula_calc_tests
             $frm_html = new formula_dsp($frm->api_json());
             $trm_lst_ui = new term_list_dsp($trm_lst->api_json());
             $result = $frm_html->dsp_text($msg_ui, [], $trm_lst_ui);
-            $target = '<a href="/http/result_edit.php?id=' . $fig_lst->get_first_id() . '" title="8.67">8.67</a>';
+            $target = '<a href="/http/view.php?m=' . views::RESULT_EDIT_ID . '&id=' . rawurlencode(group_id_url::to_url($fig_lst->get_first_id())) . '">8.67</a>';
             $t->assert($test_name, $result, $target);
         }
         */
@@ -229,7 +337,7 @@ class formula_calc_tests
         $test_name = 'formula city population reference text';
         $frm = $t_frm->formula_city_population();
         $result = $frm->get_ref_text($msg);
-        $target = '{w' . words::TOTAL_ID . '}=&sum;({w' . word_names::INHABITANT_ID . '}{v' . verbs::IS_ID . '}{w' . word_names::CITY_ID . '})';
+        $target = '{w' . words::TOTAL_ID . '}=sum({w' . word_names::INHABITANT_ID . '}{v' . verbs::IS_ID . '}{w' . word_names::CITY_ID . '})';
         // building the reference text resolves the phrases, so a page timeout is used to avoid a false timeout
         $t->assert($test_name, $result, $target, $t::TIMEOUT_LIMIT_PAGE);
 

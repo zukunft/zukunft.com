@@ -1,6 +1,6 @@
 {
   "name": "test user",
   "profile": "ip only",
-  "type_id": "Guest",
+  "type": "Guest",
   "status": "active"
 }

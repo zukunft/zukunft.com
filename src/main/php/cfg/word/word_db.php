@@ -88,7 +88,7 @@ class word_db
     );
     // list of must fields that CAN be changed by the user
     const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
-        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, word_fields::FLD_NAME_COM],
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
         [word_fields::FLD_NAME, sandbox_named::FLD_NAME_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', word_fields::FLD_NAME_COM],
     );
     // list of fields that CAN be changed by the user

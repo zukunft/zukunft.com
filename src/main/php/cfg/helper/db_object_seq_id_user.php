@@ -78,6 +78,9 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 class db_object_seq_id_user extends db_object_seq_id
 {
 
+    // the part of the warning of a row whose user is not the user of the object
+    const string USER_ID_MISMATCH = 'does not match db row user id';
+
     /*
      * object vars
      */
@@ -140,25 +143,26 @@ class db_object_seq_id_user extends db_object_seq_id
     }
 
     /**
-     * TODO Prio 0 move the $db_row != null to the calling function
      * set the user based on the id from the database row array
      * to be extended by the child functions
      *
      * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg an earlier error stops the mapping before the id is set (see db_object_seq_id::row_mapper)
      * @param string $id_fld the name of the id field as set in the child class
-     * @return bool true if the user sandbox object is loaded and valid
+     * @return bool $msg->is_ok(), so that a child mapper continues with if ($result)
      */
     function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
     {
         $result = parent::row_mapper($db_row, $msg, $id_fld);
-        // map the fields if the id has been set from a found row, independent of the message state
-        // (a set id also implies that $db_row is an array, because the id is only set from a row)
-        if ($this->id() != 0 and array_key_exists(user_db::FLD_ID, $db_row)) {
+        // a mapped row implies that $db_row is an array, because the id is only set from a row
+        if ($result and array_key_exists(user_db::FLD_ID, $db_row)) {
             $obj_usr_id = $this->get_user_id();
             $db_usr_id = $db_row[user_db::FLD_ID];
             if ($obj_usr_id != $db_usr_id) {
-                log_warning('object user id ' . $obj_usr_id
-                    . ' does not match db row user id ' . $db_usr_id);
+                // with the class and the id, because the caller that hands the row with its owner is otherwise unknown
+                log_warning_on_msg('object user id ' . $obj_usr_id
+                    . ' ' . self::USER_ID_MISMATCH . ' ' . $db_usr_id
+                    . ' of ' . $this::class . ' ' . $this->id(), $msg);
                 if ($obj_usr_id == 0) {
                     $usr = null;
                     global $sys;
@@ -389,9 +393,6 @@ class db_object_seq_id_user extends db_object_seq_id
     {
         global $sys;
 
-        $sc = new sql_creator();
-        $table_id = $sc->table_id($this::class, $sc_par_lst);
-
         // do not include the id field for insert statements
         $sc_par_lst_id = clone $sc_par_lst;
         if ($sc_par_lst->is_insert()) {
@@ -400,6 +401,9 @@ class db_object_seq_id_user extends db_object_seq_id
         $lst = parent::db_fields_changed($obj, $msg, $sc_par_lst_id);
         if ($sc_par_lst->is_insert()) {
             if ($sc_par_lst->incl_log()) {
+                // only for the log, because e.g. the elements have no table in the change log
+                $sc = new sql_creator();
+                $table_id = $sc->table_id($this::class, $sc_par_lst);
                 $lst->add_field(
                     sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_ID,
                     $sys->typ_lst->cng_fld->id($table_id . user_db::FLD_ID),

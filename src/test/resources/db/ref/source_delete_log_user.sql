@@ -13,10 +13,16 @@ BEGIN
     DELETE
       FROM user_sources
      WHERE source_id = _source_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE source_delete_log_user_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT source_delete_log_user
+        ($1,$2,$3,$4,$5);
 
 SELECT source_delete_log_user
        (3::bigint,

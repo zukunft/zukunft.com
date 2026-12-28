@@ -60,9 +60,13 @@ class files
 
     // the text file for fatal errors that must work even if the database is broken
     const string ERROR_LOG = ROOT_PATH . 'error.log';
-    // the json state file of the sys_log insert throttle, next to the error log
-    // because the throttle must work even if the database is broken
-    const string SYS_LOG_THROTTLE = ROOT_PATH . 'sys_log_throttle' . self::JSON;
+    // the json state file of the sys_log insert throttle, a file because the throttle must work even if the database
+    // is broken; in the cache folder, because the web user may write there and nowhere else in the docroot
+    const string SYS_LOG_THROTTLE = paths::CACHE . 'sys_log_throttle' . self::JSON;
+    // the state files of job_critical_check for the same reason: the time of the last mail per event
+    // and the requests per hour counted in the access log of the web server
+    const string CRITICAL_MAILS = paths::CACHE . 'critical_mails' . self::JSON;
+    const string ACCESS_LOG_COUNTS = paths::CACHE . 'access_log_counts' . self::JSON;
     // the start of the name of an archived user log file, followed by the archive time and the first session id
     const string USER_LOG_ARCHIVE = 'user_log' . self::SEP;
 
@@ -79,6 +83,9 @@ class files
     const string DB_SETUP_PATH = self::DB_PATH . 'setup' . DIRECTORY_SEPARATOR;
     const string DB_SETUP_PG_PATH = self::DB_SETUP_PATH . 'postgres' . DIRECTORY_SEPARATOR;
     const string DB_SETUP_MYSQL_PATH = self::DB_SETUP_PATH . 'mysql' . DIRECTORY_SEPARATOR;
+    const string DB_SELECT_PATH = self::DB_PATH . 'select' . DIRECTORY_SEPARATOR;
+    const string DB_SELECT_PG_PATH = self::DB_SELECT_PATH . 'postgres' . DIRECTORY_SEPARATOR;
+    const string DB_SELECT_MYSQL_PATH = self::DB_SELECT_PATH . 'mysql' . DIRECTORY_SEPARATOR;
 
     // TODO Prio 2 make the csv file list based on the class name
     const string CODE_LINK_PATH = self::RESOURCE_PATH . 'db_code_links' . DIRECTORY_SEPARATOR;
@@ -111,6 +118,8 @@ class files
      */
 
     const string CACHE_CONFIG = 'cfg';
+    // the words and triples of the main data that the converters use (known_phrases::main_data)
+    const string CACHE_KNOWN_PHRASES = 'known_phrases' . self::JSON;
 
     /*
      * db config
@@ -119,8 +128,14 @@ class files
     const string DB_ROLE_FILE = 'db_create_user' . self::SQL;
     const string DB_CREATE_FILE = 'db_create_database' . self::SQL;
     const string DB_STRUCTURE_FILE = 'zukunft_structure' . self::SQL;
+    const string DB_GRANTS_FILE = 'db_grants' . self::SQL;
+    const string DB_GRANTS_CACHE_FILE = 'db_grants_cache' . self::SQL;
+    const string DB_GRANTS_READ_FILE = 'db_grants_read' . self::SQL;
+    const string DB_GRANTS_ADMIN_FILE = 'db_grants_admin' . self::SQL;
     const string DB_UPGRADE_POSTGRES = 'upgrade_postgres' . self::SQL;
     const string DB_UPGRADE_MYSQL = 'upgrade_mysql' . self::SQL;
+    // the sql functions of the program, which the setup drops with the tables (sql_db::drop_functions)
+    const string DB_FUNCTIONS_TO_DROP = 'functions_to_drop' . self::SQL;
 
 
     /*
@@ -179,6 +194,77 @@ class files
     const string PORTFOLIO_SPLIT_CALCULATOR_FILE = self::USE_CASE_PATH . self::PORTFOLIO_SPLIT_CALCULATOR . self::JSON;
     // the cost calculator for the Swiss vote on lifting the ban on new nuclear power plants
     const string NPP_CH_VOTE_FILE = self::USE_CASE_PATH . 'npp_ch_vote' . self::JSON;
+    // the cost per household of the Swiss vote on the additional financing of the AHV by an increase of the value added tax
+    const string AHV_VAT_VOTE_FILE = self::USE_CASE_PATH . 'ahv_vat_vote' . self::JSON;
+    // the buy, sell or hold decision on the ABB share from a target price of several valuation methods
+    const string SHARE_BUY_SELL_ABB_FILE = self::USE_CASE_PATH . 'share_buy_sell_abb' . self::JSON;
+    // the revenue by sector of a fictional company with the definition of its table, the example
+    // of the table editor (src/test/resources/web/html/use_cases/table_editor_sample.html)
+    const string TABLE_EDITOR_SAMPLE_FILE = self::USE_CASE_PATH . 'table_editor_sample' . self::JSON;
+    // the format of the csv of a bank statement of the positions as phrases, from which convert_csv writes the import
+    // json of the holdings of the portfolio split page (docs/json_structure.md "csv format")
+    const string BANK_POSITION_CSV_FILE = self::USE_CASE_PATH . 'bank_position_csv' . self::JSON;
+    // the quotation conventions of the foreign exchange market: the pip, the quotation unit of 1 or 100 and the base
+    // currency priority, the base of the conversion of the FX csv of the portfolio split page
+    const string FX_RATE_CONVENTION_FILE = self::USE_CASE_PATH . 'fx_rate_convention' . self::JSON;
+    // the cost of climate change over a period by a damage function, which the import tests send again through the json api
+    const string CLIMATE_CHANGE_COSTS_FILE = self::USE_CASE_PATH . 'climate_change_costs' . self::JSON;
+    // one calculator per number of the start page table: the potential loss of a problem or the potential gain of its
+    // leading solution, whose page phrase refines the problem and the measure, so that the number opens it
+    const string HEALTH_LOSS_FILE = self::USE_CASE_PATH . 'health_loss' . self::JSON;
+    const string HEALTH_GAIN_FILE = self::USE_CASE_PATH . 'health_gain' . self::JSON;
+    const string POPULISM_LOSS_FILE = self::USE_CASE_PATH . 'populism_loss' . self::JSON;
+    const string POPULISM_GAIN_FILE = self::USE_CASE_PATH . 'populism_gain' . self::JSON;
+    const string GLOBAL_WARMING_GAIN_FILE = self::USE_CASE_PATH . 'global_warming_gain' . self::JSON;
+    const string POVERTY_LOSS_FILE = self::USE_CASE_PATH . 'poverty_loss' . self::JSON;
+    const string POVERTY_GAIN_FILE = self::USE_CASE_PATH . 'poverty_gain' . self::JSON;
+    const string MARKET_POWER_LOSS_FILE = self::USE_CASE_PATH . 'market_power_loss' . self::JSON;
+    const string MARKET_POWER_GAIN_FILE = self::USE_CASE_PATH . 'market_power_gain' . self::JSON;
+    const string WEALTH_CONCENTRATION_LOSS_FILE = self::USE_CASE_PATH . 'wealth_concentration_loss' . self::JSON;
+    const string WEALTH_CONCENTRATION_GAIN_FILE = self::USE_CASE_PATH . 'wealth_concentration_gain' . self::JSON;
+    const string EDUCATION_LOSS_FILE = self::USE_CASE_PATH . 'education_loss' . self::JSON;
+    const string EDUCATION_GAIN_FILE = self::USE_CASE_PATH . 'education_gain' . self::JSON;
+    const string BIASED_INFORMATION_LOSS_FILE = self::USE_CASE_PATH . 'biased_information_loss' . self::JSON;
+    const string BIASED_INFORMATION_GAIN_FILE = self::USE_CASE_PATH . 'biased_information_gain' . self::JSON;
+    const string DISINFORMATION_LOSS_FILE = self::USE_CASE_PATH . 'disinformation_loss' . self::JSON;
+    const string DISINFORMATION_GAIN_FILE = self::USE_CASE_PATH . 'disinformation_gain' . self::JSON;
+    const string GDP_MISMEASUREMENT_LOSS_FILE = self::USE_CASE_PATH . 'gdp_mismeasurement_loss' . self::JSON;
+    const string GDP_MISMEASUREMENT_GAIN_FILE = self::USE_CASE_PATH . 'gdp_mismeasurement_gain' . self::JSON;
+    const string BLACK_BOX_AI_LOSS_FILE = self::USE_CASE_PATH . 'black_box_ai_loss' . self::JSON;
+    const string BLACK_BOX_AI_GAIN_FILE = self::USE_CASE_PATH . 'black_box_ai_gain' . self::JSON;
+    const string CITIZEN_PARTICIPATION_LOSS_FILE = self::USE_CASE_PATH . 'citizen_participation_loss' . self::JSON;
+    const string CITIZEN_PARTICIPATION_GAIN_FILE = self::USE_CASE_PATH . 'citizen_participation_gain' . self::JSON;
+    const string PROPRIETARY_SOFTWARE_LOSS_FILE = self::USE_CASE_PATH . 'proprietary_software_loss' . self::JSON;
+    const string PROPRIETARY_SOFTWARE_GAIN_FILE = self::USE_CASE_PATH . 'proprietary_software_gain' . self::JSON;
+    // the change of the consumption-based footprint of tomatoes eaten in Switzerland if a carbon price difference moves
+    // the production to Germany or Spain, the carbon leakage of one product
+    const string CBAM_PRODUCT_LEAKAGE_TOMATO_FILE = self::USE_CASE_PATH . 'cbam_product_leakage_tomato_ch_de' . self::JSON;
+    // the revenue of a CO2 price returned per person in Germany and Switzerland and the CO2 price that a target dividend needs
+    const string CLIMATE_DIVIDEND_CALCULATOR_FILE = self::USE_CASE_PATH . 'climate_dividend_calculator' . self::JSON;
+    // the annual cut of an emission cap that keeps the emissions within a remaining carbon budget and its growth by waiting
+    const string EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE = self::USE_CASE_PATH . 'emission_cap_reduction_rate_calculator' . self::JSON;
+    // the tax revenue of a wealth cap at the value of a statistical life and the share of a basic income that it pays
+    const string WEALTH_CAP_VSL_CALCULATOR_FILE = self::USE_CASE_PATH . 'wealth_cap_value_of_statistical_life_calculator' . self::JSON;
+    // the expected yearly gain if a real-time Delphi improves a share of the decisions
+    const string FEWER_WRONG_DECISIONS_CALCULATOR_FILE = self::USE_CASE_PATH . 'fermi_value_of_fewer_wrong_decisions' . self::JSON;
+    // the deposit for the climate effect of the refrigerant of a heat pump
+    const string REFRIGERANT_DEPOSIT_CALCULATOR_FILE = self::USE_CASE_PATH . 'heat_pump_refrigerant_deposit_calculator' . self::JSON;
+    // the emission of a personal diet by the footprint of each food
+    const string FOOD_FOOTPRINT_CALCULATOR_FILE = self::USE_CASE_PATH . 'food_footprint_by_product_and_metric' . self::JSON;
+    // the usage of Wikipedia at the cost per usage of the printed Brockhaus, which the GDP does not count
+    const string ENCYCLOPEDIA_USAGE_CALCULATOR_FILE = self::USE_CASE_PATH . 'gdp_vs_utility_wikipedia_brockhaus' . self::JSON;
+    // the cost per really avoided tonne of CO2 of three offset types and the footprint of forum comments
+    const string OFFSET_PRICE_CALCULATOR_FILE = self::USE_CASE_PATH . 'offset_price_and_comment_footprint_calculator' . self::JSON;
+    // the tax of a company if its tax rate is at least its share of a micro market
+    const string MARKET_SHARE_TAX_CALCULATOR_FILE = self::USE_CASE_PATH . 'micro_market_share_tax_calculator' . self::JSON;
+    // the cases that a contact tracing app averts by the adoption of both contacts
+    const string CONTACT_TRACING_CALCULATOR_FILE = self::USE_CASE_PATH . 'contact_tracing_app_effectiveness' . self::JSON;
+    // the surcharge on goods by the freedom score and the CO2 price gap of the country of origin
+    const string COUNTRY_SURCHARGE_CALCULATOR_FILE = self::USE_CASE_PATH . 'country_virtual_surcharge_calculator' . self::JSON;
+    // the price of a flight or a yacht trip with its full climate cost
+    const string FLIGHT_CLIMATE_COST_CALCULATOR_FILE = self::USE_CASE_PATH . 'flight_price_with_full_climate_cost_calculator' . self::JSON;
+    // the expected emission that a climate petition to the German Bundestag avoids
+    const string PETITION_IMPACT_CALCULATOR_FILE = self::USE_CASE_PATH . 'fermi_petition_impact' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -199,8 +285,12 @@ class files
     const string PROBLEM_PROPRIETARY_SOFTWARE_FILE = self::DATA_START_PAGE_PATH . 'problem_proprietary_software' . self::JSON;
     // the reasons that cause costs due to global warming with the study numbers per country
     const string PROBLEM_GLOBAL_WARMING_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_global_warming_reasons' . self::JSON;
+    // the climate solutions ranked by their potential gain per initial effort
+    const string PROBLEM_GLOBAL_WARMING_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_global_warming_solutions' . self::JSON;
     // the reasons that cause costs due to populism with the study numbers per country
     const string PROBLEM_POPULISM_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_populism_reasons' . self::JSON;
+    // the populism solutions with their loss reduction, potential gain and initial effort
+    const string PROBLEM_POPULISM_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_populism_solutions' . self::JSON;
     // the reasons that cause costs due to poverty with the study numbers per country
     const string PROBLEM_POVERTY_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_poverty_reasons' . self::JSON;
     // the reasons that cause costs due to the other start page problems with the study numbers per country
@@ -214,10 +304,22 @@ class files
     const string PROBLEM_MARKET_POWER_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_market_power_reasons' . self::JSON;
     const string PROBLEM_PROPRIETARY_SOFTWARE_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_proprietary_software_reasons' . self::JSON;
     const string PROBLEM_WEALTH_CONCENTRATION_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_wealth_concentration_reasons' . self::JSON;
+    // the compared solutions of the other start page problems with their loss reduction, potential gain and initial effort
+    const string PROBLEM_POVERTY_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_poverty_solutions' . self::JSON;
+    const string PROBLEM_BIASED_INFORMATION_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_biased_information_solutions' . self::JSON;
+    const string PROBLEM_BLACK_BOX_AI_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_black_box_ai_solutions' . self::JSON;
+    const string PROBLEM_WEALTH_CONCENTRATION_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_wealth_concentration_solutions' . self::JSON;
+    const string PROBLEM_CITIZEN_PARTICIPATION_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_citizen_participation_solutions' . self::JSON;
+    const string PROBLEM_DISINFORMATION_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_disinformation_solutions' . self::JSON;
+    const string PROBLEM_EDUCATION_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_education_solutions' . self::JSON;
+    const string PROBLEM_GDP_MISMEASUREMENT_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_gdp_mismeasurement_solutions' . self::JSON;
+    const string PROBLEM_HEALTH_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_health_solutions' . self::JSON;
+    const string PROBLEM_MARKET_POWER_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_market_power_solutions' . self::JSON;
+    const string PROBLEM_PROPRIETARY_SOFTWARE_SOLUTIONS_FILE = self::DATA_START_PAGE_PATH . 'problem_proprietary_software_solutions' . self::JSON;
     // the main reason of each problem with the loss it causes for the reason column of the ranking
     const string PROBLEM_MAIN_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_main_reasons' . self::JSON;
     // the chart types and the charts of the start page added after solution_prio.json, e.g. the
-    // leverage plot of the table with the mayor columns only
+    // leverage plot of the table with the major columns only
     const string START_PAGE_CHARTS_FILE = self::MESSAGE_PATH . 'start_page_charts' . self::JSON;
     // the placeholder views of the table and the calculation editor (docs/table_creation.md)
     const string EDITOR_VIEWS_FILE = self::MESSAGE_PATH . 'editor_views' . self::JSON;
@@ -231,6 +333,8 @@ class files
     const string CALCULATOR_KEYWORDS_FILE = self::MESSAGE_PATH . 'calculator_keywords' . self::JSON;
     // the calculator view with its title, input and result component and the editor relation
     const string CALCULATOR_VIEWS_FILE = self::MESSAGE_PATH . 'calculator_views' . self::JSON;
+    // the keywords of a csv format, so that the import json of a csv is defined by phrases (docs/json_structure.md)
+    const string CSV_KEYWORDS_FILE = self::MESSAGE_PATH . 'csv_keywords' . self::JSON;
 
     // the Fermi estimates and thesis chains of the start page, loaded by the full load
     const string FERMI_INTERNET_PRO_CONTRA_FILE = self::DATA_START_PAGE_PATH . 'fermi_internet_pro_contra' . self::JSON;
@@ -296,6 +400,11 @@ class files
     // most relevant base data around learning, cognition, Bloom's taxonomy and the zone of proximal development used as a real-world demo and for system testing
     const string EDUCATION_FILE = self::BASE_DATA_PATH . 'education' . self::JSON;
 
+    // the XBRL fileset of ABB for 2013 converted by import_convert_xbrl, used as a real-world demo of a company
+    // report and for system testing; imported by every pod as the last step of the db setup
+    // (import_file::import_xbrl_data), so that the workflow tests see the same data after any reset
+    const string XBRL_ABB_2013_FILE = self::BASE_DATA_PATH . 'abb-2013-xbrl_fileset-20131231' . self::JSON;
+
     // the formulas of the propagation of uncertainty with assumed sample inputs, so that the variance formulas are calc-validated on import
     const string MATH_PROPAGATION_OF_UNCERTAINTY_FILE = self::BASE_DATA_PATH . 'math_propagation_of_uncertainty' . self::JSON;
 
@@ -319,10 +428,11 @@ class files
         self::CURRENCIES,
         self::COMPANY,
         self::COMPANIES,
-        // last, because it only links phrases and views of the files above, so no id shifts
+        // after the files that add its words, triples and components, because it adds none of them but only links
+        // e.g. "mathematical constant" of units to its view and "problem size" of base_views to its row
+        // "potential loss" of solution_prio, so it shifts no id of the files below
         self::ASSIGNED_VIEWS_FILE,
-        // TODO Prio 0 activate
-        //self::ZURICH_HTP_IMPACT_FILE,
+        self::ZURICH_HTP_IMPACT_FILE,
     ];
 
     // to load the default system data for a standard pod
@@ -381,7 +491,6 @@ class files
         // that it shifts the database id of no phrase that a test pins
         self::PROBLEM_MAIN_REASONS_FILE,
         self::CBAM_CALCULATOR_FILE,
-        self::PORTFOLIO_SPLIT_CALCULATOR_FILE,
     ];
 
     // system data with code ids added after the database ids of the tested phrases have been
@@ -394,6 +503,7 @@ class files
         self::PROCESS_CATCH_VIEWS_FILE,
         self::CALCULATOR_KEYWORDS_FILE,
         self::CALCULATOR_VIEWS_FILE,
+        self::CSV_KEYWORDS_FILE,
     ];
 
     // the use case files that build on the appended system data e.g. the page of a phrase defined
@@ -402,6 +512,57 @@ class files
     const array USE_CASE_FILES_APPENDED = [
         self::PV_LIFETIME_BALANCE_FILE,
         self::NPP_CH_VOTE_FILE,
+        self::PORTFOLIO_SPLIT_CALCULATOR_FILE,
+        self::AHV_VAT_VOTE_FILE,
+        self::SHARE_BUY_SELL_ABB_FILE,
+        self::TABLE_EDITOR_SAMPLE_FILE,
+    ];
+
+    // the use case files imported after the XBRL fileset, the last import of the db setup (sql_db), so that their
+    // phrases get the next free ids and no id of the XBRL fileset moves; a new use case file is added at the end here
+    const array USE_CASE_FILES_AFTER_XBRL = [
+        self::BANK_POSITION_CSV_FILE,
+        self::FX_RATE_CONVENTION_FILE,
+        self::CLIMATE_CHANGE_COSTS_FILE,
+        self::HEALTH_LOSS_FILE,
+        self::HEALTH_GAIN_FILE,
+        self::POPULISM_LOSS_FILE,
+        self::POPULISM_GAIN_FILE,
+        self::GLOBAL_WARMING_GAIN_FILE,
+        self::POVERTY_LOSS_FILE,
+        self::POVERTY_GAIN_FILE,
+        self::MARKET_POWER_LOSS_FILE,
+        self::MARKET_POWER_GAIN_FILE,
+        self::WEALTH_CONCENTRATION_LOSS_FILE,
+        self::WEALTH_CONCENTRATION_GAIN_FILE,
+        self::EDUCATION_LOSS_FILE,
+        self::EDUCATION_GAIN_FILE,
+        self::BIASED_INFORMATION_LOSS_FILE,
+        self::BIASED_INFORMATION_GAIN_FILE,
+        self::DISINFORMATION_LOSS_FILE,
+        self::DISINFORMATION_GAIN_FILE,
+        self::GDP_MISMEASUREMENT_LOSS_FILE,
+        self::GDP_MISMEASUREMENT_GAIN_FILE,
+        self::BLACK_BOX_AI_LOSS_FILE,
+        self::BLACK_BOX_AI_GAIN_FILE,
+        self::CITIZEN_PARTICIPATION_LOSS_FILE,
+        self::CITIZEN_PARTICIPATION_GAIN_FILE,
+        self::PROPRIETARY_SOFTWARE_LOSS_FILE,
+        self::PROPRIETARY_SOFTWARE_GAIN_FILE,
+        self::CBAM_PRODUCT_LEAKAGE_TOMATO_FILE,
+        self::CLIMATE_DIVIDEND_CALCULATOR_FILE,
+        self::EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE,
+        self::WEALTH_CAP_VSL_CALCULATOR_FILE,
+        self::FEWER_WRONG_DECISIONS_CALCULATOR_FILE,
+        self::REFRIGERANT_DEPOSIT_CALCULATOR_FILE,
+        self::FOOD_FOOTPRINT_CALCULATOR_FILE,
+        self::ENCYCLOPEDIA_USAGE_CALCULATOR_FILE,
+        self::OFFSET_PRICE_CALCULATOR_FILE,
+        self::MARKET_SHARE_TAX_CALCULATOR_FILE,
+        self::CONTACT_TRACING_CALCULATOR_FILE,
+        self::COUNTRY_SURCHARGE_CALCULATOR_FILE,
+        self::FLIGHT_CLIMATE_COST_CALCULATOR_FILE,
+        self::PETITION_IMPACT_CALCULATOR_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config
@@ -437,18 +598,31 @@ class files
         self::PROBLEM_PROPRIETARY_SOFTWARE_FILE,
         // appended last, so that the ids of the files above stay stable
         self::PROBLEM_GLOBAL_WARMING_REASONS_FILE,
+        self::PROBLEM_GLOBAL_WARMING_SOLUTIONS_FILE,
         self::PROBLEM_POPULISM_REASONS_FILE,
+        self::PROBLEM_POPULISM_SOLUTIONS_FILE,
         self::PROBLEM_POVERTY_REASONS_FILE,
+        self::PROBLEM_POVERTY_SOLUTIONS_FILE,
         self::PROBLEM_BIASED_INFORMATION_REASONS_FILE,
+        self::PROBLEM_BIASED_INFORMATION_SOLUTIONS_FILE,
         self::PROBLEM_BLACK_BOX_AI_REASONS_FILE,
+        self::PROBLEM_BLACK_BOX_AI_SOLUTIONS_FILE,
         self::PROBLEM_CITIZEN_PARTICIPATION_REASONS_FILE,
+        self::PROBLEM_CITIZEN_PARTICIPATION_SOLUTIONS_FILE,
         self::PROBLEM_DISINFORMATION_REASONS_FILE,
+        self::PROBLEM_DISINFORMATION_SOLUTIONS_FILE,
         self::PROBLEM_EDUCATION_REASONS_FILE,
+        self::PROBLEM_EDUCATION_SOLUTIONS_FILE,
         self::PROBLEM_GDP_MISMEASUREMENT_REASONS_FILE,
+        self::PROBLEM_GDP_MISMEASUREMENT_SOLUTIONS_FILE,
         self::PROBLEM_HEALTH_REASONS_FILE,
+        self::PROBLEM_HEALTH_SOLUTIONS_FILE,
         self::PROBLEM_MARKET_POWER_REASONS_FILE,
+        self::PROBLEM_MARKET_POWER_SOLUTIONS_FILE,
         self::PROBLEM_PROPRIETARY_SOFTWARE_REASONS_FILE,
+        self::PROBLEM_PROPRIETARY_SOFTWARE_SOLUTIONS_FILE,
         self::PROBLEM_WEALTH_CONCENTRATION_REASONS_FILE,
+        self::PROBLEM_WEALTH_CONCENTRATION_SOLUTIONS_FILE,
     ];
 
 }

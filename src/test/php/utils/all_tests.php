@@ -144,6 +144,7 @@ const ONLY_UNIT_TESTS_DEV = false; // dito for development
 const RESET_DB = false; // if true the database is completely overwritten for testing; must always be false for UAT and PROD
 const RESET_DB_DEV = true; // dito for development
 const QUICK_TEST_ONLY = false; // true to run only a single test for faster debugging
+const PARALLEL_TEST = true; // false to run all tests one after the other in one process e.g. to compare the timeouts
 const API_TEST = true; // perform also the api requests and check the results
 const FRONTEND_TEST = true; // create the HTML frontend pages b ase on the URLs
 const WORKFLOW_TEST = true; // perform also the workflow tests
@@ -156,6 +157,7 @@ include_once test_paths::UNIT_WRITE . 'all_unit_write_tests.php';
 include_once test_paths::UNIT_API . 'all_api_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'all_workflow_tests.php';
 include_once test_paths::UNIT . 'coding_rule_tests.php';
+include_once test_paths::UTILS . 'test_processes.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -165,6 +167,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\all_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\all_workflow_tests;
 use Zukunft\ZukunftCom\test\php\unit_write\a_selected_test;
 use Zukunft\ZukunftCom\test\php\unit_write\all_unit_write_tests;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
@@ -185,6 +188,7 @@ class all_tests extends all_unit_write_tests
 
         // init
         $sys->errors = 0;
+        $sys->error_texts = [];
         $t_db = new test_db_load($this);
         $msg = new user_message(); // for testing
         $map = new MapObject();
@@ -198,6 +202,8 @@ class all_tests extends all_unit_write_tests
         // login so that the api calls of the test scripts are permitted
         // also on a pod that blocks the changes of a user without login
         $this->api_login();
+        // so that the cleanup closes the warnings of names without translation that the loads in German of this run write
+        $this->set_log_start();
         $ui = new frontend('all tests');
         $usr_ui = new user($this->usr1->api_json());
         $msg_ui = new user_message_ui($usr_ui);
@@ -210,12 +216,20 @@ class all_tests extends all_unit_write_tests
         } else {
             // ... otherwise run the test starting with internal unit test
 
+            // run the slow database read tests beside the unit tests
+            $prc = null;
+            if (PARALLEL_TEST) {
+                $prc = new test_processes();
+                $prc->start($this);
+            }
+
             // first run the unit tests without database connection
             $this->run_unit($ui);
+            $prc?->finish($this);
 
             // run the database read tests also to check if the test results are influenced by any leftovers
             if ($sys->errors <= ERROR_LIMIT) {
-                $this->run_unit_db_tests($this);
+                $this->run_unit_db_tests($this, $prc);
             }
 
             // check if database reading via api still produces the expected results
@@ -228,6 +242,8 @@ class all_tests extends all_unit_write_tests
             // it can be started via reset_db
             if ($this->db_reset_allowed() and $sys->errors <= ERROR_LIMIT and !$this->only_unit_tests()) {
                 $this->run_db_recreate($msg);
+                // the recreated system log starts again with the entries of the setup
+                $this->set_log_start();
             }
 
             // html page creation based on the url
@@ -280,6 +296,11 @@ class all_tests extends all_unit_write_tests
                 // their duration is not charged to the first snapshot check as a false timeout
                 $this->reset_section_timer();
                 new coding_rule_tests()->run_html_snapshots($this);
+            }
+
+            // only for the database that this run may recreate, so never on a test or prod pod
+            if ($this->db_reset_allowed() and !$this->only_unit_tests()) {
+                new import_write_tests()->run_v002_user_hash($this);
             }
         }
 

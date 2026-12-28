@@ -20,7 +20,8 @@ BEGIN
        SET view_name   = _view_name,
            description = _description
      WHERE view_id = _view_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 

@@ -122,6 +122,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_link_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_sys_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_type_list;
 use Zukunft\ZukunftCom\main\php\api\api_message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -183,6 +184,10 @@ class type_lists
     public component_link_type_list $cmp_lnk_typ;
     public position_type_list $pos_typ;
     public view_relation_type_list $mrl_typ;
+
+    // the code id of each system view by its database id on this pod, so that a request can be checked by the code id
+    // of its view before the frontend has loaded its view cache e.g. for the ip block (see url_var::view_code_id)
+    private array $msk_code_ids = [];
 
     // true if the lists have been filled from the cached types json (see load_cached)
     private bool $from_cache = false;
@@ -285,7 +290,6 @@ class type_lists
      * load
      */
 
-    // TODO Prio 0 use the dto object and cache the type data
     /**
      * load the type lists from the cached types json with one database read
      * or if the cache is missing or outdated with one select per type list
@@ -324,7 +328,30 @@ class type_lists
     {
         if (!$allowed and $this->from_cache) {
             $this->from_cache = false;
+            $this->msk_code_ids = [];
             $this->load($db_con, $msg);
+        }
+    }
+
+    /**
+     * @return array the code id of each system view by its database id on this pod, empty if not yet loaded
+     */
+    function view_code_ids(): array
+    {
+        return $this->msk_code_ids;
+    }
+
+    /**
+     * read the code ids of the system views from the database if the types cache has not supplied them,
+     * so without a database read for a request that uses the types cache
+     * @param sql_db $db_con an open database connection
+     * @param user_message $msg to report a problem of the load
+     * @return void
+     */
+    function load_view_code_ids(sql_db $db_con, user_message $msg): void
+    {
+        if ($this->msk_code_ids == []) {
+            $this->msk_code_ids = new view_sys_list(user::system())->load_code_ids($db_con, $msg);
         }
     }
 
@@ -348,10 +375,27 @@ class type_lists
                     log_warning('cached types json rejected: ' . $msg_sys->all_message_text());
                     $msg->merge($msg_sys);
                     $result = false;
+                } elseif (!$this->cng_fld->has_table_ids()) {
+                    // e.g. a cache written before the change fields named their table, which a change log row needs
+                    log_warning('cached types json rejected, because a change field has no table id');
+                    $result = false;
+                }
+                if ($result) {
+                    $this->fill_view_code_ids($api_json);
                 }
             }
         }
         return $result;
+    }
+
+    /**
+     * @param array $api_json the body of the types api message, which also has the system views with their code ids
+     * @return void
+     */
+    function fill_view_code_ids(array $api_json): void
+    {
+        $msk_rows = $api_json[json_fields::LIST_SYSTEM_VIEWS] ?? [];
+        $this->msk_code_ids = array_column($msk_rows, json_fields::CODE_ID, json_fields::ID);
     }
 
     /**

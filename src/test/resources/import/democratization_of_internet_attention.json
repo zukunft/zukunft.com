@@ -107,7 +107,10 @@
       "name": "resource"
     },
     {
-      "name": "common-pool"
+      "name": "pool"
+    },
+    {
+      "name": "common"
     },
     {
       "name": "exclusion"
@@ -399,6 +402,12 @@
       "verb": "of",
       "to": "exclusion",
       "description": "Cost of preventing non-authorized persons from using the resource; defining criterion of a common-pool resource."
+    },
+    {
+      "name": "common-pool",
+      "from": "pool",
+      "verb": "kind of",
+      "to": "common"
     },
     {
       "name": "common-pool resource",
@@ -763,6 +772,13 @@
       "verb": "kind of",
       "to": "affordable",
       "description": "Monthly comment words a commenter can pay for with a given budget."
+    },
+    {
+      "from": "CHF",
+      "verb": "per",
+      "to": "month",
+      "description": "the unit of a monthly amount of money",
+      "type": "measure_unit"
     }
   ],
   "formulas": [
@@ -1023,8 +1039,7 @@
       "words": [
         "light commenter",
         "comment fee",
-        "CHF",
-        "month"
+        "CHF per month"
       ],
       "number": "0",
       "source": "worked example"
@@ -1033,8 +1048,7 @@
       "words": [
         "regular commenter",
         "comment fee",
-        "CHF",
-        "month"
+        "CHF per month"
       ],
       "number": "1",
       "source": "worked example"
@@ -1043,8 +1057,7 @@
       "words": [
         "heavy commenter",
         "comment fee",
-        "CHF",
-        "month"
+        "CHF per month"
       ],
       "number": "63",
       "source": "worked example"
@@ -1053,8 +1066,7 @@
       "words": [
         "extreme commenter",
         "comment fee",
-        "CHF",
-        "month"
+        "CHF per month"
       ],
       "number": "16383",
       "source": "worked example"
@@ -1062,8 +1074,7 @@
     {
       "words": [
         "small budget",
-        "CHF",
-        "month",
+        "CHF per month",
         "assumed"
       ],
       "number": "1000",
@@ -1072,8 +1083,7 @@
     {
       "words": [
         "large budget",
-        "CHF",
-        "month",
+        "CHF per month",
         "assumed"
       ],
       "number": "1000000",

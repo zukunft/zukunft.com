@@ -54,6 +54,10 @@
     \-- load_data_for_calc - section for function load_data_for_calc is expected to be load in /formula/formula.php
     \-- calc_num - section for function calc_num not yet defined that it should be calc in /formula/formula.php
     \-- to_num_new - section for function to_num_new not yet defined that it should be calc in /formula/formula.php
+    \-- list_symbols - section for function list_symbols not yet defined that it should be calc in /formula/formula.php
+    \-- fill_list_element_group - section for function fill_list_element_group not yet defined that it should be calc in
+             /formula/formula.php
+    \-- list_numbers - section for function list_numbers not yet defined that it should be calc in /formula/formula.php
     \-- fill_element_group - section for function fill_element_group not yet defined that it should be calc in /formula/
             formula.php
     \-- fill_results_with_one_figure - section for function fill_results_with_one_figure not yet defined that it should 
@@ -83,6 +87,8 @@
     \-- save_calc_result - section for function save_calc_result is expected to be save in /formula/formula.php
     \-- apply_result_phrases - section for function apply_result_phrases not yet defined that it should be calc in /form
             ula/formula.php
+    \-- operand_names - section for function operand_names not yet defined that it should be calc in /formula/formula.ph
+            p
     \-- add_formula_name_phrase - section for function add_formula_name_phrase not yet defined that it should be calc in
              /formula/formula.php
     \-- calc_with - section for function calc_with not yet defined that it should be calc in /formula/formula.php
@@ -123,6 +129,8 @@
     \-- log_upd_field - section for function log_upd_field is expected to be log in /formula/formula_link.php
     \-- order error - order of section set and get has difference at get_predicate_code_id should be before set_phrase
 \-- formula_map
+    \-- usr_text_in_language - section for function usr_text_in_language not yet defined that it should be set and get i
+            n /formula/formula_map.php
     \-- uses_following - section for function uses_following not yet defined that it should be info in /formula/formula_
             map.php
     \-- expression - section for function expression not yet defined that it should be related in /formula/formula_map.p
@@ -150,9 +158,11 @@
             in /formula/formula_map.php
     \-- generate_ref_text - section for function generate_ref_text not yet defined that it should be true if no other us
             er has modified the formula in /formula/formula_map.php
-    \-- save_fields_func - section for function save_fields_func is expected to be save in /formula/formula_map.php
+    \-- save_related - section for function save_related is expected to be save in /formula/formula_map.php
     \-- element_refresh - section for function element_refresh not yet defined that it should be save helper in /formula
             /formula_map.php
+    \-- element_refresh_or_delete - section for function element_refresh_or_delete not yet defined that it should be sav
+            e helper in /formula/formula_map.php
     \-- delete_elements - section for function delete_elements is expected to be del in /formula/formula_map.php
     \-- load_element_list - section for function load_element_list is expected to be load in /formula/formula_map.php
     \-- elements - section for function elements not yet defined that it should be save helper in /formula/formula_map.p
@@ -170,6 +180,8 @@
 \-- group
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /group/group
             .php
+    \-- row_mapper_sandbox_multi - section for function row_mapper_sandbox_multi not yet defined that it should be const
+            ruct and map in /group/group.php
     \-- has_description - section for function has_description not yet defined that it should be set and get in /group/g
             roup.php
     \-- phrase_list - section for function phrase_list is expected to be cast in /group/group.php
@@ -187,7 +199,19 @@
     \-- renamed - section for function renamed not yet defined that it should be set and get in /group/group.php
     \-- name_field - section for function name_field is expected to be sql fields in /group/group.php
     \-- grp - section for function grp not yet defined that it should be set and get in /group/group.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /g
+            roup/group.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /group/group.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /group/group.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /group/group.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /group/group.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /group/group.php
     \-- set_saved - section for function set_saved is expected to be set and get in /group/group.php
+    \-- has_texts - section for function has_texts not yet defined that it should be info in /group/group.php
     \-- can_be_ready - section for function can_be_ready is expected to be check in /group/group.php
     \-- delta - section for function delta is expected to be del in /group/group.php
     \-- sql_table - section for function sql_table not yet defined that it should be sql create in /group/group.php
@@ -217,6 +241,8 @@
              in /group/group.php
     \-- get_id - section for function get_id is expected to be set and get in /group/group.php
     \-- get_by_wrd_lst_sql - section for function get_by_wrd_lst_sql is expected to be set and get in /group/group.php
+    \-- export_translations - section for function export_translations not yet defined that it should be im- and export 
+            in /group/group.php
     \-- import_mapper - section for function import_mapper is expected to be construct and map in /group/group.php
     \-- add_word - section for function add_word not yet defined that it should be modify in /group/group.php
     \-- add_phrase_names - section for function add_phrase_names not yet defined that it should be modify in /group/grou
@@ -255,6 +281,7 @@
     \-- has_type - section for function has_type not yet defined that it should be set and get in /ref/ref.php
     \-- type_name - section for function type_name is expected to be preloaded in /ref/ref.php
     \-- last_update - section for function last_update not yet defined that it should be set and get in /ref/ref.php
+    \-- page_time - section for function page_time not yet defined that it should be set and get in /ref/ref.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /ref/ref.php
     \-- source_name - section for function source_name not yet defined that it should be set and get in /ref/ref.php
     \-- cloned_linked - section for function cloned_linked not yet defined that it should be set and get in /ref/ref.php
@@ -267,6 +294,7 @@
     \-- reload_objects - section for function reload_objects is expected to be related in /ref/ref.php
     \-- from_field - section for function from_field is expected to be sql fields in /ref/ref.php
     \-- to_field - section for function to_field is expected to be sql fields in /ref/ref.php
+    \-- link_key_fields - section for function link_key_fields is expected to be link in /ref/ref.php
     \-- to_value - section for function to_value not yet defined that it should be load in /ref/ref.php
     \-- type_field - section for function type_field is expected to be sql fields in /ref/ref.php
     \-- name_field - section for function name_field is expected to be sql fields in /ref/ref.php
@@ -343,11 +371,30 @@
     \-- name_linked - section for function name_linked not yet defined that it should be display in /result/result.php
     \-- update_depending - section for function update_depending not yet defined that it should be display in /result/re
             sult.php
-    \-- update - section for function update not yet defined that it should be display in /result/result.php
+    \-- update - section for function update not yet defined that it should be calculate this stored result again and sa
+            ve only its own number, so that e.g. a check result of the import in /result/result.php
+    \-- sql_mark_of_all - section for function sql_mark_of_all not yet defined that it should be calculate this stored r
+            esult again and save only its own number, so that e.g. a check result of the import in /result/result.php
+    \-- differs_from_stored - section for function differs_from_stored not yet defined that it should be calculate this 
+            stored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be calculate this stor
+            ed result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- has_source_phrases - section for function has_source_phrases not yet defined that it should be calculate this st
+            ored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- calc_row - section for function calc_row not yet defined that it should be calculate this stored result again an
+            d save only its own number, so that e.g. a check result of the import in /result/result.php
     \-- save_if_updated - section for function save_if_updated is expected to be save in /result/result.php
     \-- save - section for function save is expected to be save in /result/result.php
-    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be @return bool true
-             if a value without time is already saved in /result/result.php
+    \-- sql_delete_user_no_log - section for function sql_delete_user_no_log not yet defined that it should be calculate
+             this stored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be calculate this st
+            ored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- del - section for function del is expected to be del in /result/result.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_multi
 \-- user
     \-- clone_reset - section for function clone_reset not yet defined that it should be construct and map in /user/user
@@ -361,8 +408,10 @@
     \-- log_object - section for function log_object is expected to be log in /user/user.php
     \-- has_active_activation_key - section for function has_active_activation_key not yet defined that it should be set
              and get in /user/user.php
+    \-- can_login - section for function can_login not yet defined that it should be set and get in /user/user.php
     \-- activation_key_valid - section for function activation_key_valid not yet defined that it should be set and get i
             n /user/user.php
+    \-- is_password_not_moved - section for function is_password_not_moved is expected to be info in /user/user.php
     \-- login - section for function login not yet defined that it should be set and get in /user/user.php
     \-- name - section for function name is expected to be debug in /user/user.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /user/user.php
@@ -374,6 +423,7 @@
     \-- term_id - section for function term_id not yet defined that it should be set and get in /user/user.php
     \-- term_name - section for function term_name not yet defined that it should be set and get in /user/user.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /user/user.php
+    \-- verb_id - section for function verb_id not yet defined that it should be set and get in /user/user.php
     \-- unique_value - section for function unique_value not yet defined that it should be set and get in /user/user.php
     \-- key_field - section for function key_field not yet defined that it should be set and get in /user/user.php
     \-- is_excluded - section for function is_excluded is expected to be info in /user/user.php
@@ -396,6 +446,8 @@
     \-- needs_ip_update - section for function needs_ip_update not yet defined that it should be load sql in /user/user.
             php
     \-- get - section for function get not yet defined that it should be load sql in /user/user.php
+    \-- is_pod_visitor - section for function is_pod_visitor is expected to be info in /user/user.php
+    \-- is_anonymous_of - section for function is_anonymous_of is expected to be info in /user/user.php
     \-- create_system_user - section for function create_system_user not yet defined that it should be load sql in /user
             /user.php
     \-- diff_msg - section for function diff_msg is expected to be info in /user/user.php
@@ -404,15 +456,25 @@
     \-- can_add - section for function can_add not yet defined that it should be owner and access in /user/user.php
     \-- can_be_changed_by - section for function can_be_changed_by not yet defined that it should be owner and access in
              /user/user.php
+    \-- can_be_deleted_by - section for function can_be_deleted_by not yet defined that it should be owner and access in
+             /user/user.php
     \-- can_change - section for function can_change is expected to be sandbox in /user/user.php
     \-- can_set_profile - section for function can_set_profile not yet defined that it should be owner and access in /us
             er/user.php
     \-- enforce_profile_privilege - section for function enforce_profile_privilege not yet defined that it should be own
             er and access in /user/user.php
+    \-- enforce_code_id_privilege - section for function enforce_code_id_privilege not yet defined that it should be own
+            er and access in /user/user.php
+    \-- enforce_critical_fields - section for function enforce_critical_fields not yet defined that it should be owner a
+            nd access in /user/user.php
+    \-- set_new_user_defaults - section for function set_new_user_defaults is expected to be set and get in /user/user.p
+            hp
     \-- can_set_type_id - section for function can_set_type_id not yet defined that it should be owner and access in /us
             er/user.php
     \-- can_set_code_id - section for function can_set_code_id not yet defined that it should be owner and access in /us
             er/user.php
+    \-- can_overwrite_code_id - section for function can_overwrite_code_id not yet defined that it should be owner and a
+            ccess in /user/user.php
     \-- can_set_ui_msg_id - section for function can_set_ui_msg_id not yet defined that it should be owner and access in
              /user/user.php
     \-- delta - section for function delta is expected to be del in /user/user.php
@@ -420,9 +482,18 @@
     \-- profile_code_id - section for function profile_code_id not yet defined that it should be info in /user/user.php
     \-- profile_id - section for function profile_id not yet defined that it should be info in /user/user.php
     \-- can_import - section for function can_import not yet defined that it should be info in /user/user.php
+    \-- import_permitted - section for function import_permitted not yet defined that it should be info in /user/user.ph
+            p
     \-- last_term - section for function last_term not yet defined that it should be info in /user/user.php
     \-- dummy_all - section for function dummy_all not yet defined that it should be info in /user/user.php
-    \-- set_verb - section for function set_verb is expected to be set and get in /user/user.php
+    \-- save_last_used - section for function save_last_used is expected to be save in /user/user.php
+    \-- source_to_remember - section for function source_to_remember not yet defined that it should be info in /user/use
+            r.php
+    \-- verb_to_remember - section for function verb_to_remember not yet defined that it should be info in /user/user.ph
+            p
+    \-- update_last_used - section for function update_last_used not yet defined that it should be info in /user/user.ph
+            p
+    \-- clear_last_used - section for function clear_last_used not yet defined that it should be info in /user/user.php
     \-- set_profile - section for function set_profile is expected to be set and get in /user/user.php
     \-- raise_signup_profile - section for function raise_signup_profile not yet defined that it should be info in /user
             /user.php
@@ -435,11 +506,17 @@
     \-- set_uses_sandbox - section for function set_uses_sandbox is expected to be set and get in /user/user.php
     \-- check_sandbox_usage - section for function check_sandbox_usage not yet defined that it should be save in /user/u
             ser.php
+    \-- db_add - section for function db_add not yet defined that it should be save in /user/user.php
+    \-- db_update_row - section for function db_update_row not yet defined that it should be save in /user/user.php
     \-- get_similar - section for function get_similar is expected to be save in /user/user.php
     \-- is_similar - section for function is_similar is expected to be info in /user/user.php
     \-- db_insert - section for function db_insert not yet defined that it should be add in /user/user.php
     \-- db_update_user - section for function db_update_user not yet defined that it should be update in /user/user.php
     \-- sql_update - section for function sql_update not yet defined that it should be sql write in /user/user.php
+    \-- sql_update_last_used - section for function sql_update_last_used not yet defined that it should be sql write in 
+            /user/user.php
+    \-- sql_clear_last_used - section for function sql_clear_last_used not yet defined that it should be sql write in /u
+            ser/user.php
     \-- log_name_field - section for function log_name_field is expected to be log in /user/user.php
     \-- check - section for function check not yet defined that it should be db helper in /user/user.php
     \-- order error - order of section construct and map has difference at api_mapper should be before clone_reset
@@ -453,9 +530,13 @@
             verb.php
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /verb/verb.php
+    \-- name_translated - section for function name_translated not yet defined that it should be set and get in /verb/ve
+            rb.php
     \-- load_triples_related - section for function load_triples_related is expected to be load in /verb/verb.php
     \-- delta - section for function delta is expected to be del in /verb/verb.php
     \-- is_valid - section for function is_valid is expected to be check in /verb/verb.php
+    \-- can_be_changed_by - section for function can_be_changed_by not yet defined that it should be save in /verb/verb.
+            php
     \-- get_similar - section for function get_similar is expected to be save in /verb/verb.php
     \-- check - section for function check not yet defined that it should be db helper in /verb/verb.php
 \-- term_view
@@ -488,6 +569,8 @@
     \-- del_term - section for function del_term is expected to be del in /view/view.php
     \-- delta - section for function delta is expected to be del in /view/view.php
     \-- has_components - section for function has_components not yet defined that it should be info in /view/view.php
+    \-- set_term_links_by_db_name - section for function set_term_links_by_db_name is expected to be set and get in /vie
+            w/view.php
     \-- load_sql_user_changes - section for function load_sql_user_changes is expected to be load sql in /view/view.php
     \-- del_links - section for function del_links is expected to be del in /view/view.php
 \-- view_relation
@@ -512,9 +595,17 @@
             p
     \-- load_views_related - section for function load_views_related is expected to be load in /word/triple.php
     \-- load_views_assigned - section for function load_views_assigned is expected to be load in /word/triple.php
+    \-- fill_new_verb - section for function fill_new_verb not yet defined that it should be set and get in /word/triple
+            .php
     \-- predicate_name - section for function predicate_name is expected to be preloaded in /word/triple.php
     \-- has_preload_verb - section for function has_preload_verb not yet defined that it should be set and get in /word/
             triple.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be set and get in /w
+            ord/triple.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be set and get
+             in /word/triple.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be set and get i
+            n /word/triple.php
     \-- name_given - section for function name_given not yet defined that it should be set and get in /word/triple.php
     \-- link_key - section for function link_key is expected to be link in /word/triple.php
     \-- name_generated - section for function name_generated not yet defined that it should be set and get in /word/trip
@@ -538,6 +629,13 @@
     \-- needs_db_update - section for function needs_db_update is expected to be info in /word/triple.php
     \-- generate_name - section for function generate_name not yet defined that it should be internal in /word/triple.ph
             p
+    \-- generate_name_in_language - section for function generate_name_in_language not yet defined that it should be int
+            ernal in /word/triple.php
+    \-- generated_name_parts - section for function generated_name_parts not yet defined that it should be internal in /
+            word/triple.php
+    \-- used_by_someone_else - section for function used_by_someone_else not yet defined that it should be sandbox in /w
+            ord/triple.php
+    \-- used_by_data - section for function used_by_data not yet defined that it should be sandbox in /word/triple.php
     \-- get_similar_named - section for function get_similar_named is expected to be set and get in /word/triple.php
     \-- add - section for function add not yet defined that it should be save in /word/triple.php
     \-- is_key_updated - section for function is_key_updated is expected to be info in /word/triple.php
@@ -547,8 +645,16 @@
     \-- order error - order of section api has difference at api_json_array should be before load_views_related,
             order of section set and get has difference at get_predicate_code_id should be before set,
             order of section preloaded has difference at type_code_id should be before type_name,
+            order of section load has difference at load_by_code_id should be before load_by_name_generated,
             order of section load sql has difference at load_sql should be before load_sql_user_changes
 \-- word
+    \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
+             in /word/word.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be construct a
+            nd map in /word/word.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /word/word.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be construct and
+             map in /word/word.php
     \-- update_usage - section for function update_usage not yet defined that it should be related in /word/word.php
     \-- calc_usage - section for function calc_usage is expected to be ui support in /word/word.php
     \-- load_related - section for function load_related is expected to be load in /word/word.php
@@ -566,8 +672,9 @@
     \-- has_preload_type - section for function has_preload_type not yet defined that it should be preloaded in /word/wo
             rd.php
     \-- delta - section for function delta is expected to be del in /word/word.php
-    \-- calc_usage_old - section for function calc_usage_old not yet defined that it should be ui support in /word/word.
-            php
+    \-- used_by_someone_else - section for function used_by_someone_else not yet defined that it should be sandbox in /w
+            ord/word.php
+    \-- used_by_data - section for function used_by_data not yet defined that it should be sandbox in /word/word.php
     \-- order error - order of section preloaded has difference at type_name should be before has_preload_type,
             order of section info has difference at delta should be before needs_db_update
 ```
@@ -749,8 +856,11 @@
         \-- formula_map - update the expression by setting the human-readable format and try to update the database refe
                 rence format
     \-- get_usr_text
-        \-- formula_map - update the expression by setting the human-readable format and try to update the database refe
-                rence format
+        \-- formula_map - @param term_list|null $trm_lst a list of preloaded terms that should be used for the transform
+                ation
+    \-- usr_text_in_language
+        \-- formula_map - the user text with the names of the terms in the language of the request,
+                 built from the reference text,
     \-- get_ref_text
         \-- formula_map - @param user_message $msg to report an expression that cannot be converted
     \-- set_latex
@@ -773,6 +883,8 @@
         \-- verb - @return string the description of the verb
     \-- get_user
         \-- verb - @return user|null the person who wants to see this verb
+    \-- name_translated
+        \-- verb - the name of this verb in the language of the translator
     \-- components
         \-- view - @return component_list the list of the linked components of this view
     \-- component_links
@@ -996,8 +1108,14 @@
         \-- verb - TODO Prio 2 return a user message object,
                  so that messages to the user like "use another name" does not case a error log entry
         \-- view - add or update a view in the database or create a user view
+    \-- can_be_changed_by
+        \-- verb - public, because it decides who may change the verbs that the triples of every user use,
+                 so it is unit tested
     \-- save_component_links
         \-- view - add or update the component links of this view in the database or create a user view
+    \-- set_term_links_by_db_name
+        \-- view - take the database term of each term that this view is assigned to only by its name e.g. a term of ano
+                ther
     \-- save_term_links
         \-- view - save the terms that the import assigns to this view e.g. "Pi" to "Mathematical constant",
     \-- load_sql_user_changes
@@ -1065,6 +1183,14 @@
     \-- to_num_new
         \-- formula - fill the formula in the reference format with numbers based on the data preloaded by load_data_for
                 _calc;
+    \-- list_symbols
+        \-- formula - @param string $num_text the expression with the element symbols e.g. "=sum({w12})/count({w13})"
+    \-- fill_list_element_group
+        \-- formula - replace the symbol of a list function by all numbers of the list e.g. "sum({w12})" by "sum(1;2;3)"
+                :
+    \-- list_numbers
+        \-- formula - the numbers of a list function: the values, then each result whose phrases no value has,
+                 because the value wins
     \-- fill_element_group
         \-- formula - replace one element group's symbol with the matching figure number(s) in the result list
     \-- fill_results_with_one_figure
@@ -1072,10 +1198,9 @@
     \-- fill_results_with_figures
         \-- formula - replicate the results and fill each with one of the multiple figures
     \-- fill_first_figure
-        \-- formula - fill the first figure into the result, splitting off a standard result if needed
+        \-- formula - fill the first figure into the result
     \-- fill_next_figure
-        \-- formula - clone the master result and fill it with a following figure,
-                 splitting off a standard result if needed
+        \-- formula - clone the master result and fill it with a following figure
     \-- switch_off_incomplete_results
         \-- formula - switch off the results where a needed value is missing
     \-- calc_results
@@ -1102,6 +1227,9 @@
         \-- formula - data save: add the result words to one result and store it
     \-- apply_result_phrases
         \-- formula - calculation (unit testable): apply the result word rules to a result and add the result phrases;
+    \-- operand_names
+        \-- formula - the phrases that the operands of this formula read in the row before or in their own row,
+                 because the source
     \-- add_formula_name_phrase
         \-- formula - data retrieval: add the formula name word (reloaded if needed) to the result phrases
     \-- calc_with
@@ -1153,10 +1281,13 @@
     \-- generate_ref_text
         \-- formula_map - dummy function that is supposed to be overwritten by the child class formula
 \-- save helper
-    \-- save_fields_func
-        \-- formula_map - save all updated fields with one sql function
+    \-- save_related
+        \-- formula_map - rename the formula word if the formula has been renamed
     \-- element_refresh
         \-- formula_map - update the database references to the formula elements
+    \-- element_refresh_or_delete
+        \-- formula_map - refresh the elements of the user and delete them if the elements of the owner are used instead
+                 e.g. after an
     \-- delete_elements
         \-- formula_map - delete all elements related to this formula e.g. if the formula is supposed to be deleted
     \-- load_element_list
@@ -1179,7 +1310,8 @@
         \-- view - delete the view component links of linked to this view
 \-- sandbox
     \-- not_used_sql
-        \-- verb - @param user_message $msg to enrich with problems and suggested solutions
+        \-- verb - the triples of every user count, also the excluded ones,
+                 because their rows keep the foreign key to the verb
     \-- can_change
         \-- verb - true if no other user has modified the verb
 \-- similar
@@ -1229,6 +1361,16 @@
             _list.php
 \-- component_list
     \-- order error - order of section load sql has difference at load_sql should be before load_sql_by_view_id
+\-- db_check
+    \-- env_lines_setup_off - section for function env_lines_setup_off not yet defined that it should be upgrade in /db/
+            db_check.php
+    \-- setup_allowed - section for function setup_allowed is expected to be set and get in /db/db_check.php
+    \-- reset_allowed - section for function reset_allowed not yet defined that it should be upgrade in /db/db_check.php
+    \-- check_reset - section for function check_reset not yet defined that it should be upgrade in /db/db_check.php
+    \-- consistency_check - section for function consistency_check not yet defined that it should be upgrade in /db/db_c
+            heck.php
+    \-- upgrade_allowed - section for function upgrade_allowed not yet defined that it should be upgrade in /db/db_check
+            .php
 \-- sql_creator
     \-- db_type - section for function db_type not yet defined that it should be set and get in /db/sql_creator.php
     \-- par_list - section for function par_list not yet defined that it should be set and get in /db/sql_creator.php
@@ -1241,6 +1383,12 @@
     \-- set_name - section for function set_name is expected to be set and get in /db/sql_creator.php
     \-- name - section for function name is expected to be debug in /db/sql_creator.php
     \-- set_usr - section for function set_usr is expected to be set and get in /db/sql_creator.php
+    \-- set_language - section for function set_language is expected to be set and get in /db/sql_creator.php
+    \-- log_language - section for function log_language is expected to be log in /db/sql_creator.php
+    \-- add_language - section for function add_language not yet defined that it should be basic interface function for 
+            the private class parameter in /db/sql_creator.php
+    \-- reads_language - section for function reads_language not yet defined that it should be basic interface function 
+            for the private class parameter in /db/sql_creator.php
     \-- set_fields - section for function set_fields is expected to be set and get in /db/sql_creator.php
     \-- set_fields_dummy - section for function set_fields_dummy is expected to be set and get in /db/sql_creator.php
     \-- set_fields_num_dummy - section for function set_fields_num_dummy is expected to be set and get in /db/sql_creato
@@ -1268,6 +1416,8 @@
     \-- add_where_fvt - section for function add_where_fvt not yet defined that it should be where in /db/sql_creator.ph
             p
     \-- add_where - section for function add_where not yet defined that it should be where in /db/sql_creator.php
+    \-- add_where_default_language - section for function add_where_default_language not yet defined that it should be w
+            here in /db/sql_creator.php
     \-- add_where_par - section for function add_where_par not yet defined that it should be where in /db/sql_creator.ph
             p
     \-- add_where_no_par - section for function add_where_no_par not yet defined that it should be where in /db/sql_crea
@@ -1308,6 +1458,11 @@
             l_creator.php
     \-- add_usr_grp_field - section for function add_usr_grp_field not yet defined that it should be statement in /db/sq
             l_creator.php
+    \-- has_language_key - section for function has_language_key not yet defined that it should be internal where in /db
+            /sql_creator.php
+    \-- sql_delete_translations - section for function sql_delete_translations not yet defined that it should be interna
+            l where in /db/sql_creator.php
+    \-- like_esc - section for function like_esc not yet defined that it should be internal where in /db/sql_creator.php
     \-- key_match - section for function key_match not yet defined that it should be internal where in /db/sql_creator.p
             hp
     \-- get_order - section for function get_order is expected to be set and get in /db/sql_creator.php
@@ -1346,8 +1501,6 @@
             n of the table name in /db/sql_creator.php
     \-- par_name - section for function par_name not yet defined that it should be final exception correction of the tab
             le name in /db/sql_creator.php
-    \-- par_value - section for function par_value not yet defined that it should be final exception correction of the t
-            able name in /db/sql_creator.php
     \-- par_type_to_postgres - section for function par_type_to_postgres not yet defined that it should be final excepti
             on correction of the table name in /db/sql_creator.php
     \-- load_sql_not_changed_multi - section for function load_sql_not_changed_multi is expected to be load sql in /db/s
@@ -1381,17 +1534,31 @@
     \-- retry_delay - section for function retry_delay not yet defined that it should be set and get in /db/sql_db.php
     \-- open - section for function open not yet defined that it should be open/close the connection to MySQL in /db/sql
             _db.php
+    \-- open_as_cache_user - section for function open_as_cache_user not yet defined that it should be open/close the co
+            nnection to MySQL in /db/sql_db.php
     \-- open_via_db_admin - section for function open_via_db_admin not yet defined that it should be open/close the conn
             ection to MySQL in /db/sql_db.php
     \-- is_open - section for function is_open is expected to be info in /db/sql_db.php
+    \-- role_at_start - section for function role_at_start not yet defined that it should be open/close the connection t
+            o MySQL in /db/sql_db.php
+    \-- role_user - section for function role_user not yet defined that it should be open/close the connection to MySQL 
+            in /db/sql_db.php
+    \-- is_cache_user - section for function is_cache_user is expected to be info in /db/sql_db.php
+    \-- is_read_user - section for function is_read_user is expected to be info in /db/sql_db.php
+    \-- use_role - section for function use_role not yet defined that it should be open/close the connection to MySQL in
+             /db/sql_db.php
+    \-- is_read_sql - section for function is_read_sql is expected to be info in /db/sql_db.php
     \-- open_with_retry - section for function open_with_retry not yet defined that it should be open/close the connecti
             on to MySQL in /db/sql_db.php
     \-- close - section for function close not yet defined that it should be open/close the connection to MySQL in /db/s
             ql_db.php
+    \-- setup_on_failed_open - section for function setup_on_failed_open is expected to be set and get in /db/sql_db.php
     \-- setup - section for function setup is expected to be set and get in /db/sql_db.php
     \-- setup_db_zukunft_user_via_db_admin - section for function setup_db_zukunft_user_via_db_admin is expected to be s
             et and get in /db/sql_db.php
     \-- setup_db - section for function setup_db is expected to be set and get in /db/sql_db.php
+    \-- setup_lock - section for function setup_lock is expected to be set and get in /db/sql_db.php
+    \-- setup_unlock - section for function setup_unlock is expected to be set and get in /db/sql_db.php
     \-- reset_db_core - section for function reset_db_core not yet defined that it should be open/close the connection t
             o MySQL in /db/sql_db.php
     \-- run_db_truncate - section for function run_db_truncate not yet defined that it should be open/close the connecti
@@ -1453,17 +1620,20 @@
             r needed in /db/sql_db.php
     \-- exe - section for function exe not yet defined that it should be TODO Prio 2 active if requested or needed in /d
             b/sql_db.php
+    \-- exe_block - section for function exe_block not yet defined that it should be TODO Prio 2 active if requested or 
+            needed in /db/sql_db.php
     \-- exe_script - section for function exe_script not yet defined that it should be TODO Prio 2 active if requested o
             r needed in /db/sql_db.php
     \-- exe_mysql - section for function exe_mysql not yet defined that it should be TODO Prio 2 active if requested or 
             needed in /db/sql_db.php
     \-- has_query - section for function has_query not yet defined that it should be TODO Prio 2 active if requested or 
             needed in /db/sql_db.php
+    \-- mysql_prepared_par - section for function mysql_prepared_par not yet defined that it should be TODO Prio 2 activ
+            e if requested or needed in /db/sql_db.php
     \-- mysql_array_to_types - section for function mysql_array_to_types not yet defined that it should be TODO Prio 2 a
             ctive if requested or needed in /db/sql_db.php
     \-- debug_msg - section for function debug_msg not yet defined that it should be TODO Prio 2 active if requested or 
             needed in /db/sql_db.php
-    \-- get_old - section for function get_old is expected to be set and get in /db/sql_db.php
     \-- get - section for function get not yet defined that it should be TODO Prio 2 active if requested or needed in /d
             b/sql_db.php
     \-- get_internal - section for function get_internal is expected to be set and get in /db/sql_db.php
@@ -1539,6 +1709,8 @@
             /sql_db.php
     \-- has_table - section for function has_table not yet defined that it should be private supporting functions in /db
             /sql_db.php
+    \-- has_any_table - section for function has_any_table not yet defined that it should be private supporting function
+            s in /db/sql_db.php
     \-- has_column - section for function has_column not yet defined that it should be private supporting functions in /
             db/sql_db.php
     \-- get_tables - section for function get_tables is expected to be set and get in /db/sql_db.php
@@ -1590,10 +1762,14 @@
             g functions in /db/sql_db.php
     \-- truncate_table - section for function truncate_table not yet defined that it should be private supporting functi
             ons in /db/sql_db.php
+    \-- drop_table_list - section for function drop_table_list not yet defined that it should be private supporting func
+            tions in /db/sql_db.php
     \-- drop_table - section for function drop_table not yet defined that it should be private supporting functions in /
             db/sql_db.php
     \-- drop_view - section for function drop_view not yet defined that it should be private supporting functions in /db
             /sql_db.php
+    \-- drop_functions - section for function drop_functions not yet defined that it should be private supporting functi
+            ons in /db/sql_db.php
     \-- reset_seq_all - section for function reset_seq_all not yet defined that it should be private supporting function
             s in /db/sql_db.php
     \-- reset_seq - section for function reset_seq not yet defined that it should be private supporting functions in /db
@@ -1613,11 +1789,16 @@
             ing functions in /db/sql_db.php
     \-- csv_from_class - section for function csv_from_class not yet defined that it should be private supporting functi
             ons in /db/sql_db.php
+    \-- sql_grants - section for function sql_grants not yet defined that it should be db type const in /db/sql_db.php
+    \-- grant_files - section for function grant_files not yet defined that it should be db type const in /db/sql_db.php
+    \-- grant_app_user - section for function grant_app_user not yet defined that it should be db type const in /db/sql_
+            db.php
     \-- order error - order of section basic interface function for the private class parameter has difference at set_na
             me should be before set_usr
 \-- sql_field_list
     \-- add - section for function add missing in /db/sql_field_list.php
     \-- add_field - section for function add_field missing in /db/sql_field_list.php
+    \-- insert_field - section for function insert_field missing in /db/sql_field_list.php
     \-- add_value - section for function add_value missing in /db/sql_field_list.php
     \-- add_par_field - section for function add_par_field missing in /db/sql_field_list.php
     \-- add_par_field_id - section for function add_par_field_id missing in /db/sql_field_list.php
@@ -1693,6 +1874,8 @@
     \-- add_id_link_and_user - section for function add_id_link_and_user missing in /db/sql_par_field_list.php
     \-- add_user - section for function add_user missing in /db/sql_par_field_list.php
     \-- add_name_and_description - section for function add_name_and_description missing in /db/sql_par_field_list.php
+    \-- add_plural - section for function add_plural missing in /db/sql_par_field_list.php
+    \-- description_changed - section for function description_changed missing in /db/sql_par_field_list.php
     \-- del - section for function del is expected to be del in /db/sql_par_field_list.php
     \-- fill_from_arrays - section for function fill_from_arrays missing in /db/sql_par_field_list.php
     \-- is_empty - section for function is_empty is expected to be info in /db/sql_par_field_list.php
@@ -1733,40 +1916,19 @@
     \-- count - section for function count missing in /db/sql_par_list.php
     \-- is_empty - section for function is_empty is expected to be info in /db/sql_par_list.php
     \-- exe - section for function exe missing in /db/sql_par_list.php
+    \-- blocks - section for function blocks missing in /db/sql_par_list.php
     \-- exe_direct - section for function exe_direct missing in /db/sql_par_list.php
     \-- exe_update - section for function exe_update missing in /db/sql_par_list.php
     \-- exe_delete - section for function exe_delete missing in /db/sql_par_list.php
     \-- sql_functions_missing - section for function sql_functions_missing not yet defined that it should be filter in /
             db/sql_par_list.php
+    \-- with_functions_created - section for function with_functions_created not yet defined that it should be filter in
+             /db/sql_par_list.php
     \-- order error - order of section  has difference at names should be before add_by_name
 \-- 
-    \-- echo_timestamped - section for function echo_timestamped missing in /log_text/text_log_functions.php
-    \-- php_error_label - section for function php_error_label missing in /log_text/text_log_functions.php
-    \-- log_php_error_timestamped - section for function log_php_error_timestamped is expected to be log in /log_text/te
-            xt_log_functions.php
-    \-- log_php_exception_timestamped - section for function log_php_exception_timestamped is expected to be log in /log
-            _text/text_log_functions.php
-    \-- log_php_exception_to_error_log - section for function log_php_exception_to_error_log is expected to be log in /l
-            og_text/text_log_functions.php
-    \-- log_debug - section for function log_debug is expected to be log in /log_text/text_log_functions.php
-    \-- log_info - section for function log_info is expected to be log in /log_text/text_log_functions.php
-    \-- log_warning - section for function log_warning is expected to be log in /log_text/text_log_functions.php
-    \-- log_err - section for function log_err is expected to be log in /log_text/text_log_functions.php
-    \-- log_err_msg - section for function log_err_msg is expected to be log in /log_text/text_log_functions.php
-    \-- log_err_msg_ui - section for function log_err_msg_ui is expected to be log in /log_text/text_log_functions.php
-    \-- log_warning_msg - section for function log_warning_msg is expected to be log in /log_text/text_log_functions.php
-    \-- log_missing_overwrite - section for function log_missing_overwrite is expected to be log in /log_text/text_log_f
-            unctions.php
-    \-- log_missing_overwrite_warning - section for function log_missing_overwrite_warning is expected to be log in /log
-            _text/text_log_functions.php
-    \-- missing_overwrite_text - section for function missing_overwrite_text missing in /log_text/text_log_functions.php
-    \-- log_warning_msg_ui - section for function log_warning_msg_ui is expected to be log in /log_text/text_log_functio
-            ns.php
-    \-- log_fatal_db - section for function log_fatal_db is expected to be log in /log_text/text_log_functions.php
-    \-- log_fatal - section for function log_fatal is expected to be log in /log_text/text_log_functions.php
-    \-- critical_error_html - section for function critical_error_html missing in /log_text/text_log_functions.php
-    \-- sys_log_insert_allowed - section for function sys_log_insert_allowed missing in /log_text/text_log_functions.php
-    \-- log_msg - section for function log_msg is expected to be log in /log_text/text_log_functions.php
+    \-- __construct - section for function __construct is expected to be construct and map in /system/job_mail.php
+    \-- subject - section for function subject not yet defined that it should be send in /system/job_mail.php
+    \-- body - section for function body not yet defined that it should be send in /system/job_mail.php
 \-- sql_type_list
     \-- __construct - section for function __construct is expected to be construct and map in /db/sql_type_list.php
     \-- add - section for function add not yet defined that it should be modify in /db/sql_type_list.php
@@ -1823,16 +1985,25 @@
     \-- id - section for function id not yet defined that it should be display in /element/element_group.php
     \-- build_symbol - section for function build_symbol not yet defined that it should be display in /element/element_g
             roup.php
+    \-- set_join - section for function set_join is expected to be set and get in /element/element_group.php
     \-- figures - section for function figures not yet defined that it should be display in /element/element_group.php
+    \-- phrase_names - section for function phrase_names not yet defined that it should be display in /element/element_g
+            roup.php
+    \-- reads_prior_row - section for function reads_prior_row not yet defined that it should be display in /element/ele
+            ment_group.php
     \-- ids - section for function ids not yet defined that it should be debug in /element/element_group.php
 \-- element_list
     \-- term_list - section for function term_list not yet defined that it should be set and get in /element/element_lis
             t.php
     \-- load_sql_by_frm_id - section for function load_sql_by_frm_id is expected to be load sql in /element/element_list
             .php
+    \-- load_sql_by_frm_all_users - section for function load_sql_by_frm_all_users is expected to be load sql in /elemen
+            t/element_list.php
     \-- load_sql_by_frm_and_type_id - section for function load_sql_by_frm_and_type_id is expected to be load sql in /el
             ement/element_list.php
     \-- get_by_link_id - section for function get_by_link_id is expected to be set and get in /element/element_list.php
+    \-- has_terms_of - section for function has_terms_of not yet defined that it should be info in /element/element_list
+            .php
     \-- ids - section for function ids not yet defined that it should be info in /element/element_list.php
     \-- add_by_link - section for function add_by_link not yet defined that it should be modify in /element/element_list
             .php
@@ -1844,6 +2015,9 @@
     \-- unique - section for function unique not yet defined that it should be filter in /element/element_list.php
 \-- export
     \-- get - section for function get not yet defined that it should be set and get in /export/export.php
+    \-- file_text - section for function file_text not yet defined that it should be api in /export/export.php
+    \-- formula_result_csv - section for function formula_result_csv not yet defined that it should be api in /export/ex
+            port.php
 \-- export_type_list
     \-- __construct - section for function __construct is expected to be construct and map in /export/export_type_list.p
             hp
@@ -1881,13 +2055,13 @@
     \-- phr_id_lst_as_phr_lst - section for function phr_id_lst_as_phr_lst not yet defined that it should be internal in
              /formula/expression.php
     \-- get_usr_names - section for function get_usr_names is expected to be set and get in /formula/expression.php
-    \-- element_part_list_old - section for function element_part_list_old not yet defined that it should be extract hel
-            per in /formula/expression.php
     \-- get_ref_id - section for function get_ref_id is expected to be set and get in /formula/expression.php
     \-- phr_verb_lst - section for function phr_verb_lst not yet defined that it should be to review in /formula/express
             ion.php
     \-- get_triple_symbol - section for function get_triple_symbol is expected to be set and get in /formula/expression.
             php
+    \-- verb_id_by_name - section for function verb_id_by_name not yet defined that it should be overwrite in /formula/e
+            xpression.php
     \-- load_verb - section for function load_verb is expected to be load in /formula/expression.php
     \-- element_grp_lst - section for function element_grp_lst not yet defined that it should be review in /formula/expr
             ession.php
@@ -1914,6 +2088,21 @@
             a/figure_list.php
     \-- get_first_id - section for function get_first_id is expected to be set and get in /formula/figure_list.php
     \-- ids_txt - section for function ids_txt not yet defined that it should be debug in /formula/figure_list.php
+\-- formula_cache
+    \-- __construct - section for function __construct is expected to be construct and map in /formula/formula_cache.php
+    \-- formulas_using - section for function formulas_using missing in /formula/formula_cache.php
+    \-- results_of_formula - section for function results_of_formula missing in /formula/formula_cache.php
+    \-- formula - section for function formula missing in /formula/formula_cache.php
+    \-- calc_data - section for function calc_data missing in /formula/formula_cache.php
+    \-- result_phrases - section for function result_phrases missing in /formula/formula_cache.php
+    \-- added_phrases - section for function added_phrases missing in /formula/formula_cache.php
+    \-- followers - section for function followers missing in /formula/formula_cache.php
+    \-- phrase_by_name - section for function phrase_by_name missing in /formula/formula_cache.php
+    \-- value_of_group - section for function value_of_group missing in /formula/formula_cache.php
+    \-- result_of_group - section for function result_of_group missing in /formula/formula_cache.php
+    \-- operand_numbers - section for function operand_numbers missing in /formula/formula_cache.php
+    \-- set_calculated - section for function set_calculated is expected to be set and get in /formula/formula_cache.php
+    \-- is_calculated - section for function is_calculated is expected to be info in /formula/formula_cache.php
 \-- formula_link_list
     \-- load_sql - section for function load_sql is expected to be load sql in /formula/formula_link_list.php
     \-- load_sql_by_frm_id - section for function load_sql_by_frm_id is expected to be load sql in /formula/formula_link
@@ -1971,6 +2160,7 @@
     \-- order error - order of section load has difference at load_by_ids should be before load_sql_by_names
 \-- group_id
     \-- get_id - section for function get_id is expected to be set and get in /group/group_id.php
+    \-- get_id_by_ids - section for function get_id_by_ids is expected to be set and get in /group/group_id.php
     \-- max_number_of_phrase - section for function max_number_of_phrase not yet defined that it should be database link
              in /group/group_id.php
     \-- get_array - section for function get_array is expected to be set and get in /group/group_id.php
@@ -2041,6 +2231,11 @@
 \-- config_numbers
     \-- exact_lookup - section for function exact_lookup not yet defined that it should be set and get in /helper/config
             _numbers.php
+    \-- phrase_ids - section for function phrase_ids not yet defined that it should be set and get in /helper/config_num
+            bers.php
+    \-- phrase_code_ids - section for function phrase_code_ids not yet defined that it should be set and get in /helper/
+            config_numbers.php
+    \-- load_yaml - section for function load_yaml is expected to be load in /helper/config_numbers.php
     \-- fill_from_cache_json - section for function fill_from_cache_json not yet defined that it should be load in /help
             er/config_numbers.php
     \-- default_json - section for function default_json not yet defined that it should be default in /helper/config_num
@@ -2065,6 +2260,8 @@
             /config_numbers.php
     \-- ip_user_log_allowed - section for function ip_user_log_allowed not yet defined that it should be predefined in /
             helper/config_numbers.php
+    \-- report_hour - section for function report_hour not yet defined that it should be predefined in /helper/config_nu
+            mbers.php
 \-- config_tree
     \-- api_json - section for function api_json not yet defined that it should be api in /helper/config_tree.php
     \-- nodes - section for function nodes not yet defined that it should be convert in /helper/config_tree.php
@@ -2130,6 +2327,8 @@
     \-- get_view_by_name - section for function get_view_by_name is expected to be set and get in /helper/data_object.ph
             p
     \-- load - section for function load not yet defined that it should be load in /helper/data_object.php
+    \-- system_load_message - section for function system_load_message not yet defined that it should be load in /helper
+            /data_object.php
     \-- has_view_list - section for function has_view_list not yet defined that it should be info in /helper/data_object
             .php
     \-- add_word - section for function add_word not yet defined that it should be modify in /helper/data_object.php
@@ -2180,6 +2379,8 @@
     \-- expected_total_import_time - section for function expected_total_import_time not yet defined that it should be e
             xport in /helper/data_object.php
     \-- count - section for function count not yet defined that it should be export in /helper/data_object.php
+    \-- counts_by_table - section for function counts_by_table not yet defined that it should be export in /helper/data_
+            object.php
     \-- save - section for function save is expected to be save in /helper/data_object.php
     \-- diff_msg - section for function diff_msg is expected to be info in /helper/data_object.php
     \-- order error - order of section api has difference at api_array should be before api_json
@@ -2193,6 +2394,8 @@
     \-- del_by_user - section for function del_by_user is expected to be del in /helper/db_cache.php
     \-- del_types - section for function del_types is expected to be del in /helper/db_cache.php
     \-- del_by_types - section for function del_by_types is expected to be del in /helper/db_cache.php
+    \-- del_all - section for function del_all is expected to be del in /helper/db_cache.php
+    \-- del_sql_all - section for function del_sql_all is expected to be del in /helper/db_cache.php
     \-- del_sql_by_type_ids - section for function del_sql_by_type_ids is expected to be del in /helper/db_cache.php
     \-- del_sql_by_user - section for function del_sql_by_user is expected to be del in /helper/db_cache.php
 \-- db_cache_page
@@ -2202,10 +2405,12 @@
             hp
     \-- json_by_key - section for function json_by_key not yet defined that it should be load in /helper/db_cache_page.p
             hp
+    \-- page_user - section for function page_user not yet defined that it should be save in /helper/db_cache_page.php
     \-- del_by_user - section for function del_by_user is expected to be del in /helper/db_cache_page.php
     \-- del_all - section for function del_all is expected to be del in /helper/db_cache_page.php
     \-- del_html - section for function del_html is expected to be del in /helper/db_cache_page.php
     \-- del_api - section for function del_api is expected to be del in /helper/db_cache_page.php
+    \-- del_data_answers - section for function del_data_answers is expected to be del in /helper/db_cache_page.php
 \-- db_id_object_non_sandbox
     \-- unique_value - section for function unique_value not yet defined that it should be set and get in /helper/db_id_
             object_non_sandbox.php
@@ -2352,6 +2557,11 @@
     \-- get_term - section for function get_term is expected to be set and get in /helper/object_mapper.php
     \-- get_view - section for function get_view is expected to be set and get in /helper/object_mapper.php
     \-- get_source - section for function get_source is expected to be set and get in /helper/object_mapper.php
+\-- startup_config
+    \-- load - section for function load not yet defined that it should be load in /helper/startup_config.php
+    \-- startup_of - section for function startup_of not yet defined that it should be convert in /helper/startup_config
+            .php
+    \-- pin_path - section for function pin_path not yet defined that it should be convert in /helper/startup_config.php
 \-- system_object
     \-- user_log - section for function user_log not yet defined that it should be user in /helper/system_object.php
     \-- view_relation_types - section for function view_relation_types not yet defined that it should be interface in /h
@@ -2365,6 +2575,10 @@
     \-- verb - section for function verb not yet defined that it should be interface in /helper/system_object.php
     \-- verb_by_id - section for function verb_by_id not yet defined that it should be interface in /helper/system_objec
             t.php
+    \-- no_source_id - section for function no_source_id not yet defined that it should be interface in /helper/system_o
+            bject.php
+    \-- set_no_source_id - section for function set_no_source_id is expected to be set and get in /helper/system_object.
+            php
     \-- system_user - section for function system_user not yet defined that it should be interface in /helper/system_obj
             ect.php
     \-- admin_user - section for function admin_user not yet defined that it should be interface in /helper/system_objec
@@ -2400,6 +2614,10 @@
     \-- from_cache - section for function from_cache not yet defined that it should be load in /helper/type_lists.php
     \-- reload_if_cache_denied - section for function reload_if_cache_denied is expected to be related in /helper/type_l
             ists.php
+    \-- view_code_ids - section for function view_code_ids not yet defined that it should be load in /helper/type_lists.
+            php
+    \-- fill_view_code_ids - section for function fill_view_code_ids not yet defined that it should be load in /helper/t
+            ype_lists.php
     \-- fill_from_api_json - section for function fill_from_api_json not yet defined that it should be load in /helper/t
             ype_lists.php
     \-- load - section for function load not yet defined that it should be load in /helper/type_lists.php
@@ -2437,11 +2655,15 @@
     \-- check - section for function check not yet defined that it should be db helper in /helper/type_object.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
             j,order of section set and get has difference at set_description should be before set_from_api
+\-- convert_csv
+    \-- convert - section for function convert not yet defined that it should be convert in /import/convert_csv.php
+    \-- is_template - section for function is_template is expected to be info in /import/convert_csv.php
 \-- convert_wikipedia_table
     \-- convert - section for function convert missing in /import/convert_wikipedia_table.php
     \-- convert_wiki_json - section for function convert_wiki_json missing in /import/convert_wikipedia_table.php
 \-- import
     \-- __construct - section for function __construct is expected to be construct and map in /import/import.php
+    \-- __destruct - section for function __destruct missing in /import/import.php
     \-- set_start_time - section for function set_start_time is expected to be set and get in /import/import.php
     \-- display_progress - section for function display_progress not yet defined that it should be use to apply the time
              of the parent process for continuous timestamp reporting in /import/import.php
@@ -2449,6 +2671,18 @@
             rocess for continuous timestamp reporting in /import/import.php
     \-- put_json - section for function put_json not yet defined that it should be use to apply the time of the parent p
             rocess for continuous timestamp reporting in /import/import.php
+    \-- import_message - section for function import_message not yet defined that it should be use to apply the time of 
+            the parent process for continuous timestamp reporting in /import/import.php
+    \-- put_upload - section for function put_upload not yet defined that it should be use to apply the time of the pare
+            nt process for continuous timestamp reporting in /import/import.php
+    \-- put_permitted - section for function put_permitted not yet defined that it should be use to apply the time of th
+            e parent process for continuous timestamp reporting in /import/import.php
+    \-- limit_mb - section for function limit_mb not yet defined that it should be use to apply the time of the parent p
+            rocess for continuous timestamp reporting in /import/import.php
+    \-- limit_bytes - section for function limit_bytes not yet defined that it should be use to apply the time of the pa
+            rent process for continuous timestamp reporting in /import/import.php
+    \-- body_refused - section for function body_refused not yet defined that it should be use to apply the time of the 
+            parent process for continuous timestamp reporting in /import/import.php
     \-- put_json_direct - section for function put_json_direct not yet defined that it should be use to apply the time o
             f the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object - section for function get_data_object is expected to be set and get in /import/import.php
@@ -2458,6 +2692,10 @@
             e parent process for continuous timestamp reporting in /import/import.php
     \-- step_start - section for function step_start not yet defined that it should be use to apply the time of the pare
             nt process for continuous timestamp reporting in /import/import.php
+    \-- step_note - section for function step_note not yet defined that it should be use to apply the time of the parent
+             process for continuous timestamp reporting in /import/import.php
+    \-- show_pending_note - section for function show_pending_note not yet defined that it should be use to apply the ti
+            me of the parent process for continuous timestamp reporting in /import/import.php
     \-- step_end - section for function step_end not yet defined that it should be use to apply the time of the parent p
             rocess for continuous timestamp reporting in /import/import.php
     \-- calc_total_time - section for function calc_total_time not yet defined that it should be use to apply the time o
@@ -2469,6 +2707,8 @@
     \-- save_per_sec - section for function save_per_sec is expected to be save in /import/import.php
     \-- end - section for function end not yet defined that it should be use to apply the time of the parent process for
              continuous timestamp reporting in /import/import.php
+    \-- value_list_entries - section for function value_list_entries not yet defined that it should be use to apply the 
+            time of the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object_yaml - section for function get_data_object_yaml is expected to be set and get in /import/import
             .php
     \-- yaml_data_object_map_triple - section for function yaml_data_object_map_triple not yet defined that it should be
@@ -2495,6 +2735,7 @@
     \-- extract_concepts - section for function extract_concepts missing in /import/import_convert_xbrl.php
     \-- concept_tokens - section for function concept_tokens missing in /import/import_convert_xbrl.php
     \-- extract_facts - section for function extract_facts missing in /import/import_convert_xbrl.php
+    \-- extract_units - section for function extract_units missing in /import/import_convert_xbrl.php
     \-- build_data - section for function build_data missing in /import/import_convert_xbrl.php
     \-- convert - section for function convert missing in /import/import_convert_xbrl.php
     \-- convert_folder - section for function convert_folder missing in /import/import_convert_xbrl.php
@@ -2506,6 +2747,8 @@
     \-- __construct - section for function __construct is expected to be construct and map in /import/import_file.php
     \-- json_file - section for function json_file not yet defined that it should be set and get in /import/import_file.
             php
+    \-- has_unique_keys - section for function has_unique_keys not yet defined that it should be set and get in /import/
+            import_file.php
     \-- yaml_file - section for function yaml_file not yet defined that it should be set and get in /import/import_file.
             php
     \-- import_config_yaml - section for function import_config_yaml not yet defined that it should be set and get in /i
@@ -2522,22 +2765,87 @@
             n /import/import_file.php
     \-- import_system_data_appended - section for function import_system_data_appended not yet defined that it should be
              set and get in /import/import_file.php
+    \-- import_xbrl_data - section for function import_xbrl_data not yet defined that it should be set and get in /impor
+            t/import_file.php
     \-- echo - section for function echo not yet defined that it should be set and get in /import/import_file.php
+\-- import_v002_file
+    \-- converted_from_db - section for function converted_from_db not yet defined that it should be convert in /import/
+            import_v002_file.php
+    \-- converted - section for function converted not yet defined that it should be convert in /import/import_v002_file
+            .php
+\-- import_v002_files
+    \-- data_file - section for function data_file missing in /import/import_v002_files.php
+    \-- users_files - section for function users_files missing in /import/import_v002_files.php
+    \-- data_files - section for function data_files missing in /import/import_v002_files.php
+    \-- files_not_imported - section for function files_not_imported missing in /import/import_v002_files.php
+    \-- user_hashes - section for function user_hashes missing in /import/import_v002_files.php
+    \-- user_hash_problem - section for function user_hash_problem missing in /import/import_v002_files.php
+    \-- save_user_hash - section for function save_user_hash is expected to be save in /import/import_v002_files.php
 \-- import_wikidata
+    \-- __construct - section for function __construct is expected to be construct and map in /import/import_wikidata.ph
+            p
+    \-- for_page - section for function for_page missing in /import/import_wikidata.php
+    \-- timeout - section for function timeout missing in /import/import_wikidata.php
+    \-- is_retried - section for function is_retried is expected to be info in /import/import_wikidata.php
     \-- get_entity_json - section for function get_entity_json is expected to be set and get in /import/import_wikidata.
             php
     \-- get_property_json - section for function get_property_json is expected to be set and get in /import/import_wikid
             ata.php
+    \-- missing_host - section for function missing_host missing in /import/import_wikidata.php
+    \-- live_or_saved_json - section for function live_or_saved_json missing in /import/import_wikidata.php
     \-- store_json - section for function store_json missing in /import/import_wikidata.php
     \-- store_text - section for function store_text missing in /import/import_wikidata.php
     \-- convert - section for function convert not yet defined that it should be convert in /import/import_wikidata.php
+    \-- entity_id - section for function entity_id not yet defined that it should be convert in /import/import_wikidata.
+            php
+    \-- property_ids - section for function property_ids not yet defined that it should be convert in /import/import_wik
+            idata.php
+    \-- instance_of_names - section for function instance_of_names not yet defined that it should be convert in /import/
+            import_wikidata.php
+    \-- instance_of_ids - section for function instance_of_ids not yet defined that it should be convert in /import/impo
+            rt_wikidata.php
+    \-- item_ids - section for function item_ids not yet defined that it should be convert in /import/import_wikidata.ph
+            p
     \-- convert_to_file - section for function convert_to_file not yet defined that it should be convert in /import/impo
             rt_wikidata.php
     \-- cleanup_file - section for function cleanup_file not yet defined that it should be convert in /import/import_wik
             idata.php
+\-- import_wikidata_preview
+    \-- __construct - section for function __construct is expected to be construct and map in /import/import_wikidata_pr
+            eview.php
+    \-- preview_of_phrase - section for function preview_of_phrase not yet defined that it should be preview in /import/
+            import_wikidata_preview.php
+    \-- preview_of_key - section for function preview_of_key not yet defined that it should be preview in /import/import
+            _wikidata_preview.php
+    \-- import_of_entity - section for function import_of_entity not yet defined that it should be preview in /import/im
+            port_wikidata_preview.php
+\-- json_key_scan
+    \-- duplicate_keys - section for function duplicate_keys missing in /import/json_key_scan.php
+    \-- has_unique_keys - section for function has_unique_keys missing in /import/json_key_scan.php
+\-- known_phrases
+    \-- json_files - section for function json_files not yet defined that it should be load in /import/known_phrases.php
+    \-- add_files - section for function add_files not yet defined that it should be load in /import/known_phrases.php
+    \-- add_json_text - section for function add_json_text not yet defined that it should be load in /import/known_phras
+            es.php
+    \-- add_json - section for function add_json not yet defined that it should be load in /import/known_phrases.php
+    \-- name_of - section for function name_of not yet defined that it should be get in /import/known_phrases.php
+    \-- has - section for function has not yet defined that it should be get in /import/known_phrases.php
+    \-- triple - section for function triple not yet defined that it should be get in /import/known_phrases.php
+    \-- triple_name - section for function triple_name not yet defined that it should be get in /import/known_phrases.ph
+            p
+    \-- declare - section for function declare not yet defined that it should be get in /import/known_phrases.php
+    \-- is_outdated - section for function is_outdated is expected to be info in /import/known_phrases.php
+    \-- from_cache - section for function from_cache not yet defined that it should be internal in /import/known_phrases
+            .php
 \-- update_put
     \-- api_json - section for function api_json not yet defined that it should be put in /import/update_put.php
     \-- put - section for function put not yet defined that it should be put in /import/update_put.php
+    \-- texts_in_language - section for function texts_in_language not yet defined that it should be internal in /import
+            /update_put.php
+    \-- expression_in_language - section for function expression_in_language not yet defined that it should be internal 
+            in /import/update_put.php
+    \-- in_default_language - section for function in_default_language not yet defined that it should be internal in /im
+            port/update_put.php
     \-- db_id - section for function db_id not yet defined that it should be internal in /import/update_put.php
 \-- language
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
@@ -2549,12 +2857,28 @@
              in /language/language_form.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
             j
+\-- translation
+    \-- clear_text - section for function clear_text not yet defined that it should be construct and map in /language/tr
+            anslation.php
+    \-- log_missing - section for function log_missing is expected to be log in /language/translation.php
+    \-- load_sql_open_log - section for function load_sql_open_log is expected to be load sql in /language/translation.p
+            hp
+    \-- export_json - section for function export_json is expected to be im- and export in /language/translation.php
+\-- translation_list
+    \-- add - section for function add not yet defined that it should be modify in /language/translation_list.php
+    \-- lst - section for function lst not yet defined that it should be info in /language/translation_list.php
+    \-- get - section for function get not yet defined that it should be info in /language/translation_list.php
+    \-- add_seen_by_user - section for function add_seen_by_user not yet defined that it should be export in /language/t
+            ranslation_list.php
+    \-- export_json - section for function export_json is expected to be im- and export in /language/translation_list.ph
+            p
 \-- change
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /log/change.
             php
     \-- load_sql - section for function load_sql is expected to be load sql in /log/change.php
     \-- load_sql_by_user - section for function load_sql_by_user is expected to be load sql in /log/change.php
-    \-- load_sql_old - section for function load_sql_old is expected to be load sql in /log/change.php
+    \-- load_sql_by_field_row_and_language - section for function load_sql_by_field_row_and_language is expected to be l
+            oad sql in /log/change.php
     \-- use_type_id - section for function use_type_id not yet defined that it should be info in /log/change.php
     \-- sql_type - section for function sql_type not yet defined that it should be sql write in /log/change.php
     \-- sql_sub_type - section for function sql_sub_type not yet defined that it should be sql write in /log/change.php
@@ -2570,13 +2894,18 @@
              in /log/change_field.php
     \-- load_sql_by_name_and_table_id - section for function load_sql_by_name_and_table_id is expected to be load sql in
              /log/change_field.php
+    \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
+            j
+\-- change_field_list
+    \-- load_dummy - section for function load_dummy is expected to be load in /log/change_field_list.php
+    \-- default_id - section for function default_id missing in /log/change_field_list.php
+    \-- has_table_ids - section for function has_table_ids missing in /log/change_field_list.php
 \-- change_link
     \-- row_mapper - section for function row_mapper not yet defined that it should be database link in /log/change_link
             .php
     \-- load_sql_by_user - section for function load_sql_by_user is expected to be load sql in /log/change_link.php
     \-- load_sql_by_table - section for function load_sql_by_table is expected to be load sql in /log/change_link.php
     \-- load_last_by_user - section for function load_last_by_user is expected to be load in /log/change_link.php
-    \-- add_link_ref - section for function add_link_ref not yet defined that it should be api in /log/change_link.php
     \-- dsp_last - section for function dsp_last not yet defined that it should be api in /log/change_link.php
     \-- add - section for function add not yet defined that it should be api in /log/change_link.php
     \-- sql_insert_link - section for function sql_insert_link not yet defined that it should be sql write in /log/chang
@@ -2588,6 +2917,8 @@
     \-- db_values - section for function db_values not yet defined that it should be sql write fields in /log/change_lin
             k.php
 \-- change_log
+    \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /log/change_
+            log.php
     \-- action - section for function action not yet defined that it should be set and get in /log/change_log.php
     \-- table - section for function table not yet defined that it should be set and get in /log/change_log.php
     \-- field - section for function field not yet defined that it should be set and get in /log/change_log.php
@@ -2627,6 +2958,8 @@
     \-- load_sql_obj_fld - section for function load_sql_obj_fld is expected to be load sql in /log/change_log_list.php
     \-- load_sql_obj_last - section for function load_sql_obj_last is expected to be load sql in /log/change_log_list.ph
             p
+    \-- change_class - section for function change_class not yet defined that it should be load internals in /log/change
+            _log_list.php
     \-- add - section for function add not yet defined that it should be modify in /log/change_log_list.php
     \-- first_msg - section for function first_msg not yet defined that it should be info in /log/change_log_list.php
 \-- change_table_field
@@ -2665,6 +2998,12 @@
     \-- time_stamp_lines - section for function time_stamp_lines not yet defined that it should be display in /log_text/
             text_log.php
     \-- since_last - section for function since_last not yet defined that it should be display in /log_text/text_log.php
+    \-- since_last_sec - section for function since_last_sec not yet defined that it should be display in /log_text/text
+            _log.php
+    \-- progress - section for function progress not yet defined that it should be display in /log_text/text_log.php
+    \-- progress_due - section for function progress_due not yet defined that it should be display in /log_text/text_log
+            .php
+    \-- time_stamp - section for function time_stamp not yet defined that it should be display in /log_text/text_log.php
 \-- phr_ids
     \-- __construct - section for function __construct is expected to be construct and map in /phrase/phr_ids.php
     \-- count - section for function count missing in /phrase/phr_ids.php
@@ -2750,9 +3089,9 @@
             hrase/phrase.php
     \-- formula_selection - section for function formula_selection not yet defined that it should be display functions i
             n /phrase/phrase.php
-    \-- phrases - section for function phrases not yet defined that it should be display functions in /phrase/phrase.php
-    \-- dsp_time_selector - section for function dsp_time_selector not yet defined that it should be display functions i
+    \-- formula_ancestors - section for function formula_ancestors not yet defined that it should be display functions i
             n /phrase/phrase.php
+    \-- phrases - section for function phrases not yet defined that it should be display functions in /phrase/phrase.php
     \-- predicate_id - section for function predicate_id not yet defined that it should be display functions in /phrase/
             phrase.php
     \-- order error - order of section construct and map has difference at row_mapper_sandbox should be before clone_res
@@ -2760,6 +3099,7 @@
             order of section im- and export has difference at export_json should be before import_mapper,
             order of section load has difference at load_sql_by_id should be before load
 \-- phrase_list
+    \-- translate - section for function translate not yet defined that it should be load in /phrase/phrase_list.php
     \-- load_sql_by_verb - section for function load_sql_by_verb is expected to be load sql in /phrase/phrase_list.php
     \-- load_sql_like - section for function load_sql_like is expected to be load sql in /phrase/phrase_list.php
     \-- load_sql_by_names - section for function load_sql_by_names is expected to be load sql in /phrase/phrase_list.php
@@ -2774,8 +3114,6 @@
     \-- term_list - section for function term_list not yet defined that it should be cast in /phrase/phrase_list.php
     \-- fill_missing_verbs - section for function fill_missing_verbs not yet defined that it should be set and get in /p
             hrase/phrase_list.php
-    \-- name_pos_lst - section for function name_pos_lst not yet defined that it should be set and get in /phrase/phrase
-            _list.php
     \-- max_impact - section for function max_impact not yet defined that it should be set and get in /phrase/phrase_lis
             t.php
     \-- import_lst - section for function import_lst not yet defined that it should be im- and export in /phrase/phrase_
@@ -2861,8 +3199,6 @@
             hp
     \-- has_percent - section for function has_percent not yet defined that it should be modify in /phrase/phrase_list.p
             hp
-    \-- time_lst_old - section for function time_lst_old not yet defined that it should be modify in /phrase/phrase_list
-            .php
     \-- time_word_list - section for function time_word_list not yet defined that it should be modify in /phrase/phrase_
             list.php
     \-- time_list - section for function time_list not yet defined that it should be modify in /phrase/phrase_list.php
@@ -2925,8 +3261,7 @@
     \-- get_code_id - section for function get_code_id is expected to be set and get in /phrase/phrase_type.php
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /phrase/phrase_type.php
-    \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
-            j
+    \-- order error - order of section construct and map has difference at api_mapper should be before get_code_id
 \-- term
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /phrase/term
             .php
@@ -2986,8 +3321,8 @@
             order of section info has difference at is_valid should be before db_ready,
             order of section im- and export has difference at export_json should be before import_mapper
 \-- term_list
-    \-- name_pos_lst - section for function name_pos_lst not yet defined that it should be set and get in /phrase/term_l
-            ist.php
+    \-- translate_verbs - section for function translate_verbs not yet defined that it should be load in /phrase/term_li
+            st.php
     \-- id_lst - section for function id_lst not yet defined that it should be get function in /phrase/term_list.php
     \-- ids_txt - section for function ids_txt not yet defined that it should be get function in /phrase/term_list.php
     \-- term_ids - section for function term_ids not yet defined that it should be get function in /phrase/term_list.php
@@ -3018,6 +3353,18 @@
     \-- names - section for function names is expected to be info in /phrase/term_list.php
 \-- trm_ids
     \-- order error - order of section  has difference at count should be before __construct
+\-- ref_link_conceptnet
+    \-- is_a_names - section for function is_a_names is expected to be info in /ref/ref_link_conceptnet.php
+    \-- concept_key - section for function concept_key missing in /ref/ref_link_conceptnet.php
+    \-- names_of_answer - section for function names_of_answer missing in /ref/ref_link_conceptnet.php
+\-- ref_link_wikipedia
+    \-- refresh_from_url - section for function refresh_from_url missing in /ref/ref_link_wikipedia.php
+    \-- suggest_from_url - section for function suggest_from_url missing in /ref/ref_link_wikipedia.php
+    \-- description - section for function description missing in /ref/ref_link_wikipedia.php
+    \-- without_pronunciation - section for function without_pronunciation missing in /ref/ref_link_wikipedia.php
+    \-- wikidata_id - section for function wikidata_id missing in /ref/ref_link_wikipedia.php
+    \-- page_time - section for function page_time missing in /ref/ref_link_wikipedia.php
+    \-- summary - section for function summary missing in /ref/ref_link_wikipedia.php
 \-- ref_list
     \-- key_list - section for function key_list not yet defined that it should be set and get in /ref/ref_list.php
     \-- load_dummy - section for function load_dummy is expected to be load in /ref/ref_list.php
@@ -3032,6 +3379,8 @@
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /ref/ref_type.php
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /ref/ref_type.php
+    \-- order error - order of section construct and map has difference at import_mapper should be before row_mapper_typ
+            _obj
 \-- ref_type_list
     \-- load_dummy - section for function load_dummy is expected to be load in /ref/ref_type_list.php
     \-- default_id - section for function default_id not yet defined that it should be database link in /ref/ref_type_li
@@ -3062,8 +3411,6 @@
     \-- load_sql_by_frm - section for function load_sql_by_frm is expected to be load sql in /result/result_list.php
     \-- load_sql_by_formula - section for function load_sql_by_formula is expected to be load sql in /result/result_list
             .php
-    \-- load_sql_by_phrase - section for function load_sql_by_phrase is expected to be load sql in /result/result_list.p
-            hp
     \-- load_sql_by_src - section for function load_sql_by_src is expected to be load sql in /result/result_list.php
     \-- load_sql_by_frm_single - section for function load_sql_by_frm_single is expected to be load sql in /result/resul
             t_list.php
@@ -3071,10 +3418,9 @@
     \-- load_sql_by_grp - section for function load_sql_by_grp is expected to be load sql in /result/result_list.php
     \-- load_sql_by_src_grp - section for function load_sql_by_src_grp is expected to be load sql in /result/result_list
             .php
-    \-- load_sql_by_obj_old - section for function load_sql_by_obj_old is expected to be load sql in /result/result_list
-            .php
     \-- load_by_grp - section for function load_by_grp is expected to be load in /result/result_list.php
-    \-- load_by_obj - section for function load_by_obj is expected to be load in /result/result_list.php
+    \-- filter_within_phrases - section for function filter_within_phrases not yet defined that it should be modify in /
+            result/result_list.php
     \-- name - section for function name is expected to be debug in /result/result_list.php
     \-- names - section for function names is expected to be info in /result/result_list.php
     \-- add_frm_val - section for function add_frm_val not yet defined that it should be TODO Prio 2 check in /result/re
@@ -3096,10 +3442,14 @@
             d if one formula has been updated in /result/result_list.php
     \-- order error - order of section load has difference at load_sql_by_ids should be before load
 \-- sandbox
+    \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox.php
     \-- row_mapper_usr - section for function row_mapper_usr not yet defined that it should be construct and map in /san
             dbox/sandbox.php
     \-- row_mapper_std - section for function row_mapper_std not yet defined that it should be construct and map in /san
             dbox/sandbox.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
+             in /sandbox/sandbox.php
+    \-- is_translatable - section for function is_translatable is expected to be info in /sandbox/sandbox.php
     \-- load_changes_related - section for function load_changes_related is expected to be load in /sandbox/sandbox.php
     \-- user_overwrites_api_array - section for function user_overwrites_api_array not yet defined that it should be api
              in /sandbox/sandbox.php
@@ -3128,15 +3478,20 @@
             /sandbox/sandbox.php
     \-- type_name_field - section for function type_name_field is expected to be sql fields in /sandbox/sandbox.php
     \-- name_field - section for function name_field is expected to be sql fields in /sandbox/sandbox.php
+    \-- load_sql_by_name - section for function load_sql_by_name is expected to be load sql in /sandbox/sandbox.php
     \-- type_field - section for function type_field is expected to be sql fields in /sandbox/sandbox.php
     \-- from_field - section for function from_field is expected to be sql fields in /sandbox/sandbox.php
     \-- from_name - section for function from_name not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- to_field - section for function to_field is expected to be sql fields in /sandbox/sandbox.php
+    \-- link_key_fields - section for function link_key_fields is expected to be link in /sandbox/sandbox.php
     \-- to_name - section for function to_name not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- to_value - section for function to_value not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- fob - section for function fob not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- tob - section for function tob not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- fill_api_obj - section for function fill_api_obj not yet defined that it should be cast in /sandbox/sandbox.php
+    \-- load_by_id - section for function load_by_id is expected to be load in /sandbox/sandbox.php
+    \-- load_by_name_in_language - section for function load_by_name_in_language is expected to be load in /sandbox/sand
+            box.php
     \-- load_standard - section for function load_standard is expected to be load in /sandbox/sandbox.php
     \-- load_user_changes - section for function load_user_changes is expected to be load in /sandbox/sandbox.php
     \-- load_sql_standard - section for function load_sql_standard is expected to be load sql in /sandbox/sandbox.php
@@ -3179,11 +3534,12 @@
     \-- del_usr_cfg_exe - section for function del_usr_cfg_exe is expected to be del in /sandbox/sandbox.php
     \-- del_usr_cfg - section for function del_usr_cfg is expected to be del in /sandbox/sandbox.php
     \-- db_ready - section for function db_ready is expected to be check in /sandbox/sandbox.php
-    \-- save_fields_func - section for function save_fields_func is expected to be save in /sandbox/sandbox.php
     \-- fix_user_overwrites_after_rename - section for function fix_user_overwrites_after_rename not yet defined that it
              should be save fields in /sandbox/sandbox.php
     \-- update_standard_fields - section for function update_standard_fields not yet defined that it should be save fiel
             ds in /sandbox/sandbox.php
+    \-- sql_update_standard - section for function sql_update_standard not yet defined that it should be save fields in 
+            /sandbox/sandbox.php
     \-- db_fields_all - section for function db_fields_all is expected to be sql write fields in /sandbox/sandbox.php
     \-- no_diff - section for function no_diff not yet defined that it should be save fields in /sandbox/sandbox.php
     \-- no_non_id_diff - section for function no_non_id_diff not yet defined that it should be save fields in /sandbox/s
@@ -3202,6 +3558,31 @@
     \-- is_same - section for function is_same is expected to be info in /sandbox/sandbox.php
     \-- get_similar - section for function get_similar is expected to be save in /sandbox/sandbox.php
     \-- add - section for function add not yet defined that it should be add in /sandbox/sandbox.php
+    \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
+            x.php
+    \-- has_translations - section for function has_translations not yet defined that it should be translation in /sandb
+            ox/sandbox.php
+    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox.php
+    \-- is_other_object_with_name - section for function is_other_object_with_name is expected to be info in /sandbox/sa
+            ndbox.php
+    \-- translated_name_check_objects - section for function translated_name_check_objects not yet defined that it shoul
+            d be translation in /sandbox/sandbox.php
+    \-- verb_of_translated_name - section for function verb_of_translated_name not yet defined that it should be transla
+            tion in /sandbox/sandbox.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /sandbox/sandbox.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /sandbox/sandbox.php
+    \-- seen_translation - section for function seen_translation not yet defined that it should be translation in /sandb
+            ox/sandbox.php
+    \-- save_related - section for function save_related is expected to be save in /sandbox/sandbox.php
     \-- del - section for function del is expected to be del in /sandbox/sandbox.php
     \-- merged_info_message - section for function merged_info_message not yet defined that it should be delete in /sand
             box/sandbox.php
@@ -3212,6 +3593,12 @@
     \-- update - section for function update not yet defined that it should be sql write in /sandbox/sandbox.php
     \-- sql_update - section for function sql_update not yet defined that it should be sql write in /sandbox/sandbox.php
     \-- sql_delete - section for function sql_delete not yet defined that it should be sql write in /sandbox/sandbox.php
+    \-- sql_exclude - section for function sql_exclude not yet defined that it should be sql write in /sandbox/sandbox.p
+            hp
+    \-- sql_update_user - section for function sql_update_user not yet defined that it should be sql write in /sandbox/s
+            andbox.php
+    \-- sql_insert_user - section for function sql_insert_user not yet defined that it should be sql write in /sandbox/s
+            andbox.php
     \-- sql_write_prepared - section for function sql_write_prepared not yet defined that it should be sql write in /san
             dbox/sandbox.php
     \-- db_fields_all_sandbox - section for function db_fields_all_sandbox not yet defined that it should be sql write f
@@ -3267,13 +3654,17 @@
             andbox/sandbox.php
     \-- chk_owner - section for function chk_owner not yet defined that it should be check functions in /sandbox/sandbox
             .php
-    \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_usr,
-            order of section set and get has difference at set_share should be before set_from_api,
+    \-- order error - order of section construct and map has difference at row_mapper_sandbox should be before is_transl
+            ation,order of section set and get has difference at set_share should be before set_from_api,
             order of section info has difference at delta should be before diff_msg
 \-- sandbox_code_id
     \-- delta - section for function delta is expected to be del in /sandbox/sandbox_code_id.php
-    \-- order error - order of section info has difference at diff_msg should be before is_similar
+    \-- order error - order of section info has difference at diff_msg should be before is_same
 \-- sandbox_link
+    \-- clone_all - section for function clone_all not yet defined that it should be construct and map in /sandbox/sandb
+            ox_link.php
+    \-- clone_reset - section for function clone_reset not yet defined that it should be construct and map in /sandbox/s
+            andbox_link.php
     \-- fob - section for function fob not yet defined that it should be set and get in /sandbox/sandbox_link.php
     \-- from_id - section for function from_id not yet defined that it should be set and get in /sandbox/sandbox_link.ph
             p
@@ -3311,6 +3702,20 @@
     \-- fill_api_obj - section for function fill_api_obj not yet defined that it should be set the vars of the minimal a
             pi object based on this link object in /sandbox/sandbox_link.php
     \-- delta - section for function delta is expected to be del in /sandbox/sandbox_link.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /s
+            andbox/sandbox_link.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_link.ph
+            p
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_link.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_link.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox_link.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /sandbox/sandbox_link.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /sandbox/sandbox_link.php
     \-- add - section for function add not yet defined that it should be save in /sandbox/sandbox_link.php
     \-- is_id_updated_link - section for function is_id_updated_link is expected to be info in /sandbox/sandbox_link.php
     \-- msg_id_already_used - section for function msg_id_already_used not yet defined that it should be save in /sandbo
@@ -3337,15 +3742,31 @@
     \-- is_named_obj - section for function is_named_obj is expected to be info in /sandbox/sandbox_link.php
     \-- sql_update - section for function sql_update not yet defined that it should be sql write in /sandbox/sandbox_lin
             k.php
+    \-- is_link_changed - section for function is_link_changed is expected to be info in /sandbox/sandbox_link.php
+    \-- is_link_field_changed - section for function is_link_field_changed is expected to be info in /sandbox/sandbox_li
+            nk.php
+    \-- add_link_change_refused - section for function add_link_change_refused not yet defined that it should be do not 
+            update a link guard in /sandbox/sandbox_link.php
     \-- link_id - section for function link_id is expected to be link in /sandbox/sandbox_link.php
-    \-- order error - order of section info has difference at is_valid should be before db_ready
+    \-- order error - order of section construct and map has difference at api_mapper should be before clone_reset,
+            order of section info has difference at db_ready should be before is_same
 \-- sandbox_link_list
     \-- add - section for function add not yet defined that it should be modify in /sandbox/sandbox_link_list.php
     \-- add_link - section for function add_link not yet defined that it should be modify in /sandbox/sandbox_link_list.
             php
     \-- add_link_by_key - section for function add_link_by_key not yet defined that it should be modify in /sandbox/sand
             box_link_list.php
+    \-- filter_readable_by - section for function filter_readable_by not yet defined that it should be filter in /sandbo
+            x/sandbox_link_list.php
 \-- sandbox_link_named
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /s
+            andbox/sandbox_link_named.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_link_na
+            med.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_link_named.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_link_named.php
     \-- name - section for function name is expected to be debug in /sandbox/sandbox_link_named.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /sandbox/sandb
             ox_link_named.php
@@ -3369,7 +3790,8 @@
     \-- log_last_field_msg - section for function log_last_field_msg is expected to be log in /sandbox/sandbox_link_name
             d.php
     \-- is_named_obj - section for function is_named_obj is expected to be info in /sandbox/sandbox_link_named.php
-    \-- order error - order of section set and get has difference at set_description should be before name_or_null
+    \-- order error - order of section set and get has difference at set_description should be before name_or_null,
+            order of section info has difference at is_same should be before needs_db_update
 \-- sandbox_list
     \-- load_sql_names - section for function load_sql_names is expected to be load sql in /sandbox/sandbox_list.php
     \-- add_obj - section for function add_obj not yet defined that it should be modify in /sandbox/sandbox_list.php
@@ -3420,13 +3842,11 @@
     \-- update - section for function update not yet defined that it should be save in /sandbox/sandbox_list_named.php
     \-- delete - section for function delete is expected to be del in /sandbox/sandbox_list_named.php
     \-- sql_insert - section for function sql_insert is expected to be sql write in /sandbox/sandbox_list_named.php
+    \-- sql_insert_in_order - section for function sql_insert_in_order not yet defined that it should be save in /sandbo
+            x/sandbox_list_named.php
     \-- sql_update - section for function sql_update not yet defined that it should be save in /sandbox/sandbox_list_nam
             ed.php
-    \-- sql_delete - section for function sql_delete not yet defined that it should be save in /sandbox/sandbox_list_nam
-            ed.php
     \-- sql_update_call_with_par - section for function sql_update_call_with_par not yet defined that it should be save 
-            in /sandbox/sandbox_list_named.php
-    \-- sql_delete_call_with_par - section for function sql_delete_call_with_par not yet defined that it should be save 
             in /sandbox/sandbox_list_named.php
     \-- save - section for function save is expected to be save in /sandbox/sandbox_list_named.php
     \-- names - section for function names is expected to be info in /sandbox/sandbox_list_named.php
@@ -3452,6 +3872,8 @@
             hp
     \-- is_excluded - section for function is_excluded is expected to be info in /sandbox/sandbox_multi.php
     \-- grp - section for function grp not yet defined that it should be set and get in /sandbox/sandbox_multi.php
+    \-- grp_key_id - section for function grp_key_id not yet defined that it should be set and get in /sandbox/sandbox_m
+            ulti.php
     \-- owner_id - section for function owner_id not yet defined that it should be set and get in /sandbox/sandbox_multi
             .php
     \-- owner - section for function owner not yet defined that it should be set and get in /sandbox/sandbox_multi.php
@@ -3503,10 +3925,12 @@
     \-- take_ownership - section for function take_ownership not yet defined that it should be save helper - ownership a
             nd access in /sandbox/sandbox_multi.php
     \-- set_owner - section for function set_owner is expected to be set and get in /sandbox/sandbox_multi.php
+    \-- sql_update_owner - section for function sql_update_owner not yet defined that it should be save helper - ownersh
+            ip and access in /sandbox/sandbox_multi.php
     \-- not_changed - section for function not_changed is expected to be sandbox in /sandbox/sandbox_multi.php
     \-- not_used - section for function not_used is expected to be sandbox in /sandbox/sandbox_multi.php
-    \-- changer_sql - section for function changer_sql not yet defined that it should be save helper - ownership and acc
-            ess in /sandbox/sandbox_multi.php
+    \-- load_sql_changer - section for function load_sql_changer is expected to be load sql in /sandbox/sandbox_multi.ph
+            p
     \-- changer - section for function changer not yet defined that it should be save helper - ownership and access in /
             sandbox/sandbox_multi.php
     \-- load_sql_of_users_that_changed - section for function load_sql_of_users_that_changed is expected to be load sql 
@@ -3532,7 +3956,30 @@
             elds in /sandbox/sandbox_multi.php
     \-- sql_delete - section for function sql_delete not yet defined that it should be save helper - save fields in /san
             dbox/sandbox_multi.php
+    \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox_multi.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /s
+            andbox/sandbox_multi.php
+    \-- is_translatable - section for function is_translatable is expected to be info in /sandbox/sandbox_multi.php
+    \-- has_translations - section for function has_translations not yet defined that it should be translation in /sandb
+            ox/sandbox_multi.php
+    \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
+            x_multi.php
+    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox_multi.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox_multi.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_multi.p
+            hp
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_multi.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_multi.php
+    \-- translation_log_field - section for function translation_log_field not yet defined that it should be translation
+             in /sandbox/sandbox_multi.php
+    \-- translation_log_text - section for function translation_log_text not yet defined that it should be translation i
+            n /sandbox/sandbox_multi.php
     \-- name_field - section for function name_field is expected to be sql fields in /sandbox/sandbox_multi.php
+    \-- name_given - section for function name_given not yet defined that it should be dummy sql related function that a
+            re overwritten by the child objects in /sandbox/sandbox_multi.php
     \-- save_set_log_id - section for function save_set_log_id is expected to be save in /sandbox/sandbox_multi.php
     \-- is_id_updated - section for function is_id_updated is expected to be info in /sandbox/sandbox_multi.php
     \-- get_obj_with_same_id_fields - section for function get_obj_with_same_id_fields is expected to be set and get in 
@@ -3545,13 +3992,16 @@
     \-- get_similar - section for function get_similar is expected to be save in /sandbox/sandbox_multi.php
     \-- add - section for function add not yet defined that it should be add in /sandbox/sandbox_multi.php
     \-- del - section for function del is expected to be del in /sandbox/sandbox_multi.php
-    \-- save_fields_func - section for function save_fields_func is expected to be save in /sandbox/sandbox_multi.php
     \-- has_source - section for function has_source not yet defined that it should be delete in /sandbox/sandbox_multi.
             php
     \-- has_placeholder_source - section for function has_placeholder_source not yet defined that it should be delete in
              /sandbox/sandbox_multi.php
     \-- sql_delete_user_row - section for function sql_delete_user_row not yet defined that it should be delete in /sand
             box/sandbox_multi.php
+    \-- sql_update_user - section for function sql_update_user not yet defined that it should be delete in /sandbox/sand
+            box_multi.php
+    \-- sql_insert_user - section for function sql_insert_user not yet defined that it should be delete in /sandbox/sand
+            box_multi.php
     \-- sql_write - section for function sql_write not yet defined that it should be delete in /sandbox/sandbox_multi.ph
             p
     \-- sql_write_with_log - section for function sql_write_with_log not yet defined that it should be delete in /sandbo
@@ -3559,6 +4009,8 @@
     \-- id_fvt_lst - section for function id_fvt_lst not yet defined that it should be delete in /sandbox/sandbox_multi.
             php
     \-- no_diff - section for function no_diff not yet defined that it should be delete in /sandbox/sandbox_multi.php
+    \-- diff_fields - section for function diff_fields not yet defined that it should be delete in /sandbox/sandbox_mult
+            i.php
     \-- no_non_id_diff - section for function no_non_id_diff not yet defined that it should be delete in /sandbox/sandbo
             x_multi.php
     \-- sql_insert_switch - section for function sql_insert_switch not yet defined that it should be sql write fields in
@@ -3614,6 +4066,8 @@
             x_multi,order of section set and get has difference at exclude should be before set_from_api,
             order of section info has difference at diff_msg should be before has_id
 \-- sandbox_named
+    \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
+             in /sandbox/sandbox_named.php
     \-- name - section for function name is expected to be debug in /sandbox/sandbox_named.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /sandbox/sandb
             ox_named.php
@@ -3624,6 +4078,12 @@
             d.php
     \-- load_standard_by_name - section for function load_standard_by_name is expected to be load in /sandbox/sandbox_na
             med.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_named.p
+            hp
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_named.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_named.php
     \-- can_be_ready - section for function can_be_ready is expected to be check in /sandbox/sandbox_named.php
     \-- db_ready - section for function db_ready is expected to be check in /sandbox/sandbox_named.php
     \-- is_valid - section for function is_valid is expected to be check in /sandbox/sandbox_named.php
@@ -3669,6 +4129,35 @@
             _related.php
     \-- other_overwrites - section for function other_overwrites not yet defined that it should be api in /sandbox/sandb
             ox_related.php
+\-- sandbox_translation
+    \-- import - section for function import not yet defined that it should be im- and export in /sandbox/sandbox_transl
+            ation.php
+    \-- export_list - section for function export_list not yet defined that it should be im- and export in /sandbox/sand
+            box_translation.php
+    \-- load_sql - section for function load_sql is expected to be load sql in /sandbox/sandbox_translation.php
+    \-- load_sql_by_names - section for function load_sql_by_names is expected to be load sql in /sandbox/sandbox_transl
+            ation.php
+    \-- name_check_objects - section for function name_check_objects not yet defined that it should be load in /sandbox/
+            sandbox_translation.php
+    \-- set_name_rows - section for function set_name_rows is expected to be set and get in /sandbox/sandbox_translation
+            .php
+    \-- may_have_other_with_name - section for function may_have_other_with_name not yet defined that it should be load 
+            in /sandbox/sandbox_translation.php
+    \-- others_with_name - section for function others_with_name not yet defined that it should be load in /sandbox/sand
+            box_translation.php
+    \-- by_table - section for function by_table not yet defined that it should be load in /sandbox/sandbox_translation.
+            php
+    \-- set_db_rows - section for function set_db_rows is expected to be set and get in /sandbox/sandbox_translation.php
+    \-- owner_id_loaded - section for function owner_id_loaded not yet defined that it should be load in /sandbox/sandbo
+            x_translation.php
+    \-- del - section for function del is expected to be del in /sandbox/sandbox_translation.php
+    \-- move - section for function move is expected to be modify in /sandbox/sandbox_translation.php
+    \-- sql_move_add - section for function sql_move_add not yet defined that it should be owner in /sandbox/sandbox_tra
+            nslation.php
+    \-- sql_move_del - section for function sql_move_del not yet defined that it should be owner in /sandbox/sandbox_tra
+            nslation.php
+    \-- translation_object - section for function translation_object not yet defined that it should be object in /sandbo
+            x/sandbox_translation.php
 \-- sandbox_typed
     \-- type_id - section for function type_id not yet defined that it should be set and get in /sandbox/sandbox_typed.p
             hp
@@ -3701,8 +4190,6 @@
     \-- is_geo_value - section for function is_geo_value is expected to be info in /sandbox/sandbox_value.php
     \-- table_extension - section for function table_extension not yet defined that it should be set and get in /sandbox
             /sandbox_value.php
-    \-- grp_key_id - section for function grp_key_id not yet defined that it should be set and get in /sandbox/sandbox_v
-            alue.php
     \-- formula_id - section for function formula_id not yet defined that it should be set and get in /sandbox/sandbox_v
             alue.php
     \-- is_prime - section for function is_prime is expected to be info in /sandbox/sandbox_value.php
@@ -3789,11 +4276,17 @@
     \-- add - section for function add not yet defined that it should be modify in /sandbox/sandbox_value_list.php
     \-- filter_readable_by - section for function filter_readable_by not yet defined that it should be modify in /sandbo
             x/sandbox_value_list.php
+\-- access_log
+    \-- __construct - section for function __construct is expected to be construct and map in /system/access_log.php
+    \-- limit - section for function limit not yet defined that it should be info in /system/access_log.php
+    \-- count_new - section for function count_new not yet defined that it should be count in /system/access_log.php
 \-- ip_range
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /system/ip_r
             ange.php
     \-- key - section for function key not yet defined that it should be set and get in /system/ip_range.php
     \-- includes - section for function includes not yet defined that it should be check in /system/ip_range.php
+    \-- can_save - section for function can_save not yet defined that it should be check in /system/ip_range.php
+    \-- del - section for function del is expected to be del in /system/ip_range.php
     \-- id_field - section for function id_field not yet defined that it should be save in /system/ip_range.php
     \-- diff_msg - section for function diff_msg is expected to be info in /system/ip_range.php
     \-- needs_db_update - section for function needs_db_update is expected to be info in /system/ip_range.php
@@ -3816,6 +4309,8 @@
     \-- change_by_user - section for function change_by_user not yet defined that it should be modify in /system/job.php
     \-- apply_change - section for function apply_change not yet defined that it should be modify in /system/job.php
     \-- exe_val_upd - section for function exe_val_upd not yet defined that it should be modify in /system/job.php
+    \-- has_row_id - section for function has_row_id not yet defined that it should be modify in /system/job.php
+    \-- is_row_missing - section for function is_row_missing is expected to be info in /system/job.php
     \-- exe - section for function exe not yet defined that it should be modify in /system/job.php
     \-- del - section for function del is expected to be del in /system/job.php
     \-- order error - order of section set and get has difference at set_type should be before type_id
@@ -3823,16 +4318,29 @@
     \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_cache_refresh.php
     \-- execute - section for function execute not yet defined that it should be interface in /system/job_cache_refresh.
             php
+\-- job_critical_check
+    \-- __construct - section for function __construct is expected to be construct and map in /system/job_critical_check
+            .php
+    \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_critical_check.php
+    \-- execute - section for function execute not yet defined that it should be interface in /system/job_critical_check
+            .php
+    \-- execute_without_db - section for function execute_without_db not yet defined that it should be interface in /sys
+            tem/job_critical_check.php
+    \-- add_requests - section for function add_requests not yet defined that it should be check in /system/job_critical
+            _check.php
+    \-- inform - section for function inform not yet defined that it should be send in /system/job_critical_check.php
 \-- job_db_cleanup implements job_exe
     \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_db_cleanup.php
     \-- execute - section for function execute not yet defined that it should be interface in /system/job_db_cleanup.php
 \-- job_list
     \-- load_by_type - section for function load_by_type is expected to be load in /system/job_list.php
     \-- load_by_status - section for function load_by_status is expected to be load in /system/job_list.php
+    \-- load_next - section for function load_next is expected to be load in /system/job_list.php
     \-- load_by_user - section for function load_by_user is expected to be load in /system/job_list.php
     \-- load_all - section for function load_all is expected to be load in /system/job_list.php
     \-- load_sql_by_type - section for function load_sql_by_type is expected to be load sql in /system/job_list.php
     \-- load_sql_by_status - section for function load_sql_by_status is expected to be load sql in /system/job_list.php
+    \-- load_sql_next - section for function load_sql_next is expected to be load sql in /system/job_list.php
     \-- load_sql_by_user - section for function load_sql_by_user is expected to be load sql in /system/job_list.php
     \-- load_sql_all - section for function load_sql_all is expected to be load sql in /system/job_list.php
     \-- add - section for function add not yet defined that it should be modify in /system/job_list.php
@@ -3847,6 +4355,10 @@
              in /system/job_status.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
             j
+\-- job_status_report
+    \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_status_report.php
+    \-- execute - section for function execute not yet defined that it should be interface in /system/job_status_report.
+            php
 \-- list_db_read
     \-- api_lst - section for function api_lst not yet defined that it should be set and get in /system/list_db_read.php
     \-- offset - section for function offset not yet defined that it should be set and get in /system/list_db_read.php
@@ -3868,6 +4380,19 @@
     \-- select_by_name - section for function select_by_name not yet defined that it should be db helper in /system/list
             _db_write.php
     \-- diff - section for function diff not yet defined that it should be filter in /system/list_db_write.php
+\-- pod_numbers
+    \-- __construct - section for function __construct is expected to be construct and map in /system/pod_numbers.php
+    \-- add - section for function add not yet defined that it should be set and get in /system/pod_numbers.php
+    \-- add_with_limit - section for function add_with_limit not yet defined that it should be set and get in /system/po
+            d_numbers.php
+    \-- findings - section for function findings not yet defined that it should be set and get in /system/pod_numbers.ph
+            p
+    \-- load - section for function load not yet defined that it should be load in /system/pod_numbers.php
+    \-- load_sql - section for function load_sql is expected to be load sql in /system/pod_numbers.php
+    \-- add_used - section for function add_used not yet defined that it should be load in /system/pod_numbers.php
+    \-- text - section for function text not yet defined that it should be display in /system/pod_numbers.php
+    \-- summary - section for function summary not yet defined that it should be display in /system/pod_numbers.php
+    \-- order error - order of section load has difference at load_sql should be before load
 \-- sys_log
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /system/sys_
             log.php
@@ -3881,6 +4406,7 @@
     \-- load_sql - section for function load_sql is expected to be load sql in /system/sys_log.php
     \-- id_field - section for function id_field not yet defined that it should be load in /system/sys_log.php
     \-- insert - section for function insert not yet defined that it should be save in /system/sys_log.php
+    \-- status_text - section for function status_text not yet defined that it should be save in /system/sys_log.php
     \-- order error - order of section set and get has difference at get_user should be before set_user_id,
             order of section load has difference at load_sql_by_id should be before load_by_id
 \-- sys_log_list
@@ -3900,7 +4426,26 @@
             em_time.php
     \-- insert - section for function insert not yet defined that it should be save in /system/system_time.php
 \-- system_time_list
+    \-- status_step - section for function status_step not yet defined that it should be interface in /system/system_tim
+            e_list.php
+    \-- set_sql - section for function set_sql is expected to be set and get in /system/system_time_list.php
+    \-- sql_step - section for function sql_step not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
+            list.php
+    \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- progress - section for function progress not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- progress_rows - section for function progress_rows not yet defined that it should be interface in /system/system
+            _time_list.php
+    \-- end_rows - section for function end_rows not yet defined that it should be interface in /system/system_time_list
+            .php
+    \-- has_listener - section for function has_listener not yet defined that it should be interface in /system/system_t
+            ime_list.php
     \-- switch - section for function switch not yet defined that it should be interface in /system/system_time_list.php
+    \-- switch_write - section for function switch_write not yet defined that it should be interface in /system/system_t
+            ime_list.php
     \-- current - section for function current not yet defined that it should be interface in /system/system_time_list.p
             hp
     \-- report - section for function report not yet defined that it should be interface in /system/system_time_list.php
@@ -4003,17 +4548,22 @@
             ge.php
     \-- unset_added_depending - section for function unset_added_depending not yet defined that it should be add in /use
             r/user_message.php
+    \-- has_user_for - section for function has_user_for not yet defined that it should be add in /user/user_message.php
+    \-- log_user - section for function log_user is expected to be log in /user/user_message.php
     \-- is_ok - section for function is_ok is expected to be info in /user/user_message.php
     \-- all_info_text - section for function all_info_text not yet defined that it should be get in /user/user_message.p
             hp
     \-- all_message_text - section for function all_message_text not yet defined that it should be get in /user/user_mes
             sage.php
+    \-- error_text - section for function error_text not yet defined that it should be get in /user/user_message.php
     \-- get_message - section for function get_message is expected to be set and get in /user/user_message.php
     \-- get_last_message - section for function get_last_message is expected to be set and get in /user/user_message.php
     \-- get_row_id - section for function get_row_id is expected to be set and get in /user/user_message.php
     \-- has_msg - section for function has_msg not yet defined that it should be get in /user/user_message.php
     \-- has_row - section for function has_row not yet defined that it should be get in /user/user_message.php
     \-- get_all_messages - section for function get_all_messages is expected to be set and get in /user/user_message.php
+    \-- order error - order of section set and get has difference at set_db_row_id should be before set_language_by_code
+            _id,order of section get has difference at get_message should be before error_text
 \-- user_profile
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /user/user_profile.php
@@ -4059,6 +4609,8 @@
             objects in /value/value_base.php
     \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be Select functions in
              /value/value_base.php
+    \-- update_depending - section for function update_depending not yet defined that it should be Select functions in /
+            value/value_base.php
     \-- used - section for function used not yet defined that it should be @param user_message $msg to enrich with probl
             ems and suggested solutions in /value/value_base.php
     \-- not_used - section for function not_used is expected to be sandbox in /value/value_base.php
@@ -4077,12 +4629,20 @@
     \-- add_wrd - section for function add_wrd not yet defined that it should be @param user_message $msg to enrich with
              problems and suggested solutions in /value/value_base.php
     \-- del_wrd - section for function del_wrd is expected to be del in /value/value_base.php
+    \-- is_recalc_needed - section for function is_recalc_needed is expected to be info in /value/value_base.php
+    \-- is_recalc_needed_after_del - section for function is_recalc_needed_after_del is expected to be info in /value/va
+            lue_base.php
+    \-- standard_job_user - section for function standard_job_user not yet defined that it should be @param user_message
+             $msg to enrich with problems and suggested solutions in /value/value_base.php
     \-- save_field_trigger_update - section for function save_field_trigger_update is expected to be save in /value/valu
             e_base.php
     \-- save_set_log_id - section for function save_set_log_id is expected to be save in /value/value_base.php
     \-- add - section for function add not yet defined that it should be @param user_message $msg to enrich with problem
             s and suggested solutions in /value/value_base.php
     \-- save - section for function save is expected to be save in /value/value_base.php
+    \-- is_empty_text - section for function is_empty_text is expected to be info in /value/value_base.php
+    \-- phrases_in_db - section for function phrases_in_db not yet defined that it should be @param user_message $msg to
+             enrich with problems and suggested solutions in /value/value_base.php
     \-- is_pod_setting_denied - section for function is_pod_setting_denied is expected to be info in /value/value_base.p
             hp
     \-- save_as_default - section for function save_as_default is expected to be save in /value/value_base.php
@@ -4105,6 +4665,8 @@
     \-- load_sql_by_phr_single - section for function load_sql_by_phr_single is expected to be load sql in /value/value_
             list.php
     \-- load_names_related - section for function load_names_related is expected to be load in /value/value_list.php
+    \-- load_sources - section for function load_sources is expected to be load in /value/value_list.php
+    \-- api_json_array - section for function api_json_array is expected to be api in /value/value_list.php
     \-- add_value_direct - section for function add_value_direct not yet defined that it should be modify in /value/valu
             e_list.php
     \-- remove - section for function remove not yet defined that it should be modify in /value/value_list.php
@@ -4144,9 +4706,14 @@
             ist.php
     \-- check_all - section for function check_all not yet defined that it should be check / database consistency functi
             ons in /value/value_list.php
+    \-- is_import_recalc_needed - section for function is_import_recalc_needed is expected to be info in /value/value_li
+            st.php
+    \-- recalc_ids - section for function recalc_ids not yet defined that it should be save in /value/value_list.php
     \-- del - section for function del is expected to be del in /value/value_list.php
-    \-- order error - order of section load has difference at load_sql_by_ids should be before load_by_id
+    \-- order error - order of section load has difference at load_sql_by_ids should be before load_by_id,
+            order of section save has difference at del should be before is_import_recalc_needed
 \-- value_text
+    \-- is_empty_text - section for function is_empty_text is expected to be info in /value/value_text.php
     \-- delta - section for function delta is expected to be del in /value/value_text.php
 \-- value_time
     \-- delta - section for function delta is expected to be del in /value/value_time.php
@@ -4188,8 +4755,13 @@
     \-- ids - section for function ids not yet defined that it should be extract in /verb/verb_list.php
     \-- get_verb - section for function get_verb is expected to be set and get in /verb/verb_list.php
     \-- get_verb_by_id - section for function get_verb_by_id is expected to be set and get in /verb/verb_list.php
-    \-- selector_list - section for function selector_list not yet defined that it should be extract in /verb/verb_list.
-            php
+    \-- name_in_language - section for function name_in_language not yet defined that it should be language in /verb/ver
+            b_list.php
+    \-- names_in_language - section for function names_in_language not yet defined that it should be language in /verb/v
+            erb_list.php
+    \-- translator - section for function translator not yet defined that it should be language in /verb/verb_list.php
+    \-- selector_list - section for function selector_list not yet defined that it should be language in /verb/verb_list
+            .php
 \-- term_view_list
     \-- load_by_ids - section for function load_by_ids is expected to be load in /view/term_view_list.php
     \-- load_by_view - section for function load_by_view is expected to be load in /view/term_view_list.php
@@ -4209,8 +4781,10 @@
     \-- load_sql_by_type - section for function load_sql_by_type is expected to be load sql in /view/view_list.php
     \-- load_sql_by_ids - section for function load_sql_by_ids is expected to be load sql in /view/view_list.php
     \-- add_by_id - section for function add_by_id not yet defined that it should be load in /view/view_list.php
+    \-- set_term_links_by_db_name - section for function set_term_links_by_db_name is expected to be set and get in /vie
+            w/view_list.php
     \-- save - section for function save is expected to be save in /view/view_list.php
-    \-- order error - order of section load has difference at load_sql should be before load_sql_names
+    \-- order error - order of section load has difference at load_sql should be before load_sql_by_names
 \-- view_relation_list
     \-- load_by_ids - section for function load_by_ids is expected to be load in /view/view_relation_list.php
     \-- add_by_key - section for function add_by_key not yet defined that it should be modify in /view/view_relation_lis
@@ -4223,9 +4797,13 @@
 \-- view_sys_list
     \-- __construct - section for function __construct is expected to be construct and map in /view/view_sys_list.php
     \-- load_sql_list - section for function load_sql_list is expected to be load sql in /view/view_sys_list.php
+    \-- load_sql_code_ids - section for function load_sql_code_ids is expected to be load sql in /view/view_sys_list.php
     \-- load - section for function load not yet defined that it should be load in /view/view_sys_list.php
     \-- default_id - section for function default_id not yet defined that it should be load in /view/view_sys_list.php
 \-- triple_list
+    \-- translate_triples - section for function translate_triples not yet defined that it should be load in /word/tripl
+            e_list.php
+    \-- add_db_rows - section for function add_db_rows not yet defined that it should be load in /word/triple_list.php
     \-- load_sql_names - section for function load_sql_names is expected to be load sql in /word/triple_list.php
     \-- load_sql_by_names - section for function load_sql_by_names is expected to be load sql in /word/triple_list.php
     \-- load_sql_by_ids - section for function load_sql_by_ids is expected to be load sql in /word/triple_list.php
@@ -4255,11 +4833,15 @@
     \-- rename_link_conflicts - section for function rename_link_conflicts not yet defined that it should be parts in /w
             ord/triple_list.php
     \-- fill_by_name - section for function fill_by_name not yet defined that it should be save in /word/triple_list.php
+    \-- set_links_by_db_name - section for function set_links_by_db_name is expected to be set and get in /word/triple_l
+            ist.php
     \-- fill_missing_verbs - section for function fill_missing_verbs not yet defined that it should be save in /word/tri
             ple_list.php
     \-- get_ready - section for function get_ready is expected to be save helper in /word/triple_list.php
     \-- order error - order of section load has difference at load_by_ids should be before load_names
 \-- word_list
+    \-- translate_words - section for function translate_words not yet defined that it should be load in /word/word_list
+            .php
     \-- load_user_changes_sql - section for function load_user_changes_sql is expected to be load in /word/word_list.php
     \-- load - section for function load not yet defined that it should be load sql in /word/word_list.php
     \-- load_linked_words - section for function load_linked_words is expected to be load in /word/word_list.php
@@ -4339,26 +4921,28 @@
         \-- application - open the database connection and load the base cache
     \-- load_dummy
         \-- component_link_type_list - adding the view component position types used for unit tests to the dummy list
-        \-- component_type_list - adding the view component types used for unit tests to the dummy list
+        \-- component_type_list - fill the list for the unit tests from db_code_links/component_types.csv like every typ
+                e list with a csv,
         \-- position_type_list - adding the view component position types used for unit tests to the dummy list
-        \-- view_style_list - adding the view component types used for unit tests to the dummy list
+        \-- view_style_list - fill the list for the unit tests with the styles of the csv file that also fills the datab
+                ase
         \-- element_type_list - adding the view component types used for unit tests to the dummy list
         \-- formula_link_type_list - adding the formula link types used for unit tests to the dummy list
         \-- formula_type_list - adding the formula types used for unit tests to the dummy list
-        \-- db_cache_status_list - adding the db_cache type used for unit tests to a dummy list
-        \-- db_cache_type_list - adding the db_cache type used for unit tests to a dummy list
+        \-- db_cache_status_list - fill the list of the db_cache statuum for the unit tests
+        \-- db_cache_type_list - fill the list of the db_cache types for the unit tests
         \-- language_form_list - create dummy type list for the unit tests without database connection
         \-- language_list - create dummy type list for the unit tests without database connection
-        \-- change_action_list - adding the system log statuum used for unit tests to the dummy list
+        \-- change_action_list - fill the list of the change actions for the unit tests
         \-- change_field_list - adding the system log statuum used for unit tests to the dummy list
         \-- change_table_list - adding the system log statuum used for unit tests to the dummy list
         \-- protection_type_list - create dummy type list for the unit tests without database connection
         \-- share_type_list - create dummy type list for the unit tests without database connection
-        \-- job_status_list - adding the job type used for unit tests to a dummy list
-        \-- job_type_list - adding the job type used for unit tests to a dummy list
+        \-- job_status_list - fill the list of the job statuum for the unit tests
+        \-- job_type_list - fill the list of the job types for the unit tests
         \-- sys_log_function_list - adding the system log functions used for unit tests to the dummy list
-        \-- sys_log_level_list - adding the system log statuum used for unit tests to the dummy list
-        \-- sys_log_status_list - adding the system log statuum used for unit tests to the dummy list
+        \-- sys_log_level_list - fill the list for the unit tests from db_code_links/sys_log_levels.csv,
+        \-- sys_log_status_list - fill the list for the unit tests from db_code_links/sys_log_statuum.csv,
         \-- system_time_type_list - fill the list from the code link csv for the unit tests without database
         \-- user_profile_list - create a dummy type list for the unit tests without database connection
         \-- user_status_list - create a dummy type list for the unit tests without database connection
@@ -4399,6 +4983,9 @@
         \-- sql_where_list - add a field to the list
     \-- add_field
         \-- sql_field_list - add a field based on the separate name, value and type
+    \-- insert_field
+        \-- sql_field_list - insert a field at the given position e.g. because mysql needs the values in the order of th
+                e sql text
     \-- add_value
         \-- sql_field_list - add a value without name e.g. for the sql function Now()
     \-- add_par_field
@@ -4436,17 +5023,18 @@
         \-- sql_type_list - @param array $lst with the initial sql create parameter
         \-- sql_where - 
         \-- export_type_list - @param array $lst with the initial sql create parameter
+        \-- formula_cache - @param user $usr the user of the job, for whom the formulas and the numbers are read
         \-- group_link - 
         \-- import - 
         \-- import_file - 
-        \-- user_message - assumes that normally everything is fine
+        \-- import_wikidata - @param string $fixture_path empty for the pod, which reads wikidata by http,
+                 or the folder of the wikidata
+        \-- import_wikidata_preview - @param user $usr the user who sees the preview and who would write the import
         \-- view_sys_list - 
     \-- reset
         \-- sql_message - clear the accumulated messages so the object can be reused for the next change request
-        \-- user_message - clear the accumulated messages so the object can be reused for the next change request
     \-- clone_reset
         \-- sql_message - create user message list without errors but with the original user
-        \-- user_message - create user message list without errors but with the original user
     \-- has_par
         \-- sql_par - @return bool true if the query has at least one parameter set
     \-- merge
@@ -4471,19 +5059,55 @@
         \-- element_group - create an array for the api json message
     \-- export_by_phrase_list
         \-- xml - create a xml for export based on a given phrase list
+    \-- formulas_using
+        \-- formula_cache - @param phrase_list $phr_lst the phrases of a changed value or result (result_list::load_depe
+                nding)
+    \-- results_of_formula
+        \-- formula_cache - @param formula $frm a formula that reads a changed phrase (formulas_using)
+    \-- formula
+        \-- formula_cache - @param int $id the id of the formula of a result of the chain
+    \-- calc_data
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::calc_num)
+    \-- result_phrases
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::build_result_
+                list)
+    \-- added_phrases
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (result::calc_row)
+    \-- followers
+        \-- formula_cache - @param phrase_list $phr_lst the phrases of a row e.g. LISP, cumulative deviation,
+                 first child portfolio and CHF
+    \-- phrase_by_name
+        \-- formula_cache - @param string $name the name of a phrase of an operand that reads the row before (element_gr
+                oup::prior_phrases)
+    \-- value_of_group
+        \-- formula_cache - @param group $grp the phrases of the exact selection of an operand (element_group::add_figur
+                e)
+    \-- result_of_group
+        \-- formula_cache - the result of exactly the group, always read again,
+                 because the job changes the numbers of the results; only a
+    \-- operand_numbers
+        \-- formula_cache - the candidates of an operand without a number of the exact phrases (element_group::best_figu
+                re)
+    \-- set_calculated
+        \-- formula_cache - @param result $res a result of the chain after its calculation (value_base::update_depending
+                )
+    \-- is_calculated
+        \-- formula_cache - @param value|result $num a candidate of an operand (operand_numbers)
     \-- table_ext_list
         \-- group_id_list - list of the table extension / types where the value or result rows might be found
     \-- row_mapper
         \-- group_link - map the database fields to one db row to this phrase group triple link object
     \-- int2alpha_num
         \-- id - @param int $id a phrase id
-    \-- 14
+    \-- 15
         \-- import_convert_xbrl - build the complete zukunft.com style data array from the extracted facts.
     \-- convert
         \-- convert_wikipedia_table - convert a wikipedia table to a zukunft.com json string
         \-- import_convert_xbrl - end-to-end conversion: read the zip, extract the sales, build the data,
     \-- convert_wiki_json
         \-- convert_wikipedia_table - convert a wikitable2json to a zukunft.com json
+    \-- __destruct
+        \-- import - stop the note timer, so that a finished import never shows its skipped step note
     \-- convert_folder
         \-- import_convert_xbrl - convert an unpacked XBRL fileset folder into the zukunft.com import JSON.
     \-- convert_to_file
@@ -4494,16 +5118,55 @@
         \-- import_convert_xbrl - convert XBRL facts into the zukunft.com import JSON
     \-- convert_facts_to_file
         \-- import_convert_xbrl - convert an XBRL facts file into an import JSON file saved in the same folder
+    \-- data_file
+        \-- import_v002_files - the name is url encoded,
+                 so that two users never share a file e.g. "Jörg" and "Jürg"; only the case is ignored,
+    \-- users_files
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end e.g. paths::
+                UPGRADE_IMPORT_V002
+    \-- data_files
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
+    \-- files_not_imported
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
+    \-- user_hashes
+        \-- import_v002_files - @param string $csv the text of the csv with the new password hashes,
+                 '' if the admin has given none
+    \-- user_hash_problem
+        \-- import_v002_files - @param string $usr_name the name of a row of the csv
+    \-- save_user_hash
+        \-- import_v002_files - set the new password of one row of the csv
+    \-- for_page
+        \-- import_wikidata - read wikidata for a page that the user waits for e.g. the groups of the add word suggestio
+                ns: each
+    \-- timeout
+        \-- import_wikidata - @return int the seconds that each request waits for the answer of wikidata
+    \-- is_retried
+        \-- import_wikidata - @return bool true if a failed request is repeated after a pause (see retry_pause)
     \-- get_entity_json
         \-- import_wikidata - retrieve the entity data json from wikidata for the given wikidata id e.g. "Q167" for Pi
     \-- get_property_json
         \-- import_wikidata - retrieve the property data json from wikidata for the given property id e.g. "P2284" for p
                 rice
+    \-- missing_host
+        \-- import_wikidata - @return string the host of the last request of this object that has got no answer e.g.
+    \-- live_or_saved_json
+        \-- import_wikidata - the live answer of wikidata, which is also saved in the fallback folder if one is set,
     \-- store_json
         \-- import_wikidata - retrieve and store the json received from wikidata for the given entity or property id as 
                 a test resource file
     \-- store_text
         \-- import_wikidata - store the given json for the given wikidata id as a formatted test resource file
+    \-- duplicate_keys
+        \-- json_key_scan - the keys that are used a second time in the same object of a json text
+    \-- has_unique_keys
+        \-- json_key_scan - report each key that is used twice in one object of a json text,
+                 so that the text is not imported
+    \-- major_languages
+        \-- language_list - the major languages for the footer of the static start page: the languages of the language m
+                enu
+    \-- has_table_ids
+        \-- change_field_list - @return bool true if each change field names its table,
+                 which the table of a change log row is taken from
     \-- echo_timestamped
         \--  - write the given text to the standard io with the runtime timestamp in front of every physical line
     \-- php_error_label
@@ -4518,10 +5181,38 @@
         \--  - for internal functions debugging
     \-- log_info
         \--  - log an info message to the text log and the log table depending on the log settings
+    \-- log_finding
+        \--  - a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
     \-- log_warning
-        \--  - log an info message to the text log and the log table depending on the log settings
+        \--  - a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
     \-- log_err
-        \--  - log an info message to the text log and the log table depending on the log settings
+        \--  - a finding that only the user can act on e.g. a slow page, which is below the log level and so not written
+    \-- log_err_on_msg
+        \--  - log an internal error that the caller reports on its message,
+                 or keep it in the message if a test expects it
+    \-- log_warning_on_msg
+        \--  - log a warning that the caller reports on its message, or keep it in the message if a test expects it
+    \-- log_keep_error
+        \--  - count an internal or fatal error and keep it for the summary of a test run and for the api answer,
+                 because the
+    \-- log_echo_errors
+        \--  - @return bool true if an internal error is written at the moment it happens: not in prod (system_object::e
+                cho_errors_default)
+    \-- internal_error_line
+        \--  - @param string $function_name the function that has most likely caused the error
+    \-- log_in_api_answer
+        \--  - @return bool true in an api request,
+                 where an echo of an error would stand in front of the json of the answer,
+    \-- log_err_reported
+        \--  - log an internal error that the caller reports on its message itself,
+                 so that the api answer does not send it again
+    \-- log_fatal_reported
+        \--  - log a fatal error that the caller reports on its message itself,
+                 so that the api answer does not send it again
+    \-- log_link_count
+        \--  - @return int the number of the kept log links, to find the link that the next log call adds
+    \-- log_take_reported
+        \--  - TODO Prio 1 review / rename and add samples
     \-- log_err_msg
         \--  - log an error message and inform the user about the error
     \-- log_err_msg_ui
@@ -4542,12 +5233,72 @@
         \--  - try to write the error message to any possible out device if database connection is lost
     \-- critical_error_html
         \--  - build the html shown to the user for a critical internal error with the (possibly request
+    \-- admin_informed_text
+        \--  - @return string the line below a critical error that tells the user that the admin is informed,
+    \-- sys_log_level_written
+        \--  - true if a message of the given level is written to the system log,
+                 which is from a warning on (text_log::LOG_LEVEL),
     \-- sys_log_insert_allowed
         \--  - cross-request throttle for the sys_log inserts: allow at most text_log::INSERT_LIMIT inserts
+    \-- sys_log_throttle_reset
+        \--  - start a new time window of the sys_log throttle, because a new sys_log table holds no entry,
+                 so the inserts counted
+    \-- sys_log_suppressed
+        \--  - @param int $since the unix time from which a time window is relevant
+    \-- is_safe_cache_file
+        \--  - the cache belongs to the web user, but a php script of the install may write it as root,
+                 who would follow a link
+    \-- cache_state
+        \--  - @param string $path the path of a json state file in the cache folder e.g. files::CRITICAL_MAILS
+    \-- save_cache_state
+        \--  - @param string $path the path of a json state file in the cache folder e.g. files::CRITICAL_MAILS
+    \-- log_text_note
+        \--  - add a line for the admin to the text error log,
+                 for a problem that cannot go to the sys_log e.g. of its throttle;
+    \-- log_text_note_per_window
+        \--  - add a note to the text error log once per time window of the sys_log throttle,
+                 for a problem that has no state of
+    \-- log_text_last_note_time
+        \--  - the time of the last line of the text error log if it is the given note,
+                 read from the end of the file only,
+    \-- log_setup_note
+        \--  - keep a log entry of the database setup in the text error log,
+                 because the sys_log can take it only after the
     \-- log_msg
-        \--  - write a log message to the database and return the message that should be shown to the user
+        \--  - write a log message to the database and return the message that should be shown to the user,
+    \-- log_msg_repeated
+        \--  - remember the message of a user, so that log_msg tries to write it only once per request
+    \-- log_msg_key
+        \--  - the key of a message of a user in the list of the messages written in this request
+    \-- log_caller_trace
+        \--  - the trace without the calls within the log functions,
+                 so that its first frame is the code that has written
+    \-- is_a_names
+        \-- ref_link_conceptnet - @param string $name the name of the new word e.g. "Hamburg"
+    \-- concept_key
+        \-- ref_link_conceptnet - @param string $name the name of a word e.g. "New York"
+    \-- names_of_answer
+        \-- ref_link_conceptnet - public only so that the unit tests can check it with a given answer (see ref_tests)
     \-- read
         \-- ref_link_wikidata - 
+    \-- refresh_from_url
+        \-- ref_link_wikipedia - take over the description and the wikidata id from the wikipedia page of the phrase if 
+                the
+    \-- suggest_from_url
+        \-- ref_link_wikipedia - fill a word that does not exist yet with the suggestions of one source for its add view
+                 if the url
+    \-- description
+        \-- ref_link_wikipedia - @param array $summary the summary json of a wikipedia page
+    \-- without_pronunciation
+        \-- ref_link_wikipedia - @param string $txt a lead text of wikipedia e.g. "Zürich (German: [ˈtsyːrɪç]) is t
+                he largest city"
+    \-- wikidata_id
+        \-- ref_link_wikipedia - @param array $summary the summary json of a wikipedia page
+    \-- page_time
+        \-- ref_link_wikipedia - @param array $summary the summary json of a wikipedia page
+    \-- summary
+        \-- ref_link_wikipedia - read the summary of a wikipedia page; public,
+                 so that a write test can compare what the live
 \-- load
     \-- load_by_view
         \-- component_link_list - interface function to load all component links of the given view
@@ -4561,6 +5312,7 @@
         \-- component_link_list - load the components of this list
     \-- 3
         \-- figure_list - create an SQL statement to retrieve a list of phrase objects by the id from the database
+        \-- view_sys_list - set the SQL query parameters to load only the id and the code id of the system views,
     \-- 4
         \-- db_cache - create an SQL statement to retrieve a batch db_cache by id from the database
         \-- sandbox_value_list - set the SQL query parameters to load a list of values or results
@@ -4571,8 +5323,6 @@
         \-- db_object_no_id - parent function to create the common part of an SQL statement for group,
                  value and result tables
         \-- change - load the last change of given user
-        \-- view_sys_list - set the SQL query parameters to load a list of views from the database that have a used code
-                 id
     \-- load_sql
         \-- element - create the common part of an SQL statement to get the formula element from the database
         \-- figure_list - set the SQL query parameters to load a list of figure objects
@@ -4592,6 +5342,7 @@
                 e log
         \-- change_value_time - create the common part of an SQL statement to retrieve the parameters of the value chang
                 e log
+        \-- sandbox_translation - create the sql statement to load the translations of the object of all users,
     \-- load_obj_by_id
         \-- element - get the related object (term?) from the database
     \-- load_sql_by_id
@@ -4599,11 +5350,15 @@
         \-- db_object_multi - create an SQL statement to retrieve a user sandbox object by id from the database
     \-- load_by_frm
         \-- element_list - add the element object
+    \-- load_by_frm_all_users
+        \-- element_list - load the elements of the formula of every user e.g. to delete them together with the formula
     \-- load_by_frm_and_type_id
-        \-- element_list - add the element object
+        \-- element_list - load the elements of the formula of every user e.g. to delete them together with the formula
     \-- load_sql_by_frm_id
         \-- element_list - set the SQL query parameters to load a list of formula elements by the formula id
         \-- formula_link_list - set the SQL query parameters to load a list of formula links by the formula id
+    \-- load_sql_by_frm_all_users
+        \-- element_list - set the SQL query parameters to load the formula elements of every user by the formula id
     \-- load_sql_by_frm_and_type_id
         \-- element_list - set the SQL query parameters to load a list of formula elements by the formula id and filter 
                 by the element type
@@ -4653,6 +5408,13 @@
         \-- db_object - create an SQL statement to retrieve a user sandbox object by id from the database
         \-- db_object_key - create an SQL statement to retrieve a user sandbox object by id from the database
         \-- db_object_no_id - create an SQL statement to retrieve a user sandbox object by id from the database
+    \-- 7
+        \-- type_lists - fill all type lists from the api json of the cached types message
+    \-- load
+        \-- startup_config - @param user_message $msg to report a view or a phrase of a pinned view that a visitor canno
+                t open
+        \-- type_lists - load the type objects once from the database because they are expected to change very rarely
+        \-- view_sys_list - overwrite the general user sys list load function to keep the link to the table sys capsuled
     \-- load_type_lists
         \-- system_object - load the base data (types, system views) from the database
     \-- load_type_lists_cached
@@ -4663,17 +5425,6 @@
         \-- system_object - load all system users that have a code id
     \-- load_from_csv_resource
         \-- type_list - TODO Prio 1 check if the overwrites can be removed
-    \-- load_cached
-        \-- type_lists - load the type lists from the cached types json with one database read
-    \-- from_cache
-        \-- type_lists - @return bool true if the type lists have been filled from the cached types json
-    \-- reload_if_cache_denied
-        \-- type_lists - reload the type lists from the database if the pod switch denies the types cache
-    \-- fill_from_api_json
-        \-- type_lists - fill all type lists from the api json of the cached types message
-    \-- load
-        \-- type_lists - load the type objects once from the database because they are expected to change very rarely
-        \-- view_sys_list - overwrite the general user sys list load function to keep the link to the table sys capsuled
     \-- load_cache
         \-- type_lists - load the cache types objects upfront
     \-- load_log_if_empty
@@ -4684,19 +5435,27 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- load_main_data
+        \-- known_phrases - read the main data from the cache file, because reading the json files takes much longer,
+                 or else from the json
+    \-- json_files
+        \-- known_phrases - @param string $path the folder of the json files e.g. files::MESSAGE_PATH
+    \-- add_files
+        \-- known_phrases - add the words and triples of the json files; a file that cannot be read is reported to the a
+                dmin, because the
+    \-- add_json_text
+        \-- known_phrases - @param string $text the text of an import json e.g. of math.json
+    \-- add_json
+        \-- known_phrases - add the words and triples of an import json; a triple of the same key as a word wins,
+                 because it says more
     \-- load_sql_by_user
         \-- change - create an SQL statement to retrieve a change long entry by the changing user
+    \-- load_by_field_row_and_language
+        \-- change - load the last change of a field of a row in a language e.g. the removal of a German name
+    \-- load_sql_by_field_row_and_language
+        \-- change - create an SQL statement to retrieve the last change of a field of a row in a language
     \-- load_by_user_sql
         \-- change - create the SQL statement to retrieve the parameters of the change log by name
-    \-- 2
-        \-- user_log - create the sql statement to select the open session of a user, the latest first
-    \-- load_sql_old
-        \-- change - create the SQL statement to retrieve the parameters of the change log by name
-        \-- user_log - create the sql statement to select the oldest sessions that have ended before the given time
-    \-- load_by_name_and_table_id
-        \-- change_field - load the change log table field from the database selected by the table id and the field name
-    \-- load_sql_by_name_and_table_id
-        \-- change_field - create an SQL statement to retrieve a type object by code id from the database
     \-- load_by_field_row
         \-- change_log - load the last change of given user
     \-- load_sql_by_field_row
@@ -4705,7 +5464,7 @@
         \-- change_log_link_list - load the link changes related to one object e.g. all links added to or removed from a
                  word
     \-- load_sql_by_obj
-        \-- change_log_link_list - create the SQL statement to load the link changes related to one object from the chan
+        \-- change_log_link_list - create the sql statement to load the link changes related to one object from the chan
                 ge_links table
     \-- add
         \-- change_log_link_list - add one link change to the list
@@ -4713,9 +5472,9 @@
         \-- change_log_list - load the changes of one user including the value changes,
                  which are logged in one table per
     \-- load_obj_last
-        \-- change_log_list - load the latest changes of one object
+        \-- change_log_list - load the latest changes of one object in the language of the request,
     \-- load_obj_field_last
-        \-- change_log_list - load the latest changes of one object
+        \-- change_log_list - load the latest changes of one field of one object in the language of the request
     \-- load_by_obj_fld
         \-- change_log_list - load a list of sandbox object changes
     \-- load_by_fld_of_wrd
@@ -4734,6 +5493,9 @@
         \-- change_log_list - load a list of the view changes of a view
     \-- load_by_fld_of_cmp
         \-- change_log_list - load a list of the view changes of a view component
+    \-- translate_verbs
+        \-- term_list - set the names of the verbs of this list in the language of the request from the translation file
+                , because a
     \-- load_names
         \-- term_list - load a list of term names
     \-- load_like
@@ -4742,6 +5504,9 @@
         \-- term_list - add the terms based on the given list of term id to this list
     \-- load_by_phr_id
         \-- ref_list - load all references of one phrase (e.g. the wikidata and wikipedia link of a word)
+    \-- load_by_type_and_keys
+        \-- ref_list - load the references of one type with one of the given external keys,
+                 e.g. the wikidata references of the
     \-- load_names_related
         \-- sandbox_list - load whatever the name() of the loaded objects needs beyond the object row itself, so that
     \-- load_sql_names
@@ -4751,6 +5516,28 @@
                 y parameters
     \-- load_user_changes
         \-- sandbox_list - load the changes that the given user has done compared to the standard
+    \-- load_rows
+        \-- sandbox_translation - the translations of all users of the object as they are in the database
+    \-- load_for_save
+        \-- sandbox_translation - read the translations that are in the database for many objects with one query per tab
+                le before the objects
+    \-- load_sql_by_names
+        \-- sandbox_translation - create the sql statement to load the objects that have one of the names for any user a
+                nd in any language
+    \-- name_check_objects
+        \-- sandbox_translation - public only so that a unit test can check the classes without database
+    \-- set_name_rows
+        \-- sandbox_translation - public only so that a unit test can check the names without database
+    \-- may_have_other_with_name
+        \-- sandbox_translation - public only so that a unit test can check the names without database
+    \-- others_with_name
+        \-- sandbox_translation - public only so that a unit test can check the names without database
+    \-- by_table
+        \-- sandbox_translation - @param sandbox[]|sandbox_multi[] $sbx_lst the objects to save
+    \-- set_db_rows
+        \-- sandbox_translation - @param sandbox[]|sandbox_multi[] $tbl_lst the objects of one table by their id
+    \-- owner_id_loaded
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object whose owner is needed
     \-- api_json_array
         \-- sandbox_value_list - the api message of the list with the phrases of all entries loaded upfront with one que
                 ry,
@@ -4758,6 +5545,12 @@
         \-- ip_range - load an ip range from the database selected by id
     \-- load_by_ip_addresses
         \-- ip_range - load an ip range from the database selected by the start and end ip address
+    \-- load_open
+        \-- user_log - load the session of the user whose last request has ended after the given time
+    \-- load_sql_open
+        \-- user_log - create the sql statement to select the open session of a user, the latest first
+    \-- load_sql_old
+        \-- user_log - create the sql statement to select the oldest sessions that have ended before the given time
     \-- load_dummy
         \-- view_sys_list - adding the system views used for unit tests to the dummy list
     \-- default_id
@@ -4791,10 +5584,15 @@
         \-- term_list - create an SQL statement to retrieve a list of terms from the database
     \-- load_sql_by_phr_id
         \-- ref_list - set the SQL query parameters to load the references of one phrase
+    \-- load_sql_by_type_and_keys
+        \-- ref_list - set the SQL query parameters to load the references of one type with one of the given external ke
+                ys
     \-- load_sql_by_names
-        \-- ref_list - set the SQL query parameters to load the references of one phrase
+        \-- ref_list - set the SQL query parameters to load the references of one type with one of the given external ke
+                ys
     \-- load_sql_by_source
-        \-- ref_list - set the SQL query parameters to load the references of one phrase
+        \-- ref_list - set the SQL query parameters to load the references of one type with one of the given external ke
+                ys
     \-- load_dummy
         \-- ref_list - adding the refs used for unit tests to the dummy list
     \-- load_sql_by_ip_addresses
@@ -4804,7 +5602,6 @@
         \-- ip_range - import an ip range from an imported json object
     \-- export_json
         \-- component_link_list - create an array with the export json fields
-        \-- ref_type - create an array with the export json fields
         \-- sandbox_list - create an array with one export json array for each list item
         \-- ip_range - create an array with the export json fields
         \-- value_geo - create an array with the export json fields
@@ -4822,6 +5619,11 @@
         \-- type_list - return a user-specific type name based on the database row id
     \-- code_id
         \-- type_list - return a user-specific type name based on the database row id
+    \-- import
+        \-- sandbox_translation - set the translations of the object from the json of an import
+    \-- export_list
+        \-- sandbox_translation - the translations of the export: from the database per language the row that the user s
+                ees, because the
 \-- modify
     \-- add_by_key
         \-- component_link_list - add a view component link to the list without saving it to the database
@@ -4834,6 +5636,7 @@
         \-- element_list - add one formula element to the list and keep the order (contrary to the parent function)
         \-- export_type_list - add a type to the list
         \-- figure_list - add one figure to the figure list, but only if it is not yet part of the figure list
+        \-- translation_list - add or replace the translation of its language
         \-- change_log_list - add one change log entry to the change list
         \-- sandbox_link_list - add a link based on parts to this list without saving it to the database
         \-- sandbox_value_list - add one value to the value list, but only if it is not yet part of the list
@@ -4867,6 +5670,10 @@
     \-- del_by_types
         \-- db_cache - remove the cache entries of the given types of all users,
                  because e.g. a default changed by an admin is
+    \-- del_all
+        \-- db_cache - remove every cache entry of all types and users e.g. when an admin clears the cache on the
+    \-- del_sql_all
+        \-- db_cache - create the sql statement to delete every cache entry of all types and users
     \-- del_sql_by_type_ids
         \-- db_cache - create the sql statement to delete the cache entries of the given types of all users
     \-- del_sql_by_user
@@ -4933,6 +5740,9 @@
         \-- component_link_list - @return array with all component ids
     \-- names
         \-- component_link_list - @return array with all component names linked usually to one view
+    \-- has_terms_of
+        \-- element_list - @param element_list $lst the elements to compare with e.g. of another user for the same formu
+                la
     \-- ids
         \-- element_list - get the first ids from the list e.g. to show it to humans
     \-- is_valid
@@ -4973,12 +5783,29 @@
         \-- sandbox_value_list - reports the difference to the given value list as a human-readable messages
     \-- has
         \-- type_list - return a user-specific type name based on the database row id
+    \-- 2
+        \-- translation_list - @param int $lan_id the database id of the language
+    \-- is_empty
+        \-- translation - @return bool true if no text is set, which removes the translation of the user
+        \-- translation_list - @return bool true if the list has no translation
+    \-- is_same
+        \-- translation - @param translation|null $trl the translation to compare with e.g. the standard translation of 
+                the owner
+    \-- is_covered_by
+        \-- translation - @param translation|null $std the standard translation,
+                 whose text is shown for a field that this one does not set
     \-- use_type_id
         \-- change - create an array for the api json message
     \-- first_msg
         \-- change_log_list - @return string with the first change description of this list
+    \-- is_translatable
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is checked
     \-- id_lst
         \-- sandbox_value_list - @return array with the sorted value ids
+    \-- is_readable
+        \-- access_log - @return bool true if the user of this process has the right to read the log
+    \-- limit
+        \-- access_log - the limit for high traffic or the lower limit for unusual traffic
     \-- term_lst_of_names
         \-- verb_list - convert this verb list object into a term list object
 \-- save
@@ -4988,12 +5815,17 @@
         \-- component_link_list - simple but slow function to add of update all list items in the database
         \-- ref_list - store all references from this list in the database using grouped calls of predefined sql functio
                 ns
+        \-- sandbox_translation - save the translations of the object e.g. of the import: the owner writes the standard 
+                translation,
         \-- ip_range - update an ip range in the database or update the existing
         \-- ip_range_list - store all ip ranges from this list in the database using grouped calls of predefined sql fun
                 ctions
         \-- verb_list - simple loop to save all verbs of the list
     \-- save_html
         \-- db_cache_page - add or replace the cached html page for the given url
+    \-- page_user
+        \-- db_cache_page - a page without login is public only if no visitor can have own changes,
+                 because the cache user of the database
     \-- save_json
         \-- db_cache_page - remember the json of an api get request for the next request with the same key
     \-- del_by_user
@@ -5004,10 +5836,16 @@
         \-- db_cache_page - remove the cached html pages of all users or of one user, but not the cached api answers,
     \-- del_api
         \-- db_cache_page - remove the cached answers of one api e.g. of the result list, of all users or of one user
+    \-- del_data_answers
+        \-- db_cache_page - remove the cached html pages and the cached answers of the data apis of all users,
     \-- add
         \-- change_log - log a user change of a word, value or formula
     \-- filter_readable_by
         \-- ref_list - drop the references the requesting user may not read, so a reference list returned by the api
+    \-- del
+        \-- sandbox_translation - remove all translations of the user before the object itself is deleted,
+                 which would leave them without object
+        \-- ip_range - delete the ip range and log who has deleted it, but only by an admin or the system (can_delete)
     \-- id_field
         \-- ip_range - helper because the db id field differs from the class name
     \-- insert
@@ -5025,7 +5863,6 @@
         \-- db_cache_page - get a list of database field names, values and types that have been updated
         \-- db_cache_status - 
         \-- change_action - 
-        \-- change_field - fill the change field object vars based on an array of fields from the database
         \-- change_table - 
         \-- ip_range - get a list of database field names, values and types that have been updated
         \-- sys_log_function - 
@@ -5036,12 +5873,25 @@
 \-- upgrade
     \-- db_check
         \-- db_check - read the version number from the database and compare it with the backend version
+    \-- env_lines_setup_off
+        \-- db_check - public, because it decides which line of the environment file is changed, so it is unit tested
+    \-- setup_allowed
+        \-- db_check - public, because it decides if an empty database is filled, so it is unit tested
+    \-- reset_allowed
+        \-- db_check - public, because it decides if all data may be deleted, so it is unit tested
+    \-- check_reset
+        \-- db_check - the check before each reset of a database,
+                 to be called before the first table is dropped or truncated
     \-- db_upgrade_0_0_3
         \-- db_check - upgrade the database from any version prior of 0.0.3
     \-- db_move_time_phrase_to_group
         \-- db_check - upgrade the database from any version prior of 0.0.3
     \-- db_upgrade_0_0_4
         \-- db_check - upgrade the database from any version prior of 0.0.4
+    \-- consistency_check
+        \-- db_check - add or correct the rows of the code links and set the missing owners
+    \-- upgrade_allowed
+        \-- db_check - public, because it protects the tables, so it is unit tested
 \-- construct and map
     \-- __construct
         \-- sql_creator - set the default sql_creator configuration
@@ -5054,6 +5904,7 @@
         \-- system_object - always set the user because someone must always have requested to create the list
         \-- type_list - @param bool $usr_can_add true if some types might not yet have a code id
         \-- type_lists - 
+        \-- translation - @param int $lan_id the database id of the language of the texts
         \-- change_log - always set the user because a change log list is always user-specific
         \-- text_log - 
         \-- phrase_types - @param bool $usr_can_add true by default to allow searching by name for new added phrase type
@@ -5074,8 +5925,6 @@
         \-- combine_named - set the object vars of a phrase or term to the neutral initial value
         \-- db_cache - clear all cache object values e.g. to detect the changed fields
         \-- db_cache_page - clear all cache page object values e.g. to detect the changed fields
-        \-- change_field - set the vars of this change field object to the default values
-        \-- ref_type - set the vars of this reference type object to the default values
         \-- source_type - set the vars of this source type object to the default values
         \-- sandbox_predicated_link - reset the type of the link object
         \-- ip_range - 
@@ -5101,6 +5950,8 @@
         \-- db_object_key - dummy map function to be overwritten by the child object
         \-- db_object_no_id - dummy map function to be overwritten by the child object
         \-- change - map the database fields to one change log entry to this log object
+        \-- change_log - the user of a change row is its author, which the child mapper sets,
+                 never the viewer that the parent checks
         \-- change_value - map the database fields to one change log entry to this log object
         \-- ip_range - map the database fields to this ip range object
         \-- system_time - map one row of the system times table to this execution time row
@@ -5108,18 +5959,20 @@
         \-- user_log_sum - map one row of the summed sessions of a user
     \-- row_mapper_multi
         \-- db_object_multi - map the database fields to the object fields
-    \-- row_mapper_typ_obj
-        \-- change_field - fill the change field object vars based on an array of fields from the database
-        \-- ref_type - fill the reference type object vars based on an array of fields from the database
-        \-- source_type - fill the source type object vars based on an array of fields from the database or the code lin
-                k csv
+    \-- import_mapper
+        \-- translation - set the texts of this translation from one entry of the json "translations" object
+        \-- translation_list - set the translations from the json "translations" object of an import,
+                 which is keyed by the language code
+        \-- ip_range - set the vars of this ip range object based on the given json without writing to the database
+    \-- clear_text
+        \-- translation - remove the text of one field, so that the text in the default language is shown again;
     \-- load_dummy
         \-- phrase_types - fill the list for the unit tests from db_code_links/phrase_types.csv,
     \-- default_id
         \-- phrase_types - @return int the database id of the default word type
-    \-- import_mapper
-        \-- ref_type - function to import the core reference type values from a json string
-        \-- ip_range - set the vars of this ip range object based on the given json without writing to the database
+    \-- row_mapper_typ_obj
+        \-- source_type - fill the source type object vars based on an array of fields from the database or the code lin
+                k csv
 \-- set and get
     \-- set_db_type
         \-- sql_creator - set the database type and reset the object
@@ -5146,28 +5999,20 @@
         \-- sql_creator - get the preloaded table id for change log entries
     \-- set_ok
         \-- sql_message - set the status to OK; the setters of a worse status only make the status worse (see Message)
-        \-- user_message - set the status to OK; the setters of a worse status only make the status worse (see Message)
     \-- set_db_row_id
         \-- sql_message - set the main database row to which this user message is related
-        \-- user_message - set the main database row to which this user message is related
     \-- set_url
         \-- sql_message - @param string $url the url used to trace to progress
-        \-- user_message - @param string $url the url used to trace to progress
     \-- url
         \-- sql_message - @param string $url the url used to trace to progress
-        \-- user_message - @param string $url the url used to trace to progress
     \-- set_checksum
         \-- sql_message - set a simple checksum e.g. for a fast import validation
-        \-- user_message - set a simple checksum e.g. for a fast import validation
     \-- checksum
         \-- sql_message - @return int|null the number of values that have been expected to be imported
-        \-- user_message - @return int|null the number of values that have been expected to be imported
     \-- db_row_id_lst
         \-- sql_message - @return int|null the number of values that have been expected to be imported
-        \-- user_message - @return int|null the number of values that have been expected to be imported
     \-- added_depending
         \-- sql_message - @return int|null the number of values that have been expected to be imported
-        \-- user_message - @return int|null the number of values that have been expected to be imported
     \-- 3
         \-- combine_named - @param string $name the name of the word, triple, formula or verb
     \-- name
@@ -5188,6 +6033,8 @@
         \-- element_list - add the element object
     \-- get
         \-- export - export zukunft.com data as object for creating e.g. a json message
+    \-- set_language
+        \-- expression - set the language of the term names of the user text before the conversion
     \-- set_description
         \-- combine_named - @param string|null $description the description of the word, triple, formula or verb
     \-- get_description
@@ -5228,8 +6075,18 @@
     \-- exact_lookup
         \-- config_numbers - the config values by their complete phrase set,
                  e.g. for the config tree that finds the value
+    \-- phrase_ids
+        \-- config_numbers - the phrase ids of the config values by name, e.g. for the config tree that offers to add a
+    \-- phrase_code_ids
+        \-- config_numbers - the code ids of the words of the config values by name,
+                 e.g. for the config tree that offers
     \-- set_cache_json
         \-- config_numbers - use the cached config json for the value lookups of this request (see get_by_names),
+    \-- load_yaml
+        \-- config_numbers - use the settings of config.yaml for the value lookups without a database read,
+                 e.g. for the setup,
+    \-- set_yaml
+        \-- config_numbers - @param array $yml_arr the parsed config.yaml
     \-- unique_value
         \-- db_id_object_non_sandbox - get the most relevant unique value of the object
     \-- set_from_api
@@ -5259,8 +6116,12 @@
         \-- view_sys_list - @return user the person who wants to see the phrases
     \-- get_user_id
         \-- db_object_multi_user - @return int the id of the user or 0 if the user is not set
+    \-- set_format
+        \-- convert_csv - read the format of a csv from its definition
     \-- json_file
         \-- import_file - import a single json file
+    \-- has_unique_keys
+        \-- import_file - report each key that is used twice in one object of the json text before it is decoded,
     \-- yaml_file
         \-- import_file - import a single yaml file
     \-- import_config_yaml
@@ -5268,8 +6129,7 @@
     \-- drop_config_cache
         \-- import_file - the imported values are part of the cached config of every user, which the database cache
     \-- import_system_data
-        \-- import_file - TODO Prio 2 fill a user_message with the warning and error messages and return true if success
-                ful
+        \-- import_file - TODO Prio 3 add a check bottom for admin to reload the system configuration
     \-- import_pod_config
         \-- import_file - import the default pod base configuration json files
     \-- import_sample_view_data
@@ -5278,6 +6138,8 @@
         \-- import_file - import the use case data, which shows how a question is answered with the data
     \-- import_system_data_appended
         \-- import_file - import the system data that has been added after the database ids of the tested phrases
+    \-- import_xbrl_data
+        \-- import_file - import the converted XBRL fileset of ABB for 2013 as the very last step of the db setup, so
     \-- echo
         \-- import_file - display a message immediately to the user
     \-- set_action
@@ -5302,10 +6164,10 @@
         \-- change_log - get the field name base on the field_id
     \-- start_time
         \-- text_log - 
-    \-- name_pos_lst
-        \-- term_list - @returns array with all unique names of this list with the keys within this list
     \-- key_list
         \-- ref_list - map the database rows of one load to the refs of this list
+    \-- get_by_type_code_id
+        \-- ref_list - @param string $code_id the code id of the reference type e.g. ref_types::WIKIPEDIA
     \-- name_lst
         \-- sandbox_value_list - @return array with the value group names
     \-- key
@@ -5326,6 +6188,10 @@
         \-- value_geo - overwrite the sandbox_value value() function to return the geolocation value
         \-- value_text - overwrite the sandbox_value value() function to return the text string
         \-- value_time - overwrite the sandbox_value value() function to return the DateTime value
+        \-- value_time_series - a time series has no single value,
+                 because its numbers are the data rows (value_ts_data),
+    \-- is_empty_text
+        \-- value_text - @return bool true if the text is missing or empty, which is not saved (see value_base::save)
     \-- set_text_value
         \-- value_text - accept only strings as value
 \-- basic interface function for the private class parameter
@@ -5339,6 +6205,16 @@
         \-- sql_creator - set the query name for the prepared query
     \-- set_usr
         \-- sql_creator - set the user id of the user who has requested the database access
+    \-- set_language
+        \-- sql_creator - set the language of the request for the next statements of this creator;
+    \-- log_language
+        \-- sql_creator - @return int|null the language of the change log of a translation or null for the default langu
+                age
+    \-- add_language
+        \-- sql_creator - read the texts of the next statement in the language set by set_language,
+    \-- reads_language
+        \-- sql_creator - @return bool true if the next statement reads the texts in the language of the request (add_la
+                nguage),
     \-- set_fields
         \-- sql_creator - define the fields that should be returned in a select query
     \-- set_fields_dummy
@@ -5382,6 +6258,9 @@
         \-- sql_creator - set the where condition based on a field. value and type list
     \-- add_where
         \-- sql_creator - add a where condition a list of id are one field or another
+    \-- add_where_default_language
+        \-- sql_creator - select only the row of the default language if the user table of the class can hold one row pe
+                r language
     \-- add_where_par
         \-- sql_creator - add the parameter for a where condition a list of id are one field or another
     \-- add_where_no_par
@@ -5426,6 +6305,13 @@
     \-- add_usr_grp_field
         \-- sql_creator - define the fields that should be returned in a select query
 \-- internal where
+    \-- has_language_key
+        \-- sql_creator - @param string $class the class of a sandbox object e.g. word::class
+    \-- sql_delete_translations
+        \-- sql_creator - the part of the delete function of an object that deletes its translations of every user and l
+                anguage,
+    \-- like_esc
+        \-- sql_creator - escape the like wildcards of a user text, so that the text is matched as it is;
     \-- key_match
         \-- sql_creator - the case-sensitive match of the key of a phrase within a group id (see sql_par_type::LIKE_KEY)
                 :
@@ -5483,8 +6369,6 @@
         \-- sql_creator - final exception correction of the table name
     \-- par_name
         \-- sql_creator - get the SQL parameter placeholder in the used SQL dialect
-    \-- par_value
-        \-- sql_creator - get the SQL parameter value of a parameter position
     \-- par_type_to_postgres
         \-- sql_creator - convert one internal sql parameter type to a postgres db parameter type
     \-- load_sql_not_changed_multi
@@ -5531,7 +6415,6 @@
 \-- api
     \-- api_array
         \-- sql_message - create a json array to send the messages to the frontend
-        \-- user_message - create a json array to send the messages to the frontend
     \-- api_json
         \-- sql_message - @return string the json message to the backend as a string
         \-- combine_object - create the api json message string of this combine object for the frontend
@@ -5541,11 +6424,8 @@
         \-- type_list - create the api json message string for this list
         \-- type_lists - create the api message based on the loaded types
         \-- list_db_read - create the api json message string for this list
-        \-- user_message - @return string the json message to the backend as a string
     \-- api_mapper
         \-- sql_message - fill the vars with this database message object based on the given api json array
-        \-- ref_type - function to import the core reference type values from a json string
-        \-- user_message - fill the vars with this database message object based on the given api json array
     \-- api_json_array
         \-- element - create an array for the api json creation
         \-- combine_object - create an array for the api json message
@@ -5559,14 +6439,19 @@
         \-- change_log - create an array for the api json creation
         \-- change_log_list - create the api json array with one entry per change so that the frontend
         \-- change_value - create an array for the api json message
-        \-- ref_list - map the database rows of one load to the refs of this list
-        \-- ref_type - TODO Prio 2 use parent function for setting the name, ...
+        \-- ref_list - @param string $code_id the code id of the reference type e.g. ref_types::WIKIPEDIA
         \-- list_db_read - create an array for the api json message
         \-- system_time - create an array for the api json creation e.g. of the slow requests for the admin dashboard
         \-- user_log_sum - @return array the summed sessions of the user for the api json message to the admin dashboard
         \-- value_geo - create an array for the api json creation
         \-- value_text - create an array for the api json creation
         \-- value_time - create an array for the api json creation
+    \-- file_text
+        \-- export - the export of the phrases of an api request in the requested format e.g. for the download of an exp
+                ort view
+    \-- formula_result_csv
+        \-- export - the csv of the results of the formulas given by name: per formula a block with the formula name as 
+                the head of
     \-- load_dummy
         \-- type_lists - set all type list to dummy fallback values
     \-- load_sql_by_user
@@ -5575,8 +6460,6 @@
         \-- change_link - TODO Prio 2 make sure that always a order is defined to allow page views
     \-- load_last_by_user
         \-- change_link - get the last link changed by a user
-    \-- add_link_ref
-        \-- change_link - load the name of the changed word to show it in the change log
     \-- dsp_last
         \-- change_link - display the last change related to one object (word, formula, value, verb, ...)
     \-- add
@@ -5584,7 +6467,7 @@
     \-- load_changed_objects
         \-- change_log_list - TODO Prio 2 instead of using an array for $other_values create a helper class with vars
     \-- views_array
-        \-- sandbox_related - the views that can show the object for the views tab of the object page; the list is
+        \-- sandbox_related - the views that can show the object for the edit menu of the object page; the list is
     \-- views_assigned_array
         \-- sandbox_related - the views assigned to the object by the import for the edit menu of the navbar
     \-- views_assigned
@@ -5603,78 +6486,71 @@
 \-- add
     \-- add_info_with_vars
         \-- sql_message - add an info message id and a list of related variables
-        \-- user_message - add an info message id and a list of related variables
     \-- add_warning_with_vars
         \-- sql_message - add a warning message with variables
-        \-- user_message - add a warning message with variables
     \-- add_type_message
         \-- sql_message - to offer the user to see more details without a retry,
-        \-- user_message - to offer the user to see more details without a retry,
     \-- add_message_text
         \-- sql_message - to offer the user to see more details without a retry
-        \-- user_message - to offer the user to see more details without a retry
     \-- add_warning_text
         \-- sql_message - show the warning message to the user without interrupting the process
-        \-- user_message - show the warning message to the user without interrupting the process
     \-- add_info_text
         \-- sql_message - show the info message to the user without interrupting the process
-        \-- user_message - show the info message to the user without interrupting the process
     \-- merge
         \-- sql_message - combine the given message with this message
-        \-- user_message - combine the given message with this message
     \-- add_list_name_id
         \-- sql_message - add the database id and the related name to the id list of the user message
-        \-- user_message - add the database id and the related name to the id list of the user message
     \-- set_added_depending
         \-- sql_message - add the database id and the related name to the id list of the user message
-        \-- user_message - add the database id and the related name to the id list of the user message
     \-- unset_added_depending
         \-- sql_message - add the database id and the related name to the id list of the user message
-        \-- user_message - add the database id and the related name to the id list of the user message
     \-- add
         \-- group_list - add a phrase group if it is not yet part of the list
     \-- get_by_val_with_one_phr_each
-        \-- group_list - query to get the value or formula result phrase groups and time words that contains at least on
-                e phrase of two lists based on the user sandbox
+        \-- group_list - combined code to add values assigned by a word or a predefined formula like "this",
+                 "prior" or "next"
     \-- get_by_val_special
-        \-- group_list - query to get the value or formula result phrase groups and time words that contains at least on
-                e phrase of two lists based on the user sandbox
+        \-- group_list - combined code to add values assigned by a word or a predefined formula like "this",
+                 "prior" or "next"
     \-- get_by_res_with_one_phr_each
-        \-- group_list - query to get the value or formula result phrase groups and time words that contains at least on
-                e phrase of two lists based on the user sandbox
+        \-- group_list - combined code to add values assigned by a word or a predefined formula like "this",
+                 "prior" or "next"
     \-- get_by_res_special
-        \-- group_list - query to get the value or formula result phrase groups and time words that contains at least on
-                e phrase of two lists based on the user sandbox
+        \-- group_list - combined code to add values assigned by a word or a predefined formula like "this",
+                 "prior" or "next"
     \-- remove_wrd_lst
-        \-- group_list - query to get the value or formula result phrase groups and time words that contains at least on
-                e phrase of two lists based on the user sandbox
+        \-- group_list - combined code to add values assigned by a word or a predefined formula like "this",
+                 "prior" or "next"
 \-- get
     \-- is_ok
         \-- sql_message - @return bool true if user does not need to be informed
-        \-- user_message - @return bool true if user does not need to be informed
     \-- all_info_text
         \-- sql_message - return the info only message text with all messages
-        \-- user_message - return the info only message text with all messages
     \-- all_message_text
         \-- sql_message - return the translated message text with all messages
-        \-- user_message - return the translated message text with all messages
     \-- get_message
         \-- sql_message - simple return the message text
-        \-- user_message - simple return the message text
     \-- get_last_message
         \-- sql_message - TODO Prio 2 should be deprecated once the msg_id is used for all messages
-        \-- user_message - TODO Prio 2 should be deprecated once the msg_id is used for all messages
     \-- get_row_id
         \-- sql_message - @return int|string the main database row to which this user message is related
-        \-- user_message - @return int|string the main database row to which this user message is related
     \-- has_msg
         \-- sql_message - @return bool true if any message has been added to this user message
-        \-- user_message - @return bool true if any message has been added to this user message
     \-- has_row
         \-- sql_message - @return bool true if the message is linked to a valid database row of just a database row has 
                 been created
-        \-- user_message - @return bool true if the message is linked to a valid database row of just a database row has
-                 been created
+    \-- name_of
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "africa"
+    \-- has
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "middle east"
+    \-- triple
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "low voltage"
+    \-- triple_name
+        \-- known_phrases - @param string $from the name of the from phrase of a triple of the converted data e.g. "volt
+                age"
+    \-- declare
+        \-- known_phrases - add the triple of the main data and the phrases that it links to the words and triples of an
+                 import json, so that
 \-- debug
     \-- dsp_id
         \-- sql_par - combine two sql and the related parameters to one sql statement
@@ -5733,7 +6609,7 @@
     \-- is_delete
         \-- sql_type_list - @return bool true if a delete sql statement should be created
     \-- is_select
-        \-- sql_type_list - @return bool true if a delete sql statement should be created
+        \-- sql_type_list - @return bool true if a select sql statement should be created
 \-- info for value table selection
     \-- is_most
         \-- sql_type_list - @return bool true to select the table for values and results linked to an average number of 
@@ -5822,8 +6698,6 @@
         \-- element - to get a list of all database fields that might be changed,
         \-- db_cache - get a list of all database fields that might be changed
         \-- db_cache_page - get a list of all database fields that might be changed
-        \-- change_field - get a list of all database fields that might be changed
-        \-- ref_type - get a list of all database fields that might be changed
         \-- source_type - get a list of all database fields that might be changed
         \-- ip_range - get a list of all database fields that might be changed
         \-- system_time - @param sql_type_list $sc_par_lst not used, because the fields are the same for all writes
@@ -5832,8 +6706,6 @@
         \-- element - get a list of database field names, values and types that have been updated
         \-- db_cache - get a list of database field names, values and types that have been updated
         \-- db_cache_page - get a list of database field names, values and types that have been updated
-        \-- change_field - get a list of database field names, values and types that have been updated
-        \-- ref_type - get a list of database field names, values and types that have been updated
         \-- source_type - get a list of database field names, values and types that have been updated
         \-- ip_range - get a list of database field names, values and types that have been updated
         \-- system_time - get the database field names, values and types that differ from the given row
@@ -5864,9 +6736,17 @@
         \-- element_group - show the element group name to the user in the most simple form (without any ids)
     \-- build_symbol
         \-- element_group - show the element group name to the user in the most simple form (without any ids)
+    \-- set_join
+        \-- element_group - remember the text of the expression between the last element of this group and the next one
     \-- figures
         \-- element_group - get a list of figures related to the formula element group and a context defined by a list o
                 f words
+    \-- phrase_names
+        \-- element_group - @return array the names of the words and triples of this operand without a formula e.g. with
+                out "prior", so
+    \-- reads_prior_row
+        \-- element_group - @return bool true if the group is an operand with prior next to another phrase e.g. "cumulat
+                ive deviation","prior",
     \-- echo_text_log
         \-- text_log - write a test result text or a log entry text to the standard io
     \-- echo_log
@@ -5877,6 +6757,17 @@
         \-- text_log - put the runtime timestamp in front of every physical line of the given text
     \-- since_last
         \-- text_log - @return string the seconds since the last timestamped line e.g. "0.3540 sec", so that a debug
+    \-- since_last_sec
+        \-- text_log - @return float the seconds since the last timestamped line
+    \-- progress
+        \-- text_log - write a progress line if no line has been written for the given seconds,
+                 so that the log of a long step
+    \-- progress_due
+        \-- text_log - @param float $after_sec the seconds without a line after which the progress is written; 0 or less
+                 for never
+    \-- time_stamp
+        \-- text_log - @return string the runtime timestamp of a new line e.g. "000194.6323 ",
+                 which also marks the time of the last
 \-- filter
     \-- diff
         \-- element_list - get all objects that are not in the given list
@@ -5887,9 +6778,19 @@
         \-- element_list - remove all duplicate links from this list
     \-- phrases
         \-- expression - get the phrases that are user to calculate the expression result
+    \-- filter_readable_by
+        \-- sandbox_link_list - drop the links the requesting user may not read,
+                 so a list returned by the api never discloses
 \-- export
+    \-- 1
+        \-- translation_list - add the translation of each language that a user sees: the own row of the user,
+                 else the standard
     \-- export_json
         \-- phrase_data - all data of one phrase in the import format with the database id of each object
+        \-- translation - the texts of this translation as one entry of the json "translations" object,
+                 which import_mapper reads back:
+        \-- translation_list - the json "translations" object in the format that import_mapper reads back,
+                 keyed by the code of the language
 \-- id lists
     \-- term_id_list
         \-- expression - get a term list with all term ids used in the formula expression
@@ -5919,13 +6820,20 @@
         \-- expression - @returns phrase_list with the word and triple ids from a given formula text
     \-- get_usr_names
         \-- expression - @return array of the term names used in the expression based on the user text
+    \-- is_outdated
+        \-- known_phrases - @param string $cache_path the cache file of the main data
+    \-- from_cache
+        \-- known_phrases - @param string $cache_path the cache file of the main data
+    \-- texts_in_language
+        \-- update_put - the texts of an object that the user has sent from a page in another language than the default:
+                 a text that
+    \-- expression_in_language
+        \-- update_put - convert the expression of a formula before the save,
+                 because the names of the terms are typed in the
+    \-- in_default_language
+        \-- update_put - @param user_message $msg with the user and the language of the request
     \-- db_id
         \-- update_put - @param int|string $id the database id of the message e.g. "81495585085949938" for the group id
-    \-- get_all_messages
-        \-- user_message - @return array with all the text messages
-\-- extract helper
-    \-- element_part_list_old
-        \-- expression - @return array of the term names used in the expression based on the user text
 \-- internal functions
     \-- get_ref_id
         \-- expression - returns the next positive reference (word, verb or formula) id
@@ -5935,8 +6843,12 @@
 \-- overwrite
     \-- get_triple_symbol
         \-- expression - @return string with the expression name to use it for debugging
+    \-- verb_id_by_name
+        \-- expression - the verb with the given name in the language of the message, because a verb has no user rows,
+                 so its name
     \-- load_verb
-        \-- expression - @return string with the expression name to use it for debugging
+        \-- expression - @return bool true if the verbs of the pod with their translation files are loaded,
+                 which the names of the
     \-- load_by_ip
         \-- db_id_object_non_sandbox - the common part of the sql_insert, sql_update and sql_delete functions
     \-- load_by_email
@@ -5955,6 +6867,8 @@
     \-- get_id
         \-- group_id - @param phrase_list $phr_lst the list of phrases that define the value
         \-- result_id - @param phrase_list $phr_lst the list of phrases that define the result
+    \-- get_id_by_ids
+        \-- group_id - the group id of the given phrase ids, without the phrase objects, so that a list load can
     \-- max_number_of_phrase
         \-- group_id - get the max number if phrases for type of the given id
     \-- get_array
@@ -5974,14 +6888,14 @@
     \-- is_big
         \-- group_id - @param int|string $grp_id
     \-- int_array
-        \-- group_id - @param int|string $grp_id
+        \-- group_id - @param int $grp_id the 64-bit integer id of a prime group
     \-- int2key
         \-- group_id - the 16 slot text key of a prime group, e.g. for a result that is saved in the standard result
     \-- row_mapper
         \-- change_link - map the database fields to one change log entry to this log object
     \-- load_dummy
         \-- ref_type_list - adding the ref types used for unit tests to the dummy list
-        \-- source_type_list - adding the source types used for unit tests to the dummy list
+        \-- source_type_list - fill the list for the unit tests from db_code_links/source_types.csv,
     \-- default_id
         \-- ref_type_list - return the database id of the default ref type
         \-- source_type_list - return the database id of the default source type
@@ -6026,12 +6940,36 @@
     \-- ip_user_log_allowed
         \-- config_numbers - the pod setting that decides if the sessions of the users without login are written to the 
                 user log
+    \-- report_hour
+        \-- config_numbers - not by get_by, because midnight is the number zero, for which get_by returns the fallback
 \-- convert
     \-- nodes
         \-- config_tree - the nodes of the given part of config.yaml in the order of the file, without the keys
+    \-- startup_of
+        \-- startup_config - @param array $val_lst the values below startup with their phrases, in any order
+    \-- pin_path
+        \-- startup_config - @param array $keys the phrase names of a value below startup in any order e.g. ["de", "pv",
+                 "pinned views", "name"]
     \-- convert
+        \-- convert_csv - convert the rows of a csv to the import json by the format of set_format
         \-- import_wikidata - create a zukunft.com import json array from a wikidata entity json and a wikidata property
                  json
+    \-- converted_from_db
+        \-- import_v002_file - @param array $json the decoded data json
+    \-- converted
+        \-- import_v002_file - @param array $json the decoded data json
+    \-- entity_id
+        \-- import_wikidata - @param string $entity_json the wikidata json of the entity e.g. the content of Q72.json
+    \-- property_ids
+        \-- import_wikidata - @param string $entity_json the wikidata json of the entity e.g. the content of Q72.json
+    \-- instance_of_names
+        \-- import_wikidata - the english names of the groups of an item,
+                 which the add word button of a search suggests as 'is a'
+    \-- instance_of_ids
+        \-- import_wikidata - @param string $entity_json the wikidata json of the entity e.g. the content of Q1055.json
+    \-- item_ids
+        \-- import_wikidata - the wikidata ids that the convert of the given properties names,
+                 so that the caller loads the phrases of
     \-- convert_to_file
         \-- import_wikidata - convert the given wikidata entity and property json to a zukunft.com import json and write
                  it to the cache folder
@@ -6108,26 +7046,64 @@
         \-- system_object - get a verb
     \-- verb_by_id
         \-- system_object - get a preloaded verb by its database id e.g. the verb that an api request names by id
+    \-- no_source_id
+        \-- system_object - TODO Prio 1 use the user of $msg if it is set and make sure that it is set by the calling fu
+                nktion if possible
+    \-- set_no_source_id
+        \-- system_object - set the id of the source "my estimates" e.g. for a unit test without database
     \-- system_user
         \-- system_object - get a preloaded system user
     \-- admin_user
         \-- system_object - get a preloaded admin user
     \-- type_code_id
         \-- job_cache_refresh implements job_exe - @return string the code id of the job type this handler executes
+        \-- job_critical_check - @return string the code id of the job type this handler executes
         \-- job_db_cleanup implements job_exe - @return string the code id of the job type this handler executes
+        \-- job_status_report - @return string the code id of the job type this handler executes
     \-- execute
         \-- job_cache_refresh implements job_exe - invalidate every outdated system cache so the next request regenerate
                 s a fresh, warm entry
+        \-- job_critical_check - check the pod and send a mail if there is an event without a mail in this period
         \-- job_db_cleanup implements job_exe - remove the completed jobs whose end time is older than the retention per
                 iod
+        \-- job_status_report - send the status report if it is due
+    \-- execute_without_db
+        \-- job_critical_check - send the mail that the program cannot use the database,
+                 so without the numbers of the database
+    \-- status_step
+        \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- set_sql
+        \-- system_time_list - @param string $name the name of the sql that is created or runs e.g. word_by_id
+    \-- sql_step
+        \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- start_read
+        \-- system_time_list - name the data of a read in the status line until end_read,
+                 so that the user sees which data a slow read loads,
+    \-- end_read
+        \-- system_time_list - the data of the read is not named by the steps after it
+    \-- progress
+        \-- system_time_list - name the step that runs again without a switch,
+                 so that the listener can send its due status line also while
+    \-- progress_rows
+        \-- system_time_list - name the position of a long php loop in the status line until end_rows and name the step 
+                again, so that the
+    \-- end_rows
+        \-- system_time_list - the position of the loop is not named by the steps after it
+    \-- has_listener
+        \-- system_time_list - @return bool true if a listener waits for the steps e.g. for the status lines of a slow a
+                pi call
     \-- switch
         \-- system_time_list - start the timing of a section within the current section or, without a type, end the
+    \-- switch_write
+        \-- system_time_list - start counting a database write with its own sql name,
+                 because only the creation of a select names its sql
     \-- current
         \-- system_time_list - @return string the category that is counted now or an empty string if none is counted
     \-- report
         \-- system_time_list - @return string description of the execution times by category
     \-- section_report
-        \-- system_time_list - @return string description of the execution times by category of the last section
+        \-- system_time_list - @return string description of the execution times by category of the last section,
+                 the longest first, so
     \-- reset_section
         \-- system_time_list - start a new measurement section, so that the section report shows only the times of the
     \-- slow_request_rows
@@ -6159,15 +7135,33 @@
         \-- type_list - @param array $code_id_list with the code ids that should be converted
     \-- component_id_list
         \-- type_list - @param array $code_id_list with the code ids that should be converted
+\-- the definition
+    \-- is_template
+        \-- convert_csv - @param array $val a value of the definition
 \-- use to apply the time of the parent process for continuous timestamp reporting
     \-- set_start_time
-        \-- import - 
+        \-- import - stop the note timer, so that a finished import never shows its skipped step note
     \-- display_progress
         \-- import - show the progress of an import process
     \-- put_yaml
         \-- import - drop a zukunft.com yaml object to the database
     \-- put_json
         \-- import - drop a zukunft.com json message object to the database
+    \-- import_message
+        \-- import - the message of an import: a buffer in the default language,
+                 because the names of an import file are in the
+    \-- put_upload
+        \-- import - import the json file that a user has uploaded on the import view as the requesting user,
+                 like the put of
+    \-- put_permitted
+        \-- import - public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
+    \-- limit_mb
+        \-- import - @return float the import limit of this pod in MB,
+                 the same for an uploaded file and the json of api/json PUT
+    \-- limit_bytes
+        \-- import - @param float $limit_mb the import limit e.g. of limit_mb()
+    \-- body_refused
+        \-- import - public, because it decides if the json of api/json PUT is imported, so it is unit tested
     \-- put_json_direct
         \-- import - drop a zukunft.com json message direct to the database
     \-- get_data_object
@@ -6178,6 +7172,10 @@
         \-- import - remember how much is done by adding the estimated time done
     \-- step_start
         \-- import - remember how much is done by adding the estimated time done
+    \-- step_note
+        \-- import - write the start of a step of a long import, so that a hang shows the step that has not ended
+    \-- show_pending_note
+        \-- import - show the step note that the throttle has skipped, if its step is still running; called by the
     \-- step_end
         \-- import - @param int $nbr the number of precessed objects e.g. count(word)
     \-- calc_total_time
@@ -6190,6 +7188,8 @@
         \-- import - @param string $key the json name of the section e.g. "views"
     \-- end
         \-- import - calc the import times and show the result to the user
+    \-- value_list_entries
+        \-- import - get the entity and the number of every entry of the "values" of one compact value-list,
     \-- get_data_object_yaml
         \-- import - create a data object based on a yaml zukunft.com import array
     \-- yaml_data_object_map_triple
@@ -6200,11 +7200,28 @@
         \-- import - @param string $key the yaml key with the words of the triple e.g. "system configuration"
     \-- seq_id
         \-- import - @return int the next dummy id for unit testing
+\-- preview
+    \-- preview_of_phrase
+        \-- import_wikidata_preview - the preview of the wikidata import of a phrase by its wikidata reference e.g. the 
+                values of Q72 for the
+    \-- preview_of_key
+        \-- import_wikidata_preview - the preview of the wikidata import of an entity e.g. the values of Q72,
+                 which is also the base of the admin
+    \-- import_of_entity
+        \-- import_wikidata_preview - the import json of the claims of all properties of the entity that the pod knows,
+                 so that not the hundreds of
 \-- put
     \-- api_json
         \-- update_put - save the changes of an update put message and create the answer for the api
     \-- put
         \-- update_put - save the changes of an update put message
+\-- missing translation
+    \-- log_missing
+        \-- translation - write a name that is shown in the default language, because it has no translation,
+                 once to the system log,
+    \-- load_sql_open_log
+        \-- translation - create the sql statement to find a warning of the system log that is not yet resolved by its t
+                ext
 \-- format
     \-- dsp
         \-- change - @return string the current change as a human-readable text
@@ -6218,12 +7235,19 @@
         \-- change_log_list - prepare sql to get the changes of one field of one user sandbox object
     \-- load_sql_obj_last
         \-- change_log_list - prepare sql to get the last changes of a user sandbox object
+    \-- change_class
+        \-- change_log_list - the change log class whose table holds the changes of an object: a value and a result log 
+                to
     \-- load_sql_by_type
         \-- job_list - prepare sql to get all open jobs of one type
     \-- load_sql_by_status
         \-- job_list - prepare sql to get all open jobs of one status
+    \-- load_sql_next
+        \-- job_list - prepare sql to get the new jobs in the order of the job runner (job_runner::due_jobs),
+                 so that a job with a high
     \-- load_sql_by_user
-        \-- job_list - prepare sql to get the jobs requested by the user of this list
+        \-- job_list - prepare sql to get the jobs requested by the user of this list, the newest request first,
+                 so that the page
     \-- load_sql_all
         \-- job_list - prepare sql to get the jobs of all users
 \-- get function
@@ -6278,22 +7302,44 @@
         \-- verb_list - get a single verb from this list selected by the code id
     \-- get_verb_by_id
         \-- verb_list - get a single verb from this list
-    \-- selector_list
-        \-- verb_list - get a single verb from this list
 \-- check
     \-- same_user
         \-- sandbox_list - check if the user of the object to add matches the user of the list
     \-- includes
         \-- ip_range - check if an ip address is within this range
+    \-- can_save
+        \-- ip_range - public, because it decides who may block requests, so it is unit tested
+    \-- add_requests
+        \-- job_critical_check - add the requests of the hour with the highest traffic compared to its limit
 \-- sql_type_list
     \-- table_extension
         \-- sandbox_list - @param array $tbl_types list of sql table types that specifies the current case
 \-- preloaded
     \-- predicate_name
         \-- sandbox_predicated_link - dummy function that should be overwritten by the child object
+\-- owner
+    \-- move
+        \-- sandbox_translation - move the standard translations to the new owner: a language of the old owner that the 
+                new owner has not
+    \-- sql_move_add
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object whose owner has changed
+    \-- sql_move_del
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object whose owner has changed
+\-- object
+    \-- translation_object
+        \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is translated
 \-- object vars
     \-- __construct
         \-- user_service - set the user that has requested service process
+\-- construct
+    \-- __construct
+        \-- access_log - @param string $path the access log of the web server
+        \-- job_critical_check - @param mail_sender $mail to send the mail, given so that no test sends a mail
+        \--  - @param mail_sender $mail to send the mail, given so that no test sends a mail
+        \-- job_runner - @param user $usr the system user that runs the jobs (see user::system)
+\-- count
+    \-- count_new
+        \-- access_log - count the requests that have been written to the log since the last call;
 \-- sql helper
     \-- diff_msg
         \-- ip_range - create human-readable messages of the differences between the ip range objects
@@ -6315,18 +7361,24 @@
 \-- using ip range list
     \-- includes
         \-- ip_range_list - checks if the given ip range is within any of the ip range of this list
+\-- send
+    \-- inform
+        \-- job_critical_check - send all findings, if at least one of them has not been sent within the period
+    \-- subject
+        \--  - public, because it is unit tested
+    \-- body
+        \--  - public, because it is unit tested
 \-- load interface
     \-- load_by_type
         \-- job_list - load a list of batch jobs of the given type
     \-- load_by_status
         \-- job_list - load a list of batch jobs of the given status
+    \-- load_next
+        \-- job_list - load the new batch jobs that the job runner executes next
     \-- load_by_user
         \-- job_list - load the batch jobs that the user of this list has requested
     \-- load_all
         \-- job_list - load the batch jobs of all users e.g. for the job overview of an admin;
-\-- construct
-    \-- __construct
-        \-- job_runner - @param user $usr the system user that runs the jobs (see user::system)
 \-- run
     \-- run
         \-- job_runner - load the pending jobs and execute the due ones in priority order until the time budget is spent
@@ -6392,6 +7444,16 @@
 \-- write
     \-- save
         \-- value_time_series - insert or update a time series in the database or save user-specific time series numbers
+\-- language
+    \-- name_in_language
+        \-- verb_list - the name of a verb in a language from the translation file, because a verb has no user rows
+    \-- names_in_language
+        \-- verb_list - the names of all verbs in a language like name_in_language,
+                 e.g. to find the verb of a generated triple name
+    \-- translator
+        \-- verb_list - @param int $lan_id the database id of the language
+    \-- selector_list
+        \-- verb_list - @param int $lan_id the database id of the language
 ```
 
 ### frontend errors
@@ -6444,8 +7506,6 @@
             nt.php
     \-- word_name - section for function word_name not yet defined that it should be to review in /component/component.p
             hp
-    \-- btn_unlink - section for function btn_unlink not yet defined that it should be to review in /component/component
-            .php
     \-- dsp_hist - section for function dsp_hist not yet defined that it should be to review in /component/component.php
     \-- dsp_hist_links - section for function dsp_hist_links not yet defined that it should be to review in /component/c
             omponent.php
@@ -6497,6 +7557,33 @@
     \-- page_label - section for function page_label not yet defined that it should be page in /component/execute/calcul
             ator.php
     \-- lead - section for function lead not yet defined that it should be page in /component/execute/calculator.php
+    \-- simple_page - section for function simple_page not yet defined that it should be simple page in /component/execu
+            te/calculator.php
+    \-- simple_items - section for function simple_items not yet defined that it should be simple page in /component/exe
+            cute/calculator.php
+    \-- simple_label - section for function simple_label not yet defined that it should be simple page in /component/exe
+            cute/calculator.php
+    \-- simple_hint - section for function simple_hint not yet defined that it should be simple page in /component/execu
+            te/calculator.php
+    \-- more - section for function more not yet defined that it should be lists in /component/execute/calculator.php
+    \-- tag - section for function tag not yet defined that it should be lists in /component/execute/calculator.php
+    \-- arguments - section for function arguments not yet defined that it should be lists in /component/execute/calcula
+            tor.php
+    \-- cell_phrase - section for function cell_phrase not yet defined that it should be lists in /component/execute/cal
+            culator.php
+    \-- cell_item - section for function cell_item not yet defined that it should be lists in /component/execute/calcula
+            tor.php
+    \-- is_difference - section for function is_difference is expected to be info in /component/execute/calculator.php
+    \-- source_order - section for function source_order not yet defined that it should be lists in /component/execute/c
+            alculator.php
+    \-- text_sources - section for function text_sources not yet defined that it should be lists in /component/execute/c
+            alculator.php
+    \-- table_column_ids - section for function table_column_ids not yet defined that it should be lists in /component/e
+            xecute/calculator.php
+    \-- table_column_phrases - section for function table_column_phrases not yet defined that it should be lists in /com
+            ponent/execute/calculator.php
+    \-- table_sorts - section for function table_sorts not yet defined that it should be lists in /component/execute/cal
+            culator.php
     \-- group - section for function group not yet defined that it should be lists in /component/execute/calculator.php
     \-- items - section for function items not yet defined that it should be lists in /component/execute/calculator.php
     \-- sub_items - section for function sub_items not yet defined that it should be lists in /component/execute/calcula
@@ -6507,18 +7594,58 @@
             lator.php
     \-- hint - section for function hint not yet defined that it should be texts and flags in /component/execute/calcula
             tor.php
+    \-- number_note - section for function number_note not yet defined that it should be texts and flags in /component/e
+            xecute/calculator.php
+    \-- button_label - section for function button_label not yet defined that it should be texts and flags in /component
+            /execute/calculator.php
+    \-- button_hint - section for function button_hint not yet defined that it should be texts and flags in /component/e
+            xecute/calculator.php
+    \-- has_base - section for function has_base not yet defined that it should be texts and flags in /component/execute
+            /calculator.php
+    \-- case_name - section for function case_name not yet defined that it should be texts and flags in /component/execu
+            te/calculator.php
+    \-- phrase_id - section for function phrase_id not yet defined that it should be texts and flags in /component/execu
+            te/calculator.php
+    \-- diagram_title - section for function diagram_title not yet defined that it should be texts and flags in /compone
+            nt/execute/calculator.php
+    \-- diagram_lines - section for function diagram_lines not yet defined that it should be texts and flags in /compone
+            nt/execute/calculator.php
+    \-- phrase_hint - section for function phrase_hint not yet defined that it should be texts and flags in /component/e
+            xecute/calculator.php
+    \-- row_kinds - section for function row_kinds not yet defined that it should be texts and flags in /component/execu
+            te/calculator.php
+    \-- repeat_label - section for function repeat_label not yet defined that it should be texts and flags in /component
+            /execute/calculator.php
     \-- has_flag - section for function has_flag not yet defined that it should be texts and flags in /component/execute
             /calculator.php
+    \-- unit_place - section for function unit_place not yet defined that it should be texts and flags in /component/exe
+            cute/calculator.php
+    \-- unit_form - section for function unit_form not yet defined that it should be texts and flags in /component/execu
+            te/calculator.php
+    \-- has_unit_link - section for function has_unit_link not yet defined that it should be texts and flags in /compone
+            nt/execute/calculator.php
     \-- side_results - section for function side_results not yet defined that it should be texts and flags in /component
             /execute/calculator.php
     \-- item_phrase - section for function item_phrase not yet defined that it should be texts and flags in /component/e
             xecute/calculator.php
     \-- own_label - section for function own_label not yet defined that it should be texts and flags in /component/execu
             te/calculator.php
+    \-- own_hint - section for function own_hint not yet defined that it should be texts and flags in /component/execute
+            /calculator.php
     \-- phrase_label - section for function phrase_label not yet defined that it should be texts and flags in /component
             /execute/calculator.php
     \-- options - section for function options not yet defined that it should be texts and flags in /component/execute/c
             alculator.php
+    \-- options_are_kinds - section for function options_are_kinds not yet defined that it should be texts and flags in 
+            /component/execute/calculator.php
+    \-- warnings - section for function warnings not yet defined that it should be texts and flags in /component/execute
+            /calculator.php
+    \-- columns - section for function columns not yet defined that it should be texts and flags in /component/execute/c
+            alculator.php
+    \-- row_phrases - section for function row_phrases not yet defined that it should be texts and flags in /component/e
+            xecute/calculator.php
+    \-- repeated_phrases - section for function repeated_phrases not yet defined that it should be texts and flags in /c
+            omponent/execute/calculator.php
     \-- kinds - section for function kinds not yet defined that it should be texts and flags in /component/execute/calcu
             lator.php
     \-- used - section for function used not yet defined that it should be texts and flags in /component/execute/calcula
@@ -6527,6 +7654,22 @@
             culator.php
     \-- phrases - section for function phrases not yet defined that it should be texts and flags in /component/execute/c
             alculator.php
+    \-- own_text - section for function own_text not yet defined that it should be internal in /component/execute/calcul
+            ator.php
+    \-- property - section for function property not yet defined that it should be internal in /component/execute/calcul
+            ator.php
+\-- calculator_definition_report
+    \-- pdf - section for function pdf missing in /component/execute/calculator_definition_report.php
+    \-- writer - section for function writer missing in /component/execute/calculator_definition_report.php
+    \-- page_name - section for function page_name missing in /component/execute/calculator_definition_report.php
+    \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
+    \-- with_ids - section for function with_ids missing in /component/execute/calculator_definition_report.php
+\-- calculator_report
+    \-- pdf - section for function pdf missing in /component/execute/calculator_report.php
+    \-- report_step - section for function report_step missing in /component/execute/calculator_report.php
+    \-- add_footer - section for function add_footer missing in /component/execute/calculator_report.php
+    \-- add_logo - section for function add_logo missing in /component/execute/calculator_report.php
+    \-- add_html - section for function add_html missing in /component/execute/calculator_report.php
 \-- system_form
     \-- form_tile - section for function form_tile missing in /component/execute/system_form.php
     \-- title_named - section for function title_named missing in /component/execute/system_form.php
@@ -6561,6 +7704,8 @@
             how password but without auto fill in /component/execute/system_form.php
     \-- show_name_in_formulas - section for function show_name_in_formulas not yet defined that it should be optional wi
             th show password but without auto fill in /component/execute/system_form.php
+    \-- label_with_html - section for function label_with_html not yet defined that it should be optional with show pass
+            word but without auto fill in /component/execute/system_form.php
     \-- show_style - section for function show_style not yet defined that it should be optional with show password but w
             ithout auto fill in /component/execute/system_form.php
     \-- show_formula - section for function show_formula not yet defined that it should be optional with show password b
@@ -6702,6 +7847,10 @@
             ut auto fill in /component/execute/system_form.php
     \-- form_refs - section for function form_refs not yet defined that it should be optional with show password but wit
             hout auto fill in /component/execute/system_form.php
+    \-- form_ref_rows - section for function form_ref_rows not yet defined that it should be optional with show password
+             but without auto fill in /component/execute/system_form.php
+    \-- form_triple_rows - section for function form_triple_rows not yet defined that it should be optional with show pa
+            ssword but without auto fill in /component/execute/system_form.php
     \-- form_value - section for function form_value not yet defined that it should be optional with show password but w
             ithout auto fill in /component/execute/system_form.php
     \-- form_values - section for function form_values not yet defined that it should be optional with show password but
@@ -6820,6 +7969,8 @@
     \-- error_update - section for function error_update missing in /component/execute/system_page.php
     \-- not_yet_available - section for function not_yet_available missing in /component/execute/system_page.php
     \-- config_tree - section for function config_tree missing in /component/execute/system_page.php
+    \-- import_preview - section for function import_preview missing in /component/execute/system_page.php
+    \-- wikidata_key_form - section for function wikidata_key_form missing in /component/execute/system_page.php
     \-- user_jobs - section for function user_jobs missing in /component/execute/system_page.php
     \-- all_jobs - section for function all_jobs missing in /component/execute/system_page.php
     \-- process_progress - section for function process_progress missing in /component/execute/system_page.php
@@ -6846,18 +7997,34 @@
             ponent/execute/system_page.php
     \-- calculator_input - section for function calculator_input not yet defined that it should be process catch in /com
             ponent/execute/system_page.php
+    \-- simple_calculator_title - section for function simple_calculator_title not yet defined that it should be process
+             catch in /component/execute/system_page.php
+    \-- simple_calculator_input - section for function simple_calculator_input not yet defined that it should be process
+             catch in /component/execute/system_page.php
+    \-- simple_calculation_result - section for function simple_calculation_result not yet defined that it should be pro
+            cess catch in /component/execute/system_page.php
     \-- calculator_editor - section for function calculator_editor not yet defined that it should be process catch in /c
             omponent/execute/system_page.php
+    \-- table_editor - section for function table_editor not yet defined that it should be process catch in /component/e
+            xecute/system_page.php
     \-- formula_editor - section for function formula_editor not yet defined that it should be process catch in /compone
             nt/execute/system_page.php
     \-- formula_editor_selector - section for function formula_editor_selector not yet defined that it should be process
              catch in /component/execute/system_page.php
     \-- formula_result_compare - section for function formula_result_compare not yet defined that it should be process c
             atch in /component/execute/system_page.php
+    \-- seed_without_own_estimates - section for function seed_without_own_estimates not yet defined that it should be p
+            rocess catch in /component/execute/system_page.php
     \-- calculation_result - section for function calculation_result not yet defined that it should be process catch in 
             /component/execute/system_page.php
+    \-- calculator_result_width_style - section for function calculator_result_width_style not yet defined that it shoul
+            d be process catch in /component/execute/system_page.php
     \-- calculator_json - section for function calculator_json not yet defined that it should be process catch in /compo
             nent/execute/system_page.php
+    \-- simple_calculator_json - section for function simple_calculator_json not yet defined that it should be process c
+            atch in /component/execute/system_page.php
+    \-- api_status_script - section for function api_status_script not yet defined that it should be process catch in /c
+            omponent/execute/system_page.php
     \-- process_catch_fields - section for function process_catch_fields not yet defined that it should be process catch
              in /component/execute/system_page.php
     \-- process_catch_tab - section for function process_catch_tab not yet defined that it should be process catch in /c
@@ -6877,7 +8044,6 @@
     \-- value_name - section for function value_name missing in /component/execute/ui_base.php
     \-- group_name - section for function group_name missing in /component/execute/ui_base.php
     \-- num_value - section for function num_value missing in /component/execute/ui_base.php
-    \-- main_value - section for function main_value missing in /component/execute/ui_base.php
     \-- source_name - section for function source_name missing in /component/execute/ui_base.php
     \-- source_doi_link - section for function source_doi_link missing in /component/execute/ui_base.php
     \-- source_url_link - section for function source_url_link missing in /component/execute/ui_base.php
@@ -6918,6 +8084,7 @@
     \-- value_add_link - section for function value_add_link missing in /component/execute/ui_list.php
     \-- formulas_of_parents - section for function formulas_of_parents missing in /component/execute/ui_list.php
     \-- ref_list_word - section for function ref_list_word missing in /component/execute/ui_list.php
+    \-- refs_of_phrase - section for function refs_of_phrase missing in /component/execute/ui_list.php
     \-- views_related - section for function views_related missing in /component/execute/ui_list.php
     \-- view_tab_box - section for function view_tab_box missing in /component/execute/ui_list.php
     \-- view_terms - section for function view_terms missing in /component/execute/ui_list.php
@@ -6928,26 +8095,88 @@
     \-- values_by_word - section for function values_by_word missing in /component/execute/ui_list.php
     \-- values_most_relevant - section for function values_most_relevant missing in /component/execute/ui_list.php
     \-- values_in_columns - section for function values_in_columns missing in /component/execute/ui_list.php
+    \-- html_step - section for function html_step missing in /component/execute/ui_list.php
     \-- table_with_related_columns - section for function table_with_related_columns missing in /component/execute/ui_li
             st.php
+    \-- prior_names - section for function prior_names missing in /component/execute/ui_list.php
+    \-- kind_names - section for function kind_names missing in /component/execute/ui_list.php
     \-- value_input_fields - section for function value_input_fields missing in /component/execute/ui_list.php
     \-- input_fields - section for function input_fields missing in /component/execute/ui_list.php
+    \-- field_value_phrases - section for function field_value_phrases missing in /component/execute/ui_list.php
     \-- unit_name - section for function unit_name missing in /component/execute/ui_list.php
     \-- formula_notes - section for function formula_notes missing in /component/execute/ui_list.php
     \-- assumption_fields - section for function assumption_fields missing in /component/execute/ui_list.php
+    \-- calculator_number_names - section for function calculator_number_names missing in /component/execute/ui_list.php
+    \-- assumption_tag - section for function assumption_tag missing in /component/execute/ui_list.php
     \-- calculator_fields - section for function calculator_fields missing in /component/execute/ui_list.php
+    \-- calculator_field_hint - section for function calculator_field_hint missing in /component/execute/ui_list.php
+    \-- calculator_text - section for function calculator_text missing in /component/execute/ui_list.php
+    \-- calculator_arguments - section for function calculator_arguments missing in /component/execute/ui_list.php
+    \-- calculator_more - section for function calculator_more missing in /component/execute/ui_list.php
+    \-- calculator_verdict - section for function calculator_verdict missing in /component/execute/ui_list.php
+    \-- calculator_sensitivity - section for function calculator_sensitivity missing in /component/execute/ui_list.php
+    \-- calculator_sensitivity_filled - section for function calculator_sensitivity_filled missing in /component/execute
+            /ui_list.php
+    \-- sensitivity_change - section for function sensitivity_change missing in /component/execute/ui_list.php
+    \-- calculator_remove_button - section for function calculator_remove_button missing in /component/execute/ui_list.p
+            hp
+    \-- calculator_imports - section for function calculator_imports missing in /component/execute/ui_list.php
+    \-- calculator_warnings - section for function calculator_warnings missing in /component/execute/ui_list.php
+    \-- read_only_tag_style - section for function read_only_tag_style missing in /component/execute/ui_list.php
     \-- field_decimals - section for function field_decimals missing in /component/execute/ui_list.php
+    \-- field_shown - section for function field_shown missing in /component/execute/ui_list.php
+    \-- field_unit - section for function field_unit missing in /component/execute/ui_list.php
+    \-- field_unit_text - section for function field_unit_text missing in /component/execute/ui_list.php
+    \-- calculator_option_text - section for function calculator_option_text missing in /component/execute/ui_list.php
+    \-- calculator_source_ids - section for function calculator_source_ids missing in /component/execute/ui_list.php
+    \-- calculator_hint - section for function calculator_hint missing in /component/execute/ui_list.php
+    \-- calculator_hint_numbers - section for function calculator_hint_numbers missing in /component/execute/ui_list.php
     \-- calculation_table - section for function calculation_table missing in /component/execute/ui_list.php
+    \-- hint_names_units - section for function hint_names_units missing in /component/execute/ui_list.php
+    \-- row_unit_places - section for function row_unit_places missing in /component/execute/ui_list.php
+    \-- row_units_html - section for function row_units_html missing in /component/execute/ui_list.php
+    \-- calculation_table_unit - section for function calculation_table_unit missing in /component/execute/ui_list.php
+    \-- calculator_cell_decimals - section for function calculator_cell_decimals missing in /component/execute/ui_list.p
+            hp
+    \-- calculator_cell_plus - section for function calculator_cell_plus missing in /component/execute/ui_list.php
+    \-- result_width - section for function result_width missing in /component/execute/ui_list.php
+    \-- calculator_difference - section for function calculator_difference missing in /component/execute/ui_list.php
+    \-- calculation_row_context - section for function calculation_row_context missing in /component/execute/ui_list.php
+    \-- calculation_side_context - section for function calculation_side_context missing in /component/execute/ui_list.p
+            hp
     \-- calculation_detail_tables - section for function calculation_detail_tables missing in /component/execute/ui_list
             .php
+    \-- calculation_detail_json - section for function calculation_detail_json missing in /component/execute/ui_list.php
+    \-- calculator_csv_line - section for function calculator_csv_line missing in /component/execute/ui_list.php
+    \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
+    \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
+    \-- calculator_presets - section for function calculator_presets missing in /component/execute/ui_list.php
+    \-- simple_arguments - section for function simple_arguments missing in /component/execute/ui_list.php
+    \-- simple_inputs - section for function simple_inputs missing in /component/execute/ui_list.php
+    \-- simple_results - section for function simple_results missing in /component/execute/ui_list.php
+    \-- calculator_scenario - section for function calculator_scenario missing in /component/execute/ui_list.php
+    \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
+    \-- calculator_check - section for function calculator_check missing in /component/execute/ui_list.php
+    \-- calculator_check_same - section for function calculator_check_same missing in /component/execute/ui_list.php
+    \-- calculator_diagrams - section for function calculator_diagrams missing in /component/execute/ui_list.php
+    \-- calculator_notes - section for function calculator_notes missing in /component/execute/ui_list.php
+    \-- ranked_rows - section for function ranked_rows missing in /component/execute/ui_list.php
+    \-- rank_number - section for function rank_number missing in /component/execute/ui_list.php
+    \-- calculator_phrase_cells - section for function calculator_phrase_cells missing in /component/execute/ui_list.php
     \-- calculator_sources - section for function calculator_sources missing in /component/execute/ui_list.php
     \-- calculator_numbers - section for function calculator_numbers missing in /component/execute/ui_list.php
     \-- calculator_result - section for function calculator_result missing in /component/execute/ui_list.php
+    \-- calculator_cell_text - section for function calculator_cell_text missing in /component/execute/ui_list.php
+    \-- calculator_cell_shown - section for function calculator_cell_shown missing in /component/execute/ui_list.php
+    \-- formed_unit - section for function formed_unit missing in /component/execute/ui_list.php
     \-- calculator_script - section for function calculator_script missing in /component/execute/ui_list.php
     \-- calculator_number_format - section for function calculator_number_format missing in /component/execute/ui_list.p
             hp
     \-- calculator_needed_results - section for function calculator_needed_results missing in /component/execute/ui_list
             .php
+    \-- shown_decimals - section for function shown_decimals missing in /component/execute/ui_list.php
+    \-- calculator_general_value - section for function calculator_general_value missing in /component/execute/ui_list.p
+            hp
     \-- sources_used - section for function sources_used missing in /component/execute/ui_list.php
     \-- values_by_triple - section for function values_by_triple missing in /component/execute/ui_list.php
     \-- values_similar - section for function values_similar missing in /component/execute/ui_list.php
@@ -6964,6 +8193,8 @@
     \-- phrases_related - section for function phrases_related missing in /component/execute/ui_list.php
     \-- list_sort - section for function list_sort missing in /component/execute/ui_list.php
     \-- start_list - section for function start_list missing in /component/execute/ui_list.php
+    \-- start_intro - section for function start_intro missing in /component/execute/ui_list.php
+    \-- start_intro_text - section for function start_intro_text missing in /component/execute/ui_list.php
     \-- add_start_page_data - section for function add_start_page_data missing in /component/execute/ui_list.php
     \-- result_changes - section for function result_changes missing in /component/execute/ui_list.php
 \-- ui_log
@@ -7011,10 +8242,10 @@
     \-- dsp_names - section for function dsp_names not yet defined that it should be display in /element/element_group.p
             hp
     \-- figures - section for function figures not yet defined that it should be display in /element/element_group.php
+    \-- dsp_values - section for function dsp_values not yet defined that it should be display in /element/element_group
+            .php
     \-- build_symbol - section for function build_symbol not yet defined that it should be repeat from backend in /eleme
             nt/element_group.php
-    \-- dsp_values_old - section for function dsp_values_old not yet defined that it should be deprecate in /element/ele
-            ment_group.php
 \-- figure
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /figure/figure.php
     \-- id - section for function id not yet defined that it should be set and get in /figure/figure.php
@@ -7071,19 +8302,19 @@
     \-- need_all - section for function need_all not yet defined that it should be overwrites in /formula/formula.php
     \-- dsp_text - section for function dsp_text not yet defined that it should be to review in /formula/formula.php
     \-- is_special - section for function is_special is expected to be info in /formula/formula.php
-    \-- dsp_used4words - section for function dsp_used4words not yet defined that it should be to review in /formula/for
-            mula.php
     \-- dsp_test_and_samples - section for function dsp_test_and_samples not yet defined that it should be to review in 
             /formula/formula.php
     \-- expression - section for function expression not yet defined that it should be to review in /formula/formula.php
-    \-- direct_assigned_phrases - section for function direct_assigned_phrases not yet defined that it should be to revi
-            ew in /formula/formula.php
-    \-- dsp_unlink_phr - section for function dsp_unlink_phr not yet defined that it should be to review in /formula/for
-            mula.php
     \-- order error - order of section construct and map has difference at db_fld_to_url should be before url_mapper
 \-- formula_calc
+    \-- __construct - section for function __construct is expected to be construct and map in /formula/formula_calc.php
     \-- result - section for function result missing in /formula/formula_calc.php
+    \-- expression_with_numbers - section for function expression_with_numbers missing in /formula/formula_calc.php
+    \-- calculates_phrase - section for function calculates_phrase missing in /formula/formula_calc.php
     \-- tokens - section for function tokens missing in /formula/formula_calc.php
+    \-- arithmetic_tokens - section for function arithmetic_tokens missing in /formula/formula_calc.php
+    \-- missing_operand_phrases - section for function missing_operand_phrases missing in /formula/formula_calc.php
+    \-- missing_operands - section for function missing_operands missing in /formula/formula_calc.php
     \-- operands - section for function operands missing in /formula/formula_calc.php
 \-- formula_link
     \-- name - section for function name is expected to be debug in /formula/formula_link.php
@@ -7128,13 +8359,15 @@
     \-- name_link - section for function name_link not yet defined that it should be display in /formula/formula_list.ph
             p
     \-- tbl - section for function tbl not yet defined that it should be display in /formula/formula_list.php
-    \-- display_old - section for function display_old not yet defined that it should be display in /formula/formula_lis
-            t.php
     \-- order error - order of section display has difference at name_link should be before name_tip
 \-- frontend
     \-- start - section for function start not yet defined that it should be session in /frontend.php
+    \-- admin_url_denied - section for function admin_url_denied not yet defined that it should be session in /frontend.
+            php
     \-- start_ui - section for function start_ui not yet defined that it should be session in /frontend.php
     \-- end - section for function end not yet defined that it should be session in /frontend.php
+    \-- slow_request_log_level - section for function slow_request_log_level not yet defined that it should be session i
+            n /frontend.php
     \-- load_cache - section for function load_cache is expected to be load in /frontend.php
     \-- set_cache - section for function set_cache is expected to be set and get in /frontend.php
     \-- load_dummy_cache_from_test_resources - section for function load_dummy_cache_from_test_resources is expected to 
@@ -7146,7 +8379,21 @@
     \-- url_to_html - section for function url_to_html not yet defined that it should be view in /frontend.php
     \-- send_loading_start - section for function send_loading_start not yet defined that it should be view in /frontend
             .php
+    \-- start_cache - section for function start_cache not yet defined that it should be view in /frontend.php
+    \-- page_user - section for function page_user not yet defined that it should be view in /frontend.php
+    \-- send_loading_theme - section for function send_loading_theme not yet defined that it should be view in /frontend
+            .php
+    \-- theme_update - section for function theme_update not yet defined that it should be view in /frontend.php
+    \-- send_report_start - section for function send_report_start not yet defined that it should be view in /frontend.p
+            hp
+    \-- report_end_html - section for function report_end_html not yet defined that it should be view in /frontend.php
+    \-- report_watch - section for function report_watch not yet defined that it should be view in /frontend.php
+    \-- report_release_session - section for function report_release_session not yet defined that it should be view in /
+            frontend.php
+    \-- export_file - section for function export_file not yet defined that it should be view in /frontend.php
     \-- loading_start - section for function loading_start not yet defined that it should be view in /frontend.php
+    \-- public_page_or_null - section for function public_page_or_null not yet defined that it should be cached page in 
+            /frontend.php
     \-- cached_page_or_null - section for function cached_page_or_null not yet defined that it should be cached page in 
             /frontend.php
     \-- url_to_html_cached - section for function url_to_html_cached not yet defined that it should be cached page in /f
@@ -7159,15 +8406,33 @@
     \-- save_html_page - section for function save_html_page is expected to be save in /frontend.php
     \-- execute_and_next - section for function execute_and_next not yet defined that it should be cached page in /front
             end.php
-    \-- show_view - section for function show_view not yet defined that it should be cached page in /frontend.php
+    \-- save_logoff - section for function save_logoff is expected to be save in /frontend.php
     \-- calculator_saved_text - section for function calculator_saved_text not yet defined that it should be execute in 
             /frontend.php
     \-- calculator_changes - section for function calculator_changes not yet defined that it should be execute in /front
             end.php
+    \-- calculator_new_values - section for function calculator_new_values not yet defined that it should be execute in 
+            /frontend.php
+    \-- calculator_new_links - section for function calculator_new_links not yet defined that it should be execute in /f
+            rontend.php
+    \-- calculator_saved_new_text - section for function calculator_saved_new_text not yet defined that it should be exe
+            cute in /frontend.php
+    \-- calculator_added_text - section for function calculator_added_text not yet defined that it should be execute in 
+            /frontend.php
+    \-- calculator_removed_text - section for function calculator_removed_text not yet defined that it should be execute
+             in /frontend.php
+    \-- calculator_excluded_values - section for function calculator_excluded_values not yet defined that it should be e
+            xecute in /frontend.php
     \-- url_to_back_url - section for function url_to_back_url not yet defined that it should be execute in /frontend.ph
             p
     \-- url_with_selected_phrase - section for function url_with_selected_phrase not yet defined that it should be execu
             te in /frontend.php
+    \-- url_with_wikipedia_refresh - section for function url_with_wikipedia_refresh not yet defined that it should be e
+            xecute in /frontend.php
+    \-- url_with_word_suggestions - section for function url_with_word_suggestions not yet defined that it should be exe
+            cute in /frontend.php
+    \-- url_with_wikidata_refresh - section for function url_with_wikidata_refresh not yet defined that it should be exe
+            cute in /frontend.php
     \-- api_get - section for function api_get not yet defined that it should be api in /frontend.php
 \-- group
     \-- unset_name_tip_dirty - section for function unset_name_tip_dirty not yet defined that it should be set and get i
@@ -7201,6 +8466,7 @@
     \-- percent_decimals - section for function percent_decimals not yet defined that it should be interface in /helper/
             config.php
     \-- digits - section for function digits not yet defined that it should be interface in /helper/config.php
+    \-- high_round - section for function high_round not yet defined that it should be interface in /helper/config.php
     \-- dec_point - section for function dec_point not yet defined that it should be interface in /helper/config.php
     \-- thousand_sep - section for function thousand_sep not yet defined that it should be interface in /helper/config.p
             hp
@@ -7208,6 +8474,10 @@
             config.php
     \-- load - section for function load not yet defined that it should be load in /helper/config.php
     \-- get_by - section for function get_by is expected to be set and get in /helper/config.php
+    \-- links_simple_calculator - section for function links_simple_calculator is expected to be link in /helper/config.
+            php
+    \-- text_by - section for function text_by not yet defined that it should be load in /helper/config.php
+    \-- value_by - section for function value_by not yet defined that it should be load in /helper/config.php
 \-- config_node
     \-- matches - section for function matches not yet defined that it should be info in /helper/config_node.php
     \-- order error - order of section construct and map has difference at api_mapper should be before __construct
@@ -7221,6 +8491,10 @@
     \-- columns_html - section for function columns_html not yet defined that it should be html in /helper/config_tree.p
             hp
     \-- search_form - section for function search_form not yet defined that it should be html in /helper/config_tree.php
+    \-- clear_cache_form - section for function clear_cache_form not yet defined that it should be html in /helper/confi
+            g_tree.php
+    \-- font_select - section for function font_select not yet defined that it should be html in /helper/config_tree.php
+    \-- mode_select - section for function mode_select not yet defined that it should be html in /helper/config_tree.php
     \-- hit_list - section for function hit_list not yet defined that it should be html in /helper/config_tree.php
     \-- marked - section for function marked not yet defined that it should be html in /helper/config_tree.php
     \-- order error - order of section construct and map has difference at api_mapper should be before __construct
@@ -7248,6 +8522,10 @@
             ta_object.php
     \-- add_results_of - section for function add_results_of not yet defined that it should be set and get in /helper/da
             ta_object.php
+    \-- has_results_within - section for function has_results_within not yet defined that it should be set and get in /h
+            elper/data_object.php
+    \-- add_results_within - section for function add_results_within not yet defined that it should be set and get in /h
+            elper/data_object.php
     \-- result_list - section for function result_list not yet defined that it should be set and get in /helper/data_obj
             ect.php
     \-- formula_list - section for function formula_list not yet defined that it should be set and get in /helper/data_o
@@ -7258,6 +8536,8 @@
             php
     \-- view_code_id - section for function view_code_id not yet defined that it should be set and get in /helper/data_o
             bject.php
+    \-- api_json_with_cache - section for function api_json_with_cache not yet defined that it should be set and get in 
+            /helper/data_object.php
     \-- has_view_list - section for function has_view_list not yet defined that it should be set and get in /helper/data
             _object.php
     \-- file_list - section for function file_list not yet defined that it should be set and get in /helper/data_object.
@@ -7278,6 +8558,8 @@
             ect.php
     \-- add_changes - section for function add_changes not yet defined that it should be set and get in /helper/data_obj
             ect.php
+    \-- add_table_csv - section for function add_table_csv not yet defined that it should be set and get in /helper/data
+            _object.php
     \-- add_tier_names - section for function add_tier_names not yet defined that it should be set and get in /helper/da
             ta_object.php
     \-- change_log - section for function change_log not yet defined that it should be set and get in /helper/data_objec
@@ -7298,20 +8580,26 @@
             data_object.php
     \-- end_html_step - section for function end_html_step not yet defined that it should be set and get in /helper/data
             _object.php
+    \-- progress - section for function progress not yet defined that it should be set and get in /helper/data_object.ph
+            p
+    \-- html_step - section for function html_step not yet defined that it should be set and get in /helper/data_object.
+            php
+    \-- build_step_due - section for function build_step_due not yet defined that it should be set and get in /helper/da
+            ta_object.php
     \-- add_id_to_views - section for function add_id_to_views not yet defined that it should be fill in /helper/data_ob
             ject.php
     \-- add_components_to_views - section for function add_components_to_views not yet defined that it should be fill in
              /helper/data_object.php
-\-- mail_sender
-    \-- send - section for function send missing in /helper/mail_sender.php
 \-- number_format
     \-- __construct - section for function __construct is expected to be construct and map in /helper/number_format.php
     \-- group - section for function group missing in /helper/number_format.php
     \-- text - section for function text missing in /helper/number_format.php
     \-- unit_text - section for function unit_text missing in /helper/number_format.php
     \-- unit_conversions - section for function unit_conversions missing in /helper/number_format.php
+    \-- scaling_to_one - section for function scaling_to_one missing in /helper/number_format.php
 \-- url_mapper
     \-- url_to_standard - section for function url_to_standard missing in /helper/url_mapper.php
+    \-- language_of_url - section for function language_of_url missing in /helper/url_mapper.php
     \-- standard_url_to_human - section for function standard_url_to_human missing in /helper/url_mapper.php
     \-- standard_url_to_pod - section for function standard_url_to_pod missing in /helper/url_mapper.php
     \-- human_url_to_json - section for function human_url_to_json missing in /helper/url_mapper.php
@@ -7355,6 +8643,7 @@
     \-- forward_url_page - section for function forward_url_page not yet defined that it should be page in /html/html_ba
             se.php
     \-- start_page - section for function start_page not yet defined that it should be page in /html/html_base.php
+    \-- static_page - section for function static_page not yet defined that it should be page in /html/html_base.php
     \-- header_html - section for function header_html not yet defined that it should be header & footer in /html/html_b
             ase.php
     \-- main_body - section for function main_body not yet defined that it should be header & footer in /html/html_base.
@@ -7362,6 +8651,14 @@
     \-- footer_html - section for function footer_html not yet defined that it should be header & footer in /html/html_b
             ase.php
     \-- header - section for function header not yet defined that it should be header & footer in /html/html_base.php
+    \-- theme_style - section for function theme_style not yet defined that it should be header & footer in /html/html_b
+            ase.php
+    \-- theme_css - section for function theme_css not yet defined that it should be header & footer in /html/html_base.
+            php
+    \-- theme_mode - section for function theme_mode not yet defined that it should be header & footer in /html/html_bas
+            e.php
+    \-- theme_colours - section for function theme_colours not yet defined that it should be header & footer in /html/ht
+            ml_base.php
     \-- navbar - section for function navbar not yet defined that it should be header & footer in /html/html_base.php
     \-- tip_with_names - section for function tip_with_names not yet defined that it should be header & footer in /html/
             html_base.php
@@ -7372,10 +8669,24 @@
     \-- footer - section for function footer not yet defined that it should be header & footer in /html/html_base.php
     \-- loading_start - section for function loading_start not yet defined that it should be header & footer in /html/ht
             ml_base.php
+    \-- frame_start - section for function frame_start not yet defined that it should be header & footer in /html/html_b
+            ase.php
+    \-- frame_step - section for function frame_step not yet defined that it should be header & footer in /html/html_bas
+            e.php
+    \-- frame - section for function frame not yet defined that it should be header & footer in /html/html_base.php
+    \-- ref_to_frame - section for function ref_to_frame not yet defined that it should be header & footer in /html/html
+            _base.php
+    \-- icon_and_text - section for function icon_and_text not yet defined that it should be header & footer in /html/ht
+            ml_base.php
+    \-- refresh - section for function refresh not yet defined that it should be header & footer in /html/html_base.php
+    \-- loading_step - section for function loading_step not yet defined that it should be header & footer in /html/html
+            _base.php
     \-- loading_end - section for function loading_end not yet defined that it should be header & footer in /html/html_b
             ase.php
     \-- ref - section for function ref not yet defined that it should be wrapper for the basic html elements used in /ht
             ml/html_base.php
+    \-- blocked_link_text - section for function blocked_link_text not yet defined that it should be wrapper for the bas
+            ic html elements used in /html/html_base.php
     \-- ref_view - section for function ref_view not yet defined that it should be wrapper for the basic html elements u
             sed in /html/html_base.php
     \-- img - section for function img not yet defined that it should be wrapper for the basic html elements used in /ht
@@ -7400,10 +8711,16 @@
             ml/html_base.php
     \-- sub - section for function sub not yet defined that it should be wrapper for the basic html elements used in /ht
             ml/html_base.php
-    \-- url_old - section for function url_old not yet defined that it should be wrapper for internal references used in
-             the html code in /html/html_base.php
+    \-- chemical_formula_subscript - section for function chemical_formula_subscript not yet defined that it should be w
+            rapper for the basic html elements used in /html/html_base.php
+    \-- view_url - section for function view_url not yet defined that it should be wrapper for internal references used 
+            in the html code in /html/html_base.php
+    \-- form_view_hidden - section for function form_view_hidden not yet defined that it should be wrapper for internal 
+            references used in the html code in /html/html_base.php
     \-- url_back - section for function url_back not yet defined that it should be wrapper for internal references used 
             in the html code in /html/html_base.php
+    \-- url_back_as_named - section for function url_back_as_named not yet defined that it should be wrapper for interna
+            l references used in the html code in /html/html_base.php
     \-- pre_url_part - section for function pre_url_part not yet defined that it should be wrapper for internal referenc
             es used in the html code in /html/html_base.php
     \-- url_with_back - section for function url_with_back not yet defined that it should be wrapper for internal refere
@@ -7414,6 +8731,8 @@
             rences used in the html code in /html/html_base.php
     \-- url_with_user - section for function url_with_user not yet defined that it should be wrapper for internal refere
             nces used in the html code in /html/html_base.php
+    \-- url_with_language - section for function url_with_language not yet defined that it should be wrapper for interna
+            l references used in the html code in /html/html_base.php
     \-- form_user - section for function form_user not yet defined that it should be wrapper for internal references use
             d in the html code in /html/html_base.php
     \-- url_with_id_var - section for function url_with_id_var not yet defined that it should be wrapper for internal re
@@ -7427,9 +8746,12 @@
     \-- text_h2 - section for function text_h2 not yet defined that it should be text formatting in /html/html_base.php
     \-- text_h3 - section for function text_h3 not yet defined that it should be text formatting in /html/html_base.php
     \-- text_h4 - section for function text_h4 not yet defined that it should be text formatting in /html/html_base.php
+    \-- form_section_title - section for function form_section_title not yet defined that it should be text formatting i
+            n /html/html_base.php
     \-- logo - section for function logo not yet defined that it should be images in /html/html_base.php
     \-- logo_big - section for function logo_big not yet defined that it should be images in /html/html_base.php
     \-- logo_flex - section for function logo_flex not yet defined that it should be images in /html/html_base.php
+    \-- logo_url - section for function logo_url not yet defined that it should be images in /html/html_base.php
     \-- th - section for function th not yet defined that it should be the HTML table functions used in zukunft.com in /
             html/html_base.php
     \-- lf - section for function lf not yet defined that it should be the HTML table functions used in zukunft.com in /
@@ -7450,6 +8772,10 @@
             used in zukunft.com in /html/html_base.php
     \-- tbl_start_hist - section for function tbl_start_hist not yet defined that it should be the HTML table functions 
             used in zukunft.com in /html/html_base.php
+    \-- tbl_design - section for function tbl_design not yet defined that it should be the HTML table functions used in 
+            zukunft.com in /html/html_base.php
+    \-- table_design_configured - section for function table_design_configured not yet defined that it should be the HTM
+            L table functions used in zukunft.com in /html/html_base.php
     \-- tbl_start_pur - section for function tbl_start_pur not yet defined that it should be the HTML table functions us
             ed in zukunft.com in /html/html_base.php
     \-- tbl_start_borderless_grey - section for function tbl_start_borderless_grey not yet defined that it should be the
@@ -7482,10 +8808,8 @@
             kunft.com in /html/html_base.php
     \-- about_body - section for function about_body not yet defined that it should be the form HTML elements used in zu
             kunft.com in /html/html_base.php
-    \-- edit_url - section for function edit_url not yet defined that it should be output device specific support functi
-            ons for the pure HTML version in /html/html_base.php
-    \-- list_sort - section for function list_sort not yet defined that it should be output device specific support func
-            tions for the pure HTML version in /html/html_base.php
+    \-- docs_page - section for function docs_page not yet defined that it should be the form HTML elements used in zuku
+            nft.com in /html/html_base.php
     \-- list - section for function list not yet defined that it should be output device specific support functions for 
             the pure HTML version in /html/html_base.php
     \-- dsp_tbl_width - section for function dsp_tbl_width not yet defined that it should be to dismiss / replace in /ht
@@ -7534,14 +8858,16 @@
             tml_base.php
     \-- dsp_form_hidden - section for function dsp_form_hidden not yet defined that it should be to dismiss / replace in
              /html/html_base.php
-    \-- dsp_form_text - section for function dsp_form_text not yet defined that it should be to dismiss / replace in /ht
-            ml/html_base.php
-    \-- dsp_form_text_big - section for function dsp_form_text_big not yet defined that it should be to dismiss / replac
-            e in /html/html_base.php
     \-- dsp_form_fld_checkbox - section for function dsp_form_fld_checkbox not yet defined that it should be to dismiss 
             / replace in /html/html_base.php
     \-- dsp_form_file_select - section for function dsp_form_file_select not yet defined that it should be to dismiss / 
             replace in /html/html_base.php
+    \-- line_diagram - section for function line_diagram not yet defined that it should be base elements - functions for
+             all html elements used in zukunft.com in /html/html_base.php
+    \-- label_no_for - section for function label_no_for not yet defined that it should be base elements - functions for
+             all html elements used in zukunft.com in /html/html_base.php
+    \-- input_checkbox - section for function input_checkbox not yet defined that it should be base elements - functions
+             for all html elements used in zukunft.com in /html/html_base.php
     \-- label - section for function label not yet defined that it should be base elements - functions for all html elem
             ents used in zukunft.com in /html/html_base.php
     \-- button_refresh_text - section for function button_refresh_text not yet defined that it should be base elements -
@@ -7556,6 +8882,10 @@
             ents used in zukunft.com in /html/html_base.php
     \-- input_number - section for function input_number not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
+    \-- input_range - section for function input_range not yet defined that it should be base elements - functions for a
+            ll html elements used in zukunft.com in /html/html_base.php
+    \-- input_number_cell - section for function input_number_cell not yet defined that it should be base elements - fun
+            ctions for all html elements used in zukunft.com in /html/html_base.php
     \-- number_value - section for function number_value not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
     \-- div_form - section for function div_form not yet defined that it should be base elements - functions for all htm
@@ -7602,6 +8932,9 @@
             _base.php
     \-- main - section for function main not yet defined that it should be internal in /html/html_base.php
     \-- div - section for function div not yet defined that it should be internal in /html/html_base.php
+    \-- fieldset_disabled - section for function fieldset_disabled not yet defined that it should be internal in /html/h
+            tml_base.php
+    \-- div_at - section for function div_at not yet defined that it should be internal in /html/html_base.php
     \-- block - section for function block not yet defined that it should be internal in /html/html_base.php
     \-- concat_text - section for function concat_text not yet defined that it should be internal in /html/html_base.php
     \-- concat_entry_text - section for function concat_entry_text not yet defined that it should be internal in /html/h
@@ -7612,10 +8945,13 @@
             tml_base.php
     \-- nav - section for function nav not yet defined that it should be internal in /html/html_base.php
     \-- div_bs - section for function div_bs not yet defined that it should be internal in /html/html_base.php
+    \-- button_icon - section for function button_icon not yet defined that it should be internal in /html/html_base.php
     \-- button - section for function button not yet defined that it should be internal in /html/html_base.php
     \-- button_bs - section for function button_bs not yet defined that it should be internal in /html/html_base.php
     \-- list_item - section for function list_item not yet defined that it should be internal in /html/html_base.php
     \-- details - section for function details not yet defined that it should be internal in /html/html_base.php
+    \-- text_area_read_only - section for function text_area_read_only not yet defined that it should be internal in /ht
+            ml/html_base.php
     \-- definition - section for function definition not yet defined that it should be internal in /html/html_base.php
     \-- mark - section for function mark not yet defined that it should be internal in /html/html_base.php
     \-- search_input - section for function search_input not yet defined that it should be internal in /html/html_base.p
@@ -7629,6 +8965,74 @@
 \-- html_selector
     \-- display - section for function display missing in /html/html_selector.php
     \-- end_selector - section for function end_selector missing in /html/html_selector.php
+\-- markdown
+    \-- doc_path - section for function doc_path missing in /html/markdown.php
+    \-- is_doc_file - section for function is_doc_file is expected to be info in /html/markdown.php
+    \-- doc_url - section for function doc_url missing in /html/markdown.php
+    \-- doc_in_language - section for function doc_in_language missing in /html/markdown.php
+    \-- doc_of_translation - section for function doc_of_translation missing in /html/markdown.php
+    \-- doc_translations - section for function doc_translations missing in /html/markdown.php
+    \-- title - section for function title missing in /html/markdown.php
+    \-- to_html - section for function to_html missing in /html/markdown.php
+\-- pdf_font
+    \-- __construct - section for function __construct is expected to be construct and map in /html/pdf_font.php
+    \-- has_glyphs - section for function has_glyphs not yet defined that it should be get in /html/pdf_font.php
+    \-- glyph_id - section for function glyph_id not yet defined that it should be get in /html/pdf_font.php
+    \-- has_glyph - section for function has_glyph not yet defined that it should be get in /html/pdf_font.php
+    \-- width - section for function width not yet defined that it should be get in /html/pdf_font.php
+    \-- objects - section for function objects not yet defined that it should be output in /html/pdf_font.php
+\-- pdf_writer
+    \-- __construct - section for function __construct is expected to be construct and map in /html/pdf_writer.php
+    \-- set_footer - section for function set_footer is expected to be set and get in /html/pdf_writer.php
+    \-- image - section for function image not yet defined that it should be add in /html/pdf_writer.php
+    \-- title - section for function title not yet defined that it should be add in /html/pdf_writer.php
+    \-- heading - section for function heading not yet defined that it should be add in /html/pdf_writer.php
+    \-- text - section for function text not yet defined that it should be add in /html/pdf_writer.php
+    \-- page_break - section for function page_break not yet defined that it should be add in /html/pdf_writer.php
+    \-- fits_portrait - section for function fits_portrait not yet defined that it should be add in /html/pdf_writer.php
+    \-- space - section for function space not yet defined that it should be add in /html/pdf_writer.php
+    \-- table - section for function table not yet defined that it should be add in /html/pdf_writer.php
+    \-- output - section for function output not yet defined that it should be output in /html/pdf_writer.php
+    \-- plain_text - section for function plain_text not yet defined that it should be output in /html/pdf_writer.php
+    \-- text_width - section for function text_width not yet defined that it should be internal in /html/pdf_writer.php
+    \-- text_code - section for function text_code not yet defined that it should be internal in /html/pdf_writer.php
+\-- pinned_pages
+    \-- __construct - section for function __construct is expected to be construct and map in /html/pinned_pages.php
+    \-- update - section for function update not yet defined that it should be update in /html/pinned_pages.php
+    \-- urls - section for function urls not yet defined that it should be update in /html/pinned_pages.php
+    \-- url_in_own_language - section for function url_in_own_language not yet defined that it should be update in /html
+            /pinned_pages.php
+    \-- own_language - section for function own_language not yet defined that it should be update in /html/pinned_pages.
+            php
+    \-- pinned_url - section for function pinned_url not yet defined that it should be update in /html/pinned_pages.php
+    \-- pages - section for function pages not yet defined that it should be update in /html/pinned_pages.php
+    \-- outdated_pages - section for function outdated_pages not yet defined that it should be update in /html/pinned_pa
+            ges.php
+    \-- write - section for function write not yet defined that it should be update in /html/pinned_pages.php
+    \-- has_pinned_views - section for function has_pinned_views not yet defined that it should be configuration in /htm
+            l/pinned_pages.php
+    \-- pinned_views - section for function pinned_views not yet defined that it should be configuration in /html/pinned
+            _pages.php
+    \-- pinned_views_linked - section for function pinned_views_linked not yet defined that it should be configuration i
+            n /html/pinned_pages.php
+    \-- pinned_views_in - section for function pinned_views_in not yet defined that it should be configuration in /html/
+            pinned_pages.php
+    \-- pinned_views_active - section for function pinned_views_active not yet defined that it should be configuration i
+            n /html/pinned_pages.php
+    \-- pinned_views_inactive - section for function pinned_views_inactive not yet defined that it should be configurati
+            on in /html/pinned_pages.php
+    \-- pin_languages - section for function pin_languages not yet defined that it should be configuration in /html/pinn
+            ed_pages.php
+    \-- pin_text - section for function pin_text not yet defined that it should be configuration in /html/pinned_pages.p
+            hp
+    \-- pin_is_active - section for function pin_is_active not yet defined that it should be configuration in /html/pinn
+            ed_pages.php
+    \-- pinned_views_all - section for function pinned_views_all not yet defined that it should be configuration in /htm
+            l/pinned_pages.php
+    \-- start_texts - section for function start_texts not yet defined that it should be configuration in /html/pinned_p
+            ages.php
+    \-- startup_msg_id - section for function startup_msg_id not yet defined that it should be configuration in /html/pi
+            nned_pages.php
 \-- rest_call
     \-- class_to_api_name - section for function class_to_api_name missing in /html/rest_call.php
     \-- api_call_id - section for function api_call_id missing in /html/rest_call.php
@@ -7636,6 +9040,7 @@
     \-- api_call_name - section for function api_call_name missing in /html/rest_call.php
     \-- api_get - section for function api_get missing in /html/rest_call.php
     \-- data_with_user - section for function data_with_user missing in /html/rest_call.php
+    \-- url_with_language - section for function url_with_language missing in /html/rest_call.php
     \-- api_post - section for function api_post missing in /html/rest_call.php
     \-- api_put - section for function api_put missing in /html/rest_call.php
     \-- api_del - section for function api_del missing in /html/rest_call.php
@@ -7702,7 +9107,6 @@
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /phrase/phra
             se.php
     \-- api_array - section for function api_array not yet defined that it should be api in /phrase/phrase.php
-    \-- set_from_json - section for function set_from_json is expected to be set and get in /phrase/phrase.php
     \-- id - section for function id not yet defined that it should be set and get in /phrase/phrase.php
     \-- obj_id - section for function obj_id not yet defined that it should be set and get in /phrase/phrase.php
     \-- is_word - section for function is_word is expected to be info in /phrase/phrase.php
@@ -7719,11 +9123,20 @@
     \-- similar - section for function similar not yet defined that it should be related in /phrase/phrase.php
     \-- name_tip - section for function name_tip not yet defined that it should be base in /phrase/phrase.php
     \-- name_link - section for function name_link not yet defined that it should be base in /phrase/phrase.php
+    \-- name_link_to - section for function name_link_to not yet defined that it should be base in /phrase/phrase.php
+    \-- name_link_short - section for function name_link_short not yet defined that it should be base in /phrase/phrase.
+            php
+    \-- name_without_qualifier - section for function name_without_qualifier not yet defined that it should be base in /
+            phrase/phrase.php
     \-- name_link_plural - section for function name_link_plural not yet defined that it should be base in /phrase/phras
             e.php
     \-- name_link_with_tip - section for function name_link_with_tip not yet defined that it should be base in /phrase/p
             hrase.php
     \-- own_view_id - section for function own_view_id not yet defined that it should be base in /phrase/phrase.php
+    \-- is_calculator_refinement - section for function is_calculator_refinement is expected to be info in /phrase/phras
+            e.php
+    \-- view_id - section for function view_id not yet defined that it should be base in /phrase/phrase.php
+    \-- edit_view_id - section for function edit_view_id not yet defined that it should be base in /phrase/phrase.php
     \-- dsp_tbl_cell - section for function dsp_tbl_cell not yet defined that it should be base in /phrase/phrase.php
     \-- is_or_can_be - section for function is_or_can_be is expected to be info in /phrase/phrase.php
     \-- dsp_graph - section for function dsp_graph not yet defined that it should be to review in /phrase/phrase.php
@@ -7739,9 +9152,15 @@
             e/phrase.php
     \-- wrd_lst - section for function wrd_lst not yet defined that it should be to review in /phrase/phrase.php
     \-- dsp_tbl - section for function dsp_tbl not yet defined that it should be to review in /phrase/phrase.php
-    \-- order error - order of section set and get has difference at id should be before set_id
+    \-- wikipedia_confirm_url - section for function wikipedia_confirm_url not yet defined that it should be wikipedia i
+            n /phrase/phrase.php
+    \-- confirm_url_of_refresh - section for function confirm_url_of_refresh not yet defined that it should be wikipedia
+             in /phrase/phrase.php
+    \-- save_ref_rows - section for function save_ref_rows is expected to be save in /phrase/phrase.php
+    \-- save_triple_rows - section for function save_triple_rows is expected to be save in /phrase/phrase.php
 \-- phrase_data
     \-- load_from_walk - section for function load_from_walk is expected to be load in /phrase/phrase_data.php
+    \-- walk_of_answer - section for function walk_of_answer missing in /phrase/phrase_data.php
     \-- fill - section for function fill is expected to be modify in /phrase/phrase_data.php
 \-- phrase_list
     \-- url_mapper - section for function url_mapper not yet defined that it should be set and get in /phrase/phrase_lis
@@ -7753,16 +9172,29 @@
             ase_list.php
     \-- sort_definitions - section for function sort_definitions not yet defined that it should be load in /phrase/phras
             e_list.php
+    \-- sort_definitions_of - section for function sort_definitions_of not yet defined that it should be load in /phrase
+            /phrase_list.php
     \-- result_phrases_most_relevant - section for function result_phrases_most_relevant not yet defined that it should 
             be related in /phrase/phrase_list.php
-    \-- child_names - section for function child_names not yet defined that it should be related in /phrase/phrase_list.
-            php
+    \-- child_ids - section for function child_ids not yet defined that it should be related in /phrase/phrase_list.php
     \-- parent_names - section for function parent_names not yet defined that it should be related in /phrase/phrase_lis
             t.php
     \-- with_link_index - section for function with_link_index not yet defined that it should be related in /phrase/phra
             se_list.php
     \-- child_phrases - section for function child_phrases not yet defined that it should be related in /phrase/phrase_l
             ist.php
+    \-- calculators - section for function calculators not yet defined that it should be related in /phrase/phrase_list.
+            php
+    \-- calculator_refines - section for function calculator_refines not yet defined that it should be related in /phras
+            e/phrase_list.php
+    \-- calculator_url - section for function calculator_url not yet defined that it should be related in /phrase/phrase
+            _list.php
+    \-- child_links - section for function child_links not yet defined that it should be related in /phrase/phrase_list.
+            php
+    \-- row_ids - section for function row_ids not yet defined that it should be related in /phrase/phrase_list.php
+    \-- add_view_phrases - section for function add_view_phrases not yet defined that it should be related in /phrase/ph
+            rase_list.php
+    \-- get_by_code_id - section for function get_by_code_id is expected to be set and get in /phrase/phrase_list.php
     \-- parents_all - section for function parents_all not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- sub_types - section for function sub_types not yet defined that it should be related in /phrase/phrase_list.php
@@ -7772,10 +9204,12 @@
             p
     \-- column_list_phrases - section for function column_list_phrases not yet defined that it should be related in /phr
             ase/phrase_list.php
-    \-- column_names - section for function column_names not yet defined that it should be related in /phrase/phrase_lis
-            t.php
+    \-- column_ids - section for function column_ids not yet defined that it should be related in /phrase/phrase_list.ph
+            p
     \-- column_tier - section for function column_tier not yet defined that it should be related in /phrase/phrase_list.
             php
+    \-- column_and_unit - section for function column_and_unit not yet defined that it should be related in /phrase/phra
+            se_list.php
     \-- column_phrases - section for function column_phrases not yet defined that it should be related in /phrase/phrase
             _list.php
     \-- category_subtitle - section for function category_subtitle not yet defined that it should be related in /phrase/
@@ -7825,6 +9259,8 @@
             .php
     \-- ex_scaling_list - section for function ex_scaling_list not yet defined that it should be filter in /phrase/phras
             e_list.php
+    \-- chemical_formula_names - section for function chemical_formula_names not yet defined that it should be filter in
+             /phrase/phrase_list.php
     \-- ex_time - section for function ex_time not yet defined that it should be filter in /phrase/phrase_list.php
     \-- info_list - section for function info_list not yet defined that it should be filter in /phrase/phrase_list.php
     \-- ex_info_list - section for function ex_info_list not yet defined that it should be filter in /phrase/phrase_list
@@ -7842,6 +9278,8 @@
     \-- mainly - section for function mainly not yet defined that it should be modify in /phrase/phrase_list.php
     \-- add_phrase - section for function add_phrase not yet defined that it should be modify in /phrase/phrase_list.php
     \-- remove - section for function remove not yet defined that it should be modify in /phrase/phrase_list.php
+    \-- short_names - section for function short_names not yet defined that it should be modify in /phrase/phrase_list.p
+            hp
     \-- dsp_name - section for function dsp_name not yet defined that it should be modify in /phrase/phrase_list.php
     \-- common - section for function common not yet defined that it should be modify in /phrase/phrase_list.php
     \-- get_grp_id - section for function get_grp_id is expected to be set and get in /phrase/phrase_list.php
@@ -7908,6 +9346,8 @@
     \-- used_url - section for function used_url not yet defined that it should be set and get in /ref/ref.php
     \-- external_key - section for function external_key not yet defined that it should be set and get in /ref/ref.php
     \-- url - section for function url not yet defined that it should be set and get in /ref/ref.php
+    \-- page_time_text - section for function page_time_text not yet defined that it should be set and get in /ref/ref.p
+            hp
     \-- predicate_id - section for function predicate_id not yet defined that it should be set and get in /ref/ref.php
     \-- load_by_id_with_related - section for function load_by_id_with_related is expected to be load in /ref/ref.php
     \-- to_url_array - section for function to_url_array not yet defined that it should be api in /ref/ref.php
@@ -7932,6 +9372,7 @@
     \-- url - section for function url not yet defined that it should be set and get in /ref/source.php
     \-- doi - section for function doi not yet defined that it should be set and get in /ref/source.php
     \-- doi_url - section for function doi_url not yet defined that it should be set and get in /ref/source.php
+    \-- url_or_doi - section for function url_or_doi not yet defined that it should be set and get in /ref/source.php
     \-- sandbox_fld_order - section for function sandbox_fld_order not yet defined that it should be set and get in /ref
             /source.php
     \-- db_fld_to_url - section for function db_fld_to_url not yet defined that it should be set and get in /ref/source.
@@ -7959,6 +9400,9 @@
     \-- display - section for function display not yet defined that it should be display in /result/result.php
     \-- name - section for function name is expected to be debug in /result/result.php
     \-- name_key - section for function name_key not yet defined that it should be display in /result/result.php
+    \-- quality_mark - section for function quality_mark not yet defined that it should be display in /result/result.php
+    \-- outdated_mark - section for function outdated_mark not yet defined that it should be display in /result/result.p
+            hp
     \-- get_description - section for function get_description is expected to be set and get in /result/result.php
     \-- display_linked - section for function display_linked not yet defined that it should be display in /result/result
             .php
@@ -7969,7 +9413,6 @@
     \-- figure - section for function figure not yet defined that it should be cast in /result/result.php
     \-- api_array - section for function api_array not yet defined that it should be interface in /result/result.php
     \-- btn_add - section for function btn_add not yet defined that it should be buttons in /result/result.php
-    \-- explain - section for function explain not yet defined that it should be review in /result/result.php
     \-- order error - order of section display has difference at name should be before display
 \-- result_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /result/result_list.php
@@ -7987,10 +9430,8 @@
     \-- display_linked - section for function display_linked not yet defined that it should be display in /result/result
             _list.php
     \-- table - section for function table not yet defined that it should be display in /result/result_list.php
-    \-- display_old - section for function display_old not yet defined that it should be display in /result/result_list.
-            php
-    \-- frm_links_html - section for function frm_links_html not yet defined that it should be create the pure html (5) 
-            code for all formula links related to this value list in /result/result_list.php
+    \-- frm_links_html - section for function frm_links_html not yet defined that it should be display in /result/result
+            _list.php
 \-- ListBase
     \-- api_mapper_list - section for function api_mapper_list not yet defined that it should be construct and map in /s
             andbox/ListBase.php
@@ -8027,10 +9468,13 @@
             object.php
     \-- pre_value - section for function pre_value not yet defined that it should be construct and map in /sandbox/db_ob
             ject.php
+    \-- is_cleared - section for function is_cleared is expected to be info in /sandbox/db_object.php
     \-- input_valid - section for function input_valid not yet defined that it should be construct and map in /sandbox/d
             b_object.php
     \-- url_is_add_action - section for function url_is_add_action not yet defined that it should be construct and map i
             n /sandbox/db_object.php
+    \-- url_is_change_action - section for function url_is_change_action not yet defined that it should be construct and
+             map in /sandbox/db_object.php
     \-- to_url_array - section for function to_url_array not yet defined that it should be construct and map in /sandbox
             /db_object.php
     \-- sandbox_fld_order - section for function sandbox_fld_order not yet defined that it should be construct and map i
@@ -8124,10 +9568,12 @@
 \-- sandbox_code_id
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /sandbox/san
             dbox_code_id.php
+    \-- to_url_array - section for function to_url_array not yet defined that it should be construct and map in /sandbox
+            /sandbox_code_id.php
     \-- input_valid - section for function input_valid not yet defined that it should be construct and map in /sandbox/s
             andbox_code_id.php
     \-- api_array - section for function api_array not yet defined that it should be api in /sandbox/sandbox_code_id.php
-    \-- order error - order of section construct and map has difference at input_valid should be before api_mapper
+    \-- order error - order of section construct and map has difference at to_url_array should be before api_mapper
 \-- sandbox_link
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /sandbox/san
             dbox_link.php
@@ -8164,6 +9610,10 @@
     \-- order error - order of section base has difference at name_link should be before name_tip
 \-- sandbox_named
     \-- name - section for function name is expected to be debug in /sandbox/sandbox_named.php
+    \-- name_to_edit - section for function name_to_edit not yet defined that it should be set and get in /sandbox/sandb
+            ox_named.php
+    \-- description_to_edit - section for function description_to_edit not yet defined that it should be set and get in 
+            /sandbox/sandbox_named.php
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /sandbox/sandbox_named.php
     \-- api_array - section for function api_array not yet defined that it should be api in /sandbox/sandbox_named.php
     \-- input_valid - section for function input_valid not yet defined that it should be api in /sandbox/sandbox_named.p
@@ -8177,7 +9627,8 @@
     \-- name_link_plural - section for function name_link_plural not yet defined that it should be base in /sandbox/sand
             box_named.php
     \-- calc_view_id - section for function calc_view_id is expected to be ui support in /sandbox/sandbox_named.php
-    \-- order error - order of section base has difference at name_link should be before name_tip
+    \-- order error - order of section set and get has difference at set_description should be before name_to_edit,
+            order of section base has difference at name_link should be before name_tip
 \-- sandbox_typed
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /sandbox/san
             dbox_typed.php
@@ -8216,6 +9667,8 @@
             dbox_value.php
     \-- quality_mark - section for function quality_mark not yet defined that it should be display in /sandbox/sandbox_v
             alue.php
+    \-- note_mark - section for function note_mark not yet defined that it should be display in /sandbox/sandbox_value.p
+            hp
     \-- name_link - section for function name_link not yet defined that it should be display in /sandbox/sandbox_value.p
             hp
     \-- phrase_link_list - section for function phrase_link_list not yet defined that it should be display in /sandbox/s
@@ -8245,6 +9698,7 @@
     \-- status - section for function status not yet defined that it should be set and get in /system/job.php
     \-- priority - section for function priority not yet defined that it should be set and get in /system/job.php
     \-- user_name - section for function user_name not yet defined that it should be set and get in /system/job.php
+    \-- name - section for function name is expected to be debug in /system/job.php
     \-- is_open - section for function is_open is expected to be info in /system/job.php
     \-- is_delayed - section for function is_delayed is expected to be info in /system/job.php
     \-- change - section for function change not yet defined that it should be modify in /system/job.php
@@ -8267,6 +9721,13 @@
     \-- display - section for function display not yet defined that it should be display in /system/job_list.php
     \-- display_with_actions - section for function display_with_actions not yet defined that it should be display in /s
             ystem/job_list.php
+    \-- display_dashboard - section for function display_dashboard not yet defined that it should be display in /system/
+            job_list.php
+    \-- dashboard - section for function dashboard not yet defined that it should be display in /system/job_list.php
+    \-- active_by_start - section for function active_by_start not yet defined that it should be display in /system/job_
+            list.php
+    \-- ended_newest - section for function ended_newest not yet defined that it should be display in /system/job_list.p
+            hp
     \-- pending_first - section for function pending_first not yet defined that it should be display in /system/job_list
             .php
     \-- open_oldest_first - section for function open_oldest_first not yet defined that it should be display in /system/
@@ -8297,7 +9758,8 @@
     \-- owner - section for function owner not yet defined that it should be display in /system/sys_log.php
     \-- owner_name - section for function owner_name not yet defined that it should be display in /system/sys_log.php
     \-- status_name - section for function status_name not yet defined that it should be display in /system/sys_log.php
-    \-- order error - order of section display has difference at header should be before page_view
+    \-- name - section for function name is expected to be debug in /system/sys_log.php
+    \-- order error - order of section display has difference at name should be before header
 \-- sys_log_list
     \-- api_load - section for function api_load not yet defined that it should be load in /system/sys_log_list.php
     \-- api_json - section for function api_json not yet defined that it should be api in /system/sys_log_list.php
@@ -8337,6 +9799,22 @@
             p
     \-- head - section for function head not yet defined that it should be select in /system/system_time_list.php
     \-- display - section for function display not yet defined that it should be display in /system/system_time_list.php
+\-- wikidata_import
+    \-- __construct - section for function __construct is expected to be construct and map in /system/wikidata_import.ph
+            p
+    \-- load - section for function load not yet defined that it should be api in /system/wikidata_import.php
+    \-- confirmed_import - section for function confirmed_import not yet defined that it should be api in /system/wikida
+            ta_import.php
+    \-- has_item - section for function has_item not yet defined that it should be api in /system/wikidata_import.php
+    \-- checksum - section for function checksum not yet defined that it should be api in /system/wikidata_import.php
+    \-- html - section for function html not yet defined that it should be html in /system/wikidata_import.php
+    \-- key_form - section for function key_form not yet defined that it should be html in /system/wikidata_import.php
+\-- language_list
+    \-- select_list_item - section for function select_list_item not yet defined that it should be selectors in /types/l
+            anguage_list.php
+    \-- start_page_links - section for function start_page_links not yet defined that it should be selectors in /types/l
+            anguage_list.php
+    \-- selector - section for function selector not yet defined that it should be selectors in /types/language_list.php
 \-- type_list
     \-- reset - section for function reset is expected to be construct and map in /types/type_list.php
     \-- set_from_json_array - section for function set_from_json_array is expected to be set and get in /types/type_list
@@ -8345,6 +9823,7 @@
     \-- lst_key_sort_by_name - section for function lst_key_sort_by_name missing in /types/type_list.php
     \-- lst - section for function lst missing in /types/type_list.php
     \-- db_id_list - section for function db_id_list missing in /types/type_list.php
+    \-- code_ids - section for function code_ids missing in /types/type_list.php
     \-- id - section for function id missing in /types/type_list.php
     \-- id_by_name - section for function id_by_name missing in /types/type_list.php
     \-- get_code_id - section for function get_code_id is expected to be set and get in /types/type_list.php
@@ -8357,6 +9836,7 @@
     \-- name_link - section for function name_link not yet defined that it should be display in /types/type_list.php
     \-- sort_by_name - section for function sort_by_name not yet defined that it should be display in /types/type_list.p
             hp
+    \-- sort_by_id - section for function sort_by_id not yet defined that it should be display in /types/type_list.php
     \-- sort_by_impact - section for function sort_by_impact not yet defined that it should be display in /types/type_li
             st.php
     \-- default_id - section for function default_id not yet defined that it should be display in /types/type_list.php
@@ -8374,6 +9854,8 @@
             s in /types/type_lists.php
     \-- url_key_to_type_list - section for function url_key_to_type_list not yet defined that it should be type list by 
             class in /types/type_lists.php
+    \-- view_code_ids - section for function view_code_ids not yet defined that it should be set and get in /types/type_
+            lists.php
     \-- log_err - section for function log_err is expected to be log in /types/type_lists.php
     \-- order error - order of section set and get has difference at get_view_by_id should be before set_from_json_array
 \-- type_object
@@ -8403,6 +9885,8 @@
     \-- id_for_url - section for function id_for_url not yet defined that it should be info in /user/user.php
     \-- uses_standard_data - section for function uses_standard_data not yet defined that it should be info in /user/use
             r.php
+    \-- can_use_admin_masks - section for function can_use_admin_masks not yet defined that it should be info in /user/u
+            ser.php
     \-- sees_admin_fields - section for function sees_admin_fields not yet defined that it should be info in /user/user.
             php
     \-- can_set_type_id - section for function can_set_type_id not yet defined that it should be info in /user/user.php
@@ -8439,6 +9923,8 @@
 \-- user_message
     \-- __construct - section for function __construct is expected to be construct and map in /user/user_message.php
     \-- reset - section for function reset is expected to be construct and map in /user/user_message.php
+    \-- clone_reset - section for function clone_reset missing in /user/user_message.php
+    \-- can_open_mask - section for function can_open_mask missing in /user/user_message.php
     \-- api_array - section for function api_array not yet defined that it should be api in /user/user_message.php
     \-- api_json - section for function api_json not yet defined that it should be api in /user/user_message.php
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /user/user_message.php
@@ -8452,10 +9938,16 @@
     \-- add_warning - section for function add_warning not yet defined that it should be add in /user/user_message.php
     \-- add_message - section for function add_message not yet defined that it should be add in /user/user_message.php
     \-- add_info - section for function add_info not yet defined that it should be add in /user/user_message.php
+    \-- var_message_text - section for function var_message_text not yet defined that it should be add in /user/user_mes
+            sage.php
     \-- get_last_info - section for function get_last_info is expected to be set and get in /user/user_message.php
     \-- add_info_html - section for function add_info_html not yet defined that it should be add in /user/user_message.p
             hp
     \-- get_last_info_html - section for function get_last_info_html is expected to be set and get in /user/user_message
+            .php
+    \-- add_done_html - section for function add_done_html not yet defined that it should be add in /user/user_message.p
+            hp
+    \-- get_last_done_html - section for function get_last_done_html is expected to be set and get in /user/user_message
             .php
     \-- has_msg_id - section for function has_msg_id not yet defined that it should be add in /user/user_message.php
     \-- has_info - section for function has_info not yet defined that it should be add in /user/user_message.php
@@ -8471,12 +9963,17 @@
     \-- svg - section for function svg not yet defined that it should be chart in /value/table_chart.php
 \-- table_model
     \-- __construct - section for function __construct is expected to be construct and map in /value/table_model.php
+    \-- shown - section for function shown missing in /value/table_model.php
+    \-- shown_lst - section for function shown_lst missing in /value/table_model.php
+    \-- shown_labels - section for function shown_labels missing in /value/table_model.php
+    \-- row_name - section for function row_name missing in /value/table_model.php
     \-- value_col_ids - section for function value_col_ids missing in /value/table_model.php
     \-- phrase_col_ids - section for function phrase_col_ids missing in /value/table_model.php
-    \-- col_id_by_name - section for function col_id_by_name missing in /value/table_model.php
+    \-- col_id_by_phrase - section for function col_id_by_phrase missing in /value/table_model.php
     \-- cell_numbers - section for function cell_numbers missing in /value/table_model.php
+    \-- cell_centres - section for function cell_centres missing in /value/table_model.php
     \-- has_column - section for function has_column missing in /value/table_model.php
-    \-- col_id_of_name - section for function col_id_of_name missing in /value/table_model.php
+    \-- col_id_of_phrase - section for function col_id_of_phrase missing in /value/table_model.php
     \-- sort_rows - section for function sort_rows missing in /value/table_model.php
 \-- value
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /value/value
@@ -8484,6 +9981,8 @@
     \-- db_fld_to_url - section for function db_fld_to_url not yet defined that it should be construct and map in /value
             /value.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /value/value.php
+    \-- has_external_source - section for function has_external_source not yet defined that it should be set and get in 
+            /value/value.php
     \-- get - section for function get not yet defined that it should be set and get in /value/value.php
     \-- api_array - section for function api_array not yet defined that it should be api in /value/value.php
     \-- match_all - section for function match_all not yet defined that it should be select in /value/value.php
@@ -8510,22 +10009,15 @@
     \-- dsp_tbl_std - section for function dsp_tbl_std not yet defined that it should be to review in /value/value.php
     \-- dsp_tbl_usr - section for function dsp_tbl_usr not yet defined that it should be to review in /value/value.php
     \-- dsp_tbl - section for function dsp_tbl not yet defined that it should be to review in /value/value.php
-    \-- dsp_hist - section for function dsp_hist not yet defined that it should be to review in /value/value.php
-    \-- dsp_hist_links - section for function dsp_hist_links not yet defined that it should be to review in /value/value
-            .php
-    \-- dsp_samples - section for function dsp_samples not yet defined that it should be TODO Prio 2 recreate based on t
-            he group in /value/value.php
-    \-- dsp_add_fast - section for function dsp_add_fast not yet defined that it should be TODO Prio 2 recreate based on
-             the group in /value/value.php
-    \-- dsp_edit - section for function dsp_edit not yet defined that it should be TODO Prio 2 recreate based on the gro
-            up in /value/value.php
-    \-- display - section for function display not yet defined that it should be TODO Prio 2 recreate based on the group
-             in /value/value.php
+    \-- display - section for function display not yet defined that it should be to review in /value/value.php
     \-- order error - order of section construct and map has difference at db_fld_to_url should be before url_mapper,
-            order of section base has difference at name_link should be before name_tip
+            order of section base has difference at name_link should be before name_tip,
+            order of section to review has difference at display should be before dsp_tbl
 \-- value_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /value/value_list.php
     \-- phrase_list - section for function phrase_list is expected to be cast in /value/value_list.php
+    \-- phrase_list_with_sides - section for function phrase_list_with_sides not yet defined that it should be load in /
+            value/value_list.php
     \-- get_by_names - section for function get_by_names is expected to be set and get in /value/value_list.php
     \-- add - section for function add not yet defined that it should be modify in /value/value_list.php
     \-- add_results - section for function add_results not yet defined that it should be modify in /value/value_list.php
@@ -8547,6 +10039,8 @@
             p
     \-- columns_menu_items - section for function columns_menu_items not yet defined that it should be display in /value
             /value_list.php
+    \-- export_menu_items - section for function export_menu_items not yet defined that it should be display in /value/v
+            alue_list.php
     \-- list_unit - section for function list_unit not yet defined that it should be display in /value/value_list.php
     \-- table - section for function table not yet defined that it should be display in /value/value_list.php
     \-- common_phrases - section for function common_phrases not yet defined that it should be info in /value/value_list
@@ -8554,7 +10048,6 @@
     \-- phrase_groups - section for function phrase_groups not yet defined that it should be info in /value/value_list.p
             hp
     \-- dsp_table - section for function dsp_table not yet defined that it should be to review in /value/value_list.php
-    \-- html - section for function html not yet defined that it should be to review in /value/value_list.php
     \-- order error - order of section modify has difference at filter should be before add_results,
             order of section display has difference at table should be before list_most_relevant
 \-- verb
@@ -8606,18 +10099,14 @@
             hp
     \-- dsp_navbar_html_no_view - section for function dsp_navbar_html_no_view not yet defined that it should be to revi
             ew / deprecate in /view/view.php
-    \-- dsp_edit - section for function dsp_edit not yet defined that it should be to review in /view/view.php
     \-- dsp_hist - section for function dsp_hist not yet defined that it should be to review in /view/view.php
     \-- dsp_hist_links - section for function dsp_hist_links not yet defined that it should be to review in /view/view.p
             hp
-    \-- selector_page - section for function selector_page not yet defined that it should be to review in /view/view.php
     \-- log_err - section for function log_err is expected to be log in /view/view.php
     \-- open_link - section for function open_link not yet defined that it should be display in /view/view.php
     \-- used_link - section for function used_link not yet defined that it should be display in /view/view.php
     \-- switch_link - section for function switch_link not yet defined that it should be display in /view/view.php
-    \-- edit_link - section for function edit_link not yet defined that it should be display in /view/view.php
     \-- name_linked - section for function name_linked not yet defined that it should be display in /view/view.php
-    \-- order error - order of section to review has difference at log_err should be before selector_page
 \-- view_base
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /view/view_b
             ase.php
@@ -8633,14 +10122,13 @@
     \-- order error - order of section construct and map has difference at url_mapper should be before __construct
 \-- view_exe
     \-- show - section for function show not yet defined that it should be execute in /view/view_exe.php
+    \-- build_step_of_type - section for function build_step_of_type not yet defined that it should be execute in /view/
+            view_exe.php
     \-- add_page_cache - section for function add_page_cache not yet defined that it should be execute in /view/view_exe
             .php
-    \-- dsp_edit - section for function dsp_edit not yet defined that it should be to review in /view/view_exe.php
     \-- dsp_hist - section for function dsp_hist not yet defined that it should be to review in /view/view_exe.php
     \-- dsp_hist_links - section for function dsp_hist_links not yet defined that it should be to review in /view/view_e
             xe.php
-    \-- selector_page - section for function selector_page not yet defined that it should be to review in /view/view_exe
-            .php
 \-- view_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /view/view_list.php
     \-- component_names - section for function component_names not yet defined that it should be base in /view/view_list
@@ -8650,6 +10138,8 @@
     \-- name_link - section for function name_link not yet defined that it should be base in /view/view_list.php
     \-- sort_by_name - section for function sort_by_name not yet defined that it should be base in /view/view_list.php
     \-- default_id - section for function default_id not yet defined that it should be info in /view/view_list.php
+    \-- default_code_id - section for function default_code_id not yet defined that it should be info in /view/view_list
+            .php
     \-- only_type - section for function only_type not yet defined that it should be filter in /view/view_list.php
     \-- selector - section for function selector not yet defined that it should be select in /view/view_list.php
     \-- order error - order of section base has difference at name_tip should be before names
@@ -8713,7 +10203,8 @@
     \-- display_linked - section for function display_linked not yet defined that it should be to review in /word/triple
             .php
     \-- order error - order of section construct and map has difference at db_fld_to_url should be before input_valid,
-            order of section set and get has difference at get_plural should be before set
+            order of section set and get has difference at get_verb should be before get_from,
+            order of section to review has difference at display_linked should be before dsp_r
 \-- triple_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /word/triple_list.php
     \-- get_by_verb - section for function get_by_verb is expected to be set and get in /word/triple_list.php
@@ -8721,7 +10212,6 @@
     \-- names_linked - section for function names_linked not yet defined that it should be display in /word/triple_list.
             php
     \-- tbl - section for function tbl not yet defined that it should be display in /word/triple_list.php
-    \-- graph - section for function graph not yet defined that it should be display in /word/triple_list.php
     \-- time_lst - section for function time_lst not yet defined that it should be select in /word/triple_list.php
     \-- measure_lst - section for function measure_lst not yet defined that it should be select in /word/triple_list.php
     \-- scaling_lst - section for function scaling_lst not yet defined that it should be select in /word/triple_list.php
@@ -8754,6 +10244,9 @@
     \-- db_fld_to_url - section for function db_fld_to_url not yet defined that it should be construct and map in /word/
             word.php
     \-- api_array - section for function api_array not yet defined that it should be api in /word/word.php
+    \-- suggestion_url - section for function suggestion_url not yet defined that it should be load in /word/word.php
+    \-- url_with_suggestions - section for function url_with_suggestions not yet defined that it should be load in /word
+            /word.php
     \-- impact - section for function impact not yet defined that it should be set and get in /word/word.php
     \-- word - section for function word not yet defined that it should be cast in /word/word.php
     \-- parents - section for function parents is expected to be foaf in /word/word.php
@@ -8822,17 +10315,20 @@
     \-- url_mapper
         \-- component - set the vars of this component bases on the url array
         \-- formula_link - set the vars of this word frontend object bases on the url array
+        \-- phrase - set the vars of this phrase frontend object based on the url array
         \-- sandbox_link - set the vars of this sandbox link object bases on the url array
     \-- input_valid
         \-- component - besides the base checks the ui message links are code links like the code id, so a change
     \-- api_mapper
         \-- figure_list - set the vars of this figure list based on the given json
         \-- formula_link - set the vars this formula link bases on the api json array
+        \-- phrase - set the vars of this phrase frontend object bases on the api json array
         \-- sandbox_link - set the vars this sandbox link bases on the api json array
     \-- __construct
         \-- frontend - define the settings for this word object
         \-- data_object - init the data object vars and set the lists based on the given api json
-        \-- user_request - @param user_backend $usr_backend the backend user, updated in place e.g. on login
+        \-- user_request - @param user_message $msg the message buffer enriched with potential errors; must carry the re
+                questing frontend user as $msg->usr
         \-- verb_list - create an empty list, which needs no message; a caller with an api json message
     \-- reset
         \-- data_object - init the data object vars and set the lists based on the given api json
@@ -8848,16 +10344,45 @@
         \-- component - TODO Prio 2 all set_from_json_array functions should only use json_fields not api::FLD
         \-- element - create an api json array for the backend based on this frontend object
         \-- formula_link - create an api json array for the backend based on this frontend object
+        \-- phrase - @return array the json message array to send the updated data to the backend
         \-- sandbox - @return array the json message array to send the updated data to the backend
         \-- sandbox_link - create an api json array for the backend based on this frontend object
         \-- sys_log_list - @return array the json message array to send the updated data to the backend
     \-- load_by_id_with_related
         \-- component - load the component by id AND ask the backend to include the owner, the change log and the
+        \-- view - load the view by id AND ask the backend to include the owner, the change log and the user
     \-- api_get
         \-- frontend - get an api json as a string from the backend
+    \-- load
+        \-- wikidata_import - ask the backend for the preview of the phrase (url_var::PHRASE) or of the wikidata id
+    \-- confirmed_import
+        \-- wikidata_import - the import json of the preview that the user has confirmed,
+                 but only if the preview of the backend is still
+    \-- has_item
+        \-- wikidata_import - @param array $url_arr the url vars of the preview page
+    \-- checksum
+        \-- wikidata_import - @return string the checksum of the import json,
+                 so that the confirm imports only what the user has seen
+    \-- url_mapper
+        \-- view - set the vars of this view bases on the url array
+    \-- to_url_array
+        \-- view - @return array parent url array with the type and the style url vars of the view form,
+    \-- sandbox_fld_order
+        \-- view - @return array the ordered db field names of a view used for the change preview order
+    \-- db_fld_to_url
+        \-- view - @return array all sandbox view db field names mapped to their url var key so that the undo
+    \-- dsp_navbar
+        \-- view - show the navigation bar, which allow the user to search, to log in or change the settings
+    \-- dsp_navbar_no_view
+        \-- view - same as dsp_navbar, but without the view change used for the view editors
+    \-- dsp_navbar_simple
+        \-- view - the basic zukunft top elements that should be shown always
 \-- base
+    \-- 1
+        \-- phrase - @returns string the html code to display with mouse over that shows the description
     \-- name_link
         \-- component - create the html code to show the component name with the link to change the component parameters
+        \-- phrase - @returns string the html code to display the phrase with reference links
         \-- list_named - @param user_message $msg to collect the error messages
     \-- val_formatted
         \-- figure - @return bool true if this figure has been calculated based on other numbers
@@ -8879,6 +10404,31 @@
         \-- html_base - @return string html code to end a collapsed block that details_start has opened
     \-- br
         \-- html_base - @return string html code to end a collapsed block that details_start has opened
+    \-- name_link_to
+        \-- phrase - the name of the phrase as a link to a page that the caller has selected, e.g. the calculator
+    \-- name_link_short
+        \-- phrase - the name without its qualifier in brackets as the link body, e.g. "Billion" for the scaling
+    \-- name_without_qualifier
+        \-- phrase - @return string the name without the qualifier in brackets at its end e.g. "Billion" for "Billion (S
+                kalierung)"
+    \-- name_link_plural
+        \-- phrase - @param string $lan the code of the user interface language e.g. "en"
+    \-- name_link_with_tip
+        \-- phrase - like name_link, but with the tooltip given by the caller, e.g. taken from the frontend
+    \-- phrase_page_url
+        \-- phrase - @param array $url_arr the url parameters of the calling page for the back link
+    \-- own_view_id
+        \-- phrase - the default view of the phrase e.g. the calculator of example PV installation, which a link
+    \-- is_calculator_refinement
+        \-- phrase - @return bool true if this phrase is a triple by which a phrase with a calculator view refines
+    \-- view_id
+        \-- phrase - @return int|string the view that name_link uses for this phrase class as html_base::view_for_url na
+                mes it, also the
+    \-- edit_view_id
+        \-- phrase - @return int|string the edit view of the word or the triple as html_base::view_for_url names it e.g.
+                 to change the description
+    \-- dsp_tbl_cell
+        \-- phrase - simply to display a single word in a table cell
     \-- term_by_obj_id
         \-- term_list - get a term from the term list selected by the word, triple, formula or verb id
     \-- name_tip
@@ -8892,6 +10442,8 @@
         \-- component - create the HTML code to select a view type
     \-- style_selector
         \-- component - create the HTML code to select a view style
+    \-- is_or_can_be
+        \-- phrase - get the phrases that are related to this phrase be the verbs "is" of "can be"
     \-- children
         \-- phrase_list - get all phrases that are connected to the given phrase
     \-- cached_phrase
@@ -8993,6 +10545,47 @@
         \-- change_log - @return string the change field code id (the change table id followed by the field name)
     \-- field_name
         \-- change_log - @return string the pure field name of the change e.g. 'impact',
+    \-- is_same
+        \-- phrase - @return bool true if this phrase is a word or supposed to be a word
+    \-- is_type_phrase
+        \-- phrase - @return bool true if this phrase is a word or supposed to be a word
+    \-- is_percent
+        \-- phrase - @return bool true if this phrase is of type percent
+    \-- is_factor
+        \-- phrase - @return bool true if this phrase is of type factor, so that a number with this phrase is
+    \-- is_measure_non_unit
+        \-- phrase - @return bool true if this phrase names what is measured e.g. "GDP", which describes the
+    \-- is_value_quality
+        \-- phrase - @param user_message $msg to report a missing phrase type list
+    \-- number_symbol
+        \-- phrase - the symbol that is shown behind a number instead of naming this phrase with the other
+    \-- symbol_owner
+        \-- phrase - a unit can be a symbol itself e.g. "EUR" for "Euro", so its symbol is the one of the phrase
+    \-- is_ratio_unit
+        \-- phrase - a ratio unit is a percent typed triple e.g. "share (ratio)": stored like a percent, but its
+    \-- unit_text
+        \-- phrase - the unit of a number in a field or a table cell,
+                 shortened by its symbol; unlike number_symbol a unit that is a
+    \-- symbol_name
+        \-- phrase - the name of the symbol that stands for this phrase, e.g. "%" for percent or "x" for the
+    \-- stands_for
+        \-- phrase - @return phrase|null the phrase this phrase is a symbol for e.g. "Euro" for "EUR", null if
+    \-- tooltip
+        \-- phrase - @return string the tooltip of this phrase as the request cache knows it (see
+    \-- is_measure
+        \-- phrase - the symbol triples are part of the initial cache load, so they are known on every page;
+    \-- is_scaling
+        \-- phrase - @return bool true if the wrapped word or triple is a scaling phrase e.g. "billion"
+    \-- is_shown_unit
+        \-- phrase - @param user_message $msg to report a missing phrase type list
+    \-- is_time
+        \-- phrase - @return bool true if the wrapped word or triple has the type "time" e.g. "2022 (year)"
+    \-- is_quality
+        \-- phrase - @return bool true if the phrase says how a number has been found e.g. "assumed" or "modelled"
+    \-- is_info
+        \-- phrase - @return bool true if the phrase says how a number has been found e.g. "assumed" or "modelled"
+    \-- impact
+        \-- phrase - @return float the system calculated impact of the wrapped word or triple;
     \-- has_percent
         \-- phrase_list - @return bool true if one of the phrases is of type percent
     \-- percent_phrase
@@ -9032,26 +10625,44 @@
         \-- component - @return string the end of the collapsed block that details_start has opened
     \-- word_name
         \-- component - @return string the name of a phrase and give the user the possibility to change the phrase name
-    \-- btn_unlink
-        \-- component - lists of all views where this component is used
-    \-- 1
-        \-- view_exe - HTML code to edit all word fields
     \-- dsp_hist
         \-- component - display the history of a view component
+        \-- view - display the history of a view
         \-- view_exe - display the history of a view
     \-- dsp_hist_links
         \-- component - display the link history of a view component
+        \-- view - display the link history of a view
         \-- view_exe - display the link history of a view
     \-- log_err
         \-- component - display the link history of a view component
+        \-- view - display the link history of a view
     \-- log_debug
         \-- component - display the link history of a view component
     \-- phrase_selector
         \-- component - to select the word or triple
-    \-- btn_add_value
+    \-- 1
         \-- phrase_list - TODO Prio 2 review
     \-- dsp_graph
+        \-- phrase - get the phrases that are related to this phrase be the verbs "is" of "can be"
         \-- phrase_list - TODO Prio 2 review
+    \-- main_word
+        \-- phrase - @return word the most relevant
+    \-- dsp_link_style
+        \-- phrase - similar to dsp_link
+    \-- display
+        \-- phrase - return the html code to display a word
+    \-- display_linked
+        \-- phrase - simply to display a single word or triple link
+    \-- name_linked
+        \-- phrase - simply to display a single word or triple link
+    \-- btn_add
+        \-- phrase - html code for a button to add a new phrase similar to this phrase
+    \-- button_add_triple
+        \-- phrase - add or select a word of triple and create an "is a" triple linked to this phrase
+    \-- wrd_lst
+        \-- phrase - to enable the recursive function in work_link
+    \-- dsp_tbl
+        \-- phrase - to enable the recursive function in work_link
     \-- tbl
         \-- job_list - show all batch_jobs of the list as table row (ex display)
     \-- get_html_header
@@ -9060,8 +10671,6 @@
         \-- sys_log_list - @return string the HTML code for the table headline
     \-- get_html_footer
         \-- sys_log_list - @return string the HTML code for the table headline
-    \-- selector_page
-        \-- view_exe - create a selection page where the user can select a view
 \-- load
     \-- add_page_cache
         \-- component_exe - fill the request cache with the data that this component shows, before the html of the
@@ -9077,6 +10686,13 @@
                  which sends them only to an admin
     \-- get_by
         \-- config - get a frontend config value selected by the phrase names
+    \-- links_simple_calculator
+        \-- config - @return bool true if a link to a phrase with a simple calculator opens the simple page,
+                 false for the full page
+    \-- text_by
+        \-- config - the raw text of a frontend config value e.g. a font or a colour of the page head, because
+    \-- value_by
+        \-- config - the most specific frontend config value e.g. to save the dark mode of the user as an overwrite
     \-- load_by_object
         \-- change_log_link_list - load the link change history of one object from the backend via the api
     \-- load_api_by_object
@@ -9089,7 +10705,7 @@
         \-- sys_log_list - request the system log entries related to the session user from the backend
     \-- load_api_by_object_field
         \-- change_log_list - get the json of a list of changes from the api
-    \-- 13
+    \-- 15
         \-- phrase_list - add the phrases related to the given formula to the list
     \-- load_fallback
         \-- change_log_list - if the change log list is empty fill it with the last changes
@@ -9149,6 +10765,8 @@
     \-- figures
         \-- element_group - get a list of figures related to the formula element group and a context defined by a list o
                 f words
+    \-- dsp_values
+        \-- element_group - the HTML code to display a figure list
     \-- display
         \-- formula_link - @return string that best describes this object
         \-- result_list - @param user_message $msg to report a problem of the phrase types that name the unit of the sor
@@ -9177,7 +10795,8 @@
     \-- name_link_grouped_by_verb
         \-- phrase_list - html for the parent triples pointing to $phr (excluding the given verbs) grouped by verb:
     \-- name_link_list
-        \-- phrase_list - html for the parent triples pointing to $phr (excluding the given verbs) grouped by verb:
+        \-- phrase_list - @param phrase_list|null $phr_lst_header the phrases already shown e.g. in the table header,
+                 which are left out
     \-- plural
         \-- phrase_list - the plural of each phrase is its own user data, so the list asks every phrase instead of
     \-- headline
@@ -9199,18 +10818,31 @@
     \-- table
         \-- result_list - @param user_message $msg to report a problem of the phrase types that name the unit of the sor
                 t
-    \-- display_old
-        \-- result_list - create the html code to show the formula results to the user
+    \-- frm_links_html
+        \-- result_list - create the pure html (5) code for all formula links related to this value list
     \-- load_by_id_with_related
         \-- sandbox_link - load the link incl. its two linked objects by adding the ?incl_related=1 url flag, so that
     \-- link_type
         \-- sandbox_link - the children overwrite this with the type list of their own link type
     \-- link_preview
         \-- sandbox_link - the pending link in one line, shown as the title of a confirm page, e.g.
+    \-- 3
+        \-- view - the switch icon that opens the edit view of the shown object with this view preselected as
     \-- name_linked
         \-- sandbox_link - the two linked objects as links, e.g. for the subtitle of the link default page;
+        \-- view - return the html code to display a view name with the link
     \-- display_with_actions
         \-- job_list - @param bool $is_admin true if the requesting user is an admin, who can also upgrade a job
+    \-- display_dashboard
+        \-- job_list - the job dashboard of a user: the active jobs in the order of their start and below the last ended
+                 jobs
+    \-- dashboard
+        \-- job_list - @param int $ended_limit the number of ended jobs below the active jobs
+    \-- active_by_start
+        \-- job_list - @return array the jobs that have not yet ended: the running jobs by their start time and below th
+                em the
+    \-- ended_newest
+        \-- job_list - @param int $limit the number of ended jobs to return
     \-- pending_first
         \-- job_list - @return array the jobs with the open jobs on top and within each group the newest request first
     \-- open_oldest_first
@@ -9227,11 +10859,9 @@
         \-- triple_list - @param array $url_arr the url vars of the calling page for the back link
     \-- tbl
         \-- triple_list - show all triples of the list as table row (ex display)
-    \-- graph
-        \-- triple_list - TODO Prio 2 move the relevant parts to other functions
 \-- set and get
     \-- 1
-        \-- phrase_list - set the vars of this phrase list frontend object based on the url array
+        \-- phrase - set the object id based on the given phrase id
         \-- combine_named - @param int $id the id of the object
     \-- api_mapper
         \-- component_list - set the vars of these list display objects bases on the api json array
@@ -9252,8 +10882,10 @@
         \-- triple_list - set the triples based on the given json
     \-- id
         \-- figure - the figure id based on the value or result id: the result id is negated, and a text key,
+        \-- phrase - @return int the id of the phrase generated from the object id
     \-- obj_id
         \-- figure - @return int|string|null the id of the value or result id (not unique!)
+        \-- phrase - @return int|string|null the id of the word or triple
         \-- combine_named - @return int|string|null the id of the object
     \-- grp
         \-- figure - @return int|string|null the id of the value or result id (not unique!)
@@ -9301,6 +10933,10 @@
         \-- data_object - @param int $phr_id the id of the phrase of a page
     \-- add_results_of
         \-- data_object - add the loaded results of a phrase to the result list, which can hold the results of
+    \-- has_results_within
+        \-- data_object - @param int $phr_id the id of the phrase of a missing operand
+    \-- add_results_within
+        \-- data_object - add the loaded results of phrases within a context, e.g. of the missing operands of a table
     \-- result_list
         \-- data_object - @return result_list with the results of this data object
     \-- set_formula_list
@@ -9317,6 +10953,9 @@
         \-- data_object - the view with its name from the request cache, asked in both view caches, because the
     \-- view_code_id
         \-- data_object - @param int $id the database id of the view e.g. of the page that shows a component
+    \-- api_json_with_cache
+        \-- data_object - the api json of an object completed by the fields of the cached object with the same class and
+                 id,
     \-- has_view_list
         \-- data_object - @return bool true if this context object contains a view list
     \-- file_list
@@ -9340,6 +10979,8 @@
         \-- data_object - @return bool true if this context object contains at least some phrases
     \-- add_changes
         \-- data_object - @return bool true if this context object contains at least some phrases
+    \-- add_table_csv
+        \-- data_object - add the csv of a value table of the page; several tables are separated by an empty line
     \-- add_tier_names
         \-- data_object - add the column names of a value table of the page, so that the column menu of the navbar
     \-- change_log
@@ -9361,6 +11002,14 @@
         \-- data_object - start the timing of the html creation of a component (see end_html_step)
     \-- end_html_step
         \-- data_object - add the html creation time of a component to its component type, without the api wait and
+    \-- progress
+        \-- data_object - name the step that runs again while it runs,
+                 so that the test log shows a long php loop within one step e.g.
+    \-- html_step
+        \-- data_object - time one step of the html creation of a component e.g. the check of the results of a table,
+                 which is
+    \-- build_step_due
+        \-- data_object - @param float $now the microtime now
     \-- set_time
         \-- log - set the vars of this log html object bases on the api json array
     \-- time
@@ -9381,6 +11030,14 @@
         \-- log - set the vars of this log html object bases on the api json array
     \-- status
         \-- log - set the vars of this log html object bases on the api json array
+    \-- get_verb
+        \-- phrase - @return int|string|null the id of the word or triple
+    \-- get_verb_id
+        \-- phrase - @return int|null the id of the connecting verb when this phrase wraps a triple, else null
+    \-- get_from
+        \-- phrase - @return int|null the id of the connecting verb when this phrase wraps a triple, else null
+    \-- get_to
+        \-- phrase - @return int|null the id of the connecting verb when this phrase wraps a triple, else null
     \-- word_by_id
         \-- term_list - get a word from the term list selected by the word id
     \-- triple_by_id
@@ -9391,6 +11048,10 @@
         \-- term_list - get a verb from the term list selected by the verb id
     \-- get_by_phrase
         \-- ref_list - select the references that are linked to the given phrase
+    \-- get_by_type_code_id
+        \-- ref_list - @param string $code_id the code id of the reference type e.g. ref_types::WIKIDATA
+    \-- get_by_type_id
+        \-- ref_list - @param int $type_id the database id of the reference type e.g. of wikidata
     \-- set_name
         \-- combine_named - @param string $name the name of the word, triple, formula or verb
     \-- name
@@ -9410,7 +11071,8 @@
     \-- url_mapper
         \-- sandbox - set the vars of this object bases on the url array
     \-- to_url_array
-        \-- sandbox - @return array parent url array extended with the share and protection of this sandbox object
+        \-- sandbox - @return array parent url array extended with the share, protection, owner and, only if set,
+                 the exclusion
     \-- set_owner_name
         \-- sandbox - set the owner by the user name e.g. as sent by the api message or the page url
     \-- owner_name
@@ -9418,11 +11080,11 @@
     \-- view_id
         \-- sandbox - @return string the name of the user who owns the object or an empty string if not known
     \-- share_id
-        \-- sandbox - @return array the json message array to send the updated data to the backend
+        \-- sandbox - @param mixed $val the value of a field of the json message array
     \-- protection_id
-        \-- sandbox - @return array the json message array to send the updated data to the backend
+        \-- sandbox - @param mixed $val the value of a field of the json message array
     \-- is_excluded
-        \-- sandbox - @return array the json message array to send the updated data to the backend
+        \-- sandbox - @param mixed $val the value of a field of the json message array
     \-- set_from_json_array
         \-- sys_log_list - set the vars of these list display objects bases on the api json array
         \-- system_time_list - set the request times based on the api json array
@@ -9444,12 +11106,41 @@
 \-- 
     \-- __construct
         \-- calculator - @param phrase $phr the phrase of the page e.g. example PV installation
+        \-- formula_calc - @param array $prior per phrase name of the page the phrase before it in its "is follower of" 
+                chain
         \-- number_format - @param formula_list|null $frm_lst the formulas that convert the units; null for the preloade
                 d ones
+        \-- pdf_font - @param string $file the path of the TrueType font file e.g. files::PDF_FONT_DEJAVU
+        \-- pdf_writer - @param user_message $msg to tell the user that a font is unknown or cannot be used
         \-- table - 
         \-- user_log_display - for a user log it is always needed to know who wants to seen the log
         \-- sandbox_list_value - 
+        \-- wikidata_import - @param array $preview the preview of the backend,
+                 which a unit test sets without a backend call
         \-- table_model - 
+    \-- pdf
+        \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
+                he format of the phraseData api)
+        \-- calculator_report - @param word|triple|null $dbo the phrase of the page
+    \-- writer
+        \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
+                he format of the phraseData api)
+    \-- page_name
+        \-- calculator_definition_report - @param array $doc the data of the page
+    \-- page_cache
+        \-- calculator_definition_report - @param array $doc the data of the page as the editor exports it
+    \-- with_ids
+        \-- calculator_definition_report - @param array $doc the data of the page as the editor exports it
+    \-- report_step
+        \-- calculator_report - start a step of the report: show it to the user by the given callback and name it in the
+                 test log
+    \-- add_footer
+        \-- calculator_report - add the footer to each page: the pod that creates the pdf on the left,
+                 the name of the report with its time
+    \-- add_logo
+        \-- calculator_report - add the logo that the user has set in the config, else the logo of zukunft.com,
+    \-- add_html
+        \-- calculator_report - add a part of the page: its headings, tables and texts in their order
     \-- form_tile
         \-- system_form - start an HTML form, show the title and set and set the unique form name
     \-- title_named
@@ -9487,9 +11178,9 @@
     \-- system_sub_tile_var
         \-- system_page - HTML for a subtitle
     \-- preview
-        \-- system_page - show a view zoomed to 1/3 of its original size as a preview so that the user can see a
+        \-- system_page - the preview of the edited component for the sample phrase of the url (url_var::SAMPLE_PHRASE),
     \-- about_body
-        \-- system_page - show a view zoomed to 1/3 of its original size as a preview so that the user can see a
+        \-- system_page - @param int $phr_id the id of the sample phrase of the url, 0 if the url has none
     \-- setup_body
         \-- system_page - request from the user the values relevant for the initial setup
     \-- signup_body
@@ -9508,21 +11199,29 @@
     \-- body_search_full
         \-- system_page - like body_search but with all possible fields
     \-- value_details
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - all details of one value on one page: the fields of the value,
+                 the formulas whose results depend on
     \-- result_explain
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the formulas that have calculated a result from the given value,
+                 so these are the formulas whose
     \-- formula_test
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the formulas that have calculated a result from the given value,
+                 so these are the formulas whose
     \-- sandbox
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the overwrites of the requesting user grouped by the type of the changed object,
+                 each with its undo,
     \-- undo
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the overwrites of the requesting user grouped by the type of the changed object,
+                 each with its undo,
     \-- user_setting
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the overwrites of the requesting user grouped by the type of the changed object,
+                 each with its undo,
     \-- process
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the overwrites of the requesting user grouped by the type of the changed object,
+                 each with its undo,
     \-- error_log
-        \-- system_page - @return string with the HTML code to show all relations of a value
+        \-- system_page - the overwrites of the requesting user grouped by the type of the changed object,
+                 each with its undo,
     \-- error_update
         \-- system_page - render the admin error-update page body: a table of unresolved program issues an admin can
     \-- not_yet_available
@@ -9530,9 +11229,15 @@
                  but whose data and actions are not yet
     \-- config_tree
         \-- system_page - the tree of the system configuration with the search and the scope of the url,
+    \-- import_preview
+        \-- system_page - the preview of the import of the values of wikidata with the confirm that writes them,
+                 for the phrase of the
+    \-- wikidata_key_form
+        \-- system_page - @return string the html code of the form of the admin view "Import from Wikidata" with the wik
+                idata id field,
     \-- user_jobs
-        \-- system_page - the jobs of the requesting user with the pending jobs on top and the buttons to downgrade or c
-                ancel a job
+        \-- system_page - the job dashboard of the requesting user: the active jobs in the order of their start and belo
+                w them the last
     \-- all_jobs
         \-- system_page - the jobs of all users for an admin with the pending jobs on top and the buttons to up- or down
                 grade or cancel
@@ -9552,8 +11257,6 @@
         \-- ui_base - TODO Prio 2 move to a component exe part class
     \-- num_value
         \-- ui_base - TODO Prio 2 move to a component exe part class
-    \-- main_value
-        \-- ui_base - TODO Prio 0 fill with real code
     \-- source_name
         \-- ui_base - @param db_object|type_object|null $dbo the source whose name should be shown
     \-- source_doi_link
@@ -9583,7 +11286,7 @@
     \-- select_file
         \-- ui_im_export - the html code to select a filename e.g. to upload the file
     \-- select_export_format
-        \-- ui_im_export - the html code to select a filename e.g. to upload the file
+        \-- ui_im_export - the html code to select the format of the export view that exports in the selected format
     \-- json_export
         \-- ui_im_export - TODO Prio 2 move code from component_dsp_old
     \-- xml_export
@@ -9629,10 +11332,12 @@
         \-- ui_list - the formulas assigned to the ancestor phrases of a word, grouped per ancestor and shown as a
     \-- ref_list_word
         \-- ui_list - show a list of references related to the given object
+    \-- refs_of_phrase
+        \-- ui_list - the references of a word or triple, shown in the tab box and as the rows of its edit form
     \-- views_related
         \-- ui_list - HTML for the views related to the given word: its own default view plus the default
     \-- view_tab_box
-        \-- ui_list - HTML for the col-4 tab box of a sandbox object page: a "Views" tab with the related views
+        \-- ui_list - HTML for the col-4 tab box of a sandbox object page: a "Changes" tab with the change log
     \-- view_terms
         \-- ui_list - the terms that use the given view as links, used by the used by column of the view add and
     \-- link_list_word
@@ -9649,38 +11354,179 @@
         \-- ui_list - show the values related to the given object grouped for a quick overview: the newest time period
     \-- values_in_columns
         \-- ui_list - show the values related to the given phrase in up to four columns that are shown side by side
+    \-- html_step
+        \-- ui_list - time one step of the creation of a table under its own name in the url to html time of the time re
+                port
     \-- table_with_related_columns
         \-- ui_list - show the values related to the given phrase as a table with one column per phrase used most
+    \-- prior_names
+        \-- ui_list - @param data_object|null $dto the request cache with the triples of the page
+    \-- kind_names
+        \-- ui_list - @param data_object|null $dto the data cache of the page with the phrases
     \-- value_input_fields
         \-- ui_list - the values of the page phrase as number input fields, e.g. the inputs of a use case page: the
     \-- input_fields
         \-- ui_list - the input fields of a page (process_catch_fields.json): a phrase of the values of the page
+    \-- field_value_phrases
+        \-- ui_list - the field value phrases of a field phrase, found once for all values of the field,
+                 because each search scans
     \-- unit_name
         \-- ui_list - @param sandbox_value $val a value of the page
     \-- formula_notes
         \-- ui_list - the notes of a page: the descriptions of the formulas that calculate the results of the
     \-- assumption_fields
         \-- ui_list - the assumptions of a page: the values that the calculation of the results of the page uses
+    \-- calculator_number_names
+        \-- ui_list - the phrases of the items whose number a field shows,
+                 so that no assumption field repeats it e.g. the share
+    \-- assumption_tag
+        \-- ui_list - @param value $val the value used by a result of the page
     \-- calculator_fields
         \-- ui_list - the fields of a calculator list (docs/llm/new_view_sample_pv_balance.md section 3.2): one
+    \-- calculator_field_hint
+        \-- ui_list - @param string $hint the hint of the item e.g. "per unit of currency,
+                 bank report {source:bank report}"
+    \-- calculator_text
+        \-- ui_list - a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
+    \-- calculator_arguments
+        \-- ui_list - the collapsed lead text and the arguments of both sides below the title of the page
+    \-- calculator_more
+        \-- ui_list - @param calculator $calc the calculator reader of the page
+    \-- calculator_verdict
+        \-- ui_list - the verdict box: the state that the number of the first phrase has compared with the
+    \-- calculator_sensitivity
+        \-- ui_list - the sensitivity table with its rows and columns; the numbers need a calculation of the page per ce
+                ll,
+    \-- calculator_sensitivity_filled
+        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf,
+                 which have no script
+    \-- sensitivity_change
+        \-- ui_list - @param sandbox_value|null $res the result of the change, null if the page has none
+    \-- calculator_remove_button
+        \-- ui_list - the button to remove an instance of a repeated field at its place,
+                 without a function so far (docs/llm/pending.md)
+    \-- calculator_imports
+        \-- ui_list - the section with the import buttons of the page at their place,
+                 without a function so far (docs/llm/pending.md)
+    \-- calculator_warnings
+        \-- ui_list - the warnings of a calculator whose result of the page phrase is above zero e.g. the excess of the 
+                target shares
+    \-- read_only_tag_style
+        \-- ui_list - @param value|result $val the number of the read only field
     \-- field_decimals
         \-- ui_list - @param sandbox_value $val the value that a field shows
+    \-- field_shown
+        \-- ui_list - @param float|null $num a number of the field e.g. its value or a limit
+    \-- field_unit
+        \-- ui_list - @param sandbox_value $val the value that a number field shows
+    \-- field_unit_text
+        \-- ui_list - the unit that a number field shows, which can differ from the unit that it saves (field_unit),
+                 because the save
+    \-- calculator_option_text
+        \-- ui_list - @param string $label the label of the option
+    \-- calculator_source_ids
+        \-- ui_list - the sources of a calculator page in the order of their first use on the page: the values
+    \-- calculator_hint
+        \-- ui_list - @param string $hint the hint of a calculator field
+    \-- calculator_hint_numbers
+        \-- ui_list - @param string $hint the hint of a row,
+                 which may name phrases e.g. "{PV capacity} × factor {yield factor|number}"
     \-- calculation_table
         \-- ui_list - the main table of a calculation result (docs/llm/new_view_sample_pv_balance.md section
+    \-- hint_names_units
+        \-- ui_list - @param string $hint the hint below the label of a row of the result table e.g. "trillion USD per y
+                ear; ..."
+    \-- row_unit_places
+        \-- ui_list - which cells of a row of the result table show the unit of their number,
+                 by the place that the row sets
+    \-- row_units_html
+        \-- ui_list - @param array $row_units per unit that the row shows below its label the url of the page of its uni
+                t phrase
+    \-- calculation_table_unit
+        \-- ui_list - @param array $vals per row group,
+                 row and column the number of the cell or null (calculation_table_values)
+    \-- calculator_cell_decimals
+        \-- ui_list - the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with
+                 one decimal,
+    \-- calculator_cell_plus
+        \-- ui_list - @param calculator $calc the calculator reader of the page
+    \-- result_width
+        \-- ui_list - @param phrase $phr the phrase of the calculator page
+    \-- calculator_difference
+        \-- ui_list - @param sandbox_value|null $first the number of the first column
+    \-- calculation_row_context
+        \-- ui_list - @param calculator $calc the calculator reader of the page
+    \-- calculation_side_context
+        \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- calculation_detail_tables
         \-- ui_list - the detail tables of a calculation result: per table its label as the heading, the table
+    \-- calculation_detail_json
+        \-- ui_list - the results of a detail table as zukunft.com import json (calculator_json.js detailJson): one valu
+                e per result
+    \-- calculator_csv_line
+        \-- ui_list - @param array $cells the texts of the cells of a csv line
+    \-- calculator_buttons
+        \-- ui_list - the buttons of a list or a detail table at their place: the report is a link to the pdf and the co
+                py as json and
+    \-- calculator_case_field
+        \-- ui_list - the field of the name of a case of the page of the server, which only shows the name, because
+    \-- calculator_presets
+        \-- ui_list - the presets of the page of the server as links like buttons: the server page has no script,
+                 so a preset sends
+    \-- simple_arguments
+        \-- ui_list - the arguments of the simple page: one box per side with the short label and the short text of its 
+                arguments
+    \-- simple_inputs
+        \-- ui_list - the input panel of the simple page of the server: the presets as links,
+                 the sliders with the button that shows
+    \-- simple_results
+        \-- ui_list - the result panel of the simple page: one row per simple row with both scenarios in one cell and th
+                e verdict
+    \-- calculator_scenario
+        \-- ui_list - a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of 
+                its fields,
+    \-- calculator_report_url
+        \-- ui_list - @param int $phr_id the phrase id of the page, which is negative for a triple
+    \-- calculator_check
+        \-- ui_list - the check table of a calculator: a row per value with the word expected with the expected number,
+                 the number
+    \-- calculator_check_same
+        \-- ui_list - @param float $got the calculated number of a check row
+    \-- calculator_diagrams
+        \-- ui_list - a section with a diagram per detail table column with the flag calculator diagram: the numbers of 
+                the column along the rows of its table
+    \-- calculator_notes
+        \-- ui_list - the notes of a calculator: per item of the list the label in bold in front of the description
+    \-- ranked_rows
+        \-- ui_list - @param calculator $calc the calculator reader of the page
+    \-- rank_number
+        \-- ui_list - @param phrase $row the phrase of a row e.g. LISP
+    \-- calculator_phrase_cells
+        \-- ui_list - the text of a column with the flag calculator phrase column: the phrase of a stored number with a 
+                source
     \-- calculator_sources
         \-- ui_list - the sources of a calculator page as a numbered list in the order of their first use, so
     \-- calculator_numbers
         \-- ui_list - @param word|triple $dbo the phrase of the page
     \-- calculator_result
         \-- ui_list - the number of a calculator cell: the value or result with all the phrases of the cell and
+    \-- calculator_cell_text
+        \-- ui_list - @param sandbox_value $val the number of the cell
+    \-- calculator_cell_shown
+        \-- ui_list - the number rounded like calculator_cell_text, so that the sign of a cell is the sign of its text
+    \-- formed_unit
+        \-- ui_list - @param sandbox_value $val a value or result of the page
     \-- calculator_script
         \-- ui_list - the calculation of a calculator page as data and the script that repeats it in the browser
     \-- calculator_number_format
         \-- ui_list - @return array the number format of the user for the calculator scripts: the decimal point,
     \-- calculator_needed_results
         \-- ui_list - the results that the calculator script calculates: the result of each cell and the results
+    \-- shown_decimals
+        \-- ui_list - @param float $num the number as it is shown e.g. 8.3 in g/kWh
+    \-- calculator_general_value
+        \-- ui_list - a fact that does not name the page e.g. the Swiss consumption mix of a month in the table of one P
+                V installation;
     \-- sources_used
         \-- ui_list - the sources of the values of the page phrase as a list with a link to the source url, e.g. the
     \-- values_by_triple
@@ -9708,12 +11554,18 @@
     \-- triples_of_types
         \-- ui_list - the triples that point to the given type, one column per sub type of the type below its name,
     \-- phrases_related
-        \-- ui_list - TODO Prio 0 fill with real code
+        \-- ui_list - the phrases related to the given phrase with the highest impact first, e.g. the global problems
     \-- list_sort
         \-- ui_list - @return string the html code of a sortable list
         \-- list_sort - @param phrase $phr the start phrase to select the rows
     \-- start_list
         \-- ui_list - the table of the start view: the values of the "global problem" phrase with one column per
+    \-- start_intro
+        \-- ui_list - the explanation of the start view below the title of its table e.g. how to adjust the assumptions 
+                of the global
+    \-- start_intro_text
+        \-- ui_list - the explanation of the start view in the language of the page: the description of its pinned view 
+                below the
     \-- add_start_page_data
         \-- ui_list - load all data of the start view table into the request cache, so that the creation of the
     \-- result_changes
@@ -9745,9 +11597,10 @@
     \-- system_phrases
         \-- ui_rank - the triple names that are used by the system
     \-- ranking_parameters
-        \-- ui_rank - TODO Prio 0 fill with real code
+        \-- ui_rank - the criterion of the ranking list, which is the impact,
+                 because no backend calculates another ranking
     \-- ranking_list
-        \-- ui_rank - TODO Prio 0 fill with real code
+        \-- ui_rank - the phrases related to the given phrase with the highest impact first
     \-- phrase_select
         \-- ui_select - @return string the name of a phrase and give the user the possibility to change the phrase name
     \-- view_select
@@ -9771,13 +11624,20 @@
         \-- expression - get a list of all formula elements
     \-- result
         \-- formula_calc - repeat the calculation of a result with the values and results of the page, e.g. the
+    \-- expression_with_numbers
+        \-- formula_calc - the result number with the numbers of the page used as they are shown in the table and below
+    \-- calculates_phrase
+        \-- formula_calc - @param result $res a result of the page
     \-- tokens
         \-- formula_calc - the calculation of a result as tokens for the browser, which repeats it when an input of a
+    \-- arithmetic_tokens
+        \-- formula_calc - @param string $txt a part of an expression between two operands e.g. " * 1000 / "
+    \-- missing_operand_phrases
+        \-- formula_calc - the context phrases of each operand of a result that has no number on the page, e.g. world,
+    \-- missing_operands
+        \-- formula_calc - the context phrases of each operand of a result that has no number on the page, one list per
     \-- operands
         \-- formula_calc - the values and results that the calculation of a result uses, found the same way as the
-    \-- send
-        \-- mail_sender - send a plain text mail via the smtp account of the .env or, without a smtp host,
-                 via php mail()
     \-- group
         \-- number_format - decide the unit, the factor and the decimals of a group of numbers
     \-- text
@@ -9786,18 +11646,22 @@
         \-- number_format - @param user_message $msg to report a problem of the symbol lookup
     \-- unit_conversions
         \-- number_format - every unit conversion of the preloaded formulas in both directions, so that a script can
+    \-- scaling_to_one
+        \-- number_format - @param phrase $scaling a scaling word e.g. "billion"
     \-- url_to_standard
         \-- url_mapper - get the standard url array from all allowed url formats
+    \-- language_of_url
+        \-- url_mapper - the language that a url names in its own format, detected like url_to_standard does, but
     \-- standard_url_to_human
-        \-- url_mapper - get the standard url array from all allowed url formats
+        \-- url_mapper - @param string $std_key the key of the standard url e.g. url_var::LANGUAGE
     \-- standard_url_to_pod
-        \-- url_mapper - get the standard url array from all allowed url formats
+        \-- url_mapper - @param string $std_key the key of the standard url e.g. url_var::LANGUAGE
     \-- human_url_to_json
         \-- url_mapper - // TODO Prio 2 review
     \-- name_to_human
-        \-- url_mapper - convert a view code id back to the standard numeric view id, using the loaded view cache
+        \-- url_mapper - @param string $std_value the export format as the standard url value e.g. efj
     \-- array_to_url
-        \-- url_mapper - convert a view code id back to the standard numeric view id, using the loaded view cache
+        \-- url_mapper - @param string $std_value the export format as the standard url value e.g. efj
     \-- dsp_log_view
         \-- hist_log - show the changes of the view
     \-- display
@@ -9805,6 +11669,24 @@
         \-- html_selector - 
     \-- end_selector
         \-- html_selector - @returns string the HTML code to end a selector field
+    \-- doc_path
+        \-- markdown - @param string $doc the name of the document without the extension e.g. "faq"
+    \-- is_doc_file
+        \-- markdown - @param string $path the path of a file e.g. of a markdown document
+    \-- doc_url
+        \-- markdown - @param string $doc the name of the document without the extension e.g. "faq"
+    \-- doc_in_language
+        \-- markdown - @param string $doc the name of the document or of a translation without the extension e.g. "conce
+                pt"
+    \-- doc_of_translation
+        \-- markdown - @param string $doc the name of a document or of a translation without the extension e.g. "konzept
+                _de"
+    \-- doc_translations
+        \-- markdown - the translations of the documents of /docs/, which must have the same headings as the document
+    \-- title
+        \-- markdown - @param string $md the markdown text e.g. of a file of /docs/
+    \-- to_html
+        \-- markdown - @param string $md the markdown text e.g. of a file of /docs/
     \-- class_to_api_name
         \-- rest_call - create the class name as used for the api
     \-- api_call_id
@@ -9817,6 +11699,9 @@
         \-- rest_call - create and execute an api get call to get a json message of a database object
     \-- data_with_user
         \-- rest_call - add the id of the requesting user to the url vars of an api get call, so that the backend
+    \-- url_with_language
+        \-- rest_call - add the language of the page url to the url of an api call of any method,
+                 so that the backend answers in
     \-- api_post
         \-- rest_call - create and execute an api post call add an object to the database based on the given json
     \-- api_put
@@ -9842,10 +11727,11 @@
                 ons
     \-- load_from_walk
         \-- phrase_data - the answer of the phraseData api is the export json without the api message header, so it
+    \-- walk_of_answer
+        \-- phrase_data - @param string $answer the answer of the phraseData api
     \-- fill
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
     \-- 1
-        \-- language_list - 
         \-- view_link_type_list - @return int the database id of the default view link type
         \-- user_type_list - 
     \-- selector
@@ -9855,7 +11741,6 @@
         \-- formula_type_list - create the HTML code to select a formula type
         \-- job_type_list - create the HTML code to select a job type
         \-- language_form_list - create the HTML code to select a language form
-        \-- language_list - create the HTML code to select a language
         \-- phrase_type_list - create the HTML code to select a phrase type
         \-- position_type_list - create the HTML code to select a position type
         \-- protection - create the HTML code to select a protection type
@@ -9871,18 +11756,29 @@
         \-- user_type_list - create the HTML code to select a user type
     \-- default_id
         \-- view_style_list - @return int|null null because the default is to use no additional style definition
+    \-- shown
+        \-- table_model - the phrase that the table shows for a phrase of a number; only the display uses it,
+                 because the checks of a
+    \-- shown_lst
+        \-- table_model - @param array $phr_lst phrases of numbers e.g. the phrases that name a row
+    \-- shown_labels
+        \-- table_model - @param array $row_label per row key the html link list of the phrases that name the row
+    \-- row_name
+        \-- table_model - @param string $row_key the key of a row, the names of its phrases in the default language
     \-- value_col_ids
         \-- table_model - @return array the ids of the shown columns that hold a value, the leftmost first
     \-- phrase_col_ids
         \-- table_model - @return array the ids of the shown columns that name a phrase of the row, the leftmost first
-    \-- col_id_by_name
-        \-- table_model - @param string $name a name that selects a value column e.g. "loss" or "potential loss"
+    \-- col_id_by_phrase
+        \-- table_model - @param phrase $phr a phrase that selects a value column e.g. "loss" or "potential loss"
     \-- cell_numbers
         \-- table_model - the numbers of one cell sorted by their role, like value_list::cell shows them
+    \-- cell_centres
+        \-- table_model - @param string $row_key the key of the row
     \-- has_column
         \-- table_model - @param int $phr_id the phrase id of a column
-    \-- col_id_of_name
-        \-- table_model - @param string $name the name of a column phrase e.g. "potential loss"
+    \-- col_id_of_phrase
+        \-- table_model - @param phrase $phr a column phrase e.g. "potential loss"
     \-- sort_rows
         \-- table_model - sort the shown rows by the orders of this model; the rows that every order leaves equal
 \-- page
@@ -9897,12 +11793,55 @@
     \-- page_html
         \-- html_base - create a simple html page based on header, body and footer html code
     \-- forward_page
-        \-- html_base - @param int $msk_id the id of the view that the forward page opens e.g. views::SYSTEM_CONFIG_ID
+        \-- html_base - @param string $msk_code_id the code id of the view that the forward page opens e.g. views::SYSTE
+                M_CONFIG, because
     \-- forward_url_page
         \-- html_base - @param string $url the complete url that the forward page opens e.g. the url of a pinned view
     \-- start_page
-        \-- html_base - write the links to the pinned views between the markers of the static start page, so that
+        \-- html_base - write the font and the colours,
+                 the texts of the start page and the links to the pinned views between
+    \-- static_page
+        \-- html_base - write the font and the colours of config.yaml between the markers in the head of a static
+\-- simple page
+    \-- simple_page
+        \-- calculator - @return phrase|null the page phrase, else the phrase it is built from,
+                 if it is shown on the simple page
+    \-- simple_items
+        \-- calculator - @param phrase[] $items the items of a list or of a row group
+    \-- simple_label
+        \-- calculator - @param phrase|null $item an item or a list e.g. new NPP input WACC
+    \-- simple_hint
+        \-- calculator - @param phrase|null $item an item or a list e.g. new NPP preset BAK base
 \-- lists
+    \-- more
+        \-- calculator - @return string the collapsed lead text of the page phrase, else of the phrase it is built from,
+                 else an empty string
+    \-- tag
+        \-- calculator - @param phrase $item an input or assumption of the page
+    \-- arguments
+        \-- calculator - @param bool $pro true for the items whose triple supports the claim,
+                 false for those that limit it
+    \-- cell_phrase
+        \-- calculator - @param phrase $row a row of the result table
+    \-- cell_item
+        \-- calculator - @param phrase $row a row of the result table
+    \-- is_difference
+        \-- calculator - @param phrase|null $col_phr the phrase of a result column
+    \-- source_order
+        \-- calculator - @return string the text that names the sources of the page by {source:name} in the order of the
+                ir numbers
+    \-- text_sources
+        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder: first 
+                in the order of
+    \-- table_column_ids
+        \-- calculator - @return array the phrase ids of the own columns of the table of the page phrase in their order,
+                 empty if the
+    \-- table_column_phrases
+        \-- calculator - @return phrase[] the own columns of the table of the page phrase in their order e.g. potential 
+                gain in EUR
+    \-- table_sorts
+        \-- calculator - @return phrase[] the order triples of the own sorting of the table of the page phrase in their 
+                order e.g. numeric descending of reward ratio
     \-- group
         \-- calculator - the group triple of a list: the triple from the page phrase to the list keyword, else the
     \-- items
@@ -9916,19 +11855,63 @@
         \-- calculator - the label of an item by rule 6: the label of the item, then of its phrase, then for a row
     \-- hint
         \-- calculator - @param phrase $item the item e.g. PV installation row battery discharge
+    \-- number_note
+        \-- calculator - @param phrase $item a row e.g. PV installation row saving PV-weighted mix
+    \-- button_label
+        \-- calculator - @param phrase|null $item a list or a detail table e.g. portfolio split inputs
+    \-- button_hint
+        \-- calculator - @param phrase|null $item a list or a detail table e.g. portfolio split inputs
+    \-- has_base
+        \-- calculator - @return bool true if the page is built from another phrase, of which a case can be another kind
+    \-- case_name
+        \-- calculator - @return string the name of the case that the page shows e.g. Miller family of Miller family por
+                tfolio split, empty for the default case
+    \-- phrase_id
+        \-- calculator - @return int the phrase id of the page, which is negative for a triple
+    \-- diagram_title
+        \-- calculator - @param phrase $col a column of a detail table e.g. portfolio split walk column cumulative devia
+                tion
+    \-- diagram_lines
+        \-- calculator - @param phrase $col a column of a detail table with a diagram
+    \-- phrase_hint
+        \-- calculator - @param phrase $phr a phrase that is no item e.g. a row of a detail table
+    \-- row_kinds
+        \-- calculator - @param phrase $row a row of a detail table e.g. CHF cash
+    \-- repeat_label
+        \-- calculator - @param phrase $item a repeated input item e.g. portfolio split input child portfolio
     \-- has_flag
         \-- calculator - @param phrase $item the item e.g. a row or a row group
+    \-- unit_place
+        \-- calculator - @param phrase $row a row of the result table
+    \-- unit_form
+        \-- calculator - @param phrase $row a row of the result table
+    \-- has_unit_link
+        \-- calculator - @param phrase $row a row of the result table
     \-- side_results
         \-- calculator - the candidates of the side results of a row: the phrases that the phrase or the filter
     \-- item_phrase
         \-- calculator - @param phrase|null $item a list item e.g. PV installation input yield factor
     \-- own_label
         \-- calculator - @param phrase|null $phr e.g. the group of the inputs
+    \-- own_hint
+        \-- calculator - @param phrase|null $phr an item e.g. a detail table
     \-- phrase_label
-        \-- calculator - @param phrase $phr a phrase that is no item e.g. an option of a selector that is a kind of the 
-                field phrase
+        \-- calculator - @param phrase $phr a phrase that is no item e.g. an option of a selector or a row of a detail t
+                able
     \-- options
         \-- calculator - the options of a phrase selector (rule 6): the "has a" triples of the field phrase in their
+    \-- options_are_kinds
+        \-- calculator - @param phrase $phr the field phrase of a selector e.g. replacement mix
+    \-- warnings
+        \-- calculator - @return array per warning of the page its phrase e.g. target share excess and its text,
+                 sorted by the text
+    \-- columns
+        \-- calculator - the columns of a table, where the column of a repeated input is shown once per instance
+    \-- row_phrases
+        \-- calculator - the rows of a detail table: the phrases at the end of the is a and is part of levels below
+    \-- repeated_phrases
+        \-- calculator - @return phrase[] the phrases that an input item of the page repeats e.g. child portfolio,
+                 each once
     \-- kinds
         \-- calculator - @param phrase $phr e.g. month or replacement mix
     \-- used
@@ -9937,6 +11920,66 @@
         \-- calculator - the phrase whose numbers a row shows: the option that the page phrase uses if the phrase
     \-- phrases
         \-- calculator - the phrases whose general triples the page reads by rule 6 and 8: the phrase of each item,
+\-- internal
+    \-- own_text
+        \-- calculator - @param phrase|null $phr the phrase or the item e.g. battery discharge
+    \-- property
+        \-- calculator - @param phrase|null $phr the phrase or the item e.g. PV installation
+    \-- main
+        \-- html_base - wrap the main tag around html body code
+    \-- div
+        \-- html_base - wrap the div tag around html code
+    \-- fieldset_disabled
+        \-- html_base - wrap a disabled fieldset around html code within a form,
+                 so that its fields are shown but neither
+    \-- div_at
+        \-- html_base - @param string $style the html class name of an absolute positioned block e.g. a needle
+    \-- block
+        \-- html_base - wrap a block tag e.g. the header, aside or section of a use case page around html code
+    \-- concat_text
+        \-- html_base - concatenate two text snippets with the given separator if both are set
+    \-- concat_entry_text
+        \-- html_base - concatenate two text snippets with the configured list entry separator e.g. ", "
+    \-- concat_category_text
+        \-- html_base - concatenate two text snippets with the configured list category separator e.g. " / "
+    \-- concat_title_text
+        \-- html_base - concatenate two text snippets with the configured page-title separator e.g. " - "
+    \-- nav
+        \-- html_base - wrap the nav tag around html code
+    \-- div_bs
+        \-- html_base - wrap the div tag around html code using the bootstrap default class if no style is given
+    \-- button_icon
+        \-- html_base - @param string $icon the html code of the icon
+    \-- button
+        \-- html_base - wrap the button tag around html code
+    \-- button_bs
+        \-- html_base - @param string $text the html code shown on the button e.g. a translated text or an icon
+    \-- list_item
+        \-- html_base - html list item entry
+    \-- details
+        \-- html_base - a part that the user can open and close without javascript, e.g. a node of a tree
+    \-- text_area_read_only
+        \-- html_base - a text that the user can select and copy but not change, e.g. a table as csv
+    \-- definition
+        \-- html_base - one row of a description list, e.g. a setting and its value
+    \-- mark
+        \-- html_base - @param string $txt the already escaped text that matches a search
+    \-- search_input
+        \-- html_base - a search input with the given suggestions, which the browser shows without javascript
+    \-- popover
+        \-- html_base - a button that shows a long text above the page without javascript (html popover)
+    \-- list_unsorted
+        \-- html_base - html unsorted list
+    \-- script_data
+        \-- html_base - the data of a page script as json, which the browser never runs as code; a "<" is written
+    \-- script_src
+        \-- html_base - @param string $url the path of the script file e.g. files::CALCULATOR_SCRIPT
+    \-- link_style
+        \-- html_base - @param string $stylesheet path to the stylesheet file
+    \-- text_width
+        \-- pdf_writer - @param string $text the text in utf-8
+    \-- text_code
+        \-- pdf_writer - @param string $text the text in utf-8
 \-- optional with show password but without auto fill
     \-- admin_form_user_uses_sandbox
         \-- system_form - @return string the html code so that an admin user can switch if the pages
@@ -9958,6 +12001,8 @@
         \-- system_form - @param verb|db_object $dbo the verb
     \-- show_name_in_formulas
         \-- system_form - @param verb|db_object $dbo the verb
+    \-- label_with_html
+        \-- system_form - like show_field_labeled, but for a value that is html already, e.g. the link of a formula,
     \-- show_style
         \-- system_form - @param view|component|component_link|term_view|db_object $dbo the object whose display style i
                 s shown
@@ -10102,6 +12147,12 @@
         \-- system_form - create the html code for the form element to select the reference
     \-- form_refs
         \-- system_form - create the html code for the form element to select one or many references
+    \-- form_ref_rows
+        \-- system_form - the references of the phrase as '6'-prefixed rows of the edit form (see url_var::REF_ROW),
+                 so that the
+    \-- form_triple_rows
+        \-- system_form - the triples of a new word as '5'-prefixed rows of its add form (see url_var::TRIPLE_ROW),
+                 so that the
     \-- form_value
         \-- system_form - create the html code for the form element to select a value
     \-- form_values
@@ -10161,7 +12212,7 @@
     \-- form_protection_type
         \-- system_form - create the html code for the form element to select the protection type
     \-- form_table_linked_view
-        \-- system_form - TODO Prio 0 review
+        \-- system_form - TODO Prio 1 review
     \-- form_formula_expression
         \-- system_form - create the html code for the form element to enter the formula expression
     \-- form_formula_latex
@@ -10179,9 +12230,10 @@
     \-- button_import
         \-- system_form - @return string the html code for a form save button
     \-- button_export
-        \-- system_form - @return string the html code for a form save button
+        \-- system_form - the export button of an export view,
+                 which shows the same view again with the request to download the export
     \-- button_request
-        \-- system_form - TODO Prio 0 wire up the request action
+        \-- system_form - TODO Prio 2 let a user who is no admin request a new language that an admin confirms
     \-- form_end
         \-- system_form - @return string that simply closes the form
     \-- row_start
@@ -10223,8 +12275,19 @@
         \-- system_page - the title of a calculator page: the calculator label of the page phrase, or of the phrase it
     \-- calculator_input
         \-- system_page - the input panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
+    \-- simple_calculator_title
+        \-- system_page - the title of the simple calculator page with the short texts of the page phrase and one argume
+                nt box per side
+    \-- simple_calculator_input
+        \-- system_page - the input panel of the simple calculator page of the server: links for the presets and the num
+                bers of the
+    \-- simple_calculation_result
+        \-- system_page - the result panel of the simple calculator page of the server with the link to the full page
     \-- calculator_editor
         \-- system_page - the calculator editor of the page phrase (docs/llm/new_view_sample_pv_balance.md section 6):
+    \-- table_editor
+        \-- system_page - the table editor of the page phrase (docs/llm/frontend.md "The table editor"): the script buil
+                ds
     \-- formula_editor
         \-- system_page - the formula editor of the page phrase: the script builds the expression of the selected formul
                 a
@@ -10232,10 +12295,21 @@
         \-- system_page - the formulas of the page phrase to select the formula that the formula editor shows;
     \-- formula_result_compare
         \-- system_page - the results of the page phrase until now against the results after the save of the formula
+    \-- seed_without_own_estimates
+        \-- system_page - the seed without the source "my estimates",
+                 because it is only the stand-in source of a user value and
     \-- calculation_result
         \-- system_page - the result panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
+    \-- calculator_result_width_style
+        \-- system_page - @param db_object|type_object|combine_named|sandbox_list|null $dbo the object of the page
     \-- calculator_json
         \-- system_page - the calculator page that the browser builds from the phraseData answer of the page
+    \-- simple_calculator_json
+        \-- system_page - the simple calculator page that the browser builds with the script and the data of the calcula
+                tor page, but
+    \-- api_status_script
+        \-- system_page - @return string the html code that loads the script of the status lines of a slow api call with
+                 its texts,
     \-- process_catch_fields
         \-- system_page - the input fields of a process catch page or of one of its tabs; a placeholder with the name of
     \-- process_catch_tab
@@ -10255,12 +12329,14 @@
         \-- element - create an api json array for the backend based on this frontend object
     \-- link
         \-- element - return the HTML code for the element name including a link to inspect the element
+    \-- html
+        \-- wikidata_import - @param array $url_arr the url vars of the preview page, which the confirm form repeats
+    \-- key_form
+        \-- wikidata_import - the form of the admin view "Import from Wikidata": the wikidata id of the entity whose val
+                ues are imported,
 \-- repeat from backend
     \-- build_symbol
         \-- element_group - recreate the element group symbol based on the element list ($this->lst)
-\-- deprecate
-    \-- dsp_values_old
-        \-- element_group - the HTML code to display a figure list
 \-- interface
     \-- api_array
         \-- figure - @return array the json message array to send the updated data to the backend
@@ -10292,15 +12368,24 @@
                  the
     \-- digits
         \-- config - the full precision tier has no number of digits, because it shows all decimals
+    \-- high_round
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- dec_point
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- thousand_sep
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- date_time_format
         \-- config - @return string with the date format as requested by the user
 \-- classifications
     \-- is_result
         \-- figure - @return bool true if this figure has been calculated based on other numbers
+    \-- is_word
+        \-- phrase - @return bool true if this phrase is a word or supposed to be a word
+    \-- is_triple
+        \-- phrase - @return bool true if this phrase is a word or supposed to be a word
 \-- modify
     \-- add
         \-- figure_list - add a figure to the list
@@ -10316,6 +12401,8 @@
         \-- phrase_list - add a phrase to the list
     \-- remove
         \-- phrase_list - remove all phrases of the given list from this list
+    \-- short_names
+        \-- phrase_list - the names of the first phrases as plain text in the order of the list, e.g. for the loading
     \-- dsp_name
         \-- phrase_list - @return string one string with all names of the list and reduced in size mainly for debugging
     \-- common
@@ -10363,30 +12450,53 @@
         \-- formula_link_list - get the phrases from this list
     \-- get_formula_list
         \-- formula_link_list - get the formulas of this list that are assigned to the given phrase
+    \-- parents
+        \-- phrase - get the parent phrases of the given phrase (foaf_direction::UP)
+    \-- children
+        \-- phrase - get all child phrases related to the given phrase (foaf_direction::DOWN)
+    \-- similar
+        \-- phrase - get the similar objects of this phrase i.e. the other phrases that share a parent with this word
     \-- result_phrases_most_relevant
         \-- phrase_list - get the phrase of the most relevant result
-    \-- child_names
-        \-- phrase_list - get the names of the phrases that this list links to the given phrase by a triple
+    \-- child_ids
+        \-- phrase_list - get the ids of the phrases that this list links to the given phrase by a triple
     \-- parent_names
         \-- phrase_list - get the names of the phrases that this list links the given phrase to by a triple, the
     \-- with_link_index
-        \-- phrase_list - a copy of this list that answers child_names and parent_names from an index of the
+        \-- phrase_list - a copy of this list that answers child_ids and parent_names from an index of the
     \-- child_phrases
         \-- phrase_list - the phrases that this list links to the given phrase by a triple
+    \-- calculators
+        \-- phrase_list - the phrases with the calculator view that refine a phrase by a triple of this list, e.g.
+    \-- calculator_refines
+        \-- phrase_list - the phrases that each calculator of this list refines, e.g. "global climate change cost 2026"
+    \-- calculator_url
+        \-- phrase_list - the calculator that explains a number with the phrases of this list best: of the calculators
+    \-- child_links
+        \-- phrase_list - the triples of this list that link a phrase to the given phrase, because a number of a row
+    \-- row_ids
+        \-- phrase_list - @param phrase $phr the phrase of a table e.g. "populism solution"
+    \-- add_view_phrases
+        \-- phrase_list - the phrases that the add view asks for or offers for a new child of the given phrase, set by
+    \-- get_by_code_id
+        \-- phrase_list - find a phrase of this list by its code id,
+                 because the code id index of the list base is filled for the types
     \-- parents_all
         \-- phrase_list - the given phrase and every phrase above it in this list: the sides that a triple is built
     \-- sub_types
-        \-- phrase_list - the sub types of the given type, e.g. the column tiers "mayor column (system)" to
+        \-- phrase_list - the sub types of the given type, e.g. the column tiers "major column (system)" to
     \-- related_triples_to
         \-- phrase_list - the triples of this list that link a phrase related to the given parents to the given type,
     \-- has_any_of
         \-- phrase_list - @param phrase_list $phr_lst the phrases to look for
     \-- column_list_phrases
         \-- phrase_list - the list triples of this list that collect the phrases of a table column for one row, e.g.
-    \-- column_names
-        \-- phrase_list - the names of the phrases that this list defines as table columns, in the order that the
+    \-- column_ids
+        \-- phrase_list - the ids of the phrases that this list defines as table columns, in the order that the
     \-- column_tier
-        \-- phrase_list - the tier of the table column of the given phrase name
+        \-- phrase_list - the tier of the table column of the given phrase id
+    \-- column_and_unit
+        \-- phrase_list - the column phrase and the unit of a column definition: "<phrase> can be <tier>" defines the
     \-- column_phrases
         \-- phrase_list - the phrases that this list defines as table columns, found with one walk over the list
     \-- category_subtitle
@@ -10396,10 +12506,16 @@
 \-- session
     \-- start
         \-- frontend - TODO Prio 3 to be deprecated and replaced with ?
+    \-- admin_url_denied
+        \-- frontend - the admin mask check of every mask that can decide the object of a request; public,
+                 because it decides who may
     \-- start_ui
         \-- frontend - start a frontend session via api
     \-- end
         \-- frontend - write the execution time if it took too long
+    \-- slow_request_log_level
+        \-- frontend - the log level of a page of the given duration,
+                 based on the response time limits of the frontend behaviour
     \-- load_cache
         \-- frontend - load the frontend cache once upfront via api
     \-- set_cache
@@ -10416,17 +12532,47 @@
 \-- execute
     \-- url_to_action
         \-- frontend - execute the user request e.g. a database update and create the url for the next page
+    \-- save_logoff
+        \-- frontend - write the logoff time of the requesting user to the account; separated from action_logout,
+                 which also
     \-- calculator_saved_text
         \-- frontend - the confirmation of one saved number as html,
                  because the new number links to the default view of the value
     \-- calculator_changes
         \-- frontend - the values of a calculator save whose number the user has changed: each number field sends its
+    \-- calculator_new_values
+        \-- frontend - the new values of a calculator save: a number without a database row,
+                 e.g. of an instance that the add button
+    \-- calculator_new_links
+        \-- frontend - the is a triples of the instances that the add button of a repeated input has added: each added i
+                nstance sends
+    \-- calculator_saved_new_text
+        \-- frontend - the confirmation of one added number as html,
+                 because the number links to the default view of the new value
+    \-- calculator_added_text
+        \-- frontend - the confirmation of an instance that the add button has added and whose number the save has not a
+                dded, e.g.
+    \-- calculator_removed_text
+        \-- frontend - the confirmation of an instance of the database whose numbers of the page the save has excluded
+    \-- calculator_excluded_values
+        \-- frontend - the numbers of the page of the instances of the database that the remove button has taken from th
+                e page, which
     \-- url_to_back_url
         \-- frontend - the previous page of a url built from its '9'-prefixed back targets, ready to be used directly as
     \-- url_with_selected_phrase
         \-- frontend - the url with the phrase id of the word or triple that the user has selected by its name in the
+    \-- url_with_wikipedia_refresh
+        \-- frontend - the confirm page of the description and the wikidata id that the backend takes from the
+    \-- url_with_word_suggestions
+        \-- frontend - the add view of a new word filled with the description,
+                 the references and the 'is a' triples that
+    \-- url_with_wikidata_refresh
+        \-- frontend - the import preview of the values that wikidata would add to a phrase,
+                 because the refresh icon of a wikidata
     \-- show
         \-- view_exe - create the html code to view a sandbox object
+    \-- build_step_of_type
+        \-- view_exe - public only so that the unit tests can check it (see base_ui_tests)
     \-- add_page_cache
         \-- view_exe - fill the request cache with the data that the components of this view show, before the
 \-- view
@@ -10434,9 +12580,36 @@
         \-- frontend - create the HTML code based on the given url
     \-- send_loading_start
         \-- frontend - send the start of the page at once, because the creation of the page can take longer than
+    \-- start_cache
+        \-- frontend - create the cache of this request before the setup,
+                 so that a plain page can be started before the setup
+    \-- page_user
+        \-- frontend - load the session user and the types e.g. the languages for the navbar of a page that is no view e
+                .g. http/docs.php
+    \-- send_loading_theme
+        \-- frontend - send the colours and the font of the user,
+                 if the page has been started with others before the config was loaded
+    \-- theme_update
+        \-- frontend - @param string $sent the style with the colours and the font that the start of the page has been s
+                ent with
+    \-- send_report_start
+        \-- frontend - send the start of the frame in which the steps of the report are shown
+    \-- report_end_html
+        \-- frontend - the end of the report frame: the request of the created file, whose download keeps the page,
+                 or the failure
+    \-- report_watch
+        \-- frontend - give the report more time than a page and tell the user if it fails anyway, because a fatal
+    \-- report_release_session
+        \-- frontend - end the lock of the session, which keeps its values readable; the settings allow to open it
+    \-- export_file
+        \-- frontend - get the export of the phrase entered on an export view from the backend (api/json) and keep it in
+                 the
     \-- loading_start
         \-- frontend - the html start of the page with the logo, the loading text and the footer
 \-- cached page
+    \-- public_page_or_null
+        \-- frontend - the cached page of a visitor without login,
+                 read with the database user that can only read these pages, so that
     \-- cached_page_or_null
         \-- frontend - the fast path of the request routing that serves an already cached html page
     \-- url_to_html_cached
@@ -10446,13 +12619,11 @@
     \-- user_msg_html
         \-- frontend - create the html notification for the user messages of the current request
     \-- setting_saved_text
-        \-- frontend - @param array $url_array the url of the save with the new number,
-                 the shown number and the yaml keys of the setting
+        \-- frontend - @param array $url_array the url of the save with the new number or text,
+                 the shown one and the yaml keys of the setting
     \-- save_html_page
         \-- frontend - remember the rendered html page for the next request of the same url
     \-- execute_and_next
-        \-- frontend - react to a user action such as pressing the save button on an edit form:
-    \-- show_view
         \-- frontend - react to a user action such as pressing the save button on an edit form:
 \-- log
     \-- log_info
@@ -10471,6 +12642,9 @@
 \-- set
     \-- set
         \-- button - set the button user test
+    \-- set_footer
+        \-- pdf_writer - add a footer line to each page, which is written with the file,
+                 because only then the number of pages is known
 \-- HTML code
     \-- add
         \-- button - html code for a icon to create a new entry
@@ -10529,6 +12703,16 @@
         \-- html_base - the page footer for simple html pages like the login page
     \-- header
         \-- html_base - create the html code for the page header
+    \-- theme_style
+        \-- html_base - the font and the colours of config.yaml (frontend.layout) as the css variables of style_html.css
+    \-- theme_css
+        \-- html_base - the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colou
+                r mode):
+    \-- theme_mode
+        \-- html_base - @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.
+                colour mode)
+    \-- theme_colours
+        \-- html_base - the css variables of a colour group of config.yaml with a light and a dark colour per variable
     \-- navbar
         \-- html_base - @param int $msk_id the current view id used to build back params and view-change links
     \-- tip_with_names
@@ -10541,11 +12725,28 @@
         \-- html_base - @param bool $no_about true to omit the about link e.g. when already on the about page
     \-- loading_start
         \-- html_base - the start of a page that is sent before the page is created, because the creation can take
+    \-- frame_start
+        \-- html_base - @param user_message|Message $msg to report a configured font or colour that css could misread
+    \-- frame_step
+        \-- html_base - @param string $text the step that a long running job is doing now
+    \-- frame
+        \-- html_base - @param string $name the name of the frame, which a link selects as its target, and its style
+    \-- ref_to_frame
+        \-- html_base - @param string $url the url that the frame loads
+    \-- icon_and_text
+        \-- html_base - @param string $icon the icon css class from web/const/icons.php e.g. icons::CALC_ADD
+    \-- refresh
+        \-- html_base - @param string $url the url that the browser loads next,
+                 which starts a download without a script if it is a file
+    \-- loading_step
+        \-- html_base - @param string $text the step that the slow page is doing now
     \-- loading_end
-        \-- html_base - @return string the html code that hides the start of the page sent by loading_start
+        \-- html_base - @return string the html code that closes the start of the page sent by loading_start
 \-- wrapper for the basic html elements used
     \-- ref
         \-- html_base - create the html code for a link
+    \-- blocked_link_text
+        \-- html_base - @param string $url the target url of a link with a scheme that is not allowed e.g. javascript:
     \-- ref_view
         \-- html_base - create the html code to show an object
     \-- img
@@ -10570,11 +12771,19 @@
         \-- html_base - @param string $text the superscript text e.g. the exponent "2"
     \-- sub
         \-- html_base - @param string $text the subscript text e.g. the index "i"
+    \-- chemical_formula_subscript
+        \-- html_base - lower the digits of each chemical formula in the texts of a page e.g. CO2-eq to CO<sub>2</sub>-e
+                q, because a
 \-- wrapper for internal references used in the html code
-    \-- url_old
-        \-- html_base - build a url for link a zukunft.com element
+    \-- view_url
+        \-- html_base - @param string $msk_code_id the code id of the view to call e.g. views::LOGIN
+    \-- form_view_hidden
+        \-- html_base - the hidden field with the view that a submitted form opens or to which it returns
     \-- url_back
         \-- html_base - the url of a view for an object with the calling page as the back part
+    \-- url_back_as_named
+        \-- html_base - like url_back, but the url names the view as given e.g. m=language_select,
+                 so that the url is the same on every pod
     \-- pre_url_part
         \-- html_base - Build a URL parameter string with each editable field prefixed with url_var::PRE ('8'),
     \-- url_with_back
@@ -10585,8 +12794,10 @@
         \-- html_base - append the anti-csrf session token to a get action link (logout, error_update) so that the
     \-- url_with_user
         \-- html_base - add the id of the logged-in user to the url of a page of this pod, so that the address bar
+    \-- url_with_language
+        \-- html_base - add the language of the page to the url of a page of this pod, so that the next page is in
     \-- form_user
-        \-- html_base - the hidden field with the id of the logged-in user, because a get form drops the
+        \-- html_base - the hidden field with the id of the logged-in user and the one with the language of the page,
     \-- url_with_id_var
         \-- html_base - name the object of a page url by the url var of its view, because the url builders name every
     \-- url_api
@@ -10604,6 +12815,9 @@
         \-- html_base - TODO Prio 3 kept for future use, check if it actually has been used
     \-- text_h4
         \-- html_base - TODO Prio 3 kept for future use, check if it actually has been used
+    \-- form_section_title
+        \-- html_base - the title of a group of rows within a form e.g. "References" of the add word view,
+                 bigger than a field
 \-- images
     \-- logo
         \-- html_base - @return string the zukunft.com logo with a link to the home page
@@ -10611,6 +12825,9 @@
         \-- html_base - @return string the enlarged zukunft.com logo for centered display e.g. on the about page
     \-- logo_flex
         \-- html_base - @return string the enlarged zukunft.com logo wrapped in a flex div for responsive centering
+    \-- logo_url
+        \-- html_base - @return string the home page that the logo links to,
+                 set in config.yaml (LOGO_URL_PATH) so that it can be
 \-- the HTML table functions used in zukunft.com
     \-- th
         \-- html_base - show a text of link within a table header cell
@@ -10632,10 +12849,14 @@
         \-- html_base - create the html code to display a table
     \-- tbl_start_hist
         \-- html_base - create the html code to display a table
+    \-- tbl_design
+        \-- html_base - a value table in the design that the url names, else the default design of config.yaml
+    \-- table_design_configured
+        \-- html_base - @return string the name of the default table design of config.yaml, which is not yet checked
     \-- tbl_start_pur
-        \-- html_base - create the html code to display a table
+        \-- html_base - @param string $design the name of the design
     \-- tbl_start_borderless_grey
-        \-- html_base - create the html code to display a table
+        \-- html_base - @param string $design the name of the design
     \-- tbl_start_select
         \-- html_base - a table for a list of selectors
 \-- the form HTML elements used in zukunft.com
@@ -10663,14 +12884,13 @@
     \-- input_password
         \-- html_base - the bootstrap-styled variant of form_input_password for the admin form that may overwrite a
     \-- about_page
-        \-- html_base - @param user_message|Message $msg to colle
+        \-- html_base - @param user_message|Message $msg to collect the problems of the page
     \-- about_body
         \-- html_base - @return string the html code of the about text without the page footer, because the about view
+    \-- docs_page
+        \-- html_base - a markdown document of /docs/ as a html page with the css of zukunft.com,
+                 in the language of the page if it is
 \-- output device specific support functions for the pure HTML version
-    \-- edit_url
-        \-- html_base - converts object class name to an edit php script name
-    \-- list_sort
-        \-- html_base - display a list that can be sorted using the fixed field "order_nbr"
     \-- list
         \-- html_base - display a paged, editable list of elements e.g. verbs
 \-- to dismiss / replace
@@ -10722,15 +12942,20 @@
         \-- html_base - centre a html page
     \-- dsp_form_hidden
         \-- html_base - html hidden field
-    \-- dsp_form_text
-        \-- html_base - html hidden field
-    \-- dsp_form_text_big
-        \-- html_base - html hidden field
     \-- dsp_form_fld_checkbox
         \-- html_base - add the field to a form
     \-- dsp_form_file_select
         \-- html_base - display a file selector form
 \-- base elements - functions for all html elements used in zukunft.com
+    \-- line_diagram
+        \-- html_base - a line diagram of numbers per row without javascript,
+                 with a line at zero and at the biggest number
+    \-- label_no_for
+        \-- html_base - @param string $text the html code of the label: a text that has no form field e.g. of a read onl
+                y number, or the text with the input that it wraps
+    \-- input_checkbox
+        \-- html_base - a checkbox that sends its value if it is checked; the id equals the name,
+                 so a label can point to it
     \-- label
         \-- html_base - create the html code for a label
     \-- button_refresh_text
@@ -10745,6 +12970,10 @@
         \-- html_base - create the HTML code for an input field
     \-- input_number
         \-- html_base - a number input with the limits and the step that the browser enforces, e.g. an input field
+    \-- input_range
+        \-- html_base - a slider that sends its number with the surrounding form without a script
+    \-- input_number_cell
+        \-- html_base - a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
     \-- number_value
         \-- html_base - the number as an html attribute needs it; the decimals are a minimum, so that a field or an
     \-- div_form
@@ -10790,49 +13019,98 @@
         \-- html_base - display a message immediately to the user
     \-- ui_progress
         \-- html_base - 
-\-- internal
-    \-- main
-        \-- html_base - wrap the main tag around html body code
-    \-- div
-        \-- html_base - wrap the div tag around html code
-    \-- block
-        \-- html_base - wrap a block tag e.g. the header, aside or section of a use case page around html code
-    \-- concat_text
-        \-- html_base - concatenate two text snippets with the given separator if both are set
-    \-- concat_entry_text
-        \-- html_base - concatenate two text snippets with the configured list entry separator e.g. ", "
-    \-- concat_category_text
-        \-- html_base - concatenate two text snippets with the configured list category separator e.g. " / "
-    \-- concat_title_text
-        \-- html_base - concatenate two text snippets with the configured page-title separator e.g. " - "
-    \-- nav
-        \-- html_base - wrap the nav tag around html code
-    \-- div_bs
-        \-- html_base - wrap the div tag around html code using the bootstrap default class if no style is given
-    \-- button
-        \-- html_base - wrap the button tag around html code
-    \-- button_bs
-        \-- html_base - @param string $text the html code shown on the button e.g. a translated text or an icon
-    \-- list_item
-        \-- html_base - html list item entry
-    \-- details
-        \-- html_base - a part that the user can open and close without javascript, e.g. a node of a tree
-    \-- definition
-        \-- html_base - one row of a description list, e.g. a setting and its value
-    \-- mark
-        \-- html_base - @param string $txt the already escaped text that matches a search
-    \-- search_input
-        \-- html_base - a search input with the given suggestions, which the browser shows without javascript
-    \-- popover
-        \-- html_base - a button that shows a long text above the page without javascript (html popover)
-    \-- list_unsorted
-        \-- html_base - html unsorted list
-    \-- script_data
-        \-- html_base - the data of a page script as json, which the browser never runs as code; a "<" is written
-    \-- script_src
-        \-- html_base - @param string $url the path of the script file e.g. files::CALCULATOR_SCRIPT
-    \-- link_style
-        \-- html_base - @param string $stylesheet path to the stylesheet file
+\-- get
+    \-- has_glyphs
+        \-- pdf_font - @return bool true if the font file has been read with the glyphs of its chars,
+                 false e.g. if the file is missing
+    \-- glyph_id
+        \-- pdf_font - @param int $code the unicode code point of a char
+    \-- has_glyph
+        \-- pdf_font - @param int $code the unicode code point of a char
+    \-- width
+        \-- pdf_font - @param int $gid the id of a glyph of the font
+\-- output
+    \-- objects
+        \-- pdf_font - @param int $first_id the id of the first of the pdf objects of the font,
+                 which is the font that a page uses
+    \-- output
+        \-- pdf_writer - @return string the complete pdf file with at least one page
+    \-- plain_text
+        \-- pdf_writer - the text of the pdf without its layout e.g. for a test resource of which git shows each changed
+                 line;
+\-- add
+    \-- image
+        \-- pdf_writer - add a jpeg image at the current position, of which a pdf can use the data as it is
+    \-- title
+        \-- pdf_writer - @param string $text the title of the document
+    \-- heading
+        \-- pdf_writer - @param string $text the heading of the next section
+    \-- text
+        \-- pdf_writer - add a text that is wrapped at the page width
+    \-- page_break
+        \-- pdf_writer - continue on a new page e.g. for an appendix, unless the current page is still empty
+    \-- fits_portrait
+        \-- pdf_writer - @param array $head the text of each header cell, empty for a table without a header
+    \-- space
+        \-- pdf_writer - add half a line of space e.g. between two entries of a list of texts
+    \-- table
+        \-- pdf_writer - add a table that is as wide as its texts and scaled down if it is wider than the page
+\-- construct
+    \-- __construct
+        \-- pinned_pages - @param array|null $startup the part "startup" of the configuration of the pod e.g. of startup
+                _config::load,
+\-- update
+    \-- update
+        \-- pinned_pages - write the static start pages and the short url pages of the pinned views into the docroot and
+                 remove the
+    \-- urls
+        \-- pinned_pages - the url of a pinned view is the same in every language,
+                 only its name and tooltip are translated,
+    \-- url_in_own_language
+        \-- pinned_pages - @param string $url the url of the pinned view e.g. of pinned_url()
+    \-- own_language
+        \-- pinned_pages - @param array $pin the pinned view of config.yaml with its languages
+    \-- pinned_url
+        \-- pinned_pages - @param array $pin the url or the view name and the phrase name of a pinned view,
+                 with the ids of the view and the
+    \-- pages
+        \-- pinned_pages - @param string $docroot the folder of the static pages with the separator at the end e.g. ROOT
+                _PATH
+    \-- outdated_pages
+        \-- pinned_pages - @param string $docroot the folder of the static pages with the separator at the end e.g. ROOT
+                _PATH
+    \-- write
+        \-- pinned_pages - write the pages and remove the outdated ones; a page that cannot be written is reported with 
+                its path, so that
+\-- configuration
+    \-- has_pinned_views
+        \-- pinned_pages - @param user_message $msg to report a configuration without pinned views e.g. one that could n
+                ot be loaded
+    \-- pinned_views
+        \-- pinned_pages - @param string $lan the code id of the language of the start page e.g. "de"
+    \-- pinned_views_linked
+        \-- pinned_pages - @param array $pin_urls the url of each active pinned view by its url name e.g. of urls()
+    \-- pinned_views_in
+        \-- pinned_pages - @param array $pin_lst the pinned views by url name e.g. of pinned_views_active()
+    \-- pinned_views_active
+        \-- pinned_pages - @return array the pinned views of config.yaml by url name that have a url or a view name,
+                 in any language
+    \-- pinned_views_inactive
+        \-- pinned_pages - @return array the pinned views of config.yaml by url name that have no url and no view name
+    \-- pin_languages
+        \-- pinned_pages - @param array $pin a pinned view of config.yaml
+    \-- pin_text
+        \-- pinned_pages - @param array $pin a pinned view of config.yaml
+    \-- pin_is_active
+        \-- pinned_pages - @param array $pin a pinned view of config.yaml
+    \-- pinned_views_all
+        \-- pinned_pages - @return array the active and the inactive pinned views of the configuration by url name,
+                 [] if it has none
+    \-- start_texts
+        \-- pinned_pages - @param string $lan the code id of the language of the texts e.g. "de"
+    \-- startup_msg_id
+        \-- pinned_pages - @param array $keys the config.yaml keys of a text of the start page below startup e.g. ["welc
+                ome text"]
 \-- table
     \-- tr
         \-- change_log_link - @param array $url_arr the url vars of the calling page for the back link of the undo butto
@@ -10881,6 +13159,9 @@
         \-- phrase_list - @return phrase_list list of the scaling phrases e.g. billion
     \-- ex_scaling_list
         \-- phrase_list - @return phrase_list list without the scaling phrases e.g. without billion
+    \-- chemical_formula_names
+        \-- phrase_list - @return array the names of the chemical formulas of this list e.g. "CO2",
+                 whose digits every page lowers
     \-- ex_time
         \-- phrase_list - @return phrase_list list without the time phrases e.g. second
     \-- info_list
@@ -10901,6 +13182,15 @@
                  used to show only the configured number of change rows
     \-- dsp
         \-- change_log_list - show all changes of a named user sandbox object e.g. a word as table
+\-- wikipedia
+    \-- wikipedia_confirm_url
+        \-- phrase - the page that offers the description or the wikidata id that the backend takes from the
+    \-- confirm_url_of_refresh
+        \-- phrase - one confirm page for all that the wikipedia refresh takes over: the description and, as a
+    \-- save_ref_rows
+        \-- phrase - write the reference rows that the user has confirmed together with the change of this phrase
+    \-- save_triple_rows
+        \-- phrase - add the triples that the user has confirmed together with this new word (see url_var::TRIPLE_ROW)
 \-- sort
     \-- sort_by_impact
         \-- phrase_list - sort this phrase list in place so that the phrase with the highest impact is first
@@ -10920,9 +13210,6 @@
 \-- repeat backend
     \-- get_grp_id
         \-- phrase_list - TODO Prio 1 review
-\-- create the pure html (5) code for all formula links related to this value list
-    \-- frm_links_html
-        \-- result_list - create the pure html (5) code for all formula links related to this value list
 \-- menu
     \-- menu_views_ui
         \-- sandbox - the views that the edit menu of the navbar suggests for this object, in the order of the menu:
@@ -10937,8 +13224,19 @@
         \-- sandbox_list - to show the list name to the user in the most simple form (without any ids)
     \-- names
         \-- sandbox_list - @param ?int $limit the max number of ids to show
+\-- selectors
+    \-- select_list_item
+        \-- language_list - 
+    \-- start_page_links
+        \-- language_list - the list of the view "Language selection",
+                 which the world icon of the static start page opens
+    \-- selector
+        \-- language_list - create the HTML code to select a language
 \-- chart
     \-- svg
         \-- table_chart - the table as a chart of the given type
+\-- to review / deprecate
+    \-- dsp_navbar_html_no_view
+        \-- view - same as dsp_navbar, but without the view change used for the view editors
 ```
 

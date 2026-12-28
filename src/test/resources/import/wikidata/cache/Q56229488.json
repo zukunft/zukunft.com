@@ -4,8 +4,8 @@
             "pageid": 56170591,
             "ns": 0,
             "title": "Q56229488",
-            "lastrevid": 2474626972,
-            "modified": "2026-03-22T16:04:12Z",
+            "lastrevid": 2583828825,
+            "modified": "2026-12-17T02:04:52Z",
             "type": "item",
             "id": "Q56229488",
             "labels": {
@@ -76,6 +76,10 @@
                 "es": {
                     "language": "es",
                     "value": "población residente"
+                },
+                "zh-hant": {
+                    "language": "zh-hant",
+                    "value": "常住人口"
                 }
             },
             "descriptions": {

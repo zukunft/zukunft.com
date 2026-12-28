@@ -75,7 +75,7 @@ class phrase_list_write_tests
         $t->header($ts);
         // cleanup any leftovers of a previous failed test run (triples first because they link words)
         $t_trp->cleanup($ts);
-        $t_wrd->cleanup($ts);
+        $t_wrd->cleanup_without_created($ts);
 
         // TODO Prio 2 make prepare not needed any more
         $t_db->test_word($msg, words::CHF, phrase_type_shared::MEASURE);
@@ -117,15 +117,14 @@ class phrase_list_write_tests
         $wrd_lst->load_by_names(array(word_names::ABB), $msg);
         $phr_lst = $wrd_lst->phrase_list();
         $lst_parents = $phr_lst->foaf_parents($msg, $sys->verb(verbs::IS));
-        $result = $lib->dsp_array($lst_parents->names());
-        $target = word_names::COMPANY; // order adjusted based on the number of usage
-        $t->assert('phrase_list->foaf_parents for ' . $phr_lst->dsp_name() . ' up', $result, $target);
+        // contains, because an import can add another parent
+        $target = word_names::COMPANY;
+        $t->assert_contains('phrase_list->foaf_parents for ' . $phr_lst->dsp_name() . ' up', $lst_parents->names(), $target);
 
         // ... same using is
         $phr_lst = $wrd_lst->phrase_list();
         $lst_is = $phr_lst->is($msg);
-        $result = $lib->dsp_array($lst_is->names());
-        $t->assert('phrase_list->is for ' . $phr_lst->dsp_name() . ' up', $result, $target);
+        $t->assert_contains('phrase_list->is for ' . $phr_lst->dsp_name() . ' up', $lst_is->names(), $target);
 
         // ... same with Vestas
         $wrd_lst = new word_list($t->usr1);
@@ -167,7 +166,7 @@ class phrase_list_write_tests
         $t->assert_contains_not('phrase_list->ex_scaling ex ' . $phr_lst->dsp_name(), $result, $target);
 
         // cleanup - fallback delete
-        $t_wrd->cleanup($ts);
+        $t_wrd->cleanup_without_created($ts);
         $t_trp->cleanup($ts);
 
         // test if there are any test leftovers in the database and report which

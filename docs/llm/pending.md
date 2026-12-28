@@ -1,83 +1,654 @@
 # pending - list of planned llm prompts with prio 1
 
-## prime group id within 2^53
+## check of the copy of the prod database
 
-limit the use of the prime value table to the javascript int limit of 9,007,199,254,740,991 (or 2^53 - 1)
-if a value id would be bigger than this limit, force the use of the alpha group_id as unique key for values
-and the use of the values table instead of values_prime
+- developer: run `script/copy_prod_db.sh` once on the test pod, whose copy is used only if `bin/pod_check.php` finds no
+  wrong page, and check the result
+
+## simple calculator for the Swiss NPP vote
+
+Target: `npp_ch_vote_simple_sample.html` gets the setup of `npp_ch_vote_sample.html` (`docs/deployment.md`, "use case
+pages and their samples"). All files are in `src/test/resources/web/html/use_cases/`:
+
+| file | content |
+|---|---|
+| npp_ch_vote_simple.html, npp_ch_vote_simple_js.html | the page of the server and of the browser |
+| npp_ch_vote_simple_de.html | the page of the pod in German, like npp_ch_vote_de.html |
+| npp_ch_vote_simple_editor.html, npp_ch_vote_simple_editor_diff.md | the editor, its preview compared with the page |
+| npp_ch_vote_simple_diff.md | the page of the server compared with the sample |
+| npp_ch_vote_simple_diff_base.md, _recent.md, _pessimistic.md | the presets economiesuisse (BAK), ETH/PSI, Academies |
+| npp_ch_vote_simple_recalc_times.md | the time of a changed slider of the sample and of the page of the browser |
+
+Design:
+
+- the view "Simple calculator" is for each phrase with a calculator, not only for the vote; it shows the same page
+  phrase `new NPP vote 2027` as the view "Calculator", because all numbers and formulas belong to this phrase
+- it shows the items with a triple to the keyword `calculator simple` (`docs/json_structure.md`) and has no save, no
+  assumption fields, no sensitivity table and no detail tables
+
+### 2. pages of the test run
+
+- developer: run `test.php` twice with `AUTO_UPDATE_TEST_FILES = true`, because the first run loads the new views into the
+  database after its read tests; the second run writes the files of the table and the `update_put_simple_*.json`; check
+  the new files, set it back to `false` and run `test.php` again
+
+## fix and simplify the install
+
+from the log of `script/install.sh` on a debian 13 with `ENV=dev`; one task after the other, each tested on a debian 13
+vm (`docs/deployment.md`, "new pod")
+
+### fix the errors of the install log
+
+from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=dev`, `DB=postgres` and
+`POD_NAME=dev.zukunft.com`
+
+| run | errors | tasks |
+|---|---|---|
+| `reset_db.php` | 18 | 1 |
+| `test.php`, first and second run | 9 and 8 | 2, 3, 4 |
+| `test_full_load.php` | 15: 13 imports, 2 pages | 5, 6, 2 |
+| `test_installation.php` | 47 | 1; the others by its run after the full load, so check them in the next log |
+| `pod_check.php` | 0 of 392 pages | |
+
+#### 1. page tests without the phrases of the pod
+
+- cause: the pages of `system_view_ui_tests` get the phrase data (e.g. of "math const") by the api of the pod, so the
+  selection lists of 15 views, e.g. "add ref" and "export_json", have the phrases that the database has at this moment
+- llm: give these pages a fixed phrase list of the test resources and no api request; check with a test that a page of a
+  unit test sends no request
+- developer: renew the pages, which get much smaller, because each has now about 17'500 phrases
+- this solves the 18 errors of the reset and the same views of `test_installation.php`
+
+#### 2. user ids in the expected pages
+
+- `signup_confirm_wf36`: the id of the new user is replaced in every id field, so the view id 14 and the list size 20
+  change if the user has the same number; llm: replace it only in the user fields like `login_write_url_tests`
+- `word_default` (CHF) and `formula_default` (increase): the link to the user of a change (`ue=`) has the id of the pod,
+  which depends on the number of users of the `.env`; llm: compare it by the user name like
+  `test_db_load::csv_env_neutral`
+
+#### 3. name of the pod and files of the pod
+
+- `dsp_header`: the title has the name of the pod; llm: use `POD_NAME` in `system_views_read_tests::run_web_frontend`
+- wikidata: the web user may not write to `src/test/resources/import/wikidata`, because the program belongs to root;
+  llm: skip the write and its two checks in `wikidata_write_tests` with `test_base::can_write`, not a wider permission
+
+#### 4. log entries of the setup
+
+- `sys_log_list` fails only in the first `test.php`: `reset_db.php` sets up the database twice and `log_msg` writes each
+  text only once per process, so the new database probably has no entry of the setup
+- llm: empty `$sys->log_msg_lst` when the database is recreated, with a test for the entries after a second setup
+
+#### 5. full load: a triple without a name
+
+- 6 files fail with "already exists": `ABB_2013`, `ABB_2017`, `ABB_2019`, `pro_contra_npp_ch`,
+  `pro_contra_npp_ch_republic`, `climate_damage_attribution_by_wealth`, e.g. "gram" per "kWh"
+- all these triples have no name, but another description than the triple in the database, which belongs to another
+  user; the same link with a name is imported without error
+- llm: reproduce it with an import test, then use the existing triple in `triple_list::rename_link_conflicts` and save
+  the description for the user; no change of the json files
+
+#### 6. full load: data of the import files
+
+- "South Sudan" (`country-ISO-3166`, `travel_scoring`, `travel_scoring_value_list`) and "sauce hollandaise"
+  (`THOMY_test`) are words of the 0.0.2 sample, but triples of these files; llm: let `import_v002_file` create the
+  triples "south" of "Sudan" and "sauce" kind of "hollandaise"
+- `true_costs_climate_change`: "total cost" is "cost" of "total", but "kind of" in `economics.json`; llm: use "kind of"
+- `v_dem_sample` and `wtw_sample`: llm: remove the system verbs "is a" and "kind of" from the list of new verbs
+- not counted as an error, but in the summary of the import: five source types of `v_dem`, e.g. "meta-analysis", are not
+  found, and the word "percent" already exists, so words like "Afghanistan" are not saved; llm: name the file in this
+  summary, find the cause and count it as an error
+
+#### names of the 0.0.2 data
+
+- developer: check the names of the real 0.0.2 data that are not in the sample and add each proper name without an "is a"
+  triple to `import_v002_file::PROPER_NAMES`
+
+#### smaller points
+
+- llm: remove the first run of `test.php` as soon as a new pod has no error in it (the TODO in `testZukunft`); the
+  second run takes more than two hours
+- `pod_check.php` waits up to 40 sec for a page with a calculator, e.g. `view.php?m=16&id=-4823`; llm: measure what
+  takes the time before anything is changed
+- the login of the web tests requests `http://localhost//http/view.php` and stops after one second; llm: remove the
+  double slash and allow more time
+- developer: after the tasks 1 to 6 run the install again; llm: check the new log
+
+### test the install
+
+- developer: run `test/test_unit.php`, merge to `develop`, because `install.sh` clones the branch from github, then copy
+  only `install.sh` to a debian 13 vm and start it:
+    - direct with all default answers; log in with the passwords of the last message, which must not be in
+      `/var/log/zukunft/install.log`
+    - again on the same server with `upgrade`, which must keep the data
+    - again with `reinstall` and all default answers, which must ask for the name of the database and keep the settings
+    - again with `reinstall` and `docker`, then `upgrade`
+    - stop an install with CTRL+C after the download, start it again and confirm the removal of the old installation
+    - on a new server with `docker`
+    - on a new server with `ansible` and `MySQL`
+- developer: on each of these vms, never on a server with real data, after the install:
+    - `script/uninstall.sh`; compare `dpkg -l` with the list before the install; only the database server is left
+    - `uninstall.sh --with-data` (downloaded); the database, its users and `/var/www/.env` are removed
+    - stop an install with CTRL+C during the php packages and remove it with the downloaded `uninstall.sh`
+
+## the installation on zukunft.com
+
+- llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
+  what it finds
+
+## security
+
+### block attacks with the WAF
+
+- llm: after a week with `zukunft_waf: detect` (`deploy/ansible/README.md`) add the exceptions for the false positives of
+  the log to `modsecurity_zukunft.conf.j2`; expected are names like sql (rule 942100) or with e.g. Chinese signs
+  (941310) and a few formulas (932150)
+
+the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
+
+
+
+
+# after release
+
+## global problem table
+
+### review the data
+
+Review the calculations for:
+
+    CBAM: 222.72 million person-years for an estimated benefit of €1.6 trillion.
+
+    Poverty research: 23.07 million person-years for only €20 billion in benefits.
+
+    GDP measurement errors: Just 590,000 person-years for an estimated benefit of €280 billion.
+
+    Free software: Just 110,000 person-years for an estimated benefit of €50 billion.
+
+#### CBAM implementation effort is particularly questionable
+Needs verification
+
+222.72 million person-years would correspond, for example, to:
+
+    1 million full-time employees working for 223 years.
+
+    10 million full-time employees working for 22 years.
+
+This seems extraordinarily high for developing and implementing a public CBAM calculation system.
+
+Possible sources of error:
+
+    The estimate includes not only development costs but also the costs of the entire implementation.
+
+    Units have been confused.
+
+    Economic follow-on costs have been counted instead of actual person-years.
+
+
+#### Populism
+
+€5.86 trillion in benefits equals 100% of the estimated damage. Assuming the entire damage can be eliminated is a very strong assumption.
+
+#### Health
+
+
+The proposed solution is assumed to compensate for 10% of the damage. The justification for this assumption would be interesting.
+
+#### Global warming
+
+
+€1.6 trillion in benefits against €2.2 trillion in damage. This implies an assumed reduction in damage of approximately 73%.
+
+#### Poverty
+
+
+23 million person-years of effort for only €20 billion in benefits. This seems highly inefficient.
+
+#### GDP measurement errors
+
+€280 billion in benefits with only 590,000 person-years of effort. This implies very high productivity of the proposed measure.
+
+#### Proprietary software
+
+€50 billion in benefits with only 110,000 person-years of effort. The transition costs included in the calculation should be checked.
+
+#### GDP percentages
+
+The potentially even bigger problem here.
+
+    Populism: €5.86 trillion corresponds to 85.14% of GDP.
+
+    Global warming: €2.2 trillion corresponds to 32% of GDP.
+
+    Poverty: €2 trillion corresponds to 29.08% of GDP.
+
+#### The priorities are:
+
+    CBAM: 222.72 million person-years – potentially a unit or modelling error.
+
+    GDP reference value: Why is GDP of approximately €6.88 trillion being used?
+
+    Poverty: Unusually high implementation effort relative to the expected benefit.
+
+    Populism: Does the model really assume that the entire estimated damage can be eliminated?
+
+    GDP measurement errors and free software: Are the implementation efforts potentially underestimated?
+
+### add other sources
+
+#### https://thethreatlist.org
+
+get the free data from https://thethreatlist.org
+
+#### https://www.global2030.org/
+
+get the free data from https://www.global2030.org/
+
+#### convert ourworldindata.org
+
+convert the data from ourworldindata.org to the zukunft.com json format
 
 ## Calculator editor
 
-### button colours
+### separate load of data for the calculation, language translations and the user overwrites
 
-use for the calculator editor buttons for main active buttons (load and sometimes save in the top row) the same colours
-(grey background -> hover to dark blue / grey) that is used on the other pages.
-if a button is not active (save if there are no changes) reduce the intensity of the colours
-try to reduce the number of colour sets and name the colours set in the css with comments
+load the user specific data and the translations separate from the main calculation data, so that the frontend has two additional json. This way the standard data for the calculation can be cached in the backend. 
 
-create a buttons.html test page in src/test/resources/web/html/object_pages that shows all colours sets used 
-for buttons each with its own sample button and the name of the color set
+### portfolio split page compared with its sample
 
-### change top row
+**Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
+`portfolio_split_calculator.json` is added). The remaining steps fix
+src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
 
-in the top row of the calculation editor is written 'Calculator editor  Phrase ... example PV installation  load'
-replace the 'Phrase' with 'for' (translatable if possible)
+The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-### move colour sets to the config.yaml
+#### 3. the rows of the import of a bank report (step 7 (13))
 
-if possible add all named colour sets to the config yaml
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/dev-log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
 
-### export
+The open steps, each with its own log section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
 
-add to the Calculator Editor an export button that saves the seed json on the local disc.
+#### 4. the source option of a repeated input in the calculator editor
 
-### sample 'Calculator Editor' json
+A number of an added instance gets the source of the first instance only if the input item has the keyword
+`calculator source` (section 30 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
+use case has it yet.
 
-create a sample 'Calculator Editor' json that shown all possible cases at least once and create in /docs/json_structure.md
-(not /docs/llm/json_strukture.md, which is written for other LLM KI systems) a short explain for humans of the json structure
+#### 5. save FX rates to the database without a full reload and import FX rates
 
-### JSON import
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
+  save with a reload and "Download FX" are done)
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
+- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
+  the database does not know: the save form gets a new kind of var for a new word and triple
 
-add to the 'Calculator Editor' an import button that can be used . The import button to import a calculator json
-(or any other valid json) should be grey with the tooltip 'Save or discard changes before import'
-if there are pending changes.
-
-## use cases
-
-### Portfolio Split Calculator
-
-based on the sample 'Calculator Editor' json detect which elements might be missing to recreated 
-src/test/resources/web/html/use_cases/portfolio_split_calculator_sample.html based on existing a 'Calculator Editor' json
-
-add the missing elements and update the 'sample Calculator Editor json' and /docs/json_structure.md
-
-create a json that once imported would recreate src/test/resources/web/html/use_cases/portfolio_split_calculator_sample.html
-and add the json to the use case import and add tests that creates src/test/resources/web/html/use_cases/portfolio_split_calculator.html
-and compares it with src/test/resources/web/html/use_cases/portfolio_split_calculator_sample.html
-similar to the tests off src/test/resources/web/html/use_cases/pv_lifetime_balance_sample.html
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
+- the remove of a rate by the import uses the exclude of `gx` of the save form
+- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
+  adds one currency, removes another and changes the rate of a third compared to the export file
 
 ### Swiss NPP
 
-based on the sample 'Calculator Editor' json detect which elements might be missing to recreated
-src/test/resources/web/html/use_cases/npp_ch_vote_sample.html based on existing a 'Calculator Editor' json
+**Prompt:** id check, use cases of the calculator editor and the sample compare (size L; re-pin, because the ahv vat
+use case gets new data). One phase, three agents in parallel:
+- agent id check: "ID check", the api fixtures like `phrase_data_pv_install.json` in the re-pin check
+- agent ahv vat: "ahv vat", the other targets, their weights and the combined index rating in the use case json
+- agent samples: "config yaml", "more sample" and "compare" of the calculator section below: the pinned views, one
+  check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
 
-add the missing elements and update the 'sample Calculator Editor json' and /docs/json_structure.md
+#### include the relevant translations in the PDF 
 
-create a json that once imported would recreate src/test/resources/web/html/use_cases/npp_ch_vote_sample.html
-and add the json to the use case import and add tests that creates src/test/resources/web/html/use_cases/npp_ch_vote.html
-and compares it with src/test/resources/web/html/use_cases/npp_ch_vote_sample.html
-similar to the tests off src/test/resources/web/html/use_cases/pv_lifetime_balance_sample.html
+define de, fr and it as relevant translations for the new_ch_npp and include these in the report PDF 
 
-add costs of CO2-eq reduction to the npp
+#### add costs of CO2-eq reduction to the npp
 
-add to the calculator a 'Share assumptions and vote' button
+#### add additional price study
+
+add the results of this study (https://energiestiftung.ch/media/pages/publikationen/akw-bleiben-kostenfalle-sicherheit-laesst-sich-nicht-wegsparen/371bc6ea6e-1797268620/studie_der_preis_fuer_sicherheit.pdf) to the new ch npp calculator 
+
+### add calculators
+
+#### Nvidia
+
+similar to ABB add a calculator for Nvidia
+
+#### interest rates
+
+#### AI max usage
+
+#### china contraction sector
+
+### add to the calculator a 'Share assumptions and vote' button
+
 and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
 
-## pure HTML ans JavaScript views
+if done remove this prompt from pending.md
 
-add an url parameter for to use the pure HTML version of the view. If the parameter is not given and a JavaScript version exists use the javascrip version
+**next prompt**
 
-create a JavaScript version of the formula editor view
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## table <-> calculator compare
+
+create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the potential loss of populism is 4 trillion EUR, which should match with the result of the linked calculator.
+
+## add a new entry to table
+
+### javascript add view
+
+if not otherwise stated every table should allow to add a new entry using a plus icon with a link at the end. E.g.
+for the table 'global problems' if the plus icon is pressed an add phrase view should be shown that allows the user to
+add a word or a triple that is part of a new global problem triple. Based on the existing global problem triples the
+most often (config.yaml value in percent) used triples, values and formulas are also requested within the same view.
+E.g. for global problem at least the potential loss, a solution and the gain of the solution should be requested in
+the view, so that all changes could be confirmed with one click
+
+### create js views
+
+create a js version of the add word and triple view that e.g. reloads the from and to phrases based on the typed pattern
+
+use the mandatory and suggested field triples for phrases, values and formulas to request the related triples, values and formulas:
+- the phrases come from web phrase_list::add_view_phrases e.g. the potential loss of a new global problem
+- a measure phrase (potential loss) asks for a value of the new phrase with that measure, the unit and scaling taken from a value of a sibling (another global problem); any other phrase asks for a triple from the new phrase to the target, the verb taken from the link of a sibling; a formula needs nothing new, because a formula assigned to the parent phrase is calculated for each child (to verify in formula_link)
+- first the new word is saved with its triple to the parent phrase, then the javascript saves the triples and values of the rows: one required row per mandatory phrase and one per suggested phrase that the user can remove; the backend does not block a phrase without them, because an import may add the value after the phrase
+- every user adds a row in their own sandbox
+
+### add button to table
+
+waits for the js add view of "### create js views", whose url the button opens
+
+target: "global problem add row" = {global problem has a add row (system)} shows an add button below the last row of every table whose rows are the children of global problem, which opens the add view of a global problem with its potential loss; without the triple no button is shown
+
+where:
+- the start table of http://localhost/http/view.php?m=1&dla=table_chart&dls=20 is the component type CALC_SHEET of the start view (views::START_ID): ui_list::start_list, value_list::table_by_related_columns, value_list::table_html; its rows are the child phrases of "global problem" (ui_list::start_page_phrase, phrase_list::child_phrases); dla=table_chart is table_forms::TABLE_AND_CHART and dls the row limit
+- phrase::btn_add and db_object::btn_add exist, only the old value_list::dsp_table uses them
+- the keywords 'add row (system)' and 'delete row (system)' and their use "global problem add row" and "global problem delete row" are seeded (editor_views.json, triples::ADD_VIEW_KEYWORDS); script/table_editor.js reads the other table flags such as triples::SYSTEM_ROW_FROZEN
+
+suggested code changes:
+1. value_list::table_html: if the row parent phrase has the add row triple (phrase_list lookup of the loaded triples, no extra db read), one last row with phrase::btn_add, whose url opens the add view with the triple row "<new word> is a global problem" already filled (url_var::TRIPLE_ROW); the parent phrase is handed down from ui_list::start_list
+2. script/table_editor.js reads the same flag for the js tables
+3. tests first: a ui test that the start table shows the add button with the flag and, negative, none without it
+
+other system triples that the add view might use:
+- 'delete row (system)' (seeded) - the counterpart of the add button: a delete button per row, only for the rows that the user has added; use: "global problem delete row"
+- 'field limit down' and 'field limit up' - refuse an impossible number in the add view e.g. a negative potential loss; so far only for process catch fields (ui_list::field_property), use: "potential loss has a field limit down" with the value 0
+- 'suggests' to a calculator page phrase - offers a new global problem a copy of the calculator of a sibling with its own numbers (phrase_list::calculator_url); use: "global problem suggests global problem calculator"
+- 'needs' to 'source' - a value of the measure is saved only with a source, the json_validation rule "value without a valid source" as data for the add view; use: "potential loss needs source"
+- 'is ranked by' (exists) - puts a new row at the place of its value instead of at the end; use: "global problem is ranked by potential loss"
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## pinned views
+
+add a view link type to pin suggested views e.g. if the 'Potential loss of market power' calculator is linked to the 'market power solution' table the other should be shown to the user as a suggested alternative view. This way if the default view is the calculator for the potential gain of the top 'market power reduction' the user can switch easy to the other potential 'market power reduction' solutions.
+
+## csv import defined by phrases
+
+A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
+(`docs/llm/dev-log/2026-11-26_csv_format_phrases.md`). Still open:
+- the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
+  general words
+- a page or an api that converts an uploaded csv (the "Import" button of step 7)
+
+What the phrases cannot define, because it is a calculation and not a fact of the csv, each a task of its own by
+the decisions of 2026-11-26:
+- the walk by the lot value: `convert_csv` writes no `is follower of` chain, so the walk of an imported portfolio
+  needs the order by the lot value in the backend, e.g. by `is ranked by lot value`, which the page uses for its rows
+- the bond fund that the bank lists with the bonds but prices per unit (`LU0854923223`): `convert_csv` keeps the
+  asset class of the bank, so a formula of the page should flag a holding whose holding value differs from its
+  `holding value, expected`
+
+## user menu
+
+### to add
+
+#### missing parents
+
+add to the user menu in the navbar a 'to add' view that lists the words that have no linked triple and suggest to use wikipedia, wikidata and conceptnet.io to add triples
+
+missing descriptions
+
+### to check
+
+missing sources
+
+### to correct
+
+contradicting values / results
+
+## create JavaScript based add, edit and del views
+
+a view that gets a JavaScript version is added to `views::JAVASCRIPT_PAGES`, so that the url parameter
+`url_var::JAVASCRIPT` ('sc') selects its pure HTML or its JavaScript version
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## ID check
+
+the definition pdf test of `phrase_data_ui_tests` reads the hand made samples `phrase_data_pv_install.json` and
+`phrase_data_portfolio_split.json` together with the system phrases of the pod
+(`calculator_definition_report::page_cache`), so a sample id that is the id of another system phrase breaks the
+page e.g. `kWh` 122 = `l`. `phrase_data_read_tests` compares the ids of both samples with the phrase data of the
+database (`test_base::assert_sample_ids`) and, if `AUTO_UPDATE_TEST_FILES` is true, writes the ids of the database
+into the text of the sample. Still open:
+- an object of the sample without an id gets the next id of its list (`calculator_definition_report::with_ids`),
+  which can be the id of a system phrase; give it an id above the ids of the system phrases
+- an object whose name, link or phrases are not unique in the sample or in the database keeps its id
+
+## Calculator editor
+
+### pdf creation parameter
+
+which section should start a new page in the pdf report and which section should be printed in 
+portrait or landscape format should be a parameter that the user can select in the editor
+
+### use cases
+
+#### ahv vat
+
+Add other targets e.g. distribution of money from the rich to the poor and from the old to the young and add the
+possibility to set the weight of the targets and combine them with the personal gain to one index rating
+
+#### config yaml
+
+add the AHV vat vote and the table editor to the config.yaml at 'pinned views' (the PV, the NPP vote, the portfolio
+split and the ABB share as company sheet are pinned)
+
+#### selection calculator and editor
+
+create a selection calculator with editor for the Swiss National Science Fund (snsf) to select projects to fund
+
+#### more sample
+
+write a script that for all *_sample.html files within src/test/resources/web/html/use_cases
+a generated file exists and is generated
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** calculator: evaluators, functions, tests, phraseData load and the json page (size L, two phases; re-pin,
+because `math.json` gets the law type and the IRF formula changes). "compare" is part of the prompt above. The lead
+asks the developer the rename of point 3 of "base on json" first.
+- phase 1, five agents in parallel:
+  - agent evaluators: "differences between the evaluators" and the function `C` of step 3 of "functions used in the
+    data but not calculated" in all five evaluators
+  - agent law: steps 1 and 2 of "functions used in the data but not calculated": the law formula type, the skip in
+    `math_function_report` and the IRF formula in the data
+  - agent tests: "list functions" and "saved result of a failed calculation"
+  - agent load once: "load the phrase data once per step", the fix of `phrase_list::get_by_ids` with its test first
+  - agent conversions: point 1 of "base on json", the open tests of `number_format::unit_conversions` and of the
+    page settings
+- phase 2, three agents in parallel, after the agent evaluators:
+  - agent formula editor: "formula editor", the blocked save and the test of the "... more" buttons
+  - agent json script: points 5 and 6 of "base on json" and "PV calculator page compared with its sample": the shared
+    script code, the plain match instead of the ranking, the json rule fixtures for PHP and the script, the sub texts
+  - agent json page: points 4 and 7 of "base on json", the page without the related objects and without the unused
+    embedded data; point 2 follows from point 5 and is checked by the lead
+
+## calculator
+
+### calculator panel right
+
+the seeded keyword 'calculator panel right' (calculator_keywords.json, triples::CALCULATOR_PANEL_RIGHT) moves the panel of a calculator view where the user enters the assumptions from the left side to the right side of the result box; the calculator renderers and the calculator editor read it
+
+### differences between the evaluators
+
+fix the edge cases that `docs/math.md` marks as a diff:
+- the backend loses precision, because it turns intermediate results into text with 14 digits: `( 1 / 3 ) * 3` gives 0.99999999999999 and the page 1
+- the page evaluators reject a number in scientific notation and a number without digits on both sides of the point (`5E3`, `1.5E-5 * 2`, `.5`, `2.`), so check if a page writes a small value in this form, which then gives no number
+- the backend rejects a double sign (`--3`), the page evaluators give 3
+- only the backend calculates the short if form `if( 1 ) 5`, all page evaluators and the formula editor give no number
+
+### list functions
+
+- the unit_read test of `formula::fill_list_element_group` has no stored value with a variance or a confidence, so the exclusion of `words::LIST_FUNCTION_EXCLUDED` is only tested on the page (`use_case_ui_tests`)
+
+### functions used in the data but not calculated
+
+`docs/math.md` lists `C`, `IRF`, `d`, `integral` and `lim`. Except `IRF` they are in laws of `math.json`, where the letters stand for any number, so most of them are no calculation at all.
+
+Recommended, in this order:
+1. **Mark a law as not calculated** for `d`, `integral` and `lim`: add a formula type e.g. "law" (`formula_type`), which is shown with its latex and never calculated, so no user gets an error for a formula that only documents a rule. `math_function_report::used_functions` skips this type, so that the report lists only real gaps. This needs a data change of the math.json formulas and possibly a raise of the minor version, if the json format changes.
+2. **`IRF`**: rewrite the formula in the data with what is already calculated, because `exp` exists and the coefficients are values: `"IRF" = "IRF coefficient a0" + "IRF coefficient a1" * exp( 0 - "time" / "IRF time scale tau1" ) + ...`. Then it is a real result and the name IRF is a phrase instead of a function.
+3. **`C`**: add it as a function of two numbers to all five evaluators, because a binomial coefficient is a plain calculation of numbers: reject a negative or a non-integer argument with a message and take care of the overflow of a big `n`. The law of the binomial theorem in math.json still gets the type of step 1, because its `sum` runs over an index, which the list functions do not have.
+
+Alternatives, only if a real calculation needs them:
+- `integral` and `d` as numbers: a numeric calculation over a table of values, e.g. the trapezoid rule over the values of a time row, under a new name such as `area( "y" ; "x" )`; a symbolic calculation would need a computer algebra system, which is not worth the dependency
+- `lim`: no numeric form that is reliable, so it stays a law
+
+Keep the error message for a formula without the law type, because a function that does not exist must never give a wrong number.
+
+### formula editor
+
+- a function inserted by the "... more" buttons gives no number until its arguments are filled, and like a single open bracket such an expression can be saved: block the save of an expression that is no valid calculation
+- add a test of the "... more" buttons, which so far only the math report covers for the calculation
+
+### PV calculator page compared with its sample
+
+the remaining differences of `pv_lifetime_balance_diff.md`:
+- the numbers in a row sub text are not updated by `calculator.js` of the server page when an input changes, like the number in a row label; `calculator_json.js` builds them again
+
+### saved result of a failed calculation
+
+a failed formula calculation overwrites the stored result with nothing (`docs/json_structure.md`); add a test that `formula::calc_result` and `result::save_if_updated` really write the empty number, and fix the save path if they do not
+
+### compare
+
+add the other *_sample.html files in src/test/resources/web/html/use_cases in the compare (ahv_vat_vote,
+CBAM_tree_calculator, calculator_editor and formula_editor; pv_lifetime_balance, portfolio_split, npp_ch_vote,
+table_editor and share_buy_sell_abb are compared with `assert_sample_diff`) and add a check script that all
+*_sample.html files are part of the compare and generation build
+
+### base on json
+
+the calculator page e.g. http://localhost/http/view.php?m=16&id=-2757 is built in the browser by
+`calculator_json.js` from one /api/phraseData answer (the seed) and the page settings
+(`system_page::calculator_json`, docs/llm/frontend.md "Javascript only for the calculator"); with
+`&sc=0` the page of the server is shown; the snapshots are `use_cases/pv_lifetime_balance_js.html`
+and `use_cases/pv_lifetime_balance_no_js.html`; every "which value, which format" decision lives in the
+data, the code only applies plain rules (phrase match, the arithmetic, the number format)
+
+open points of the review:
+1. `number_format::unit_conversions` is tested in both directions (`number_format_ui_tests`), but not that a
+   formula that is no conversion e.g. "t" = ln( 2 ) / "η" is left out; the page settings
+   (`system_page::calculator_page_settings`, `calculator_type_names`) are only checked indirectly
+2. the open differences of the two snapshots: the server numbers the operand sources by the results
+   in the preferred order of numbers (`sandbox_value::sorted`, first by the `impact`), which the
+   phraseData answer does not carry, so the script numbers e.g. the monthly mixes of treeze 2025
+   before the Swissolar fact sheet 2024; for the same reason a field whose value no result uses
+   and that two values fit equally shows the first value of the preferred order on the server,
+   while the script leaves the field empty with a warning (`onlyOne`), until the ranking of
+   point 5 is replaced; the use case fixes such a tie by naming the field value
+3. `system_page::CALC_EDITOR_SEED_ID` and `CALC_EDITOR_TYPES_ID` are also the ids of the calculator
+   page, so a name without "editor" fits better (a rename is the developer's decision)
+4. the page object: the calculator view loads its phrase with the related objects
+   (`frontend::page_api_par`, `views::VIEWS_WITHOUT_RELATED`), which the page does not use; load it
+   without them or take it from the selection of the phraseData answer, and count the api calls of
+   the page in a database read test, so that the page needs only the view, one phraseData answer
+   and the typeLists and config of the session
+5. `calculator_json.js` repeats code: `evaluate` the arithmetic of `calculator.js`, `readJson` the
+   big id handling of `calculator_editor.js`, the reader of the calculator triples and the layout
+   the editor preview (`calculator_editor.js::previewPage`), and `fieldEntry` the ranking of
+   `ui_list::calculator_value`; share the script code in one file, and replace the ranking after
+   the first rank, the value that a result of the page uses, which the formulas of the data decide,
+   by a plain match of the data: where two values fit a field equally, the use case gets the missing
+   qualifier phrase or a calculator triple that names the used value, and a tie is reported by the
+   calc validation of the use case
+6. `calculator_json.js` has no test, because the repository has no javascript runtime; one json
+   test fixture per rule (seed and settings in, field values, cell texts, operand fields, notes and
+   sources out), read by the PHP unit test and by a check of the script, so that the PHP and the
+   javascript implementation of the plain rules cannot drift
+7. the page of the server (`sc=0`) embeds the seed and the verbs and units of the type cache
+   (`system_page::calculation_result` → `calculator_page_data`, about 100 KB), which its script
+   `calculator.js` never reads; the `fields` plan and the `digits` of the `calc-data`
+   (`ui_list::calculator_script`) are not read either; remove all three and move the test
+   "... the phrase data of the page as the seed" of `use_case_ui_tests` to the json page tests
+
+### load the phrase data once per step
+
+`cfg/export/phrase_data.php` collects the data by the phrase ids and loads it once per step, but one
+place still loads per object (the values and results are already exported without their reload):
+- `value_phrase_ids` calls `load_phrases()` for each value, and for the from walk twice; take the phrase
+  ids from the group key (`$val->grp()->id_lst()`) like `result_phrase_ids`, because `complete_phrases`
+  loads them once with all other phrases; but the export of the values (`with_ids` with `$do_load = false`)
+  takes the group name, the description and the phrases of each value from this load, so set them first
+  with one query each e.g. the phrases by `value_list::load_phrases`
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** new words in the calculator editor, the math operators, external links, the names a user has given and the
+phrase selector of the settings (size L; re-pin, because the settings selector gets a system triple with a code id).
+The power sign `^` is already calculated (`chars::POW`, `calculator.js`), so "power sign" is only the other operators
+and the formula editor buttons. One phase, five agents in parallel:
+- agent new words: "add new words", the offer to add the missing words and triples and the wikipedia references
+- agent operators: "power sign", the missing usual math operators in all evaluators and the formula editor
+- agent dependencies: "external links", the script that writes `docs/dependencies.md`
+- agent user names: the four tasks of "names that a user has given" one after the other, the tests first; the sql
+  fixtures are regenerated by the developer
+- agent selector: "settings" and "check past changes again", the pattern based phrase selector by the triple
+  `phrase selector (system)` and the same for the view selector and the other db row fields
 
 ## Calculator editor
 
@@ -89,9 +660,31 @@ search in wikipedia for all words and triples and suggest to include these as re
 
 ### power sign
 
-in the formula editor and all other places add the power sign '^' as an operator.
+add other usual math operators that are missing (e.g. tan, mod, ceil, factorial), next to the power sign '^'
+(`chars::POW` and the operator button of the formula editor)
 
-add other usual math operators that are missing
+## calculator page without javascript
+
+From the ABB share page (`docs/llm/dev-log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
+1. the preset links of the page of the server (`ui_list::calculator_presets`) put the numbers of the preset into the
+   url, which fill the number fields, but the results are still calculated from the stored values only
+   (`system_page::calculation_result` gets no url and `ui_list::calculator_numbers` ignores it), so a preset changes
+   the fields but not the results until the save; pass the numbers of the url to `calculation_result` and calculate
+   the page with them by `ui_list::calculated_with`, like the sensitivity cell and the pdf scenario
+2. the calculator editor keeps the `calculator sources` triple of a page unchanged but cannot edit it (`KW.sources`
+   of `calculator_editor.js` is not read), so a renamed source (`renameSourceRefs`) changes its `{source:name}`
+   placeholders in every text of the editor except the text of `calculator sources`, which is where the ABB and the
+   NPP page have them; add it to the page settings like `calculator more`
+3. the page of the server fills the cells of the sensitivity table with the stored numbers, but its script
+   `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
+   sees an empty table without a hint; this is the page of the server with the url var that refuses the javascript
+   page (`view_exe::is_javascript_page`) while the config allows javascript for the calculator
+   (`system_page::calculator_uses_javascript`, default true); either calculate the cells in `calculator.js` like `calculator_json.js`
+   (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
+
+## external links
+
+create a script that collects or potential external links and dependencies and list the in '/docs/dependencies.md'
 
 ## names that a user has given
 
@@ -115,83 +708,45 @@ the `*_norm_by_name` loads select the standard row by design and stay as they ar
 - see /docs/llm/coding.md and let `group::load_sql_by_name` find a group by the name that the user has given
   it in `user_groups`, like the other named objects; tests first
 
-## calculator
+## settings
 
-### base on json
+for phrase names used in the settings page e.g. http://localhost/http/view.php?m=126&u=9 e.g. for  'user
+    default
+        backend
+            impact
+                phrase
+                    happy time points'
 
-the calculator page e.g. http://localhost/http/view.php?m=16&id=-2780 is built in the browser by
-`calculator_json.js` from one /api/phraseData answer (the seed) and the page settings
-(`system_page::calculator_json`, docs/llm/frontend.md "Javascript only for the calculator"); with
-`&sc=0` the page of the server is shown; the snapshots are `use_cases/pv_lifetime_balance_json.html`
-and `use_cases/pv_lifetime_balance.html`; every "which value, which format" decision lives in the
-data, the code only applies plain rules (phrase match, the arithmetic, the number format)
+use a pattern base phrase search for the 'happy time points' phrase and all other phrases. 
+Select it by triples linked to a triple 'phrase selector (system)' with the  code_id 'phrase_select'
 
-open points of the review:
-1. the page of the server (`sc=0`) embeds the seed and the verbs and units of the type cache
-   (`system_page::calculation_result` → `calculator_page_data`, about 100 KB), which its script
-   `calculator.js` never reads; the `fields` plan and the `digits` of the `calc-data`
-   (`ui_list::calculator_script`) are not read either; remove all three and move the test
-   "... the phrase data of the page as the seed" of `use_case_ui_tests` to the json page tests
-2. `number_format::unit_conversions` has no unit test of its own: a conversion formula e.g.
-   "kg" = "tonne" * 1000 gives both directions, and a formula that is no conversion e.g.
-   "t" = ln( 2 ) / "η" is left out; the page settings (`system_page::calculator_page_settings`,
-   `calculator_type_names`) are only checked indirectly
-3. `calculator_json.js` has no test, because the repository has no javascript runtime; one json
-   test fixture per rule (seed and settings in, field values, cell texts, operand fields, notes and
-   sources out), read by the PHP unit test and by a check of the script, so that the PHP and the
-   javascript implementation of the plain rules cannot drift
-4. `calculator_json.js` repeats code: `evaluate` the arithmetic of `calculator.js`, `readJson` the
-   big id handling of `calculator_editor.js`, the reader of the calculator triples and the layout
-   the editor preview (`calculator_editor.js::previewPage`), and `fieldEntry` the ranking of
-   `ui_list::calculator_value`; share the script code in one file, and replace the ranking by a
-   plain match of the data: where two values fit a field equally, the use case gets the missing
-   qualifier phrase or a calculator triple that names the used value, and a tie is reported by the
-   calc validation of the use case
-5. the open differences of the two snapshots: the server numbers the operand sources by the results
-   in the preferred order of numbers (`sandbox_value::sorted`, first by the `impact`), which the
-   phraseData answer does not carry, so the script numbers e.g. "treeze monthly electricity mixes
-   2025" before "Swissolar PV fact sheet 2024"; and the option "production mix" of the replacement
-   mix selector has two equal values (395 g/kWh of Europe 2022 and 32.4 g/kWh of Switzerland 2018),
-   so the script leaves it out, which `pv_lifetime_balance.json` fixes by naming the option value
-6. the page object: the calculator view loads its phrase with the related objects
-   (`frontend::page_api_par`, `views::VIEWS_WITHOUT_RELATED`), which the page does not use; load it
-   without them or take it from the selection of the phraseData answer, and count the api calls of
-   the page in a database read test, so that the page needs only the view, one phraseData answer
-   and the typeLists and config of the session
-7. `system_page::CALC_EDITOR_SEED_ID` and `CALC_EDITOR_TYPES_ID` are also the ids of the calculator
-   page, so a name without "editor" fits better (a rename is the developer's decision)
+like for the phrase selector do the same for view selector and other fields where a db row should be selected
 
-### load the phrase data once per step
+### check past changes again
 
-`cfg/export/phrase_data.php` collects the data by the phrase ids and loads it once per step, but two
-places load per object:
-- `value_phrase_ids` calls `load_phrases()` for each value; take the phrase ids from the group key
-  (`$val->grp()->id_lst()`) like `result_phrase_ids`, because `complete_phrases` loads them once with
-  all other phrases
-- `with_ids` calls `export_json($msg)` with the default `$do_load = true`, which reloads each value and
-  result by its id and loads its phrases; set the phrase lists of the value and result groups (incl. the
-  source group of a result, whose names `result::export_json` exports as context) from the completed
-  phrase list and export with `$do_load = false`
+dark / light mode switch, phrase selector, view selector, colour picker, font selector
 
-`phrase_list::get_by_ids` reads each id from the new empty list instead of `$this`, so it always returns
-an empty list; fix it and add a unit test before it is used to set the group phrase lists
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** calculation editor messages, code rules and api security (size M). The save of the calculator editor sends
+its message to the existing `api/updatePut` (`update_put_write_tests`), and `unitNames` is read from the seed
+(`typeUnits()`) already. One phase, four agents in parallel:
+- agent rules: "general" and "javascript" as rules in `docs/llm/`, and the documented options of "unitNames"
+- agent verbs: "verb names", the verb names of `script/calculator_editor.js` written by a php script
+- agent save cases: the open points of "test case": the new triples in `triple_names::TEST_TRIPLES` and the sub-item
+  scenarios
+- agent security: "api security": the predefined api session login with a key pair
 
 ## calculation editor
-
-### update json message
-
-if in the 'Calculator editor' save is pressed a json should be created and send to the api endpoint /api/updateDrop, which needs to be created
-The json should be similar to the import json that is described in docs/llm/json_structure.md, but the 'api_json' differs in some ways
-1. it uses the api header including the execution time report if needed
-2. it contains the database id which is used as the prime key if given
-3. also for types the database id is preferred used  
-
-create some tests that adds / updates / compares message files in src/test/resources/api/calculator_editor
 
 ### test case
 
 create test cased for all possible change types in the calculation editor.
-For each change type do the change in the frontend and write / compare the message that would be send to /api/updateDrop
+For each change type do the change in the frontend and write / compare the message that is sent to /api/updatePut
 
 `src/test/js/calculator_editor_scenarios.js` acts like a user in a copy of the calculator editor snapshot in a
 headless LibreWolf, Firefox or chromium, the first one found, and `use_case_ui_tests` compares the sent message with `src/test/resources/web/calculator_editor/`
@@ -199,25 +754,9 @@ for a formula expression, a description, a renamed, a new and a removed triple, 
 removed value, an undo and an input, a row and a row group moved up or down. The write test saves and undoes the
 description, the formula, the renamed triple, the changed number, the new limit, the new input field and the moved
 row and row group. Open:
-- a cleared limit, a removed input and a moved input delete rows of the use case, which the write test does not
-  save yet; a moved row shows the way: the undo adds the removed rows again by their name and link
-- the editor sends a moved item as removed and added order triples, because the link of a triple is the same for
-  all users; an item dragged into another list changes the link of its own triple, which other triples name, so
-  it is still sent as a changed triple, which a user who does not own the triple can not save yet
 - the triples of a new input field are not in `triple_names::TEST_TRIPLES`, so the global cleanup does not remove
   them if a run stops before the undo
 - scenarios for the sub-items: a row filter, a detail column, a side result, a value phrase and the options of a phrase selector
-
-for the backend test create workflow write tests that take each message that could be dropped to /api/updateDrop and execute it, check the result and execute a corresponding undo message.
-
-
-### general
-
-add to /docs/llm/* that no concrete word, triple, formula or any other name should be never part of the code.
-The ONLY link between production code and concrete database rows is the code_id. This is way it is named code id.
-This is a general rules that does not allow ANY exception. 
-
-For testing the name, id and other fields can be used. But ONLY for testing!
 
 ### javascript
 
@@ -226,13 +765,10 @@ this implies that all js files must be written by a php script
 
 #### unitNames
 
-src/main/resources/script/calculator_editor.js contains unitNames (e.g. 'const unitNames = new Set(["kWh", "kWp", "kg", "gram", "t", "percent", "a", "kWh/a"]);')
-there should be no specific const in the js file. the unitNames should be taken either from the seed json 
-or if this takes too long by execution time a units json should be included
-or the script should be updated automatically by a php script every time a unit is updated 
-which can be detected by a parent phrase with a code_id
-for the moment the preferred option is to use the exists seed json, which might need to be extended
-but all other options with the pros and cons should be documented in /docs/*
+the unitNames of src/main/resources/script/calculator_editor.js are taken from the seed json (`typeUnits()`); the
+other options with the pros and cons should be documented in /docs/*: a units json that is included if the seed
+takes too long, or the script updated automatically by a php script every time a unit is updated, which can be
+detected by a parent phrase with a code_id
 
 #### verb names
 
@@ -241,29 +777,32 @@ to cover the case that a verb name changes the js script should be created by a 
 every time a verb is renamed. for the moment it is fine if the script is updated with the full test run because 
 adding or changing a verb is at the moment a code change which requires a full test run
 
-### api updatePut
-
-create a new api 'updatePut' that takes json messages and saves them in the database
-
 ## api security
 
-if it does not yet exist create a test that checks if an api request is rejected if it is not part of a previous created session
+a session can only be created either via a proper session start via gui or using a predefined api session login that
+uses e.g. a public / private key pair and other extra security (the refused api change outside of a session is done,
+`docs/llm/dev-log/2026-11-28_api_session_relogin.md`)
 
-session can only be created either via a proper session start via gui
-or using a predefined api session login that uses e.g. a public / private key pair and other extra security 
+if done remove this prompt from pending.md
 
-### relogin
+**next prompt**
 
-if the calculation editor gets a message from the backend that might indicate that e.g. the session id is missing or invalide
-suggest to the user to login again with a link in the message shown to the user
+**full test run: /test/test.php**
+
+**Prompt:** system triple ids in production and the view and component editor (size L, three phases like the table
+editor; re-pin, because the editor adds system views). The process editor is part of the process catch prompt ("process catch views and the process editor") below.
+- phase 1, lead: the solution concept of "other editors" for system triples whose id differs in production, as a
+  section of `docs/llm/architecture.md`, and a hand made `use_cases/view_editor_sample.html` with its use case json,
+  built like `calculator_editor_sample.html`
+- phase 2, three agents in parallel: agent script (`script/view_editor.js`, its css and messages, the save with the
+  `updatePut` body), agent server (the system view, its page and the generated `use_cases/view_editor.html` with the
+  diff to the sample) and agent docs (`docs/llm/frontend.md`)
+- phase 3, two agents in parallel: agent js tests (the scenarios per action) and agent save tests (the `updatePut`
+  fixtures and their write tests)
 
 ## other editors
 
 be aware (or better create a solution concept) for the case that in production the id of system triples used for testing will differ from the id in the development databases
-
-### table editor
-
-uss the calculation editor as a base and create a similar table editor
 
 ### view editor
 
@@ -273,11 +812,22 @@ uss the calculation editor as a base and create a view and component editor
 
 uss the calculation editor as a base and process editor, so multi step input views
 
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** phraseData cache, the open API script, the server busy view and the id usage check (size M). One phase,
+four agents in parallel:
+- agent cache: "speed up user data creations", the phraseData answer from the api cache with the user overwrites
+- agent openapi: "open API update", the generator script, the diff test and the generated yaml
+- agent busy: "server busy", the waiting view and the parallel cache check
+- agent id usage: "id usage", the code test that a pinned `*_ID` const is used by tests only
+
 ## phrase data api
 
 ### speed up user data creations
-
-include the phraseData calls in the api cache handling 
 
 if the phraseData for a user is requested and the cache contains the standard data already 
 get the standard data from the cache, read the user overwrites from the database 
@@ -290,14 +840,32 @@ the created openAPI and src/main/resources/openapi/zukunft_com_api.yaml and writ
 
 ## cleanup
 
-### nav bar
+### server busy
 
-reduce the height of the button 'Get numbers' in the navbar by around 10% so that it matches the height of the input field 'word or formula'.
-This css change might reduce the height of many buttons which is fine and should be the case.  
+similar to the 'collecting data' waiting view if the response takes longer
+add to all pages a 'server busy' view if the server has not finished the page view
+
+is it possible that at least the check if a view is already in the cache is done in parallel 
+even if the server is collection data for another view?
 
 ### id usage
 
-create a code test script that checks that the pinned word, triple, ... id (*_ID) are never used in the real code and only used for testing
+extend `coding_rule_tests::php_no_pinned_id_tests`, which checks the view and verb ids, to the pinned word, triple, ... ids (*_ID), so that they are never used in the real code and only used for testing
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** test coverage (size L, three phases). The rules of "steps" stay: one class per agent, so each agent owns
+the test files of its classes and every diff stays reviewable per class.
+- phase 1, up to six agents in parallel, each with a disjoint set of test files: step 1, the shared functions of its
+  classes; stop for a run: `/test/test.php`
+- phase 2, up to six agents in parallel, each with a disjoint set of classes: steps 2 and 3; stop for a run:
+  `/test/test.php`
+- phase 3, three agents in parallel: agent db with step 4, agent unreachable with step 5 (the exception list is a
+  decision of the developer) and agent guard with step 6
 
 ### test coverage
 
@@ -366,14 +934,24 @@ rules for every step:
    with a const in `src/test/php/const/` and fails if it drops, so a new function without
    tests is reported at once; the const is raised after each step
 
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** no `TODO Prio 1` left and the test clean up (size L). The file lists of the first steps are done (they
+named the `TODO Prio 0` comments, none is left), so the lead makes the steps again from `git grep "TODO Prio 1"`. The
+rules of "TODO" stay; a file that two steps name belongs to the agent of the lower step, which takes the TODO of the
+other step as well.
+
 ### TODO
 
-goal: no `TODO Prio 0` is left in the code; each one is either solved (the comment is removed
+goal: no `TODO Prio 1` is left in the code; each one is either solved (the comment is removed
 together with the fix) or, if the work shows that it is less urgent, given a Prio 1, 2 or 3
 with a concrete text
 
-starting point: 158 `TODO Prio 0` in src, test, http and api (the paths below are relative to
-`src/main/php/` resp. `src/test/php/`)
+starting point: 398 `TODO Prio 1` in src, http and api (`git grep "TODO Prio 1"`, 2026-12-09)
 
 rules for every step:
 - one step or one class per prompt, so that each diff stays reviewable
@@ -385,110 +963,31 @@ rules for every step:
 - an activated test that fails is not switched off again: the cause is fixed, or the test gets
   a `TODO Prio 1` with the reported diff
 - the LLM never runs the tests; the developer runs them and reports the result
-
-1. triage the bare "review" TODOs, because they do not say what is wrong: read the code, then
-   replace each by a concrete TODO with a Prio 1, 2 or 3, or solve it if it is a one-line fix:
-   `cfg/db/sql_db.php:1282`, `cfg/phrase/phrase.php:931`, `cfg/phrase/term.php:1418`,
-   `cfg/result/result.php:2021` and `:2049`, `cfg/user/user.php:2213`,
-   `web/component/execute/system_form.php:2826`, `web/frontend.php:701`,
-   `unit_write/group_write_tests.php:130`, `unit_write/triple_write_tests.php:387`,
-   `unit_write/word_write_tests.php:403`, and `cfg/value/value_list.php:1309` ("review error")
-2. report every failure instead of failing silently (top rule 3):
-   - read an optional array key with `key_exists`: `cfg/result/result.php:1676`,
-     `cfg/sandbox/sandbox_multi.php:1667`, `cfg/system/ip_range.php:323`,
-     `cfg/verb/verb.php:706`, `cfg/view/view.php:565`
-   - turn the warnings back into errors: `cfg/phrase/phrase_list.php:2309`,
-     `web/phrase/phrase_list.php:2174`
-   - return or report the failure to the caller: `cfg/db/sql_db.php:3408` (return false),
-     `cfg/db/sql_db.php:4748` and `cfg/import/import_file.php:85` (take the `user_message` of
-     the caller), `cfg/sandbox/sandbox_typed.php:140` (a not mapped row on `$msg`),
-     `cfg/view/term_view.php:563` (use a `msg_id`), `cfg/formula/formula_map.php:698` and
-     `shared/calc/expression.php:214` (the ref text check with the user message)
-   - log a missing mapper overwrite: `web/sandbox/ListBase.php:121`, `utils/test_lib.php:311`
-   - one message per request: `http/about.php:45` (all frontend calls),
-     `cfg/component/component_link_list.php:479` (the reset of all lists),
-     `utils/test_cleanup.php:290` (a local message for each del call), and the shared message
-     status const of `cfg/db/sql_message.php:232` and `cfg/user/user_message.php:238`
-3. close the gaps in security and data correctness of the backend:
-   - `cfg/db/db_check.php:126`: in prod and test the setup runs only if the setup flag is on
-   - `cfg/db/sql_par.php:168`: the unique check includes the keys
-   - `cfg/user/user.php:237`: every user field is saved and in the api message, and
-     `:732` / `:2280` write each DateTime as `DateTimeInterface::ATOM` with `?` for null
-   - `cfg/word/triple.php:572`: the mapper does not save, the save moves to `import_obj`
-   - `cfg/sandbox/sandbox.php:1180`, `:1181`, `:1433`: the removed `load_owner` and the
-     component `reload_phrases` are called where the load needs them
-   - `cfg/helper/db_object_seq_id_user.php:143`, `cfg/helper/type_list.php:316` (save a new
-     type), `cfg/sandbox/sandbox_list.php:370` (fill), `cfg/phrase/phrase_list.php:1533` (the
-     time type check), `cfg/log/change_link.php:386` and `:412`,
-     `cfg/view/view_relation.php:571` (the export if requested), `cfg/sandbox/sandbox.php:3282`
-     (use it for the import)
-   - the usage field is maintained by the backend, so that the workaround of
-     `unit_workflow/triple_url_tests.php:494` and `unit_workflow/word_url_tests.php:758` is
-     removed
-   - the type cache: `cfg/formula/formula_link_type.php:199` and `:253`,
-     `cfg/helper/type_lists.php:288`, `web/sandbox/sandbox.php:123` (the dto cache in the api
-     mapper)
-4. activate the disabled tests, one test file per prompt, and fix what they report:
-   - the unit tests that only need a db write: `unit/group_tests.php:378`,
-     `unit/result_tests.php:179`, `:188`, `:199`, `unit/triple_tests.php:121`,
-     `unit/value_tests.php:580`
-   - `unit_write/triple_write_tests.php` (`:163`, `:208`, `:240`, `:262` "fix it" and `:364`),
-     `all_unit_write_tests.php:152`, `api_write_tests.php:88`, `element_group_write_tests.php:197`,
-     `element_write_tests.php:125`, `expression_write_tests.php:157`,
-     `formula_trigger_tests.php:137`, `formula_write_tests.php:110`, `import_write_tests.php:339`,
-     `term_write_tests.php:95`, `view_relation_write_tests.php:57` and `:76`,
-     `xbrl_write_tests.php:88` and `:95`
-   - `unit_read/formula_list_read_tests.php:83`, `unit_read/value_list_read_tests.php:79` (load
-     both values), `unit_api/api_tests.php:215`, `unit_ui/localhost_ui_tests.php:114`
-   - the disabled source parts: `cfg/const/files.php:317`, `web/component/component.php:994`,
-     `cfg/sandbox/sandbox.php:4523` (activate or remove)
-5. replace the frontend stubs by real code, so that each system page shows its content:
-   `web/component/execute/system_page.php` (the 14 "fill with real code" and `:561` the title
-   of a search result), `ui_base.php:117`, `ui_list.php:4000`, `ui_rank.php:61` and `:71`,
-   `system_form.php:3005` (wire up the request action) and `:672` (system to web language),
-   `web/formula/formula.php:911` (the formula links in the mask), `web/value/value.php:1372`
-   (the source selector) and `:1015` (the database part moves to the backend),
-   `web/view/view_exe.php:770` (tooltip and url), `web/system/sys_log.php:71` (the missing
-   backend fields), `web/helper/data_object.php:285` (the missing objects e.g. view_link_list),
-   `web/word/word.php:288` (all fields in the url); each page gets its html snapshot test
-6. add the missing unit tests (together with "test coverage"):
-   `cfg/phrase/phrase_list.php:2247` and `:2265`, `cfg/sandbox/sandbox.php:2539`,
-   `cfg/word/triple.php:2229` and `:2250`, `shared/helper/ListOfIdNamedCodeObjects.php:204` and
-   `:276`, `shared/helper/ListOfIdNamedObjects.php:206`, `shared/json_fields.php:63`,
-   `unit/base_object_tests.php:389` (add and unset), `unit/element_list_tests.php:95` (fail
-   cases), `unit/type_tests.php:402` and `:403` (language, position and system time types),
-   `utils/test_base.php:3259` (the test view relation)
-7. deprecate, merge and rename, each with the callers in the same prompt:
-   - deprecate: `web/frontend.php:839` (`$usr_backend`), `web/user/user.php:148`,
-     `cfg/formula/formula_map.php:224`, `cfg/formula/formula_list.php:847` (remove),
-     `web/html/html_base.php:939` (use `url_new`), `:2527`
-   - merge: `cfg/application.php:337` with `frontend.php`, `cfg/user/user.php:1586`
-   - one way for all: `web/html/html_base.php:1911` (all input fields),
-     `web/html/html_selector.php:118`, `web/types/type_list.php:529` (the var order of all
-     selectors), `cfg/helper/type_list.php:391` (the load_sql overwrites),
-     `cfg/phrase/phrase_type.php:143` (one field conversion), `cfg/user/user.php:627` (an object
-     mapper library), `cfg/component/component_type_list.php:53` (load_dummy)
-   - consts and config: `shared/const/views.php:1334` (a key value map),
-     `shared/helper/Config.php:77` and `:81` (only the fallback of config.yaml),
-     `shared/types/component_types.php:362`
-   - rename: `web/helper/data_object.php:213` (`$typ_lst`), `unit_write/expression_write_tests.php:114`
-     (`user_text`)
-   - the test factories: `create/test_formulas.php:335`, `create/test_triples.php:285` and
-     `:307` (a to_url function), `create/test_verbs.php:112` (a real filled verb),
-     `create/test_views.php:556`, `unit_read/all_unit_read_tests.php:97`,
-     `unit/coding_rule_tests.php:1073`
-   - the rule of `cfg/word/triple.php:375` ("explicit is better than implicit") is added to
-     `docs/llm/coding.md` with this case as the sample
+- Edit/Write only, never a shell edit; the LLM and its agents never commit
+- each step gets the log file that `docs/llm/coding.md` asks for, and every change after the first test of the step
+  goes into its "Unexpected changes"
+- the report of each prompt names the number of solved and re-prioritised TODOs, the number left (counted with
+  `git grep "TODO Prio 1"`), the line balance, the tests to run and a short commit message
 
 #### clean up
 
 1. The new 'assert should use most specific parameters' rule has no coded check. coding.md says every machine-checkable coding rule gets a check in unit/coding_rule_tests.php. "No assert_true / assert_false / assert(…, false) around array_key_exists" is machine-checkable, but there is no such test, so a new wrapped assert would go unnoticed.
 2. The assert-line rule is only partly applied. The new testing.md section says to read keys without ?? and to read nested values on the line before. About 80 asserts in the tests committed in 0dc5b8100 still break it, for example sys_log_tests.php:214 ($vars[json_fields::DESCRIPTION] ?? '') and component_tests.php (($vars[…] ?? null)?->value).
-3. Duplicated logic in the two new helpers. assert_key_exists and assert_key_not_exists in test_base.php share their first three steps (lookup, key list, diff). A small private function returning the key list would remove the copy. This is minor.
-4. The new helpers have no $exe_max_time parameter, unlike assert_text_contains and the other helpers. So they always use the default timeout, which is fine for array lookups but differs from their siblings. Low priority.
-5. Two consts hold the same text: test_const::TERM_VIEW_COM and VIEW_RELATION_COM are both 'add usage and log of a word'. Keeping them separate is right as long as the two fixtures are meant to be independent; just be aware of it.
-6. A second message is created mid-test in user_ui_tests.php ("the api url of the system user…"): $sys_msg = new user_message($sys_ui). This only names what was already inline before. The test needs a message for the system user, but the rule says to create $msg once.
-7. docs/llm/pending.md has a new "view edit" entry (move the "main + variance" entries to the navbar edit menu). It isn't part of this work; I assume it's yours. Commit it separately or name it in the message.
+3. Two consts hold the same text: test_const::TERM_VIEW_COM and VIEW_RELATION_COM are both 'add usage and log of a word'. Keeping them separate is right as long as the two fixtures are meant to be independent; just be aware of it.
+4. A second message is created mid-test in user_ui_tests.php ("the api url of the system user…"): $sys_msg = new user_message($sys_ui). This only names what was already inline before. The test needs a message for the system user, but the rule says to create $msg once.
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** the calculator page in less than 3 seconds (size L, two phases). The rules of "calculator" stay; the
+developer measures the debug=9 url before the prompt and in each stop, and the lead writes the times into the report.
+- phase 1, three agents in parallel: agent values with step 1 and 1c (step 1b only if the developer's `EXPLAIN` shows
+  the regex scans as the bigger part, because it needs a database upgrade), agent bootstrap with step 6 and agent
+  page cache with step 8; stop for a run: `/test/test.php` and the debug=9 url
+- phase 2, one agent: agent php with step 5
 
 ### calculator
 
@@ -528,8 +1027,11 @@ rules for every step:
   test with a positive and a negative case
 - the LLM never runs the tests; the developer runs them and the debug=9 url
 
-done: request cache for the values of a phrase id set (`data_object::load_values_of`, key: the
-sorted ids), so each of the 40 sets is loaded once: 77 s → 59 s
+the times above were measured before the page was filled from one phraseData answer (commit
+`a91b57529`, `phrase_data::load_from_walk` in `view_exe.php`, which sets
+`data_object::page_data_complete`, so the cells, the input names and the phrase tree are no
+longer loaded with their own api calls); the developer measures the debug=9 url again before
+step 1
 
 analysed: the value query (`api/valueList/index.php` → `value_list::load_by_phr_lst` with
 `$or = true` → `sandbox_value_list::load_sql_by_phr_lst_multi`, fixture
@@ -552,22 +1054,12 @@ so the split between query, phrase names, json and cache insert is not visible y
    `289,-2573,807,-2529,-2542` and the row count of the result; expected: 34 s → about 10 s
    1b. if the regex scans stay the bigger part of the plan: a trigram index
    (`CREATE EXTENSION pg_trgm; CREATE INDEX … USING gin (group_id gin_trgm_ops)`) on the three
-   group id tables and their `user_values*` twins, which postgres uses for `~`; needs a database
-   upgrade script and the minor version raise (`docs/llm/versions.md`)
+   group id tables and their `user_values*` twins, which postgres uses for `~`; goes into the setup
+   sql and into `db_check::db_upgrade_0_0_4` (`docs/llm/versions.md`)
    1c. api timing: `log_debug(…, url_var::DEBUG_LEVEL_MAIN_STEP)` after the load, the phrase
    names, the json and the cache insert of `api/valueList/index.php`, so that
-   `api/valueList/?phrase_ids=…&debug=9` shows the split like `view.php` does
-2. request cache for the related phrases of a name: `data_object` keeps the phrase list of each
-   `phrase_list::load_related_by_name` call (key: the name, the direction and the levels, like
-   `load_values_of` for the values), and `ui_list::add_field_links` asks the cache first, so
-   the 13 input names are looked up once instead of three times; expected: 11 s → 4 s
-3. load all cells in one call: the calculation plan collects every phrase id set of the page
-   first and `api/valueList` gets a new parameter for a list of phrase id sets, so the 40
-   remaining calls become one; expected: the call overhead of 40 × 0.13 s is gone and the
-   query time of step 1 is paid once
-4. load the input names in one call: `api/phraseList` takes a list of names (`k`) instead of
-   one name per call, and the values of the found phrases come with the call of step 3;
-   expected: 4 s → 0.5 s
+   `api/valueList/?phrase_ids=…&debug=9` shows the split like `view.php` does; `api/valueList`
+   already books its steps into the time sections (`system_time_type::API_CACHE` …)
 5. frontend php: find out what the 3.6 s between "calculator input" rendered and the first
    call of "calculation result" do (probably `calculator_numbers` and `calculation_table`
    repeating the page calculation for the cells, `formula_calc::result` per cell) and the
@@ -576,77 +1068,57 @@ so the split between query, phrase names, json and cache insert is not visible y
 6. frontend bootstrap: load the components of the system view of the request only, not of all
    195 system views, and find out why `api/config/?1=frontend` and `api/triple/?ir=1` take more
    than 1 s each (the other calls take 0.13 s); expected: 4.1 s → 1 s
-7. load the phrase tree of the page in one call: `api/phraseList/?il=…&pd=up` takes the
-   levels (`px`) like the name lookup, so the 6 calls of the tree become one or two;
-   expected: 2.5 s → 0.5 s
 8. page cache: find out why the page is inserted as `db_cache_page_id 0` and whether the next
    request of the same url gets the page from the cache; if not, fix the insert, so that a
    second request takes less than 0.2 s
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** PV lifetime balance page matches its sample (size L, two phases; re-pin, because `pv_lifetime_balance.json`
+changes). The lead asks the developer the decision of step 2 of "general" (retire or keep the component types)
+first.
+- phase 1, four agents in parallel:
+  - agent save: step 1 of "remaining" and step 4 of "general"
+  - agent data: step 6 of "remaining" and the replacement mix and the context load of "open for the calculator page"
+  - agent texts: step 5 of "remaining" (the notes)
+  - agent checks: the value ranking of "open for the calculator page"
+  - stop for a run with re-pin
+- phase 2, one agent: step 7 of "remaining" and step 5 of "general", the comparison of the page with the sample
 
 ## PV lifetime balance page
 
 ### remaining
 
-the differences of `pv_lifetime_balance.html` to `pv_lifetime_balance_sample.html`, as steps in
+the differences of `pv_lifetime_balance_no_js.html` to `pv_lifetime_balance_sample.html`, as steps in
 the order of the page; each step is fixed in the data of `pv_lifetime_balance.json` or in the
 renderer, never by adapting the sample
 
 1. save - the parts after the save of the changed numbers (docs/llm/frontend.md "The save of a
    calculator page"):
-    - write test: a unit_write test that saves one changed calculator number of the pv page as
-      the overwrite of `$t->usr1`, checks the shown number, the "changes saved" info and the
-      change log, and removes the overwrite again by the logged `del()`
+    - write test: `value_write_url_tests::calculator_save_write` saves a calculator number of test
+      words; a test on the pv page as the overwrite of `$t->usr1` also checks the change log and
+      removes the overwrite again by the logged `del()`
     - api: the save writes through `db_object::update`, which converts the frontend value to the
       backend object; the PUT api call is the open TODO of `db_object::update` for every edit
-    - user without login: the save is refused by the backend and the page shows the message; the
-      save button could instead say "login to save" before the user enters numbers
+    - user without login: the save button could say "login to save" before the user enters numbers
     - the selected option of a phrase selector (e.g. the replacement mix) is not saved, because a
       selector names a phrase and not a value; saving it needs a value or a triple of the user
-    - the confirmation names only the number of saved values, not which numbers have changed
-      from what, as the settings page does (`frontend::setting_saved_text`)
-2. monthly table: the twelve month rows Jan … Dec in their order with the short month names,
-   the numbers without decimals (701 instead of 701.23, 106 instead of 105.83) and the monthly
-   Swiss mix in the column "CH mix g/kWh" (151, 147, …), which has no page phrase today
-3. assumptions - the parts that the json cannot solve:
-    - the tags "assumed 0.5" of the battery production emissions and "assumed 0.6" of the
-      battery lifetime: the confidence value has the phrases of the value without its unit (a
-      value has one unit only), so the lookup of the confidence must ignore the unit phrase
-    - the source numbers in a hint: "Swiss 3 kWp mono-Si pitched roof, 2023 update [1];
-      converted to a fixed amount per kWp" with the number inside the hint, and the two sources
-      "[5][6]" of the battery production emissions
-    - replacement mix: the option labels with the number and the source ("European residual mix
-      — 523 g/kWh [4]", "ENTSO-E production mix 2022 — ~395 g/kWh (midpoint of 350–440) [3]")
-      and the residual mix as the first option: the triple "production mix order" (production
-      mix is follower of residual mix) is in the json, but the selector does not use it
-    - the three derived assumptions (production mix 395, residual mix 523, east-west yield
-      factor 0.85) are not shown, because they are options of the selectors already
-    - the input of the load share during PV hours has no `step="0.05" min="0" max="1"`, although
-      the json has the field step and both field limits of "day share"; the field steps of the
-      other inputs are shown, so the property lookup fails for the value group of the day share
-4. formula sample - add parameter 'show formula sample' to the field 
-   and create a sample based on the formula and the database values -   
-   table, sub texts: "10.0 kWp × 976 kWh/kWp × factor 0.85" for the PV production, "1'048
-   kg CO₂-eq/kWp → 42.1 g/kWh at this site" for the PV system, "2 × 10 kWh × 100 kg/kWh" for
-   the battery and "payback 12.1 a" / "14.7 a" / "3.0 a" for the three saving rows; the labels
-   of the saving rows name the mix: "(128 g/kWh)", "(106 g/kWh PV-weighted)", "(523 g/kWh)"
 5. notes: only the three notes of the page with their own titles and sources ("How the CO₂
    saving is counted.", "Seasonal Swiss mix. … [3]", "Self-consumption model.") in `strong`,
    instead of the description of every formula (19 notes with the formula name in `b`)
-6. sources - just add sources - more sources is an excepted difference:   
-   the seven sources of the sample in the order of their first use ([1] IEA PVPS,
-   [2] BAFU, [3] treeze, [4] Swissolar, [5] J. Industrial Ecology 2025, [6] HTW Berlin 2019,
-   [7] gruenes.haus) with their full citation as the link text and `target="_blank"
-   rel="noopener"`; today five sources with the short source name, gruenes.haus first and
-   the two battery sources missing
-7. the comparison: let the use case test assert the generated page against the sample with
-   a normalisation of the differences that are design and not content: the html ids and
-   names of the fields (`n-2526` instead of `kwp`), the hidden group ids, the `form`
-   attributes and the save form, the cell ids, and the calculator data with `calculator.js`
-   instead of the inline script of the sample
+6. sources - more sources is an excepted difference: the ten sources with their full citation
+   are shown; open is `target="_blank" rel="noopener"` on the source links
+7. the comparison: `system_views_read_tests::run_pv_lifetime_balance_diff` compares the normalised
+   page with the sample and writes `pv_lifetime_balance_diff.md`, which has no difference left;
+   open: the test asserts zero differences instead of the report file
 
 ### general
 
-the generated page `src/test/resources/web/html/use_cases/pv_lifetime_balance.html` should
+the generated page `src/test/resources/web/html/use_cases/pv_lifetime_balance_no_js.html` should
 match the hand made sample `pv_lifetime_balance_sample.html` without hardcoding, generated
 from the database of the use case json; the calculation follows the double calculation check
 of `docs/llm/frontend.md`. the sample is the target and is never adapted to the renderer.
@@ -658,72 +1130,54 @@ calculator triples of `pv_lifetime_balance.json` (guide: `docs/llm/new_view_samp
 run the steps one at a time, each as its own commit with the tests written first, and ask for
 the test run after each step (an llm never runs test/*, docs/llm/coding.md).
 
-1. the values and results in `src/test/resources/web/html/use_cases/pv_lifetime_balance.html`:
-   when the page is created, all values and results of the page are already in the database
-   (imported from `pv_lifetime_balance.json` and calculated), so the page shows the numbers of
-   the input fields, the main result table, the detail tables and "PV life-cycle emissions"
-   from the database; each number in the html carries the database id or group id of its
-   value or result, so that the save action (step 4) knows which value to update and which
-   result to compare; the numbers, the hidden group id of each input and the cell ids are on
-   the page, still empty are the rows "Self-consumption rate", "Autarky" and "vs. replacement
-   mix" (the residual mix net avoided emission 113'805) and the assumption "PV life-cycle
-   emissions"; the lifetime column shows kg, the sample t
 2. delete `docs/llm/samples/new_view_sample_pv_balance.json` and point the links of the guide
    and of `docs/llm/json_views.md` to `calculator_keywords.json` and
    `pv_lifetime_balance.json`; decide whether the component types that only the old view used
    (`view_title`, `name_sub_title`, `details_start`, `details_end`, `assumption_fields`,
    `formula_notes`, `sources_used`, `table_with_own_columns`) are retired or kept for other
    use case views, because retiring them shifts the component type ids
-3. the `Calculator editor` view with the components of section 6 of the guide and a snapshot
-   test of the editor for `example PV installation`
-4. the save: write the inputs as values by the ids of step 1, use the entered numbers as the
-   inputs of the page calculation, start the backend calculation job, compare the job results
-   with the frontend results and show every difference as a message
-5. when the generated page matches the sample up to the numbers, let the use case test assert
-   the generated page against the sample
+4. the save: the inputs are written as values by their group id and a stored result that differs
+   from the page is shown (`msg_id::RESULT_DIFFERS_FROM_PAGE`); open are the start of the backend
+   calculation job after the save and the comparison of the job results with the frontend
+   results, each difference shown as a message
+5. see step 7 of "remaining"
 
 open for the calculator page:
 
 - judge the page only after a database recreation: `test_part.php` imports into the existing
   database and never removes an object that a newer json left out
 - inputs: the maximum of the three number fields
-- monthly table, column "CH mix g/kWh", month rows: the monthly Swiss consumption mix values
-  (e.g. 150.8 for January) have no page phrase, so a month cell (page phrase, month, `consumption
-  mix`, `gram per kWh`) selects none of them; the column needs a way to select a general value,
-  e.g. a calculator keyword for a column without the page phrase
-- replacement mix selector: the options come from the `is a` triples instead of the values of
-  the selector phrase, and the gross formula uses the selected mix
-- context load: the derived assumptions and the sources are loaded by any phrase of a result,
-  so values and sources of other files show up (PVGIS 5.3, BEA US GDP 2023) and the field
-  definition values need a filter; e.g. the assumption "Swiss consumer mix, annual" shows the
-  79.2 of `pv_switzerland_co2.json` instead of the 128 (BAFU 2018) of `pv_lifetime_balance.json`,
-  and "PV life-cycle emissions" stays empty although the file has 35.8 (IEA PVPS 2023); a result whose values the page has not loaded keeps its
-  stored number; an api that answers with the values within a phrase set would be leaner
-- monthly table: the months in their order (January … December, not by number) and the short
-  names "Jan" … "Dec" (open point of the guide)
+- context load: an api that answers with the values within a phrase set would be leaner than
+  loading the derived assumptions and the sources by any phrase of a result
 - notes: only the notes meant for the page, with their own titles (open point of the guide:
   a `calculator note` list or notes as descriptions of the row groups)
-- sources: numbered in the order of the first use and cited as [n] in the hints and notes
 - value ranking: `ui_list::context_count` has no unit test, only the `run_pv_lifetime_balance`
   snapshot covers it; add a case in `use_case_ui_tests`: a general value against a value with a
   place phrase
-- repeated loads: `view_exe::add_page_cache` runs twice per request (in `frontend::render_url`
-  and in `view_exe::show`); the `is_calculator()` guard stops the second run only if the first
-  has found calculator triples, so for a phrase without them that is opened with the
-  `Calculator` view all api loads run twice
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** navbar menus and the order of the start page problems (size M; re-pin, because the problem files change).
+The column entries are in the edit icon menu already and are named "+ variance" (see the table page snapshots), so
+the lead checks "view edit" for the "... more" limit only. One phase, three agents in parallel:
+- agent menu: the rest of "view edit" and "import / export", the import and export entries of the user menu
+- agent problem order: "start page", the numbers of the problem json files in the listed order
+- agent menu test: the snapshot and the negative test of the "... more" limit from `config.yaml`
 
 ## view edit
 
-move the entries like 'main + variance' from the '...' menu in the table component to the 'edit icon' menu in the navbar
-if there are more than 5 (config.yaml value) entries in one group show a '... more' entry in the menu
+if there are more than 5 (config.yaml value) entries in one group of the 'edit icon' menu in the navbar show a
+'... more' entry in the menu
 
 ## import / export
 
 add to the user menu in the navbar an import and an export entry that links to the import and export view (id 145 and 150)
 
 ## start page
-
-rename the '...'-menu entries like 'mayor + range' to 'mayor + variance' and 'main + range' to 'main + variance', ...
 
 adjust the numbers in the json data files so that the problem / solution are in this order
 
@@ -738,96 +1192,18 @@ adjust the numbers in the json data files so that the problem / solution are in 
 9. Use smartvote for initiatives and build a liquid democracy
 10. Measure the economy’s actual benefit instead of relying on GDP
 
-### PV installation calculator
+if done remove this prompt from pending.md
 
-Catch process forms
+**next prompt**
 
-create a 'process catch start page' view that has the components 
-'title process catch start', 'text explain process catch start', 
-'process catch initial input fields' and 'button next process catch start'. 
-The 'process catch start page' has one easy to answer question 
-with a next button that leads to the 'process catch main page'.
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
 
-create a 'process catch main page' view that has the components 
-'title process catch main', 'text explain process catch main', 
-'process catch main input fields' and 'button next process catch main'. 
-The 'process catch main page' has around three input fields that
-are most relevant for the result calculation and 
-for complex answers offer a limited number of pre-selection options.  
-The next button leads to the 'process catch detail page'.
-
-create a 'process catch detail page' view that has the components 
-'title process catch detail', 'text explain process catch detail', 
-'process catch detail tab one', 'process catch detail tab two', 
-'process catch detail tab three', 'process catch detail tab four' and 'process catch detail tab five'
-and 'process catch detail tab one fields', (and '... two, three, ... five)
-with a next button that leads to the 'process catch result page'.
-
-create a 'process catch result page' view that has the components 
-'title process catch result', 'text explain process catch result',
-'process catch result tab one', 'process catch result tab two',
-'process catch result tab three', 'process catch result tab four' and 'process catch result tab five'
-and 'process catch result tab one fields', (and '... two, three, ... five)
-with a back button that leads to the 'process catch detail page'.
-
-for each field these triples should be created:
-
-- '... field label phrase' e.g. 'place of the PV installation' for the place / sun intensity
-- '... field value phrases' e.g. 'PV installation location' to store the field input value in the database
-- '... field type' e.g. location selector
-- '... field unit' e.g. kWh
-- '... field limit up' 
-- '... field limit down'
-- '... field limit steps'
-- '... field limit suggestion'
-- '... field phrase selector label' to describe what the selected phrase will be used for e.g. if the parent is 'main column (system)' the label could be 'Main table columns:' 
-- '... field phrase selector parent' to preselect the phrases that can be selected e.g. if the parent is 'column (system)' all columns related to the phrase are shown so that one can be selected to define the default sorting 
-- '... field phrase selector value based' to preselect the phrases that can be selected e.g. if the phrase for the table is 'global warming solution' the phrases of all values related to it are shown 
-- '... selection label' to describe what a sorted list of phrases mean e.g. if the parent is 'main column (system)' the label could be 'Main table columns:'
-- '... selection parent' to show the table columns of a phrase e.g. if the parent is ''
-- '... button next tooltip' with the text for the tooltip (the text in the button is a msg_id defined by the component not a triple)
-- '... button next view' with the view id for the step 
-- '... button refresh tooltip' with the view id for the
-- '... button refresh label' with the view id for the
-- '... button refresh view' with the view id for the step
-- '... button back tooltip' with the view id for the
-- '... button back view' with the view id for the step
-
-For each phrase e.g. "PV Calculator" each field tripel a phrase or a list of phrases can be assigned via triples
-
-
-Unsorted notes:
-
-based on the start phrase the title text, the label and type of the input field and the phrases for the input field 
-are assigned to the start phrase via triples
-
-e.g. if the catch phrase is called with the phrase "PV Calculator" the Place / PO Box selector is shown
-
-the next page contains the up to 3 fields with a preselection that are most relevant for the calculation and a next button
-
-e.g. for the phrase "PV Calculator" it is the type or size of the panels and the electricity consumption per year
-
-depending on the selection e.g. 10 qm sub-fields are shown e.g. the vertikal and horizontal orientation
-
-the third page shows some calculated values with tabs to fine tune the assumptions but not yet the final report and a button 'calculate'
-
-the fourth page shows the earnings in EUR 
-
-This means that these system phrases with a code_id are needed:
-
-'process catch field label phrase (system)' e.g. place of the PV installation 
-catch values phrases (system) e.g. PV installation location  
-catch fields type (system) e.g. locator
-main values phrases (system) e.g. PV installation size
-
-
-create a component type 'geolocator by place name / post code' with the parameters: 'label' (which is a translatable 'place name / post code') and the value phrases (which are 'place of user')
-
-Horizontal angle
-
-Vertical angle
-
-Eigenverbrauch
+**Prompt:** process catch views and the process editor (size L, two phases; re-pin, because the PV calculator use
+case is added). "LLM KI prompt suggestion" is the plan; the "process editor" of "other editors" is phase 2.
+- phase 1, two agents in parallel: agent model with step 2 and agent components with step 3; stop for a run:
+  `/test/test.php`
+- phase 2, three agents in parallel: agent views with step 4, agent use case with step 5 and agent editor with the
+  process editor built on the calculator editor; the lead writes step 6, the docs, after the three
 
 ### LLM KI prompt suggestion
 
@@ -840,18 +1216,9 @@ and the numbers are calculated by the formulas of pv_yield.json. the entered num
 values of the user with the existing value save, so the result page is the calculator view of the
 question phrase and every page is url state without javascript (docs/llm/frontend.md). run the
 steps one at a time, each as its own commit with the tests written first, and ask for the test run
-after each step (an llm never runs test/*, docs/llm/coding.md).
-
-1. the system phrases of a field definition: add to the system word and triple data the phrase
-   'process catch field (system)' and the properties of a field as triples with a code_id in
-   shared/const/triples.php (like triples::SYSTEM_COLUMN_MAIN): 'field label', 'field value
-   phrases', 'field type', 'field unit', 'field limit up', 'field limit down', 'field step' and
-   'field suggestion', plus the field types 'location selector', 'number with limits' and
-   'pre-selection' linked with "can be" to 'field type' like the column tiers. use only the
-   verbs of docs/llm/json_structure.md "Allowed verbs"; a property that fits no verb gets one by
-   "Adding a new verb", never a free text. add the triple_names const and the test factory of
-   each phrase, a unit test that the import creates them with the code id and re-baseline the
-   pinned ids from list.csv (docs/llm/testing.md). document the pattern in json_structure.md.
+after each step (an llm never runs test/*, docs/llm/coding.md). the system phrases of a field
+definition (`process_catch_fields.json`, `triples.php`), the four views (`process_catch_views.json`,
+`views.php`) with the fields, tab, next, back and refresh component types and the geolocator exist.
 
 2. the field model of the frontend: a class web/component/catch_field.php that is built from
    the request cache only (docs/llm/frontend.md "The frontend never accesses the database"): for
@@ -861,27 +1228,17 @@ after each step (an llm never runs test/*, docs/llm/coding.md).
    unit tests with a test_phrases factory list for every property, a missing property and a
    field assigned to two steps (shown on both).
 
-3. the component types: add to shared/types/component_types.php and the system component data
-   'process catch fields' (the fields of the step named by the component code id as form
-   inputs: a text input with the postal codes of the cache as datalist for the location
-   selector, a number input with min, max and step for the number with limits and a select of
-   the option phrases for the pre-selection, the suggestion as the preset value), 'process catch
-   tabs' (the tab names of the detail and the result step as links that carry the selected tab
-   as a new url var with its human twin and the url_mapper branches, docs/llm/state-and-
-   messages.md) and 'process catch results' (the results of the question phrase as the table
-   with related columns of the calculator view). every renderer gets its object_pages snapshot
-   (docs/llm/testing.md "Every HTML-returning function ... contributes to an object_pages
-   snapshot"); a label is the phrase name, so it is translated like every phrase.
+3. the component type 'process catch results' (the results of the question phrase as the table
+   with related columns of the calculator view) in shared/types/component_types.php and the
+   system component data, with its object_pages snapshot (docs/llm/testing.md "Every
+   HTML-returning function ... contributes to an object_pages snapshot").
 
-4. the four views in system_views.json with the code ids process_catch_start, process_catch_main,
-   process_catch_detail and process_catch_result (views.php consts and views::TEST_VIEW_IDS, so
-   the views_by_id snapshots cover them): title, explain text, the fields component of the step,
-   the tabs where the step has tabs and the next button, the result page with a back button. the
-   next button submits the form: the frontend saves each entered number as a value with the
-   value phrases of the field plus the question phrase for the logged in user (the existing
-   value save api, docs/llm/frontend.md "Form field name is the url var"), reports a rejected
-   number on the $msg of the request and redirects to the next view with the question phrase
-   as id. an anonymous user gets the ip user rules like every other change.
+4. the next button of the four process catch views submits the form (today it is a link,
+   docs/llm/json_views.md): the frontend saves each entered number as a value with the value
+   phrases of the field plus the question phrase for the logged in user (the existing value save
+   api, docs/llm/frontend.md "Form field name is the url var"), reports a rejected number on the
+   $msg of the request and redirects to the next view with the question phrase as id. an
+   anonymous user gets the ip user rules like every other change.
 
 5. the PV calculator use case: a new use_cases/pv_calculator.json appended to
    files::USE_CASE_FILES with the question word 'PV calculator' and its fields: start 'place of
@@ -898,23 +1255,36 @@ after each step (an llm never runs test/*, docs/llm/coding.md).
    snapshots every page (docs/llm/testing.md "Unit workflow tests snapshot every step"), plus
    the write workflow that checks the saved values of the user.
 
-6. docs: json_views.md gets the component types and the four views, json_structure.md the field
-   triples with the pv_calculator.json example and frontend.md the catch process rule: one easy
+6. docs: json_structure.md gets the pv_calculator.json example of the field triples and
+   frontend.md the catch process rule: one easy
    question on the start page, at most three fields on the main page, the fine tuning in tabs
    on the detail page and the money on the result page; pending.md loses this section.
 
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** new use cases, the code id rule, the calculator data, config value 0, the import time, the job list and
+the phrase default view (size L; re-pin, because new use case files are imported). "to recheck" is a review note of
+an old change: the lead fixes it if still open. One phase, five agents in parallel:
+- agent use cases: "use cases", the company sheet use case and the pinned views of CBAM and the company sheet in
+  `config.yaml` (portfolio split is pinned already)
+- agent code id: the first part of "clean up", the coding rule test that production code selects a db row by its
+  code id only
+- agent config: "config value 0 is treated as missing", backend and frontend
+- agent import time: "unlink import chain time measurement", the counters reset per import file
+- agent pages: "job list" and "phrase default view" (the jobs entry of the user menu and the pie chart)
+
 ## use cases
 
-add CBAM calculation, portfolio split and company sheet use cases and pin them on the start page
+pin the CBAM calculation (`use_cases/cbam_calculator.json`) on the start page; its pin `cbam` in `config.yaml`
+(startup > pinned views) has an empty view and phrase name
 
 ## clean up
 
 db row identification should not be based on the database id instead the code_id should be used. *_ID pinned db rows e.g. words should only be used for tests.
-
-### calculator data only with the numbers the page uses
-
-`ui_list::calculator_number_plan` writes every number of the request cache into the `calc-data` json of a calculator page, also the values of other use cases (e.g. solution priorities, city values). The PV lifetime balance page carries 467 numbers, but shows about 30 cells and has 75 inputs, which adds about 15 KB to each page.
-Suggestion: write only the numbers that a cell, an input or a result token of the page references (`cells`, `inputs`, `results`), and the results that a cell shows or another result uses. Test positive (a referenced number is in the data) and negative (a value of another phrase is not), then regenerate `pv_lifetime_balance.html`.
 
 ### config value 0 is treated as missing
 
@@ -951,18 +1321,38 @@ As the log below shown it seems that at the moment the elapse time is nor resett
 
 ## to recheck
 
-1. Two steps in one commit. Steps 3 (calculator reader) and 4 (default view of a phrase) are uncommitted together, but pending.md asks for one commit per step. Splitting is possible because the step 4 changes are in separate files and hunks: cfg/word/triple.php, web/word/triple.php, web/phrase/phrase.php, frontend.php, horizontal_tests.php, triple_tests.php, phrase_ui_tests.php, system_view_ui_tests.php, the guide, the api fixtures and the snapshots.
-2. Unrelated pending.md section. The new "## speed up" section doesn't belong to either step; better as its own commit.
-3. Extra backend call. In normal mode, frontend::phrase_view_id loads the phrase from the backend for every url with id and without m. It isn't served from the request cache.
-4. Hard-to-read condition in dbo_for_url (frontend.php:2710). It reads the url id with ?? 0 and then also checks array_key_exists. It is correct, but a local $url_id would make it easier to read.
+Extra backend call. In normal mode, frontend::phrase_view_id loads the phrase from the backend for every url with id and without m. It isn't served from the request cache.
 
 ## job list
 
-add to the user submenu of the navbar an entry 'jobs' that links to a view that shows an overview of the jobs of an user
+the job dashboard of a user (views::USER_JOBS_ID, linked by 'Jobs' in the user menu) shows the jobs of one page of
+cfg job_list::load_sql_by_user, the newest request first: an active job that has more newer jobs of the user than
+one page (sql_db::ROW_LIMIT) is not shown; load the active jobs of the user and the last ended jobs
+(job_list::ended_limit) in two queries, each with its sql fixture, so that every active job is shown
 
 ## phrase default view
 
 add e.g. a pie chart to the default phrase page with the top impact on the phrase e.g. for the 'global warming' default page show the 'co2-eq emissions by sector'
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** admin dashboard (size L, two phases; re-pin, because new job types and statuses are seeded). The admin
+jobs of the retired http_old scripts (`pending_prio_2.md` "### the import of the system data and the recalculation
+of all results as admin jobs") and the `sys_log_detail` view of "fill the language, log, import, ..." are done here. All agents add their own functions to
+`web/component/execute/system_page.php`; the lead merges the dashboard layout.
+- phase 1, five agents in parallel:
+  - agent health: "system health", the read only button, the ip and email lists, the health section and the sanity api
+  - agent errors: "errors", the backend selection, the sys log detail page and the summary line
+  - agent logins: "failed logins", the ip address from the entry point, the db test and the retry delay
+  - agent usage: "usage and settings"
+  - agent security: "security", the whitelist state and the blacklist with the change log
+  - stop for a run with re-pin
+- phase 2, one agent: "jobs", the job views, the recalculation job, the reload of the base configuration, the config
+  change requests and the calc status, each start refused for a non admin
 
 ## admin dashboard
 
@@ -992,9 +1382,6 @@ use the same data for an admin only sanity api that monitor tools like checkMK c
 add to the admin dashboard the number of user sandbox rows that are equal to the standard value and can be removed (the del_usr_cfg() cleanup of the dsp_sandbox_* family that belongs to the system consistency checks, see pending_prio_2.md) and the number of possible duplicates (input of find_duplicates), each with a link to the cleanup job resp. the list
 
 ### errors
-
-show in the admin dashboard the last and most relevant system errors e.g. if there is an fatal error not yet solved
-show it on the top of the list and below not yet solved errors followed by warnings
 
 move the selection of the unassigned errors and the pending error fixes from the frontend to the backend: add to cfg/system/sys_log_list::load_sql a filter by status and by solver (none = unassigned), let api/sysLogList use the requested type instead of ignoring it, add the sql fixture for each new query and replace in web/component/execute/system_page.php::admin_errors_unassigned() and admin_errors_delayed_fix() the client side filtered() on the newest sys_log_list::ADMIN_READ_SIZE entries by the backend selection, so that an older open error of a pod with many open errors is also shown
 
@@ -1032,18 +1419,28 @@ add a section with the number of connected pods, their usage and the most likely
 
 add to the admin dashboard a security section that shows the state of the ip and user whitelist mode (server_admin/state.json), the newest entries of the database user and ip blacklist with the reason and the time and a remove button for each entry, and an input to add an ip address or range to the blacklist (docs/todo.md "allow admin users to change IP blacklist"); every change is written with the change log
 
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** group id follow ups, email accounts, the value and word edit views and two import and triple details (size
+L; re-pin, because the value line component is split into new system components). "todo from group id change" are
+review notes, whose points 3 to 5 are to fix. One phase, five agents in parallel:
+- agent group id: points 3 to 5 of "todo from group id change"
+- agent email: "email accounts", the two accounts in `.env.example` and the error mail limit of `config.yaml`
+- agent value line: "add value", the split of `system form phrase value line`
+- agent edit mode: "word default view", the edit mode url vars with their numeric prefix, the inline edit and add of
+  values, the formula unlink and the triple list with its add icon
+- agent names: "json import: word and triple names", the import check with its exceptions
+
 ## todo from group id change
 
 Things to fix or check
-1. result_id.php docblocks are stale. get_id() and alpha_num_result() still say "512-bit key as 112 chars or list of more than 16 keys with 6 chars" and "the 512 bit db key …", next to the new compact-key line (your on-disk edit kept both). The old lines are now wrong.
-2. group_id.php header typo: the table list numbers values_big as "1." instead of "3.". It's in the comment I edited, but the typo was already there.
 3. The unit majority counts every number. split_by_unit counts low/high range numbers as well, so a unit stored with ranges counts up to three per row against one per row for another unit. That's fine for the start page today; counting distinct rows would be exact.
 4. The MySQL search needs MySQL 8. REGEXP_LIKE(…, 'c') doesn't exist in MariaDB, which docs/todo.md names as a possible target.
 5. pg_unpadded does a little per-row work. It checks the field types of every Postgres row. PHP caches the type names, so it's cheap, but the char columns could be found once per result instead.
-6. The group_id_url.php header says "see docs/llm/group_id.md", which is only correct once that new file is committed. It's already staged (AM), so this just means committing it together.
-7. Three pieces are new or unverified. pg_unpadded, the main-delete fix and the unit-majority rule are only lint-checked, and MySQL is untested throughout. A full test.php run after the DB reset and syncing /var/www/html is still needed.
-8. The start-page snapshot will still differ from the committed one. Expect trillion EUR in the header with the calculated results (2.2, 4, …), not the old values.
-9. The memory-recorded no-plain-delete rule is followed. result::del_row_of_other_table deletes without a change log, but results are derived data (MAIN_CLASSES_NO_CHANGE_LOG), which matches the documented exception.
 
 
 ## email accounts
@@ -1070,20 +1467,23 @@ add a list with the triples and a plus sign to add a new triple
 
 add to the JSON import check that word and triple names in English start always with a small letter with a few exceptions based on triples on the same json import file: if the name is a symbol or a country 
 
-## triple view
+if done remove this prompt from pending.md
 
-add values icon and add formula icon
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** the open points of the start page results (size M; re-pin, because the problem files change). Every
+problem file follows the pattern of the global warming row. One phase, two agents in parallel: agent percent with
+the '%' format of a percent column with an empty cell and agent meanings with the qualifier triples of `power` and
+`displacement`, if the developer accepts the changed phrase groups
 
 ## start page
 
-each number of the start page should be a result of a calculation not a value
-
 if in the component 'table with related columns' all values of the column are in 'percent' the values of this column are formatted with '%', but if one cell is empty, that default format is used. Change it, so that all 'percent' values use the '%' format independent from the other values of the table.
 
-add column 'reasons' with sub column to start page as a second column extensions option so click ... once add the 'reason' column and the next time it will add the minor columns
-
-the global warming row of `start_page/problem_global_warming.json` is done and is the pattern for
-the other twelve problem files: seventeen of the eighteen numbers of the row are results, five target
+the global warming row of `start_page/problem_global_warming.json` is the pattern of all problem
+files: seventeen of the eighteen numbers of the row are results, five target
 values and their twelve bounds, and the file states only the inputs behind them; the loss reduction
 of the public CBAM calculation is an assumed input. a calc validation may use a
 result that the same file has reproduced before it, so the entries are ordered target first, range
@@ -1096,9 +1496,9 @@ the chain of the row, each step an own formula:
 | potential loss in trillion EUR | world GDP * annual damage share |
 | loss reduction in percent | an assumed input: 72.73 percent of the public CBAM calculation, so the gain is 1.6 trillion EUR |
 | potential loss in GDP percent | minus the annual damage share * the long run growth factor |
-| potential loss in htp percent | the GDP share * the htp to GDP damage factor |
+| potential loss in HTP percent | the GDP share * the HTP to GDP damage factor |
 | initial effort in person year | the annual damage in money * the effort per trillion EUR |
-| potential gain in billion htp | minus the htp share * the world htp * the loss reduction |
+| potential gain in billion HTP | minus the HTP share * the world HTP * the loss reduction |
 | each low and high bound | the target * an own probability range factor |
 
 four rules that the pattern depends on:
@@ -1115,23 +1515,18 @@ four rules that the pattern depends on:
 
 what is still open:
 
-- four inputs are tuned so that the results match the numbers that the start page has used until
-  now, and they are placeholders for a real model: the long run growth factor of 16, the htp to GDP
-  damage factor of 1.15625, the world htp of 1189.19 billion and the effort of 1.3636 person years
-  per trillion EUR. the growth factor should become a damage function of the expected warming and
-  the world htp the population times the horizon of the ranking
-- the world htp of 1189.19 billion does not fit the other htp numbers of the pod: the global welfare
+- three inputs are placeholders for a real model, and every problem uses them: the long run growth
+  factor of 16, the HTP to GDP damage factor of 1.15625 and the world HTP of 1189.19 billion. the
+  growth factor should become a damage function of the expected warming and the world HTP the
+  population times the horizon of the ranking
+- the world HTP of 1189.19 billion does not fit the other HTP numbers of the pod: the global welfare
   baseline of theses_complex_simple.json is 8 billion people * 0.6 waking welfare fraction = 4.8
-  billion HTP per year, and `htp = htp percent * global human population` of solution_prio.json
+  billion HTP per year, and `HTP = HTP percent * global human population` of solution_prio.json
   gives 8.5 billion, so the tuned number is about 250 times bigger. it is the horizon that is
   missing, and until it is stated the gain column of every problem file carries the same open factor
 - the probability range factor is stated per measure. it is a step function of the confidence in the
   view-validation table of solution_prio.json, and `factor = 0.5 / confidence` reproduces every row
   of that table, so it could be calculated from the confidence value instead
-- one pair of formulas per file, because a formula names its operands by phrase and the centre has
-  no phrase of its own. marking the centre with the word `centre` (already declared in
-  solution_prio.json and used by nothing) would let all problem files share one pair, but it changes
-  the phrase group of every start page number
 
 the 46 climate solutions of the former `start_page/co2_eq_reduction_ranking.json` live in
 `problem_global_warming.json` since 2026-09-25, because the ranking of the solutions and the
@@ -1142,9 +1537,6 @@ gain and initial effort in the measures of the start page ranking, with bounds, 
 solution. the file is self-consistent again, so no import order and no database is needed to check
 it. what is still open:
 
-- the file is imported by every database setup (`files::SAMPLE_VIEW_DATA_FILES`), so the ids of
-  everything imported after it shift once and the pinned ids need a re-baseline from the
-  regenerated `list.csv`
 - the emissions 52.4 and 65.6 (`minimum`/`maximum` of `global greenhouse gas emissions 2019`) would
   make every context with `minimum` or `maximum` ambiguous, so the chain computes the expected
   return centre without the emissions first and divides by the emissions in a context without the
@@ -1226,11 +1618,6 @@ solution. what is still open:
 the 34 poverty solutions of `problem_poverty.json` (since 2026-09-25) follow the same pattern as
 parts of the poverty research, the gain factor 17.92188 shared with the solution. what is still open:
 
-- the gain factor is tuned so that the 1 percent loss reduction of the research gives 34.1 billion
-  htp, so the parts get gains far above every row of the ranking: economic growth 614, unconditional
-  cash transfers 273, vaccination 164 billion htp (global warming 320). this is the consequence of the
-  34.1 of the row, which is probably a copy of the populism gain (the htp share gives 13.6, see
-  above); once the row is corrected the factor and all 34 gains follow from the regenerated chain
 - own estimates without a source; the potentials sum to about 2.6
 - `negative income tax` is merged into `universal basic income` and `mobile money` into `financial
   inclusion`; `anti-corruption` of the list is the existing word `anti-corruption measures`
@@ -1258,9 +1645,24 @@ math_propagation_of_uncertainty.json, the energy per time of economics.json) and
 of` qualifier triple per meaning (`power (math)`, `power (physics)`) would give each its description
 back, but changes the phrase groups of the values that use the bare word
 
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** open review notes of earlier changes (size M). "temp", "add formula" and "start page temp" are review
+notes: the lead asks the developer the decisions they name ("Worth a decision" 1 to 4, the judgement call of
+"temp") and removes what is done or declined. One phase, three agents in parallel:
+- agent triple fixtures: the not found triple 998 of `del_triple_wf6` and `change_triple_wf5` in "add formula", the
+  cause first, with a test
+- agent messages: "Nice to have" of "add formula": the error workflows that assert the reason and the word name of
+  `SYSTEM_TEST_INVALID_EXP`
+- agent result page: "start page temp" 1 and 4: the tests of the three loaders and the include order
+
 ## temp
 
-One judgement call to confirm in the fix itself. REFRESH looks like a render var but is deliberately not in CONTROL_VARS, because formula::url_mapper() reads it, so it does influence the mapping. PATTERN is also left out, as it is form state of the search and add views. If you disagree with either, that is the place to say so.
+One judgement call to confirm in the fix itself. REFRESH looks like a render var but is deliberately not in CONTROL_VARS, because formula::url_mapper() reads it, so it does influence the mapping. If you disagree, that is the place to say so.
 
 ## add formula
 
@@ -1268,32 +1670,25 @@ Nine triple fixtures gained a warning that needs your judgement. workflow_write/
 
 Worth a decision
 
-1. Per-user caching has no invalidation. db_cache_page::html_by_url() returns the stored row regardless of age, nothing deletes it on a write, and the refresh job is still a TODO. That gap existed for the shared page, but it now applies to a user's own page: after their own change the redirect is live, yet the next plain view of that url can serve their pre-change page. The coding rules ask for is_outdated() on a cache — this one has none. I would add a max age or an invalidation on write before this reaches a real deployment.
+1. The page cache has no age check: a write deletes the cached pages of the user (frontend::drop_cached_pages), but db_cache_page::html_by_url() still returns the stored row regardless of age, unlike json_by_key. The coding rules ask for is_outdated() on a cache.
 
 2. end_api() no longer writes a NOK message to sys_log. That is the fix for the corrupted json and the false "end_api error" rows, but a backend rejection that is not an error now leaves no admin trace at all. If you want to keep the trace, a log_warning on the non-error branch would do it without touching the response.
 
-3. The ip guard trusts the name. An anonymous row is recognised by name == ip, so an account that registers under a name that looks like an ip could still be identified by ip. Signup does not forbid such a name today. The alternative — the profile — is not available that early, as the 500 showed.
-
-4. test_mappers::formula_url() still emits the generic url_var::TYPE while the form posts fy. It only builds render urls, and the word does the same, so it is consistent within that file — but it no longer matches the mapper.
+3. test_mappers::formula_url() still emits the generic url_var::TYPE while the form posts fy. It only builds render urls, and the word does the same, so it is consistent within that file — but it no longer matches the mapper.
 
 Nice to have
 
 - frontend::session_user_id() reads $_SESSION inside a function. It follows the documented boundary pattern of session_token() right above it, but
 
-1. A formula message in a generic class. msg_id::FORMULA_VALIDATION_FAILED is added inside web/sandbox/db_object.php, so a word or value load carrying a refresh would tell the user "the entered formula cannot be used". Either the text becomes object-neutral or the branch moves to the formula class.
 2. The error workflows cannot fail. They only snapshot, so the silent no-message state above passes as "correct". Once the message works, each error workflow should assert the reason (assert_text_contains), which is also what makes them a regression test rather than a recording.
 3. url_var::REFRESH_TERMS now has no producer in the frontend (only refresh_from_url still accepts it). It is a url contract, so I left it — your call whether to retire it.
 4. formula_names::SYSTEM_TEST_INVALID_EXP names a word ("System Test Word Never Added") from formula_names; a reserved-but-never-added name would sit better in word_names.
-5. docs/llm/pending.md still carries your temp notes and the item on line 21 that this change implements.
-6. Process slip on my side: I removed the dead form_button_refresh line from both yaml files with a python one-liner instead of the Edit tool. The result is one clean line per file, but it broke your "Edit/Write only" rule.
 
 ## start page temp
 
 The new snapshot does not actually show a longer list. 1_start_page_more.html is line-for-line identical to 1_start_page.html apart from the 9dls=20 back targets and the dls=20 carried into the full-table link — same six table rows. So the test pins the url and mapping contract, which is the regression, but not the "more rows" behaviour, because the test cache's value list is shorter than the short limit. The _more name may mislead a later reader; making it a real witness needs a start-page fixture with more rows than the short limit.
 
 1. Should fix — the three backend loaders are untested. The regenerated coverage doc lists load_values_used, load_results_used and load_formulas_used each with 0 unit test calls (code_test_coverage.md:1512-1523). The three renderers and name_link are covered (2 → 4 calls), but the new selection rule — source-group phrases matched with and, fallback to the result phrases matched with or — is the core behaviour of this change and nothing exercises it. The project's pattern for a db loader is an sql-creation test (result_list_tests::assert_sql_by_val), which would fit here.
-
-2. Should fix — no snapshot shows the page with data. system_views_read_tests renders only views::RESULT_OVERWRITE by factory, and views_by_id/result/9_… is built from an url, so its three columns are empty. The committed baseline therefore never shows a filled Values/Formulas/Results column, and a regression in the api emit or the mapping would not change any snapshot. An assert_view_by_factory(views::RESULT, …) case would close that.
 
 3. Nice to have — the result changes query has no table filter. The new fixture change_value_by_res_prime_last.sql selects change_values_prime by group_id alone (inherited from the value path), so a value change with the same id would show up in a result's changes tab. Result ids carry the formula id, so the id spaces do not collide today — worth a comment or an explicit table filter if that ever changes.
 
@@ -1303,27 +1698,39 @@ The new snapshot does not actually show a longer list. 1_start_page_more.html is
 
 6. For the record: a result built from an url renders the three columns as nothing — no message, no error (the choice documented in the renderers, following ui_list::formula_list() for a word). An empty column therefore means either "nothing used" or "not loaded"; only the loaded page distinguishes them via the info messages. And system show result value is now linked by no view, left defined so the component ids do not shift again.
 
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** fill the configuration, job and skeleton views (size L, two phases; re-pin, because the view ids are pinned
+after the reset). `sys_log_detail` is part of the admin dashboard prompt; quarantine stays postponed. Each agent adds
+its own functions to `web/component/execute/system_page.php` and a page test per view.
+- phase 1, five agents in parallel: agent config with the user and the admin configuration view and the config change
+  request job, agent language, agent log with the change log views, agent import export and agent find lists with the find
+  and object list views of "fill the language, log, ..."
+- phase 2, two agents in parallel: agent jobs with `job_detail`, `calc_status` and the job placeholders, and agent
+  placeholders with `search_full`, `undo`, `error_log` and `system_log` (fill or remove); the lead pins the view ids
+  after the re-pin run
+
 ## fill the configuration and quarantine views
 
-the views user_config, system_config, admin_config, user_quarantine and all_quarantine still show only the "system body
-not yet available" hint; the user_jobs and all_jobs views are filled
-
-pin the view ids of user_config, system_config, admin_config, user_quarantine, all_quarantine, user_jobs and all_jobs
-after the next reset and add admin_config, all_quarantine and all_jobs to views::ADMIN_MASK_IDS
+the views user_config, admin_config, user_quarantine and all_quarantine still show only the "system body not yet
+available" hint
 
 user configuration - show the standard user configuration and the overwrites of the user (config_numbers::load_usr_cfg via api/config)
 
-system configuration - show the system configuration read only with the possibility to request changes; a change request
-is saved as a job of a new job type 'config change request' with the config phrase and the requested value as parameter,
-so that the admin sees and handles it in the all jobs view
+system configuration - the system configuration is shown read only (`config_tree`); add the possibility to request
+changes: a change request is saved as a job of a new job type 'config change request' with the config phrase and the
+requested value as parameter, so that the admin sees and handles it in the all jobs view
 
 admin system configuration - show the full system configuration to an admin with the possibility to adjust it (api/config
 has no write path yet)
 
 user quarantine and all quarantine - postponed until it is defined what quarantine is and how data is moved there
 
-the existing job views job_async, job_control and job_check and the admin delayed jobs component still show placeholders
-or no data
+the existing job views job_async, job_control and job_check still show placeholders
 
 ## fill the language, log, import, export, process, find and list skeleton views
 
@@ -1332,8 +1739,7 @@ these system views show only the "system body not yet available" hint:
 - system log: sys_log_detail (link target of error_log, error_update and the admin dashboard)
 - change log: change_log_user (with undo per row), change_log_recent, object_history (incl. api/changeLogLinkList),
   change_detail (old and new value with revert)
-- import: import_preview (like confirm_add), import_result (linked from user_jobs), import_url, import_wikidata
-  (import_wikidata.php)
+- import: import_result (linked from user_jobs, today only its title), import_url
 - export: export_selections (the saved selections of the export forms), export_object, export_ready (download of a job)
 - process: job_detail (link target of user_jobs and all_jobs), calc_status (outdated results and calculation progress)
 - find: value_find (api/valueList), ref_find (by external id), find_duplicates (admin, input for quarantine)
@@ -1342,12 +1748,24 @@ these system views show only the "system body not yet available" hint:
 job_detail and calc_status use a user as the main object in the view mapping, because the unit test url mapper has no
 show url for a job yet
 
-adding the 28 views and their title components at the end of system_views.json shifted the ids of all base views by 28
-(views.php) and of the components after them by 28 (components::SOLUTION_PRIO_TITLE_ID); confirm the view ids from
-unit/view/list.csv and the component ids from unit/component/list.csv after the next reset
+also fill or remove the existing placeholder views search_full, undo, error_log (the entry by its id is declined, see
+the end of `pending_prio_2.md`) and system_log (no components); the verbs view is noted at the end of
+`pending_prio_2.md`
 
-also fill or remove the existing placeholder views word_find, search_full, undo, error_log, error_update, system_log
-(no components) and verbs (no components)
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** the missing workflows and small page fixes (size L; re-pin, because the confirm pages add system views).
+"maybe to fix" is decided by the lead (a load before the sort is either fixed for all three loaders or moved to
+prio 2). One phase, five agents in parallel, each with its workflow snapshots:
+- agent links: the link and unlink workflows of "general" with the fa-plus icon and the confirm page of a formula
+- agent quick: the quick workflows of "general"
+- agent groups: the group add, change and del workflows
+- agent views check: "views", which `views_by_id` snapshots are useful, as a list for the developer
+- agent pages: "admin" (the system errors entry of the admin menu) and "main pages" (the logout page)
 
 ## workflows
 
@@ -1381,20 +1799,34 @@ add group add, change and del workflows
 
 check if the views_by_id are 'useful'
 
-## admin
-
-add to the admin menu a page that shows the system errors
-
 ## main pages
 
-in the logout page add an OK button that calls the back page from the url without token and make the "you have been
-logged out" bigger
+in the logout page (`system_page::logout_body`) label the back button 'OK' instead of `FORM_FIELD_BACK` and make the
+"you have been logged out" bigger than a plain `p`
 
 ## maybe to fix:
 
 Limit before sort — load_values_similar () reads with value_list::read_limit (), but the impact sort happens in the
    renderer (list_most_relevant). With more matches than the limit, the highest-impact similar values can be cut before
    sorting. Same pattern as word/source::load_values_related, so consistent — just noting it.
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** cleanup scripts, value_base abstract and the open points of the object pages (size L). One phase, six
+agents in parallel:
+- agent scripts: the check scripts of "cleanup" (default page of each main class, the shown fields, the queries
+  without a limit) and the open API check in `/test/test.php`
+- agent docs speed: why the diff of `docs/code_functions_all.md` takes long
+- agent views menu: the edit link of each alternative view in the edit icon menu and the view selector link of the
+  word default page
+- agent value: `value_base` abstract
+- agent counts: the count query of "verb default view" and "user page", and whether the triple name fields are needed
+- agent change log: the empty field name of `change_log_list::table_field_to_query_name` for all branches, with the
+  renamed prepared statements and their fixtures
 
 ## cleanup
 check why diff for docs/code_functions_all.md still takes very long
@@ -1408,12 +1840,14 @@ except the fields that are explicitly excluded
 create a script loops over the resources that lists all queries '*.sql' that does not have a limit and that does not
 have a unique db id in the where condition.
 
-add the check of the open_api specification to /test/test.php
+complete the check of the open_api specification in /test/test.php: `api_tests::run_openapi_test` checks only that a
+controller exists for each tag, the reverse check is a `TODO Prio 2`
 
-if the 'views tab' add after the view name a link to edit the view and make the view name a link to the view default
-page
+in the edit icon menu add after the name of each alternative view a link to edit the view and make the view name a
+link to the view default page
 
-fix the view selector link in the word_default page
+remove the component of the view selector link (`RELATED_SYSTEM_VIEW_SELECTOR`) from the word_default view: it renders
+nothing since the view versions are part of the edit menu of the navbar
 
 make value_base abstract: value_base is only the shared parent of value, value_time, value_text, value_geo and
 value_time_series, but it can still be created, and because the table name is derived from the class a value_base
@@ -1435,23 +1869,6 @@ sets a name for each of them: the generated name lands in triple_name only, so a
 user has given an own name cannot tell. check if the import should fill name_generated and if the two fields are needed
 at all beside triple_name
 
-### value page tabs
-
-the value default view now has the 'value tab box' component, so the value page shows the views that can show a value
-(all views of the value view type, loaded by the new view_list::load_by_type), the change log and the user overwrites
-
-the 'my' tab of the value page has an undo icon for the numeric value, the source and the sandbox fields (see value::
-db_fld_to_url), but not for a text, time or geo value, because url_var has only NUMERIC_VALUE; the same applies to the
-apply icon of the 'others' tab
-
-the shared changes and overwrites api arrays moved from cfg/sandbox/sandbox.php to the new
-cfg/sandbox/sandbox_related.php, because sandbox (one db id per row) and sandbox_multi (a group id per row) have no
-common parent and the value needs the same code; a third hierarchy would use the same helper
-
-adding the 'value tab box' to base_views.json shifts the database id of every component imported after it: the two
-components of company.json and companies.json move from 347/348 to 348/349 in
-src/test/resources/unit/component/list.csv, and the component links of every view after value_default shift by one too
-
 ## user page
 
 a group of the 'all_user_overwrites' column shows only the changes of the shown page and not how many overwrites of that
@@ -1462,25 +1879,26 @@ already builds that union per user and would only have to keep the per-table cou
 
 ## component page tabs
 
-the component default view now has the 'component tab box' component with the changes and the my tab; it has no views
-tab, because the views that use the component are listed by the separate 'component views' component of the same page
-
-api/component/index.php did not read the url flags at all, so it always sent api_json ([]) and the owner of a component
-was never sent either although component::api_json_array emits it under incl_related; the endpoint now uses
-api_type_list::from_url_array like the triple and formula endpoint
-
-web/component/component.php has a load_by_id_with_related and a db_fld_to_url, both only on the component: view_base and
-source extend the same web sandbox_code_id, so adding either to the parent would also change the view and the source
-page, which are separate pending items
-
 change_log_list::table_field_to_query_name returns '_of_cmp' for a component changes tab (leading underscore) and logs
-'field name not expected' although an empty field name is the normal case of load_obj_last; the same wart exists for the
-formula ('_of_frm'), view, source, verb, group and value branches, whereas the ref and the type branch handle the empty
-field name properly - fixing all of them renames the prepared statements and churns the committed fixtures, so it needs
-its own change
+it although an empty field name is the normal case of load_obj_last; the same wart exists for the triple, verb, group,
+value, formula ('_of_frm'), source, view and component branches, whereas the word, result, ref, user and type branches
+handle the empty field name properly - fixing all of them renames the prepared statements and churns the committed
+fixtures, so it needs its own change
 
-adding the 'component tab box' to base_views.json shifts the database id of every component imported after it, like the
-value tab box did before
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** triage of "more" (size L, two phases). The section mixes open tasks and review notes of old changes.
+- phase 1, lead: check each item against the code, remove what is done or no longer true and sort the rest into the
+  groups of phase 2; ask the developer the items of "Worth deciding"
+- phase 2, up to five agents in parallel, each with one group: agent reset (the silent not-ok of the forced reset,
+  the type of a no update import and the dropped fill results), agent buttons (the button review,
+  `dsp_edit`, the tooltips with the object name and the dead code in `web/`), agent lists (the verb list add button,
+  the docblocks, `text_h4`, the sort test), agent fixtures (the snapshot that was never regenerated) and agent views
+  (the last component without `div_row`, the owner field, the view relation position, the empty changes tab)
 
 ### more
 
@@ -1489,10 +1907,6 @@ config check of db_check with status NOK but without any error text (only the DO
 a sub step of the fresh-db startup (user creation, type fill or base import) returns a failed message without recording
 the reason - a 'never fail silently' violation; the broken-sql side effect is fixed (db_object_seq_id::sql_write now
 uses a build-scoped message), so the next forced reset should surface which step it is
-
-review Message::add_err: it passes ok=true to add (), so an error added via add_err never sets the message to not ok
-(is_ok () stays true), which inverts the intent of the plain add () that flips to not ok even for infos; decide the
-intended contract and align add, add_err, add_id and add_info_id
 
 decide how a no update import should treat the object type: sandbox_typed::diff_msg skips the type when $ex_def is set,
 so a re-declaration with another type is never reported and the later import file silently wins; company.json declares
@@ -1507,15 +1921,7 @@ set_ui_msg_code_id for a user without can_set_ui_msg_id) is lost instead of bein
 
 review buttons
 
-web/value/value_list.php:1352 and :1360 were not migrated — $phr_row->btn_add ($back) / $val_main->btn_add ($back) still
-pass the old string $back into the new array $url_arr parameter. dsp_table ($phr_row, $back, ...) is untyped so nothing
-catches it statically; at runtime this is a TypeError.
-
 deprecate dsp_edit
-
-deprecate http_old
-
-review $back
 
 review $msg
 
@@ -1525,18 +1931,10 @@ term_views and any missing main or link class
 Worth fixing
 formula button tooltips lost their object name
 button is now btn_edit () with no $url_arr at view.php:171 and word.php:751.
-Production web/ code now includes and reads test constants. web/view/view.php:67 and web/word/triple_list.php:51 add a real include_once test_paths::CONST . 'word_names.php' and hardcode word_names::ZH_ID as the back target. list_sort.php extends the same pattern to triple_names::GLOBAL_PROBLEM_ID — and there the include_once is commented out while the use is active, so it only works via the autoloader. triple_list.php:147 has a TODO Prio 0 admitting the $
-url_arr is a placeholder; view.php:145 has none. Either way "Zurich" as the back link on a generic view navbar is a
-placeholder, not behaviour.
-Dead code left behind in view.php:617,619 — $call_edit / $call_del are still built via url_back (...) but no longer
-used, since btn_edit ()/btn_del () build their own url. The buttons also lost the word= and back context those urls
-carried.
 Unused additions in tests: graph_tests.php:60-62 adds $base_url, $
 lan, $url_arr — none used in the file; languages is imported unused in both graph_tests.php and horizontal_ui_tests.php.
 Tooltip regression, visible in base_ui_tests.php:512: the delete title went from delete this formula of scale minute to sec to delete this formula — the object name dropped out of the button title. Intentional?
 Nit: shared/const/words.php:335 inserts SOLUTION after STATEMENT, breaking the alphabetical order of that list.
-docs/llm/pending.md drops the self:: vs $this:: item (correctly — db_object::btn_add
-uses $this::VIEW_ADD_ID) but keeps the AUTO_UPDATE_TEST_FILES item, which is still open per point 1.              
 horizontal_ui_tests:106-111 calls these for many classes but only asserts the icon is present, not the url — so nothing catches it.
 dsp_list () drops the add button on an empty list. $vrb is assigned inside the foreach, so it stays null when there are
 no verbs and the if
@@ -1550,33 +1948,10 @@ allow_duplicates, $msg), which matches ListOfIdObjects and sandbox_list_named bu
 obj, $msg, $allow_duplicates). The new order is the one the rules actually require (a user_message parameter must be
 required, so it cannot follow an optional one) — the two older siblings still have
 Message $msg = new Message (). The doc should either not name an order or say the new one is the target.
-type_list::get () now has a false alarm. It logs log_err ('probably ... are duplicate code_id') whenever count ($this->
-hash) != count
-($this->lst) — which is exactly the state a legitimately duplicated list is in, since hash is keyed by code_id. It only fires if someone calls get () on such a list, but the check contradicts the feature just added.
-url_back () lost its docblock (html_base.php:730-760). base_url_clean () was inserted between the existing /** … @return string the created url */ block and function url_back (, so that block now documents the private helper (which has its own docblock right below it) and url_back () is undocumented. Moving base_url_clean () above the docblock fixes it.
 sort_by_name ()'s docblock is now false (type_list.php:403). It justifies returning a copy with "because get () maps the position in the hash to the position in the list" — but get () no longer does that, it was changed in this same diff. Returning a copy is still right (a preloaded type list is shared for the whole request and must not be reordered under other holders), but the stated reason has to be the new one.
 text_h4 () breaks the pattern of its siblings. text_h1/2/3 pass the matching level as the non-bootstrap tag (H2,H1 / H4,H2 / H5,H3); text_h4 passes self::H6, self::H3, so with UI_USE_BOOTSTRAP = false an h4 renders as <h3>. Invisible today because bootstrap is on — the snapshot correctly shows <h6>.
 The snapshot does not actually exercise sort_by_impact (). Every verb from load_dummy () has impact 0.0, so the short and more versions fall through to the name tie-break and render alphabetically — identical to what sort_by_name () would produce. The new sort is unproven by the committed test; a fixture with distinct impacts (or an assert on sort_by_impact () directly) would close that.
 $url_arr is unused in both verb_list_ui_tests.php:64 and word_list_ui_tests.php:57. Nothing on either page takes one.
-word_list_ui_tests.php / word_list.html are unrelated to this change. The only effect is that the three stylesheet hrefs
-became absolute (http://localhost/…) because $base_url, $lan were added to its html_page_test call. Fine in itself, but
-it is a separate concern riding along — worth a glance that you want it in this commit.
-src/test/resources/import/carbon_leakage_effect.json is staged and unrelated — 244 new lines, referenced by no test and
-no PHP file, and nothing in this change set produces it. It looks like it wandered in from other work. Either it belongs
-to a different commit or its consumer is still missing.
-The component insertion point causes ~1,600 lines of avoidable churn. I placed system title user directly after system
-title user settings, which lands it at component id 98 and shifts every later component id by one:
-unit/component/list.csv 450 changed lines, unit/component_link/list.csv 1,866. Appending both new components at the end
-of their components blocks would have given the same result with a two-line fixture diff. I checked the pinned consts in
-shared/const/components.php — the highest is FORM_PLURAL_ID = 92, below the insertion point, so nothing is silently
-mis-pinned. But if you would rather not carry that renumbering, moving the two definitions to the end of their blocks
-and re-running is cheap now and awkward later.
-Seven user snapshots were renamed, not edited — 74_user.html → 74_user_9.html, and likewise 49, 50, 62, 85, 87, 89. The
-filename carries the dbo id, which is now 9 instead of 0. Correct consequence of user_filled_loaded, but it makes the
-diff read as delete+add; worth confirming the deletions are the paired old files and that the runner's "remove test
-files not used any more" pass did not drop anything else.
-component_types.csv gains a seeded row, so the database needs the new type. I read that as data rather than structure
-and left version.txt alone — your call if it should carry the minor bump plus a db_check step.
 The new component is not wrapped in the row col-md-12 column div — visible in 74_user_9.html: the first four components
 each sit in <div class="row col-md-12">, the fifth does not. Since the request was specifically "in a fixed column",
 this defeats the point of the placement.
@@ -1585,17 +1960,6 @@ The cause is pre-existing, not introduced here: view_exe::show () wraps a row on
 bare $result .= $row; with no div_row (). So the last component of any view has always been unwrapped — in the committed
 snapshot it was user system errors that lacked the div, and now it is the new one. Fixing the flush to use div_row ()
 with the same style resolution would wrap both, and would change the tail of many view snapshots.
-The two change-log api fixtures now carry a per-run change_time. change_log_list_word_1_word_name.json gained
-"change_time": "2026-08-18T09:10:19+00:00", which the committed baseline did not have. assert_api_compare () strips it
-before comparing (json_remove_volatile → change_log::FLD_TIME), so tests still pass — but the stored file now holds a
-timestamp that differs on every reset, so these two files will churn on each run.
-Cause: the update_files_with_not_yet_fixed_db_id () helpers I added last commit write the raw api response
-($lib->json_for_dev ($created)) without passing it through json_remove_volatile () first. The type_list_check () pattern
-I copied has the same property (its header timestamp also moves each run), so this is consistent with the existing
-code — but for the change log it bakes a volatile value per row where there was none. Stripping volatile fields before
-writing would make these fixtures stable.
-The files also switched from 2-space to 4-space indentation, confirming a different writer than whatever produced the
-committed versions.
 rest_call::api_call ()
 gained $extra_headers for a test-only need. The parameter exists solely so assert_api_get_not_permitted () can send X-Forwarded-For and reach the rejection arm — no production caller passes it. Defensible (the local test runner is an own-pod call, so there is no other way to exercise that branch), but it is production API surface added for a test.
 The two skip-guards in assert_api_get / assert_api_get_by_text got looser. They now also skip when the response lacks an email field. That correctly absorbs the new core-json response when the admin login fails — but it also means a genuine regression that drops the email from the admin response would be silently skipped rather than failing. Narrower would be to check for the msg key or an explicit core-shape match rather than "email missing".
@@ -1616,43 +1980,24 @@ everything — silently correct-looking, easy to get wrong. A
 The per-group cap re-reads the config per section. time_groups () and relevant_phrase_groups () each call configured_limit () for $
 per_group, and group_block () calls it again per group. Correct, just repeated work on a hot path; passing it down with
 the budget would do.
-The word pages moved too — word.html, word_api.html, word_default_word_1/197, word_del, word_edit, value_list.html all
-changed. Expected (the same renderer), but they are the pages to eyeball for over-truncation, since the fixtures there
-are small and now render against a limit of 6 in tests.
 The owner is still not rendered — the task is incomplete. No snapshot anywhere contains ow=. url_mapper::url_par ()
 drops null values,
 so $obj->get_user ()->name () is null when the test url is built, and the system show field owner component renders nothing on both 116_formula_link_1.html and 115_component_1.html. The transport chain exists end to end; the test fixture just never supplies the name.
 view_relation start position is now an empty field. Removing the 'position missing missing' placeholder was right, but test_mappers::view_relation_url doesn't carry url_var::POSITION (and view_relation has no to_url_array override), so 43_view_relation_update_1.html renders the field with no value. Component link works (value="1"), formula link is fully wired. That is exactly the "unexplained asymmetry" the fix-the-pattern rule warns about — one of the three is wired, one reads from an existing url var, one can't.
 Empty "Changes" tab on the formula link page. change_log_table_pure returns a table with when / who / what headers even with zero rows, so tab_box doesn't drop it. 116_formula_link_1.html shows a Changes tab containing only headers.
-form_field_formula_link_prio has no German translation. I changed the en text to "Priority"; de.yaml has no entry for it at all (nor for form_field_view_term_link_prio / form_field_component_link). Pre-existing, but the rule is en and de.
-Seed component ids shifted. The three new components in base_views.json pushed Cash Flow Statement 344→347 and company with ratios 345→348. list.csv is regenerated and no *_ID const pins either, so nothing broke — reporting it rather than absorbing it silently, as the json rules require.
 Two include_once lines commented out (yours): sandbox_named.php no longer includes its own parent sandbox.php, and type_list.php drops change_table_field.php. Same shape in web/sandbox/sandbox.php, where change_log_list.php is commented out while api_mapper does new change_log_list (). All load today, but each now depends on some other file loading the class first — the same class of fragility as the sandbox_link fatal.
-Minor: $url_arr is declared but unused in source_ui_tests.php and user_ui_tests.php (used 4× in component_ui_tests.php).
+Minor: $url_arr is declared but unused in source_ui_tests.php (used 4× in component_ui_tests.php).
 And code_object_name_exceptions.md grew for formula_link — my test vars $lnk_fld_url, $
 lnk_plain, $lnk_tab — against the rule that the list stays short.
-Not a defect: the coverage doc lists show_link_type, show_order_nbr and link_type as "0 unit test calls". They are tested, but in unit_ui/, which that generator doesn't count.     
-api/ui_config/ui_config.json — timestamp-only diff. Only the header timestamp changed. Consider reverting; it's pure churn.
 load_sql_by_user_value () is public but has no external caller. load_by_user () is the only user. Its sibling load_sql_by_user () is public too, and the test calls it directly, so this matches the local convention — just noting it.
 sort_by_time_and_cut () duplicates the web twin. The frontend web/log/change_log_list already has sort_by_time_and_what () + head (). The two apps are deliberately independent (docs/llm/frontend.md), so this is the accepted pattern rather than a DRY violation — but the backend now sorts and the frontend re-sorts the same list.
 The changes table comment is the load contract. load_by_user () reading 13 tables rests entirely on that comment ("all tables except value and link changes"). If a value change ever lands in changes, it would be listed twice. Not currently possible, but nothing asserts it.
-version.txt correctly untouched — no json format or db structure change.
-Generated docs: code_user_message_exceptions.md only shifts a line number, doesn't grow. code_test_coverage.md adds the three new functions.
 The fold is duplicated verbatim in the backend and the frontend std_table* function. That mirrors the existing prefix-strip duplication rather than adding a new pattern, so it is consistent, but both copies now have to move together.
-Verification: start page and user page render without a fatal; a script replaying both std_table* functions over every row of change_tables.csv shows all fifteen user_values* folding to values while user_value_links, value_ts_data, the change_values_* log tables and the *_standard* tables stay untouched; and a text group id round-trips through the api mapper into …?m=19&id=PmS%2BXk9wQzR0dGVzdA&n=&8n=123456&z=1. No sql fixtures need regenerating — the l2.table_id  filter travels as a bound parameter (= ANY ($
-2) / IN (?)), so the longer list does not change the prepared-statement text. No secrets in the diff.
-A caller I missed, already fixed by you: test_words::zh_full_ui () calls the web word's set_type, so it needed
-user_message_ui not user_message. My caller scan mis-classified it because zh_ui () returns a word_ui. I re-checked —
-that was the only one; every other set_type call is on a backend word, a component, element or sql_db.
-The fixtures are now coherent: component 352 = the new field, link 1013 = verb view position 7, sub-title 8, triples 9 —
-exactly as computed; the api type-list fixtures carry only the new system_show_field_name_in_formulas, none of the old
-colliding name. The verb snapshot's triples are in ascending id order, confirming the tie-break landed.
 change_log_list_word_1.json shifted by +3 (ids 6885→6888 …) — the re-import wrote three more change rows. That fixture
 pins absolute change-log ids, so it will drift on every re-import; not caused by this change, but worth knowing.
 docs/code_user_message_exceptions.md now reports db_object_seq_id.php:350 - user_message $msg = new user_message (),
 instead of the full signature — the generator matches a single line and your reformat of api_json split the signature
 across lines. Cosmetic, but the entry is now less readable than its siblings.
-Checked and clean: no &&/|| in added code, no secrets, includes and use blocks alphabetically placed, log_err only on
-genuine programming-error paths.
 
 Worth deciding
 Button tooltips lost their object detail. formula::btn_edit ()/btn_del () were renamed to *_back, so the formula page
@@ -1661,7 +2006,6 @@ no $explain. Visible in formula.html: title="change formula for scale minute to 
 explain path too.
 api/.htaccess — <FilesMatch
 "^[A-Za-z0-9_]+$"> re-allows every extensionless name under /api, which is what the routes need. Worth noting it also re-allows any other dot-free file that lands there; a tighter alternative is listing the route names, at the cost of maintenance. Your call — the current form is the one I proposed.
-src/test/resources/unit/user/list.csv and api/ui_config/ui_config.json changed too — presumably from a reset_db run; worth a glance that they belong in this commit.
 code_object_name_exceptions.md grows by two: $lst_dbl
 and $lst_empty are added to the verb_list line. Three instances in one scope is a legitimate deviation, but the file is supposed to shrink — $
 vrb_lst, $vrb_lst_dbl, $vrb_lst_empty in the test would keep it flat.
@@ -1673,30 +2017,22 @@ ames_one_line () / the sort closures type the entries as verb|type_object while 
 ref_type extends type_object, so it works, but the two unions should read the same.
 name_tip () entries without a description render as a bare <span>name</span> — a wrapper with neither class nor title.
 Only "is a" carries a tooltip in the snapshot, since load_dummy () sets no descriptions.
-Still open from earlier: get () opens with count ($this->hash) != count ($this->lst) and logs probably … are duplicate
-code_id, which is a false alarm on a duplicates-allowed list and fires on every call. It is the last consumer of the
-parallel-arrays assumption the rest of this diff removed.
 
-Fixtures are half-regenerated — rerun before committing. Two regeneration runs are mixed in the tree (28-08 22:25 and
-29-08 10:05):
-
-- api/type_lists/type_lists.json is from the older run: its 13 system sub title usage number entries lack
-  ui_msg_value_exception: 0, while ui_config.json has all 13.
-- views_by_id/component/34_component_update_1.html (older run) still renders Used 0 times, while its sibling
-  views_by_object/component/component_edit_component_1.html renders Not used.
-- views_by_object/formula/formula_default_formula_21.html / _26.html still carry the live 29-08-2026 10:31; they pick up
-  the fixed test time only on the next run.
-- Two snapshots from July still show Used 0 times and were never regenerated:
-  workflow/change_triple_by_name_wf8/wf8_show_edit.html and
-  workflow_write/change_word_wf2/wf2_show_edit_back_edit_save_cancel_edit_save_confirmed_edit.html (the second is one of
-  the orphaned wf snapshots already listed in pending_prio_2.md).
-
-api/result/ is untracked — needs git add, and the served copy in /var/www/html needs the new endpoint plus the backend
-changes before the http api tests run.
+- workflow/change_triple_by_name_wf8/wf8_show_edit.html still shows Used 0 times and was never regenerated.
 
 api/formula/formula_body.json lost "usage": 7 and "ref_text" while gaining need_all_val. Nothing in this batch removes
 either; both are db-state dependent (usage is written by a batch job, ref_text on save), so this may flip back on the
 next regeneration — worth confirming it is intended.
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** alias direction check and the test data set (size M). One phase, two agents in parallel:
+- agent alias: `triple_list::validate_alias_direction` with a positive and a negative test
+- agent test data: the filled `$dto` of `solution_prio.json` from the `/test/create/` factories
 
 ## prepare
 
@@ -1704,19 +2040,26 @@ create in triple list a 'validate_alias_direction' function that checks if the a
 phrase
 
 based on the /test/create/ class function and the solution_prio.json create a set of test data (a filled $dto object
-where the database id is taken from the /test/create/ class functions and the rest e.g. the val)
+where the database id is taken from the /test/create/ class functions and the rest e.g. the val); the factories of the
+parts exist (`test_values::value_list_solution_prio`, `test_results::result_list_solution_prio*`,
+`test_terms::term_list_solution_prio`, `test_formulas::list_solution_prio`), one factory that returns the filled `$dto`
+is missing
 
-## start page
+if done remove this prompt from pending.md
 
-the basic steps to show the start page are
+**next prompt**
 
-- table with 'global issues'
-- sort global issues by impact which is htp
-- get mayor, main and minor columns linked to 'global issues' via triple
-- the order of the column may differ and is relative e.g. 'per cent is after number'
-- the number of rows to show is taken from the config but can be overwritten
+**full test run: /test/test.php**
 
 # move to Prio 2
+
+**Prompt:** the condition formula of a word and a triple, the user picture and the language fields (size L, two phases;
+re-pin, because the database structure changes in the setup sql and in `db_check::db_upgrade_0_0_4`).
+- phase 1, one agent: "word db table" and "triple db table", the field `condition_formula_id` of both tables with the
+  rename, the sql fixtures and the upgrade; stop for a run with re-pin
+- phase 2, four agents in parallel: agent triple view ("triple add and edit view" and "triple" of "language"), agent
+  word view ("word add and edit view" and "word" of "language"), agent picture ("log in") and agent default view (the
+  language line of the word default view)
 
 ## triple add and edit view
 
@@ -1759,7 +2102,177 @@ sees the difference and can empty the given name to fall back to the generated o
 (triple_condition_id) and, for users whose profile passes can_set_code_id, the code_id field; show the non-changeable
 fields impact and inactive as display-only info in the edit view next to the existing usage component
 
-## later
+**next prompt**
 
-add the word splitter to convert_wikipedia_table.php
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** the error limit for independent import entries (size M; re-pin, because the new `config.yaml` key
+becomes a seed word and shifts the ids after it). One agent: "error limit", see `docs/llm/dependent-errors.md` and
+the entry of the same name in `docs/llm/pending_prio_2.md`.
+
+## error limit
+
+1. **Config key:** add the number of errors after which the tries of fully independent import entries stop to
+   `config.yaml` under `import`, with a default and a tooltip-comment that says each user can overwrite it.
+2. **Read it:** read the value via the config of the requesting user (`$msg->usr`), so that a user overwrite wins
+   over the default.
+3. **Stop at the limit:** in the import loops over independent entries, stop when the per-row errors reach the
+   limit and add a notice with `ok = true` that the rest was not checked (`docs/llm/dependent-errors.md`, rule 3).
+4. **Tests:** a positive and a negative test on both sides of the limit, and a test that a user overwrite of the
+   limit is used instead of the default.
+5. **Finish:** remove the entry "error limit for independent import entries" from `docs/llm/pending_prio_2.md`.
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## the delete rules of docs/llm/delete.md that the code does not follow yet
+
+1. **`del_links` only for system and admin users:** `sandbox::del_exe` calls `del_links()` only if the requesting
+   user is a system or admin user; for any other user an object with dependent rows (section 5 of
+   `docs/llm/delete.md`) is refused with a new message that names the dependent rows, so that the user removes
+   them first. Add the message to `messages.php` and the translations.
+2. **An excluded word excludes its results:** if `del()` excludes a word for the user (`exclude_exe`), all results
+   with the word in their group are excluded for this user too.
+3. **Tests:** a write test that a normal user cannot delete a word with own values (refused, word and values kept)
+   and that an admin user can (word and values deleted); and a write test that the results of a word excluded by
+   usr2 are hidden for usr2 and still shown for usr1.
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
+
+**Prompt:** the pinned ids of the production and user acceptance test environment (size L; about 180 files use a
+pinned id const, so split the replacement by class). One agent: "pinned ids per environment".
+
+## pinned ids per environment
+
+1. **Prod const:** for each id const listed in `src/test/php/create/test_pinned_ids.php::PINNED_IDS` add a const
+   with the id in the production and user acceptance test environment, e.g. `word_names::ONE_ID_PROD` next to
+   `word_names::ONE_ID`.
+2. **Pinned list:** add the prod const as third entry of each row, e.g. `[word_names::ONE, word_names::ONE_ID]`
+   becomes `[word_names::ONE, word_names::ONE_ID, word_names::ONE_ID_PROD]`.
+3. **Lookup function:** add a function e.g. `get_test_object_id(word::class, $env, word_names::ONE)` that gets the
+   class, the environment and the name or code id, finds the row in `PINNED_IDS` and returns the `*_ID_PROD` for
+   production (`ENV_PROD`) and user acceptance test (`ENV_UA`) and the `*_ID` in all other cases; an unknown class or
+   name is reported with an error message that names both.
+4. **No direct use:** replace each direct use of a pinned id const by a call of the lookup function, so that the id
+   const is only used in `PINNED_IDS`.
+5. **Re-pin:** the re-pin of `test_pinned_ids` rewrites only the `*_ID` consts, never a `*_ID_PROD` const.
+6. **Tests:** a unit test that the lookup returns the prod id for `ENV_PROD` and `ENV_UA`, the test id for `ENV_DEV`
+   and an error for an unknown name.
+
+Open before the start, ask the developer: where the `*_ID_PROD` values come from, and how the consts of
+`src/main/php/shared/const/` in `PINNED_IDS` (e.g. `words::POD_ID`, `views::START_ID`) that the production code
+uses are handled, because a test function should not be called from `src/main/`.
+
+if done remove this prompt from pending.md
+
+## coding rules that a php check can test
+
+The rules of `docs/llm/coding.md` that `coding_rule_tests` (run by `test/test_coding_rules.php`) does not check yet,
+easiest first. Each check is a function of `coding_rule_tests` like `php_path_const_tests`; a rule with accepted
+exceptions writes them to a generated `docs/code_*.md` that must shrink, like `docs/code_user_message_exceptions.md`.
+The hits are a rough grep count of `src/main/php` on 2026-11-10, not the result of the check.
+
+### a regex per line
+
+| # | rule | check | hits |
+|---|---|---|---|
+| 1 | pre-commit: the auto update switches are off | `AUTO_UPDATE_TEST_FILES` and `AUTO_RE_PIN_OBJECT_ID` are `false` in `src/test/php/const/files.php` | 1 |
+| 2 | a condition uses `and` / `or` | `&&` or `\|\|` outside a string and a comment | 36 |
+| 3 | a `Throwable` never travels | no `@throws` in a docblock | 4 |
+| 4 | a spread const names its class | no `...self::` | 6 |
+| 5 | icons come from `web/const/icons.php` | no `fas fa-` in `web/` outside `icons.php` | 6 |
+| 6 | user-facing messages use a `msg_id` | no `->add_message(` with a string, only `->add(msg_id::` | 6 |
+| 7 | `web/` emits no JavaScript | no `<script` and no `on[a-z]+=` in `web/` except the calculator page and its editors | 7 |
+| 8 | test users from the test env | no `global $usr` in `src/test/php` | 1 |
+| 9 | sql keywords use the `sql::*` consts | no `'SELECT `, `'FROM `, `'WHERE `, `'GROUP BY`, `'ORDER BY` literal outside `cfg/db/sql.php` | 18 |
+| 10 | a part of a view is a component | no `element` in the user texts of `messages.php` and the translation files, except a formula element | 4 |
+
+### the php tokenizer
+
+These reuse the token helpers of `coding_rule_tests` (`brace_end`, `next_code_idx`, `msg_params_of`).
+
+| # | rule | check | hits |
+|---|---|---|---|
+| 11 | a function body fits on one screen page | body longer than 50 lines, listed in a generated `docs/code_long_functions.md` | — |
+| 12 | every parameter has a `@param` line | parameter of the signature without a `@param` with the same name in the docblock | — |
+| 13 | no superglobals in methods | `$_GET`, `$_POST`, `$_SESSION`, `$_REQUEST` only in the entry points and the listed bootstrap classes (`server_guard`, `application`, `frontend`) | 32 |
+| 14 | no `break` / `continue` in loops | `break` or `continue` whose next enclosing block is a `for`, `foreach` or `while`, not a `switch` | — |
+| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/dev-log/2026-11-09_save_fields_multi.md`) | 13 to review |
+| 16 | a function with a message reports to the user | a bare `log_err(` in a function with a `user_message $msg` parameter, listed in a generated `docs/code_log_err_exceptions.md` that must shrink | — |
+| 17 | every class declares its suggested var name | the opening docblock of a class file names `$abbr` | — |
+| 18 | one `return` per function | a `return` that is neither the last statement nor in a guard clause at the top of the function | — |
+
+### the code and the data together
+
+| # | rule | check | hits |
+|---|---|---|---|
+| 19 | every logged field has a change field | each field of `db_fields_all()` of a class written with `sql_type::LOG` has a row in `db_code_links/change_fields.csv` with the table id of `change_tables.csv` | — |
+| 20 | every resource file is a `files.php` const | no string literal ending with `.csv`, `.json`, `.yaml` or `.sql` outside the three `files.php` | — |
+| 21 | a new url var has its human format | each field const of `url_var` has a `*_HUMAN` twin and a `HUMAN_TO_STD` row, each value const a `HUMAN_TO_STD_<FIELD>_VAL` entry | — |
+| 22 | every prepared statement has a fixture | each sql name of the `assert_sql_*` calls has a file in `src/test/resources/db/<class>/` and each fixture file is used by a test | — |
+
+## error message reporting
+
+### use $msg_txt for text and $msg for the message object
+
+rename all text message vars like this (in src/test/php/utils/test_base.php):
+
+$msg = 'File ' . $file_name . ' with the expected SQL statement is missing.';
+log_err($msg);
+
+from $msg to $msg_txt to avoid confusion with the message object vars like this (in src/main/php/cfg/component/component_link.php):
+
+$msg_txt = 'unexpected component link json format';
+log_err_msg($msg_txt, $msg);
+
+so that the example look like
+
+$msg_txt = 'File ' . $file_name . ' with the expected SQL statement is missing.';
+log_err($msg_txt);
+
+### message reporting check script
+
+write a php check that all text messages are unique; that every msg_id has a text in each main language is checked
+by `coding_rule_tests::translation_file_tests`
+
+## this document
+
+**How to use this file:** each block from a `**Prompt:**` line to the next `**next prompt**` marker is one multi agent
+prompt together with the sections it names, which follow the block. Every prompt follows the same rules:
+- see `/docs/llm/coding.md`; the lead reads the sections of the prompt, checks first which part is already done and
+  removes it from this file, asks the developer the decisions that the sections name, starts the agents of a phase in
+  parallel and waits for all of them before the next phase
+- a phase that says "stop for a run" ends with the lead asking the developer for the named test run; the lead continues
+  with the next phase only after the developer has reported the result
+- each agent gets the prompt, the sections of its task and the result of the earlier phases as context, changes only
+  the files of its task (a change that another agent of the same phase owns goes as a note to the lead), uses
+  Edit/Write only, never commits, never runs a `/test/*` script and reports the changed files and the open points
+- in the end the lead reviews the whole change as one (one style, no doubled code, lint clean), keeps every open point
+  here or moves it to `docs/llm/pending_prio_2.md`, removes the done sections and reports the id shift, the tests to
+  run and a short commit message
+- the size is S (one agent, a few files), M (two or three agents) or L (four or more agents or several phases)
+- the marker after `**next prompt**` is the test run of the developer before the next prompt:
+    - `**full test run: /test/test.php**` if no seed data changes
+    - `**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**` if a json of the
+      seed data or the database structure changes, so that the ids shift; the first `/test/test.php` with
+      `files::AUTO_RE_PIN_OBJECT_ID` and `files::AUTO_UPDATE_TEST_FILES` true, the last with both false
+
+**Prompt:** Swiss NPP and the share buttons (size L; re-pin, because the NPP data gets the CO2-eq costs). One phase,
+three agents in parallel:
+- agent editor: the share button of the calculator editor in `script/calculator_editor.js`
+- agent npp: "Swiss NPP": the CO2-eq reduction costs in the NPP use case json
+- agent share: the "Share assumptions and vote" button of the calculator page
+
+## the selection of an import file
+
+The `selection` of an import json names the phrases that the file is about, but `import.php` only writes the warning
+"import of selection not yet implemented". The target is that the import result links to the page of the selected phrase
+(size S; no seed data changes).
 

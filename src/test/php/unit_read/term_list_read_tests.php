@@ -70,7 +70,8 @@ class term_list_read_tests
         $t->assert_contains($test_name, $lst->names(), word_names::MATH);
         $test_name = 'loading phrase names with pattern return the expected verb';
         $lst = new term_list($t->usr1);
-        $pattern = substr(verbs::NOT_SET, 0, -1);
+        // the name and not the code id, because the underscore of "not_set" is no wildcard of the search
+        $pattern = substr(verbs::NOT_SET_NAME, 0, -1);
         $lst->load_names($pattern, $msg);
         $t->assert_contains($test_name, $lst->names(), verbs::NOT_SET_NAME);
         $test_name = 'loading phrase names with pattern return the expected triple';

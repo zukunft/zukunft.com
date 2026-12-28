@@ -41,7 +41,7 @@ PREPARE formula_link_insert_log_015510000_call FROM
 SELECT formula_link_insert_log_015510000
        (1,
         2,
-        100,
+        101,
         3,
         1,
         92,

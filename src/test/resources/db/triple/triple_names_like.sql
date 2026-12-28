@@ -6,4 +6,8 @@ PREPARE triple_names_like (bigint, text, bigint, bigint) AS
           FROM triples s
      LEFT JOIN user_triples u ON s.triple_id = u.triple_id
                              AND u.user_id = $1
-         WHERE s.triple_name ilike $2 ORDER BY s.triple_name LIMIT $3 OFFSET $4;
+                             AND u.language_id = 1
+         WHERE s.triple_name ilike $2
+      ORDER BY s.triple_name
+         LIMIT $3
+        OFFSET $4;

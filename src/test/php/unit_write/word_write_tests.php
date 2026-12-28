@@ -38,9 +38,27 @@ use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
+include_once paths::DB . 'sql_type.php';
+include_once paths::DB . 'sql_type_list.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_LOG . 'change.php';
+include_once paths::MODEL_FORMULA . 'formula_link.php';
+include_once paths::MODEL_FORMULA . 'formula_list.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
+include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_USER . 'user_db.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::MODEL_VALUE . 'value_text.php';
+include_once paths::MODEL_VERB . 'verb.php';
+include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -48,11 +66,29 @@ include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'api.php';
 include_once paths::SHARED . 'url_var.php';
+include_once test_paths::CONST . 'formula_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -66,10 +102,12 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
@@ -95,8 +133,24 @@ class word_write_tests
         // start the test section (ts)
         $ts = 'db write word ';
         $t->header($ts);
+
+        // the price word is named only by the expression of the ratio formula of create_test_formulas
+        $test_name = 'the price word of create_test_formulas is loaded';
+        $wrd_price = $t_db->load_word($msg, word_names::TEST_PRICE);
+        $t->assert_greater_zero($test_name, $wrd_price->id());
+        // the element rows that used_by_data reads are written only by element_refresh, like the import does
+        $test_name = 'the elements of the ratio formula are written';
+        $frm_ratio = $t_db->load_formula(formula_names::SYSTEM_TEST_RATIO);
+        $elm_msg = new user_message($t->usr1);
+        $is_refreshed = $frm_ratio->element_refresh($elm_msg);
+        // assert and not assert_true, because only assert measures the time also if the result is fine
+        $t->assert($test_name, $is_refreshed, true, $t::TIMEOUT_LIMIT_DB_MULTI, $elm_msg->text());
+        $test_name = 'a word that only a formula expression names is used by data';
+        $is_used = $wrd_price->used_by_data($msg);
+        $t->assert($test_name, $is_used, true, $t::TIMEOUT_LIMIT_DB_MULTI);
+
         // TODO Prio 1 add this cleanup before the test to all write tests
-        $t_wrd->cleanup($ts);
+        $t_wrd->cleanup_without_created($ts);
 
         $t->subheader($ts . 'prepared');
         $test_name = 'add word ' . word_names::TEST_ADD_VIA_FUNC . ' via sql function';
@@ -273,8 +327,12 @@ class word_write_tests
 
         // create the test words and relations many mixed relations
         // e.g. a financial report
-        $t_db->test_word($msg, word_names::TEST_FIN_REPORT);
+        $wrd_report = $t_db->test_word($msg, word_names::TEST_FIN_REPORT);
         $t_db->test_triple($msg, word_names::TEST_CASH_FLOW, verbs::IS, word_names::TEST_FIN_REPORT);
+        // the financial report word is used only by the cash flow triple just created
+        $test_name = 'a word that only a triple uses is used by data';
+        $is_used = $wrd_report->used_by_data($msg);
+        $t->assert($test_name, $is_used, true, $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // create the test words and relations for multi level contains
         // e.g. assets contain current assets which contains cash
@@ -365,6 +423,36 @@ class word_write_tests
         $result = $msg->text();
         $target = 'A word with the name "'.word_names::TEST_ADD.'" already exists. Please use another word name.';
         $t->assert($test_name, $result, $target, $t::TIMEOUT_LIMIT_DB);
+        $msg->reset();
+
+        // before the owner tests, which set the owner of the standard row back to the first user
+        $this->assert_translations($t, $ts);
+
+        // before the protection tests, because the admin protection would also protect the owner of the standard row
+        $t->subheader($ts . 'owner');
+        $test_name = 'the owner of "' . word_names::TEST_ADD . '" is loaded';
+        $wrd_own = $t_db->load_word($msg, word_names::TEST_ADD);
+        $own_before = $wrd_own->owner_id();
+        $own_loaded = $wrd_own->load_owner($msg);
+        $t->assert_true($test_name, $own_loaded);
+        $msg->reset();
+        $test_name = '... and a word without owner takes the ownership for its user';
+        $wrd_own = $t_db->load_word($msg, word_names::TEST_ADD);
+        $wrd_own->set_owner_id(null);
+        $wrd_own->load_owner($msg);
+        $own_id = $wrd_own->owner_id();
+        $t->assert($test_name, $own_id, $t->usr1->id());
+        $msg->reset();
+        // the owner of the standard row is set back, if a previous run has left it to another user
+        if ($own_before != null and $own_before != $t->usr1->id()) {
+            $wrd_own->set_owner($own_before, $msg);
+        }
+        // negative: a word that is not in the database has no owner
+        $test_name = '... but a word without id loads no owner';
+        $wrd_no_id = new word($t->usr1);
+        $own_loaded = $wrd_no_id->load_owner($msg);
+        $t->assert_false($test_name, $own_loaded);
+        $msg->reset();
 
         $t->subheader($ts . 'protection');
         $test_name = 'the owner can raise the protection of "' . word_names::TEST_ADD . '" to admin';
@@ -398,44 +486,39 @@ class word_write_tests
         $t->assert($test_name, $wrd_db->protection_id(), $sys->typ_lst->ptc_typ->id(protection_types::ADMIN), $t::TIMEOUT_LIMIT_DB);
         $test_name = '... and the denied reduction is reported to the user';
         $t->assert_text_contains($test_name, $msg->all_message_text(), word_names::TEST_ADD);
+        // negative: the refused change writes nothing, so the user does not use the word afterwards
+        $test_name = '... and leaves no user row';
+        $wrd_normal = $t_db->load_word($msg, word_names::TEST_ADD, $t->usr_normal);
+        $t->assert_false($test_name, $wrd_normal->has_usr_cfg());
 
-        // check that the word name cannot be used for a verb, triple or formula any more
-        // TODO Prio 0 review
-        /*
+        // the word name cannot be used for a verb, triple or formula any more; the message depends on the class,
+        // so each save is checked to be refused with the word name, and a wrongly saved object is removed again
+        // before the assert, so that it does not stay in the database
+        $test_name = 'a verb cannot have the name of a word';
+        $clash_msg = new user_message($t->usr1);
         $vrb = new verb();
         $vrb->set_user($t->usr1);
         $vrb->set_name(word_names::TEST_ADD);
-        $usr_msg = new user_message($t->usr1);
-        $vrb->save($usr_msg);
-        $result = $usr_msg->text();
-        $target = 'A word with the name "System Test Word" already exists. '
-            . 'Please use another ' . $lib->class_to_name(verb::class) . ' name.';
-        $t->assert('verb cannot have an already used word name', $result, $target);
-
-        // ... triple
-        $t_trp = new test_triples($t);
-        $trp = $t_trp->triple();
-        $trp->id = 0;
+        $vrb->save($clash_msg);
+        $this->del_if_saved($vrb, $t);
+        $t->assert_msg_false($test_name, $clash_msg, word_names::TEST_ADD);
+        // the triple links the test word to a seed word, so that no seed triple is renamed
+        $test_name = '... nor a triple';
+        $trp = new triple($t->usr1);
+        $trp->set_from($t_db->load_word($clash_msg, word_names::TEST_ADD)->phrase());
+        $trp->set_verb($sys->verb(verbs::IS));
+        $trp->set_to($t_db->load_word($clash_msg, words::MATH)->phrase());
         $trp->set_name(word_names::TEST_ADD);
-        $usr_msg = new user_message($t->usr1);
-        $trp->save($usr_msg);
-        $result = $usr_msg->text();
-        $target = 'A word with the name "System Test Word" already exists. '
-            . 'Please use another ' . $lib->class_to_name(triple::class) . ' name.';
-        $t->assert('triple cannot by renamed to an already used word name', $result, $target);
-
-        // ... or formula any more
-        $t_frm = new test_formulas($t);
-        $frm = $t_frm->formula();
-        $frm->id = 0;
+        $trp->save($clash_msg);
+        $this->del_if_saved($trp, $t);
+        $t->assert_msg_false($test_name, $clash_msg, word_names::TEST_ADD);
+        $test_name = '... nor a formula';
+        $frm = new formula($t->usr1);
         $frm->set_name(word_names::TEST_ADD);
-        $usr_msg = new user_message($t->usr1);
-        $frm->save($usr_msg);
-        $result = $usr_msg->text();
-        $target = 'A word with the name "System Test Word" already exists. '
-            . 'Please use another ' . $lib->class_to_name(formula::class) . ' name.';
-        $t->assert('formula cannot by renamed to an already used word name', $result, $target);
-        */
+        $frm->usr_text = formula_names::INCREASE_EXP;
+        $frm->save($clash_msg);
+        $this->del_if_saved($frm, $t);
+        $t->assert_msg_false($test_name, $clash_msg, word_names::TEST_ADD);
 
 
         $t->subheader($ts . 'user log');
@@ -622,13 +705,19 @@ class word_write_tests
         $target = $wrd_usr1->name_dsp();
         $result = $wrd_usr1_reloaded->name_dsp();
         $t->assert('but the word "' . word_names::TEST_RENAMED . '" is still the same for user 1', $result, $target);
+        $test_name = '... and user 2 is told that the used word has only been hidden for user 2';
+        $del_txt = $msg_usr2->text();
+        $t->assert($test_name, $del_txt, $this->excluded_notice($t, word_names::TEST_RENAMED));
 
         $test_name = 'delete the word also for user 1';
         $del_id = $wrd_usr1_reloaded->id();
-        $wrd_usr1_reloaded->del($msg);
+        $del_msg = new user_message($t->usr1);
+        // the owner and the other user who still uses the word decide if the word is deleted or only excluded
+        $del_users = 'owner ' . $wrd_usr1_reloaded->owner_id() . ', changer ' . $wrd_usr1_reloaded->changer($del_msg) . ': ';
+        $wrd_usr1_reloaded->del($del_msg);
         $wrd_usr1_deleted = new word($t->usr1);
         $wrd_usr1_deleted->load_by_name(word_names::TEST_RENAMED, $msg);
-        $t->assert($test_name, $wrd_usr1_deleted->id(), 0);
+        $t->assert($test_name, $wrd_usr1_deleted->id(), 0, $t::TIMEOUT_LIMIT_DB, $del_users . $del_msg->all_message_text());
 
         // the frontend load of the deleted word reports a clean not-found message to the user
         // instead of mapping the backend error json (e.g. for a stale link to a deleted object)
@@ -672,22 +761,403 @@ class word_write_tests
 
         // controlled deletion of the share test word before the fallback cleanup: it is created by the
         // normal user (see create_test_words), so load it as that owner and request the deletion as that
-        // owner, then assert the row is really gone instead of leaving it for the fallback cleanup below
+        // owner, then assert the row is really gone instead of leaving it for the fallback cleanup below;
+        // the share price value of create_test_values and the formula links of create_test_formula_links
+        // are removed first, because del() only excludes a used word
+        $test_name = 'a word that only formulas are linked to is used by data';
+        // a message of its own, so that the asserts show the reason of this delete and not an earlier message
+        $del_msg = new user_message($t->usr1);
+        $val_share = $t_db->load_value([word_names::TEST_SHARE, word_names::TEST_CHF]);
+        $val_share->del($del_msg);
+        // the value is created by usr1 (see test_db_load::add_value), so the delete removes the row and does not exclude it
+        $val_test_name = 'the share price value is deleted';
+        $val_chk = $t_db->load_value([word_names::TEST_SHARE, word_names::TEST_CHF]);
+        $val_left = $val_chk->is_saved();
+        $val_reason = '';
+        if ($val_left) {
+            $val_reason = $del_msg->text() . ' owner id: ' . $val_chk->owner_id()
+                . ' changer id: ' . $val_chk->changer($del_msg) . ' excluded: ' . var_export($val_chk->is_excluded(), true);
+        }
+        $t->assert($val_test_name, $val_left, false, $t::TIMEOUT_LIMIT_DB_MULTI, $val_reason);
+        $wrd_share = $t_db->load_word($del_msg, word_names::TEST_SHARE);
+        $is_used = $wrd_share->used_by_data($del_msg);
+        $t->assert_true($test_name, $is_used);
+        // negative: without the formula links nothing uses the word any more
+        $test_name = '... but not any more without the formula links';
+        foreach ([formula_names::SYSTEM_TEST_RATIO, formula_names::SYSTEM_TEST_SECTOR] as $frm_name) {
+            $frm_lnk = new formula_link($t->usr1);
+            $frm_lnk->load_by_link($t_db->load_formula($frm_name), $wrd_share->phrase(), $del_msg);
+            $frm_lnk->del($del_msg);
+        }
+        // only the value, because a formula link logs to the link changes, which this cleanup does not cover
+        $t->cleanup_change_log_of_deleted([$val_share]);
+        $is_used = $wrd_share->used_by_data($del_msg);
+        $used_by = $is_used ? $this->used_by_text($wrd_share) : '';
+        $t->assert($test_name, $is_used, false, $t::TIMEOUT_LIMIT_DB_MULTI, $used_by);
         $test_name = 'delete word "' . word_names::TEST_SHARE . '"';
-        $wrd_share = $t_db->load_word($msg, word_names::TEST_SHARE);
-        $wrd_share->del($msg);
+        $wrd_share->del($del_msg);
         $wrd_share_deleted = new word($t->usr1);
-        $wrd_share_deleted->load_by_name(word_names::TEST_SHARE, $msg);
-        $t->assert($test_name, $wrd_share_deleted->id(), 0);
+        $wrd_share_deleted->load_by_name(word_names::TEST_SHARE, $del_msg);
+        $share_id = $wrd_share_deleted->id();
+        // an empty used by text means that not the data, but the owner or the changes of another user keep the word
+        $del_reason = $del_msg->text();
+        if ($share_id != 0) {
+            $del_reason .= ' used by: ' . $this->used_by_text($wrd_share_deleted)
+                . ' owner id: ' . $wrd_share_deleted->owner_id() . ' user id: ' . $t->usr1->id();
+        }
+        $t->assert($test_name, $share_id, 0, $t::TIMEOUT_LIMIT_DB_MULTI, $del_reason);
+        // negative: a word that nothing uses any more is deleted, so it is not reported as only hidden
+        $test_name = '... and the user is not told that the word has only been hidden';
+        $del_txt = $del_msg->text();
+        $t->assert_text_not_contains($test_name, $del_txt, $this->excluded_notice($t, word_names::TEST_SHARE));
+
+        $this->assert_delete_quoted_name($t, $ts);
+        $this->assert_delete_usage($t, $ts);
 
         // cleanup - fallback delete
-        $t_wrd->cleanup($ts);
+        $t_wrd->cleanup_without_created($ts);
         // cleanup - including related formulas
         $t_frm->cleanup($ts);
 
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(word::class));
 
+    }
+
+    /**
+     * the same parts as word::used_by_data, so that a failed check shows what still uses the word
+     *
+     * @param word $wrd the word that is expected to be no longer used
+     * @return string the objects that still use the word, empty if nothing uses it
+     */
+    /**
+     * the translation of a word: the owner writes the standard, another user an own row only if it differs,
+     * the load in a language reads the translation of the user before the standard and the default language
+     * stays unchanged (docs/llm/dev-log/2026-12-07_language_L2a.md)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_translations(test_cleanup $t, string $ts): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'translation');
+        $msg = new user_message($t->usr1);
+        // the language of a request is the field of the message that the api entry point sets
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $msg_de2 = new user_message($t->usr2);
+        $msg_de2->lan_id = languages::TRANSLATE_ID;
+        $name_de = word_names::TEST_ADD . ' ' . languages::TRANSLATE;
+        $name_de2 = $name_de . ' 2';
+
+        $test_name = 'the owner adds the standard translation';
+        $wrd = $t_db->load_word($msg, word_names::TEST_ADD);
+        $wrd_id = $wrd->id();
+        $this->save_translation($wrd, $name_de, $msg);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd_id, $msg_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de, $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        $test_name = '... the name in the default language is unchanged';
+        $wrd_en = new word($t->usr1);
+        $wrd_en->load_by_id($wrd_id, $msg);
+        $t->assert($test_name, $wrd_en->name(), word_names::TEST_ADD);
+        $test_name = '... and the translated name finds the word in its language';
+        $wrd_by_name = new word($t->usr1);
+        $found_id = $wrd_by_name->load_by_name_in_language($name_de, languages::TRANSLATE_ID, $msg);
+        $t->assert($test_name, $found_id, $wrd_id);
+        $test_name = '... but not in the default language';
+        $wrd_by_name = new word($t->usr1);
+        $found_id = $wrd_by_name->load_by_name($name_de, $msg);
+        $t->assert($test_name, $found_id, 0);
+
+        $test_name = 'another user adds an own translation';
+        $wrd2 = $t_db->load_word(new user_message($t->usr2), word_names::TEST_ADD);
+        $this->save_translation($wrd2, $name_de2, $msg_de2);
+        $wrd_de = new word($t->usr2);
+        $wrd_de->load_by_id($wrd_id, $msg_de2);
+        $t->assert($test_name, $wrd_de->name(), $name_de2, $t::TIMEOUT_LIMIT_DB, $msg_de2->text());
+        $test_name = '... which the owner does not see';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd_id, $msg_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+        $test_name = '... and is removed if it is the same as the standard';
+        $this->save_translation($wrd2, $name_de, $msg_de2);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr1->id()]);
+
+        $test_name = 'the owner changes the standard translation';
+        $this->save_translation($wrd, $name_de2, $msg);
+        $wrd_de = new word($t->usr2);
+        $wrd_de->load_by_id($wrd_id, $msg_de2);
+        $t->assert($test_name, $wrd_de->name(), $name_de2);
+        $test_name = '... and the row of the owner stays also if it is the same as the default language';
+        $this->save_translation($wrd, word_names::TEST_ADD, $msg);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr1->id()]);
+
+        // negative: a translated name that another word already has in the language is refused
+        $test_name = 'a translated name that another word has in the language is refused';
+        $this->save_translation($wrd, $name_de, $msg);
+        $wrd_other = $t_db->load_word($msg, word_names::TEST_2021);
+        $other_msg = new user_message($t->usr1);
+        $this->save_translation($wrd_other, $name_de, $other_msg);
+        $t->assert_text_contains($test_name, $other_msg->text(), $name_de);
+
+        $test_name = 'a new owner takes over the standard translation';
+        $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
+        $msg_adm = new user_message($t->usr_admin);
+        $wrd_adm->take_ownership($t->usr2, $msg_adm);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr2->id()], $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $test_name = '... and the change log names the admin who has requested the new owner';
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_USER_ID, $wrd_id, $msg);
+        $log_usr_id = $log_ui->usr?->id();
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // negative: the new owner has not requested the change, so it is the changed value and not the user of the entry
+        $test_name = '... and the new owner only as the changed value';
+        $new_owner_id = (string)$t->usr2->id();
+        $t->assert($test_name, $log_ui->new_value, $new_owner_id);
+        $test_name = '... also for the translation that is moved to the new owner';
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_WORD_NAME, $wrd_id, $msg);
+        $log_usr_id = $log_ui->usr?->id();
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // the first user is the owner again for the following tests
+        $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
+        $wrd_adm->take_ownership($t->usr1, $msg_adm);
+
+        $test_name = 'the owner removes the standard translation';
+        $wrd = $t_db->load_word($msg, word_names::TEST_ADD);
+        $this->save_translation($wrd, '', $msg);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, []);
+        $msg->reset();
+
+        $this->assert_translation_delete($t, $ts);
+    }
+
+    /**
+     * the delete of a word removes its translations of every user and language, which would else keep the
+     * foreign key to the deleted standard row, and logs each removal with its language
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_translation_delete(test_cleanup $t, string $ts): void
+    {
+        global $sys;
+
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'delete with translations');
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+        $name_de = word_names::TEST_ADD_GROUP_PRIME . ' ' . languages::TRANSLATE;
+        $wrd = $t_db->test_word($msg, word_names::TEST_ADD_GROUP_PRIME);
+        $wrd_id = $wrd->id();
+        $this->save_translation($wrd, $name_de, $msg);
+        $wrd2 = $t_db->load_word($msg2, word_names::TEST_ADD_GROUP_PRIME);
+        $this->save_translation($wrd2, $name_de . ' 2', $msg2);
+        $test_name = 'the word has the translation of the owner and of another user';
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr1->id(), $t->usr2->id()]);
+
+        $test_name = 'a word with translations of two users is deleted';
+        $wrd->del($msg);
+        $wrd_del = new word($t->usr1);
+        $wrd_del->load_by_id($wrd_id, $msg);
+        $t->assert($test_name, $wrd_del->id(), 0, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... together with its translations';
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, []);
+        $test_name = '... and the change log names the language of a removed translation';
+        $usr_tbl_id = new sql_creator()->table_id(word::class, new sql_type_list([sql_type::USER]));
+        $fld_id = $sys->typ_lst->cng_fld->id($usr_tbl_id . word_fields::FLD_NAME);
+        $log = new change($t->usr1);
+        $log->load_by_field_row_and_language($fld_id, $wrd_id, languages::TRANSLATE_ID, $msg);
+        $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
+        $msg->reset();
+
+        // the change log of the deleted test word is found by its reserved name in the logged values
+        $t->cleanup_change_log(new word($t->usr1), [word_names::TEST_ADD_GROUP_PRIME]);
+    }
+
+    /**
+     * the name of a deleted word is a parameter of the prepared delete call, so a quote is logged unchanged and
+     * never ends the text of the sql (security finding 2)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_delete_quoted_name(test_cleanup $t, string $ts): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'delete of a name with a quote');
+        $msg = new user_message($t->usr1);
+
+        $test_name = 'the delete of a word with a quote logs the name with the quote';
+        $old_value = $this->deleted_name_logged($t, word_names::TEST_QUOTED, $msg);
+        $t->assert($test_name, $old_value, word_names::TEST_QUOTED, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        // negative: the doubled quote of the sample call never reaches the database
+        $test_name = '... and not with a doubled quote';
+        $t->assert_text_not_contains($test_name, $old_value ?? '', "O''Brien");
+        $test_name = '... and the word is deleted';
+        $t->assert($test_name, $t_db->load_word($msg, word_names::TEST_QUOTED)->id(), 0);
+        // the control: a name without a quote is logged the same way
+        $test_name = 'the delete of a word without a quote logs the name';
+        $old_value = $this->deleted_name_logged($t, word_names::TEST_UNQUOTED, $msg);
+        $t->assert($test_name, $old_value, word_names::TEST_UNQUOTED, $t::TIMEOUT_LIMIT_DB, $msg->text());
+
+        $t->cleanup_change_log(new word($t->usr1), [word_names::TEST_QUOTED, word_names::TEST_UNQUOTED]);
+    }
+
+    /**
+     * @param test_cleanup $t the test environment
+     * @param string $name the reserved test name of the word that is added and deleted
+     * @param user_message $msg with the user who adds and deletes the word and to collect the problems
+     * @return string|null the old value of the name in the change log row of the delete
+     */
+    private function deleted_name_logged(test_cleanup $t, string $name, user_message $msg): ?string
+    {
+        $t_db = new test_db_load($t);
+        $wrd = $t_db->test_word($msg, $name);
+        $wrd_id = $wrd->id();
+        $wrd->del($msg);
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_WORD_NAME, $wrd_id, $msg);
+        return $log_ui->old_value;
+    }
+
+    /**
+     * the usage check of a word delete counts also a triple that the deleting user has excluded and a text value,
+     * so a used word is only excluded and not deleted for everybody (security finding 16)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_delete_usage(test_cleanup $t, string $ts): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'usage check of a delete');
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+
+        $trp = $t_db->test_triple($msg, word_names::TEST_USED_BY_EXCLUDED, verbs::IS, word_names::TEST_PARENT);
+        $trp2 = $t_db->load_triple($msg2, word_names::TEST_USED_BY_EXCLUDED, verbs::IS, word_names::TEST_PARENT);
+        $trp2->del($msg2);
+        $wrd2 = $t_db->load_word($msg2, word_names::TEST_USED_BY_EXCLUDED);
+        $test_name = 'a triple that the deleting user has excluded is hidden for the user';
+        $trp_lst = new triple_list($t->usr2);
+        $trp_lst->load_by_phr($wrd2->phrase(), $msg2);
+        $t->assert_true($test_name, $trp_lst->is_empty());
+        $test_name = '... but still uses the word';
+        $t->assert_true($test_name, $wrd2->used_by_data($msg2));
+        // negative: without the triple nothing uses the word
+        $test_name = 'without the triple the word is not used';
+        $trp->del($msg);
+        $wrd = $t_db->load_word($msg, word_names::TEST_USED_BY_EXCLUDED);
+        $t->assert_false($test_name, $wrd->used_by_data($msg));
+        $wrd->del($msg);
+
+        $wrd_txt = $t_db->test_word($msg, word_names::TEST_USED_BY_TEXT);
+        $grp = $t_db->load_phrase_list([word_names::TEST_USED_BY_TEXT])->get_grp_id($msg);
+        $val_txt = new value_text($t->usr1, values::TEXT, $grp);
+        $val_txt->save($msg);
+        $test_name = 'a word used only by a text value is used by data';
+        $t->assert_true($test_name, $wrd_txt->used_by_data($msg));
+        // negative: without the text value nothing uses the word
+        $test_name = '... but not any more without the text value';
+        $val_txt->del($msg);
+        $t->assert_false($test_name, $wrd_txt->used_by_data($msg));
+        $wrd_txt->del($msg);
+        $test_name = '... and the words are deleted';
+        $wrd_ids = [
+            $t_db->load_word($msg, word_names::TEST_USED_BY_EXCLUDED)->id(),
+            $t_db->load_word($msg, word_names::TEST_USED_BY_TEXT)->id()
+        ];
+        $t->assert($test_name, $wrd_ids, [0, 0], $t::TIMEOUT_LIMIT_DB, $msg->text());
+
+        $t->cleanup_change_log_of_deleted([$trp, $val_txt, $wrd, $wrd_txt]);
+    }
+
+    /**
+     * @param word $wrd the word with the user who writes the translation
+     * @param string $name the name in the language; empty to remove the translation of the user
+     * @param user_message $msg to collect the problems of the save
+     */
+    private function save_translation(word $wrd, string $name, user_message $msg): void
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        $wrd->trl_lst = new translation_list();
+        $wrd->trl_lst->add($trl);
+        $wrd->save_translations($msg);
+    }
+
+    /**
+     * @param word $wrd the word as loaded from the database
+     * @param user_message $msg to collect the problems of the load
+     * @return array the ids of the users that have a translation of the word, sorted
+     */
+    private function translation_users(word $wrd, user_message $msg): array
+    {
+        global $db_con;
+        $qp = $wrd->load_sql_translations($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'translation test');
+        // a failed read is reported on $msg and gives no user
+        if (!is_array($db_rows)) {
+            $db_rows = [];
+        }
+        $usr_ids = array_column($db_rows, user_db::FLD_ID);
+        sort($usr_ids);
+        return $usr_ids;
+    }
+
+    private function used_by_text(word $wrd): string
+    {
+        $msg = new user_message($wrd->get_user());
+        $phr = $wrd->phrase();
+        $val_lst = new value_list($wrd->get_user());
+        $val_lst->load_by_phr($phr, $msg, 1);
+        $res_lst = new result_list($wrd->get_user());
+        $res_lst->load_by_phrase($phr, $msg);
+        $frm_lst = new formula_list($wrd->get_user());
+        $frm_lst->load_by_phr($phr, $msg);
+        $frm_ref_lst = new formula_list($wrd->get_user());
+        $frm_ref_lst->load_by_word_ref($wrd, $msg);
+        $trp_lst = new triple_list($wrd->get_user());
+        $trp_lst->load_by_phr($phr, $msg);
+        $parts = [
+            'values' => $val_lst,
+            'results' => $res_lst,
+            'linked formulas' => $frm_lst,
+            'formula expressions' => $frm_ref_lst,
+            'triples' => $trp_lst
+        ];
+        $result = '';
+        foreach ($parts as $part => $lst) {
+            if (!$lst->is_empty()) {
+                $result .= $part . ': ' . $lst->dsp_id() . '; ';
+            }
+        }
+        return $result . $msg->text();
+    }
+
+    /**
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $name the name of the word that del() has only excluded
+     * @return string the notice of del() that the used word has only been hidden for the user
+     */
+    private function excluded_notice(test_cleanup $t, string $name): string
+    {
+        $exp_msg = new user_message($t->usr1);
+        $exp_msg->add(msg_id::DELETE_EXCLUDED_IN_USE, [
+            msg_id::VAR_CLASS_NAME => library::class_to_name_translated(word::class),
+            msg_id::VAR_NAME => $name
+        ], true);
+        return $exp_msg->text();
     }
 
     /**
@@ -736,6 +1206,18 @@ class word_write_tests
                 $t_db->test_triple($msg, $word_name, verbs::FOLLOW, $prev_word_name);
             }
             $prev_word_name = $word_name;
+        }
+    }
+
+    /**
+     * remove an object that a test expects to be refused, so that a wrongly saved row does not stay in the database
+     * @param verb|triple|formula $obj the object whose save is expected to be refused
+     * @param test_cleanup $t the test environment with the test user
+     */
+    private function del_if_saved(verb|triple|formula $obj, test_cleanup $t): void
+    {
+        if ($obj->id() > 0) {
+            $obj->del(new user_message($t->usr1)); // not reported: the assert of the refused save reports the wrongly saved object
         }
     }
 

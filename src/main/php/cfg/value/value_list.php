@@ -65,8 +65,11 @@ include_once paths::MODEL_HELPER . 'value_type_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_REF . 'source.php';
+include_once paths::MODEL_REF . 'source_list.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
+include_once paths::MODEL_SYSTEM . 'job.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -75,6 +78,7 @@ include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'value_types.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
+include_once paths::SHARED_TYPES . 'job_types.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::SHARED_TYPES . 'share_types.php';
 //include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -107,8 +111,11 @@ use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_translation;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -116,6 +123,8 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types as protect_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types as share_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -132,6 +141,9 @@ use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 class value_list extends sandbox_value_list
 {
 
+    // the log text of a value without phrase, which has no group (see set_grp_ids)
+    const string MSG_NO_PHRASE = 'phrase list is empty for value ';
+
     /*
      * construct and map
      */
@@ -147,9 +159,15 @@ class value_list extends sandbox_value_list
      */
     protected function rows_mapper_multi(array $db_rows, string $ext, user_message $msg, bool $load_all = false): bool
     {
+        global $sys;
         $result = false;
         if ($db_rows != null) {
+            $total = count($db_rows);
+            $done = 0;
             foreach ($db_rows as $db_row) {
+                // like sandbox_list::rows_mapper_obj the status line names how far the mapping is
+                $sys->times->progress_rows($done, $total);
+                $done++;
                 $excluded = null;
                 if (array_key_exists(fields::FLD_EXCLUDED, $db_row)) {
                     $excluded = $db_row[fields::FLD_EXCLUDED];
@@ -167,19 +185,22 @@ class value_list extends sandbox_value_list
                         $obj_to_add = new value($this->get_user());
                         log_err('Value type of value db_row cannot be detected');
                     }
-                    $obj_to_add->row_mapper_sandbox_multi($db_row, $msg, $ext);
+                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                    $mapped = $obj_to_add->row_mapper_sandbox_multi($db_row, $row_msg, $ext);
                     // a value row that maps to no phrase group can never be changed or deleted
                     // by a user, so skip the corrupted row and report it to the admin for manual
                     // cleanup instead of e.g. blocking the deletion of a linked word
                     if ($obj_to_add->id() == 0 or $obj_to_add->id() == '') {
                         log_err('value db row without a phrase group skipped'
                             . ' (table type "' . $ext . '"): ' . implode(',', $db_row));
-                    } else {
+                    } elseif ($mapped) {
                         $this->add_obj($obj_to_add);
                         $result = true;
                     }
+                    $msg->merge($row_msg);
                 }
             }
+            $sys->times->end_rows();
         }
         return $result;
     }
@@ -192,19 +213,20 @@ class value_list extends sandbox_value_list
     /**
      * set the group id of every value of this list based on its phrase list
      * a value without a phrase is an internal inconsistency that the user cannot fix,
-     * so it is only logged and this function reports nothing to the user
-     * the given name and the description of the group are kept, because e.g. the import sets
+     * so the user is only told that the admin has been informed
+     * the given name, the description and the translations of the group are kept, because e.g. the import sets
      * them on the group of the value (see value_base::import_mapper) and the save writes them
+     * @param user_message $msg to report a value without phrase or a problem of the creation of a group
      * @return void
      */
-    function set_grp_ids(): void
+    function set_grp_ids(user_message $msg): void
     {
         foreach ($this->lst() as $val) {
             $phr_lst = $val->phrase_list();
             if ($phr_lst->is_empty()) {
-                log_err('phrase list is empty for value ' . $val->dsp_id());
+                log_err_msg(self::MSG_NO_PHRASE . $val->dsp_id(), $msg);
             } else {
-                $grp = $phr_lst->get_grp_id(false);
+                $grp = $phr_lst->get_grp_id($msg, false);
                 $this->keep_group_texts($val->grp(), $grp);
                 $val->set_grp($grp);
             }
@@ -224,6 +246,7 @@ class value_list extends sandbox_value_list
         if ($old_grp->has_description()) {
             $grp->set_description($old_grp->get_description());
         }
+        $grp->trl_lst = $old_grp->trl_lst;
     }
 
     function grp_ids(): group_list
@@ -277,23 +300,24 @@ class value_list extends sandbox_value_list
      * load a list of values that are related to at least one phrase of the given list
      *  e.g. for "Zurich (city)" and "Geneva (city)" all values related to the two cities are returned
      *
-     *  TODO Prio 2 use order by in query
-     *  TODO Prio 2 use limit and page in query
+     *  TODO Prio 2 use order by in query, because without an order a page can repeat a row
      *
      * @param phrase_list $phr_lst phrase list to which all related values should be loaded
      * @param bool $or if true all values are returned that are linked to any phrase of the list
      * @param int $limit the number of values that should be loaded at once
      * @param int $page the offset for the limit
+     * @param bool $paged true if the caller loads the next page while has_next_page is set (see load_by_phr_lst_multi)
      * @return bool true if at least one value found
      */
     function load_by_phr_lst(
         phrase_list  $phr_lst,
         user_message $msg, bool $or = false,
-        int          $limit = sql_db::ROW_LIMIT,
-        int          $page = 0
+        int          $limit = sql_db::ROW_MAX,
+        int          $page = 0,
+        bool         $paged = false
     ): bool
     {
-        return parent::load_by_phr_lst_multi($phr_lst, $msg, value::class, $or, $limit, $page);
+        return parent::load_by_phr_lst_multi($phr_lst, $msg, value::class, $or, $limit, $page, $paged);
     }
 
     /**
@@ -304,9 +328,19 @@ class value_list extends sandbox_value_list
      * TODO Prio 2 use limit and page in query
      *
      * @param phrase $phr phrase list to which all related values should be loaded
+     * @param user_message $msg to report a problem of the load
+     * @param int $limit the max number of values to read
+     * @param int $page the page to read
+     * @param bool $load_all to include also the values that the user has excluded e.g. for the usage check of a delete
      * @return bool true if at least one value has been loaded
      */
-    function load_by_phr(phrase $phr, user_message $msg, int $limit = sql_db::ROW_LIMIT, int $page = 0): bool
+    function load_by_phr(
+        phrase       $phr,
+        user_message $msg,
+        int          $limit = sql_db::ROW_LIMIT,
+        int          $page = 0,
+        bool         $load_all = false
+    ): bool
     {
         global $db_con;
         // a main or big value is selected by the alpha_num key of the phrase within its group id,
@@ -319,14 +353,13 @@ class value_list extends sandbox_value_list
         }
         $sc = $db_con->sql_creator();
         $qp = $this->load_sql_by_phr($sc, $phr, $limit, $page);
-        if ($this->load($qp, $msg)) {
-            // load additional the text config values
-            $sc->reset();
-            $qp = $this->load_sql_by_phr($sc, $phr, $limit, $page, value_types::TEXT);
-            return $this->load($qp, $msg);
-        } else {
-            return false;
-        }
+        $this->load($qp, $msg, $load_all);
+        // a phrase can be used only by a text value e.g. for the usage check of a delete,
+        // so like load_by_source the text values are loaded independent of the number query
+        $sc->reset();
+        $qp = $this->load_sql_by_phr($sc, $phr, $limit, $page, value_types::TEXT);
+        $this->load($qp, $msg, $load_all);
+        return !$this->is_empty();
     }
 
     /**
@@ -459,6 +492,7 @@ class value_list extends sandbox_value_list
             log_err('The query name cannot be created to load a ' . self::class, self::class . '->load');
         } else {
             $db_lst = $db_con_used->get($qp, $msg);
+            $this->rows_read = is_array($db_lst) ? count($db_lst) : 0;
             // get() returns false only when the sql query itself failed (an empty result is []),
             // so guard it like sandbox_list::load_sys: log the failed load and report 'nothing
             // loaded' instead of passing false into rows_mapper_multi(array), which would abort
@@ -478,7 +512,6 @@ class value_list extends sandbox_value_list
      * create an SQL statement to retrieve a list of values by a list of phrases from the database
      * return all values that match at least one phrase of the list
      * TODO Prio 2 add ORDER BY (relevance of value)
-     * TODO Prio 2 use LIMIT and PAGE
      *
      * @param sql_creator $sc with the target db_type set
      * @param phrase_list $phr_lst phrase list to which all related values should be loaded
@@ -1154,6 +1187,53 @@ class value_list extends sandbox_value_list
         $this->load_phrases($msg);
     }
 
+    /**
+     * set the source of each value that knows its source only by the id with one query for all
+     * sources, because a query per value makes the api message of a long list slow
+     *
+     * @param user_message $msg to collect any problem while loading the sources
+     * @return void
+     */
+    function load_sources(user_message $msg): void
+    {
+        $ids = [];
+        foreach ($this->lst() as $val) {
+            if ($val->get_source_id() > 0 and $val->get_source()->name() == '') {
+                $ids[$val->get_source_id()] = $val->get_source_id();
+            }
+        }
+        $src_lst = new source_list($this->get_user());
+        if ($ids != [] and $src_lst->load_by_ids(array_values($ids), $msg)) {
+            // a source the requesting user may not read keeps only its id (idor), like a value
+            $src_lst->filter_readable_by($this->get_user());
+            foreach ($this->lst() as $val) {
+                if ($src_lst->has_id($val->get_source_id())) {
+                    $val->set_source($src_lst->get($val->get_source_id()));
+                }
+            }
+        }
+    }
+
+    /**
+     * the api message of the list with the sources of all values loaded upfront with one query,
+     * so that the api message of a single value never loads its source on its own
+     *
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if the sources should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
+     * @param user|null $usr the user for whom the api message should be created which can differ from the session user
+     * @return array with the json fields to create an api message
+     */
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
+    {
+        if (is_array($typ_lst)) {
+            $typ_lst = new api_type_list($typ_lst);
+        }
+        if ($typ_lst->include_sources() and !$typ_lst->test_mode()) {
+            $this->load_sources($msg);
+        }
+        return parent::api_json_array($typ_lst, $msg, $usr);
+    }
+
 
     /*
      * modify
@@ -1228,7 +1308,7 @@ class value_list extends sandbox_value_list
             if ($key == json_fields::CONTEXT) {
                 $phr_lst = new phrase_list($this->get_user());
                 if ($phr_lst->import_lst($value, $msg)) {
-                    $val->set_grp($phr_lst->get_grp_id($do_save));
+                    $val->set_grp($phr_lst->get_grp_id($msg, $do_save));
                 }
             }
 
@@ -1265,7 +1345,12 @@ class value_list extends sandbox_value_list
                 $val->source = $src;
             }
 
-            if ($key == json_fields::VALUES) {
+            // the values depend on the context, the time and the source of the list, so an error there stops them
+            if ($key == json_fields::VALUES and !$msg->is_ok()) {
+                $msg->add(msg_id::IMPORT_STEP_SKIPPED, [
+                    msg_id::VAR_NAME => $lib->class_to_word(value::class)
+                ], true);
+            } elseif ($key == json_fields::VALUES) {
                 foreach ($value as $val_entry_key => $val_entry) {
                     if (is_array($val_entry)) {
                         foreach ($val_entry as $val_key => $val_number) {
@@ -1306,28 +1391,34 @@ class value_list extends sandbox_value_list
         $val_to_add = clone $val;
         $phr_lst_to_add = clone $phr_lst;
         $val_phr = new phrase($this->get_user());
+        // a message per value, because the values of a list are independent, like in save
+        $val_msg = $msg->clone_reset();
+        $val_phr_found = true;
         if ($db_con->is_open()) {
-            $val_phr->load_by_name($val_key, $msg);
-            $phr_lst_to_add->add($val_phr);
+            // a name that is not in the database would else save the number without this phrase
+            $val_phr_found = ($val_phr->load_by_name($val_key, $val_msg) != 0);
+            if ($val_phr_found) {
+                $phr_lst_to_add->add($val_phr);
+            }
         } else {
             $val_phr->set_name($val_key, word::class);
             $phr_lst_to_add->add_by_key($val_phr);
         }
         $val_to_add->set_number($val_number);
-        $grp = $phr_lst_to_add->get_grp_id($do_save);
-        if ($grp != null) {
-            $val_to_add->set_grp($phr_lst_to_add->get_grp_id($do_save));
+        $grp = $phr_lst_to_add->get_grp_id($msg, $do_save);
+        if ($val_phr_found and $grp != null) {
+            $val_to_add->set_grp($phr_lst_to_add->get_grp_id($msg, $do_save));
             if ($db_con->is_open()) {
-                $val_to_add->save($msg);
+                $val_to_add->save($val_msg);
                 $this->add_obj($val_to_add);
             } else {
                 // TODO Prio 2 maybe use add_by_phr_names
                 $this->add_direct($val_to_add);
             }
         } else {
-            // TODO Prio 0 review error
-            log_warning('');
+            $val_msg->add(msg_id::VALUE_PHRASE_NOT_FOUND, [msg_id::VAR_NAME => $val_key]);
         }
+        $msg->merge($val_msg);
         return $msg;
     }
 
@@ -1836,7 +1927,11 @@ class value_list extends sandbox_value_list
         } else {
             // if the group id is not yet set
             $imp->step_start(msg_id::PREPARE, value::class);
-            $this->set_grp_ids();
+            $this->set_grp_ids($msg);
+
+            // no query if no value has a translation
+            $trl_grp_lst = array_map(fn(value_base $val) => $val->grp(), $this->lst());
+            new sandbox_translation()->load_for_save($trl_grp_lst, $msg);
 
             // load the values already in the database
             $grp_lst = $this->grp_ids();
@@ -1859,13 +1954,21 @@ class value_list extends sandbox_value_list
                             msg_id::VAR_NAME_LIST => $this->undefined_phrase_names($val)
                         ]);
                     } else {
-                        $val->save($msg);
+                        // a message per value, so that an issue of one value does not prevent the next one from being saved
+                        $val_usr_msg = $msg->clone_reset();
+                        // one job for all values of the import below instead of one per value
+                        $val->recalc_on_save = false;
+                        $val->save($val_usr_msg);
+                        $msg->merge($val_usr_msg);
                     }
                 }
                 $i++;
                 $imp->display_progress($i, $est_per_sec, $val->dsp_id());
             }
             $imp->step_end($i);
+            if ($this->is_import_recalc_needed()) {
+                $this->save_recalc_job($msg);
+            }
 
             // update the existing values
 
@@ -1875,6 +1978,41 @@ class value_list extends sandbox_value_list
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * @return bool true if the import of this list needs a job that calculates the results of its values again; not
+     *              for a system or test user, whose setup or full load brings the results with its files and saves
+     *              thousands of values (sql_db::setup, test_full_load)
+     */
+    function is_import_recalc_needed(): bool
+    {
+        return (!$this->get_user()->is_system() and $this->recalc_ids() != []);
+    }
+
+    /**
+     * @return array the group ids of the values of the list that the import saves, which are those with a number and an id
+     */
+    function recalc_ids(): array
+    {
+        $saved = array_filter($this->lst(), fn(value_base $val) => $val->get_value() !== null and $val->id() != 0);
+        return array_values(array_map(fn(value_base $val) => $val->id(), $saved));
+    }
+
+    /**
+     * request one job of the job runner that calculates again the results that use the values of the import, as the
+     * importing user, instead of one job per value (value_base::recalc_on_save)
+     *
+     * @param user_message $msg to report why the job cannot be requested
+     * @return void
+     */
+    private function save_recalc_job(user_message $msg): void
+    {
+        $usr = $this->get_user();
+        $job = new job($usr);
+        $job->set_type(job_types::VALUE_UPDATE, $usr);
+        $job->row_ids = $this->recalc_ids();
+        $job->save($msg);
     }
 
 

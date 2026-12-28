@@ -46,7 +46,7 @@ SELECT formula_link_insert_log_015510000
 SELECT formula_link_insert_log_015510000
        (1::bigint,
         2::smallint,
-        100::bigint,
+        101::bigint,
         3::bigint,
         1::smallint,
         92::smallint,

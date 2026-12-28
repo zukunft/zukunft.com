@@ -42,7 +42,6 @@ include_once html_paths::CONST . 'icons.php';
 include_once html_paths::EXECUTE . 'ui_log.php';
 include_once html_paths::EXECUTE . 'system_form.php';
 include_once html_paths::EXECUTE . 'ui_preview.php';
-include_once html_paths::HELPER . 'mail_sender.php';
 include_once html_paths::HELPER . 'url_mapper.php';
 include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::LOG . 'change_log_list.php';
@@ -58,6 +57,7 @@ include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'change_log_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'mail_sender.php';
 include_once test_paths::CONST . 'formula_names.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
@@ -67,12 +67,12 @@ include_once test_paths::CREATE . 'test_sys_log.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
 
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
+use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_log;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_preview;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\web\frontend;
-use Zukunft\ZukunftCom\main\php\web\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\web\helper\url_mapper;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
@@ -92,6 +92,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\change_log_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
+use Zukunft\ZukunftCom\main\php\shared\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -336,6 +337,7 @@ class user_ui_tests
         $test_name = '... but no icon to the values of the other users';
         $t->assert_text_not_contains($test_name, $undo_page, icons::OTHERS);
         $t->html_page_test($undo_page, 'user', 'user_log_undo', $msg, $base_url, $lan);
+        $this->run_undo_language($t);
 
         $others_page = $log->all_user_overwrites(
             $usr_sys_ui, new change_log_list_ui(), $msg, true, msg_id::ALL_USER_OVERWRITES,
@@ -393,6 +395,28 @@ class user_ui_tests
         $test_name = '... but still the requested undo icon';
         $t->assert_text_contains($test_name, $grouped_page, icons::UNDO);
         $t->html_page_test($grouped_page, 'user', 'user_log_grouped', $msg, $base_url, $lan);
+
+        $t->subheader($ts . 'sandbox');
+
+        // the sandbox page shows the overwrites of the requesting user, one table per object type and each
+        // overwrite with its undo; the user of the page is the requesting user of the message
+        $sbx_page = new system_page();
+        $sbx_msg = new user_message($usr_sys_ui);
+        $usr_sys_ui->chg_log = $t_log->log_list_user_overwrites_ui();
+        $sbx_html = $sbx_page->sandbox($sbx_msg, new change_log_list_ui(), true, $url_arr);
+        $test_name = 'the sandbox page groups the overwrites of the requesting user by the object type';
+        $t->assert_text_contains($test_name, $sbx_html, $head_html->text_h4($newest_type));
+        $test_name = '... with the undo of each overwrite';
+        $t->assert_text_contains($test_name, $sbx_html, icons::UNDO);
+        $test_name = '... and the icon to the values of the other users';
+        $t->assert_text_contains($test_name, $sbx_html, icons::OTHERS);
+        $sbx_msg->reset();
+
+        // negative: without a requesting user the page says that nothing has been changed
+        $test_name = 'the sandbox page without a user shows the no-changes message';
+        $t->assert($test_name, $sbx_page->sandbox($msg, new change_log_list_ui(), true, $url_arr),
+            $mtr->txt(msg_id::ALL_USER_OVERWRITES_NONE));
+        $msg->reset();
 
         // a user can have far more overwrites than a page should show (over 15'000 for the system
         // user), so the list is cut to the configured number of rows before the rows are prepared
@@ -597,6 +621,13 @@ class user_ui_tests
         $t->assert_text_contains($test_name, $other_msg->text(), (string)users::SYSTEM_ADMIN_ID);
         $test_name = '... and does not stop the request';
         $t->assert_true($test_name, $other_msg->is_ok());
+        // e.g. after an expired session, so the links of the page must not show the notice again
+        $test_name = 'a url of another user loses the user, so the notice is shown only once';
+        $foreign_url = [url_var::MASK => views::WORD_ID, url_var::USER => users::SYSTEM_ADMIN_ID];
+        $t->assert($test_name, frontend::url_without_foreign_user($foreign_url, new user_message()), [url_var::MASK => views::WORD_ID]);
+        $test_name = '... but the url of the session user keeps it';
+        $own_url = [url_var::MASK => views::WORD_ID, url_var::USER => users::DEV_ID];
+        $t->assert($test_name, frontend::url_without_foreign_user($own_url, new user_message($dev_ui)), $own_url);
 
         // the user to show or change is not the logged-in user, so it has its own url var
         $test_name = 'the user edit form names the user to change by user_to_edit';
@@ -613,6 +644,41 @@ class user_ui_tests
         $edit_usr = new user_ui();
         $edit_usr->url_mapper([url_var::USER => users::DEV_ID, url_var::ID => users::SYSTEM_ADMIN_ID], $msg);
         $t->assert($test_name, $edit_usr->id(), users::SYSTEM_ADMIN_ID);
+        $msg->reset();
+        // a typed password and the session token are secrets, so the error about a posted form never repeats them
+        $test_name = 'the error of a user form without id names no typed password';
+        $dummy_pw = 'dummy unhashed password of a user form without id';
+        $dummy_token = 'dummy session token of a user form without id';
+        $secret_url = [
+            url_var::MASK => views::USER_ADMIN_EDIT_ID,
+            url_var::USER_PASSWORD => $dummy_pw,
+            url_var::SESSION_TOKEN => $dummy_token];
+        $edit_usr = new user_ui();
+        $edit_usr->url_mapper($secret_url, $msg);
+        $err_txt = $msg->get_last_message();
+        $t->assert_text_not_contains($test_name, $err_txt, $dummy_pw);
+        $test_name = '... and no session token';
+        $t->assert_text_not_contains($test_name, $err_txt, $dummy_token);
+        // negative: the secret field is still named, so the error shows what the form has posted
+        $test_name = '... but the masked secret';
+        $t->assert_text_contains($test_name, $err_txt, url_var::SECRET_MASK);
+        $msg->reset();
+        // the signup names the new user by name, because the user has no id before the signup
+        $test_name = 'the signup form maps the user without id';
+        $sgn_url = [url_var::MASK => views::SIGNUP_ID, url_var::USERNAME => users::TEST_USER_NAME];
+        $sgn_usr = new user_ui();
+        $sgn_usr->url_mapper($sgn_url, $msg);
+        $t->assert($test_name, $sgn_usr->name(), users::TEST_USER_NAME);
+        $test_name = '... and reports no missing id';
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        // negative: an existing user is named by its id, so its change without id is reported with the url
+        $test_name = 'the change of a user without id is reported';
+        $chg_url = [url_var::ACTION => url_var::CRUD_UPDATE, url_var::USERNAME => users::TEST_USER_NAME];
+        $chg_usr = new user_ui();
+        $chg_usr->url_mapper($chg_url, $msg);
+        $err_txt = $msg->get_last_message();
+        $t->assert_text_contains($test_name, $err_txt, users::TEST_USER_NAME);
         $msg->reset();
 
         // the signup and the reset mail open the activation page for the user of the mail
@@ -782,6 +848,76 @@ class user_ui_tests
         $sum_ui = $t_usr->log_sum_ui();
         $added = $sum_lst->add($sum_ui);
         $t->assert_true($test_name, $added);
+    }
+
+    /**
+     * the undo of the all user overwrites column changes the text of the language of the change, which
+     * can differ from the language of the page
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function run_undo_language(test_cleanup $t): void
+    {
+        global $ui_sys;
+
+        $t_log = new test_log($t);
+        // the url builders read the language of the page from the request cache
+        $lan_keep = $ui_sys->lan ?? null;
+        $par_en = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT;
+        $par_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+
+        $ui_sys->lan = languages::TRANSLATE;
+        $test_name = 'the undo of an English change on a German page opens the English confirm page';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui());
+        $t->assert_text_contains($test_name, $undo_html, $par_en);
+        $test_name = '... and not the German one';
+        $t->assert_text_not_contains($test_name, $undo_html, $par_de);
+        $test_name = 'the undo of a German change on a German page opens the German confirm page';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui(languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $undo_html, $par_de);
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $undo_html, $par_en);
+
+        $ui_sys->lan = null;
+        $test_name = 'the undo of a German change on an English page opens the German confirm page';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui(languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $undo_html, $par_de);
+        // the first German text has no old value, so its undo opens the form with an empty text
+        $test_name = '... with the empty old text';
+        $t->assert_text_contains($test_name, $undo_html,
+            url_var::DESCRIPTION . '=&amp;' . url_var::PRE . url_var::DESCRIPTION . '=');
+        // negative: a page in the default language links the undo of its own language without it
+        $test_name = 'the undo of an English change on an English page names no language';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui());
+        $t->assert_text_not_contains($test_name, $undo_html, ';' . url_var::LANGUAGE . url_var::EQ);
+        $test_name = '... but has the undo icon';
+        $t->assert_text_contains($test_name, $undo_html, icons::UNDO);
+
+        $ui_sys->lan = $lan_keep;
+    }
+
+    /**
+     * @param test_cleanup $t the test environment
+     * @param change_log_list_ui $chg_lst the changes of the system user
+     * @return string the link of the undo icon in the all user overwrites column, because the other links
+     *                of the column are always in the language of the page
+     */
+    private function undo_html(test_cleanup $t, change_log_list_ui $chg_lst): string
+    {
+        $log = new ui_log();
+        $msg = new user_message(); // only for the config of the column, which reports nothing here
+        $usr_ui = new user_ui($t->usr_system->api_json());
+        $usr_ui->chg_log = $chg_lst;
+        $result = $log->all_user_overwrites(
+            $usr_ui, new change_log_list_ui(), $msg, true, msg_id::ALL_USER_OVERWRITES,
+            [], [change_log_actions::UNDO]);
+        $icon_pos = strpos($result, icons::UNDO);
+        if ($icon_pos !== false) {
+            $icon_end = $icon_pos + strlen(icons::UNDO);
+            $link_start = (int)strrpos(substr($result, 0, $icon_pos), '<' . html_base::A . ' ');
+            $result = substr($result, $link_start, $icon_end - $link_start);
+        }
+        return $result;
     }
 
 }

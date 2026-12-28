@@ -87,6 +87,32 @@ class ref_list extends ListBase
         return $ref_lst;
     }
 
+    /**
+     * @param string $code_id the code id of the reference type e.g. ref_types::WIKIDATA
+     * @return ref|null the reference of the given type e.g. the wikidata item of a phrase, null if the list has none
+     */
+    function get_by_type_code_id(string $code_id): ?ref
+    {
+        global $ui_sys;
+        return $this->get_by_type_id($ui_sys->typ_lst_cache->ref_typ->id($code_id));
+    }
+
+    /**
+     * @param int $type_id the database id of the reference type e.g. of wikidata
+     * @return ref|null the reference of the given type, null if the list has none
+     */
+    function get_by_type_id(int $type_id): ?ref
+    {
+        $result = null;
+        // a phrase has at most one reference per type, like in the backend ref_list
+        foreach ($this->lst() as $ref) {
+            if ($ref->predicate_id() == $type_id) {
+                $result = $ref;
+            }
+        }
+        return $result;
+    }
+
 
     /*
      * display
@@ -131,7 +157,7 @@ class ref_list extends ListBase
         // a phrase without a db id cannot be linked, so there is nothing to add a reference to
         if ($phr->id() != 0) {
             $html = new html_base();
-            $url = $html->url_back(ref::VIEW_ADD_ID, 0, $url_arr, url_var::PHRASE . '=' . $phr->id());
+            $url = $html->url_back(ref::VIEW_ADD, 0, $url_arr, url_var::PHRASE . '=' . $phr->id());
             $result = $html->change_icon($url, icons::ADD, $mtr->txt(ref::MSG_ADD));
         }
         return $result;

@@ -37,14 +37,20 @@ namespace Zukunft\ZukunftCom\main\php\web\helper;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 // including off child objects deactivated to avoid loops in including
+//include_once html_paths::COMPONENT . 'component.php';
 //include_once html_paths::COMPONENT . 'component_list.php';
+//include_once html_paths::FORMULA . 'formula.php';
 //include_once html_paths::FORMULA . 'formula_list.php';
 //include_once html_paths::FORMULA . 'formula_link_list.php';
+include_once html_paths::HTML . 'rest_call.php';
 //include_once html_paths::LOG . 'change_log_list.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
+//include_once html_paths::REF . 'ref.php';
+//include_once html_paths::REF . 'source.php';
 //include_once html_paths::REF . 'source_list.php';
 //include_once html_paths::REF . 'ref_list.php';
 //include_once html_paths::RESULT . 'result_list.php';
+//include_once html_paths::SANDBOX . 'db_object.php';
 //include_once html_paths::SYSTEM . 'job_list.php';
 //include_once html_paths::SYSTEM . 'sys_log_list.php';
 //include_once html_paths::SYSTEM . 'system_time_list.php';
@@ -55,20 +61,29 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::VIEW . 'view.php';
 //include_once html_paths::VIEW . 'view_list.php';
 //include_once html_paths::USER . 'user.php';
+//include_once html_paths::WORD . 'triple.php';
+//include_once html_paths::WORD . 'word.php';
 //include_once html_paths::WORD . 'word_list.php';
 //include_once html_paths::WORD . 'triple_list.php';
 include_once html_paths::SHARED_CONST . 'chars.php';
+include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED . 'json_fields.php';
 
+use Zukunft\ZukunftCom\main\php\web\component\component;
 use Zukunft\ZukunftCom\main\php\web\component\component_list;
+use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\ref\ref;
 use Zukunft\ZukunftCom\main\php\web\ref\ref_list;
+use Zukunft\ZukunftCom\main\php\web\ref\source;
 use Zukunft\ZukunftCom\main\php\web\ref\source_list;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\system\job_list;
 use Zukunft\ZukunftCom\main\php\web\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\web\system\system_time_list;
@@ -79,11 +94,15 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\web\view\view;
 use Zukunft\ZukunftCom\main\php\web\view\view_list;
+use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\triple_list;
+use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Closure;
 use DateTime;
 
 class data_object
@@ -196,13 +215,18 @@ class data_object
             $this->res_lst = $value;
             // a new list holds none of the loaded results of a phrase
             $this->res_phr_ids = [];
+            $this->res_ctx_by_phr = [];
         }
     }
     public view_list $msk_lst;
     // the ids of the phrases whose results are in the result list (see add_results_of)
     private array $res_phr_ids = [];
+    // per phrase id the contexts within which its results are in the result list (see add_results_within)
+    private array $res_ctx_by_phr = [];
     // the children of the list triples of the start page table e.g. every reason that "populism
-    // reason" links, kept out of the phrase list, because it also fills e.g. the phrase selectors
+    // reason" links, and the links to its problems e.g. the calculator that refines global
+    // warming with the links of these calculators e.g. that it also refines potential loss,
+    // kept out of the phrase list, because it also fills e.g. the phrase selectors
     // of later pages; null if not yet loaded (see ui_list::add_start_page_data)
     public ?phrase_list $start_lst_children = null;
     // the view of the page, set by view_exe::show, so that a component can show its name
@@ -210,7 +234,7 @@ class data_object
     // view selectors take as the complete list of views (ui_select::view_list_for)
     public ?view $msk = null;
     private component_list $cmp_lst;
-    // TODO Prio 0 rename to $typ_lst
+    // TODO Prio 2 rename to $typ_lst together with its about 265 uses in src/main and src/test in an own change
     public ?type_lists $typ_lst_cache = null;
 
     // the user-specific frontend configuration (loaded once at request start)
@@ -221,6 +245,8 @@ class data_object
 
     // the session user
     public user $usr;
+    // the code id of the known language of the page for the links e.g. "de"; null for a url without a known language
+    public ?string $lan = null;
 
     public change_log_list $chg_log;
 
@@ -247,6 +273,16 @@ class data_object
     // the column names per column tier selection of the value tables of the page
     // (value_list::tier_names), which the tooltips of the column menu of the navbar name
     public array $tier_names = [];
+    // true if a value table of the page has own columns, so that the column menu of the navbar offers the values that fit none of them
+    public bool $table_own_columns = false;
+    // the csv of the value tables of the page, which the entry point sends as a download, and the name of the first table for the file name
+    public string $table_csv = '';
+    public string $table_csv_name = '';
+    // the export of the selected phrases that the entry point sends as a download (see frontend::export_file),
+    // its file name without the extension and its format, one of the url_var::EXPORT_FORMAT_* values
+    public string $download = '';
+    public string $download_name = '';
+    public string $download_format = '';
     // the seconds the frontend has waited for the backend (rest_call::api_call), so that the
     // time of creating a page can be split into the frontend work and the api wait
     public float $api_wait = 0;
@@ -258,9 +294,22 @@ class data_object
     // the seconds per component type that the html creation has taken without the api wait and
     // that are not yet booked to the time report (see start_html_step)
     public array $html_steps = [];
+    // the start of the request if the loading text has been sent (see frontend::send_loading_start),
+    // so that each api call shows its step below it; 0 if no loading text has been sent
+    public float $loading_since = 0;
+    // the step that has been sent last, so that the same step of the next api call is not sent again
+    public string $loading_step = '';
+    // the seconds between two steps of the page creation below the loading text, which is the response time target
+    // like for the status lines of the api (see build_step_due)
+    public float $loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+    // the time of the last line below the loading text, so that a step of the page creation is sent only once per period
+    public float $loading_last = 0;
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
+    // called with the name of each step at its end, so that the test log can show what a long page creation does,
+    // and with a closure for the detail of a long step; null outside the tests
+    public ?Closure $on_step = null;
 
 
     /*
@@ -290,7 +339,8 @@ class data_object
         }
     }
 
-    // TODO Prio 0 add missing objects like view_link_list
+    // TODO Prio 2 add the view link lists to the cache when a page shows them
+    //      (docs/llm/pending_prio_2.md "### view add, view select and view edit")
     function reset(): void
     {
         $this->usr = new user();
@@ -336,7 +386,7 @@ class data_object
     function set_from_json(string $json_api_msg, user_message $usr_msg): bool
     {
         $this->reset();
-        $json_array = json_decode($json_api_msg, true);
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $usr_msg) ?? [];
         if (array_key_exists(json_fields::WORDS, $json_array)) {
             $msg = $this->wrd_lst->api_mapper($json_array[json_fields::WORDS]);
             $usr_msg->merge($msg);
@@ -528,6 +578,47 @@ class data_object
     function add_results_of(int $phr_id, result_list $res_lst): void
     {
         $this->res_phr_ids[] = $phr_id;
+        $this->add_results($res_lst);
+    }
+
+    /**
+     * @param int $phr_id the id of the phrase of a missing operand
+     * @param array $ctx_ids the phrase ids that the needed results may have at most; empty for any context
+     * @return bool true if all results of the phrase or its results within a context that includes the given one are loaded
+     */
+    function has_results_within(int $phr_id, array $ctx_ids): bool
+    {
+        $result = $this->has_results_of($phr_id);
+        foreach ($this->res_ctx_by_phr[$phr_id] ?? [] as $loaded_ids) {
+            if (array_diff($ctx_ids, $loaded_ids) == []) {
+                $result = true;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * add the loaded results of phrases within a context, e.g. of the missing operands of a table
+     *
+     * @param array $phr_ids the ids of the phrases whose results within the context have been loaded completely
+     * @param array $ctx_ids the phrase ids that the loaded results have at most
+     * @param result_list $res_lst the loaded results
+     * @return void
+     */
+    function add_results_within(array $phr_ids, array $ctx_ids, result_list $res_lst): void
+    {
+        foreach ($phr_ids as $phr_id) {
+            $this->res_ctx_by_phr[$phr_id][] = $ctx_ids;
+        }
+        $this->add_results($res_lst);
+    }
+
+    /**
+     * @param result_list $res_lst the loaded results that are added to the result list of the page
+     * @return void
+     */
+    private function add_results(result_list $res_lst): void
+    {
         foreach ($res_lst->lst() as $res) {
             // add_result skips a result that the list has already
             $this->res_lst->add_result($res);
@@ -616,6 +707,54 @@ class data_object
         $msk = $this->get_view_by_id($id);
         if ($msk != null) {
             $result = $msk->code_id ?? '';
+        }
+        return $result;
+    }
+
+    /**
+     * the api json of an object completed by the fields of the cached object with the same class and id,
+     * so that e.g. an api message with only the id of a word is mapped with the name of the cached word;
+     * the json is completed before the mapping, because each api_mapper resets the fields that its json lacks
+     *
+     * @param db_object $dbo the frontend object that the json is mapped to e.g. an empty word
+     * @param array $json the api json of the object e.g. with only the id
+     * @param user_message $msg to collect the problems of the api json of the cached object
+     * @return array the api json with the fields of the cached object that the given json lacks
+     */
+    function api_json_with_cache(db_object $dbo, array $json, user_message $msg): array
+    {
+        $result = $json;
+        $cached = $this->cached_by_id($dbo::class, $json[json_fields::ID] ?? 0);
+        if ($cached != null) {
+            // the given fields win, because they are newer than the cache
+            $result = array_merge($cached->api_array([], $msg), $json);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $class the frontend class of the object e.g. word::class
+     * @param int|string $id the database id of the object
+     * @return db_object|null the cached object or null if this cache has none of this class and id
+     */
+    private function cached_by_id(string $class, int|string $id): ?db_object
+    {
+        $lst = match ($class) {
+            word::class => $this->wrd_lst,
+            triple::class => $this->trp_lst,
+            source::class => $this->src_lst,
+            ref::class => $this->ref_lst,
+            formula::class => $this->frm_lst,
+            component::class => $this->cmp_lst,
+            default => null,
+        };
+        $result = null;
+        // a view is cached in the type list or the view list (see get_view_by_id)
+        if ($class == view::class) {
+            $result = $this->get_view_by_id((int)$id);
+        } elseif ($lst != null and $id != 0 and $lst->has_id($id)) {
+            // asked with has_id, because a get of a missing id writes a log entry
+            $result = $lst->get($id);
         }
         return $result;
     }
@@ -710,6 +849,20 @@ class data_object
     {
         foreach ($chg_log->lst() as $log) {
             $this->chg_log->add($log, $msg);
+        }
+    }
+
+    /**
+     * add the csv of a value table of the page; several tables are separated by an empty line
+     *
+     * @param string $csv the csv of the table, empty if the url does not ask for the export
+     * @param string $name the name of the phrase of the table, of which the first names the file
+     */
+    function add_table_csv(string $csv, string $name): void
+    {
+        if ($csv != '') {
+            $this->table_csv .= ($this->table_csv == '' ? '' : "\n") . $csv;
+            $this->table_csv_name = $this->table_csv_name == '' ? $name : $this->table_csv_name;
         }
     }
 
@@ -826,6 +979,53 @@ class data_object
                 $this->html_step_starts[$outer][2] += $total;
             }
         }
+        if ($this->on_step !== null) {
+            ($this->on_step)($cmp_typ);
+        }
+    }
+
+    /**
+     * name the step that runs again while it runs, so that the test log shows a long php loop within one step e.g.
+     * the calculation of the calculator copies, which reads no sql and ends no step for many seconds
+     *
+     * @param string $step the name of the step that runs e.g. ui_list::STEP_CALC_COPIES
+     * @param Closure|null $detail returns the data that the step works on e.g. the result that is calculated;
+     *                             called only if the test log writes a line, because e.g. a result name is costly
+     * @return void
+     */
+    function progress(string $step, ?Closure $detail = null): void
+    {
+        if ($this->on_step !== null) {
+            ($this->on_step)($step, $detail);
+        }
+    }
+
+    /**
+     * time one step of the html creation of a component e.g. the check of the results of a table, which is
+     * then booked under its own name and not under the component type around it (see end_html_step)
+     *
+     * @param string $name the name of the step in the time report e.g. "table result check"
+     * @param callable $step the function of the step
+     * @return mixed the result of the step
+     */
+    function html_step(string $name, callable $step): mixed
+    {
+        $this->start_html_step(microtime(true));
+        $result = $step();
+        $this->end_html_step($name, microtime(true));
+        return $result;
+    }
+
+    /**
+     * @param float $now the microtime now
+     * @return bool true if the loading text is shown and its last line is at least one period ago, so that a step
+     *              of the page creation is shown (see rest_call::send_build_step); a page has many components and
+     *              each line is part of the page, so not every component is named
+     */
+    function build_step_due(float $now): bool
+    {
+        $result = ($this->loading_since > 0 and $now - $this->loading_last >= $this->loading_period);
+        return $result;
     }
 
 

@@ -60,6 +60,7 @@ include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::WORD . 'word.php';
 include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST . 'sources.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once html_paths::SHARED_CONST_FIELDS . 'group_fields.php';
@@ -79,8 +80,6 @@ use Zukunft\ZukunftCom\main\php\web\group\group;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
-use Zukunft\ZukunftCom\main\php\web\log\user_log_display;
-use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\web\ref\source;
@@ -89,8 +88,7 @@ use Zukunft\ZukunftCom\main\php\web\ref\source_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
-use Zukunft\ZukunftCom\main\php\web\word\word;
-use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
@@ -116,9 +114,6 @@ class value extends sandbox_value
     const string VIEW_ADD = views::VALUE_ADD_DETAIL;
     const string VIEW_EDIT = views::VALUE_EDIT;
     const string VIEW_DEL = views::VALUE_DEL;
-    const int VIEW_ADD_ID = views::VALUE_ADD_DETAIL_ID;
-    const int VIEW_EDIT_ID = views::VALUE_EDIT_ID;
-    const int VIEW_DEL_ID = views::VALUE_DEL_ID;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::VALUE_ADD;
@@ -152,7 +147,7 @@ class value extends sandbox_value
      */
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
@@ -266,11 +261,37 @@ class value extends sandbox_value
     }
 
     /**
+     * a value with the source "my estimates" has the user as source (see value_base::set_user_table_source),
+     * so e.g. a calculator tags it assumed and does not list the source
+     *
+     * @return bool true if the value names a source other than "my estimates"
+     */
+    function has_external_source(): bool
+    {
+        return $this->source_id() != null and $this->src->code_id != sources::TRUST_ME_BRO_CODE;
+    }
+
+    /**
      * @return bool true if the value names no source, which is shown as "-" behind the number
      */
     protected function is_source_missing(): bool
     {
         return $this->source_id() == null;
+    }
+
+    /**
+     * the name of the source of the number and below it the url or else the doi of the source,
+     * e.g. as the tooltip of the number in a table cell
+     *
+     * @return string the tooltip of the link to the number, empty if the source name is not known
+     */
+    protected function link_title(): string
+    {
+        $result = $this->src?->name() ?? '';
+        if ($result != '' and $this->src->url_or_doi() != '') {
+            $result .= "\n" . $this->src->url_or_doi();
+        }
+        return $result;
     }
 
     /**
@@ -470,7 +491,7 @@ class value extends sandbox_value
     {
         $html = new html_base();
         $lib = new library();
-        $url = $html->url_back($lib->class_to_name($this::class), $this->id(), $url_arr);
+        $url = $html->url_back_as_named($lib->class_to_name($this::class), $this->id(), $url_arr);
         $txt = $this->value($msg);
         // value() already returns escaped/safe html, so ref() must not escape it again
         return $html->ref($url, $txt, '', '', true);
@@ -539,7 +560,7 @@ class value extends sandbox_value
         // the number links to the value edit page with the calling page as the return path;
         // the information only phrases explain the number as its tooltip
         $url = $html->url_with_back(
-            $html->url_back(views::VALUE_DEFAULT_ID, $this->id()),
+            $html->url_back(views::VALUE, $this->id()),
             $url_arr);
         // value() already returns escaped/safe html, so ref() must not escape it again
         $val_txt = $html->ref($url, $this->value($msg), $info_lst->name_pur(), '', true) . $this->quality_mark();
@@ -611,7 +632,7 @@ class value extends sandbox_value
         if ($unit_phr_lst->count() > 1) {
             log_err($this->dsp_id() . ' is not expected to have more than one unit');
         }
-        $url = $html->url_back($lib->class_to_name($this::class), $this->id(), $url_arr);
+        $url = $html->url_back_as_named($lib->class_to_name($this::class), $this->id(), $url_arr);
         $name_txt = $phr_lst->name_link_list();
         $val_txt = $this->value($msg);
         if (!$info_phr_lst->is_empty()) {
@@ -696,10 +717,12 @@ class value extends sandbox_value
     /**
      * the source selector of the value add and edit form followed by the icons to add a new source
      * or to change the selected one, so the user can create the missing source without leaving the
-     * value form (see system_views.json value_add and value_edit)
+     * value form (see system_views.json value_add and value_edit); a value without a source
+     * preselects the last used source of the user (see user::save_last_used in the backend), which
+     * the confirm view shows as a new source, because the id of a new value can already be its group id
      *
      * @param string $form
-     * @param user_message $msg with the requesting user for whom the sources are selected
+     * @param user_message $msg with the requesting user for whom the sources are selected and whose last used source a value without source preselects
      * @param string $pattern
      * @param source_list|null $src_lst the frontend cache with the configuration, the preloaded source and the cached objects
      * @param bool $test_mode true to offer only the cached sources, because a snapshot is created without a backend call
@@ -710,12 +733,17 @@ class value extends sandbox_value
         $src_lst = $src_lst ?? new source_list();
         $src_lst->load_for_selector($pattern, $msg, $test_mode);
         // the selected entry is the source of this value, not the value itself
-        $selected = $this->src?->id() ?? 0;
+        $own_id = $this->src?->id() ?? 0;
+        $selected = $own_id;
+        if ($this->is_source_missing()) {
+            $selected = $msg->usr?->src?->id() ?? 0;
+        }
         $sel_html = $src_lst->selector($form, $selected, url_var::SOURCE, msg_id::FORM_SELECT_SOURCE, view_styles::COL_SM_11);
-        $sel_html .= $this->crud_icons(views::SOURCE_ADD_ID, msg_id::SOURCE_ADD,
-            views::SOURCE_EDIT_ID, msg_id::SOURCE_EDIT, $selected);
-        // the opening source is sent as the pre value so the confirm view can show the existing source
-        return $this->add_pre_value($sel_html, url_var::SOURCE, (string)$selected);
+        $sel_html .= $this->crud_icons(views::SOURCE_ADD, msg_id::SOURCE_ADD,
+            views::SOURCE_EDIT, msg_id::SOURCE_EDIT, $selected);
+        // the opening source of the value is sent as the pre value, so the confirm view shows the
+        // existing source and a preselected last used source as a new one
+        return $this->add_pre_value($sel_html, url_var::SOURCE, (string)$own_id);
     }
 
     /**
@@ -738,8 +766,8 @@ class value extends sandbox_value
         // a value has no reference of its own, so the reference of one of its phrases is preselected
         $selected = $this->phrase_ref_id($ref_lst);
         $sel_html = $ref_lst->selector($form, $selected, url_var::REF, msg_id::FORM_SELECT_REF, view_styles::COL_SM_11);
-        return $sel_html . $this->crud_icons(views::REF_ADD_ID, msg_id::REF_ADD,
-                views::REF_EDIT_ID, msg_id::REF_EDIT, $selected);
+        return $sel_html . $this->crud_icons(views::REF_ADD, msg_id::REF_ADD,
+                views::REF_EDIT, msg_id::REF_EDIT, $selected);
     }
 
     /**
@@ -762,14 +790,14 @@ class value extends sandbox_value
      * the add and change icons behind a selector of the value form in the last 1/12 of the line, so the user
      * can create a missing source or reference without leaving the value form
      *
-     * @param int $add_msk the view that adds a new object e.g. views::SOURCE_ADD_ID
+     * @param string $add_msk the code id of the view that adds a new object e.g. views::SOURCE_ADD
      * @param msg_id $add_tip the tooltip of the add icon
-     * @param int $edit_msk the view that changes the selected object e.g. views::SOURCE_EDIT_ID
+     * @param string $edit_msk the code id of the view that changes the selected object e.g. views::SOURCE_EDIT
      * @param msg_id $edit_tip the tooltip of the change icon
      * @param int $selected_id the database id of the selected object, 0 if none is selected
      * @return string the html code of the add icon and, for a selected object, of the change icon
      */
-    private function crud_icons(int $add_msk, msg_id $add_tip, int $edit_msk, msg_id $edit_tip, int $selected_id): string
+    private function crud_icons(string $add_msk, msg_id $add_tip, string $edit_msk, msg_id $edit_tip, int $selected_id): string
     {
         global $mtr;
 
@@ -817,7 +845,7 @@ class value extends sandbox_value
         }
 
         return parent::btn_add_sbx(
-            views::VALUE_ADD_DETAIL_ID,
+            views::VALUE_ADD_DETAIL,
             $msg_code_id,
             $url_arr, $explain, $base_url);
     }
@@ -835,7 +863,7 @@ class value extends sandbox_value
         $explain = '';
 
         return parent::btn_edit_sbx(
-            views::VALUE_EDIT_ID,
+            views::VALUE_EDIT,
             $msg_code_id,
             $url_arr, $explain, $base_url);
     }
@@ -853,7 +881,7 @@ class value extends sandbox_value
         $explain = '';
 
         return parent::btn_del_sbx(
-            views::VALUE_DEL_ID,
+            views::VALUE_DEL,
             $msg_code_id,
             $url_arr, $explain, $base_url);
     }
@@ -914,7 +942,7 @@ class value extends sandbox_value
     function btn_undo_add_value(array $url_arr = []): string
     {
         return \Zukunft\ZukunftCom\main\php\web\html\btn_undo('delete this value',
-            new html_base()->url_back(views::VALUE_DEL_ID, $this->id(), $url_arr));
+            new html_base()->url_back(views::VALUE_DEL, $this->id(), $url_arr));
     }
 
     // display a value, means create the HTML code that allows to edit the value
@@ -923,7 +951,7 @@ class value extends sandbox_value
         log_debug('value->dsp_tbl_std ');
         $html = new html_base();
         $result = '    <td>' . "\n";
-        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT_ID, $this->id(), $url_arr), $this->val_formatted($msg)) . '</div>' . "\n";
+        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT, $this->id(), $url_arr), $this->val_formatted($msg)) . '</div>' . "\n";
         $result .= '    </td>' . "\n";
         return $result;
     }
@@ -935,7 +963,7 @@ class value extends sandbox_value
         $html = new html_base();
         $result = '';
         $result .= '    <td>' . "\n";
-        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT_ID, $this->id(), $url_arr), $this->val_formatted($msg), '', styles::STYLE_USER) . '</div>' . "\n";
+        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT, $this->id(), $url_arr), $this->val_formatted($msg), '', styles::STYLE_USER) . '</div>' . "\n";
         $result .= '    </td>' . "\n";
         return $result;
     }
@@ -950,469 +978,6 @@ class value extends sandbox_value
         } else {
             $result .= $this->dsp_tbl_usr($msg, $url_arr);
         }
-        return $result;
-    }
-
-    /**
-     * display the history of a value
-     * @param array $url_arr the url vars of the calling page for the back link of the undo buttons
-     */
-    function dsp_hist($page, $size, $call, array $url_arr = []): string
-    {
-        log_debug("value->dsp_hist for id " . $this->id() . " page " . $size . ", size " . $size . ", call " . $call . ".");
-        $result = ''; // reset the html code var
-
-        $log_ui = new user_log_display();
-        $log_ui->id = $this->id();
-        $log_ui->obj = $this;
-        $log_ui->type = \Zukunft\ZukunftCom\main\php\cfg\value\value::class;
-        $log_ui->page = $page;
-        $log_ui->size = $size;
-        $log_ui->call = $call;
-        $log_ui->url_arr = $url_arr;
-        //$result .= $log_ui->dsp_hist_old();
-
-        log_debug("done");
-        return $result;
-    }
-
-    /**
-     * display the link history of a value
-     * @param array $url_arr the url vars of the calling page for the back link of the undo buttons
-     */
-    function dsp_hist_links($page, $size, $call, array $url_arr = []): string
-    {
-        log_debug($this->id() . ",size" . $size . ",b" . $size);
-        $result = ''; // reset the html code var
-
-        $log_ui = new user_log_display();
-        $log_ui->id = $this->id();
-        $log_ui->type = value::class;
-        $log_ui->page = $page;
-        $log_ui->size = $size;
-        $log_ui->call = $call;
-        $log_ui->url_arr = $url_arr;
-        //$result .= $log_ui->dsp_hist_links();
-
-        log_debug("done");
-        return $result;
-    }
-
-    // lists all words related to a given value except the given word
-    // and offer to add a formula to the value as an alternative
-    // $wrd_add is only optional to display the last added word at the end
-    // TODO Prio 2 take user unlink of words into account
-    // save data to the database only if "save" is pressed add and remove the word links "on the fly", which means that after the first call the edit view is more or less the same as the add view
-
-    // display some value samples related to the wrd_id
-    // with a preference of the start_word_ids
-    /*
-     * TODO Prio 2 recreate based on the group
-    function dsp_samples($wrd_id, $start_wrd_ids, $size, array $url_arr = []): string
-    {
-        log_debug("value->dsp_samples (" . $wrd_id . ",rt" . implode(",", $start_wrd_ids) . ",size" . $size . ")");
-
-        // TODO Prio 0 split and move the database part to the backend
-        $db_con = new sql_db();
-        $result = ''; // reset the html code var
-
-        $html = new html_base();
-
-        // get value changes by the user that are not standard
-        $sql = "SELECT v.group_id,
-                    " . $db_con->get_usr_field(value_fields::FLD_VALUE, 'v', 'u', sql_db::FLD_FORMAT_VAL) . ",
-                   t.word_id,
-                   t.word_name
-              FROM groups g,
-                   groups gt,
-                   words t,
-                   " . $db_con->get_table_name_esc(value::class) . " v
-         LEFT JOIN user_values u ON v.group_id = u.group_id AND u.user_id = " . $this->user()->id() . "
-             WHERE l.phrase_id = " . $wrd_id . "
-               AND l.group_id = v.group_id
-               AND v.group_id = lt.group_id
-               AND lt.phrase_id <> " . $wrd_id . "
-               AND lt.phrase_id = t.word_id
-               AND (u.excluded IS NULL OR u.excluded = 0)
-             LIMIT " . $size . ";";
-        //$db_con = New mysql;
-        $db_con->usr_id = $this->user()->id();
-        $db_lst = $db_con->get_old($sql);
-
-        // prepare to show where the user uses different value than a normal viewer
-        $row_nbr = 0;
-        $group_id = 0;
-        $word_names = "";
-        $result .= $html->dsp_tbl_start_hist();
-        foreach ($db_lst as $db_row) {
-            // display the headline first if there is at least on entry
-            if ($row_nbr == 0) {
-                $result .= '<tr>';
-                $result .= '<th>samples</th>';
-                $result .= '<th>for</th>';
-                $result .= '</tr>';
-                $row_nbr++;
-            }
-
-            $new_group_id = $db_row["group_id"];
-            $wrd = new word_dsp();
-            $wrd->set_id($db_row["word_id"]);
-            $wrd->set_name($db_row["word_name"]);
-            if ($group_id <> $new_group_id) {
-                if ($word_names <> "") {
-                    // display a row if the value has changed and
-                    $result .= '<tr>';
-                    $result .= '<td>' . $html->ref($html->url_back(views::VALUE_EDIT_ID, $group_id, $url_arr), $row_value, '', 'grey') . '</td>';
-                    $result .= '<td>' . $word_names . '</td>';
-                    $result .= '</tr>';
-                    $row_nbr++;
-                }
-                // prepare a new value display
-                $row_value = $db_row["numeric_value"];
-                $word_names = $wrd->name_linked(styles::STYLE_GREY);
-                $group_id = $new_group_id;
-            } else {
-                $word_names .= ", " . $wrd->name_linked(styles::STYLE_GREY);
-            }
-        }
-        // display the last row if there has been at least one word
-        if ($word_names <> "") {
-            $result .= '<tr>';
-            $result .= '<td>' . $html->ref($html->url_back(views::VALUE_EDIT_ID, $group_id, $url_arr), $row_value, '', 'grey') . '</td>';
-            $result .= '<td>' . $word_names . '</td>';
-            $result .= '</tr>';
-        }
-        $result .= $html->dsp_tbl_end();
-
-        log_debug("done.");
-        return $result;
-    }
-    */
-
-    // simple modal box to add a value
-    function dsp_add_fast(array $url_arr = []): string
-    {
-        $html = new html_base();
-        $result = '';
-
-        $result .= '  ' . $html->h2('Modal Example');
-        $result .= '  <!-- Button to Open the Modal -->';
-        //$result .= '  <a href="' . $html->url_back(views::VALUE_ADD_ID, 0, $url_arr) . '" title="add"><img src="'.$icon.'" alt="'.$this->title.'"></a>';
-        $result .= '';
-
-        return $result;
-    }
-
-    // lists all phrases related to a given value except the given phrase
-    // and offer to add a formula to the value as an alternative
-    // $wrd_add is only optional to display the last added phrase at the end
-    // TODO Prio 1 take user unlink of phrases into account
-    // save data to the database only if "save" is pressed add and remove the phrase links "on the fly", which means that after the first call the edit view is more or less the same as the add view
-    function dsp_edit($type_ids, user_message $msg, array $url_arr = []): string
-    {
-        $result = ''; // reset the html code var
-        $lib = new library();
-        $html = new html_base();
-
-        // set main display parameters for the add or edit view
-        if ($this->id() <= 0) {
-            $script = "value_add";
-            $result .= $html->dsp_form_start($script);
-            $result .= $html->dsp_text_h3("Add value for");
-            log_debug("value->dsp_edit new for " . $this->dsp_id());
-        } else {
-            $script = "value_edit";
-            $result .= $html->dsp_form_start($script);
-            $result .= $html->dsp_text_h3("Change value for");
-            if (count($this->ids()) <= 0) {
-                $this->load_phrases();
-                log_debug('value->dsp_edit ' . $this->dsp_id());
-            }
-        }
-        // url to call this display again to display the user changes
-        $this_url = $html->url_with_back(rest_ctrl::PATH_FIXED . $script . '.php?id=' . $this->id(), $url_arr);
-
-        // display the words and triples
-        $result .= $html->dsp_tbl_start_select();
-        if (count($this->ids()) > 0) {
-            $url_pos = 1; // the phrase position (combined number for fixed, type and free phrases)
-            // if the form is confirmed, save the value or the other way round: if with the plus sign only a new phrase is added, do not yet save the value
-            $result .= $html->input(url_var::ID, msg_id::FORM_FIELD_ID, $this->id(), html_base::INPUT_HIDDEN);
-            $result .= $html->input(url_var::STEP, msg_id::FORM_FIELD_CONFIRM, '1', html_base::INPUT_HIDDEN);
-
-            // reset the phrase sample settings
-            $main_wrd = null;
-            log_debug("value->dsp_edit main wrd");
-
-            /*
-      // load the phrase list
-      $phr_lst = New phrase_list;
-      $phr_lst->ids = $this->ids;
-      $phr_lst->usr = $this->user();
-      $phr_lst->load();
-
-      // separate the time if needed
-      if ($this->time_id <= 0) {
-        $this->time_phr = $phr_lst->time_useful();
-        $phr_lst->del($this->time_phr);
-        $this->time_id = $this->time_phr->id(); // not really needed ...
-      }
-      */
-
-            // assign the type to the phrases
-            $phr_lst = clone $this->grp->phrase_list();
-            foreach ($phr_lst->lst() as $phr) {
-                $phr->set_user($this->user());
-                foreach (array_keys($this->ids()) as $pos) {
-                    if ($phr->id == $this->ids()[$pos]) {
-                        $phr->is_wrd_id = $type_ids[$pos];
-                        $is_wrd = new word();
-                        $is_wrd->set_id($phr->is_wrd_id);
-                        $phr->is_wrd = $is_wrd;
-                        $phr->dsp_pos = $pos;
-                    }
-                }
-                // guess the missing phrase types
-                if ($phr->is_wrd_id == 0) {
-                    log_debug('guess type for "' . $phr->name() . '"');
-                    $phr->is_wrd = $phr->is_mainly();
-                    if ($phr->is_wrd->id() > 0) {
-                        $phr->is_wrd_id = $phr->is_wrd->id();
-                        log_debug('guessed type for ' . $phr->name() . ': ' . $phr->is_wrd->name);
-                    }
-                }
-            }
-
-            // show first the phrases, that are not supposed to be changed
-            //foreach (array_keys($this->ids) AS $pos) {
-            log_debug('show fixed phrases');
-            foreach ($phr_lst->lst() as $phr) {
-                //if ($type_ids[$pos] < 0) {
-                if ($phr->is_wrd_id < 0) {
-                    log_debug('show fixed phrase "' . $phr->name() . '"');
-                    // allow the user to change also the fixed phrases
-                    $type_ids_adj = $type_ids;
-                    $type_ids_adj[$phr->dsp_pos] = 0;
-                    $used_url = $this_url . $lib->ids_to_url($this->ids(), "phrase") .
-                        $lib->ids_to_url($type_ids_adj, "type");
-                    $result .= $phr->dsp_name_del($used_url);
-                    $result .= '  <input type="' . html_base::INPUT_HIDDEN . '" name="phrase' . $url_pos . '" value="' . $phr->id . '">';
-                    $url_pos++;
-                }
-            }
-
-            // show the phrases that the user can change:
-            // first the non-specific ones, that the phrases of a selective type
-            // and new phrases at the end
-            log_debug('show phrases');
-            for ($dsp_type = 0; $dsp_type <= 1; $dsp_type++) {
-                foreach ($phr_lst->lst() as $phr) {
-                    /*
-          // build a list of suggested phrases
-          $phr_lst_sel_old = array();
-          if ($phr->is_wrd_id > 0) {
-            // prepare the selector for the type phrase
-            $phr->is_wrd->usr = $this->user();
-            $phr_lst_sel = $phr->is_wrd->children($msg);
-            zu_debug("value->dsp_edit -> suggested phrases for ".$phr->name().": ".$phr_lst_sel->name().".");
-          } else {
-            // if no phrase group is found, use the phrase type time if the phrase is a time phrase
-            if ($phr->is_time()) {
-              $phr_lst_sel = New phrase_list;
-              $phr_lst_sel->usr = $this->user();
-              $phr_lst_sel->phrase_type_id = cl(SQL_WORD_TYPE_TIME);
-              $phr_lst_sel->load();
-            }
-          } */
-
-                    // build the url for the case that this phrase should be removed
-                    log_debug('build url');
-                    $phr_ids_adj = $this->ids();
-                    $type_ids_adj = $type_ids;
-                    array_splice($phr_ids_adj, $phr->dsp_pos, 1);
-                    array_splice($type_ids_adj, $phr->dsp_pos, 1);
-                    $used_url = $this_url . $lib->ids_to_url($phr_ids_adj, "phrase") .
-                        $lib->ids_to_url($type_ids_adj, "type") .
-                        '&confirm=1';
-                    // url for the case that this phrase should be renamed
-                    if ($phr->id() > 0) {
-                        $phrase_url = $html->url_back(views::WORD_EDIT_ID, $phr->id, $url_arr);
-                    } else {
-                        $lnk_id = $phr->id * -1;
-                        $phrase_url = $html->url_back(views::TRIPLE_EDIT_ID, $lnk_id, $url_arr);
-                    }
-
-                    // show the phrase selector
-                    $result .= '  <tr>';
-
-                    // show the phrases that have a type
-                    if ($dsp_type == 0) {
-                        if ($phr->is_wrd->id() > 0) {
-                            log_debug('id ' . $phr->id . ' has a type');
-                            $result .= '    <td>';
-                            $result .= $phr->is_wrd->name . ':';
-                            $result .= '    </td>';
-                            //$result .= '    <input type="' . html_base::INPUT_HIDDEN . '" name="db'.$url_pos.'" value="'.$phr->dsp_lnk_id.'">';
-                            $result .= '    <td>';
-                            /*if (!empty($phr_lst_sel->lst)) {
-                $result .= '      '.$phr_lst_sel->dsp_selector("phrase".$url_pos, $script, $phr->id);
-              } else {  */
-                            $result .= '      ' . $phr->dsp_selector($phr->is_wrd, $script, $url_pos, '', $msg, $url_arr);
-                            //}
-                            $url_pos++;
-
-                            $result .= '    </td>';
-                            $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_del("Remove " . $phr->name(), $used_url) . '</td>';
-                            $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_edit("Rename " . $phr->name(), $phrase_url) . '</td>';
-                        }
-                    }
-
-                    // show the phrases that don't have a type
-                    if ($dsp_type == 1) {
-                        if ($phr->is_wrd->id == 0 and $phr->id() > 0) {
-                            log_debug('id ' . $phr->id . ' has no type');
-                            if (!isset($main_wrd)) {
-                                $main_wrd = $phr;
-                            }
-                            //$result .= '    <input type="' . html_base::INPUT_HIDDEN . '" name="db'.$url_pos.'" value="'.$phr->dsp_lnk_id.'">';
-                            $result .= '    <td colspan="2">';
-                            $result .= '      ' . $phr->dsp_selector(0, $script, $url_pos, '', $msg, $url_arr);
-                            $url_pos++;
-
-                            $result .= '    </td>';
-                            $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_del("Remove " . $phr->name(), $used_url) . '</td>';
-                            $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_edit("Rename " . $phr->name(), $phrase_url) . '</td>';
-                        }
-                    }
-
-
-                    $result .= '  </tr>';
-                }
-            }
-
-            // show the time phrase
-            log_debug('show time');
-            $time_lst = $this->grp->phr_lst()->time_word_list();
-            $has_time = false;
-            foreach ($time_lst->lst() as $time_phr) {
-                $result .= '  <tr>';
-                if ($time_phr->id() <> 0) {
-                    $has_time = true;
-                    $result .= '    <td colspan="2">';
-
-                    log_debug('show time selector');
-                    $result .= $time_phr->dsp_time_selector(0, $script, $url_pos, $url_arr);
-                    $url_pos++;
-
-                    $result .= '    </td>';
-                    $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_del("Remove " . $time_phr->name(), $used_url) . '</td>';
-                }
-                $result .= '  </tr>';
-            }
-            // show an empty time selector
-            if (!$has_time) {
-                $time_phr = new phrase($this->user());
-                $result .= '  <tr>';
-                $result .= '    <td colspan="2">';
-
-                log_debug('show time selector');
-                $result .= $time_phr->dsp_time_selector(0, $script, $url_pos, $url_arr);
-                $url_pos++;
-
-                $result .= '    </td>';
-                $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_del("Remove " . $time_phr->name(), $used_url) . '</td>';
-                $result .= '  </tr>';
-            }
-
-            // show the new phrases
-            log_debug('show new phrases');
-            foreach ($this->ids() as $phr_id) {
-                $result .= '  <tr>';
-                if ($phr_id == 0) {
-                    $result .= '    <td colspan="2">';
-
-                    $phr_new = new phrase();
-                    //$result .= $phr_new->dsp_selector(null, $script, $url_pos, '', $url_arr);
-                    $url_pos++;
-
-                    $result .= '    </td>';
-                    $result .= '    <td>' . \Zukunft\ZukunftCom\main\php\web\html\btn_del("Remove new", $used_url) . '</td>';
-                }
-                $result .= '  </tr>';
-            }
-        }
-
-        $result .= $html->dsp_tbl_end();
-
-        log_debug('table ended');
-        $phr_ids_new = $this->ids();
-        //$phr_ids_new[]  = $new_phrase_default;
-        $phr_ids_new[] = 0;
-        $type_ids_new = $type_ids;
-        $type_ids_new[] = 0;
-        $used_url = $this_url . $lib->ids_to_url($phr_ids_new, "phrase") .
-            $lib->ids_to_url($type_ids_new, "type");
-        $result .= '  ' . \Zukunft\ZukunftCom\main\php\web\html\btn_add("Add another phrase", $used_url);
-        $result .= '  <br><br>';
-        // the calling page travels with the form as the '9'-prefixed hidden fields
-        foreach (html_base::back_url_array($url_arr) as $key => $val) {
-            $result .= $html->input($key, msg_id::FORM_FIELD_BACK, (string)$val, html_base::INPUT_HIDDEN);
-        }
-        if ($this->id() > 0) {
-            $result .= '  to <input type="' . html_base::INPUT_TEXT . '" name="value" value="' . $this->number() . '">';
-        } else {
-            $result .= '  is <input type="' . html_base::INPUT_TEXT . '" name="value">';
-        }
-        $result .= $html->dsp_form_end("Save", $url_arr);
-        $result .= '<br><br>';
-        log_debug('load source');
-        $src = $this->load_source();
-        if (isset($src)) {
-            $scr_ui = new source($src->api_json([], $msg));
-            // TODO Prio 0 add the source selector to the value mask
-            //$result .= $scr_ui->dsp_select($script, $url_arr);
-            $result .= '<br><br>';
-        }
-
-        // display the share type
-        $result .= $this->dsp_share($script, $url_arr);
-
-        // display the protection type
-        $result .= $this->dsp_protection($script, $url_arr);
-
-        $result .= '<br>';
-        $result .= \Zukunft\ZukunftCom\main\php\web\html\btn_back($url_arr);
-
-        // display the user changes
-        log_debug('user changes');
-        if ($this->id() > 0) {
-            $changes = $this->dsp_hist(0, 0, '', $url_arr);
-            if (trim($changes) <> "") {
-                $result .= $html->dsp_text_h3("Latest changes related to this value", "change_hist");
-                $result .= $changes;
-            }
-            $changes = $this->dsp_hist_links(0, 0, '', $url_arr);
-            if (trim($changes) <> "") {
-                $result .= $html->dsp_text_h3("Latest link changes related to this value", "change_hist");
-                $result .= $changes;
-            }
-        } else {
-            // display similar values as a sample for the user to force a consistent type of entry e.g. cost should always be a negative number
-            if (isset($main_wrd)) {
-                $main_wrd->load($msg);
-                // TODO Prio 2 activate based on a group load
-                /*
-                $samples = $this->dsp_samples($main_wrd->id, $this->ids(), 10, $url_arr);
-                log_debug("value->dsp_edit samples.");
-                if (trim($samples) <> "") {
-                    $result .= $html->dsp_text_h3('Please have a look at these other "' . $main_wrd->dsp_obj()->name_linked(styles::STYLE_GREY) . '" values as an indication', 'change_hist');
-                    $result .= $samples;
-                }
-                */
-            }
-        }
-
-        log_debug("done");
         return $result;
     }
 

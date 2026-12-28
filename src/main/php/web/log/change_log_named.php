@@ -66,6 +66,7 @@ include_once html_paths::SHARED_ENUM . 'change_actions.php';
 include_once html_paths::SHARED_ENUM . 'change_log_actions.php';
 include_once html_paths::SHARED_ENUM . 'change_tables.php';
 include_once html_paths::SHARED_ENUM . 'change_fields.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED . 'json_fields.php';
 
@@ -92,6 +93,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_log_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
@@ -161,6 +163,8 @@ class change_log_named extends change_log
     // column can show the user value beside the common value
     public ?string $std_value = null;
     public ?int $std_id = null;
+    // the language of a changed translation; null for the default language
+    public ?int $language_id = null;
     // the name of the changed object e.g. the word name of a word change, set by the backend from
     // the row id (see cfg/log/change_log_list::load_changed_objects) and null if the backend has not
     // resolved a name for this change; used to name the object in a change log that lists the
@@ -215,6 +219,7 @@ class change_log_named extends change_log
         } else {
             $this->std_id = null;
         }
+        $this->language_id = $json_array[json_fields::LANGUAGE] ?? null;
         if (array_key_exists(json_fields::ROW_NAME, $json_array)) {
             $this->row_name = $json_array[json_fields::ROW_NAME];
         } else {
@@ -335,18 +340,18 @@ class change_log_named extends change_log
         $undo_btn = '';
         if ($this->table_name() == change_tables::WORD) {
             if ($this->action_code_id() == change_actions::ADD) {
-                $undo_call = $html->url_back(views::VALUE_DEL_ID, $this->id(), $url_arr);
+                $undo_call = $html->url_back(views::VALUE_DEL, $this->id(), $url_arr);
                 $undo_btn = new button($undo_call)->undo(msg_id::UNDO_ADD);
             }
         } elseif ($this->table_name() == change_tables::VIEW) {
             if ($this->action_code_id() == change_actions::ADD) {
-                $undo_call = $html->url_back(views::VALUE_DEL_ID, $this->id(), $url_arr);
+                $undo_call = $html->url_back(views::VALUE_DEL, $this->id(), $url_arr);
                 $undo_btn = new button($undo_call)->undo(msg_id::UNDO_EDIT);
             }
         } elseif ($this->table_name() == change_tables::FORMULA) {
             if ($this->action_code_id() == change_actions::UPDATE) {
                 $undo_call = $html->url_back(
-                    views::FORMULA_EDIT_ID, $this->row_id, $url_arr, 'undo_change=' . $this->id());
+                    views::FORMULA_EDIT, $this->row_id, $url_arr, 'undo_change=' . $this->id());
                 $undo_btn = new button($undo_call)->undo(msg_id::UNDO_DEL);
             }
         }
@@ -852,7 +857,8 @@ class change_log_named extends change_log
         // the shared standard object is not an overwrite of this user
         if ($this->is_user_sandbox_change()) {
             $dbo = $this->changed_object();
-            if ($dbo != null) {
+            $lan = $this->language_code_id();
+            if ($dbo != null and $lan != null) {
                 // a field that links to another object (e.g. the view of a word) is logged with
                 // the name of the linked object, whereas the url carries its id, so the id is
                 // used whenever the change has one (like value_to_show does for the change text)
@@ -860,13 +866,29 @@ class change_log_named extends change_log
                     $this->field(),
                     (string)($this->old_id ?? $this->old_value ?? ''),
                     (string)($this->new_id ?? $this->new_value ?? ''),
-                    $url_array);
+                    $url_array,
+                    $lan);
                 if ($url != '') {
                     $icon = '<' . html_base::I . ' ' . html_base::CLASS_HTML
                         . '="' . icons::UNDO . '"></' . html_base::I . '>';
                     $result = $html->ref($url, $icon, $mtr->txt(msg_id::MY_TBL_UNDO), '', true);
                 }
             }
+        }
+        return $result;
+    }
+
+    /**
+     * @return string|null the code id of the language of the changed text e.g. "de" or null if the language
+     *                     is not known, because an undo in another language would overwrite the wrong text
+     */
+    private function language_code_id(): ?string
+    {
+        global $ui_sys;
+        $result = languages::DEFAULT;
+        if ($this->language_id !== null) {
+            $lan_lst = $ui_sys?->typ_lst_cache?->lan ?? null;
+            $result = $lan_lst?->get($this->language_id)?->code_id;
         }
         return $result;
     }

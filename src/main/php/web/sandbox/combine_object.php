@@ -89,7 +89,12 @@ class combine_object extends CombineObject
      */
     function set_from_json(string $json_api_msg, user_message $msg): bool
     {
-        return $this->api_mapper(json_decode($json_api_msg, true), $msg);
+        $result = false;
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $msg);
+        if ($json_array !== null) {
+            $result = $this->api_mapper($json_array, $msg);
+        }
+        return $result;
     }
 
     /**

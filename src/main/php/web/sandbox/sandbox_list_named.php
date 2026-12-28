@@ -116,7 +116,7 @@ class sandbox_list_named extends sandbox_list
      */
     function set_from_json(string $json_api_msg): user_message
     {
-        $msg = $this->api_mapper(json_decode($json_api_msg, true));
+        $msg = parent::set_from_json($json_api_msg);
         $this->set_hash_dirty();
         return $msg;
     }
@@ -156,13 +156,21 @@ class sandbox_list_named extends sandbox_list
         }
         $msg = '';
         if ($i < $this->count()) {
-            $additional_diff = $this->count() - $i;
-            $dots = msg_id::THREE_POINTS->text();
-            $and_txt = msg_id::AND_MORE_BEFORE->text();
-            $more_txt = msg_id::MORE->text();
-            $msg .= $dots . ' ' . $and_txt . ' ' . $additional_diff . ' ' . $more_txt;
+            $msg .= $this->more_text($this->count() - $i);
         }
         return implode(', ', $arr) . $msg;
+    }
+
+    /**
+     * @param int $rest the number of entries that are not named
+     * @return string the tail of a shortened name list e.g. "... and 18 more"
+     */
+    protected function more_text(int $rest): string
+    {
+        $dots = msg_id::THREE_POINTS->text();
+        $and_txt = msg_id::AND_MORE_BEFORE->text();
+        $more_txt = msg_id::MORE->text();
+        return $dots . ' ' . $and_txt . ' ' . $rest . ' ' . $more_txt;
     }
 
     /**
@@ -280,11 +288,12 @@ class sandbox_list_named extends sandbox_list
      */
     protected function add_direct(sandbox_named|IdObject|TextIdObject|CombineObject|value_types $obj_to_add): void
     {
-        // like the rebuild of the index the first entry of a name is kept
-        if (!$this->lst_name_dirty and !array_key_exists($obj_to_add->name(), $this->name_pos_lst)) {
-            $this->name_pos_lst[$obj_to_add->name()] = count($this->lst());
-        }
         parent::add_direct($obj_to_add);
+        // like the rebuild of the index the first entry of a name is kept;
+        // the key of the appended entry and not the count, which is lower after an unset left a gap
+        if (!$this->lst_name_dirty and !array_key_exists($obj_to_add->name(), $this->name_pos_lst)) {
+            $this->name_pos_lst[$obj_to_add->name()] = array_key_last($this->lst());
+        }
     }
 
     /**

@@ -94,7 +94,6 @@ include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 include_once test_paths::CONST . 'formula_names.php';
-include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_languages.php';
 include_once test_paths::CREATE . 'test_phrases.php';
@@ -201,7 +200,6 @@ use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
-use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 
 // test group (alphabetic by FQN)
@@ -370,9 +368,6 @@ class test_mappers
         sandbox|sandbox_multi|sandbox_link|type_object|db_id_object_non_sandbox $obj
     ): sandbox|sandbox_multi|sandbox_link|type_object|db_id_object_non_sandbox
     {
-        $t_wrd = new test_words($this->env);
-        $t_frm = new test_formulas($this->env);
-        $t_msk = new test_views($this->env);
         switch ($obj::class) {
             case user::class:
                 $obj->name = users::TEST_USER_NAME_UPDATED;
@@ -383,14 +378,16 @@ class test_mappers
             case verb::class:
                 $obj->set_name(verbs::TEST_ADD_RENAMED);
                 break;
+            // the same rename as the sql write update test in triple_tests, because both write the same fixture
             case triple::class:
-                $obj->set_name(triple_names::SYSTEM_TEST_RENAMED);
+                $obj->set_name(word_names::TEST_RENAMED);
                 break;
             case source::class:
                 $obj->set_name(sources::SYSTEM_TEST_RENAMED);
                 break;
+            // the external key is the normal field of a ref, because the phrase and the type identify it
             case ref::class:
-                $obj->set_name(refs::SYSTEM_TEST_RENAMED);
+                $obj->set_external_key(refs::SYSTEM_TEST_RENAMED);
                 break;
             case value::class:
                 $obj->set_value(values::SAMPLE_FLOAT);
@@ -402,8 +399,9 @@ class test_mappers
             case formula::class:
                 $obj->set_name(formula_names::SYSTEM_TEST_RENAMED);
                 break;
+            // the link of a link object is never changed (the do not update a link guard), only the other fields
             case formula_link::class:
-                $obj->set_formula($t_frm->formula());
+                $obj->order_nbr = test_const::FORMULA_LINK_ORDER_NBR + 1;
                 break;
             case result::class:
                 $obj->set_value(results::TV_FLOAT);
@@ -413,13 +411,9 @@ class test_mappers
                 $obj->set_name(views::TEST_RENAMED_NAME);
                 break;
             case view_relation::class:
-                $obj->set_parent($t_msk->view_word_edit());
-                $obj->set_child($t_msk->view_word_log());
                 $obj->set_protection_by_code_id(protection_types::USER);
                 break;
             case term_view::class:
-                $obj->set_term($t_wrd->word()->term());
-                $obj->set_view($t_msk->view());
                 $obj->set_protection_by_code_id(protection_types::ADMIN);
                 break;
             case component::class:
@@ -427,7 +421,6 @@ class test_mappers
                 break;
             case component_link::class:
                 $obj->set_predicate(component_link_type::ALWAYS);
-                $obj->set_view($t_msk->view());
                 break;
             default:
                 log_err('no base object defined for ' . $obj::class);
@@ -540,7 +533,7 @@ class test_mappers
                 $obj = $t_wrd->word_filled_add();
                 break;
             case verb::class:
-                $obj = $t_vrb->verb_filled();
+                $obj = $t_vrb->verb_filled_add();
                 break;
             case triple::class:
                 $wrd = $cac->get_first_word();
@@ -554,7 +547,7 @@ class test_mappers
                 }
                 break;
             case source::class:
-                $obj = $t_src->source_filled();
+                $obj = $t_src->source_filled_add();
                 break;
             case ref::class:
                 $obj = $t_ref->reference_plus();
@@ -572,7 +565,7 @@ class test_mappers
                 $obj = $t_msk->view_filled_add();
                 break;
             case component::class:
-                $obj = $t_cmp->component_filled();
+                $obj = $t_cmp->component_filled_add();
                 break;
             case view_relation::class:
                 $obj = $t_msk->view_relation_filled();
@@ -615,6 +608,9 @@ class test_mappers
                 break;
             case word::class:
                 $obj = $t_wrd->word_add();
+                // an insert writes a new row, so without the fixed snapshot id of the unit tests
+                // (word_names::TEST_ADD_ID), which is the id of another word in the database, e.g. "index"
+                $obj->id = 0;
                 break;
             case verb::class:
                 $obj = $t_vrb->verb_add();
@@ -884,6 +880,8 @@ class test_mappers
             case component_types::SYSTEM_BODY_USER_JOBS:
             case component_types::SYSTEM_BODY_ALL_JOBS:
             case component_types::SYSTEM_BODY_CONFIG_TREE:
+            case component_types::SYSTEM_BODY_IMPORT_PREVIEW:
+            case component_types::FORM_WIKIDATA_ID:
             case component_types::SYSTEM_BODY_ERROR_LOG:
             case component_types::SYSTEM_BODY_ERROR_UPDATE:
             case component_types::LIST_PARENTS_OF_WORD:
@@ -895,7 +893,6 @@ class test_mappers
             case component_types::RANKING_LIST:
             case component_types::RESULTS_RELATED:
             case component_types::PHRASES_RELATED:
-            case component_types::MAIN_VALUE:
             case component_types::BUTTON_REQUEST:
             case component_types::SYSTEM_ADMIN_URL_DELAY:
             case component_types::SYSTEM_ADMIN_LOGIN_FAILS:
@@ -918,6 +915,9 @@ class test_mappers
             case component_types::FORMULA_EDITOR:
             case component_types::FORMULA_SELECTOR:
             case component_types::FORMULA_RESULT_COMPARE:
+            case component_types::SIMPLE_CALCULATOR_TITLE:
+            case component_types::SIMPLE_CALCULATOR_INPUT:
+            case component_types::SIMPLE_CALCULATION_RESULT:
             case component_types::USED_IN_AS_TEXT:
             case component_types::USED_IN_AS_TEXT_WITH_LINK:
             case component_types::FORM_CLASS:
@@ -937,6 +937,8 @@ class test_mappers
             case component_types::ODS_EXPORT:
             case component_types::FORM_SELECT_FILE:
             case component_types::FORM_SELECT_FORMAT_EXPORT:
+            case component_types::FORM_REF_ROWS:
+            case component_types::FORM_TRIPLE_ROWS:
                 $obj = $t_wrd->word_filled();
                 break;
             case component_types::VERB_NAME:
@@ -1386,7 +1388,7 @@ class test_mappers
                 break;
             case db_object::class:
                 if ($msk_id == views::START_ID
-                    or in_array($msk_id, views::CONFIRM_MASKS_IDS)) {
+                    or in_array(url_var::view_code_id($msk_id), views::CONFIRM_MASKS_CODE_IDS, true)) {
                     // for the start page no additional vars in the url are needed
                     $obj = new db_object();
                 } else {
@@ -1920,6 +1922,7 @@ class test_mappers
         $url_array[] = [url_var::TYPE, $trp->type_id($msg)];
         $url_array[] = [url_var::NAME, $trp->name()];
         $url_array[] = [url_var::NAME_GIVEN, $trp->name_given()];
+        $url_array[] = [url_var::PLURAL, $trp->plural];
         $url_array[] = [url_var::DESCRIPTION, $trp->get_description()];
         $url_array[] = [url_var::SHARE, $trp->share_id()];
         $url_array[] = [url_var::PROTECTION, $trp->protection_id()];

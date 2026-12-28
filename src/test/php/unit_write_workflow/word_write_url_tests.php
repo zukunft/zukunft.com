@@ -42,30 +42,41 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once test_paths::UNIT_WORKFLOW . 'word_url_tests.php';
 include_once html_paths::HELPER . 'user_request.php';
+include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'word.php';
+include_once paths::MODEL_REF . 'ref_list.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
+include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
-include_once paths::SHARED . 'api.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'workflows.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
+use DateTime;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\user_request;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
-use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -105,9 +116,9 @@ class word_write_url_tests extends word_url_tests
         // effect - the changing user (usr2) gets the change as an overlay, the owner (usr1) does not
         $this->change_word_by_other_user($t);
 
-        // the same change wrapped in real logins: the first save of a user flips uses_sandbox, which
-        // once nulled the stored password hash (a user rebuilt from the api json carried no hash),
-        // so the re-login after the change is the regression check for that data loss
+        // the same change with the session of a login: the first save of a user flips uses_sandbox, which
+        // must keep the stored password hash (a user rebuilt from the api json carries no hash),
+        // so the check of the hash after the change is the regression check for that data loss
         $this->change_word_by_other_user_with_login($t);
 
         // a rename by a user that does not own the word: the view shown after the rename must
@@ -120,7 +131,7 @@ class word_write_url_tests extends word_url_tests
         $this->change_word_all_sandbox_fields_write($t);
 
         // usr1 creates the filled test word, the word page is shown without a login and again
-        // after a real login of usr2: the snapshots show the page before and after the login
+        // with the session of usr2: the snapshots show the page before and after the login
         // and reproduce a page that is (almost) empty after a login
         $this->word_login_workflow(workflows::WF_WORD_LOGIN_NBR, $t);
 
@@ -128,11 +139,22 @@ class word_write_url_tests extends word_url_tests
         // login of user 1, the logout and the login of user 2
         $this->login_logout_login($t);
 
+        // the add of Bremen via the add word button of a search with the suggestions of wikipedia
+        // and conceptnet, which are read live; skipped for a word of the base data, because the
+        // suggestions are only for a new word and the cleanup would delete the word of the base data
+        $is_base_word = $this->is_base_word(word_names::BREMEN, $t);
+        $t->assert_false('the base data does not have the word ' . word_names::BREMEN, $is_base_word);
+        if (!$is_base_word) {
+            $this->add_word_with_suggestions($t);
+        }
+
 
         $t->subheader($this->ts . 'cleanup');
 
         // cleanup - fallback delete in case a workflow did not persist as expected
         $this->cleanup_test_words($t);
+        // the confirmed triples of Bremen have set the verb "is a" as the last used verb of usr1
+        $t->cleanup_last_used();
 
     }
 
@@ -148,7 +170,7 @@ class word_write_url_tests extends word_url_tests
         $msg = new user_message();
         $t->subheader($this->ts . 'url_to_action & next url');
 
-        $req = new user_request($t->usr1, $this->msg, $this->ui->dto, true, true);
+        $req = new user_request($this->msg, $this->ui->dto, true, true);
 
         $test_name = 'a confirmed add url writes the word to the database';
         $url_arr = [];
@@ -156,12 +178,18 @@ class word_write_url_tests extends word_url_tests
         $url_arr[url_var::NAME] = word_names::TEST_ADD;
         $url_arr[url_var::STEP] = url_var::STEP_CONFIRMED;
         $this->ui->execute_and_next($url_arr, $req);
+        $t->assert_msg($test_name, $req->msg);
         $wrd_chk = new word($t->usr1);
         $t->assert_true($test_name, $wrd_chk->load_by_name(word_names::TEST_ADD, $msg) > 0);
 
         $test_name = '... so it can be deleted';
         $url_arr[url_var::ACTION] = url_var::CRUD_DELETE;
-        $this->ui->execute_and_next($url_arr, $req);
+        // an own message like the new http request of the delete, so that an error of the add does
+        // not stop the reload of the word by the delete (docs/llm/dependent-errors.md); the url has
+        // the name but not the id of the just added word, so this tests the delete by name
+        $del_req = new user_request(new user_message_ui($this->usr), $this->ui->dto, true, true);
+        $this->ui->execute_and_next($url_arr, $del_req);
+        $t->assert_msg($test_name, $del_req->msg);
         $wrd_chk = new word($t->usr1);
         $wrd_chk->load_by_name(word_names::TEST_ADD, $msg);
         // the assert follows a create/delete executed via url and a reload, so a long page timeout is used
@@ -327,12 +355,11 @@ class word_write_url_tests extends word_url_tests
     }
 
     /**
-     * the change_word_by_other_user scenario wrapped in real logins and logouts: usr2 logs in with the
-     * fixed test password, changes the word owned by usr1 (which flips and persists the usr2
-     * uses_sandbox flag), and must still be able to log in again afterwards - the re-login is the
-     * regression check that the sandbox flag save never touches the stored password hash (a user
-     * rebuilt from the api json carried no hash and the save once nulled it, see user::db_fields_changed);
-     * after the re-login usr2 sees the changed description, and the owner login still sees the original
+     * the change_word_by_other_user scenario with the sessions of a login (see login_as): usr2 changes the
+     * word owned by usr1 (which flips and persists the usr2 uses_sandbox flag), and the fixed test
+     * password must still be valid afterwards, which is the regression check that the sandbox flag
+     * save never touches the stored password hash (see user::db_fields_changed);
+     * in a new session usr2 sees the changed description, and the owner still sees the original
      *
      * @param test_cleanup $t the test environment
      */
@@ -456,20 +483,22 @@ class word_write_url_tests extends word_url_tests
         $test_name = 'the base word is created for the owner';
         $t->assert_msg($test_name, $owner_msg);
 
-        // a wrong password is rejected and reported before any change
-        $test_name = 'a wrong password is rejected';
+        // a system user never logs in by the login view, so login_as sets only the session
+        $test_name = 'the right password of a system user is rejected';
         $fail_usr = new user();
         $fail_msg = new user_message();
         $failed_login = $fail_usr->login(
-            users::SYSTEM_TEST_PARTNER_NAME, users::TEST_USER_PASSWORD . ' wrong', $fail_msg);
+            users::SYSTEM_TEST_PARTNER_NAME, users::TEST_USER_PASSWORD, $fail_msg);
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_false($test_name, $failed_login);
+        // the refused login has written a failed login to the system log, which would sum up over the test runs
+        $t->cleanup_login_fail_log(users::SYSTEM_TEST_PARTNER_NAME);
         $this->logout();
 
         // usr2 logs in and changes the word owned by usr1, which creates the usr2 sandbox
         // overlay and flips and persists the usr2 uses_sandbox flag (see sandbox::add_usr_cfg)
-        $changer = $this->login_as($t, 'user 2 can log in before the change', users::SYSTEM_TEST_PARTNER_NAME);
+        $changer = $this->db_user($this->login_as($t, 'user 2 can log in before the change', users::SYSTEM_TEST_PARTNER_NAME));
         $wrd = new word($changer);
         $wrd->load_by_name(word_names::TEST_ADD, $msg);
         $test_name = 'the logged in user 2 can load the base word';
@@ -494,7 +523,7 @@ class word_write_url_tests extends word_url_tests
         // usr2 logs out and in again, which fails if the password hash has been overwritten,
         // and still sees the changed description
         $this->logout();
-        $changer = $this->login_as($t, 'user 2 can log in again after the change', users::SYSTEM_TEST_PARTNER_NAME);
+        $changer = $this->db_user($this->login_as($t, 'user 2 can log in again after the change', users::SYSTEM_TEST_PARTNER_NAME));
         $wrd_changer = new word($changer);
         $wrd_changer->load_by_name(word_names::TEST_ADD, $msg);
         $test_name = 'user 2 sees the changed description after the re-login';
@@ -502,7 +531,7 @@ class word_write_url_tests extends word_url_tests
 
         // usr2 logs out and the owner logs in and still sees the unchanged original
         $this->logout();
-        $owner_in = $this->login_as($t, 'the owner can log in', users::SYSTEM_TEST_NAME);
+        $owner_in = $this->db_user($this->login_as($t, 'the owner can log in', users::SYSTEM_TEST_NAME));
         $wrd_owner = new word($owner_in);
         $wrd_owner->load_by_name(word_names::TEST_ADD, $msg);
         $test_name = 'the owner sees the unchanged description';
@@ -526,7 +555,7 @@ class word_write_url_tests extends word_url_tests
 
     /**
      * the word_login workflow: usr1 creates and owns the all-fields-filled test word, then the
-     * word page is shown without a login, and after a real login of usr2 (like in the browser)
+     * word page is shown without a login, and with the session of usr2 (see login_as)
      * the same page is shown again, so the snapshot files show the page and the url before and
      * after the login (e.g. the dark blue person icon) and a page that is (almost) empty after
      * a login is reproduced and kept visible in the snapshot
@@ -562,8 +591,7 @@ class word_write_url_tests extends word_url_tests
         $t->assert_text_contains($test_name, $html, word_names::TEST_ADD);
         $this->msg->usr = $usr_keep;
 
-        // login: log in usr2 for real like the browser, which also sets the session logged flag
-        $this->ensure_test_password($t, users::SYSTEM_TEST_PARTNER_NAME);
+        // login: set the session of usr2 including the session logged flag
         $this->login_as($t, 'user 2 can log in to view the word page', users::SYSTEM_TEST_PARTNER_NAME);
         $this->step_path .= workflows::NAME_SEP . workflows::STEP_LOGIN;
 
@@ -596,28 +624,64 @@ class word_write_url_tests extends word_url_tests
         $this->ensure_test_password($t, users::SYSTEM_TEST_NAME);
         $this->ensure_test_password($t, users::SYSTEM_TEST_PARTNER_NAME);
 
+        // negative: a wrong password neither logs in nor switches the requesting user
+        $test_name = 'a login with a wrong password is refused';
+        $wrong_url = [
+            url_var::MASK => views::LOGIN_ID,
+            url_var::USERNAME => users::SYSTEM_TEST_NAME,
+            url_var::USER_PASSWORD => strrev(users::TEST_USER_PASSWORD),
+        ];
+        $wrong_msg = new user_message_ui();
+        $this->ui->url_to_action($wrong_url, $wrong_msg, $this->ui->dto, true);
+        // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
+        $t->reset_section_timer();
+        $t->assert_true($test_name, $wrong_msg->has_msg_id(msg_id::PASSWORD_WRONG));
+        $test_name = '... the requesting user stays the ip only user';
+        $t->assert_true($test_name, $wrong_msg->usr->is_ip_only());
+        $test_name = '... and the next requests have no session user';
+        $session_usr_id = $_SESSION[url_var::SESSION_USER_ID] ?? 0;
+        $t->assert($test_name, $session_usr_id, 0);
+        // the refused login has written a failed login to the system log, which would sum up over the test runs
+        $t->cleanup_login_fail_log(users::SYSTEM_TEST_NAME);
+
         // the 'normal page' the flow starts from: the default word view of the math word
         $page_url = [
             url_var::MASK => views::WORD_ID,
             url_var::ID => (string)word_names::MATH_ID,
         ];
-        $login_to_page = api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID;
+        $html_base = new html_base();
+        $login_to_page = $html_base->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID;
 
         $test_name = 'the login link of a normal page carries the page as back target';
         $html_page = $this->ui->url_to_html($page_url, new user_message_ui(), $this->ui->dto, true);
         $t->assert_text_contains($test_name, $html_page, $login_to_page, $t::TIMEOUT_LIMIT_PAGE_LONG);
 
         // user 1 logs in and the page then shows the logout link with the same back target
-        $usr1 = $this->login_as($t, 'user 1 can log in from the normal page', users::SYSTEM_TEST_NAME);
         $msg1 = new user_message_ui();
-        $usr1_ui = new user_ui();
-        $usr1_ui->set_from_json($usr1->api_json(), $msg1);
-        $msg1->usr = $usr1_ui;
+        $msg1->usr = $this->login_as($t, 'user 1 can log in from the normal page', users::SYSTEM_TEST_NAME);
         $test_name = '... and after the login the logout link keeps the page as back target';
         $html_logged = $this->ui->url_to_html($page_url, $msg1, $this->ui->dto, true);
         $t->assert_text_contains($test_name, $html_logged,
-            api::LOGOUT_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID,
+            $html_base->view_url(views::LOGOUT) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID,
             $t::TIMEOUT_LIMIT_PAGE_LONG);
+
+        // the logout writes the logoff time of the account (see frontend::action_logout), which is checked
+        // without the session destroy that the streamed test run cannot do (see logout());
+        // a minute before, because the database keeps the time without the microseconds
+        $logoff_start = new DateTime('-1 minute');
+        $logoff_msg = new user_message_ui();
+        $test_name = 'the logout writes the logoff time of the user';
+        $t->assert_true($test_name, $this->ui->save_logoff($msg1->usr, $logoff_msg));
+        $test_name = '... without a message';
+        $t->assert_msg($test_name, $logoff_msg);
+        $test_name = '... to the account in the database';
+        $t->assert_true($test_name, $this->db_user($msg1->usr)->last_logoff >= $logoff_start);
+        // negative: a visitor without login has no account, so the logout writes nothing
+        $anon_msg = new user_message_ui();
+        $test_name = 'the logout of a visitor without login writes no logoff time';
+        $t->assert_false($test_name, $this->ui->save_logoff(new user_ui(), $anon_msg));
+        $test_name = '... and gives no message';
+        $t->assert_msg($test_name, $anon_msg);
 
         // the logout action forwards the back target to the logout page url; routing only,
         // because a real session destroy is not possible in the streamed test run (see logout())
@@ -627,7 +691,7 @@ class word_write_url_tests extends word_url_tests
             url_var::BACK . url_var::MASK => (string)views::WORD_ID,
             url_var::BACK . url_var::ID => (string)word_names::MATH_ID,
         ];
-        $next_url = $this->ui->url_to_action($logout_request, $usr1, $msg1, $this->ui->dto, false);
+        $next_url = $this->ui->url_to_action($logout_request, $msg1, $this->ui->dto, false);
         $t->assert($test_name, (string)($next_url[url_var::BACK . url_var::MASK] ?? ''), (string)views::WORD_ID);
         $t->assert($test_name . ' id', (string)($next_url[url_var::BACK . url_var::ID] ?? ''), (string)word_names::MATH_ID);
         $this->logout();
@@ -637,7 +701,7 @@ class word_write_url_tests extends word_url_tests
         $html_logout_page = $this->ui->url_to_html($next_url, new user_message_ui(), $this->ui->dto, true);
         $t->assert_text_contains($test_name, $html_logout_page, $login_to_page, $t::TIMEOUT_LIMIT_PAGE_LONG);
         $t->assert_text_not_contains($test_name, $html_logout_page,
-            api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::LOGOUT_ID);
+            $html_base->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::LOGOUT_ID);
 
         // the second user can log in after the logout
         $this->login_as($t, 'user 2 can log in after the logout', users::SYSTEM_TEST_PARTNER_NAME);
@@ -645,29 +709,37 @@ class word_write_url_tests extends word_url_tests
     }
 
     /**
-     * log in the given user with the fixed test password via the login action of the login form, like
-     * the browser, so the session vars are set by frontend::start_user_session, and report the result
+     * set the session of the given system test user like frontend::start_user_session, because a system user never logs
+     * in by the login view (see user::can_login); login_write_url_tests checks the login of a normal user
      *
      * @param test_cleanup $t the test environment
      * @param string $test_name the name of the login check shown in the test log
      * @param string $usr_name the name of the user to log in
-     * @return user the logged in user e.g. to load the word as this user
+     * @return user_ui the logged in user, to which the login has switched the requesting user of the message
      */
-    private function login_as(test_cleanup $t, string $test_name, string $usr_name): user
+    private function login_as(test_cleanup $t, string $test_name, string $usr_name): user_ui
     {
-        $login_url = [
-            url_var::MASK => views::LOGIN_ID,
-            url_var::USERNAME => $usr_name,
-            url_var::USER_PASSWORD => users::TEST_USER_PASSWORD,
-        ];
-        $login_msg = new user_message_ui();
         $db_usr = new user();
-        $this->ui->url_to_action($login_url, $db_usr, $login_msg, $this->ui->dto, true);
-        // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
-        $t->reset_section_timer();
-        // assert via the login message so a failed login shows the reason, not just a false
-        $t->assert_msg($test_name, $login_msg);
-        $t->assert($test_name . ' for the next requests', $_SESSION[url_var::SESSION_USER_ID] ?? 0, $db_usr->id());
+        $db_usr->load_by_name($usr_name, new user_message());
+        $_SESSION[url_var::SESSION_USER_ID] = $db_usr->id();
+        $_SESSION[url_var::USERNAME_HUMAN] = $usr_name;
+        $_SESSION[url_var::SESSION_LOGGED] = true;
+        $usr_ui = new user_ui($db_usr->api_json());
+        $t->assert($test_name . ' as the requesting user', $usr_ui->name(), $usr_name);
+        return $usr_ui;
+    }
+
+    /**
+     * the backend user of a logged in frontend user, because the test checks the database
+     * with backend objects such as word, which need the backend user
+     *
+     * @param user_ui $usr_ui the logged in user as the frontend knows it
+     * @return user the same user loaded from the database
+     */
+    private function db_user(user_ui $usr_ui): user
+    {
+        $db_usr = new user();
+        $db_usr->load_by_id($usr_ui->id(), new user_message());
         return $db_usr;
     }
 
@@ -686,47 +758,166 @@ class word_write_url_tests extends word_url_tests
     }
 
     /**
-     * make sure the user with the given name can log in with the fixed test password
-     * (users::TEST_USER_PASSWORD) without rewriting an already matching hash on every run;
-     * the user is loaded fresh by name - the same key user::login uses - so the check and the
-     * login always read the same database row, independent of the shared test user objects
-     *
-     * @param test_cleanup $t the test environment
-     * @param string $usr_name the name of the test user that needs the fixed test password
-     * @return void
-     */
-    private function ensure_test_password(test_cleanup $t, string $usr_name): void
-    {
-        $msg = new user_message();
-        $db_usr = new user();
-        $db_usr->load_by_name($usr_name, $msg);
-        $pw_hash = $db_usr->get_password();
-        if ($pw_hash == null or !password_verify(users::TEST_USER_PASSWORD, $pw_hash)) {
-            $pw_msg = new user_message($db_usr);
-            $db_usr->set_password(users::TEST_USER_PASSWORD, $pw_msg);
-            $db_usr->save($pw_msg);
-            $test_name = 'the test password is set for ' . $usr_name;
-            $t->assert_msg($test_name, $pw_msg);
-        }
-        // check the written state the way the login will read it, so a later login failure
-        // can be separated into a setup problem (this fails too) or a change in between
-        $chk_usr = new user();
-        $chk_usr->load_by_name($usr_name, $msg);
-        $pw_ok = password_verify(users::TEST_USER_PASSWORD, $chk_usr->get_password() ?? '');
-        // the bcrypt hash checks and creation are intentionally slow,
-        // so they are not charged to the assert timing
-        $t->reset_section_timer();
-        $test_name = 'the test password verifies for ' . $usr_name;
-        $t->assert_true($test_name, $pw_ok);
-    }
-
-    /**
      * TODO Prio 2 review
      * delete the workflow test words (and their user sandbox rows) from the database so a run is not
      * affected by leftovers of a previous run
      *
      * @param test_cleanup $t the test environment
      */
+    /**
+     * the add of Bremen via the add word button of a search: the button reads the description of the
+     * wikipedia page Bremen and the 'is a' concepts of conceptnet, which fill the add view, and the
+     * confirm writes the word with its references and 'is a' triples; the suggestions are read live, so
+     * the steps are checked by their result and not by page snapshots; while the conceptnet api does not
+     * answer, the triples come from the "instance of" items of wikidata, and if neither answers, the info
+     * that no triple is suggested is checked instead of the triples
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function add_word_with_suggestions(test_cleanup $t): void
+    {
+        $msg = new user_message($t->usr1);
+        $t->subheader($this->ts . 'add word suggestions');
+        $this->cleanup_suggested_word($t);
+        // usr1 requests the add and not usr2 of the login workflow before (see wf_start), because the
+        // confirmed triples set the verb as the last used verb of the requesting user
+        $usr_ui = new user_ui($t->usr1->api_json());
+
+        // the url of the add word button of the search of Bremen (see system_page::add_word_button)
+        $btn_url = [
+            url_var::MASK => views::WORD_ADD_DETAIL_ID,
+            url_var::NAME => word_names::BREMEN,
+            url_var::STEP => url_var::STEP_CONFIRM,
+            url_var::REFRESH => url_var::REFRESH_SUGGEST,
+        ];
+        $sug_msg = new user_message_ui($usr_ui);
+        $add_url = $this->ui->url_with_word_suggestions($btn_url, $sug_msg, false);
+        $test_name = 'the add word button of a search opens the add view';
+        $t->assert_false($test_name, array_key_exists(url_var::STEP, $add_url));
+        // negative: the steps of the collection are shown only below the loading text, not on the add view
+        $test_name = '... without the steps of the collection e.g. the wikipedia page';
+        $wiki_url = ref_types::WIKIPEDIA_PAGE_URL . word_names::BREMEN;
+        $t->assert_text_not_contains($test_name, $sug_msg->get_last_info_html(), $wiki_url);
+        $test_name = '... with the description of the wikipedia page ' . word_names::BREMEN;
+        $t->assert_true($test_name, ($add_url[url_var::DESCRIPTION] ?? '') != '');
+        $test_name = '... and at least the wikipedia and the wikidata reference';
+        $t->assert_true($test_name, count(url_var::ref_rows($add_url)) >= 2);
+        $parents = array_column(url_var::triple_rows($add_url), url_var::PHRASE_TO);
+        if ($parents == []) {
+            $test_name = '... and without a group of conceptnet and wikidata the info that no triple is suggested';
+            $t->assert_text_contains($test_name, $sug_msg->get_last_info_html(), word_names::BREMEN);
+        }
+        // only the parent words that the confirm adds are removed again, never e.g. the city of the base data
+        $new_parents = [];
+        foreach ($parents as $parent) {
+            if (!$this->is_phrase_name($parent, $t)) {
+                $new_parents[] = $parent;
+            }
+        }
+
+        // the confirm of the add view writes the word with its references and triples
+        $cnf_url = $add_url;
+        $cnf_url[url_var::STEP] = url_var::STEP_CONFIRMED;
+        $req = new user_request(new user_message_ui($usr_ui), $this->ui->dto, true, true);
+        $this->ui->execute_and_next($cnf_url, $req);
+        $test_name = 'the confirm of the suggestions writes the word ' . word_names::BREMEN;
+        $t->assert_msg($test_name, $req->msg);
+        $wrd = new word($t->usr1);
+        $wrd->load_by_name(word_names::BREMEN, $msg);
+        $t->assert_true($test_name, $wrd->id() > 0, $t::TIMEOUT_LIMIT_PAGE_LONG);
+        $test_name = '... with the description of wikipedia';
+        $t->assert($test_name, $wrd->description ?? '', $add_url[url_var::DESCRIPTION] ?? '');
+        $test_name = '... and the suggested references';
+        $ref_lst = new ref_list($t->usr1);
+        $ref_lst->load_by_phr_id($wrd->phrase()->id(), $msg);
+        $t->assert($test_name, $ref_lst->count(), count(url_var::ref_rows($add_url)));
+        $test_name = '... and an "is a" triple of each suggested parent';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->load_by_phr($wrd->phrase(), $msg);
+        $t->assert($test_name, $trp_lst->count(), count($parents));
+
+        $this->cleanup_suggested_word($t, $new_parents);
+    }
+
+    /**
+     * @param string $name the name of the word that a workflow adds and deletes e.g. "Bremen"
+     * @param test_cleanup $t the test environment
+     * @return bool true if the pod has a word with this name that the system user owns
+     */
+    private function is_base_word(string $name, test_cleanup $t): bool
+    {
+        $msg = new user_message($t->usr_system);
+        $wrd = new word($t->usr_system);
+        return ($wrd->load_by_name($name, $msg) > 0 and $wrd->owner_id() == $t->usr_system->id());
+    }
+
+    /**
+     * @param string $name the name of a suggested parent e.g. "city"
+     * @param test_cleanup $t the test environment
+     * @return bool true if the pod has a word or a triple with this name
+     */
+    private function is_phrase_name(string $name, test_cleanup $t): bool
+    {
+        $msg = new user_message($t->usr1);
+        $wrd = new word($t->usr1);
+        $trp = new triple($t->usr1);
+        return ($wrd->load_by_name($name, $msg) > 0 or $trp->load_by_name($name, $msg) > 0);
+    }
+
+    /**
+     * remove Bremen with its triples and references and the parent words that the workflow has added,
+     * also the leftovers of an earlier run of the workflow
+     *
+     * @param test_cleanup $t the test environment
+     * @param array $new_parents the names of the parent words that the workflow has added
+     * @return void
+     */
+    private function cleanup_suggested_word(test_cleanup $t, array $new_parents = []): void
+    {
+        $msg = new user_message($t->usr1);
+        // loaded by the system user, so that a triple excluded by a test user is found too
+        $wrd = new word($t->usr_system);
+        if ($wrd->load_by_name(word_names::BREMEN, $msg) > 0) {
+            $trp_lst = new triple_list($t->usr_system);
+            $trp_lst->load_by_phr($wrd->phrase(), $msg);
+            // the change log of a test row is removed before the row (see docs/llm/testing.md)
+            foreach ($trp_lst->lst() as $trp) {
+                // a parent word of a test user is a leftover of an earlier run e.g. "big city", because
+                // the parent words of the base data are owned by the system user
+                $to_name = $trp->to_name() ?? '';
+                if ($this->is_test_user_word($to_name, $t)) {
+                    $new_parents[] = $to_name;
+                }
+                $t->cleanup_change_log($trp, [$trp->name()]);
+                // by the owner, because e.g. a triple of usr2 is only excluded by the delete of usr1,
+                // which keeps Bremen and the parent words in use (see word::used_by_data)
+                $t->del_by_owner($trp, $msg);
+            }
+            $t->cleanup_leftover_refs($wrd->phrase(), $msg);
+        }
+        $t->cleanup_change_log($wrd, [word_names::BREMEN]);
+        $t->write_named_cleanup($wrd, word_names::BREMEN);
+        $new_parents = array_unique($new_parents);
+        $t->cleanup_change_log($wrd, $new_parents);
+        foreach ($new_parents as $parent) {
+            $t->write_named_cleanup(new word($t->usr1), $parent);
+        }
+        $t->assert_msg($this->ts . 'cleanup of ' . word_names::BREMEN, $msg);
+    }
+
+    /**
+     * @param string $name the name of a parent word of Bremen e.g. "big city"
+     * @param test_cleanup $t the test environment
+     * @return bool true if the pod has a word with this name that a test user owns
+     */
+    private function is_test_user_word(string $name, test_cleanup $t): bool
+    {
+        $msg = new user_message($t->usr_system);
+        $wrd = new word($t->usr_system);
+        $found = ($name != '' and $wrd->load_by_name($name, $msg) > 0);
+        return ($found and in_array($wrd->owner_id(), [$t->usr1->id(), $t->usr2->id()]));
+    }
+
     private function cleanup_test_words(test_cleanup $t): void
     {
         $wrd = new word($t->usr1);

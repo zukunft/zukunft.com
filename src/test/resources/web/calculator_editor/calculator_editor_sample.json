@@ -1,0 +1,1468 @@
+{
+  "pod": "zukunft.com",
+  "type": "phraseData",
+  "user": "zukunft.com system test",
+  "version": "0.0.3",
+  "time": "2026-10-29 12:00:00",
+  "selection": [
+    {
+      "name": "sample house",
+      "description": "a fictional house of the sample calculator: 150 m² living space, heated by a heat pump"
+    }
+  ],
+  "description": "Sample of the calculator editor json, which uses every structure that the calculator editor reads and every proposed structure at least once (see docs/json_structure.md); the numbers are fictional",
+  "words": [
+    {
+      "name": "house heating",
+      "description": "the heating of a house, which holds the calculator lists and the texts of the page"
+    },
+    {
+      "name": "sample house",
+      "description": "the page phrase, whose values and results the page shows"
+    },
+    {
+      "name": "heated area"
+    },
+    {
+      "name": "living space"
+    },
+    {
+      "name": "square metre"
+    },
+    {
+      "name": "heating system"
+    },
+    {
+      "name": "heat pump"
+    },
+    {
+      "name": "oil boiler"
+    },
+    {
+      "name": "district heating"
+    },
+    {
+      "name": "wood pellets"
+    },
+    {
+      "name": "insulation standard"
+    },
+    {
+      "name": "Minergie"
+    },
+    {
+      "name": "old building"
+    },
+    {
+      "name": "heat pump efficiency"
+    },
+    {
+      "name": "oil price"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "heat demand"
+    },
+    {
+      "name": "annual heat demand"
+    },
+    {
+      "name": "heat demand per area"
+    },
+    {
+      "name": "renewable share"
+    },
+    {
+      "name": "saving"
+    },
+    {
+      "name": "energy cost"
+    },
+    {
+      "name": "energy cost today"
+    },
+    {
+      "name": "first year"
+    },
+    {
+      "name": "lifetime"
+    },
+    {
+      "name": "fuel"
+    },
+    {
+      "name": "heating oil"
+    },
+    {
+      "name": "electricity"
+    },
+    {
+      "name": "price"
+    },
+    {
+      "name": "average"
+    },
+    {
+      "name": "2026"
+    },
+    {
+      "name": "kWh"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "litre"
+    },
+    {
+      "name": "CHF"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "solar thermal"
+    },
+    {
+      "name": "occupant"
+    },
+    {
+      "name": "first"
+    },
+    {
+      "name": "day"
+    },
+    {
+      "name": "heat pump capacity gap",
+      "description": "the heat demand minus the heat that the heat pump can deliver in a year"
+    },
+    {
+      "name": "billing unit"
+    },
+    {
+      "name": "expected"
+    },
+    {
+      "name": "budget case"
+    },
+    {
+      "name": "heat pump switch",
+      "description": "the decision that the arguments of the page are about"
+    },
+    {
+      "name": "low running cost"
+    },
+    {
+      "name": "quiet operation"
+    },
+    {
+      "name": "high purchase price"
+    },
+    {
+      "name": "annual saving"
+    },
+    {
+      "name": "saving threshold"
+    },
+    {
+      "name": "stay"
+    },
+    {
+      "name": "switch"
+    },
+    {
+      "name": "undecided"
+    },
+    {
+      "name": "difference"
+    },
+    {
+      "name": "heated area 100"
+    },
+    {
+      "name": "heated area 200"
+    },
+    {
+      "name": "oil price low"
+    },
+    {
+      "name": "oil price high"
+    }
+  ],
+  "triples": [
+    {
+      "name": "kWh per year",
+      "type": "measure unit",
+      "from": "kWh",
+      "verb": "per",
+      "to": "year"
+    },
+    {
+      "name": "kWh per square metre",
+      "type": "measure unit",
+      "from": "kWh",
+      "verb": "per",
+      "to": "square metre"
+    },
+    {
+      "name": "CHF per litre",
+      "type": "measure unit",
+      "from": "CHF",
+      "verb": "per",
+      "to": "litre"
+    },
+    {
+      "name": "CHF per kWh",
+      "type": "measure unit",
+      "from": "CHF",
+      "verb": "per",
+      "to": "kWh"
+    },
+    {
+      "name": "litre per day",
+      "type": "measure unit",
+      "from": "litre",
+      "verb": "per",
+      "to": "day"
+    },
+    {
+      "from": "m²",
+      "verb": "is symbol for",
+      "to": "square metre"
+    },
+    {
+      "from": "%",
+      "verb": "is symbol for",
+      "to": "percent"
+    },
+    {
+      "name": "house heating label",
+      "description": "Heating costs of a house",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating hint",
+      "description": "Compare the heat demand and the energy costs of a heating system for your house.",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating inputs",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "house heating inputs label",
+      "description": "Your house",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating input heated area",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "heated area"
+    },
+    {
+      "name": "house heating input heated area label",
+      "description": "Heated living space",
+      "from": "house heating input heated area",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating input heated area hint",
+      "description": "the floor area of all heated rooms",
+      "from": "house heating input heated area",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "field heated area",
+      "from": "heated area",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "heated area input kind",
+      "from": "heated area",
+      "verb": "has a",
+      "to": "living space"
+    },
+    {
+      "name": "heated area field value phrase",
+      "description": "the input shows and stores the value of the living space and not of the whole building",
+      "from": "heated area input kind",
+      "verb": "can be",
+      "to": "field value phrases"
+    },
+    {
+      "name": "house heating input heating system",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "heating system"
+    },
+    {
+      "name": "house heating input heating system order",
+      "from": "house heating input heating system",
+      "verb": "is follower of",
+      "to": "house heating input heated area"
+    },
+    {
+      "name": "field heating system",
+      "from": "heating system",
+      "verb": "can be",
+      "to": "phrase selector"
+    },
+    {
+      "name": "heating system option heat pump",
+      "from": "heating system",
+      "verb": "has a",
+      "to": "heat pump"
+    },
+    {
+      "name": "heating system option heat pump label",
+      "description": "Heat pump (air/water)",
+      "from": "heating system option heat pump",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "heating system option oil boiler",
+      "from": "heating system",
+      "verb": "has a",
+      "to": "oil boiler"
+    },
+    {
+      "name": "heating system option oil boiler order",
+      "from": "heating system option oil boiler",
+      "verb": "is follower of",
+      "to": "heating system option heat pump"
+    },
+    {
+      "from": "district heating",
+      "verb": "is a",
+      "to": "heating system"
+    },
+    {
+      "from": "wood pellets",
+      "verb": "is a",
+      "to": "heating system"
+    },
+    {
+      "name": "wood pellets order",
+      "from": "wood pellets",
+      "verb": "is follower of",
+      "to": "district heating"
+    },
+    {
+      "name": "heating system of the sample house",
+      "from": "sample house",
+      "verb": "uses",
+      "to": "heat pump"
+    },
+    {
+      "name": "house heating input insulation standard",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "insulation standard"
+    },
+    {
+      "name": "house heating input insulation standard order",
+      "from": "house heating input insulation standard",
+      "verb": "is follower of",
+      "to": "house heating input heating system"
+    },
+    {
+      "name": "field insulation standard",
+      "from": "insulation standard",
+      "verb": "can be",
+      "to": "phrase selector"
+    },
+    {
+      "name": "insulation standard options",
+      "description": "the standards offered by the selector are the phrases of the insulation standard values",
+      "from": "insulation standard",
+      "verb": "can be",
+      "to": "field phrase selector value based"
+    },
+    {
+      "name": "house heating input heat demand per area",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "heat demand per area"
+    },
+    {
+      "name": "house heating input heat demand per area order",
+      "from": "house heating input heat demand per area",
+      "verb": "is follower of",
+      "to": "house heating input insulation standard"
+    },
+    {
+      "name": "house heating input heat demand per area read only",
+      "description": "proposed: the field shows the result of the insulation standard and cannot be changed",
+      "from": "house heating input heat demand per area",
+      "verb": "has a",
+      "to": "calculator read only"
+    },
+    {
+      "name": "house heating input solar thermal",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "solar thermal"
+    },
+    {
+      "name": "house heating input solar thermal order",
+      "from": "house heating input solar thermal",
+      "verb": "is follower of",
+      "to": "house heating input heat demand per area"
+    },
+    {
+      "name": "house heating input solar thermal label",
+      "description": "Solar thermal collectors for the hot water",
+      "from": "house heating input solar thermal",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "field solar thermal",
+      "description": "proposed: a checkbox, whose value is 1 if checked and 0 if not",
+      "from": "solar thermal",
+      "verb": "can be",
+      "to": "calculator checkbox"
+    },
+    {
+      "name": "house heating input occupant",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "occupant"
+    },
+    {
+      "name": "house heating input occupant order",
+      "from": "house heating input occupant",
+      "verb": "is follower of",
+      "to": "house heating input solar thermal"
+    },
+    {
+      "name": "house heating input occupant label",
+      "description": "Hot water per occupant",
+      "from": "house heating input occupant",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating input occupant repeat",
+      "description": "proposed: one field per occupant, which the user can add and remove",
+      "from": "house heating input occupant",
+      "verb": "has a",
+      "to": "calculator repeat"
+    },
+    {
+      "name": "first occupant",
+      "from": "occupant",
+      "verb": "kind of",
+      "to": "first"
+    },
+    {
+      "name": "first occupant instance",
+      "description": "proposed: the instances of a repeated input are the phrases that is a the item phrase",
+      "from": "first occupant",
+      "verb": "is a",
+      "to": "occupant"
+    },
+    {
+      "name": "heat pump capacity gap warning",
+      "description": "The heat demand exceeds the capacity of the heat pump.",
+      "from": "heat pump capacity gap",
+      "verb": "has a",
+      "to": "calculator warning"
+    },
+    {
+      "name": "house heating inputs download",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "calculator download"
+    },
+    {
+      "name": "house heating inputs printable report",
+      "from": "house heating inputs",
+      "verb": "has a",
+      "to": "calculator printable report"
+    },
+    {
+      "name": "house heating assumptions",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "house heating assumption heat pump efficiency",
+      "from": "house heating assumptions",
+      "verb": "has a",
+      "to": "heat pump efficiency"
+    },
+    {
+      "name": "heat pump efficiency label",
+      "description": "Seasonal performance factor",
+      "from": "heat pump efficiency",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "heat pump efficiency hint",
+      "description": "the heat delivered per kWh of electricity over a whole year",
+      "from": "heat pump efficiency",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating assumption oil price",
+      "from": "house heating assumptions",
+      "verb": "has a",
+      "to": "oil price"
+    },
+    {
+      "name": "house heating assumption oil price order",
+      "from": "house heating assumption oil price",
+      "verb": "is follower of",
+      "to": "house heating assumption heat pump efficiency"
+    },
+    {
+      "name": "house heating assumption oil price hint",
+      "description": "the price of heating oil delivered to the house",
+      "from": "house heating assumption oil price",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating result columns",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "house heating result columns label",
+      "description": "Results",
+      "from": "house heating result columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating result columns colour",
+      "from": "house heating result columns",
+      "verb": "has a",
+      "to": "calculator colour"
+    },
+    {
+      "name": "house heating column first year",
+      "from": "house heating result columns",
+      "verb": "has a",
+      "to": "first year"
+    },
+    {
+      "name": "house heating column lifetime",
+      "from": "house heating result columns",
+      "verb": "has a",
+      "to": "lifetime"
+    },
+    {
+      "name": "house heating column lifetime order",
+      "from": "house heating column lifetime",
+      "verb": "is follower of",
+      "to": "house heating column first year"
+    },
+    {
+      "name": "house heating column lifetime label",
+      "description": "20 years",
+      "from": "house heating column lifetime",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating row groups",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "house heating rows heat demand",
+      "from": "house heating row groups",
+      "verb": "has a",
+      "to": "heat demand"
+    },
+    {
+      "name": "house heating row annual heat demand",
+      "from": "house heating rows heat demand",
+      "verb": "has a",
+      "to": "annual heat demand"
+    },
+    {
+      "name": "house heating row annual heat demand label",
+      "description": "Heat demand",
+      "from": "house heating row annual heat demand",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating row annual heat demand hint",
+      "description": "the heat for the rooms and the hot water",
+      "from": "house heating row annual heat demand",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating row annual heat demand highlight",
+      "from": "house heating row annual heat demand",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "annual heat demand side result",
+      "from": "annual heat demand",
+      "verb": "has a",
+      "to": "heat demand per area"
+    },
+    {
+      "name": "house heating row renewable share",
+      "from": "house heating rows heat demand",
+      "verb": "has a",
+      "to": "renewable share"
+    },
+    {
+      "name": "house heating row renewable share order",
+      "from": "house heating row renewable share",
+      "verb": "is follower of",
+      "to": "house heating row annual heat demand"
+    },
+    {
+      "name": "house heating row renewable share filter",
+      "from": "house heating row renewable share",
+      "verb": "with",
+      "to": "heat pump"
+    },
+    {
+      "name": "renewable share highlight",
+      "from": "renewable share",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "house heating rows saving",
+      "from": "house heating row groups",
+      "verb": "has a",
+      "to": "saving"
+    },
+    {
+      "name": "house heating rows saving order",
+      "from": "house heating rows saving",
+      "verb": "is follower of",
+      "to": "house heating rows heat demand"
+    },
+    {
+      "name": "house heating rows saving label",
+      "description": "Saving compared with today",
+      "from": "house heating rows saving",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating rows saving signed",
+      "from": "house heating rows saving",
+      "verb": "has a",
+      "to": "calculator signed"
+    },
+    {
+      "name": "saving heat pump",
+      "from": "saving",
+      "verb": "with",
+      "to": "heat pump"
+    },
+    {
+      "name": "saving oil boiler",
+      "from": "saving",
+      "verb": "with",
+      "to": "oil boiler"
+    },
+    {
+      "name": "heat pump label",
+      "description": "Heat pump",
+      "from": "heat pump",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating row saving heat pump",
+      "from": "house heating rows saving",
+      "verb": "has a",
+      "to": "saving heat pump"
+    },
+    {
+      "name": "house heating row saving oil boiler",
+      "from": "house heating rows saving",
+      "verb": "has a",
+      "to": "saving oil boiler"
+    },
+    {
+      "name": "house heating row saving oil boiler order",
+      "from": "house heating row saving oil boiler",
+      "verb": "is follower of",
+      "to": "house heating row saving heat pump"
+    },
+    {
+      "name": "house heating detail tables",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "house heating detail tables label",
+      "description": "Details and sources",
+      "from": "house heating detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating detail fuel",
+      "from": "house heating detail tables",
+      "verb": "has a",
+      "to": "fuel"
+    },
+    {
+      "name": "house heating detail fuel label",
+      "description": "Energy prices",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "from": "heating oil",
+      "verb": "is a",
+      "to": "fuel"
+    },
+    {
+      "from": "electricity",
+      "verb": "is a",
+      "to": "fuel"
+    },
+    {
+      "name": "house heating detail column price",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "price"
+    },
+    {
+      "name": "house heating detail column price filter",
+      "from": "house heating detail column price",
+      "verb": "with",
+      "to": "2026"
+    },
+    {
+      "name": "house heating detail fuel average",
+      "from": "house heating detail fuel",
+      "verb": "with",
+      "to": "average"
+    },
+    {
+      "name": "house heating detail fuel average highlight",
+      "from": "house heating detail fuel average",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "house heating detail fuel section",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "calculator section"
+    },
+    {
+      "name": "house heating detail fuel row number",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "calculator row number"
+    },
+    {
+      "name": "house heating detail fuel ranking",
+      "description": "proposed: the rows are ordered by their price, the highest first",
+      "from": "house heating detail fuel",
+      "verb": "is ranked by",
+      "to": "price"
+    },
+    {
+      "name": "house heating detail column price editable",
+      "from": "house heating detail column price",
+      "verb": "has a",
+      "to": "calculator editable"
+    },
+    {
+      "name": "house heating detail column price diagram",
+      "from": "house heating detail column price",
+      "verb": "has a",
+      "to": "calculator diagram"
+    },
+    {
+      "name": "house heating detail column billing unit",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "billing unit"
+    },
+    {
+      "name": "house heating detail column billing unit order",
+      "from": "house heating detail column billing unit",
+      "verb": "is follower of",
+      "to": "house heating detail column price"
+    },
+    {
+      "name": "house heating detail column billing unit phrase",
+      "description": "proposed: the column shows the billing unit of the prices of the fuel, e.g. CHF per kWh",
+      "from": "house heating detail column billing unit",
+      "verb": "has a",
+      "to": "calculator phrase column"
+    },
+    {
+      "name": "CHF per kWh billing unit",
+      "from": "CHF per kWh",
+      "verb": "is a",
+      "to": "billing unit"
+    },
+    {
+      "name": "house heating detail fuel page independent",
+      "description": "proposed: the energy prices are the same for every house, so the table shows the prices without the page phrase",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "calculator page independent"
+    },
+    {
+      "name": "house heating detail fuel import",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "calculator file import"
+    },
+    {
+      "name": "house heating detail fuel import label",
+      "description": "Import energy prices",
+      "from": "house heating detail fuel import",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating detail fuel copy",
+      "from": "house heating detail fuel",
+      "verb": "has a",
+      "to": "calculator copy"
+    },
+    {
+      "name": "house heating checks",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator check"
+    },
+    {
+      "name": "house heating checks label",
+      "description": "Check against the energy certificate",
+      "from": "house heating checks",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating notes",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "house heating note sizing",
+      "description": "A heat pump sized for the coldest day runs most of the year at part load, which lowers its efficiency.",
+      "from": "house heating notes",
+      "verb": "has a",
+      "to": "heat pump efficiency"
+    },
+    {
+      "name": "house heating note sizing label",
+      "description": "Sizing",
+      "from": "house heating note sizing",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating more",
+      "description": "proposed: The page compares the running cost only; a subsidy for the purchase is not included {source:sample fuel price statistic}.",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "house heating input heated area tag",
+      "description": "measured 50-500",
+      "from": "house heating input heated area",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "house heating input heated area slider",
+      "description": "proposed: the input also shows a slider, here with a larger step than the number field",
+      "from": "house heating input heated area",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "house heating rows saving hint",
+      "description": "proposed: {result:saving heat pump:0} CHF in the first year with the prices of {source:sample fuel price statistic}",
+      "from": "house heating rows saving",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating presets",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator preset"
+    },
+    {
+      "name": "house heating preset budget case",
+      "from": "house heating presets",
+      "verb": "has a",
+      "to": "budget case"
+    },
+    {
+      "name": "house heating preset budget case label",
+      "description": "Small budget",
+      "from": "house heating preset budget case",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating preset budget case hint",
+      "description": "a small house with a simple heat pump",
+      "from": "house heating preset budget case",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating arguments",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator argument"
+    },
+    {
+      "name": "house heating arguments label",
+      "description": "For the heat pump | Against the heat pump",
+      "from": "house heating arguments",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "low running cost argument",
+      "description": "proposed: Electricity for a heat pump costs about {num:820 CHF} less per year {source:sample fuel price statistic}.",
+      "from": "low running cost",
+      "verb": "supports",
+      "to": "heat pump switch"
+    },
+    {
+      "name": "low running cost argument label",
+      "description": "Low running cost",
+      "from": "low running cost argument",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "quiet operation argument",
+      "description": "A modern outdoor unit is hardly audible.",
+      "from": "quiet operation",
+      "verb": "supports",
+      "to": "heat pump switch"
+    },
+    {
+      "name": "high purchase price argument",
+      "description": "The purchase costs several times the price of a new boiler.",
+      "from": "high purchase price",
+      "verb": "limits",
+      "to": "heat pump switch"
+    },
+    {
+      "name": "house heating argument low running cost",
+      "from": "house heating arguments",
+      "verb": "has a",
+      "to": "low running cost argument"
+    },
+    {
+      "name": "house heating argument quiet operation",
+      "from": "house heating arguments",
+      "verb": "has a",
+      "to": "quiet operation argument"
+    },
+    {
+      "name": "house heating argument quiet operation order",
+      "from": "house heating argument quiet operation",
+      "verb": "is follower of",
+      "to": "house heating argument low running cost"
+    },
+    {
+      "name": "house heating argument high purchase price",
+      "from": "house heating arguments",
+      "verb": "has a",
+      "to": "high purchase price argument"
+    },
+    {
+      "name": "house heating verdict",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator verdict"
+    },
+    {
+      "name": "house heating verdict result",
+      "from": "house heating verdict",
+      "verb": "with",
+      "to": "annual saving"
+    },
+    {
+      "name": "house heating verdict threshold",
+      "from": "house heating verdict",
+      "verb": "with",
+      "to": "saving threshold"
+    },
+    {
+      "name": "house heating verdict threshold order",
+      "from": "house heating verdict threshold",
+      "verb": "is follower of",
+      "to": "house heating verdict result"
+    },
+    {
+      "name": "house heating verdict stay",
+      "from": "house heating verdict",
+      "verb": "has a",
+      "to": "stay"
+    },
+    {
+      "name": "house heating verdict stay label",
+      "description": "Keep the current heating",
+      "from": "house heating verdict stay",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating verdict stay hint",
+      "description": "proposed: The heat pump costs {result:annual saving:0} CHF per year compared with today.",
+      "from": "house heating verdict stay",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating verdict switch",
+      "from": "house heating verdict",
+      "verb": "has a",
+      "to": "switch"
+    },
+    {
+      "name": "house heating verdict switch order",
+      "from": "house heating verdict switch",
+      "verb": "is follower of",
+      "to": "house heating verdict stay"
+    },
+    {
+      "name": "house heating verdict switch label",
+      "description": "Switch to the heat pump",
+      "from": "house heating verdict switch",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating verdict undecided",
+      "from": "house heating verdict",
+      "verb": "has a",
+      "to": "undecided"
+    },
+    {
+      "name": "house heating verdict undecided order",
+      "from": "house heating verdict undecided",
+      "verb": "is follower of",
+      "to": "house heating verdict switch"
+    },
+    {
+      "name": "house heating verdict undecided label",
+      "description": "Undecided on cost",
+      "from": "house heating verdict undecided",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating verdict scale",
+      "description": "keep the heating | -500 ... 0 ... +500 CHF | switch",
+      "from": "house heating verdict",
+      "verb": "has a",
+      "to": "calculator scale"
+    },
+    {
+      "name": "house heating verdict note",
+      "description": "The verdict compares the running cost only.",
+      "from": "house heating verdict",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "house heating column difference",
+      "from": "house heating result columns",
+      "verb": "has a",
+      "to": "difference"
+    },
+    {
+      "name": "house heating column difference order",
+      "from": "house heating column difference",
+      "verb": "is follower of",
+      "to": "house heating column lifetime"
+    },
+    {
+      "name": "house heating column difference flag",
+      "description": "proposed: the column shows the first year minus the lifetime column",
+      "from": "house heating column difference",
+      "verb": "has a",
+      "to": "calculator difference"
+    },
+    {
+      "name": "house heating row annual heat demand cells",
+      "from": "house heating row annual heat demand",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "house heating row annual heat demand cell lifetime",
+      "description": "proposed: the lifetime column of the row shows the number of heat demand",
+      "from": "house heating row annual heat demand cells",
+      "verb": "has a",
+      "to": "heat demand"
+    },
+    {
+      "name": "house heating row annual heat demand cell lifetime column",
+      "from": "house heating row annual heat demand cell lifetime",
+      "verb": "with",
+      "to": "lifetime"
+    },
+    {
+      "name": "house heating sensitivity",
+      "from": "house heating",
+      "verb": "has a",
+      "to": "calculator sensitivity"
+    },
+    {
+      "name": "house heating sensitivity label",
+      "description": "Sensitivity of the saving",
+      "from": "house heating sensitivity",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "house heating sensitivity hint",
+      "description": "Each cell: the heat demand and the saving with all other assumptions as set above.",
+      "from": "house heating sensitivity",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "house heating sensitivity section",
+      "from": "house heating sensitivity",
+      "verb": "has a",
+      "to": "calculator section"
+    },
+    {
+      "name": "house heating sensitivity rows",
+      "from": "house heating sensitivity",
+      "verb": "has a",
+      "to": "heated area"
+    },
+    {
+      "name": "house heating sensitivity columns",
+      "from": "house heating sensitivity",
+      "verb": "has a",
+      "to": "oil price"
+    },
+    {
+      "name": "house heating sensitivity columns order",
+      "from": "house heating sensitivity columns",
+      "verb": "is follower of",
+      "to": "house heating sensitivity rows"
+    },
+    {
+      "name": "house heating sensitivity column low",
+      "from": "house heating sensitivity columns",
+      "verb": "has a",
+      "to": "oil price low"
+    },
+    {
+      "name": "house heating sensitivity column high",
+      "from": "house heating sensitivity columns",
+      "verb": "has a",
+      "to": "oil price high"
+    },
+    {
+      "name": "house heating sensitivity column high order",
+      "from": "house heating sensitivity column high",
+      "verb": "is follower of",
+      "to": "house heating sensitivity column low"
+    },
+    {
+      "name": "house heating sensitivity row 100",
+      "from": "house heating sensitivity rows",
+      "verb": "has a",
+      "to": "heated area 100"
+    },
+    {
+      "name": "house heating sensitivity row 200",
+      "from": "house heating sensitivity rows",
+      "verb": "has a",
+      "to": "heated area 200"
+    },
+    {
+      "name": "house heating sensitivity row 200 order",
+      "from": "house heating sensitivity row 200",
+      "verb": "is follower of",
+      "to": "house heating sensitivity row 100"
+    },
+    {
+      "name": "house heating sensitivity cells",
+      "from": "house heating sensitivity",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "house heating sensitivity cell demand",
+      "from": "house heating sensitivity cells",
+      "verb": "has a",
+      "to": "annual heat demand"
+    },
+    {
+      "name": "house heating sensitivity cell saving",
+      "from": "house heating sensitivity cells",
+      "verb": "has a",
+      "to": "annual saving"
+    },
+    {
+      "name": "house heating sensitivity cell saving order",
+      "from": "house heating sensitivity cell saving",
+      "verb": "is follower of",
+      "to": "house heating sensitivity cell demand"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "heat demand formula",
+      "description": "the heat demand of a year: the heated area times the heat demand per area of the insulation standard",
+      "expression": "\"annual heat demand\" = \"heated area\" * \"heat demand per area\""
+    },
+    {
+      "name": "saving formula",
+      "description": "the energy cost of today's heating minus the energy cost of the heating system",
+      "expression": "\"saving\" = \"energy cost today\" - \"energy cost\""
+    }
+  ],
+  "sources": [
+    {
+      "name": "sample fuel price statistic",
+      "description": "a fictional statistic of the energy prices for households, used to show a measured value with its source",
+      "url": "https://example.org/fuel-prices"
+    },
+    {
+      "name": "sample energy certificate",
+      "description": "a fictional energy certificate of the sample house, which states the expected heat demand"
+    }
+  ],
+  "values": [
+    {
+      "words": ["sample house", "heated area", "living space", "square metre"],
+      "number": "150",
+      "description": "the input value, which names the field value phrase living space"
+    },
+    {
+      "words": ["heated area", "field limit down"],
+      "number": "50"
+    },
+    {
+      "words": ["heated area", "field limit up"],
+      "number": "500"
+    },
+    {
+      "words": ["heated area", "field step"],
+      "number": "10"
+    },
+    {
+      "words": ["insulation standard", "Minergie", "kWh per square metre"],
+      "number": "38",
+      "description": "an option of the value based selector"
+    },
+    {
+      "words": ["insulation standard", "old building", "kWh per square metre"],
+      "number": "120"
+    },
+    {
+      "words": ["sample house", "heat pump efficiency", "assumed"],
+      "number": "3.2",
+      "description": "an assumed value, which the page tags as assumed"
+    },
+    {
+      "words": ["sample house", "heat pump efficiency", "assumed", "confidence"],
+      "number": "0.8",
+      "description": "the confidence of the assumed value, which the page shows next to the assumed tag"
+    },
+    {
+      "words": ["sample house", "oil price", "CHF per litre"],
+      "number": "1.1",
+      "source": "sample fuel price statistic",
+      "description": "a value with a source, which the page tags as measured"
+    },
+    {
+      "words": ["price", "heating oil", "2026", "CHF per kWh"],
+      "number": "0.11",
+      "description": "a price without the page phrase, which the page independent detail table shows"
+    },
+    {
+      "words": ["price", "electricity", "2026", "CHF per kWh"],
+      "number": "0.27"
+    },
+    {
+      "words": ["price", "average", "2026", "CHF per kWh"],
+      "number": "0.19"
+    },
+    {
+      "words": ["price", "calculator decimals"],
+      "number": "3",
+      "description": "proposed: every price cell shows three decimals"
+    },
+    {
+      "words": ["sample house", "solar thermal"],
+      "number": "0",
+      "description": "proposed: the value of the checkbox, which is not checked"
+    },
+    {
+      "words": ["house heating input occupant repeat", "field limit down"],
+      "number": "1",
+      "description": "proposed: the minimum number of occupants"
+    },
+    {
+      "words": ["house heating input occupant repeat", "field limit up"],
+      "number": "6"
+    },
+    {
+      "words": ["sample house", "first occupant", "litre per day"],
+      "number": "50",
+      "description": "proposed: the value of the first instance of the repeated input"
+    },
+    {
+      "words": ["sample house", "annual heat demand", "first year", "expected", "kWh per year"],
+      "number": "5700",
+      "source": "sample energy certificate",
+      "description": "proposed: a value with the word expected is a row of the check table, which compares it with the result that has the same phrases"
+    },
+    {
+      "words": ["house heating input heated area slider", "field step"],
+      "number": "50",
+      "description": "proposed: the step of the slider if it differs from the field step of the input"
+    },
+    {
+      "words": ["budget case", "heated area", "living space", "square metre"],
+      "number": "100",
+      "description": "proposed: the preset button sets the input of these phrases to this number"
+    },
+    {
+      "words": ["budget case", "heat pump efficiency"],
+      "number": "2.8"
+    },
+    {
+      "words": ["sample house", "saving threshold", "CHF", "assumed"],
+      "number": "100",
+      "description": "proposed: within this distance from zero the verdict is undecided"
+    },
+    {
+      "words": ["house heating verdict scale", "field limit down"],
+      "number": "-500",
+      "description": "proposed: the left end of the meter"
+    },
+    {
+      "words": ["house heating verdict scale", "field limit up"],
+      "number": "500"
+    },
+    {
+      "words": ["house heating sensitivity", "heated area 100", "square metre"],
+      "number": "100",
+      "description": "proposed: the number of the input in this row of the sensitivity table"
+    },
+    {
+      "words": ["house heating sensitivity", "heated area 200", "square metre"],
+      "number": "200"
+    },
+    {
+      "words": ["house heating sensitivity", "oil price low", "CHF per litre"],
+      "number": "0.8"
+    },
+    {
+      "words": ["house heating sensitivity", "oil price high", "CHF per litre"],
+      "number": "1.4"
+    }
+  ],
+  "results": [
+    {
+      "words": ["sample house", "annual heat demand", "first year", "kWh per year"],
+      "formula": "heat demand formula",
+      "context": ["sample house", "heated area", "living space", "Minergie"],
+      "number": 5700
+    },
+    {
+      "words": ["sample house", "annual heat demand", "lifetime", "kWh"],
+      "formula": "heat demand formula",
+      "number": 114000
+    },
+    {
+      "words": ["sample house", "annual heat demand", "heat demand per area", "kWh per square metre"],
+      "formula": "heat demand formula",
+      "number": 38
+    },
+    {
+      "words": ["sample house", "renewable share", "heat pump", "first year", "percent"],
+      "number": 0.69
+    },
+    {
+      "words": ["sample house", "renewable share", "heat pump", "lifetime", "percent"],
+      "number": 0.72
+    },
+    {
+      "words": ["sample house", "saving heat pump", "first year", "CHF"],
+      "formula": "saving formula",
+      "number": 820
+    },
+    {
+      "words": ["sample house", "saving heat pump", "lifetime", "CHF"],
+      "formula": "saving formula",
+      "number": 16400
+    },
+    {
+      "words": ["sample house", "saving oil boiler", "first year", "CHF"],
+      "formula": "saving formula",
+      "number": -150
+    },
+    {
+      "words": ["sample house", "saving oil boiler", "lifetime", "CHF"],
+      "formula": "saving formula",
+      "number": -3000
+    },
+    {
+      "words": ["sample house", "heat pump capacity gap", "kWh per year"],
+      "number": -1300
+    },
+    {
+      "words": ["sample house", "annual saving", "CHF"],
+      "formula": "saving formula",
+      "number": 820
+    },
+    {
+      "words": ["sample house", "heat demand", "lifetime", "kWh"],
+      "number": 114000
+    }
+  ]
+}

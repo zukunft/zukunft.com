@@ -49,6 +49,7 @@ include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::SHARED_CONST . 'chars.php';
+include_once html_paths::SHARED_CONST . 'words.php';
 include_once html_paths::SHARED_HELPER . 'Config.php';
 
 use Zukunft\ZukunftCom\main\php\web\formula\formula;
@@ -57,10 +58,14 @@ use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
 
 class number_format
 {
+
+    // a shown number is first rounded to these decimals, which remove the float noise of a calculation
+    const int NOISE_DECIMALS = 8;
 
     // a formula that converts a unit by a constant factor e.g. "kg" = "tonne" * 1000
     const string CONVERSION_PATTERN = '/^\s*"([^"]+)"\s*=\s*"([^"]+)"\s*([*\/])\s*([0-9]+(?:\.[0-9]+)?)\s*$/';
@@ -75,6 +80,8 @@ class number_format
     // the formulas that convert the units and the phrases they name
     private ?formula_list $frm_lst;
     private ?phrase_list $phr_lst;
+    // the factor to one by the name of each scaling e.g. 1000000 for "million", read once from the formulas
+    private ?array $scl_factors = null;
 
     /**
      * @param formula_list|null $frm_lst the formulas that convert the units; null for the preloaded ones
@@ -131,7 +138,8 @@ class number_format
         string $thousand_sep = shared_config::DEFAULT_THOUSAND_SEP
     ): string
     {
-        return number_format($num * $this->factor, $this->decimals, $dec_point, $thousand_sep);
+        // without the float noise of a calculation, so that e.g. 0.00499999999 is the 0.005 that it should be
+        return number_format(round($num * $this->factor, self::NOISE_DECIMALS), $this->decimals, $dec_point, $thousand_sep);
     }
 
     /**
@@ -230,8 +238,9 @@ class number_format
      * convert a group of numbers like group() without the formulas
      *
      * @param user_message $msg to report a problem of the phrase lookup
-     * @return array per conversion the name of the unit, the name and the shown text of the other
-     *               unit and the factor to it e.g. [["kg", "tonne", "t", 0.001], ["tonne", "kg", "kg", 1000]]
+     * @return array per conversion the name of the unit, the name and the shown text of the other unit, the factor
+     *               to it and the phrase id of the other unit, which a script links to also if the page has no
+     *               number of it e.g. [["kg", "tonne", "t", 0.001, 41], ["tonne", "kg", "kg", 1000, 40]]
      */
     function unit_conversions(user_message $msg): array
     {
@@ -242,9 +251,38 @@ class number_format
                 $res = $this->phr_lst?->get_by_name($parts[0], $msg);
                 $src = $this->phr_lst?->get_by_name($parts[1], $msg);
                 if ($res instanceof phrase and $src instanceof phrase) {
-                    $result[] = [$parts[0], $parts[1], $src->unit_text($msg), 1 / $parts[2]];
-                    $result[] = [$parts[1], $parts[0], $res->unit_text($msg), $parts[2]];
+                    $result[] = [$parts[0], $parts[1], $src->unit_text($msg), 1 / $parts[2], $src->id()];
+                    $result[] = [$parts[1], $parts[0], $res->unit_text($msg), $parts[2], $res->id()];
                 }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase $scaling a scaling word e.g. "billion"
+     * @return float|null the factor from the scaling to one e.g. 1000000000 for billion or null if no preloaded
+     *                    formula scales it to one, so that a number in the scaling cannot be converted
+     */
+    function scaling_to_one(phrase $scaling): ?float
+    {
+        if ($this->scl_factors === null) {
+            $this->scl_factors = $this->scaling_factors();
+        }
+        return $this->scl_factors[$scaling->name()] ?? null;
+    }
+
+    /**
+     * @return array the factor to one by the name of each scaling of a preloaded formula e.g. ["million" => 1000000]
+     *               of "one" = "million" * 1000000
+     */
+    private function scaling_factors(): array
+    {
+        $result = [];
+        foreach ($this->frm_lst?->lst() ?? [] as $frm) {
+            $parts = $this->conversion_parts($frm);
+            if ($parts != null and $parts[0] == words::ONE) {
+                $result[$parts[1]] = $parts[2];
             }
         }
         return $result;

@@ -5,7 +5,6 @@ CREATE PROCEDURE ip_range_delete_log
      _field_id_ip_range_key smallint,
      _ip_range_key          text,
      _ip_range_id           bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,       old_value,    row_id)
@@ -16,6 +15,9 @@ BEGIN
      WHERE ip_range_id = _ip_range_id;
 
 END;
+
+PREPARE ip_range_delete_log_call FROM
+    'SELECT ip_range_delete_log (?,?,?,?,?)';
 
 SELECT ip_range_delete_log
        (1,

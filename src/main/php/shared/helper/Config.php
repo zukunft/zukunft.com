@@ -39,6 +39,8 @@ class Config
     const int ROW_LIMIT = 20;
     const string DEFAULT_DEC_POINT = ".";
     const int DEFAULT_PERCENT_DECIMALS = 2;
+    // the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const int DEFAULT_HIGH_ROUND = 0;
     // the number of digits shown of a number per precision tier (config.yaml number format > digits);
     // the full precision tier shows all decimals and has therefore no number
     const int DEFAULT_DIGITS = 4;
@@ -74,11 +76,11 @@ class Config
     const int LIMIT_SEARCH_LIST = 40;
 
     // number of entries shown in the short version of a list (config.yaml select: initial: entries)
-    // TODO Prio 0 use this only as the fallback value for the changeable value from config.yaml
+    // only the fallback if the config is not loaded, because the frontend reads the value via web/helper/list_size
     const int LIMIT_SHORT_LIST = 5;
 
     // number of entries shown in the more version of a list (config.yaml select: more: entries)
-    // TODO Prio 0 use this only as the fallback value for the changeable value from config.yaml
+    // only the fallback if the config is not loaded, because the frontend reads the value via web/helper/list_size
     const int LIMIT_MORE_LIST = 20;
 
     // number of columns of a table including the row name column (config.yaml select: columns: entries)

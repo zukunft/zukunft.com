@@ -102,14 +102,30 @@ class phrase_data
             url_var::PHRASE_DATA_WALK => phrase_data_walks::FROM->value,
             url_var::INCL_RESULTS => url_var::TRUE
         ];
-        $json = json_decode($api->api_call(rest_ctrl::GET, $url, $api->data_with_user($data, $msg)), true) ?? [];
+        // the loading text of the page names the phrase, e.g. "Loading the data of Portfolio Split Calculator"
+        $answer = $api->api_call(rest_ctrl::GET, $url, $api->data_with_user($data, $msg), $msg, step_name: $phr->name());
+        return $this->walk_of_answer($answer, $url, $msg);
+    }
+
+    /**
+     * @param string $answer the answer of the phraseData api
+     * @param string $url the url of the api, which the message to the user names if the answer is empty
+     * @param user_message $msg to report why the answer does not contain the data of the phrase
+     * @return array the answer as an array or an empty array if it does not contain the data of the phrase
+     */
+    function walk_of_answer(string $answer, string $url, user_message $msg): array
+    {
+        $json = rest_call::json_of_answer($answer, new library()->class_to_api_route(self::class), $msg);
+        // an answer that cannot be read is not empty and already reported
+        $is_unreadable = ($json === null and $answer != '');
+        $json = $json ?? [];
         $result = [];
         if (array_key_exists(json_fields::SELECTION, $json)) {
             $result = $json;
         } elseif (array_key_exists(json_fields::MSG, $json)) {
             // the reason of the api e.g. an unknown phrase
             $msg->add(msg_id::API_MESSAGE, [msg_id::VAR_JSON_TEXT => $json[json_fields::MSG]]);
-        } else {
+        } elseif (!$is_unreadable) {
             $msg->add(msg_id::API_MESSAGE_EMPTY, [msg_id::VAR_REQUEST => $url]);
         }
         return $result;
@@ -128,7 +144,7 @@ class phrase_data
      */
     function fill(array $json, data_object $dto, user_message $msg): bool
     {
-        $fill_msg = new user_message($msg->usr); // merged into $msg at the end, so that only a problem of this answer leaves the cache incomplete
+        $fill_msg = $msg->clone_reset(); // merged into $msg at the end, so that only a problem of this answer leaves the cache incomplete
         $this->wrd_by_name = $this->by_name($json[json_fields::WORDS] ?? []);
         $this->trp_by_name = $this->triples_by_name($json[json_fields::TRIPLES] ?? []);
         $this->phr_json = [];
@@ -301,8 +317,8 @@ class phrase_data
                 ];
             } elseif (array_key_exists($name, $this->trp_by_name)) {
                 $trp = $this->trp_by_name[$name];
-                $from = $this->phrase_json($trp[json_fields::EX_FROM] ?? '', $msg);
-                $to = $this->phrase_json($trp[json_fields::EX_TO] ?? '', $msg);
+                $from = $this->triple_side_json($trp, json_fields::EX_FROM, $msg);
+                $to = $this->triple_side_json($trp, json_fields::EX_TO, $msg);
                 $result = [
                     json_fields::ID => $trp[json_fields::ID],
                     json_fields::NAME => $name,
@@ -323,6 +339,18 @@ class phrase_data
             $this->phr_json[$name] = $this->without_null($result);
         }
         return $this->phr_json[$name];
+    }
+
+    /**
+     * @param array $trp the json of a triple of the answer
+     * @param string $side json_fields::EX_FROM or json_fields::EX_TO
+     * @param user_message $msg to report a side that the answer does not contain
+     * @return array|null the api json of the phrase of the side, null for a triple without this side e.g. the from of "in USD" or "per km"
+     */
+    private function triple_side_json(array $trp, string $side, user_message $msg): ?array
+    {
+        $name = $trp[$side] ?? '';
+        return $name == '' ? null : $this->phrase_json($name, $msg);
     }
 
     /**

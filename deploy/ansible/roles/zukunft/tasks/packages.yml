@@ -1,0 +1,17 @@
+---
+- name: Install the packages that zukunft.com needs
+  ansible.builtin.apt:
+    name: "{{ zukunft_packages + zukunft_db_tool_packages[zukunft_db] + zukunft_server_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Read the PHP version
+  ansible.builtin.command: php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;'
+  register: zukunft_php_version
+  changed_when: false
+
+- name: Check PHP 8.4
+  ansible.builtin.assert:
+    that: zukunft_php_version.stdout == "8.4"
+    fail_msg: "PHP 8.4 is required, found {{ zukunft_php_version.stdout }}"

@@ -29,7 +29,7 @@
       "name": "Appenzell Ausserrhoden",
       "refs": [
         {
-          "name": "Appenzell Ausserrhoden",
+          "name": "Appenzell_Ausserrhoden",
           "type": "wikipedia"
         }
       ],
@@ -39,7 +39,7 @@
       "name": "Appenzell Innerrhoden",
       "refs": [
         {
-          "name": "Appenzell Innerrhoden",
+          "name": "Appenzell_Innerrhoden",
           "type": "wikipedia"
         }
       ],
@@ -95,7 +95,7 @@
       "name": "canton",
       "refs": [
         {
-          "name": "canton of Switzerland",
+          "name": "canton_of_Switzerland",
           "type": "wikipedia"
         },
         {
@@ -207,7 +207,7 @@
       "name": "ICU",
       "refs": [
         {
-          "name": "Intensive care unit",
+          "name": "Intensive_care_unit",
           "type": "wikipedia"
         },
         {
@@ -320,7 +320,7 @@
       "name": "sample",
       "refs": [
         {
-          "name": "Sample (statistics)",
+          "name": "Sample_(statistics)",
           "type": "wikipedia"
         }
       ],
@@ -383,14 +383,13 @@
       "protection": "admin_protection"
     },
     {
-      "name": "St. Gallen",
-      "refs": [
-        {
-          "name": "St. Gallen",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
+      "name": "Sankt"
+    },
+    {
+      "name": "St."
+    },
+    {
+      "name": "Gallen"
     },
     {
       "name": "Switzerland",
@@ -518,6 +517,24 @@
   ],
   "triples": [
     {
+      "from": "St.",
+      "verb": "is an acronym for",
+      "to": "Sankt"
+    },
+    {
+      "name": "St. Gallen",
+      "from": "Gallen",
+      "verb": "is a",
+      "to": "Sankt",
+      "refs": [
+        {
+          "name": "St._Gallen",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
       "from": "Ticino",
       "verb": "is a",
       "to": "canton"
@@ -578,7 +595,11 @@
       "to": "Aargau"
     },
     {
-      "name": "Zurich (canton)",
+      "from": "Zurich",
+      "verb": "is a",
+      "to": "canton"
+    },
+    {
       "from": "Zurich",
       "verb": "is part of",
       "to": "Switzerland"

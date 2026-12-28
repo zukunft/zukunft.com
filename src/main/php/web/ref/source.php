@@ -95,9 +95,6 @@ class source extends sandbox_code_id
     const string VIEW_ADD = views::SOURCE_ADD;
     const string VIEW_EDIT = views::SOURCE_EDIT;
     const string VIEW_DEL = views::SOURCE_DEL;
-    const int VIEW_ADD_ID = views::SOURCE_ADD_ID;
-    const int VIEW_EDIT_ID = views::SOURCE_EDIT_ID;
-    const int VIEW_DEL_ID = views::SOURCE_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::SOURCE_ADD;
@@ -129,7 +126,7 @@ class source extends sandbox_code_id
      */
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
@@ -191,6 +188,18 @@ class source extends sandbox_code_id
             $result = null;
         } else {
             $result = def::LINK_DOI . $this->doi;
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the url of the source or else the doi.org url of its doi, empty if it has neither
+     */
+    function url_or_doi(): string
+    {
+        $result = $this->url ?? '';
+        if ($result == '') {
+            $result = $this->doi_url() ?? '';
         }
         return $result;
     }
@@ -284,7 +293,7 @@ class source extends sandbox_code_id
         $vars[json_fields::URL] = $this->url;
         $vars[json_fields::DOI] = $this->doi;
         $vars[json_fields::VIEW] = $this->view_id;
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        return $this->api_array_set($vars);
     }
 
 
@@ -327,7 +336,7 @@ class source extends sandbox_code_id
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::SOURCE_ID,
+        int|string $msk_id = views::SOURCE,
         string $base_url = ''
     ): string
     {

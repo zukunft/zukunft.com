@@ -5,7 +5,6 @@ CREATE PROCEDURE user_delete_log_user_name
      _field_id_user_name smallint,
      _user_name          text,
      _user_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id,     change_action_id, change_field_id,    old_value, row_id)
@@ -16,6 +15,9 @@ BEGIN
      WHERE user_id = _user_id;
 
 END;
+
+PREPARE user_delete_log_user_name_call FROM
+    'SELECT user_delete_log_user_name (?,?,?,?,?)';
 
 SELECT user_delete_log_user_name
        (1,

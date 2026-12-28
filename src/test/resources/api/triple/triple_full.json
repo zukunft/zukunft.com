@@ -7,7 +7,9 @@
     "from_id": 2,
     "verb_id": 3,
     "to_id": 1,
+    "plural": "mathematical constants",
     "weight": 0.5,
+    "usage": 12,
     "impact": 9999999999,
     "view": 185
 }

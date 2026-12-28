@@ -1516,7 +1516,7 @@ class component_link extends sandbox_link
             $msg->add(msg_id::COMPONENT_LINK_ALREADY_EXISTS, [
                 msg_id::VAR_COMPONENT => $this->get_component()->name(),
                 msg_id::VAR_VIEW => $this->get_view()->name(),
-                msg_id::VAR_TYPE => $this->type_name(),
+                msg_id::VAR_TYPE => $this->predicate_name(),
             ]);
             log_debug('a component link like ' . $this->dsp_id() . ' already exists');
             $sim = $db_chk;

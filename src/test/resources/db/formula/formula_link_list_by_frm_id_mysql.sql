@@ -21,7 +21,13 @@ PREPARE formula_link_list_by_frm_id FROM
                IF(ul2.formula_name       IS NULL, l2.formula_name,        ul2.formula_name)       AS formula_name2
           FROM formula_links s
      LEFT JOIN user_formula_links u ON s.formula_link_id = u.formula_link_id
-                                   AND u.user_id = ? LEFT JOIN phrases l ON s.phrase_id = l.phrase_id LEFT JOIN user_phrases ul ON l.phrase_id = ul.phrase_id
-                                   AND ul.user_id = ? LEFT JOIN formulas l2 ON s.formula_id = l2.formula_id LEFT JOIN user_formulas ul2 ON l2.formula_id = ul2.formula_id
+                                   AND u.user_id = ?
+                                   AND u.language_id = 1
+     LEFT JOIN phrases l            ON s.phrase_id       = l.phrase_id
+     LEFT JOIN user_phrases ul      ON l.phrase_id       = ul.phrase_id
+                                   AND ul.user_id = ?
+     LEFT JOIN formulas l2          ON s.formula_id      = l2.formula_id
+     LEFT JOIN user_formulas ul2    ON l2.formula_id     = ul2.formula_id
                                    AND ul2.user_id = ?
+                                   AND ul2.language_id = 1
          WHERE s.formula_id = ?';

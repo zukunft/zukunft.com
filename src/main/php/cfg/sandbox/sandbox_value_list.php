@@ -36,6 +36,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_list.php';
 
+include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_list.php';
@@ -64,12 +65,14 @@ include_once paths::MODEL_PHRASE . 'phr_ids.php';
 //include_once paths::MODEL_VALUE . 'value_time.php';
 //include_once paths::MODEL_VALUE . 'value_geo.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED . 'group_id_url.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_list;
@@ -97,6 +100,7 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
@@ -113,6 +117,11 @@ class sandbox_value_list extends sandbox_list
     // speed versus memory var for fast getting a value of the list
     private array $name_hash = [];
     private bool $name_hash_dirty = true;
+    // true if a paged load has filled its page, so that the caller asks for the next page (see load_by_phr_lst_multi)
+    public bool $has_next_page = false;
+    // the number of rows of the last load, also of the excluded rows and the rows that could not be mapped, which the
+    // list does not keep, so that a page with such a row still counts as full
+    protected int $rows_read = 0;
 
 
     /*
@@ -143,8 +152,9 @@ class sandbox_value_list extends sandbox_list
                 $val = new value_geo($this->get_user());
             } else {
                 $val = new value($this->get_user());
+                // as text, because a message var is a string
                 $msg->add(msg_id::IMPORT_VALUE_FORMAT_NOT_KNOWN, [
-                    msg_id::VAR_JSON_TEXT => $json_val
+                    msg_id::VAR_JSON_TEXT => json_encode($json_val)
                 ]);
             }
             if ($val->api_mapper($json_val, $msg)) {
@@ -208,8 +218,6 @@ class sandbox_value_list extends sandbox_list
      * load a list of values that are related to at least one phrase of the given list
      *  e.g. for "Zurich (city)" and "Geneva (city)" all values related to the two cities are returned
      *
-     *  TODO Prio 2 use order by in query
-     *  TODO Prio 2 use limit and page in query
      *  TODO Prio 2 replace return bool with user message e.g. to be able to return to the user
      *       "no values found, click here to search for values linked to any word of the list"
      *       or "... click here for related words"
@@ -219,17 +227,21 @@ class sandbox_value_list extends sandbox_list
      * @param bool $or if true all values are returned that are linked to any phrase of the list
      * @param int $limit the number of values that should be loaded at once
      * @param int $page the offset for the limit
+     * @param bool $paged true if the caller loads the next page while has_next_page is set, e.g. the api of a list
+     *                    answer; false to report a list that fills the limit to the user, because it misses rows
      * @return bool true if at least one result have been loaded
      */
     function load_by_phr_lst_multi(
         phrase_list $phr_lst,
         user_message $msg, string      $class = value::class,
         bool        $or = false,
-        int         $limit = sql_db::ROW_LIMIT,
-        int         $page = 0
+        int         $limit = sql_db::ROW_MAX,
+        int         $page = 0,
+        bool        $paged = false
     ): bool
     {
         global $db_con;
+        global $sys;
 
         if ($phr_lst->is_empty()) {
             log_warning("At lease one phrase should be given to load a value list");
@@ -238,14 +250,30 @@ class sandbox_value_list extends sandbox_list
         }
         $sc = $db_con->sql_creator();
         $qp = $this->load_sql_by_phr_lst_multi($sc, $phr_lst, $class, false, $or, $limit, $page);
-        return $this->load($qp, $msg);
+        // the status line of a slow read names its phrases e.g. '"PV capacity" ... and 306 more'
+        $sys->times->start_read($phr_lst->names());
+        // a load that stops before the read counts no row
+        $this->rows_read = 0;
+        $result = $this->load($qp, $msg);
+        $sys->times->end_read();
+        // the rows of the database and not the kept objects, because e.g. an excluded row makes the page short
+        // although a next page exists
+        $is_full = ($limit > 0 and $this->rows_read >= $limit);
+        $this->has_next_page = ($paged and $is_full);
+        // the rows after the limit are only missing if nobody loads the next page
+        if ($is_full and !$paged) {
+            $msg->add_finding_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
+                msg_id::VAR_CLASS_NAME => library::class_to_name_translated($class),
+                msg_id::VAR_COUNTER => $limit
+            ]);
+        }
+        return $result;
     }
 
     /**
      * create an SQL statement to retrieve a list of values by a list of phrases from the database
-     * return all values that match at least one phrase of the list
-     * TODO Prio 2 add ORDER BY (relevance of value)
-     * TODO Prio 2 use LIMIT and PAGE
+     * return all values that match at least one phrase of the list, sorted by the key of the row
+     * TODO Prio 2 sort by the relevance of the value
      *
      * @param sql_creator $sc with the target db_type set
      * @param phrase_list $phr_lst phrase list to which all related values should be loaded
@@ -304,8 +332,14 @@ class sandbox_value_list extends sandbox_list
             $sc->add_where_par(phrase::FLD_ID, $phr->id(), $spt, '', $par_name);
         }
 
-        // add the phrase group parameter
-        foreach ($phr_lst->lst() as $phr) {
+        // add the phrase group parameter: a value of any phrase by one pattern of all keys, because the database
+        // matches each pattern with each row e.g. 538 patterns took 9.7 s and one 0.1 s on 6400 rows
+        $grp_id = new group_id();
+        $keys = array_map(fn($phr) => $grp_id->int2alpha_num($phr->id()), $phr_lst->lst());
+        if ($or and $keys != []) {
+            $keys = [implode(group_id_url::KEY_OR, $keys)];
+        }
+        foreach ($keys as $key) {
             $pos_grp_lst[] = $par_pos;
             $par_pos++;
             $par_name = $sc->par_name($par_pos);
@@ -313,8 +347,7 @@ class sandbox_value_list extends sandbox_list
             if ($or) {
                 $spt = sql_par_type::LIKE_KEY_OR;
             }
-            $grp_id = new group_id();
-            $sc->add_where_par(group_fields::FLD_ID, $grp_id->int2alpha_num($phr->id()), $spt, '', $par_name);
+            $sc->add_where_par(group_fields::FLD_ID, $key, $spt, '', $par_name);
         }
 
         // add the user parameter
@@ -335,6 +368,13 @@ class sandbox_value_list extends sandbox_list
                 $pos_phr_lst, $pos_grp_lst, $pos_usr);
             $qp->merge($qp_tbl);
         }
+        // the union is sorted by its key, so that a list that fills the limit is cut the same in every run
+        $qp->sql .= ' ' . sql::ORDER_BY . ' ' . implode(', ', $this->union_order_fields($class));
+        // the limit belongs to the union and not to one of its branches, so it is added after the
+        // loop and its two parameters are the last ones, which is what get_page() assumes
+        $sc->set_page($limit, $page);
+        $qp->par = array_merge($qp->par, array_slice($sc->get_par(), -2));
+        $qp->sql .= $sc->get_page();
 
         foreach ($qp->par as $par) {
             if (is_numeric($par)) {
@@ -346,6 +386,28 @@ class sandbox_value_list extends sandbox_list
         $qp->sql = $sc->prepare_sql($qp->sql, $qp->name, $par_types);
 
         return $qp;
+    }
+
+    /**
+     * the key of a row of the union of all value or result tables: the group id of a row of a
+     * group table, the phrase ids of a row of a prime or main table and for a result the formula
+     *
+     * @param string $class the value or result class name
+     * @return array the field names that sort the union in a unique order
+     */
+    private function union_order_fields(string $class): array
+    {
+        $max_phr = group_id::PRIME_PHRASES_STD;
+        $frm_flds = [];
+        if ($class !== value::class) {
+            $max_phr = result_id::MAIN_PHRASES_ALL;
+            $frm_flds = [formula_fields::FLD_ID];
+        }
+        $result = [group_fields::FLD_ID];
+        for ($i = 1; $i <= $max_phr; $i++) {
+            $result[] = phrase::FLD_ID . '_' . $i;
+        }
+        return [...$result, ...$frm_flds];
     }
 
     /**
@@ -518,7 +580,8 @@ class sandbox_value_list extends sandbox_list
         }
 
         $tbl_ext = $this->table_extension($tbl_types);
-        $qp = new sql_par($list_class, new sql_type_list($tbl_types), $tbl_ext);
+        // the table types name the table before "_by_" e.g. value_list_big_by_phr, so the extension is not added again
+        $qp = new sql_par($list_class, new sql_type_list($tbl_types));
         $qp->name .= $query_name;
 
         $sc->set_class($class, new sql_type_list(), $tbl_ext);
@@ -640,7 +703,76 @@ class sandbox_value_list extends sandbox_list
             $all_phr = $this->set_phrases($this->lst(), $msg, false);
             $all_phr->load_triple_sides($msg);
         }
-        return parent::api_json_array($typ_lst, $msg, $usr);
+        $result = parent::api_json_array($typ_lst, $msg, $usr);
+        if ($typ_lst->phrases_once()) {
+            $result = $this->with_phrases_once($result);
+            // only the object of the answer with each phrase once has a field beside its items
+            if ($this->has_next_page) {
+                $result[json_fields::NEXT_PAGE] = true;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the field of the items in the list answer with each phrase once e.g. json_fields::VALUES
+     */
+    protected function api_items_key(): string
+    {
+        return json_fields::VALUES;
+    }
+
+    /**
+     * the list answer with each phrase once: the phrases of the items, of the context of a result and
+     * of the from and to of each triple are named once in the phrase list, the items and the triples
+     * name them only by the phrase id and the verb only by its id, which the frontend has preloaded
+     *
+     * @param array $items the json of the items with the phrases in each item
+     * @return array the json object with the phrase list sorted by id and the items
+     */
+    private function with_phrases_once(array $items): array
+    {
+        $phr_by_id = [];
+        $once_items = [];
+        foreach ($items as $item) {
+            foreach ([json_fields::PHRASES, json_fields::CONTEXT] as $fld) {
+                if (is_array($item[$fld] ?? null)) {
+                    $ids = [];
+                    foreach ($item[$fld] as $phr_json) {
+                        $ids[] = $this->add_phrase_once($phr_json, $phr_by_id);
+                    }
+                    $item[$fld] = $ids;
+                }
+            }
+            $once_items[] = $item;
+        }
+        ksort($phr_by_id);
+        return [json_fields::PHRASES => array_values($phr_by_id), $this->api_items_key() => $once_items];
+    }
+
+    /**
+     * @param array $phr_json the json of a word or a triple with the details of its from, verb and to
+     * @param array $phr_by_id the phrases of the answer so far by phrase id
+     * @return int the phrase id of the phrase that has been added
+     */
+    private function add_phrase_once(array $phr_json, array &$phr_by_id): int
+    {
+        foreach ([json_fields::FROM_PHRASE, json_fields::TO_PHRASE] as $side) {
+            if (is_array($phr_json[$side] ?? null)) {
+                $this->add_phrase_once($phr_json[$side], $phr_by_id);
+                unset($phr_json[$side]);
+            }
+        }
+        if (is_array($phr_json[json_fields::VERB] ?? null)) {
+            $phr_json[json_fields::VERB] = $phr_json[json_fields::VERB][json_fields::ID] ?? 0;
+        }
+        $phr_id = library::phrase_id_of_json($phr_json);
+        // a phrase can come more than once, e.g. as the phrase of a value and as the side of a triple,
+        // and a side may come without its name, so the json with the name is kept
+        if (($phr_by_id[$phr_id][json_fields::NAME] ?? null) === null) {
+            $phr_by_id[$phr_id] = $phr_json;
+        }
+        return $phr_id;
     }
 
     /**
@@ -663,23 +795,47 @@ class sandbox_value_list extends sandbox_list
                     if ($reload or !$grp->phrase_list()->loaded()) {
                         $grp_ids = $grp_id->get_array($grp->id());
                         $grp_lst[] = [$grp, $grp_ids];
-                        $ids = array_merge($ids, $grp_ids);
+                        // keyed by the id, so that each id is added once without copying the list per group
+                        foreach ($grp_ids as $id) {
+                            $ids[$id] = $id;
+                        }
                     }
                 }
             }
         }
         $all_phr = new phrase_list($this->get_user());
-        $ids = array_values(array_unique($ids));
+        $ids = array_values($ids);
         if ($ids != []) {
             $all_phr->load_names_by_ids(new phr_ids($ids), $msg);
         }
+        // each phrase looked up once by its id and its position, so that a group takes its phrases
+        // without a walk through all phrases of the list, which costs most of a list with many results;
+        // the position keeps the order of the loaded list like a filter of it
+        $phr_by_id = [];
+        $pos_by_id = [];
+        foreach ($all_phr->lst() as $pos => $phr) {
+            $phr_by_id[$phr->id()] = $phr;
+            $pos_by_id[$phr->id()] = $pos;
+        }
         foreach ($grp_lst as [$grp, $grp_ids]) {
-            $phr_lst = $all_phr->filter_by_ids(new phr_ids($grp_ids));
+            $grp_phr = [];
+            $found_ids = [];
+            foreach ($grp_ids as $id) {
+                if (isset($phr_by_id[$id])) {
+                    $grp_phr[$pos_by_id[$id]] = $phr_by_id[$id];
+                    $found_ids[$pos_by_id[$id]] = $id;
+                }
+            }
+            ksort($grp_phr);
+            $phr_lst = new phrase_list($this->get_user());
+            $phr_lst->set_lst(array_values($grp_phr));
             if ($phr_lst->is_empty()) {
                 // a number without phrases can never be shown, so report it like the single load
                 log_warning('Missing phrases for the group id ' . $grp->dsp_id(), $this::class . '->set_phrases');
             } else {
-                $grp->set_phrase_list($phr_lst);
+                // the id again from the ids of the phrases found, because e.g. a prime group stored with
+                // the text key gets its prime id; computed from the plain ids without sorting the phrase objects
+                $grp->set_phrase_list_with_id($phr_lst, $grp_id->get_id_by_ids(array_values($found_ids)));
             }
         }
         return $all_phr;

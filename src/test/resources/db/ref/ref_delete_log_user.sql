@@ -17,10 +17,16 @@ BEGIN
     DELETE
       FROM user_refs
      WHERE ref_id = _ref_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE ref_delete_log_user_call
+        (bigint, smallint, smallint, text, text, text, bigint, smallint, bigint) AS
+SELECT ref_delete_log_user
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9);
 
 SELECT ref_delete_log_user
        (3::bigint,
@@ -29,6 +35,6 @@ SELECT ref_delete_log_user
         'global warming potential'::text,
         null::text,
         'Q999999999'::text,
-        -128::bigint,
+        -226::bigint,
         null::smallint,
         12::bigint);

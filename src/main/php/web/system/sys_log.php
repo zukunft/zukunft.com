@@ -68,14 +68,12 @@ class sys_log extends log
      * object vars
      */
 
-    // TODO Prio 0 add the missing backend object fields
     public ?DateTime $log_time = null;
     public int $user_id = 0;
     public ?int $function_id = null;
     private ?string $trace = null;
     public ?int $level_id = null;
     public ?DateTime $update_time = null;
-    public ?string $log_text = null;
     public ?string $description = null;
     // TODO Prio 2 use a simple user object instead of the id
     // the user or user group who is supposed to fix the issue
@@ -303,7 +301,7 @@ class sys_log extends log
         if ($usr->is_admin() or $usr->is_system()) {
             $par_status = rest_ctrl::PAR_LOG_STATUS . '=' . $ui_sys->typ_lst_cache->sys_log_sta->id(sys_log_statuum::CLOSED);
             // error_update acts on a plain get, so the link carries the anti-csrf token (see request_token_valid)
-            $url = $html->url_with_token($html->url_back(views::ERROR_UPDATE_ID, $this->id, $url_arr, $par_status));
+            $url = $html->url_with_token($html->url_back(views::ERROR_UPDATE, $this->id, $url_arr, $par_status));
             $row .= $html->td($html->ref($url, $mtr->txt(msg_id::CLOSE)));
         }
         return $html->tr($row);
@@ -372,7 +370,7 @@ class sys_log extends log
             if ($usr->is_admin() or $usr->is_system()) {
                 $par_status = rest_ctrl::PAR_LOG_STATUS . '=' . $ui_sys->typ_lst_cache->sys_log_sta->id(sys_log_statuum::CLOSED);
                 // error_update acts on a plain get, so the link carries the anti-csrf token (see request_token_valid)
-                $url = $html->url_with_token($html->url_back(views::ERROR_UPDATE_ID, $this->id, $url_arr, $par_status));
+                $url = $html->url_with_token($html->url_back(views::ERROR_UPDATE, $this->id, $url_arr, $par_status));
                 $row_text .= $html->td($html->ref($url, $mtr->txt(msg_id::CLOSE)));
             }
         }
@@ -407,6 +405,14 @@ class sys_log extends log
     function status_name(): string
     {
         return '"' . $this->status . '"';
+    }
+
+    /**
+     * @return string empty, because a log entry has no name, so e.g. the page title shows only the view name
+     */
+    function name(): string
+    {
+        return '';
     }
 
 

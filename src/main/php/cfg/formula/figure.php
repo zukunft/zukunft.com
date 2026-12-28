@@ -271,24 +271,19 @@ class figure extends combine_object
     }
 
     /**
-     * @return bool true if the user has done no overwrites either of the value direct
-     * or the formula or the formula assignment
+     * @return bool true if the user of the number has no row of its own for it, so that a result calculated of it is
+     *              the standard result of all users (result::save); false for a figure without its value or result
      */
     function is_std(): bool
     {
-        if ($this->is_result()) {
-            if ($this->obj == null) {
-                return false;
-            } else {
-                if (get_class($this->obj) == formula::class) {
-                    return $this->obj->is_std();
-                } else {
-                    return false;
-                }
-            }
+        $obj = $this->obj();
+        $result = false;
+        if ($obj === null) {
+            log_err('the figure ' . $this->dsp_id() . ' has no value or result, so it is not taken as standard');
         } else {
-            return false;
+            $result = !$obj->has_usr_cfg();
         }
+        return $result;
     }
 
 

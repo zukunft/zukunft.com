@@ -115,9 +115,7 @@ class change_log_list extends ListBase
     ): user_message
     {
         $json = $this->load_api_by_object_field($class, $msg, $id, $fld, $usr, $size, $page);
-        $actual = json_decode($json, true);
-
-        $this->set_from_json($actual);
+        $msg->merge($this->set_from_json($json));
 
         return $msg;
     }
@@ -139,13 +137,13 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $log_class = $lib->class_to_name(change_log_list::class);
-        $url = THIS_URL . url_var::API_PATH . $lib->camelize_ex_1($log_class);
+        $url = new html_base()->url_api($lib->camelize_ex_1($log_class));
         $data = [url_var::USER => $usr_id];
         // one row more than shown, so that the paging footer of the table can tell the user
         // that more changes exist (see tbl_when_who_what)
         $data[url_var::LOG_SIZE] = $this->configured_row_limit($msg) + 1;
         $ctrl = new rest_call();
-        $json = $ctrl->api_call(rest_ctrl::GET, $url, $data);
+        $json = $ctrl->api_call(rest_ctrl::GET, $url, $data, $msg);
         $msg->merge($this->set_from_json($json));
 
         return $msg;
@@ -196,14 +194,14 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $log_class = $lib->class_to_name(change_log_list::class);
-        $url = THIS_URL . url_var::API_PATH . $lib->camelize_ex_1($log_class);
+        $url = new html_base()->url_api($lib->camelize_ex_1($log_class));
         $class = $lib->class_to_api_name($class);
         $data = [];
         $data[url_var::LOG_CLASS] = $class;
         $data[url_var::LOG_FIELD] = $fld;
         $ctrl = new rest_call();
         $data = $ctrl->id_data($id, $data);
-        return $ctrl->api_call(rest_ctrl::GET, $url, $ctrl->data_with_user($data, $msg));
+        return $ctrl->api_call(rest_ctrl::GET, $url, $ctrl->data_with_user($data, $msg), $msg);
     }
 
     /**
@@ -240,7 +238,8 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $result = new change_log_list();
-        $tbl_id_lst = $lib->ui_class_to_table_id_list($dbo::class);
+        // the api class, because the component page shows a component_exe, which has no change table of its own
+        $tbl_id_lst = $lib->ui_class_to_table_id_list($dbo->api_class());
         foreach ($this->lst() as $chg) {
             if (in_array($chg->table_id, $tbl_id_lst)) {
                 if ($chg->row_id == $dbo->id()) {

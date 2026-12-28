@@ -10,4 +10,5 @@ PREPARE source_by_usr_cfg (bigint, bigint) AS
                excluded
           FROM user_sources
          WHERE source_id = $1
-           AND user_id = $2;
+           AND user_id = $2
+           AND language_id = 1;

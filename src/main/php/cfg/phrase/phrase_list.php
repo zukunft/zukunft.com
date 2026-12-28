@@ -92,6 +92,7 @@ include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'trm_ids.php';
 include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -123,6 +124,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -143,6 +145,8 @@ class phrase_list extends sandbox_list_named
     // the maximum number of link levels that load_by_phr_levels follows, because the level is
     // requested by the url and each level multiplies the number of database reads
     const int MAX_LINK_LEVELS = 3;
+    // the internal error of a caller that asks for the group of an empty list, followed by the callers
+    const string MSG_EMPTY_GROUP = 'Cannot create phrase group for an empty list called by ';
 
 
     /*
@@ -269,10 +273,14 @@ class phrase_list extends sandbox_list_named
             $ids_to_load = $ids;
         }
 
-        // create the sql and load
-        $sc = $db_con->sql_creator();
-        $qp = $this->load_sql_by_ids($sc, $ids_to_load);
-        $result = $this->load($qp, $msg);
+        // create the sql and load, but only the phrases that are not in the cache
+        $result = false;
+        if ($ids_to_load->count() > 0) {
+            $sc = $db_con->sql_creator();
+            $qp = $this->load_sql_by_ids($sc, $ids_to_load);
+            $result = $this->load($qp, $msg);
+            $this->translate($msg);
+        }
         if ($phr_lst != null) {
             $phr_lst_to_add = $phr_lst->filter_by_ids($ids);
             if (!$phr_lst_to_add->is_empty()) {
@@ -281,6 +289,26 @@ class phrase_list extends sandbox_list_named
             }
         }
         return $result;
+    }
+
+    /**
+     * the names and descriptions of the phrases of this list in the language of the request, e.g. "Populismus" for
+     * "populism" with q=de, e.g. for the phrases of the numbers of a table, which api/valueList sends in the default
+     * language
+     *
+     * @param user_message $msg with the language of the request
+     * @return void
+     */
+    function translate(user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID) {
+            // so that get_by_name finds a phrase also by its default name like term_list::translate
+            $this->keep_default_names();
+            new word_list($this->get_user())->translate_words($this->lst(), $msg);
+            new triple_list($this->get_user())->translate_triples($this->lst(), $msg);
+            // the name index of the list has been built with the names of the default language
+            $this->set_hash_dirty();
+        }
     }
 
     /**
@@ -543,26 +571,28 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * @returns array with all unique names of this list with the keys within this list
+     * a phrase is found by the name and the plural of its word or triple, a triple
+     * also by its generated name; used by the rebuild and the add of the name hash table
+     *
+     * @param object $obj a phrase of this list
+     * @return array the names of the phrase e.g. ["city", "cities"]
      */
-    function name_pos_lst(): array
+    protected function name_index_keys(object $obj): array
     {
-        $result = array();
-        if ($this->is_name_list_dirty()) {
-            foreach ($this->lst() as $key => $phr) {
-                $obj = $phr->obj();
-                $result[$obj->name()] = $key;
-                // TODO Prio 2 add the language forms of words and triples
-                if ($obj::class == word::class) {
-                    $result[$obj->plural] = $key;
-                }
-                if ($obj::class == triple::class) {
-                    $result[$obj->name_generated()] = $key;
-                }
-            }
-            $this->set_name_pos_list($result);
+        $phr_obj = $obj->obj();
+        if ($phr_obj == null) {
+            // e.g. a phrase that is only named by the import yet
+            $result = [$obj->name()];
         } else {
-            $result = parent::name_pos_lst();
+            $result = [$phr_obj->name()];
+            // TODO Prio 2 add the language forms of words and triples
+            if ($phr_obj::class == word::class) {
+                $result[] = $phr_obj->plural;
+            }
+            if ($phr_obj::class == triple::class) {
+                $result[] = $phr_obj->plural;
+                $result[] = $phr_obj->name_generated();
+            }
         }
         return $result;
     }
@@ -720,14 +750,14 @@ class phrase_list extends sandbox_list_named
                 foreach ($json_obj as $word) {
                     $wrd = new word($msg->usr);
                     if ($wrd->import_mapper($word, $msg)) {
-                        $this->add_by_key($wrd->phrase());
+                        $this->add_context_phrase($wrd->phrase(), $word, $msg);
                     }
                 }
             } elseif ($key == json_fields::TRIPLES) {
                 foreach ($json_obj as $triple) {
                     $trp = new triple($msg->usr);
                     if ($trp->import_mapper($triple, $msg)) {
-                        $this->add_by_key($trp->phrase());
+                        $this->add_context_phrase($trp->phrase(), $triple, $msg);
                     }
                 }
             }
@@ -754,6 +784,28 @@ class phrase_list extends sandbox_list_named
             }
         }
         return $phr_lst;
+    }
+
+    /**
+     * add a phrase of an import context; the context is used by the phrase names,
+     * so a phrase without name is reported instead of dropped
+     *
+     * @param phrase $phr the mapped word or triple of the context
+     * @param array $json the json part of the phrase, which the message shows to find it
+     * @param user_message $msg to report a phrase without name
+     * @return void
+     */
+    private function add_context_phrase(phrase $phr, array $json, user_message $msg): void
+    {
+        // incl. the excluded, because only a missing name is reported here
+        $name = $phr->name(true);
+        if ($name == '') {
+            $msg->add(msg_id::IMPORT_PHRASE_NAME_EMPTY, [
+                msg_id::VAR_JSON_PART => library::dsp_array($json, true)
+            ]);
+        } else {
+            $this->add_by_key($phr, false, $msg);
+        }
     }
 
 
@@ -843,6 +895,8 @@ class phrase_list extends sandbox_list_named
 
         $additional_added_triples = new phrase_list($this->get_user());
         $additional_added_phrases = new phrase_list($this->get_user());
+        // per level the added phrases, so that a walk that reaches the loop limit can be followed
+        $walk_trace = [];
 
         do {
             $loops = $loops + 1;
@@ -889,9 +943,10 @@ class phrase_list extends sandbox_list_named
 
             // accumulate the list used as a base for the search
             $accumulated_list->merge($added_phr_lst);
+            $walk_trace[] = $this->foaf_trace_level($loops, $additional_added_triples, $additional_added_phrases);
 
             if ($loops >= def::MAX_RECURSIVE) {
-                log_fatal("max number (" . $loops . ") of loops for phrase reached.", "phrase_list->tree_up_level");
+                log_fatal($this->foaf_loop_text($loops, $vrb, $direction, $walk_trace), self::class . '->foaf_level');
             }
         } while ((
             !empty($additional_added_triples->lst()) or
@@ -899,6 +954,37 @@ class phrase_list extends sandbox_list_named
         ) and $loops < $max_loops);
         log_debug('->foaf_level done');
         return $added_phr_lst;
+    }
+
+    /**
+     * @param int $level the number of the walk step
+     * @param phrase_list $trp_lst the linking triples added in this step
+     * @param phrase_list $phr_lst the linked phrases added in this step
+     * @return string one line of the walk trace e.g. to find the phrase that keeps the walk going
+     */
+    private function foaf_trace_level(int $level, phrase_list $trp_lst, phrase_list $phr_lst): string
+    {
+        return 'level ' . $level . ' added the triples ' . $trp_lst->name()
+            . ' and the phrases ' . $phr_lst->name();
+    }
+
+    /**
+     * @param int $loops the number of walk steps done
+     * @param verb|null $vrb the verb that the walk follows or null if it follows every verb
+     * @param foaf_direction $direction the direction of the walk
+     * @param array $walk_trace one line per walk step (foaf_trace_level)
+     * @return string the error text with the start of the walk and each step; never the php call trace,
+     *                because log_fatal shows the text to the user and writes the call trace only to the error log
+     */
+    private function foaf_loop_text(int $loops, ?verb $vrb, foaf_direction $direction, array $walk_trace): string
+    {
+        $vrb_name = 'every verb';
+        if ($vrb != null) {
+            $vrb_name = $vrb->name();
+        }
+        $walk = 'max number (' . $loops . ') of loops for phrase reached walking '
+            . $direction->value . ' by ' . $vrb_name . ' from ' . $this->name();
+        return $walk . "\n" . implode("\n", $walk_trace);
     }
 
     /**
@@ -930,9 +1016,12 @@ class phrase_list extends sandbox_list_named
                         // add the phrase linked by the triple
                         if ($db_phr[phrase::FLD_ID] != 0 and !in_array($db_phr[phrase::FLD_ID], $this->ids())) {
                             $new_phrase = new phrase($this->get_user());
-                            $new_phrase->row_mapper_sandbox($db_phr, $msg);
-                            $additional_added->add($new_phrase);
-                            log_debug('added "' . $new_phrase->dsp_id() . '" for verb (' . $db_phr[verb_db::FLD_ID] . ')');
+                            $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                            if ($new_phrase->row_mapper_sandbox($db_phr, $row_msg)) {
+                                $additional_added->add($new_phrase);
+                                log_debug('added "' . $new_phrase->dsp_id() . '" for verb (' . $db_phr[verb_db::FLD_ID] . ')');
+                            }
+                            $msg->merge($row_msg);
                         }
                     }
                 }
@@ -1529,12 +1618,17 @@ class phrase_list extends sandbox_list_named
         return $phr;
     }
 
+    /**
+     * @param string $name the year e.g. "2022"
+     * @return phrase|null the time phrase of this list with the year in its name e.g. the word "2022",
+     *                     but not a phrase without the time type e.g. the triple "2022 (year)"
+     */
     function get_year(string $name): ?phrase
     {
         $year = null;
         foreach ($this->lst() as $phr) {
-            // TODO Prio 0 and check if the phrase is of type TIME (or YEAR?)
-            if (str_contains($phr->name(), $name)) {
+            // a year has the time type, because there is no phrase type for a year
+            if ($phr->is_type(phrase_type_shared::TIME) and str_contains($phr->name(), $name)) {
                 $year = $phr;
             }
         }
@@ -1684,12 +1778,12 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * remove a list of phrases from this phrase list
+     * keep only the phrases of this list that are also in the filter list
      * e.g. out of "2014", "2015", "2016", "2017"
      *      with the filter "2016", "2017","2018"
      *      the result is "2016", "2017"
-     * @param phrase_list $filter_lst a phrase list with the phrases that should be removed from this list
-     * @returns phrase_list list a phrase excluding the given phrases
+     * @param phrase_list $filter_lst a phrase list with the phrases that should be kept
+     * @returns phrase_list a copy of this list with only the phrases that are also in the filter list
      */
     function del_list(phrase_list $filter_lst): phrase_list
     {
@@ -1728,7 +1822,7 @@ class phrase_list extends sandbox_list_named
      *      with the filter 2, 3
      *      the result is "2015 (2)", "2016 (3)"
      * @param phr_ids $id_lst a list with the phrase ids that should be used from this list
-     * @returns phrase_list list a phrase excluding the given phrases
+     * @returns phrase_list a copy of this list with only the phrases of the given ids
      */
     function filter_by_ids(phr_ids $id_lst): phrase_list
     {
@@ -1994,28 +2088,6 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * get all phrases of this phrase list that have at least one time term
-     * TODO Prio 2 to be replaced by time_lst
-     * @return array of time phrases
-     */
-    function time_lst_old(user_message $msg): array
-    {
-        global $sys;
-
-        log_debug($this->dsp_id());
-
-        $result = array();
-        $time_type = $sys->typ_lst->phr_typ->id(phrase_type_shared::TIME);
-        // loop over the phrase ids and add only the time ids to the result array
-        foreach ($this->lst() as $phr) {
-            if ($phr->type_id($msg) == $time_type) {
-                $result[] = $phr;
-            }
-        }
-        return $result;
-    }
-
-    /**
      * get all words of this phrase list that have at least one time term
      * TODO Prio 2 use a phrase list instead of a word list because the same word can be of type time and id
      * @return word_list the list object of the time words (not the time phrases!)
@@ -2040,15 +2112,19 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
+     * the phrases of this list with the given type, added without a new ready check, because they are in this list
+     * already and a triple of the system phrases is often known by its id, name and type only e.g. "megawatt hour"
+     * as the to of a symbol triple, whose formula would otherwise not be preloaded
+     *
      * @param string $phr_typ code_id of the type that should be selected
-     * @return phrase_list
+     * @return phrase_list the phrases of this list with the type
      */
     function get_by_type(string $phr_typ): phrase_list
     {
         $lst = new phrase_list($this->get_user());
         foreach ($this->lst() as $phr) {
             if ($phr->is_type($phr_typ)) {
-                $lst->add_by_key($phr);
+                $lst->add_direct($phr);
             }
         }
         return $lst;
@@ -2247,9 +2323,9 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * TODO Prio 0 add a unit test
      * sort the phrase object list by id
-     * @return phrase_list with the phrases (not a phrase list object!) sorted by name
+     * @param user_message $msg to report a phrase that is missing in the list
+     * @return phrase_list a new list with the phrases sorted by the phrase id, so the triples with the negative id first
      */
     function sort_by_id(user_message $msg): phrase_list
     {
@@ -2265,9 +2341,9 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * TODO Prio 0 add a unit test
      * sort the phrase object list by id in reverse order
-     * @return phrase_list with the phrases (not a phrase list object!) sorted by name
+     * @param user_message $msg to report a phrase that is missing in the list
+     * @return phrase_list a new list with the phrases sorted by the phrase id descending, so the words first
      */
     function sort_rev_by_id(user_message $msg): phrase_list
     {
@@ -2303,14 +2379,16 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
+     * @param user_message $msg to tell the user and the admin that a caller has asked for the group of an empty list
+     * @param bool $do_save not used yet, because the group is only created in memory
      * @return group|null the group with only the id set based to this list or null if no group matches
      */
-    function get_grp_id(bool $do_save = true): ?group
+    function get_grp_id(user_message $msg, bool $do_save = true): ?group
     {
         $grp = null;
         if ($this->is_empty()) {
-            // TODO Prio 0 switch back to error
-            log_warning('Cannot create phrase group for an empty list.', 'phrase_list->get_grp');
+            // an error of the caller, so the text names the callers, which the trace of the log entry does not
+            log_err_msg(self::MSG_EMPTY_GROUP . library::caller_chain(), $msg);
         } else {
             $grp = new group($this->get_user());
             $grp_id = new group_id();
@@ -2352,7 +2430,7 @@ class phrase_list extends sandbox_list_named
         log_debug();
         $lib = new library();
         $result = clone $this;
-        foreach ($join_phr_lst->lst as $phr) {
+        foreach ($join_phr_lst->lst() as $phr) {
             if (!in_array($phr, $result->lst())) {
                 $result->add_by_key($phr);
             }
@@ -2406,7 +2484,7 @@ class phrase_list extends sandbox_list_named
     function value(user_message $msg): value
     {
         $val = new value($this->get_user());
-        $val->load_by_grp($this->get_grp_id(), $msg);
+        $val->load_by_grp($this->get_grp_id($msg), $msg);
 
         return $val;
     }
@@ -2589,9 +2667,11 @@ class phrase_list extends sandbox_list_named
     function get_by_ids(phr_ids $ids): phrase_list
     {
         $phr_lst = new phrase_list($this->get_user());
-        foreach ($ids as $id) {
-            $phr = $phr_lst->get($id);
-            $phr_lst->add($phr);
+        foreach ($ids->lst as $id) {
+            $phr = $this->get($id);
+            if ($phr != null) {
+                $phr_lst->add($phr);
+            }
         }
         return $phr_lst;
     }
@@ -2619,19 +2699,11 @@ class phrase_list extends sandbox_list_named
     {
         $this->reset();
 
-        $wrd_lst = new word_list($this->get_user());
-        $wrd_lst->load_linked_words($vrb, $direction, $msg);
-        $wrd_added = $this->add_wrd_lst($wrd_lst);
-
+        // TODO Prio 2 add the linked words e.g. "canton" for "Zurich" "is a" "UP" (also for the direction both)
+        //      until then only the triples that use the phrase are added
         $trp_lst = new triple_list($this->get_user());
         $trp_lst->load_by_phr($phr, $msg, $vrb, $direction);
-        $trp_added = $this->add_trp_lst($trp_lst);
-
-        if ($wrd_added or $trp_added) {
-            return true;
-        } else {
-            return false;
-        }
+        return $this->add_trp_lst($trp_lst);
     }
 
     /**

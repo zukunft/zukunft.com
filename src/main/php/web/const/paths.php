@@ -62,6 +62,7 @@ class paths
     const string MODEL_GROUP = self::MODEL . 'group' . DIRECTORY_SEPARATOR;
     const string MODEL_HELPER = self::MODEL . 'helper' . DIRECTORY_SEPARATOR;
     const string MODEL_IMPORT = self::MODEL . 'import' . DIRECTORY_SEPARATOR;
+    const string MODEL_LANGUAGE = self::MODEL . 'language' . DIRECTORY_SEPARATOR;
     const string MODEL_LOG = self::MODEL . 'log' . DIRECTORY_SEPARATOR;
     const string MODEL_LOG_TEXT = self::MODEL . 'log_text' . DIRECTORY_SEPARATOR;
     const string MODEL_PHRASE = self::MODEL . 'phrase' . DIRECTORY_SEPARATOR;
@@ -69,6 +70,7 @@ class paths
     const string MODEL_SANDBOX = self::MODEL . 'sandbox' . DIRECTORY_SEPARATOR;
     const string MODEL_SYSTEM = self::MODEL . 'system' . DIRECTORY_SEPARATOR;
     const string MODEL_USER = self::MODEL . 'user' . DIRECTORY_SEPARATOR;
+    const string MODEL_VALUE = self::MODEL . 'value' . DIRECTORY_SEPARATOR;
     const string MODEL_VERB = self::MODEL . 'verb' . DIRECTORY_SEPARATOR;
     const string MODEL_VIEW = self::MODEL . 'view' . DIRECTORY_SEPARATOR;
     const string MODEL_WORD = self::MODEL . 'word' . DIRECTORY_SEPARATOR;
@@ -84,9 +86,10 @@ class paths
     // (the leading backslash selects the global const of the entry scripts, not this class const)
     const string WEB = \WEB;
 
-    // path of the html frontend entry scripts and the deprecated predecessor scripts
+    // path of the html frontend entry scripts
     const string HTTP = ROOT_PATH . 'http' . DIRECTORY_SEPARATOR;
-    const string HTTP_OLD = ROOT_PATH . 'http_old' . DIRECTORY_SEPARATOR;
+    // the markdown documents that http/docs.php shows
+    const string DOCS = ROOT_PATH . 'docs' . DIRECTORY_SEPARATOR;
 
     const string COMPONENT = self::WEB . 'component' . DIRECTORY_SEPARATOR;
     const string SHEET = self::COMPONENT . 'sheet' . DIRECTORY_SEPARATOR;

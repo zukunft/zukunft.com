@@ -92,6 +92,8 @@ include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_VERB . 'verb_db.php';
 include_once paths::MODEL_VERB . 'verb_list.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -103,6 +105,7 @@ include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED . 'api.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
@@ -131,6 +134,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -145,6 +149,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
@@ -283,84 +288,94 @@ class phrase extends combine_named
      * map the common word and triple database fields to the phrase fields
      *
      * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg an earlier error stops the mapping before the id is set (docs/llm/dependent-errors.md)
      * @param string $id_fld the name of the id field as defined in this child and given to the parent
-     * @return bool true if the triple is loaded and valid
+     * @return bool $msg->is_ok(); a missing row or a row without id is reported
      */
     function row_mapper_sandbox(?array $db_row, user_message $msg, string $id_fld = self::FLD_ID, string $fld_ext = ''): bool
     {
-        $result = false;
         $this->set_obj_id(0);
-        if ($db_row !== false and $db_row !== null and $db_row !== []) {
-            /* TODO Prio 2 try to used the object mapper
-            if (array_key_exists(phrase::FLD_ID, $db_row)) {
-                $this->set_obj_from_id($db_row[phrase::FLD_ID]);
-                if ($this->type() == word::class) {
-                    $result = $this->get_word()->row_mapper_sandbox($db_row, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
-                } elseif ($this->type() == triple::class) {
-                    $result = $this->get_triple()->row_mapper_sandbox($db_row, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
-                } else {
-                    log_warning('Term ' . $this->dsp_id() . ' is of unknown type');
+        if ($msg->is_ok()) {
+            $result = false;
+            if ($db_row !== false and $db_row !== null and $db_row !== []) {
+                /* TODO Prio 2 try to used the object mapper
+                if (array_key_exists(phrase::FLD_ID, $db_row)) {
+                    $this->set_obj_from_id($db_row[phrase::FLD_ID]);
+                    if ($this->type() == word::class) {
+                        $result = $this->get_word()->row_mapper_sandbox($db_row, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
+                    } elseif ($this->type() == triple::class) {
+                        $result = $this->get_triple()->row_mapper_sandbox($db_row, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
+                    } else {
+                        log_warning('Term ' . $this->dsp_id() . ' is of unknown type');
+                    }
+                    // overwrite the phrase id in the object with the real object id
+                    $this->set_id($db_row[$id_fld]);
+                    $this->set_name($db_row[phrase::FLD_NAME . $fld_ext]);
                 }
-                // overwrite the phrase id in the object with the real object id
-                $this->set_id($db_row[$id_fld]);
-                $this->set_name($db_row[phrase::FLD_NAME . $fld_ext]);
-            }
-            */
+                */
 
-            if ($db_row[$id_fld] > 0) {
-                // map a word
-                $wrd = new word($this->get_user());
-                $wrd->id = $db_row[$id_fld];
-                $wrd->set_name($db_row[phrase::FLD_NAME . $fld_ext]);
-                if (array_key_exists(fields::FLD_DESCRIPTION . $fld_ext, $db_row)) {
-                    $wrd->description = $db_row[fields::FLD_DESCRIPTION . $fld_ext];
+                if ($db_row[$id_fld] > 0) {
+                    // map a word
+                    $wrd = new word($this->get_user());
+                    $wrd->id = $db_row[$id_fld];
+                    $wrd->set_name($db_row[phrase::FLD_NAME . $fld_ext]);
+                    if (array_key_exists(fields::FLD_DESCRIPTION . $fld_ext, $db_row)) {
+                        $wrd->description = $db_row[fields::FLD_DESCRIPTION . $fld_ext];
+                    }
+                    if (array_key_exists(phrase::FLD_TYPE . $fld_ext, $db_row)) {
+                        $wrd->type_id = $db_row[phrase::FLD_TYPE . $fld_ext];
+                    }
+                    if (array_key_exists(fields::FLD_EXCLUDED . $fld_ext, $db_row)) {
+                        $wrd->excluded = $db_row[fields::FLD_EXCLUDED . $fld_ext];
+                    }
+                    if (array_key_exists(fields::FLD_SHARE . $fld_ext, $db_row)) {
+                        $wrd->set_share_id($db_row[fields::FLD_SHARE . $fld_ext]);
+                    }
+                    if (array_key_exists(fields::FLD_PROTECT . $fld_ext, $db_row)) {
+                        $wrd->set_protection_id($db_row[fields::FLD_PROTECT . $fld_ext]);
+                    }
+                    //$wrd->set_owner_id($db_row[_user_db::FLD_ID . $fld_ext]);
+                    $this->obj = $wrd;
+                    $result = true;
+                } elseif ($db_row[$id_fld] < 0) {
+                    // map a triple
+                    $trp = new triple($this->get_user());
+                    $trp->id = $db_row[$id_fld] * -1;
+                    $name = $db_row[phrase::FLD_NAME . $fld_ext];
+                    if ($name != null) {
+                        $trp->set_name($db_row[phrase::FLD_NAME . $fld_ext]);
+                    }
+                    if (array_key_exists(fields::FLD_DESCRIPTION . $fld_ext, $db_row)) {
+                        $trp->description = $db_row[fields::FLD_DESCRIPTION . $fld_ext];
+                    }
+                    if (array_key_exists(phrase::FLD_TYPE . $fld_ext, $db_row)) {
+                        $trp->type_id = $db_row[phrase::FLD_TYPE . $fld_ext];
+                    }
+                    if (array_key_exists(fields::FLD_EXCLUDED . $fld_ext, $db_row)) {
+                        $trp->excluded = $db_row[fields::FLD_EXCLUDED . $fld_ext];
+                    }
+                    if (array_key_exists(fields::FLD_SHARE . $fld_ext, $db_row)) {
+                        $trp->set_share_id($db_row[fields::FLD_SHARE . $fld_ext]);
+                    }
+                    if (array_key_exists(fields::FLD_PROTECT . $fld_ext, $db_row)) {
+                        $trp->set_protection_id($db_row[fields::FLD_PROTECT . $fld_ext]);
+                    }
+                    // not yet loaded with initial load
+                    // $trp->name = $db_row[triple_fields::FLD_NAME_GIVEN . $fld_ext];
+                    // $trp->set_owner_id($db_row[_user_db::FLD_ID . $fld_ext]);
+                    // $trp->from->set_id($db_row[triple_fields::FLD_FROM]);
+                    // $trp->to->set_id($db_row[triple_fields::FLD_TO]);
+                    // $trp->verb->set_id($db_row[verb_db::FLD_ID]);
+                    $this->obj = $trp;
+                    $result = true;
                 }
-                if (array_key_exists(phrase::FLD_TYPE . $fld_ext, $db_row)) {
-                    $wrd->type_id = $db_row[phrase::FLD_TYPE . $fld_ext];
-                }
-                if (array_key_exists(fields::FLD_EXCLUDED . $fld_ext, $db_row)) {
-                    $wrd->excluded = $db_row[fields::FLD_EXCLUDED . $fld_ext];
-                }
-                if (array_key_exists(fields::FLD_SHARE . $fld_ext, $db_row)) {
-                    $wrd->set_share_id($db_row[fields::FLD_SHARE . $fld_ext]);
-                }
-                if (array_key_exists(fields::FLD_PROTECT . $fld_ext, $db_row)) {
-                    $wrd->set_protection_id($db_row[fields::FLD_PROTECT . $fld_ext]);
-                }
-                //$wrd->set_owner_id($db_row[_user_db::FLD_ID . $fld_ext]);
-                $this->obj = $wrd;
-                $result = true;
-            } elseif ($db_row[$id_fld] < 0) {
-                // map a triple
-                $trp = new triple($this->get_user());
-                $trp->id = $db_row[$id_fld] * -1;
-                $name = $db_row[phrase::FLD_NAME . $fld_ext];
-                if ($name != null) {
-                    $trp->set_name($db_row[phrase::FLD_NAME . $fld_ext]);
-                }
-                if (array_key_exists(fields::FLD_DESCRIPTION . $fld_ext, $db_row)) {
-                    $trp->description = $db_row[fields::FLD_DESCRIPTION . $fld_ext];
-                }
-                if (array_key_exists(phrase::FLD_TYPE . $fld_ext, $db_row)) {
-                    $trp->type_id = $db_row[phrase::FLD_TYPE . $fld_ext];
-                }
-                if (array_key_exists(fields::FLD_EXCLUDED . $fld_ext, $db_row)) {
-                    $trp->excluded = $db_row[fields::FLD_EXCLUDED . $fld_ext];
-                }
-                if (array_key_exists(fields::FLD_SHARE . $fld_ext, $db_row)) {
-                    $trp->set_share_id($db_row[fields::FLD_SHARE . $fld_ext]);
-                }
-                if (array_key_exists(fields::FLD_PROTECT . $fld_ext, $db_row)) {
-                    $trp->set_protection_id($db_row[fields::FLD_PROTECT . $fld_ext]);
-                }
-                // not yet loaded with initial load
-                // $trp->name = $db_row[triple_fields::FLD_NAME_GIVEN . $fld_ext];
-                // $trp->set_owner_id($db_row[_user_db::FLD_ID . $fld_ext]);
-                // $trp->from->set_id($db_row[triple_fields::FLD_FROM]);
-                // $trp->to->set_id($db_row[triple_fields::FLD_TO]);
-                // $trp->verb->set_id($db_row[verb_db::FLD_ID]);
-                $this->obj = $trp;
-                $result = true;
+            }
+            // reported like in db_object_seq_id::row_mapper, so that a list does not add an empty phrase
+            if (!$result) {
+                $msg->add(msg_id::DB_ROW_ID_MISSING, [
+                    msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
+                    msg_id::VAR_NAME => $id_fld,
+                ]);
             }
         }
         return $msg->is_ok();
@@ -537,7 +552,10 @@ class phrase extends combine_named
         return $this->obj()->description;
     }
 
-    function code_id(): ?int
+    /**
+     * @return string|null the code id of the word or triple e.g. "font" or null if it has none
+     */
+    function code_id(): ?string
     {
         return $this->obj()->get_code_id();
     }
@@ -930,8 +948,9 @@ class phrase extends combine_named
                 $trp->import_mapper($in_ex_json, $msg, $dto);
                 $this->set_obj($trp);
             } else {
-                // TODO Prio 0 review
-                $msg->add_err(msg_id::IMPORT_FAILED, []);
+                $msg->add_err(msg_id::IMPORT_FAILED, [
+                    msg_id::VAR_SUMMARY => 'the class "' . $class . '" of a phrase is neither a word nor a triple'
+                ]);
             }
         }
 
@@ -960,6 +979,51 @@ class phrase extends combine_named
         log_debug($name);
         $qp = $this->load_sql_by_name($db_con->sql_creator(), $name);
         return $this->load($qp, $msg);
+    }
+
+    /**
+     * load the word or, if no word has the name, the triple with the name in the language of the request,
+     * which the phrase view cannot find, because it has only the names of the default language
+     * e.g. a phrase that the calculator editor on a page in German names or a part of a generated triple name
+     *
+     * @param string $name the name of the word or triple in the language of the request e.g. "Mathematik"
+     * @param user_message $msg with the language of the request
+     * @return int the phrase id of the word or triple found and zero if nothing is found
+     */
+    function load_by_name_in_language(string $name, user_message $msg): int
+    {
+        $wrd = new word($this->get_user());
+        if ($wrd->load_by_name($name, $msg) != 0) {
+            $this->set_obj($wrd);
+        } else {
+            // the search of a triple by its generated name in a language ends, because each part is shorter
+            $trp = new triple($this->get_user());
+            $trp->load_by_name($name, $msg);
+            $this->set_obj($trp);
+        }
+        return $this->id();
+    }
+
+    /**
+     * load the word or, if no word has the code id, the triple with the code id like load_by_name_in_language,
+     * e.g. the system triple "global problem", which the frontend selects by its code id, because its name depends on
+     * the language of the request
+     *
+     * @param string $code_id the code id of the word or triple e.g. triples::GLOBAL_PROBLEM_CODE_ID
+     * @param user_message $msg to report a problem of the database
+     * @return int the phrase id of the word or triple found and zero if nothing is found
+     */
+    function load_by_code_id(string $code_id, user_message $msg): int
+    {
+        $wrd = new word($this->get_user());
+        if ($wrd->load_by_code_id($code_id, $msg) != 0) {
+            $this->set_obj($wrd);
+        } else {
+            $trp = new triple($this->get_user());
+            $trp->load_by_code_id($code_id, $msg);
+            $this->set_obj($trp);
+        }
+        return $this->id();
     }
 
     /**
@@ -1508,22 +1572,24 @@ class phrase extends combine_named
 
         $sql_type_from = '';
         $sql_type_where = '';
+        // a user row of another language is a translation, so only the user row of the default language is used
+        $usr_lan = ' ' . sql::AND . ' u.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID . ' ';
 
         // if no phrase type is define, list all words and triples
         // TODO Prio 2 but if word has several types don't offer to the user to select the simple word
         //                                                      ^
-        $sql_words = 'SELECT DISTINCT w.word_id AS id, 
+        $sql_words = 'SELECT DISTINCT w.word_id AS id,
                              ' . $db_con->get_usr_field("word_name", "w", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                              ' . $db_con->get_usr_field("excluded", "w", "u", sql_db::FLD_FORMAT_BOOL) . '
-                        FROM words w   
-                   LEFT JOIN user_words u ON u.word_id = w.word_id 
-                                         AND u.user_id = ' . $this->get_user()->id . ' ';
-        $sql_triples = 'SELECT DISTINCT l.triple_id * -1 AS id, 
+                        FROM words w
+                   LEFT JOIN user_words u ON u.word_id = w.word_id
+                                         AND u.user_id = ' . $this->get_user()->id . $usr_lan;
+        $sql_triples = 'SELECT DISTINCT l.triple_id * -1 AS id,
                                ' . $db_con->get_usr_field("name_given", "l", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                           FROM triples l
-                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                AND u.user_id = ' . $this->get_user()->id . ' ';
+                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                AND u.user_id = ' . $this->get_user()->id . $usr_lan;
 
         if (isset($type)) {
             if ($type->id > 0) {
@@ -1536,9 +1602,9 @@ class phrase extends combine_named
                                                l.from_phrase_id,    
                                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                                           FROM triples l
-                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                                AND u.user_id = ' . $this->get_user()->id() . '
-                                         WHERE l.to_phrase_id = ' . $type->id() . ' 
+                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                                AND u.user_id = ' . $this->get_user()->id() . $usr_lan . '
+                                         WHERE l.to_phrase_id = ' . $type->id() . '
                                            AND l.verb_id = ' . $sys->typ_lst->vrb->id(verbs::IS) . ' ) AS a 
                                          WHERE ' . $sql_where_exclude . ' ';
 
@@ -1548,9 +1614,9 @@ class phrase extends combine_named
                                                l.from_phrase_id,    
                                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                                           FROM triples l
-                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                                AND u.user_id = ' . $this->get_user()->id() . '
-                                         WHERE l.to_phrase_id <> ' . $type->id() . ' 
+                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                                AND u.user_id = ' . $this->get_user()->id() . $usr_lan . '
+                                         WHERE l.to_phrase_id <> ' . $type->id() . '
                                            AND l.verb_id = ' . $sys->typ_lst->vrb->id(verbs::IS) . '
                                            AND l.from_phrase_id IN (' . $sql_wrd_all . ') ) AS o 
                                          WHERE ' . $sql_where_exclude . ' ';
@@ -1562,9 +1628,9 @@ class phrase extends combine_named
                              ' . $db_con->get_usr_field("word_name", "w", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                              ' . $db_con->get_usr_field("excluded", "w", "u", sql_db::FLD_FORMAT_BOOL) . '
                         FROM ( ' . $sql_wrd_all . ' ) a, words w
-                   LEFT JOIN user_words u ON u.word_id = w.word_id 
-                                         AND u.user_id = ' . $this->get_user()->id . '
-                       WHERE w.word_id NOT IN ( ' . $sql_wrd_other . ' )                                        
+                   LEFT JOIN user_words u ON u.word_id = w.word_id
+                                         AND u.user_id = ' . $this->get_user()->id . $usr_lan . '
+                       WHERE w.word_id NOT IN ( ' . $sql_wrd_other . ' )                                      
                          AND w.word_id = a.id ) AS w 
                        WHERE ' . $sql_where_exclude . ' ';
 
@@ -1575,9 +1641,9 @@ class phrase extends combine_named
                                ' . $db_con->get_usr_field("name_given", "l", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                           FROM triples l
-                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                AND u.user_id = ' . $this->get_user()->id . '
-                         WHERE l.from_phrase_id IN ( ' . $sql_wrd_other . ')                                        
+                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                AND u.user_id = ' . $this->get_user()->id . $usr_lan . '
+                         WHERE l.from_phrase_id IN ( ' . $sql_wrd_other . ')                                      
                            AND l.verb_id = ' . $sys->typ_lst->vrb->id(verbs::IS) . '
                            AND l.to_phrase_id = ' . $type->id . ' ) AS t 
                          WHERE ' . $sql_where_exclude . ' ';
@@ -1660,7 +1726,7 @@ class phrase extends combine_named
 
     function is_time(user_message $msg): bool
     {
-        return $this->obj()->is_time($msg);
+        return $this->obj()->is_time();
     }
 
     /**
@@ -1916,6 +1982,20 @@ class phrase extends combine_named
     }
 
     /**
+     * the phrases whose formulas are the parent formulas of this phrase: the 'is a' ancestors of
+     * this phrase and of its symbols and aliases, nearest first; never the phrases linked by any
+     * other verb, because over all verbs a phrase is linked to most of the graph and the walk
+     * reaches the loop limit e.g. from "column" to "calculator (system)"
+     *
+     * @param user_message $msg to collect the problems while loading the linked phrases
+     * @return phrase_list the ancestors without this phrase
+     */
+    function formula_ancestors(user_message $msg): phrase_list
+    {
+        return $this->formula_selection($msg)->is($msg);
+    }
+
+    /**
      * @param user_message $msg to collect the problems while loading the linked phrases
      * @param bool $with_symbols true to add the symbols of this phrase and, for a symbol, the phrase it stands for
      * @param bool $with_aliases true to add the aliases of this phrase and, for an alias, the phrase it stands for
@@ -1962,18 +2042,6 @@ class phrase extends combine_named
             }
         }
         return $phr_lst;
-    }
-
-    // TODO Prio 1 review
-    // create a selector that contains the time words
-    // e.g. Q1 can be the first Quarter of a year and in this case the four quarters of a year should be the default selection
-    //      if this is the triple "Q1 of 2018" a list of triples of this year should be the default selection
-    //      if Q1 is a wikidata qualifier a general time selector should be shown
-    function dsp_time_selector($type, $form_name, $pos, $back, user_message $msg): string
-    {
-
-        $wrd = $this->main_word($msg);
-        return $wrd->dsp_time_selector($type, $form_name, $pos, $back, $msg);
     }
 
     function predicate_id(): ?int

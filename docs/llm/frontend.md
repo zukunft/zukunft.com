@@ -33,6 +33,46 @@ the server page because its host element carries the existing `use-case` class
 (`system_page::calculator_json`), not by a new rule: a flex child of
 `.main-container` without a width of its own shrinks to its content.
 
+The font and every colour are config.yaml entries below user > default > frontend >
+layout: `font` and `colours` with the groups `page` (`--page-*` of `style_html.css`),
+`editor` (`--bg`, `--ink`, `--accent`, … of the calculator and the formula editor) and
+`chart` (`--chart-*` of the table charts, prefixed because the `:root` of a chart svg sets
+them for the whole page), each with a `dark` group for the dark mode. The entry
+`colour mode` (`triples::COLOUR_MODE`, a triple with its own code id, because the word
+`mode` alone is too generic to select the setting) decides which colours a page gets (`html_base::theme_css`): 1 is always light,
+which is the default (`def::FALLBACK_MODE`), so that a page looks the same for every user
+until the user switches, 2 is always dark, which also switches the bootstrap components by
+`data-bs-theme`, and 0 follows the setting of the browser by a media query. The user menu of a logged-in user offers the
+switch to the other mode with a tooltip (`html_base::theme_switch`); it saves the mode as
+the own overwrite of the config value like the settings page, and if the user follows the
+browser, both entries are in the menu and the css shows only the one to the other mode
+than the browser. The page head sets the colours as css variables
+(`html_base::theme_style`), so the css files hold no font and no colour value; a value
+that css could misread is reported and the fallback of `def::FALLBACK_FONT`,
+`def::FALLBACK_PAGE_COLOURS`, `def::FALLBACK_EDITOR_COLOURS` or
+`def::FALLBACK_CHART_COLOURS` is used, which has the value of config.yaml
+(`coding_rule_tests::config_yaml_theme_fallback_tests`). Every page, its buttons and the
+editors use the one font `--font-page`; the editors set only their font size, and their
+rules for the page body and the form elements are nested in the editor host, so the
+navbar keeps the font of the other pages.
+
+The logo of every php page links to the home page of the entry `logo` > `url` below
+layout (`html_base::logo_url`), which is `/index.html`, the static start page, so that
+another home page needs no code change; without the entry the logo links to the docroot
+(`api::START_PAGE`). The logo of the static start page `index.html` itself links to the
+start view `/http/view.php`, so that the logo leads from the start page into the program;
+this link is hand-written and not set by the entry.
+
+The buttons use as few colour sets as possible, each named by a comment in the css:
+the "main button" of `style_html.css` (grey, a grey blue when the mouse is over it,
+the variables `--btn-main`, `--btn-main-hover` and `--btn-main-ink`) for every button
+of the pages and for the main actions of the calculator and the formula editor e.g.
+load and save, and the "editor", "ghost" and "danger button" of
+`calculator_editor.css` for their other actions; `formula_editor.css` repeats the
+"editor" and the "danger button" inside its hosts. An inactive button keeps the colours of its set with a lower
+intensity. The generated `src/test/resources/web/html/object_pages/buttons.html`
+(`base_ui_tests::buttons_page`) shows a sample button of each set with its name.
+
 ### Javascript only for the calculator
 
 The one exception is a calculator page and its editor: if `config.yaml` allows it (user > default >
@@ -45,8 +85,8 @@ calculator script, so that the results change as soon as an input changes:
   id (`sandbox_value::html_id`), only those that a result, an input or a cell reads
   (`ui_list::calculator_used_ids`), so that a value of the request cache that the page
   does not use never changes the page, the calculation of each result as tokens
-  (`formula_calc::tokens`: numbers, `+ - * /`, brackets and the html id of each
-  operand, the same operands that the page calculation of PHP uses), the number that
+  (`formula_calc::tokens`: numbers, `+ - * /`, `^`, brackets, the math functions with their `;` and the html id of each
+  operand, for a list function of each of its values, the same operands that the page calculation of PHP uses), the number that
   each input sets and the number and format of each cell. A formula text is never
   written into the page as script, so a formula cannot inject code.
 - The data also names per input and assumption field the html id of its number, its
@@ -63,7 +103,11 @@ calculator script, so that the results change as soon as an input changes:
   and evaluates only the tokens with the grammar of `shared/calc/arithmetic.php`.
 - The page stays complete without the script: the inputs are a normal form, the
   cells show the numbers of the page calculation, and a browser without javascript
-  shows the same page as before.
+  shows the same page as before. This includes the cells of the sensitivity table
+  (`ui_list::calculator_sensitivity_filled`, one calculation of the page per cell), which
+  `calculator.js` does not calculate again, so it empties them after an input
+  (`styles::CALC_SENSITIVITY`); only the page built in the browser fills them, and only
+  while the table is open.
 - Every cell of a number has a unique html id (a repeated number gets its count
   behind the id), so the script can update each cell and the save can name it.
 
@@ -71,8 +115,8 @@ The calculator page built in the browser (`system_page::calculator_json`) is the
 if the config allows javascript for the calculator and the phrase has calculator triples
 (`system_page::is_javascript_calculator`); the url asks for the page of the server with `sc=0`
 (`url_var::JAVASCRIPT`, human `javascript=0`, `view_exe::is_javascript_page`), which is never
-cached. The database read test writes both: `use_cases/pv_lifetime_balance_json.html` by default
-and `use_cases/pv_lifetime_balance.html` with `sc=0`. It has, like the
+cached. The database read test writes both: `use_cases/pv_lifetime_balance_js.html` by default
+and `use_cases/pv_lifetime_balance_no_js.html` with `sc=0`. It has, like the
 editor, no html of its own: it renders the empty host, the seed and the types of the editor
 and the settings of the page (`system_page::calculator_page_settings`: the number format, the
 translated texts, the save form of the server and the names of the calculator keywords and
@@ -87,8 +131,27 @@ the system formulas (`number_format::unit_conversions`) and the operands of each
 formula notes and the sources of the server page, checks the stored results once like
 `ui_list::check_results` and calculates every result again when an input changes.
 
+The simple page (`views::SIMPLE_CALCULATOR`, one of `views::CALCULATOR_VIEWS`) shows the same page phrase with the
+same data and calculation, but only the items with a triple to `calculator simple` (`calculator::simple_items`,
+`docs/json_structure.md`): the arguments, the presets, the inputs as sliders with the number in the label, the results
+with both scenarios in one cell, the verdict without its meter and the link "... more" to the full page. It has no save
+and no api status. The setting `simple` with the url of the full page lets `calculator_json.js` build it with
+`simplePage`; the server page (`system_page::simple_calculator_title`, `_input` and `simple_calculation_result`) shows
+the presets as links with `sc=0` and their numbers in the url, which only the page of the server reads, and the sliders
+in a get form (`ui_list::simple_form`), whose button "Calculate" shows the page again with their numbers in the url; an
+input without a lowest and a highest number is shown as a number. A preset sets also the numbers without a slider e.g.
+the construction time, which the form sends too, and it is marked while the page has all its numbers; else the source
+says "your own numbers".
+`system_views_read_tests::run_npp_ch_vote_simple_cases` compares its results per preset with the full page.
+
+A phrase with a simple page has "Simple calculator" as its default view, so its links and the numbers of a table that it
+explains (`phrase_list::calculator_url`) open the simple page. A user gets the full page with "Calculator" as the
+config.yaml value user > default > frontend > for calculator > view name (`config::links_simple_calculator`) or for one
+phrase with "Calculator" as its default view, which the edit menu offers (`sandbox::menu_views_ui`).
+
 The formula editor view (`views::FORMULA_EDITOR` of `calculator_views.json`, e.g.
-http://localhost/http/view.php?m=formula_editor&id=-2780) has three components side by side: the
+http://localhost/http/view.php?m=formula_editor&id=-2757, its symbol buttons show the basic arithmetic and
+after one press on "... more" the other math functions of `docs/math.md`) has three components side by side: the
 formula selector (`system_page::formula_editor_selector`, host `formulaSelector`), the formula editor
 (`system_page::formula_editor`, host `formulaEditor`) and the result compare
 (`system_page::formula_result_compare`, host `formulaCompare`). Only the formula editor component adds,
@@ -98,6 +161,70 @@ every host that is on the page, so that a view can leave out the selector or the
 of `style/formula_editor.css` are nested in the hosts, so that the page keeps the standard css. The
 database read test writes `use_cases/formula_editor.html` next to the hand made
 `use_cases/formula_editor_sample.html`, which loads the same script and style with a fixed seed.
+
+### The table editor
+
+The table editor of a phrase (`views::TABLE_EDITOR`) is, like the calculator editor, a page built in the
+browser by `src/main/resources/script/table_editor.js` with `style/table_editor.css`, whose rules are all nested
+in the host `#tableEditor`. The pod page (`system_page::table_editor`) renders only the stylesheet, the empty host
+`<div id="tableEditor">`, the session token and three json elements:
+
+- `seed`: the `/api/phraseData` answer of the phrase, with the same id as the seed of the calculator editor
+  (`system_page::CALC_EDITOR_SEED_ID`)
+- `tableEditorTexts`: every `table_editor_` message and the `calc_editor_` texts of the top line, by their full
+  message id
+- `tableEditorSettings`: `verbs`, `column`, `words`, `keywords` (the keyword triple per parameter key) and `urls`
+  (`put`, `table` and `no_js`), all from PHP consts
+
+The script renders the table from the seed without an api call. `url_var::JAVASCRIPT` = 0 (`sc=0`), or a config that
+allows no javascript for the calculator, shows the server page with the components of the view.
+
+Like the calculator editor the page has the top line with the tools and two white cards: the settings on the left,
+in collapsible groups of which only "Columns" and "Rows" are open at the start ("Column details" and "Row details"
+hold their further fields), and on the right the tabs "Table preview", "All texts" (the text parameters to edit and
+the column and row labels), "Changes" (the changed parameters and what the save sends) and "Definition (JSON)". The
+Export button of the top line downloads the table as csv.
+
+The definition of a table is data: a triple from the phrase of the table to each table keyword of
+`editor_views.json`. A text parameter is the description of the triple, a number a value with the phrase and the
+keyword, a flag the triple itself and a choice the triples from the parameter triple to the selected phrases (several
+choices ordered by `is follower of`); a flag that is off and an empty parameter have no triple. The own columns are
+the items of the `table column` triple of the phrase, ordered by `is follower of`, each with its tier as a choice
+triple to `major`, `main`, `minor` or `marginal`. The rows are the phrases linked to the row phrase by the row verb
+(subject or object side) and the sub-rows those linked by the hierarchy verb; a top row without sub-rows is an orphan.
+The row of a triple of the owner (e.g. `ABB Electrification`) shows its to side, the acronym of a row is its
+`is an acronym for` triple, and an `assumed` value with a `confidence` value gives the confidence of the row.
+`ui_list::table_with_related_columns` and `value_list::row_orders` read the same definition of the page phrase, else
+the column tiers and the sort orders of all tables, and the url wins over both.
+
+The phraseData walk of a phrase with own columns adds the rows of its table with their values and results; the walk
+of the built-from chain ends before a word, and the formulas are loaded only for the phrases of the data, not for the
+sides that only name a triple (header of `cfg/export/phrase_data.php`).
+
+Undo, redo, the change count and the save follow the calculator editor: the save posts one `updatePut` body to
+`/api/updatePut/` with the session token, every problem of a save is shown to the user, and a removed parameter is
+deleted with the logged `del()`.
+
+`system_views_read_tests::assert_editor_view` writes `use_cases/table_editor.html`, which `html_page_diff` compares
+with the hand made `use_cases/table_editor_sample.html` (the same script and style with the seed of the use case
+`table_editor_sample.json`) into `use_cases/table_editor_diff.md`; both pages are compared as a headless browser shows
+them after the script has built the editor (`src/test/js/table_editor_cases.js`). The global warming solutions of the
+start page are the second case, `use_cases/table_editor_global_warming_solution.html`: own columns without table
+parameters, so that the editor starts with its defaults, and more rows than one page. The scenarios in `src/test/js` cover each action
+of the editor with a positive and a negative case, and each resulting `updatePut` body is a fixture in
+`src/test/resources/web/table_editor/` with a write test that also reads the saved definition back.
+
+An own column can name its unit, e.g. `potential gain in EUR`. The table then shows only the own columns in their
+order and leaves out every other value, unless `url_var::DISPLAY_LIST_UNMATCHED` = 1 (an entry of the edit menu) adds
+them behind the own columns. If no value fits an own column, all values stay visible. A value table uses the table
+design that `url_var::DISPLAY_LIST_DESIGN` names, else `frontend.layout.table.design` of `config.yaml`; each design
+of `frontend.layout.table.designs` names colours of `colours.page`, so that it also fits the dark mode. A new design
+needs a row in `def::TABLE_DESIGNS` and `value_list::TABLE_DESIGN_NAMES`.
+
+The "export as csv" entry of the edit menu calls the page with `url_var::DISPLAY_LIST_CSV` = 1: `http/view.php` then
+sends `data_object::table_csv` as a download instead of the page, or the page with a message if it has no value table.
+The csv has the selected columns and every row, also behind the limit of the page, and the numbers without rounding,
+variance and confidence; a text that a spreadsheet would run as a formula starts with an apostrophe.
 
 The calculator editor (`system_page::calculator_editor`) has no page without the
 script: it renders the empty host, the answer of the phraseData api for the page
@@ -114,12 +241,86 @@ the calculator editor and gets the changes back after an undo, so that one save 
 the unit and scaling phrases of the frontend type cache with their id and name in
 the format of the typeLists api (`system_page::calculator_editor_types`), so that
 the script finds the id of a verb and knows a unit without an api call; only
-these, because the whole typeLists answer is much larger than the page. The save posts one update put
+these, because the whole typeLists answer is much larger than the page. The script has no text of its
+own: the page embeds the translated texts by their message id as json data too, i.e. all messages
+with the prefix `calc_editor_` and the texts of the calculator page that the preview shows
+(`system_page::calculator_editor_texts`); the script names each message id once (`TXT` in
+`calculator_editor.js`) and fills the variables of a message like the pod e.g. `z$VarPhraseName$z`.
+The formula editor gets its texts the same way with the prefix `formula_editor_`
+(`system_page::formula_editor_texts`), which the formula editor view and the calculator editor
+embed, because both start the formula editor. The export button saves the loaded data with the
+unsaved changes in the format of the seed as a json file on the device (`exportDoc` and `editedDoc`
+in `calculator_editor.js`): the triples as a save would store them, the new words, the changed,
+added and removed values and the changed expressions, of which a new object has no id yet; so the
+file can be the seed of a test or of a page without a pod. The import button, shown on a pod
+only, sends a json file to the standard json import of the pod (`PUT /api/json/`, `import::put_json`)
+without the parts of the phraseData answer that are no import data (`IMPORT_SKIP_KEYS`), and then
+loads the page phrase of the file with its new database id like the load button; it is grey with
+the tooltip "Save or discard changes before import" while the editor has unsaved changes. The save posts one update put
 message with the changes to `/api/updatePut/` (`cfg/import/update_put.php`, see
 `docs/llm/json_structure.md` "Update put message"), with the session token of
 the page (`html_base::form_session_token`) in the `X-CSRF-Token` header; an id
 beyond the safe integer of javascript e.g. the group id of a value is read and
-sent as text.
+sent as text. A triple with another from, verb or to, e.g. a moved item, an argument moved to the other
+side or another result of the verdict, is sent as removed and added (`relinkLinks` in
+`calculator_editor.js`), because the link of a triple is never changed (`docs/llm/architecture.md`);
+a triple that names it goes the same way, the added one gets the generated name if it would keep the
+name of the removed one, and the added triples come parents first.
+
+The page structure starts with the collapsed section Arguments, above the inputs like on the page: each argument is
+its claim triple from the reason phrase to the claim argued about, e.g. `supply gap supports lifting the NPP ban`,
+with the side as the verb (`supports` pro, `limits` contra), the text of the page as its description and its label;
+the editor changes, adds and removes them, and a moved argument renames its claim if the claim is named by its
+parts. A removed argument leaves its claim, like a removed input leaves its phrase, because other pages can name it.
+The page settings change the title, the lead text and the hideable lead text, which the page shows collapsed below
+the title behind "... more": the descriptions of the `calculator label`, `calculator hint` and `calculator more`
+triples of the phrase that the page reads its lists from. The list Verdict holds the states of the verdict in the
+order yes, no, undecided, each with its headline as label and its text as hint; the settings of a state also change
+what all states share: the compared result and the threshold (the two `with` triples of the verdict, in their order),
+the scale below the meter with the two ends of the meter (its `field limit down` and `field limit up` values) and the
+note (`calculator scale` and `calculator note` of the verdict).
+The list Sensitivity table holds the two axes of the table, the rows first and then the columns, each with its values
+as sub-items with label and number (the value of the table and the axis value e.g. `construction cost 5000`; a new
+axis value gets a new value with the unit and quality phrases of its siblings); the settings of an axis or a value
+also change the hint below the table and the two results of a cell, the number in the cell and the one in brackets
+(the items of the `calculator cell` triple of the table), and the title is a list heading of the page settings.
+The list Presets holds the buttons that set several inputs at once, each a scenario phrase with the text of the
+button as label and its tooltip as hint; its settings show per number field the number that the preset sets, the
+value with the scenario and the field phrase and the fewest other phrases, as the page picks it: a changed number
+changes that value, a cleared one deletes it and a number for a field without a value adds one with the unit phrases
+of the field value. A removed preset leaves the numbers of its scenario, because studies use the same scenario phrase.
+A click on a part of the preview selects where it is changed: `calculator_json.js` marks with `data-part` an argument,
+a field, a preset button, the verdict, the sensitivity table with its row and column headings, the rows, row groups
+and column headings of the result table, the detail tables with their columns and extra rows (a row of the table
+phrase names its table, which defines the rows), the header and the hideable lead text with the name of the triple
+that defines them, a note of the notes list (`calculator note`, the last list of the page structure, where the text
+of a note is the description of its triple) with the name of its triple, a note of a formula with the name of the
+formula, and a source with its name. The sources of the loaded data are the list "Sources" below the lists of the
+page structure, without add or remove, because a source belongs to every page that shows one of its values: its
+name, description, link and doi are saved in the `sources` section of the `updatePut` message, and a new name also
+changes every text of the editor that names the source by `{source:…}`. The editor selects the item of that name without drawing the preview
+again, so that a collapsed part still opens; a formula like the page structure does, with its formula editor and
+compare instead of the preview; and any other name the page settings. A link in a part, e.g. of a source, selects
+too instead of leaving the editor with its unsaved changes.
+
+The page preview of the editor is the calculator page itself: the editor page also embeds the settings of the
+calculator page without the save (`system_page::calculator_editor`, a save of the preview would store a case) and
+`calculator_json.js`, whose `renderCalculatorPage` builds the preview after each change from the data with the unsaved
+changes (`editedDoc`) and calculates every result again, so that a changed value or formula shows at once; the
+collapsed blocks that the user has opened stay open. So every rule of the page holds in the preview without a second
+implementation; only the parts that `calculator_json.js` marks with `data-part` can be clicked to select them (see above).
+`system_views_read_tests::run_npp_ch_vote_editor` renders the editor of the Swiss NPP vote into
+`use_cases/npp_ch_vote_editor.html`, reads the preview (`#pane`, `html_page_diff::element_page`) and the page
+`npp_ch_vote_js.html` after both scripts have run in a headless browser with the sensitivity table opened, and writes
+the differences to `use_cases/npp_ch_vote_editor_diff.md`, which names only the save.
+
+The view `views::SIMPLE_CALCULATOR_EDITOR` is the same editor with the same data, but its preview is the simple page: the
+page setting `simple` with the url of the full page (`system_page::calculator_editor`, `is_simple`) selects it. In both
+editors the settings of an argument, a preset, an input, an assumption, a row or a verdict have the check box "Show on the
+simple page" with the short label (the description of the `calculator simple` triple) and, where the simple page shows
+one, the short text (its `calculator hint` triple); the page settings have the same for the page and its lists, and the
+tree marks these items with "simple". Without the check both triples are deleted, never the item itself.
+`system_views_read_tests::run_npp_ch_vote_simple_editor` compares the preview with `npp_ch_vote_simple_js.html`.
 
 A phraseData answer fills the request cache of a page with `phrase_data::fill`:
 each word, triple, formula, source, value and result of the answer becomes the
@@ -133,25 +334,60 @@ and, if the answer names nothing that it does not contain, marks the cache as
 complete (`data_object::$page_data_complete`), so that the components load no
 values, results, sources and field triples of their own: the answer is the prime
 source of the page, and `phrase_data_ui_tests` renders the complete page from the
-sample answer alone (`use_cases/pv_lifetime_balance_json.html`, next to the page of
-the database read test `use_cases/pv_lifetime_balance.html`).
+sample answer alone and checks its parts; the snapshots of the page,
+`use_cases/pv_lifetime_balance_js.html` and `use_cases/pv_lifetime_balance_no_js.html`, are
+written by the database read test (`system_views_read_tests::run_pv_lifetime_balance`).
 
-The views that change data (`views::CHANGE_MASKS_IDS`, the add, change and delete
+A page without a complete phraseData answer loads the values that its results use
+with one paged call: the missing operands of a table
+(`ui_list::add_missing_operand_values`) and the context of a result for the
+assumptions (`ui_list::add_context_values`) ask the value list api once for all
+phrases. A page of the answer holds at most the row limit of the backend
+(`sql_db::ROW_MAX`) sorted by the key of the rows, so the answer names a next page
+(`json_fields::NEXT_PAGE`) if its page is full, counted before the filters of the api,
+and the frontend asks for it (`api::JSON_LIST_PAGE`, `ListBase::load_pages`) until no
+next page is named; so no operand is missing however many phrases are asked. A load
+that is not paged still reports a full page (`msg_id::LIST_ROW_LIMIT_REACHED`). The
+switch `api_types::LOAD_PER_PHRASE` in the last parameter `api_type_list $typ_lst` of
+`ui_list::table_with_related_columns` and `ui_list::assumption_fields` loads each phrase
+with a call of its own instead (`system_views_read_tests::run_populism_solutions_table`
+and `run_context_values_per_phrase` test both). A missing operand of a table can be a
+result too, e.g. the avoided emission of the potential gain, so the results of all missing
+phrases are loaded with one paged call as well (`ui_list::load_results_of_phrases`), which
+the formula tooltip of the result needs (`run_result_operands`). Only the results within the
+contexts of the results that need the phrases are loaded (`api::JSON_LIST_CONTEXT_IDS`,
+backend `result_list::filter_within_phrases`), because a result uses only a number
+whose phrases are all part of its context (`formula_calc::value_of`); e.g. of the
+results of the initial effort only the ones of the rows of the start page table
+(`run_start_page_steps`). The request cache keeps such an answer by each phrase and
+the union of the contexts (`data_object::has_results_within`).
+
+The value and result list api answer names each phrase once (`api_types::PHRASES_ONCE`, set by `api/valueList`
+and `api/resultList`): an object with the phrases sorted by id and the values resp. results, which name their
+phrases and the context of a result only by the phrase ids; a triple names its from, its to and its verb only by
+id, because the frontend has the verbs preloaded. The frontend reads this object and the plain list of items
+with the phrases in each item to the same values resp. results (`ListBase::api_mapper_with_phrases`) and reports
+an id that the phrase list of the answer does not contain (`msg_id::API_PHRASE_ID_MISSING`). Each phrase of the
+object is mapped to one phrase object that every value resp. result of the answer uses, because a copy per item
+does not fit in the memory of the pod for a large answer, e.g. the results of the initial effort.
+
+The views that change data (`views::CHANGE_MASKS_CODE_IDS`, the add, change and delete
 views, and e.g. the undo or the paste table view) have the view type `mask_default`
 ("edit"); the import views have the view type `import`; the editors
-(`views::EDITOR_MASKS_IDS`, the calculator and the table editor) change other views
+(`views::EDITOR_MASKS_CODE_IDS`, the calculator and the table editor) change other views
 and have the view type `editor`. These and the `sub` views are system types
 (`view_types::SYSTEM_TYPES`), so a user cannot assign them to a word or triple. A view
 for a word or a triple, e.g. the calculator or the table, has the view type `phrase`,
 so that a view without a fixed view id gets the word or triple of the url
-(`frontend::dbo_ui_by_view_type`). The detail views of an object have the type of
+(`frontend::dbo_ui_by_view_type`); if the url names no phrase, the search is shown with the hint to
+select one (`frontend::is_phrase_missing`), and this page is not cached. The detail views of an object have the type of
 the object, e.g. `word` or `value`; the view type `detail_view` says nothing about
 the object, so a view of this type is not offered for a word or triple (`view_types::NON_PHRASE_TYPES`). The editors show the phrase of the
-url like the page they edit (`views::PHRASE_MASKS_IDS`). A user
+url like the page they edit (`views::PHRASE_MASKS_CODE_IDS`). A user
 who may not change the database (`user::is_blocked`) is answered like on every
-other change view (`views::IP_BLOCKED_MASKS_IDS`, `http/view.php`): the message
+other change view (`views::IP_BLOCKED_MASKS_CODE_IDS`, `http/view.php`): the message
 `CHANGE_BLOCKED_FOR_IP_USER` on the back page or, without one, on the page the
-editor edits (`views::change_to_show_id`), e.g. the calculator of the phrase.
+editor edits (`views::change_to_show`), e.g. the calculator of the phrase.
 
 ### The save of a calculator page
 
@@ -169,6 +405,13 @@ one confirmation per saved number e.g. "System size changed to 9 kWp (from 10 kW
 whose new number links to the default view of the value (`frontend::calculator_saved_text`,
 shown as safe html via `user_message::add_info_html`), after a failed save (e.g. a user without login) with the entered
 numbers and the message, so that no input is lost.
+
+The page that the browser builds also has a field for the name of a case above the save button. A new
+name does not submit the form: `saveCase` of `calculator_json.js` sends an update put message
+with the word of the name, the triple `<name> <base phrase>` (`<base phrase>` · `of` · `<name>`) and the
+values of the page phrase with this triple and the entered numbers, and then opens the page of
+the new triple, which loads the new database ids, so that the next save is the normal form. The
+results of a case are never sent, because the backend job calculates them.
 
 A separate JavaScript frontend (likely Vue.js or React) is planned for later as
 its own app consuming the same api; that is a future, additional client and does
@@ -250,21 +493,100 @@ and the per-request load from the backend is bypassed. The rule is enforced by
 The steps from a new `config.yaml` key to the backend and frontend getter are
 in *Using a config.yaml setting in a script* in `docs/llm/architecture.md`.
 
-### The pinned views of the static start page are written by the test run
+### The pinned views of the static start page are written by a script and compared by the test run
 
-`/index.html` and the short urls in the docroot (`/pv`, `/cbam`, …) are static
+`/index.html` and the short urls in the docroot (`/pv`, `/nnp`, …) are static
 files, so no request reads the config for them. The pinned views of
 `config.yaml` (`system` → `view` → `startup` → `pinned views`) are keyed by
-their url name, and each has a `url`, a `name` and a `tooltip`.
-`base_ui_tests` writes them with `AUTO_UPDATE_TEST_FILES`, like the forward
-pages of `api::FORWARD_VIEWS`:
+their url name, and each has a `url`, a `name`, a `tooltip` and optionally a
+`description`, which the start page does not show: the description of the
+pinned view `problems` (`triples::PINNED_START_VIEW`) is the explanation that
+the start view shows above its table (`ui_list::start_intro`), read from the
+config of the database (`ui_list::START_INTRO_NAMES`), so that an admin can
+change it. The start page shows from the top the smaller logo, the
+`welcome text` of `startup`, one paragraph per pinned view with its link and
+its `tooltip` in the line below (e.g. "Global problems" above "the global
+issues …"), the
+`search text` of `startup` up to `{search}` (`html_base::SEARCH_PLACEHOLDER`),
+the search field, the rest of the `search text` in a smaller font
+(`html_base::CLASS_SEARCH_HINT_SECTION`; a `search text` without `{search}` is
+shown above the field only) and the `login text` of `startup`
+above the signup and the login button. Without the `welcome text`, the
+`intro link` and the `search text` (`html_base::START_PINNED_LINE_TEXTS`) the
+pinned views are linked in one row below the search field with the `tooltip`
+only as the title of the link. In these texts `{version}`
+(`html_base::VERSION_PLACEHOLDER`) is the version of `version.txt`
+(`SYSTEM_MINOR_VERSION`), so neither `config.yaml` nor `index.html` names a
+version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
+`docs/idea_and_intro.md` (`markdown::DOC_INTRO`) with the `intro link` of
+`startup` as its text, on a line of its own. The footer has above About and Privacy Policy the icon
+of the language menu, which opens the view "Language selection" (`views::LANGUAGE_SELECT`) in the language of the
+page; its list of all languages of the database (`web/types/language_list::start_page_links`), also of a regional
+variant, links each language by its local name to its start page (`html_base::start_page_url`). Behind the icon
+follows a link per major language by its local name e.g.
+"العربية", which opens the main script with the language; the major languages
+are those of the database without a regional variant e.g. US English
+(`language_list::major_languages`), and the page loads the icon font for the icon.
+A pinned view
+with an empty `url`, which the import does not save as a value, and with a
+`view name` opens that view, with its `phrase name` if it has one,
+e.g. the view `Calculator` with the triple `example PV installation`,
+whose negative phrase id names the triple, because the ids differ by pod.
+A pinned view with an empty `url` and an empty `view name` is inactive: it has
+no link on the start page, no short url page and no entry in the `.htaccess`.
+`pinned_pages` (`web/html/pinned_pages.php`) builds the pages with the
+languages of the type lists of the database, never with the test files
+`type_lists.json` or `ui_config.json` (`docs/llm/testing.md`); on a pod
+`bin/pinned_pages.php` writes them, started as root by
+`script/server_admin.sh update-pinned-pages` and at the end of its
+`update-program` and `upgrade-database`, because the docroot belongs to root
+and the pages of the repository have the ids of the developer pod. The script
+reads the pinned views, the ids of their views and phrases and the English
+texts with the backend class `startup_config`
+(`cfg/helper/startup_config.php`) and passes them to `pinned_pages`; a caller
+without a database e.g. a unit test passes nothing, so `pinned_pages` takes
+`config.yaml` and the ids of the api. It writes only if every page could be
+built, so no page links a view with the id 0, and reports a configuration
+without pinned views (`PINNED_VIEWS_NOT_FOUND`), a view or phrase that a visitor cannot find
+(`VIEW_NAME_NOT_FOUND`, `PHRASE_NAME_NOT_FOUND`), a missing template
+(`FILE_READ_FAILED`) and a page that cannot be written or removed
+(`FILE_WRITE_FAILED`, `FILE_REMOVE_FAILED`).
+Decision of the developer (2026-12-11): the pinned views of the pages are taken
+primarily from the configuration of the pod in the database, which the setup
+imports from `config.yaml` and which an admin can change; `config.yaml` is only
+the default, used for the initial setup only (2026-12-13). A change of a
+standard value below `startup` is shown after the button "Update the pinned
+pages" of the server admin page (`http/server_admin.php`) or the next
+`update-program`. The script reads the database directly, without the api and
+the config cache, because the update is rare and may take longer (2026-12-13);
+the read is backend code, because `web/` never reads the database. The button
+starts the script as root by the sudoers entry of `script/install.sh` and of
+the ansible role, which allows exactly this sub-command.
+`system_views_read_tests::run_pinned_views` compares the same pages with the
+files of the repository, which `AUTO_UPDATE_TEST_FILES` writes;
+`base_ui_tests` writes the other static pages like the forward pages of
+`api::FORWARD_VIEWS`:
 
 - `html_base::start_page` writes the links between the
-  `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html`; the rest of the page
-  stays hand-written.
-- `html_base::forward_url_page` writes one forward page per url name of
+  `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html` or, without texts,
+  between the `PINNED_LINKS_BEGIN` / `_END` comments below the search field,
+  the welcome text
+  between its `WELCOME_BEGIN` / `_END` comments, the search text between its
+  `SEARCH_TEXT_BEGIN` / `_END` comments, the login text between its
+  `LOGIN_TEXT_BEGIN` / `_END` comments (`html_base::START_TEXT_BLOCKS`), the
+  languages between its `LANGUAGES_BEGIN` / `_END` comments and the
+  font and the
+  colours of `html_base::theme_style` between its `THEME_BEGIN` / `_END`
+  comments; the rest of the page stays hand-written.
+- `html_base::static_page` writes the font and the colours between the same
+  comments of the other static pages of `test_files::STATIC_PAGES` e.g.
+  `optional/ip_reject.html`.
+- `html_base::forward_url_page` writes one forward page per active url name of
   `config.yaml` into `test_files::PINNED_PAGE_PATH`, a meta refresh without
-  javascript.
+  javascript; `pinned_pages::outdated_pages` lists the page of an inactive
+  pinned view and the start page of a language without translation file,
+  which `test_base::assert_no_file` reports and with `AUTO_UPDATE_TEST_FILES`
+  removes.
 
 A new pinned view therefore needs only its url name in the extensionless
 allow-list of the `.htaccess`, and the test fails until it is there. The url
@@ -305,12 +627,56 @@ no `web/` file touches the database at all.
 
 Every api route is a directory with an `index.php` (e.g. `api/updatePut/index.php`),
 so every client writes the api url with the trailing slash, e.g. `/api/updatePut/`
-or `/api/phraseData/?id=-2780`: `html_base` and `rest_call` for the php frontend
+or `/api/phraseData/?id=-2757`: `html_base` and `rest_call` for the php frontend
 and `apiUrl` of `calculator_editor.js`. Without the slash the web server answers
 with a redirect to the directory (Apache `mod_dir`), and a browser repeats a
 redirected post as a get without its body, so a change is lost without a
 message. The slash makes the call independent of the web server, so no install
 needs a rewrite rule.
+
+### A slow api call tells what it is doing
+
+An api call that has no result after the `behaviour > response time > target` seconds of
+`config.yaml` (1 second) sends a status message with the step it is working on and the
+seconds so far, e.g. "calculating the results: 120 of 480 (3 s)", and sends the next one
+after each further target period until the result is ready; never more often than
+`response time > min`, so that the shown status does not flicker. The client shows the
+last status to the user: the html frontend like the report frame (`frontend::report_step`),
+the calculator page and its editors below their buttons. So the user always sees that the
+request is still running and where the time goes.
+
+- The steps are the execution steps that the timing of a request already names, the same
+  ones that a slow answer adds to its json (`behaviour > response time > api`), so the status
+  needs no extra step names and a slow call shows the same steps in the status, in the
+  answer and in the time log.
+- A status message carries no data: the result is only in the final answer, so a client
+  that does not read the status messages, e.g. a test or another pod, gets the same result.
+- A call that is fast enough sends no status message, so a normal answer stays as it is.
+- A client gets the status messages only if it asks for them with the header `api::STATUS_HEADER`;
+  the php frontend asks only while its loading text is shown (`rest_call::api_call`), so a test
+  or another client gets the answer alone.
+- A status message is one line of json before the answer, e.g.
+  `{"api_status":{"step":"db_read","sec":3}}`, sent by `api_status::send` on each switch of the
+  time category (`system_time_list::on_switch`, set by `application::start_status`). The first
+  status message also sends the headers of the answer (`api::ANSWER_HEADERS`), so a slow answer
+  with status messages has the http code 200 also for an error, which its json names.
+- The client shows each status message when it arrives and reads the answer after them
+  (`rest_call::status_split`); a status message is shown also if its step is the same as before,
+  so that the seconds count on.
+- In the javascript pages `api_status.js` does the same (`apiStatus.headers`, `apiStatus.answerText`);
+  `system_page::api_status_script` loads it with its translated seconds before the scripts of a
+  page that call the api. It asks only the own pod, because to another pod the header would need a
+  preflight that the api does not answer. The calculator editor shows the status in its notice,
+  the table editor in its notice, the formula editor on its save button or as a toast and the
+  calculator page behind the field of a new case.
+- The pdf of the calculator editor (`http/calculator_pdf.php`) sends the same status lines before
+  the pdf, one at the end of a step of the pdf (`data_object::on_step`, e.g. `pdf html conversion`)
+  if the last line is one target period ago; the first sends the headers of the pdf. The editor
+  reads the pdf as bytes after them (`apiStatus.answerBytes`) and shows the step behind
+  "creating the pdf". `api_status` is shared, because the backend and the html frontend use it.
+- A status message is never sent into a collected output (`ob_start`), and a single long call
+  without a switch of the time category within it, e.g. one long database query, shows its
+  status message only at the next switch.
 
 The type preload of this bootstrap (and of `application::start_api`) uses the
 **cached types json**: `type_lists::load_cached` fills all type lists with one
@@ -357,8 +723,24 @@ values before results, within the context phrases that the result carries
 `arithmetic`. A stored number that differs from the page calculation is
 replaced on the page and reported with `msg_id::RESULT_DIFFERS_FROM_PAGE`; a
 result whose formula or values the page does not have keeps its stored number.
+An operand that no row of the table shows, e.g. the world GDP of the potential
+loss of a problem, is loaded once for all results of the table by its context
+phrases without the markers (`ui_list::add_missing_operand_values`,
+`formula_calc::missing_operand_phrases`), and such a result is calculated with
+all values of the page, so that its tooltip shows the numbers used.
 The save with the backend job and its compare is the next step
 (`docs/llm/pending.md` "PV lifetime balance page").
+
+The report button loads `url_var::REPORT` into a small frame below the buttons, so
+that the page stays and no script is needed. The frame shows only the last step with
+the seconds so far (`calculator_report::pdf`, `frontend::report_step`, the css of
+`html_base::frame_start`). At the end the pdf is kept in the session and the frame
+refreshes to `url_var::REPORT_FILE`, which sends it once as a download
+(`frontend::report_end_html`). The request has its own time limit
+(`calculator_report::MAX_TIME_SEC`) and a fatal error shows the last step to the
+user instead of a blank answer (`frontend::report_watch`). The session is not locked
+while the report is created (`frontend::report_release_session`), so that the other
+pages of the user do not wait, and any other request removes a report that was not fetched.
 
 ## `frontend.php` boots the html frontend, `application.php` the api backend
 
@@ -367,7 +749,17 @@ other and talk only over the API (see `architecture.md`). The request bootstrap 
 therefore split in two, and each side uses only its own:
 
 - `web/frontend.php` — the **pure html php frontend**: `http/view.php`,
-  `http/about.php`, `http/setup.php` call `frontend::start()` / `frontend::end()`.
+  `http/about.php`, `http/docs.php`, `http/setup.php` call `frontend::start()` / `frontend::end()`.
+  `http/docs.php?doc=faq` shows a markdown file of `/docs/` as html (`web/html/markdown.php`,
+  `html_base::docs_page`); only a file name of `/docs/` without a path is accepted and a link
+  to another document of `/docs/` opens it with `http/docs.php` again; an image of `/docs/`
+  without a path e.g. `server_structure.svg` is shown from `/docs/` of the own server
+  (`markdown::DOC_IMAGE`). With a known language in the url e.g. `&q=de` the translation named in
+  `docs.csv` is shown (`markdown::doc_in_language`), else the document itself, and the links to
+  other documents keep the language; `http/about.php` reads the language the same way. The privacy
+  policy is a document too (`markdown::DOC_PRIVACY`). Both pages have the standard navbar, whose
+  language menu opens the same page (`html_base::navbar` with `$page_url`); for a user who is no admin its edit icon is grey, opens no menu and has the tooltip
+  `msg_id::DOC_CHANGE_ADMIN_ONLY` (`html_base::navbar` with `$edit_lock_tip`).
 - `cfg/application.php` — the **backend**, i.e. the api calls: the `api/**`
   scripts call `application::start_api()` / `start_api_core()` / `end_api()`.
 
@@ -460,6 +852,17 @@ use the same lowercased label text for both `for` and `id`.
 The matching dropdowns/selectors (share `s`, protection `sp`, phrase type `py`,
 view `d`) already emit the url var as `name` directly — follow that when adding a
 new form element.
+
+## The user never sees a database id if it can be avoided
+
+A database id is an internal number: it differs from pod to pod, it moves with the
+import order and it tells the user nothing. So a page, a message, a title, a label
+or a tooltip names the object (its name, its phrases, its code id for a system
+object) and never its id; a feature that only works if the user reads or types an
+id is not built, but solved by a name, a selector or a link. The id stays where
+the user does not read it: in the hidden fields and the urls of forms and links,
+and a url that the user is meant to read, keep or share uses the human readable
+form (`?words=Pi`, see `docs/llm/json_views.md`) wherever the view supports it.
 
 ## Behaviour shared by word and triple belongs on the phrase
 
@@ -607,7 +1010,7 @@ on how often the user has asked for more:
 today; the *max frontend list size* key for the 2'000 bound is still missing and
 has to be added together with the paged version.
 
-The settings tree of the system configuration (`views::SYSTEM_CONFIG_ID`, the
+The settings tree of the system configuration (`views::SYSTEM_CONFIG`, the
 navbar "settings" link, `web/helper/config_tree`) is the one exception: it is
 the read only `config.yaml` itself, which the backend sends in its key order
 (`api/config?1=tree`, `cfg/helper/config_tree`) with the current database value
@@ -623,18 +1026,42 @@ the pod below `system` can only be changed by an admin
 shows the layout. Its search (`url_var::PATTERN`) and scope
 (`url_var::CONFIG_PART`) are no part of the page cache key, so a page with
 either is rendered for each request. For a logged-in user a click on a number
-with a database value opens an input with a small save icon (a `<details>`,
+or a text with a database value opens an input with a small save icon (a `<details>`,
 because a double click needs javascript); the post form uses the value edit
-mask with the confirmed step, so the number is saved as the user's own overwrite
+mask with the confirmed step, so the value is saved as the user's own overwrite
 without the confirm view, and the user's cached pages and config values are
-dropped (`frontend::drop_cached_pages`). The page after the save confirms in
+dropped (`frontend::drop_cached_pages`). A text without a database value, e.g.
+the empty `view name` of a pinned view, which the import does not save, shows
+the edit icon; the backend sends the phrase ids of its yaml path
+(`json_fields::CONFIG_PHRASE_IDS`), so its form uses the value add mask with
+these phrases. An empty text is never saved (`value_base::save`), because its
+api message would have no text and the config could not be read. The page after the save confirms in
 green which setting has changed from what to what
 (`frontend::setting_saved_text`, from `url_var::CONFIG_KEY` and the `'8'`
 value of the form). An admin's form also sends `url_var::SET_DEFAULT`, so the
 number becomes the default of all users without an own overwrite
 (`value_base::save_as_default`: the standard row with its change log, the owner
 stays, the admin's own overwrite is removed) and the cached pages and config
-values of all users are dropped.
+values of all users are dropped. An admin also has a "clear cache" button in the
+toolbar (`config_tree::clear_cache_form`), whose post with
+`url_var::ACTION_CLEAR_CACHE` removes all cached pages, api answers, types and
+configurations of all users without a confirm view (`frontend::action_clear_cache`,
+`db_cache_page::del_all`, `db_cache::del_all`); the next requests create them
+again. The cache rows are derived data, so they are removed without a change log.
+
+Each node names the code id of its word (`json_fields::CODE_ID`, from
+`config_numbers::phrase_code_ids`), so the page finds a setting by the code id
+and not by its name. The setting of the word with `words::FONT_CODE_ID` (set in
+`base_phrases.json`) is a selection instead of a text input
+(`config_tree::font_select`): the external libraries bring no text font,
+because fontawesome has only icon fonts and bootstrap no font file, so the
+selection offers the generic families sans-serif, serif and monospace and the
+bootstrap lists of fonts installed on the device (`config_tree::FONT_OPTIONS`);
+a font of `config.yaml` that is not in the list is offered too. The setting of the
+triple with `triples::COLOUR_MODE_CODE_ID` is a selection of "light color" and "dark
+color" (`config_tree::mode_select`, `config_tree::MODE_OPTIONS`), which saves 1 or 2
+(`def::MODE_LIGHT`, `def::MODE_DARK`) as the number of the setting; a mode of
+`config.yaml` that is not in the list is offered too.
 
 ## "… more" is always a link that shows more
 
@@ -653,7 +1080,7 @@ to see it.
   not known falls back to the `phrase_values` view of the page phrase
   (`value_list::more_tail`).
 - The related-phrases "…" in a page title links to the `word_related` view
-  (`phrase_list.php`, `views::WORD_RELATED_ID`) — the same pattern.
+  (`phrase_list.php`, `views::WORD_RELATED`) — the same pattern.
 - Build the tail text from the message ids (`msg_id::THREE_POINTS`,
   `msg_id::AND_MORE_BEFORE`, `msg_id::MORE`), never from an inline
   `' ... and ' . $n . ' more'` literal, so the text is translated.
@@ -664,13 +1091,38 @@ and that is a gap to close by threading the context, not a licence to skip the
 link. When adding a new truncated list, pick (or create) the "show all" view
 first, then wire the tail to it.
 
+## A table joins its two api answers by the phrase id
+
+A value table is built from two api answers in different languages: `api/phraseList` sends the related phrases with
+the column, chart and sort definitions in the language of the page ("potenzieller Verlust"), `api/valueList` and
+`api/resultList` send the phrases of the numbers in the default language ("potential loss"). So every comparison of a
+phrase of a number with a phrase of the related list uses the phrase id, never the name: the column order is a list of
+phrase ids (`phrase_list::column_ids`, `calculator::table_column_ids`), `column_tier` takes the id of the column and
+of its units, `column_phrases` is keyed by the id, the rows and the phrase columns are found by `child_ids` and
+`row_ids`, and a chart or a sort order names its column by the phrase, whose id selects the column of the model
+(`table_model::col_phr_ids`). A comparison within the related list (e.g. the column chain of `definition_order`) may
+still use the name, because one answer names every phrase in one language.
+
+A page in another language loads the phrases of the numbers and the sides of their triples once more with one
+`api/phraseList` call by their ids, which the backend translates (`value_list::load_lan_phrases`,
+`cfg/phrase/phrase_list::translate`); a side names a column whose other side the table header names for every value,
+e.g. "loss" of "potential loss" (`value_list::phrase_list_with_sides`). Only the display
+uses them: `table_model::shown` gives the phrase of the page language with the id of a phrase of a number for the row
+labels, the phrase cells, the column headers and their units, the table header, the csv, the column menu and the
+labels of the charts (`table_model::row_name` for a row key). The checks of a phrase of a number by its name in the
+default language (the assumed mark, the confidence, the variance bounds, the scaling) keep the phrases of
+`api/valueList`. A unit of a column header is named without its qualifier in brackets, e.g. "Billion" for the scaling
+"Billion (Skalierung)", because the column names a number (`phrase::name_link_short`); the full name is the tooltip.
+A header and a chart title use the `plural` of the word or triple in the language of the page; without one the plural
+is guessed for the default language only (`db_object::plural_name`).
+
 ## The simple table and its versions in the edit menu
 
 A value table has a simple and a full version, like a list has a short and a
-more version. The simple version shows the columns of the mayor tier only, one
+more version. The simple version shows the columns of the major tier only, one
 unit per column — the unit that a column definition per unit puts in the
-highest tier, e.g. `potential gain in EUR can be mayor column (system)` and
-`potential gain in htp can be minor column (system)` (`phrase_list::column_tier`),
+highest tier, e.g. `potential gain in EUR can be major column (system)` and
+`potential gain in HTP can be minor column (system)` (`phrase_list::column_tier`),
 and among units of the same tier the unit that most numbers of the column have,
 so that one bigger number in another unit cannot hide the unit of every other row
 (`value_list::split_by_unit`) — and each cell the number without its variance; the
@@ -679,8 +1131,14 @@ further unit of a column states the same measure a second way, so it is a minor
 column at most (`value_list::column_tier`), and it is shown only if it has a
 number in every row of its first unit, e.g. the potential loss of a problem in
 trillion EUR, in percent of the GDP and in percent of the happy time points; a
-unit that only some rows have, e.g. the potential loss in htp of global warming
+unit that only some rows have, e.g. the potential loss in HTP of global warming
 alone, is left to the full version (`value_list::unit_column_complete`).
+A scaling is no unit of its own: the numbers of one measure share a column whatever
+their scaling, and a number of another scaling is shown in the scaling of most
+numbers of the column, e.g. 1'800 billion EUR as 1.8 in the column of the losses in
+trillion EUR (`value_list::convert_to_column_scaling`), with the factor of the
+preloaded scaling formula e.g. `"one" = "billion" * 1000000000`; a scaling without
+such a formula keeps a column of its own, because its numbers cannot be converted.
 
 A version that leaves out a tier shows exactly the columns of its tiers, never a
 column of a lower tier, and at most the configured number of columns
@@ -697,9 +1155,9 @@ the full table back to the fewer columns.
 
 The menu sets `url_var::DISPLAY_LIST_COLUMNS` (`dlc`, human
 `display_list_columns`). That number says how many tiers of
-`triples::SYSTEM_COLUMN_TIERS` (mayor, main, minor, marginal) the table leaves
+`triples::SYSTEM_COLUMN_TIER_CODE_IDS` (major, main, minor, marginal) the table leaves
 out from the bottom, so it names one entry per tier
-(`value_list::COLUMN_TIER_NAMES`): `COLUMN_TIERS_EX_MAIN` (3, "mayor") →
+(`value_list::COLUMN_TIER_NAMES`): `COLUMN_TIERS_EX_MAIN` (3, "major") →
 `COLUMN_TIERS_EX_MINOR` (2, "main") → `COLUMN_TIERS_EX_MARGINAL` (1, "minor")
 → `COLUMN_TIERS_ALL` (0, "all"). The entry is named by the tier alone, because
 the menu header says what is selected. Each entry exists twice, once with
@@ -733,12 +1191,12 @@ reason and `potential loss`, so `value_list::column_parts` takes them before the
 cell. The reason is the next main column after the problem and the solution
 follows the reason, so both reason columns stand between the loss and the
 solution of the problem. The main tier holds only these two columns; every
-other defined column below the mayor tier of the start page is minor or marginal.
+other defined column below the major tier of the start page is minor or marginal.
 
 A phrase cell names one phrase: if the values of a row name more than one
 phrase for the column, e.g. several reasons of global warming, the cell shows
 the phrase of the value with the biggest number (`value_list::shown_phrases`),
-followed by `, ...`. The `, ...` links to the table page (`views::TABLE_ID`) of the triple
+followed by `, ...`. The `, ...` links to the table page (`views::TABLE`) of the triple
 `<column phrase> of <row phrase>` if the definitions name one, e.g. `global
 warming reason` with `<reason> is a global warming reason` for each reason,
 else to the page of the row phrase (`value_list::phrase_cell`). The `, ...` is
@@ -748,11 +1206,11 @@ therefore no number of the row; to count every linked phrase, the start page
 loads the children of all these list triples with one api call
 (`ui_list::start_page_children`) and adds them only to a copy of the request
 cache taken after the column and sort definitions are loaded, because the cache
-also fills the phrase selectors of later pages. Every start page problem except proprietary
-software has such a `<problem> reason` and `<problem> solution` triple
-(`problem_main_reasons.json`), each of which is a `global problem reason` or a
-`global problem solution`; proprietary software is the sample row with one
-reason and one solution and without any `, ...`. The value cells
+also fills the phrase selectors of later pages. Every start page problem has such a
+`<problem> reason` and `<problem> solution` triple (`problem_main_reasons.json`), each of
+which is a `global problem reason` or a `global problem solution`; a problem whose solution
+list has only the start page solution, e.g. proprietary software, shows no `, ...` in its
+solution cell. The value cells
 of the row show only the numbers of the phrase shown, e.g. the gain of the
 solution shown and not also the gain of another one, so that no number of a
 hidden phrase stands beside the phrase shown. A cell keeps only its most
@@ -779,10 +1237,10 @@ reasons: its phrase has no value of its own, so the table component loads the
 values of the linked phrases like the start page (`ui_list::child_values`), and
 the phrase that names the rows, e.g. `reason`, heads the row column and is no
 phrase column of that table. A defined column built from it, e.g. `potential
-loss of reason`, is the column of its other part there, e.g. the mayor column
+loss of reason`, is the column of its other part there, e.g. the major column
 `potential loss`, because the row already names the reason
 (`value_list::without_row_column`). The table page is a phrase page like the
-calculator (`views::PHRASE_MASKS_IDS`), so it is called with the phrase id,
+calculator (`views::PHRASE_MASKS_CODE_IDS`), so it is called with the phrase id,
 e.g. `-1631` for the triple `global warming reason`.
 
 A row of the simple table whose numbers are all in a column of the full version
@@ -812,17 +1270,17 @@ chart are the ones of the table. `chart_types` says only how the rows are drawn
   row, explained by a legend of the phrase column (e.g. the solution) and the
   row phrase.
 
-The plotted columns are named by `$chart_cols` with the names that also select
-a table column (the column phrase, its header name or a part of a triple
-column, `table_model::col_names`), the y axis first; without names the first
-value columns are plotted. A name that selects no column is reported via
-`msg_id::CHART_COLUMN_NOT_FOUND` and nothing is drawn, never a chart of another
-column. Every row carries the numbers of every value column as its tooltip in
+The plotted columns are named by `$chart_cols` with the phrases that also select
+a table column by their id (the column phrase, its header phrase or a part of a
+triple column, `table_model::col_phr_ids`), the y axis first; without phrases the
+first value columns are plotted. A phrase that selects no column is reported by
+its name via `msg_id::CHART_COLUMN_NOT_FOUND` and nothing is drawn, never a chart
+of another column. Every row carries the numbers of every value column as its tooltip in
 the format of the table cell (`5.5a trillion EUR (2.2 – 13.75)`), so the chart
 tells the reader the same as the full table.
 
 Which charts a table offers is data, defined in `solution_prio.json` like the
-column tiers: a chart type word carries the `chart_types` value as its
+column tiers: a chart type triple carries the `chart_types` value as its
 `code_id` (`range bars` → `range_bars`, `scatter plot` → `scatter`), a chart is
 the triple `<chart type> of <column>` (`range bars of potential loss`) or, for
 two columns, `<chart type> of <column> and <column>` with the y column first
@@ -831,13 +1289,13 @@ assigned to a chart type tier with `<chart> can be <tier>`: the charts of
 `triples::SYSTEM_CHART_TYPE_DEFAULT` are shown beside each other when the
 reader asks to see the table as a chart, the charts of
 `SYSTEM_CHART_TYPE_ALTERNATIVE` can be selected instead (not wired yet).
-A table that shows the mayor columns only, e.g. the initial start page, shows
-the charts of `SYSTEM_CHART_TYPE_MAYOR` instead of the default ones, because a
+A table that shows the major columns only, e.g. the initial start page, shows
+the charts of `SYSTEM_CHART_TYPE_MAJOR` instead of the default ones, because a
 default chart may plot a column that this table does not show: the start page
 shows the leverage plot (`leverage plot` → `leverage_plot`) of the potential
 gain against the potential loss, one labelled point per problem with the
 quadrants of the big and small numbers and the dashed lines of an equal gain
-per loss, like `global-problems-top4_scatter.svg`; without a mayor chart the
+per loss, like `global-problems-top4_scatter.svg`; without a major chart the
 default charts are shown. These definitions are in `start_page_charts.json`,
 which `files::SYSTEM_DATA_APPENDED_FILES` imports as the last step of the db
 setup, so that no pinned database id moves.
@@ -885,7 +1343,9 @@ out of the cached definitions (`load_sort_definitions`, `SORT_LEVELS`, added to
 the request cache by `ui_list::add_sort_definitions` with the column
 definitions) and `value_list::row_orders` uses them only if the url names no
 order, so `view.php?m=1` shows the biggest potential loss on top and a url with
-an order wins. The orders shown are kept in `table_model::orders`, which marks
+an order wins; an order names its column by the phrase, whose id selects the
+column (`table_model::col_id_of_phrase`), because the definitions come in the
+language of the page. The orders shown are kept in `table_model::orders`, which marks
 the active sort icon and seeds the links of the other icons.
 
 The edit menu of the navbar offers the column and form selection of the value
@@ -907,13 +1367,17 @@ detail, range and detail with range, `views::default_versions`). Each view has
 the switch icon behind its name except the own view of the object, which already
 shows it always; the view that shows the page is grey with the tooltip "this view
 has been used to show …" (`view::used_link`). An object without an edit view of its
-own e.g. a group sets `HAS_EDIT_VIEW` to false and gets no switch icon, neither in
-the edit menu nor in the views tab, because the edit view it inherits from
+own e.g. a group sets `HAS_EDIT_VIEW` to false and gets no switch icon in the
+edit menu, because the edit view it inherits from
 `db_object` is the one of a word; `coding_rule_tests::php_web_switch_edit_view_tests`
-reports a page class that forgets it. The tooltip
+reports a page class that forgets it. The edit menu is the only place that offers
+the views of the shown object, so the tab box of the page (`ui_list::view_tab_box`)
+has no views tab. The tooltip
 of "... more" names some cached views that the menu does not offer
 (`sandbox::menu_more_names_ui`), and below the sub header "customize" follow
-"change this view" and "add view", whose tooltip names the shown object. Shown as a chart only, the table is
+"change this view" and "add view", whose tooltip names the shown object. The sub header
+"im- and export" (`msg_id::NAVBAR_IM_EXPORT`) above "export as csv" (`value_list::export_menu_items`,
+`view_menu::export_items`) follows, and for an admin "server admin" is the last entry. Shown as a chart only, the table is
 replaced by its charts below a `styles::CHART_HEAD` line that keeps the header
 of the table centred; the way back to the table is the edit menu.
 
@@ -947,7 +1411,8 @@ itself.
 The numbers of a calculator table column with the same unit are formatted as one
 group (`web\helper\number_format`), so that they can be compared at a glance. The
 largest number decides, with the target digits of `config.yaml` number format >
-digits (default 4):
+digits (default 4; rough 3 for a detail table and for a number in a row label or
+sub text, because those are only an indication):
 
 - it has more integer digits than the target and a preloaded formula converts the
   unit to a larger one, e.g. `"kg" = "tonne" * 1000`: the group is shown in the

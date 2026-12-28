@@ -9,10 +9,65 @@
         <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
         <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
     </head>
     <body>
         <nav  class="navbar site-header fixed-top">
-            <a href="http://localhost/http/view.php" title="zukunft.com" class="navbar-brand">
+            <a href="http://localhost/" title="zukunft.com" class="navbar-brand">
                 <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
             </a>
             <form action="http://localhost/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
@@ -41,36 +96,20 @@
                                     <a href="http://localhost/http/view.php?m=10&amp;id=2" title="show &#039;is a&#039; with the &#039;Verb (default)&#039; view">
                                         Verb (default)
                                     </a>
-                                    <a href="http://localhost/http/view.php?m=71&amp;id=2&amp;d=10" title="adjust &#039;is a&#039; so that it is always shown with the &#039;Verb (default)&#039; view">
-                                        <i class="fas fa-shuffle">
-                                        </i>
-                                    </a>
                                 </li>
                                 <li class="d-flex">
                                     <a href="http://localhost/http/view.php?m=30&amp;id=2" title="this view has been used to show &#039;is a&#039;" class="grey">
                                         Verb (detail)
-                                    </a>
-                                    <a href="http://localhost/http/view.php?m=71&amp;id=2&amp;d=30" title="adjust &#039;is a&#039; so that it is always shown with the &#039;Verb (detail)&#039; view">
-                                        <i class="fas fa-shuffle">
-                                        </i>
                                     </a>
                                 </li>
                                 <li class="d-flex">
                                     <a href="http://localhost/http/view.php?m=38&amp;id=2" title="show &#039;is a&#039; with the &#039;Verb (range)&#039; view">
                                         Verb (range)
                                     </a>
-                                    <a href="http://localhost/http/view.php?m=71&amp;id=2&amp;d=38" title="adjust &#039;is a&#039; so that it is always shown with the &#039;Verb (range)&#039; view">
-                                        <i class="fas fa-shuffle">
-                                        </i>
-                                    </a>
                                 </li>
                                 <li class="d-flex">
                                     <a href="http://localhost/http/view.php?m=46&amp;id=2" title="show &#039;is a&#039; with the &#039;Verb (detail with range)&#039; view">
                                         Verb (detail with range)
-                                    </a>
-                                    <a href="http://localhost/http/view.php?m=71&amp;id=2&amp;d=46" title="adjust &#039;is a&#039; so that it is always shown with the &#039;Verb (detail with range)&#039; view">
-                                        <i class="fas fa-shuffle">
-                                        </i>
                                     </a>
                                 </li>
                                 <li>
@@ -89,6 +128,14 @@
                                 <li>
                                     <a href="http://localhost/http/view.php?m=84&amp;9m=30&amp;9id=2" title="create a new named view editor for this is a">
                                         add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145&amp;9m=30&amp;9id=2">
+                                        import json
                                     </a>
                                 </li>
                             </ul>
@@ -112,6 +159,11 @@
                                 <li>
                                     <a href="http://localhost/http/view.php?m=30&amp;q=de" title="German">
                                         Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=30&amp;q=it" title="Italian">
+                                        Italiano
                                     </a>
                                 </li>
                                 <li>
@@ -192,94 +244,94 @@
             <h5>
                 used for
             </h5>
-            <a href="http://localhost/http/view.php?m=4&amp;id=57&amp;9m=30&amp;9id=2" title="ratio of the circumference of a circle to its diameter">
+            <a href="http://localhost/http/view.php?m=4&amp;id=107&amp;9m=30&amp;9id=2" title="ratio of the circumference of a circle to its diameter">
                 Pi (math)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=59&amp;9m=30&amp;9id=2" title="Is the limit of (1 + 1/n)^n as n approaches infinity">
+            <a href="http://localhost/http/view.php?m=4&amp;id=109&amp;9m=30&amp;9id=2" title="Is the limit of (1 + 1/n)^n as n approaches infinity">
                 𝑒 (unit symbol)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=127&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=225&amp;9m=30&amp;9id=2">
                 global warming
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=128&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=226&amp;9m=30&amp;9id=2">
                 global warming potential
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=136&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=234&amp;9m=30&amp;9id=2">
                 populism (global problem)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=139&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=237&amp;9m=30&amp;9id=2">
                 poverty (global problem)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=107&amp;9m=30&amp;9id=2" title="Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.">
+            <a href="http://localhost/http/view.php?m=4&amp;id=199&amp;9m=30&amp;9id=2" title="Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.">
                 city of Zurich
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=108&amp;9m=30&amp;9id=2" title="The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.">
+            <a href="http://localhost/http/view.php?m=4&amp;id=200&amp;9m=30&amp;9id=2" title="The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.">
                 canton Zurich
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=109&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=201&amp;9m=30&amp;9id=2">
                 Bern (city)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=110&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=202&amp;9m=30&amp;9id=2">
                 Geneva (city)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=54&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=74&amp;9m=30&amp;9id=2">
                 2019 (year)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=80&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=132&amp;9m=30&amp;9id=2">
                 2019 (year of definition)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=181&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=286&amp;9m=30&amp;9id=2">
                 assumed (conjecture)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=640&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=752&amp;9m=30&amp;9id=2">
                 billion (scaling)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=1185&amp;9m=30&amp;9id=2" title="&#039;education&#039; is one of the compared climate solutions.">
+            <a href="http://localhost/http/view.php?m=4&amp;id=1258&amp;9m=30&amp;9id=2" title="&#039;education&#039; is one of the compared climate solutions.">
                 education (climate solution)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=638&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=3397&amp;9m=30&amp;9id=2">
+                education spending (education solution)
+            </a>
+            <a href="http://localhost/http/view.php?m=4&amp;id=314&amp;9m=30&amp;9id=2">
+                education spending (solution)
+            </a>
+            <a href="http://localhost/http/view.php?m=4&amp;id=750&amp;9m=30&amp;9id=2">
                 EUR (currency)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=436&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=552&amp;9m=30&amp;9id=2">
                 EUR (ISO 4217 code)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=641&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=3396&amp;9m=30&amp;9id=2">
+                health taxes (health solution)
+            </a>
+            <a href="http://localhost/http/view.php?m=4&amp;id=313&amp;9m=30&amp;9id=2">
+                health taxes (solution)
+            </a>
+            <a href="http://localhost/http/view.php?m=4&amp;id=980&amp;9m=30&amp;9id=2">
+                Lake Zurich
+            </a>
+            <a href="http://localhost/http/view.php?m=4&amp;id=753&amp;9m=30&amp;9id=2">
                 million (scaling)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=1249&amp;9m=30&amp;9id=2" title="&#039;one-click hide&#039; is one of the compared populism solutions.">
+            <a href="http://localhost/http/view.php?m=4&amp;id=1648&amp;9m=30&amp;9id=2" title="&#039;one-click hide&#039; is one of the compared populism solutions.">
                 one-click hide (populism solution)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=1250&amp;9m=30&amp;9id=2" title="one-click hide is the populism solution with the biggest gain, so the start page ranking names it as the solution of populism; it is the leading measure of the solution avoid wrong decisions">
+            <a href="http://localhost/http/view.php?m=4&amp;id=1284&amp;9m=30&amp;9id=2" title="one-click hide is the populism solution with the biggest gain, so the start page ranking names it as the solution of populism; it is the leading measure of the solution avoid wrong decisions">
                 one-click hide (solution)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=1182&amp;9m=30&amp;9id=2" title="&#039;research&#039; is one of the compared climate solutions.">
-                research (climate solution)
+            <a href="http://localhost/http/view.php?m=4&amp;id=3395&amp;9m=30&amp;9id=2">
+                poverty research (poverty solution)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=2346&amp;9m=30&amp;9id=2">
-                research (poverty solution)
+            <a href="http://localhost/http/view.php?m=4&amp;id=312&amp;9m=30&amp;9id=2">
+                poverty research (solution)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=155&amp;9m=30&amp;9id=2">
-                research (solution)
-            </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=2404&amp;9m=30&amp;9id=2">
-                spending (education solution)
-            </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=157&amp;9m=30&amp;9id=2">
-                spending (solution)
-            </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=298&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=407&amp;9m=30&amp;9id=2">
                 Switzerland (country)
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=2395&amp;9m=30&amp;9id=2">
-                taxes (health solution)
-            </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=156&amp;9m=30&amp;9id=2">
-                taxes (solution)
-            </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=876&amp;9m=30&amp;9id=2">
+            <a href="http://localhost/http/view.php?m=4&amp;id=1001&amp;9m=30&amp;9id=2">
                 Zurich agglomeration
             </a>
-            <a href="http://localhost/http/view.php?m=4&amp;id=302&amp;9m=30&amp;9id=2" title="Zurich Insurance Group, a global multi-line insurer headquartered in Zurich">
+            <a href="http://localhost/http/view.php?m=4&amp;id=411&amp;9m=30&amp;9id=2" title="Zurich Insurance Group, a global multi-line insurer headquartered in Zurich">
                 Zurich Insurance
             </a>
             ...
@@ -291,7 +343,7 @@
                     About
                 </a>
                 &middot;
-                <a href="http://localhost/http/privacy_policy.html">
+                <a href="http://localhost/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

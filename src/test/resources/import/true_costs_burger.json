@@ -358,6 +358,20 @@
       "from": "subsidy",
       "verb": "of",
       "to": "meat"
+    },
+    {
+      "name": "EUR per kg",
+      "from": "EUR",
+      "verb": "per",
+      "to": "kg",
+      "type": "measure_unit"
+    },
+    {
+      "name": "USD per kg",
+      "from": "USD",
+      "verb": "per",
+      "to": "kg",
+      "type": "measure_unit"
     }
   ],
   "sources": [
@@ -402,8 +416,7 @@
       "words": [
         "external cost of beef",
         "United States",
-        "kg",
-        "USD",
+        "USD per kg",
         "lower"
       ],
       "number": "5.75",
@@ -414,8 +427,7 @@
       "words": [
         "external cost of beef",
         "United States",
-        "kg",
-        "USD",
+        "USD per kg",
         "upper"
       ],
       "number": "9.17",
@@ -426,8 +438,7 @@
       "words": [
         "external cost of meat",
         "Germany",
-        "kg",
-        "EUR"
+        "EUR per kg"
       ],
       "number": "4.42",
       "source": "Michalke TCA 2023",
@@ -470,12 +481,11 @@
       "words": [
         "external cost of beef",
         "Italy",
-        "g",
-        "EUR"
+        "EUR per kg"
       ],
-      "number": "1.3",
+      "number": "13",
       "source": "Arrigoni Italy LCA 2023",
-      "description": "external (environmental + health) cost of 100 g of beef pre-ingestion; poultry/pork 0.5 EUR per 100 g for contrast"
+      "description": "external (environmental + health) cost of beef pre-ingestion, stated by the source as 1.3 EUR per 100 g; poultry/pork 0.5 EUR per 100 g for contrast"
     },
     {
       "words": [

@@ -9,10 +9,65 @@
         <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
         <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
     </head>
     <body>
         <nav  class="navbar site-header fixed-top">
-            <a href="/http/view.php" title="zukunft.com" class="navbar-brand">
+            <a href="/" title="zukunft.com" class="navbar-brand">
                 <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
             </a>
             <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
@@ -52,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -73,6 +136,11 @@
                                 <li>
                                     <a href="/http/view.php?m=1&amp;q=de" title="German">
                                         Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
                                     </a>
                                 </li>
                                 <li>
@@ -186,27 +254,27 @@
                 𝑒
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=105">
+            <a href="/http/view.php?m=3&amp;id=106">
                 year
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=135">
+            <a href="/http/view.php?m=3&amp;id=136">
                 2019
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=136" title="the year 2020">
+            <a href="/http/view.php?m=3&amp;id=137" title="the year 2020">
                 2020
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=160">
+            <a href="/http/view.php?m=3&amp;id=227">
                 percent
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=158">
+            <a href="/http/view.php?m=3&amp;id=225">
                 mio
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=100">
+            <a href="/http/view.php?m=3&amp;id=101">
                 minute
             </a>
             ,
@@ -214,119 +282,119 @@
                 second
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=210">
+            <a href="/http/view.php?m=3&amp;id=288">
                 Switzerland
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=192">
+            <a href="/http/view.php?m=3&amp;id=270">
                 city
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=190">
+            <a href="/http/view.php?m=3&amp;id=268">
                 canton
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=217">
+            <a href="/http/view.php?m=3&amp;id=295">
                 Zurich
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=189">
+            <a href="/http/view.php?m=3&amp;id=267">
                 Bern
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=196">
+            <a href="/http/view.php?m=3&amp;id=274">
                 Geneva
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=201">
+            <a href="/http/view.php?m=3&amp;id=279">
                 inhabitants
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=613">
+            <a href="/http/view.php?m=3&amp;id=701">
                 parts
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=393">
+            <a href="/http/view.php?m=3&amp;id=485">
                 total
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=209">
+            <a href="/http/view.php?m=3&amp;id=287">
                 problem
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=198">
+            <a href="/http/view.php?m=3&amp;id=276">
                 global
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=235">
+            <a href="/http/view.php?m=3&amp;id=316">
                 potential
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=239">
+            <a href="/http/view.php?m=3&amp;id=320">
                 climate
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=242">
+            <a href="/http/view.php?m=3&amp;id=323">
                 warmer
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=262" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+            <a href="/http/view.php?m=3&amp;id=343" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
                 health
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=246" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+            <a href="/http/view.php?m=3&amp;id=327" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
                 populism
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=264" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
+            <a href="/http/view.php?m=3&amp;id=345" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
                 poverty
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=266" title="process of teaching and learning">
+            <a href="/http/view.php?m=3&amp;id=347" title="process of teaching and learning">
                 education
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=278">
+            <a href="/http/view.php?m=3&amp;id=359">
                 happy
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=99">
+            <a href="/http/view.php?m=3&amp;id=100">
                 time
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=280">
+            <a href="/http/view.php?m=3&amp;id=361">
                 points
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=284">
+            <a href="/http/view.php?m=3&amp;id=365">
                 trillion
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=159">
+            <a href="/http/view.php?m=3&amp;id=226">
                 billion
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=466">
+            <a href="/http/view.php?m=3&amp;id=556">
                 CHF
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=288">
+            <a href="/http/view.php?m=3&amp;id=369">
                 EUR
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=452">
+            <a href="/http/view.php?m=3&amp;id=543">
                 USD
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=283">
-                htp
+            <a href="/http/view.php?m=3&amp;id=364">
+                HTP
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=193">
+            <a href="/http/view.php?m=3&amp;id=271">
                 company
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=607">
+            <a href="/http/view.php?m=3&amp;id=695">
                 ABB
             </a>
             <br>
@@ -357,7 +425,7 @@
                 𝑒
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=100">
+            <a href="/http/view.php?m=3&amp;id=101">
                 minute
             </a>
             ,
@@ -365,126 +433,126 @@
                 second
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=210">
+            <a href="/http/view.php?m=3&amp;id=288">
                 Switzerland
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=192">
+            <a href="/http/view.php?m=3&amp;id=270">
                 city
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=190">
+            <a href="/http/view.php?m=3&amp;id=268">
                 canton
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=217">
+            <a href="/http/view.php?m=3&amp;id=295">
                 Zurich
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=189">
+            <a href="/http/view.php?m=3&amp;id=267">
                 Bern
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=196">
+            <a href="/http/view.php?m=3&amp;id=274">
                 Geneva
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=201">
+            <a href="/http/view.php?m=3&amp;id=279">
                 inhabitants
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=613">
+            <a href="/http/view.php?m=3&amp;id=701">
                 parts
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=393">
+            <a href="/http/view.php?m=3&amp;id=485">
                 total
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=209">
+            <a href="/http/view.php?m=3&amp;id=287">
                 problem
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=198">
+            <a href="/http/view.php?m=3&amp;id=276">
                 global
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=235">
+            <a href="/http/view.php?m=3&amp;id=316">
                 potential
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=239">
+            <a href="/http/view.php?m=3&amp;id=320">
                 climate
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=242">
+            <a href="/http/view.php?m=3&amp;id=323">
                 warmer
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=262" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+            <a href="/http/view.php?m=3&amp;id=343" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
                 health
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=246" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+            <a href="/http/view.php?m=3&amp;id=327" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
                 populism
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=264" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
+            <a href="/http/view.php?m=3&amp;id=345" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
                 poverty
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=266" title="process of teaching and learning">
+            <a href="/http/view.php?m=3&amp;id=347" title="process of teaching and learning">
                 education
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=278">
+            <a href="/http/view.php?m=3&amp;id=359">
                 happy
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=99">
+            <a href="/http/view.php?m=3&amp;id=100">
                 time
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=280">
+            <a href="/http/view.php?m=3&amp;id=361">
                 points
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=466">
+            <a href="/http/view.php?m=3&amp;id=556">
                 CHF
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=452">
+            <a href="/http/view.php?m=3&amp;id=543">
                 USD
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=193">
+            <a href="/http/view.php?m=3&amp;id=271">
                 company
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=607">
+            <a href="/http/view.php?m=3&amp;id=695">
                 ABB
             </a>
             <br>
             <br>
             measure and scaling:
             <br>
-            <a href="/http/view.php?m=3&amp;id=288">
+            <a href="/http/view.php?m=3&amp;id=369">
                 EUR
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=283">
-                htp
+            <a href="/http/view.php?m=3&amp;id=364">
+                HTP
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=158">
+            <a href="/http/view.php?m=3&amp;id=225">
                 mio
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=284">
+            <a href="/http/view.php?m=3&amp;id=365">
                 trillion
             </a>
             ,
-            <a href="/http/view.php?m=3&amp;id=159">
+            <a href="/http/view.php?m=3&amp;id=226">
                 billion
             </a>
             <br>
@@ -521,115 +589,115 @@
                         <option value="6"  >
                             𝑒
                         </option>
-                        <option value="105"  >
+                        <option value="106"  >
                             year
                         </option>
-                        <option value="135"  >
+                        <option value="136"  >
                             2019
                         </option>
-                        <option value="136"  >
+                        <option value="137"  >
                             2020
                         </option>
-                        <option value="160"  >
+                        <option value="227"  >
                             percent
                         </option>
                         <option value="4"  >
                             one
                         </option>
-                        <option value="158"  >
+                        <option value="225"  >
                             mio
                         </option>
-                        <option value="100"  >
+                        <option value="101"  >
                             minute
                         </option>
                         <option value="22"  >
                             second
                         </option>
-                        <option value="210"  >
+                        <option value="288"  >
                             Switzerland
                         </option>
-                        <option value="192"  >
+                        <option value="270"  >
                             city
                         </option>
-                        <option value="190"  >
+                        <option value="268"  >
                             canton
                         </option>
-                        <option value="217"  >
+                        <option value="295"  >
                             Zurich
                         </option>
-                        <option value="189"  >
+                        <option value="267"  >
                             Bern
                         </option>
-                        <option value="196"  >
+                        <option value="274"  >
                             Geneva
                         </option>
-                        <option value="201"  >
+                        <option value="279"  >
                             inhabitants
                         </option>
-                        <option value="613"  >
+                        <option value="701"  >
                             parts
                         </option>
-                        <option value="393"  >
+                        <option value="485"  >
                             total
                         </option>
-                        <option value="209"  >
+                        <option value="287"  >
                             problem
                         </option>
-                        <option value="198"  >
+                        <option value="276"  >
                             global
                         </option>
-                        <option value="235"  >
+                        <option value="316"  >
                             potential
                         </option>
-                        <option value="239"  >
+                        <option value="320"  >
                             climate
                         </option>
-                        <option value="242"  >
+                        <option value="323"  >
                             warmer
                         </option>
-                        <option value="262"  >
+                        <option value="343"  >
                             health
                         </option>
-                        <option value="246"  >
+                        <option value="327"  >
                             populism
                         </option>
-                        <option value="264"  >
+                        <option value="345"  >
                             poverty
                         </option>
-                        <option value="266"  >
+                        <option value="347"  >
                             education
                         </option>
-                        <option value="278"  >
+                        <option value="359"  >
                             happy
                         </option>
-                        <option value="99"  >
+                        <option value="100"  >
                             time
                         </option>
-                        <option value="280"  >
+                        <option value="361"  >
                             points
                         </option>
-                        <option value="284"  >
+                        <option value="365"  >
                             trillion
                         </option>
-                        <option value="159"  >
+                        <option value="226"  >
                             billion
                         </option>
-                        <option value="466"  >
+                        <option value="556"  >
                             CHF
                         </option>
-                        <option value="288"  >
+                        <option value="369"  >
                             EUR
                         </option>
-                        <option value="452"  >
+                        <option value="543"  >
                             USD
                         </option>
-                        <option value="283"  >
-                            htp
+                        <option value="364"  >
+                            HTP
                         </option>
-                        <option value="193"  >
+                        <option value="271"  >
                             company
                         </option>
-                        <option value="607"  >
+                        <option value="695"  >
                             ABB
                         </option>
                     </select>
@@ -658,115 +726,115 @@
                         <option value="6"  >
                             𝑒
                         </option>
-                        <option value="105"  >
+                        <option value="106"  >
                             year
                         </option>
-                        <option value="135"  >
+                        <option value="136"  >
                             2019
                         </option>
-                        <option value="136"  >
+                        <option value="137"  >
                             2020
                         </option>
-                        <option value="160"  >
+                        <option value="227"  >
                             percent
                         </option>
                         <option value="4"  >
                             one
                         </option>
-                        <option value="158"  >
+                        <option value="225"  >
                             mio
                         </option>
-                        <option value="100"  >
+                        <option value="101"  >
                             minute
                         </option>
                         <option value="22"  >
                             second
                         </option>
-                        <option value="210"  >
+                        <option value="288"  >
                             Switzerland
                         </option>
-                        <option value="192"  >
+                        <option value="270"  >
                             city
                         </option>
-                        <option value="190"  >
+                        <option value="268"  >
                             canton
                         </option>
-                        <option value="217"  >
+                        <option value="295"  >
                             Zurich
                         </option>
-                        <option value="189"  >
+                        <option value="267"  >
                             Bern
                         </option>
-                        <option value="196"  >
+                        <option value="274"  >
                             Geneva
                         </option>
-                        <option value="201"  >
+                        <option value="279"  >
                             inhabitants
                         </option>
-                        <option value="613"  >
+                        <option value="701"  >
                             parts
                         </option>
-                        <option value="393"  >
+                        <option value="485"  >
                             total
                         </option>
-                        <option value="209"  >
+                        <option value="287"  >
                             problem
                         </option>
-                        <option value="198"  >
+                        <option value="276"  >
                             global
                         </option>
-                        <option value="235"  >
+                        <option value="316"  >
                             potential
                         </option>
-                        <option value="239"  >
+                        <option value="320"  >
                             climate
                         </option>
-                        <option value="242"  >
+                        <option value="323"  >
                             warmer
                         </option>
-                        <option value="262"  >
+                        <option value="343"  >
                             health
                         </option>
-                        <option value="246"  >
+                        <option value="327"  >
                             populism
                         </option>
-                        <option value="264"  >
+                        <option value="345"  >
                             poverty
                         </option>
-                        <option value="266"  >
+                        <option value="347"  >
                             education
                         </option>
-                        <option value="278"  >
+                        <option value="359"  >
                             happy
                         </option>
-                        <option value="99"  >
+                        <option value="100"  >
                             time
                         </option>
-                        <option value="280"  >
+                        <option value="361"  >
                             points
                         </option>
-                        <option value="284"  >
+                        <option value="365"  >
                             trillion
                         </option>
-                        <option value="159"  >
+                        <option value="226"  >
                             billion
                         </option>
-                        <option value="466"  >
+                        <option value="556"  >
                             CHF
                         </option>
-                        <option value="288"  >
+                        <option value="369"  >
                             EUR
                         </option>
-                        <option value="452"  >
+                        <option value="543"  >
                             USD
                         </option>
-                        <option value="283"  >
-                            htp
+                        <option value="364"  >
+                            HTP
                         </option>
-                        <option value="193"  >
+                        <option value="271"  >
                             company
                         </option>
-                        <option value="607"  >
+                        <option value="695"  >
                             ABB
                         </option>
                     </select>
@@ -784,7 +852,7 @@
                     About
                 </a>
                 &middot;
-                <a href="/http/privacy_policy.html">
+                <a href="/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

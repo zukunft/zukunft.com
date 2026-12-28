@@ -133,7 +133,8 @@ class result_db
     // list of the user-specific numeric database field names
     const array FLD_NAMES_NUM_USR_EX_STD = array(
         fields::FLD_EXCLUDED,
-        fields::FLD_PROTECT
+        fields::FLD_PROTECT,
+        result_fields::FLD_OUTDATED
     );
     // list of the user-specific datetime database field names
     const array FLD_NAMES_DATE_USR_EX_STD = array(
@@ -144,7 +145,8 @@ class result_db
         sandbox_multi::FLD_VALUE,
         fields::FLD_LAST_UPDATE,
         fields::FLD_EXCLUDED,
-        fields::FLD_PROTECT
+        fields::FLD_PROTECT,
+        result_fields::FLD_OUTDATED
     );
     // list of field names that are only on the user sandbox row
     // e.g. the standard result does not need the share type, because it is by definition public
@@ -153,6 +155,11 @@ class result_db
     const array FLD_NAMES_USR_ONLY = array(
         sandbox::FLD_CHANGE_USER,
         fields::FLD_SHARE
+    );
+    // in the main and the user tables: the mark of the standard result for all users without an own mark
+    // (result::save_outdated) and in the user row 1 for outdated, 0 for current and null for the standard mark
+    const array FLD_ALL_OUTDATED = array(
+        [result_fields::FLD_OUTDATED, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', result_fields::FLD_OUTDATED_COM],
     );
 
     // database table extensions used

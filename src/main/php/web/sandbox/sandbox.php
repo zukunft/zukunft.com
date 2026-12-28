@@ -81,7 +81,7 @@ class sandbox extends db_object
     // the number of views that the tooltip of "... more" of the edit menu names as examples
     const int MENU_MORE_NAMES = 3;
     // false for an object without an edit view of its own e.g. a group, which inherits the word
-    // edit view of db_object, so that the edit menu and the views tab offer no switch icon that
+    // edit view of db_object, so that the edit menu offers no switch icon that
     // would change the object as a word
     const bool HAS_EDIT_VIEW = true;
 
@@ -136,13 +136,9 @@ class sandbox extends db_object
      */
     function api_mapper(array $json_array, user_message $msg): bool
     {
+        // an api message with only the id is completed from the request cache before this mapping
+        // (data_object::api_json_with_cache), because the fields that the json lacks are reset below
         parent::api_mapper($json_array, $msg);
-
-        // TODO Prio 0 add dto cache object to api mapper
-        //if ($this->has_id()) {
-        //    $cac_obj = $dto->get_object_by_id($this);
-        //    $this->fill($cac_obj, $this->user());
-        //}
 
         if (array_key_exists(json_fields::SHARE, $json_array)) {
             $this->share_id = $json_array[json_fields::SHARE];
@@ -230,7 +226,7 @@ class sandbox extends db_object
     }
 
     /**
-     * @return array parent url array extended with the share and protection of this sandbox object
+     * @return array parent url array extended with the share, protection, owner and, only if set, the exclusion
      */
     function to_url_array(user_message $msg): array
     {
@@ -239,6 +235,9 @@ class sandbox extends db_object
         $url_array[url_var::PROTECTION] = $this->protection_id;
         if ($this->owner_name() != '') {
             $url_array[url_var::OWNER] = $this->owner_name();
+        }
+        if ($this->is_excluded()) {
+            $url_array[url_var::EXCLUDED] = url_var::TRUE;
         }
         return $url_array;
     }
@@ -281,7 +280,8 @@ class sandbox extends db_object
      * first the views directly linked to the object (its own default view and the views assigned to
      * it), second the related views e.g. of the parents of a word and third the default views of its
      * type e.g. the default, detail, range and detail with range view of a triple; a view is offered
-     * only once in its first group, which is expected and no problem e.g. the own view is also related
+     * only once in its first group, which is expected and no problem e.g. the own view is also related;
+     * an object with the simple calculator as its view gets also the full one, so that a user can switch to it
      *
      * @param type_lists $typ_lst the frontend cache with the system views
      * @param user_message $msg to report a view that cannot be added
@@ -293,15 +293,23 @@ class sandbox extends db_object
         $this->add_view_once_ui($msk_lst, $this->own_view_ui(), $msg);
         $this->add_views_by_name_ui($msk_lst, $this->view_assigned_lst, $msg);
         $this->add_views_by_name_ui($msk_lst, $this->view_lst, $msg);
-        foreach ($this->type_view_ids_ui() as $msk_id) {
-            $this->add_view_once_ui($msk_lst, $typ_lst->get_view_by_id($msk_id), $msg);
+        $code_ids = $this->type_view_code_ids_ui();
+        if (url_var::view_code_id($this->view_id) === views::SIMPLE_CALCULATOR) {
+            array_unshift($code_ids, views::CALCULATOR);
+        }
+        foreach ($code_ids as $msk_code_id) {
+            $msk = $typ_lst->get_view($msk_code_id);
+            // get_view returns an empty view if this pod does not have the view
+            if ($msk != null and $msk->id() != 0) {
+                $this->add_view_once_ui($msk_lst, $msk, $msg);
+            }
         }
         return $msk_lst;
     }
 
     /**
      * the entries of the edit menu of the navbar for the suggested views of this object, each with
-     * the view name and behind it the switch icon like in the views tab; the view itself is
+     * the view name and behind it the switch icon; the view itself is
      * changed by the "change this view" entry of the menu, so the entries have no edit icon;
      * the view that shows the page is grey and the own view of the object has no switch icon,
      * because the object is already always shown with it; an object without an edit view of its
@@ -309,9 +317,10 @@ class sandbox extends db_object
      *
      * @param view_list $menu_lst the suggested views of this object (see menu_views_ui)
      * @param int $used_id the id of the view that shows the page, 0 if not known
+     * @param bool $can_edit false if the requesting user cannot open the edit view e.g. of a verb, so no switch icon is shown
      * @return string the html list items of the suggested views
      */
-    function menu_view_items_ui(view_list $menu_lst, int $used_id = 0): string
+    function menu_view_items_ui(view_list $menu_lst, int $used_id = 0, bool $can_edit = true): string
     {
         $html = new html_base();
         $result = '';
@@ -323,8 +332,8 @@ class sandbox extends db_object
             } else {
                 $links = $msk->open_link($this->id(), $obj_name);
             }
-            if ($msk->id() != $this->view_id and static::HAS_EDIT_VIEW) {
-                $links .= $msk->switch_link($this->id(), static::VIEW_EDIT_ID, $obj_name);
+            if ($msk->id() != $this->view_id and static::HAS_EDIT_VIEW and $can_edit) {
+                $links .= $msk->switch_link($this->id(), static::VIEW_EDIT, $obj_name);
             }
             // in one row, because the menu shows each link of a list item as a block
             $result .= $html->list_item($links, styles::FLEX_ROW) . "\n";
@@ -354,14 +363,14 @@ class sandbox extends db_object
     }
 
     /**
-     * @return array the ids of the default views of the type of this object e.g. of a word its
+     * @return array the code ids of the default views of the type of this object e.g. of a word its
      *               default, detail, range and detail with range view, empty for a type without them
      */
-    private function type_view_ids_ui(): array
+    private function type_view_code_ids_ui(): array
     {
         $msk_lst = new view_list();
         $views = new views();
-        return $views->default_versions($msk_lst->default_id($this));
+        return $views->default_versions($msk_lst->default_code_id($this));
     }
 
     /**
@@ -432,6 +441,30 @@ class sandbox extends db_object
             $vars[json_fields::EXCLUDED] = $this->excluded;
         }
         return $vars;
+    }
+
+    /**
+     * @param array $vars the json message array of the object to send to the backend
+     * @return array the json message array without the fields that are not set
+     */
+    protected function api_array_set(array $vars): array
+    {
+        return array_filter($vars, fn($val, $key) => $this->api_value_set($val, $key), ARRAY_FILTER_USE_BOTH);
+    }
+
+    /**
+     * @param mixed $val the value of a field of the json message array
+     * @param int|string $key the json field name
+     * @return bool true if the field is sent to the backend: an empty description too, because it
+     *              clears the description of the user, but never an unknown description
+     */
+    private function api_value_set(mixed $val, int|string $key): bool
+    {
+        $result = (!is_null($val) and $val !== '');
+        if ($key === json_fields::DESCRIPTION) {
+            $result = !is_null($val);
+        }
+        return $result;
     }
 
 

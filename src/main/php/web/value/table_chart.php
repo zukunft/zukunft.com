@@ -46,6 +46,7 @@ include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VALUE . 'table_model.php';
 include_once html_paths::VALUE . 'value_list.php';
+include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'words.php';
 include_once html_paths::SHARED_ENUM . 'chart_types.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
@@ -54,6 +55,7 @@ use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -134,50 +136,37 @@ class table_chart
     const string LEGEND_SEP = ' · ';
     const string NEWLINE = "\n";
 
-    // the colours of the charts as css variables, once for the light and once for the dark
-    // mode: the background, the text, the muted text, the grid, the range bar, the highlight of
-    // the number, the points and the hovered row
-    const array COLORS_LIGHT = [
-        'bg' => '#fbfaf7', 'fg' => '#1d1d1b', 'muted' => '#77756f', 'grid' => '#e3e0d8',
-        'range' => '#f0c9a8', 'accent' => '#c4561c', 'accent2' => '#2d6a8a', 'hover' => '#f4efe6',
-    ];
-    const array COLORS_DARK = [
-        'bg' => '#1b1b1a', 'fg' => '#ecebe6', 'muted' => '#9a978f', 'grid' => '#353431',
-        'range' => '#6b3d22', 'accent' => '#f08a4b', 'accent2' => '#4f93b8', 'hover' => '#262523',
-    ];
-    // the number inside a point is white on the point colour in both modes
-    const string COLOR_POINT_TEXT = '#fff';
-
-    // the css of the charts; the colours are added by style()
+    // the css of the charts; the colours are the css variables of config.yaml frontend.layout.colours.chart,
+    // which style() adds for the light and the dark mode (see def::FALLBACK_CHART_COLOURS)
     const string STYLE_SHARED = '
         svg { font-family: system-ui, sans-serif; }
-        .bg { fill: var(--bg); }
-        .h { fill: var(--fg); font-size: ' . self::TITLE_SIZE . 'px; font-weight: 600; }
-        .sub { fill: var(--muted); font-size: ' . self::TEXT_SIZE . 'px; }
-        .grid { stroke: var(--grid); stroke-width: ' . self::GRID_WIDTH . '; }
-        .ax { fill: var(--muted); font-size: ' . self::TEXT_SIZE . 'px; }';
+        .bg { fill: var(--chart-bg); }
+        .h { fill: var(--chart-fg); font-size: ' . self::TITLE_SIZE . 'px; font-weight: 600; }
+        .sub { fill: var(--chart-muted); font-size: ' . self::TEXT_SIZE . 'px; }
+        .grid { stroke: var(--chart-grid); stroke-width: ' . self::GRID_WIDTH . '; }
+        .ax { fill: var(--chart-muted); font-size: ' . self::TEXT_SIZE . 'px; }';
     const string STYLE_RANGE_BARS = '
-        .lbl { fill: var(--fg); font-size: ' . self::LABEL_SIZE . 'px; text-anchor: end; dominant-baseline: central; }
-        .val { fill: var(--muted); font-size: ' . self::TEXT_SIZE . 'px; dominant-baseline: central; }
-        .rng { fill: var(--range); }
-        .mid { fill: var(--accent); }
+        .lbl { fill: var(--chart-fg); font-size: ' . self::LABEL_SIZE . 'px; text-anchor: end; dominant-baseline: central; }
+        .val { fill: var(--chart-muted); font-size: ' . self::TEXT_SIZE . 'px; dominant-baseline: central; }
+        .rng { fill: var(--chart-range); }
+        .mid { fill: var(--chart-accent); }
         .hit { fill: transparent; }
-        .bar:hover .hit { fill: var(--hover); }';
+        .bar:hover .hit { fill: var(--chart-hover); }';
     const string STYLE_SCATTER = '
-        .pt circle { fill: var(--accent2); }
-        .pt text { fill: ' . self::COLOR_POINT_TEXT . '; font-size: ' . self::POINT_TEXT_SIZE . 'px; font-weight: 600; text-anchor: middle; }
-        .pt:hover circle { fill: var(--accent); }
-        .lg { fill: var(--fg); font-size: ' . self::TEXT_SIZE . 'px; }
-        .lg tspan.p { fill: var(--muted); }
-        .lg tspan.n { font-weight: 600; fill: var(--accent2); }';
+        .pt circle { fill: var(--chart-point); }
+        .pt text { fill: var(--chart-point-text); font-size: ' . self::POINT_TEXT_SIZE . 'px; font-weight: 600; text-anchor: middle; }
+        .pt:hover circle { fill: var(--chart-accent); }
+        .lg { fill: var(--chart-fg); font-size: ' . self::TEXT_SIZE . 'px; }
+        .lg tspan.p { fill: var(--chart-muted); }
+        .lg tspan.n { font-weight: 600; fill: var(--chart-point); }';
     const string STYLE_LEVERAGE = '
-        .pt circle { fill: var(--accent2); }
-        .pt:hover circle { fill: var(--accent); }
-        .pt .lbl { fill: var(--fg); font-size: ' . self::LABEL_SIZE . 'px; dominant-baseline: central; }
-        .q-high { fill: var(--accent2); opacity: 0.07; }
-        .q-low { fill: var(--accent); opacity: 0.07; }
-        .ratio { stroke: var(--muted); stroke-dasharray: 4 4; opacity: 0.6; }
-        .ratio-txt { fill: var(--muted); font-size: ' . self::POINT_TEXT_SIZE . 'px; }';
+        .pt circle { fill: var(--chart-point); }
+        .pt:hover circle { fill: var(--chart-accent); }
+        .pt .lbl { fill: var(--chart-fg); font-size: ' . self::LABEL_SIZE . 'px; dominant-baseline: central; }
+        .q-high { fill: var(--chart-point); opacity: 0.07; }
+        .q-low { fill: var(--chart-accent); opacity: 0.07; }
+        .ratio { stroke: var(--chart-muted); stroke-dasharray: 4 4; opacity: 0.6; }
+        .ratio-txt { fill: var(--chart-muted); font-size: ' . self::POINT_TEXT_SIZE . 'px; }';
 
 
     /*
@@ -191,7 +180,7 @@ class table_chart
      * @param chart_types $type how the rows are drawn
      * @param user_message $msg to report a plotted column that the table does not have
      * @param phrase_list $context_phr_lst the phrases of the page e.g. "global problem", which name the chart
-     * @param array $chart_cols the names of the value columns to plot, the y axis first: one for
+     * @param array $chart_cols the phrases of the value columns to plot, the y axis first: one for
      *                          the range bars, two for the scatter plot; empty for the first
      *                          value columns of the table
      * @return string the svg code of the chart or '' if the table has not the columns to plot
@@ -207,7 +196,7 @@ class table_chart
         $result = '';
         $col_ids = $this->chart_col_ids($model, $type, $chart_cols, $msg);
         if (count($col_ids) < $type->column_count()) {
-            $msg->add_warning_with_vars(msg_id::CHART_COLUMNS_MISSING, []);
+            $msg->add_finding_with_vars(msg_id::CHART_COLUMNS_MISSING, []);
         } else {
             $result = match ($type) {
                 chart_types::RANGE_BARS => $this->range_bars($model, $col_ids[0], $msg, $context_phr_lst),
@@ -223,9 +212,10 @@ class table_chart
      *
      * @param table_model $model the rows and columns of the table
      * @param chart_types $type the chart type, which says how many columns are plotted
-     * @param array $chart_cols the names of the columns to plot or empty for the first columns
-     * @param user_message $msg to report a name that selects no value column of the table
-     * @return array the ids of the columns found, in the order of the names
+     * @param array $chart_cols the phrases of the columns to plot or empty for the first columns, which select a column
+     *                          by their id, because the api sends them in the language of the page
+     * @param user_message $msg to report a phrase that selects no value column of the table, by its name
+     * @return array the ids of the columns found, in the order of the phrases
      */
     private function chart_col_ids(table_model $model, chart_types $type, array $chart_cols, user_message $msg): array
     {
@@ -237,10 +227,11 @@ class table_chart
                 fn($col_id) => !str_contains((string)$col_id, value_list::UNIT_COLUMN_SEP));
             $result = array_slice(array_values($first_units), 0, $type->column_count());
         } else {
-            foreach ($chart_cols as $name) {
-                $col_id = $model->col_id_by_name($name);
+            foreach ($chart_cols as $phr) {
+                // a side of a column pair that the api has not sent selects no column
+                $col_id = $phr == null ? null : $model->col_id_by_phrase($phr);
                 if ($col_id === null) {
-                    $msg->add_warning_with_vars(msg_id::CHART_COLUMN_NOT_FOUND, [msg_id::VAR_NAME => $name]);
+                    $msg->add_finding_with_vars(msg_id::CHART_COLUMN_NOT_FOUND, [msg_id::VAR_NAME => $phr?->name() ?? '']);
                 } else {
                     $result[] = $col_id;
                 }
@@ -276,12 +267,12 @@ class table_chart
         $scale = $this->scale($this->bar_numbers($rows), self::BAR_PLOT_START, self::BAR_PLOT_END);
         $bottom = self::BAR_ROW_START + count($rows) * self::BAR_ROW_HEIGHT;
         $height = $bottom + self::AXIS_TITLE_GAP + self::BOTTOM_GAP;
-        $title = $this->chart_title($context_phr_lst, $this->column_text($model, $col_id));
+        $title = $this->chart_title($context_phr_lst, $this->column_text($model, $col_id), $model->lan);
         $subtitle = msg_id::CHART_RANGE_BARS_TIP->text();
         if ($scale[self::SCALE_LOG]) {
             $subtitle .= self::LEGEND_SEP . msg_id::CHART_LOG_SCALE->text();
         }
-        $result = $this->svg_start(self::BAR_WIDTH, $height, self::STYLE_RANGE_BARS, $title);
+        $result = $this->svg_start(self::BAR_WIDTH, $height, self::STYLE_RANGE_BARS, $title, $msg);
         $result .= $this->heading($html->esc($title), $html->esc($subtitle));
         // the grid lines of the ticks, from above the first row to below the last one
         $result .= '<g class="grid">' . self::NEWLINE;
@@ -383,7 +374,7 @@ class table_chart
         $result .= '<rect class="hit" x="0" y="' . $y . '" width="' . self::BAR_WIDTH
             . '" height="' . self::BAR_ROW_HEIGHT . '"/>' . self::NEWLINE;
         $result .= '<text class="lbl" x="' . self::BAR_LABEL_X . '" y="' . $mid_y . '">'
-            . $html->esc($row_key) . '</text>' . self::NEWLINE;
+            . $html->esc($model->row_name($row_key)) . '</text>' . self::NEWLINE;
         $result .= '<rect class="rng" x="' . $x_low . '" y="' . ($mid_y - self::BAR_HEIGHT / 2)
             . '" width="' . round($x_high - $x_low, 1) . '" height="' . self::BAR_HEIGHT
             . '" rx="' . self::BAR_HEIGHT / 2 . '"/>' . self::NEWLINE;
@@ -428,8 +419,8 @@ class table_chart
         $x_text = $this->column_text($model, $x_col_id);
         $point_col_id = $this->point_column($model, $y_col_id);
         $title = $this->chart_title($this->legend_phrases($model, $context_phr_lst, $point_col_id),
-            $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text);
-        $result = $this->svg_start(self::SCATTER_WIDTH, $height, self::STYLE_SCATTER, $title);
+            $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text, $model->lan);
+        $result = $this->svg_start(self::SCATTER_WIDTH, $height, self::STYLE_SCATTER, $title, $msg);
         $result .= $this->heading($html->esc($title), $html->esc(msg_id::CHART_SCATTER_TIP->text()));
         $result .= $this->scatter_axes($x_scale, $y_scale, $html->esc($x_text), $html->esc($y_text));
         $nbr = 1;
@@ -537,8 +528,8 @@ class table_chart
             $x = self::LEGEND_COLUMN_X[$column] ?? self::LEGEND_COLUMN_X[0];
             $y = self::LEGEND_START + ($pos % max($lines, 1)) * self::LEGEND_LINE;
             $point_phr = ($point_col_id === null) ? null : ($model->phr_cells[$row_key][$point_col_id] ?? null);
-            $name = $html->esc($point_phr?->name() ?? '');
-            $row_txt = $html->esc($row_key);
+            $name = $html->esc($model->shown($point_phr)?->name() ?? '');
+            $row_txt = $html->esc($model->row_name($row_key));
             if ($name == '') {
                 $name = $row_txt;
                 $row_txt = '';
@@ -585,8 +576,9 @@ class table_chart
         $y_text = $this->column_text($model, $y_col_id);
         $x_text = $this->column_text($model, $x_col_id);
         // each point is named by its row, e.g. the problem, so the phrases of the page name the chart
-        $title = $this->chart_title($context_phr_lst, $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text);
-        $result = $this->svg_start(self::SCATTER_WIDTH, self::LEVERAGE_HEIGHT, self::STYLE_LEVERAGE, $title);
+        $title = $this->chart_title($context_phr_lst, $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text,
+            $model->lan);
+        $result = $this->svg_start(self::SCATTER_WIDTH, self::LEVERAGE_HEIGHT, self::STYLE_LEVERAGE, $title, $msg);
         $result .= $this->heading($html->esc($title), $html->esc(msg_id::CHART_LEVERAGE_TIP->text()));
         $result .= $this->scatter_axes($x_scale, $y_scale, $html->esc($x_text), $html->esc($y_text));
         $result .= $this->quadrants($html->esc($x_text), $html->esc($y_text));
@@ -739,7 +731,7 @@ class table_chart
         $result = '<g class="pt"><title>' . $tooltip . '</title>';
         $result .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . self::LEVERAGE_POINT_RADIUS . '"/>';
         $result .= '<text class="lbl" x="' . $label_x . '" y="' . $y . '" text-anchor="' . $anchor . '">'
-            . $html->esc($row_key) . '</text></g>' . self::NEWLINE;
+            . $html->esc($model->row_name($row_key)) . '</text></g>' . self::NEWLINE;
         return $result;
     }
 
@@ -863,10 +855,11 @@ class table_chart
     private function tooltip(table_model $model, string $row_key, user_message $msg): string
     {
         $html = new html_base();
-        $lines = [$row_key];
+        $row_name = $model->row_name($row_key);
+        $lines = [$row_name];
         $phr_txt = $this->phrase_cell_text($model, $row_key);
         if ($phr_txt != '') {
-            $lines = [$phr_txt . ' (' . $row_key . ')'];
+            $lines = [$phr_txt . ' (' . $row_name . ')'];
         }
         foreach ($model->value_col_ids() as $col_id) {
             $cell_txt = $this->cell_text($model, $row_key, $col_id, $msg);
@@ -917,7 +910,7 @@ class table_chart
     {
         $names = [];
         foreach ($model->phrase_col_ids() as $col_id) {
-            $phr = $model->phr_cells[$row_key][$col_id] ?? null;
+            $phr = $model->shown($model->phr_cells[$row_key][$col_id] ?? null);
             if ($phr != null) {
                 $names[] = $phr->name();
             }
@@ -932,7 +925,7 @@ class table_chart
      */
     private function column_text(table_model $model, int|string $col_id): string
     {
-        return $model->col_head[$col_id]->name();
+        return $model->shown($model->col_head[$col_id])->name();
     }
 
     /**
@@ -944,7 +937,8 @@ class table_chart
     {
         $names = [];
         foreach (($model->col_unit[$col_id] ?? new phrase_list())->lst() as $phr) {
-            $names[] = $phr->name();
+            // like the column header, e.g. "Billion" for "Billion (Skalierung)"
+            $names[] = $model->shown($phr)->name_without_qualifier();
         }
         return implode(' ', $names);
     }
@@ -997,13 +991,14 @@ class table_chart
     /**
      * @param phrase_list $phr_lst the phrases that name the chart e.g. "global problem"
      * @param string $what the plotted columns e.g. "potential loss in trillion EUR"
+     * @param string $lan the code of the language of the page e.g. "de", for which no English plural is guessed
      * @return string the title of the chart e.g. "global problems: potential loss in trillion EUR"
      */
-    private function chart_title(phrase_list $phr_lst, string $what): string
+    private function chart_title(phrase_list $phr_lst, string $what, string $lan): string
     {
         $names = [];
         foreach ($phr_lst->lst() as $phr) {
-            $names[] = $phr->obj()->plural_name();
+            $names[] = $phr->obj()->plural_name($lan);
         }
         $result = implode(', ', $names);
         if ($result != '') {
@@ -1022,40 +1017,29 @@ class table_chart
      * @param int $height the height of the chart in pixel
      * @param string $style the css of the chart type
      * @param string $label the chart title for a screen reader
+     * @param user_message $msg to report a configured chart colour that css could misread
      * @return string the opening svg tag with the style and the background
      */
-    private function svg_start(float $width, float $height, string $style, string $label): string
+    private function svg_start(float $width, float $height, string $style, string $label, user_message $msg): string
     {
         $result = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . $width . ' ' . $height
             . '" width="' . $width . '" height="' . $height . '" role="img" aria-label="'
             . htmlspecialchars($label, ENT_QUOTES) . '">' . self::NEWLINE;
-        $result .= '<style>' . $this->style($style) . self::NEWLINE . '</style>' . self::NEWLINE;
+        $result .= '<style>' . $this->style($style, $msg) . self::NEWLINE . '</style>' . self::NEWLINE;
         return $result . '<rect class="bg" width="' . $width . '" height="' . $height . '"/>' . self::NEWLINE;
     }
 
     /**
      * @param string $style the css of the chart type
+     * @param user_message $msg to report a configured chart colour that css could misread
      * @return string the css of the chart: the colours of both modes, the shared css and the css of the type
      */
-    private function style(string $style): string
+    private function style(string $style, user_message $msg): string
     {
-        return self::NEWLINE . '        :root { ' . $this->color_css(self::COLORS_LIGHT) . ' }'
-            . self::NEWLINE . '        @media (prefers-color-scheme: dark) {'
-            . self::NEWLINE . '        :root { ' . $this->color_css(self::COLORS_DARK) . ' }'
-            . self::NEWLINE . '        }' . self::STYLE_SHARED . $style;
-    }
-
-    /**
-     * @param array $colors the colours keyed by the css variable name
-     * @return string the css variable definitions e.g. "--bg: #fbfaf7; --fg: #1d1d1b;"
-     */
-    private function color_css(array $colors): string
-    {
-        $result = [];
-        foreach ($colors as $name => $color) {
-            $result[] = '--' . $name . ': ' . $color . ';';
-        }
-        return implode(' ', $result);
+        $html = new html_base();
+        [$light, $dark] = $html->theme_colours(def::FALLBACK_CHART_COLOURS, [words::CHART, ...html_base::COLOUR_PATH], $msg);
+        // the light or dark colours like the page, so that a chart follows the mode of the user too
+        return self::NEWLINE . $html->theme_css($light, $dark) . self::STYLE_SHARED . $style;
     }
 
     /**

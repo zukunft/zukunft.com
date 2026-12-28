@@ -37,6 +37,9 @@ namespace Zukunft\ZukunftCom\main\php\web\sandbox;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::API_OBJECT . 'api_message.php';
+// the backend value of add_via_api, whose phrases are checked before its save
+include_once html_paths::MODEL_VALUE . 'value_base.php';
+// included by MapObject.php
 //include_once html_paths::COMPONENT . 'component_list.php';
 //include_once html_paths::FORMULA . 'formula_list.php';
 //include_once html_paths::TYPES . 'type_lists.php';
@@ -70,6 +73,7 @@ include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\api\api_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_base;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\component\component_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
@@ -109,15 +113,11 @@ class db_object extends TextIdObject
      * const
      */
 
-    // the fallback crud views that are expected to be overwritten by the child objects;
-    // the *_ID variants are the numeric view ids used in URLs (m=<id>) so links
-    // resolve through the view-by-id router instead of the slower code-id lookup
+    // the code ids of the fallback crud views that are expected to be overwritten by the child objects;
+    // html_base::view_for_url turns them in a url into the view id of this pod
     const string VIEW_ADD = views::WORD_ADD_DETAIL;
     const string VIEW_EDIT = views::WORD_EDIT;
     const string VIEW_DEL = views::WORD_DEL;
-    const int VIEW_ADD_ID = views::WORD_ADD_DETAIL_ID;
-    const int VIEW_EDIT_ID = views::WORD_EDIT_ID;
-    const int VIEW_DEL_ID = views::WORD_DEL_ID;
 
     // the fallback crud message id that are expected to be overwritten by the child objects
     const msg_id MSG_ADD = msg_id::WORD_ADD;
@@ -136,6 +136,10 @@ class db_object extends TextIdObject
     // url_mapper so that a re-render of the edit view (e.g. after a save error) keeps the original db
     // snapshot for the change compare instead of regenerating it from the just changed value
     public array $pre_values = [];
+
+    // the unprefixed url vars of the fields that the form has opened with a value and sends empty,
+    // because an empty object var can also be a field that the url does not carry (see url_mapper)
+    private array $cleared_vars = [];
 
 
     /*
@@ -171,7 +175,11 @@ class db_object extends TextIdObject
         // error, re-emits the original db snapshot instead of the just changed value (see url_var::PRE)
         foreach ($url_array as $key => $val) {
             if (str_starts_with($key, url_var::PRE)) {
-                $this->pre_values[substr($key, strlen(url_var::PRE))] = $val;
+                $url_key = substr($key, strlen(url_var::PRE));
+                $this->pre_values[$url_key] = $val;
+                if ($val != '' and ($url_array[$url_key] ?? null) === '') {
+                    $this->cleared_vars[] = $url_key;
+                }
             }
         }
         if (!$this->url_is_add_action($url_array)) {
@@ -180,7 +188,13 @@ class db_object extends TextIdObject
                 $this->set_id($url_array[url_var::ID]);
             } else {
                 $this->set_id(0);
-                $msg->add_error_text('Mandatory field id missing in form url array ' . json_encode($url_array));
+                // a delete by name gets its id from the name (see frontend::action_crud)
+                $is_del_by_name = (($url_array[url_var::ACTION] ?? '') == url_var::CRUD_DELETE
+                    and ($url_array[url_var::NAME] ?? '') != '');
+                if (!$is_del_by_name and $this->url_is_change_action($url_array)) {
+                    $url_txt = json_encode(url_var::without_secrets($url_array));
+                    $msg->add_error_text('Mandatory field id missing in form url array ' . $url_txt);
+                }
             }
         }
         return $msg;
@@ -196,6 +210,15 @@ class db_object extends TextIdObject
     function pre_value(string $url_key): ?string
     {
         return $this->pre_values[$url_key] ?? null;
+    }
+
+    /**
+     * @param string $url_key the unprefixed url var of the field e.g. url_var::NAME
+     * @return bool true if the user has emptied the field in the form
+     */
+    function is_cleared(string $url_key): bool
+    {
+        return in_array($url_key, $this->cleared_vars, true);
     }
 
     /**
@@ -229,9 +252,30 @@ class db_object extends TextIdObject
         if (in_array($action, url_var::CRUD_ACTIONS)) {
             $is_add = ($action == url_var::CRUD_CREATE);
         } else {
-            $is_add = in_array($url_array[url_var::MASK] ?? 0, views::ADD_MASKS_IDS);
+            $msk_code_id = url_var::view_code_id($url_array[url_var::MASK] ?? 0);
+            $is_add = in_array($msk_code_id, views::ADD_MASKS_CODE_IDS, true);
         }
         return $is_add;
+    }
+
+    /**
+     * an existing object is named by its id, so only its change or delete needs the id, whereas e.g. the
+     * signup or the page of a just entered object shows an object without id
+     *
+     * @param array $url_array the parsed url with the crud action or the mask of the view
+     * @return bool true if the url changes or deletes an object of the database
+     */
+    function url_is_change_action(array $url_array): bool
+    {
+        // like for the add an explicit crud action overrules the mask
+        $action = $url_array[url_var::ACTION] ?? '';
+        if (in_array($action, url_var::CRUD_ACTIONS)) {
+            $is_chg = ($action == url_var::CRUD_UPDATE or $action == url_var::CRUD_DELETE);
+        } else {
+            $msk_code_id = url_var::view_code_id($url_array[url_var::MASK] ?? 0);
+            $is_chg = in_array($msk_code_id, views::EDIT_DEL_MASKS_CODE_IDS, true);
+        }
+        return $is_chg;
     }
 
     /**
@@ -282,10 +326,14 @@ class db_object extends TextIdObject
      * shared by the undo and apply icons of the 'my' and 'others' tabs (ui_preview) and the undo
      * icon of the all user overwrites column of the user page (change_log_named)
      *
+     * the confirm page is in the language of the values and not of the page, because update() saves a
+     * text as the translation of the language of the confirm page
+     *
      * @param string $fld the db field name of the field to change
      * @param string $new_val the value that confirming the change saves for the session user
      * @param string $old_val the '8'-prefixed opening value shown as the current value
      * @param array $url_array the parsed url of the current page that is carried into the link
+     * @param string $lan the code id of the language of the values e.g. "de"
      * @return string the url of the confirm page or an empty string if this object has no edit view
      *                or no url var for the given field
      */
@@ -293,25 +341,30 @@ class db_object extends TextIdObject
         string $fld,
         string $new_val,
         string $old_val,
-        array  $url_array = []
+        array  $url_array = [],
+        string $lan = languages::DEFAULT
     ): string
     {
         $result = '';
         $fld_var = $this->db_fld_to_url()[$fld] ?? '';
         // not every class has an edit view, so guard the const to avoid a fatal
-        if ($fld_var != '' and $this->has_db_id() and defined($this::class . '::VIEW_EDIT_ID')) {
+        if ($fld_var != '' and $this->has_db_id() and defined($this::class . '::VIEW_EDIT')) {
             // keep all entries of the current url except the entry (and the '8'-prefixed opening
             // value) of the field to change, which is replaced by the given values below
             $url_pars = $url_array;
             unset($url_pars[$fld_var]);
             unset($url_pars[url_var::PRE . $fld_var]);
             $url_pars = array_merge($url_pars, [
-                url_var::MASK => $this::VIEW_EDIT_ID,
+                url_var::MASK => html_base::view_for_url($this::VIEW_EDIT),
                 url_var::ID => $this->id(),
                 $fld_var => $new_val,
                 url_var::PRE . $fld_var => $old_val,
                 url_var::STEP => url_var::STEP_CONFIRM,
             ]);
+            // the link of a page in the same language gets it from html_base::ref
+            if (html_base::page_language() != $lan) {
+                $url_pars[url_var::LANGUAGE] = $lan;
+            }
             $result = api::MAIN_SCRIPT . '?' . http_build_query($url_pars);
         }
         return $result;
@@ -322,7 +375,7 @@ class db_object extends TextIdObject
      * the all user overwrites column of the user page to the object itself
      *
      * the default view is derived from the edit view, because a frontend class names its crud
-     * views but not its default view (see views::change_to_show_id)
+     * views but not its default view (see views::change_to_show)
      *
      * @return string the url of the default page or an empty string if this object has no own view
      */
@@ -330,12 +383,12 @@ class db_object extends TextIdObject
     {
         $result = '';
         // not every class has an edit view, so guard the const to avoid a fatal
-        if ($this->has_db_id() and defined($this::class . '::VIEW_EDIT_ID')) {
-            $msk_id = new views()->change_to_show_id($this::VIEW_EDIT_ID);
+        if ($this->has_db_id() and defined($this::class . '::VIEW_EDIT')) {
+            $msk_code_id = new views()->change_to_show($this::VIEW_EDIT);
             // a class without an own default view would send the user to the start page
-            if ($msk_id != views::START_ID) {
+            if ($msk_code_id != views::START_CODE) {
                 $result = api::MAIN_SCRIPT . '?' . http_build_query([
-                        url_var::MASK => $msk_id,
+                        url_var::MASK => html_base::view_for_url($msk_code_id),
                         url_var::ID => $this->id(),
                     ]);
             }
@@ -376,7 +429,12 @@ class db_object extends TextIdObject
      */
     function set_from_json(string $json_api_msg, user_message $msg): bool
     {
-        return $this->api_mapper(json_decode($json_api_msg, true), $msg);
+        $result = false;
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $msg);
+        if ($json_array !== null) {
+            $result = $this->api_mapper($json_array, $msg);
+        }
+        return $result;
     }
 
     /**
@@ -449,11 +507,11 @@ class db_object extends TextIdObject
                     // the backend has been asked to read the values that the user has entered but
                     // not yet saved (the validate button of the formula form), so its answer is
                     // about the entry and the user needs the reason to correct it
-                    $msg->add_warning_with_vars(msg_id::INPUT_VALIDATION_FAILED, [
+                    $msg->add_finding_with_vars(msg_id::INPUT_VALIDATION_FAILED, [
                         msg_id::VAR_JSON_TEXT => $body[json_fields::MSG] ?? '',
                     ]);
                 } else {
-                    $msg->add_warning_with_vars(msg_id::OBJECT_NOT_FOUND, [
+                    $msg->add_finding_with_vars(msg_id::OBJECT_NOT_FOUND, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
                         msg_id::VAR_ID => $id,
                     ]);
@@ -574,7 +632,7 @@ class db_object extends TextIdObject
     function btn_add(array $url_arr = [], string $base_url = ''): string
     {
         return $this->btn_add_sbx(
-            $this::VIEW_ADD_ID,
+            $this::VIEW_ADD,
             $this::MSG_ADD,
             $url_arr, '', $base_url);
     }
@@ -596,7 +654,7 @@ class db_object extends TextIdObject
 
         $html = new html_base();
         $url = $html->url_with_back(
-            $html->url_back($this::VIEW_EDIT_ID, $this->id()),
+            $html->url_back($this::VIEW_EDIT, $this->id()),
             $url_array
         );
         return $html->change_icon($url, icons::EDIT, $mtr->txt($this::MSG_EDIT));
@@ -611,7 +669,7 @@ class db_object extends TextIdObject
     function btn_edit(array $url_arr = [], string $base_url = ''): string
     {
         return $this->btn_edit_sbx(
-            $this::VIEW_EDIT_ID,
+            $this::VIEW_EDIT,
             $this::MSG_EDIT,
             $url_arr, '', $base_url);
     }
@@ -626,7 +684,7 @@ class db_object extends TextIdObject
     function btn_del(array $url_arr = [], string $base_url = ''): string
     {
         return $this->btn_del_sbx(
-            $this::VIEW_DEL_ID,
+            $this::VIEW_DEL,
             $this::MSG_DEL,
             $url_arr, '', $base_url);
     }
@@ -770,9 +828,15 @@ class db_object extends TextIdObject
 
     function name(): string|null
     {
-        $msg = 'ERROR:  name not overwritten by ' . $this::class;
-        log_warning($msg);
-        return $this->id;
+        $result = '';
+        // a page without an object e.g. the about page uses this base object as placeholder, which has no name,
+        // so only a child class that misses its own name is an error
+        if ($this::class != self::class) {
+            $msg = 'ERROR:  name not overwritten by ' . $this::class;
+            log_err($msg);
+            $result = $this->id;
+        }
+        return $result;
     }
 
     function get_description(): string
@@ -912,7 +976,8 @@ class db_object extends TextIdObject
      */
 
     /**
-     * save the frontend object in the database
+     * save the frontend object in the database and remember its source or verb as the default of the
+     * requesting user (see user::save_last_used)
      * TODO Prio 2 should be done via api
      *
      * @param user_message $msg the frontend message object with the requesting user that collects the message to the user
@@ -931,12 +996,18 @@ class db_object extends TextIdObject
         // the backend message carries the backend twin of the requesting user,
         // so the backend object created below is owned by the user of this message
         $usr_msg_db = $map->convertMsgToDb($msg);
-        $db_obj = $map->convertToDb($this, $usr_msg_db);
+        $db_obj = $map->convertToDb($this, $usr_msg_db, $usr_msg_db);
+        // the group of a new value is built from the phrase ids of the url, which the database cannot check
+        // by a foreign key, so they are checked before the save, which itself never loads (see coding.md)
+        if ($db_obj instanceof value_base and !$db_obj->phrases_in_db($usr_msg_db)) {
+            return $map->convertMsgToUi($usr_msg_db);
+        }
         $add_result = $db_obj->save($usr_msg_db);
         // take over the id assigned by the backend save, so the caller can show the added
         // object by its id (see frontend::action_crud)
         if ($usr_msg_db->is_ok()) {
             $this->id = $db_obj->id();
+            $usr_msg_db->usr->save_last_used($db_obj, $usr_msg_db);
         }
         /*
          * TODO Prio 2 activate api call
@@ -950,7 +1021,8 @@ class db_object extends TextIdObject
     }
 
     /**
-     * update the frontend object via api in the database
+     * update the frontend object via api in the database and remember its source or verb as the
+     * default of the requesting user (see user::save_last_used)
      *
      * @param user_message $msg the frontend message object with the requesting user that collects the message to the user
      * @return user_message the frontend message object filled up with the backend message for the user
@@ -968,13 +1040,24 @@ class db_object extends TextIdObject
         // the backend message carries the backend twin of the requesting user,
         // so the backend object changed below is changed by the user of this message
         $usr_msg_db = $map->convertMsgToDb($msg);
-        $db_obj = $map->convertToDb($this, $usr_msg_db);
+        $usr_msg_db->set_language_by_code_id($msg->lan);
+        if ($usr_msg_db->lan_id == languages::DEFAULT_ID) {
+            $db_obj = $map->convertToDb($this, $usr_msg_db, $usr_msg_db);
+        } else {
+            // the texts of a page in another language are the translation of the user, so the standard row
+            // is saved in the default language (see update_put::texts_in_language)
+            $lan_msg = $usr_msg_db;
+            $usr_msg_db = $map->msgInDefaultLanguage($lan_msg); // the message of the save with the problems until now
+            $db_obj = $map->convertToDb($this, $usr_msg_db, $lan_msg);
+            $usr_msg_db->merge($lan_msg);
+        }
         $upd_result = $db_obj->save($usr_msg_db);
         // take over the id of the saved object, because it can differ from the requested id:
         // e.g. a rename by a user that cannot change the standard row creates a new database
         // row, so the following render must show the object by the new id (see frontend::action_crud)
         if ($usr_msg_db->is_ok()) {
             $this->id = $db_obj->id();
+            $usr_msg_db->usr->save_last_used($db_obj, $usr_msg_db);
         }
         /*
          * TODO Prio 2 activate api call
@@ -1006,7 +1089,7 @@ class db_object extends TextIdObject
         // the backend message carries the backend twin of the requesting user,
         // so the backend object excluded below is excluded for the user of this message
         $usr_msg_db = $map->convertMsgToDb($msg);
-        $db_obj = $map->convertToDb($this, $usr_msg_db);
+        $db_obj = $map->convertToDb($this, $usr_msg_db, $usr_msg_db);
         $del_result = $db_obj->del($usr_msg_db);
         /*
          * TODO Prio 2 activate api call
@@ -1240,29 +1323,6 @@ class db_object extends TextIdObject
     }
 
     /**
-     * @param string $name the unique name inside the form for this selector
-     * @param string $form the name of the html form
-     * @param string $label the text show to the user
-     * @param string $col_class the formatting code to adjust the formatting
-     * @param int $selected the id of the preselected phrase
-     * @param string $pattern the pattern to filter the phrases
-     * @param phrase_ui|null $phr phrase to preselect the phrases e.g. use country to narrow the selection
-     * @return string with the HTML code to show the phrase selector
-     */
-    public function phrase_selector_old(
-        string     $name,
-        string     $form,
-        string     $label = '',
-        string     $col_class = '',
-        int        $selected = 0,
-        string     $pattern = '',
-        ?phrase_ui $phr = null
-    ): string
-    {
-        return $this->selector_not_defined('phrase_selector_old');
-    }
-
-    /**
      * html code for a form field to select a word or triple
      *
      * @param phrase_list $phr_lst a preloaded phrase list for the selection
@@ -1369,12 +1429,13 @@ class db_object extends TextIdObject
         global $mtr;
         $html = new html_base();
         $action = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $form;
-        $frm_str = $html->form_field('fileToUpload', $msg_id, $name, html_base::INPUT_FILE);
+        $frm_str = $html->form_field(url_var::IMPORT_FILE, $msg_id, $name, html_base::INPUT_FILE);
         $frm_str .= $html->form_submit($mtr->txt(msg_id::SYSTEM_BUTTON_IMPORT));
         $result = '<' . html_base::FORM
             . ' ' . html_base::ACTION . '="' . $action . '"'
             . ' ' . html_base::METHOD . '="' . html_base::METHOD_POST . '"'
             . ' ' . html_base::ENCTYPE . '="multipart/form-data">'
+            . $html->form_session_token()
             . $html->form_user()
             . $frm_str
             . '</' . html_base::FORM . '>';
@@ -1404,10 +1465,12 @@ class db_object extends TextIdObject
     /**
      * create the html code to select a verb
      * @param string $form the name of the html form
+     * @param user_message $msg with the requesting user whose last used verb a new object preselects
      * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
+     * @param string $style the formatting code e.g. to fix the width of the selector
      * @return string the html code to select a verb
      */
-    public function verb_selector(string $form, ?type_lists $typ_lst, string $style = view_styles::COL_SM_3): string
+    public function verb_selector(string $form, user_message $msg, ?type_lists $typ_lst, string $style = view_styles::COL_SM_3): string
     {
         return $this->selector_not_defined('verb_selector');
     }

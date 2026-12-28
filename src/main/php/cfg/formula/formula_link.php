@@ -61,6 +61,7 @@ include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
@@ -98,6 +99,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
@@ -173,6 +175,11 @@ class formula_link extends sandbox_link
         fields::FLD_EXCLUDED,
         fields::FLD_SHARE,
         fields::FLD_PROTECT
+    );
+    // the must fields of the user table only: the language is part of the key of the user table,
+    // so a user row can be the translation of the description
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
     );
     // list of fields that CAN be changed by the user
     const array FLD_LST_USER_CAN_CHANGE = array(
@@ -437,6 +444,10 @@ class formula_link extends sandbox_link
         if (array_key_exists(json_fields::DESCRIPTION, $in_ex_json)) {
             $this->description = $in_ex_json[json_fields::DESCRIPTION];
         }
+        // after the links, because the messages of the translations name the link
+        if (array_key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
+        }
 
         return $msg->is_ok();
     }
@@ -632,8 +643,9 @@ class formula_link extends sandbox_link
         if (is_int($api_msg_part)) {
             if ($dto != null) {
                 $phr = $dto->get_phrase_by_id($api_msg_part, $phr);
-            } else {
-                $phr->set_id($api_msg_part);
+            } elseif ($api_msg_part != 0) {
+                // with the sign, because a formula can be linked to a triple
+                $phr->set_obj_from_id($api_msg_part);
             }
         } else {
             $msg->add(msg_id::FORMULA_ID_MISSING, [
@@ -770,6 +782,8 @@ class formula_link extends sandbox_link
 
         $sc->set_class($class);
         $sc->set_name($qp->name);
+        // the description in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(self::FLD_NAMES_LINK);
         $sc->set_usr_fields(self::FLD_NAMES_USR);
@@ -852,17 +866,19 @@ class formula_link extends sandbox_link
                 ]);
             }
         }
-        if ($msg->is_ok()) {
-            if ($this->phrase_id() <> 0) {
-                $phr = new phrase($this->get_user());
-                $phr->load_by_id($this->phrase_id(), $msg);
-                if ($phr->id() != 0) {
-                    $this->set_phrase($phr);
-                } else {
-                    $msg->add(msg_id::LOAD_PHRASE_BY_ID_FAILED, [
-                        msg_id::VAR_PHRASE => $this->phrase()->dsp_id()
-                    ]);
-                }
+        // the phrase is loaded even if the message already reports a problem, because e.g. the
+        // delete log names the phrase and its sql function is created only once per name
+        if ($this->phrase_id() <> 0) {
+            $phr = new phrase($this->get_user());
+            $phr_msg = new user_message($msg->usr); // a buffer, because the load does not start on the problem already reported, merged below
+            $phr->load_by_id($this->phrase_id(), $phr_msg);
+            $msg->merge($phr_msg);
+            if ($phr->id() != 0) {
+                $this->set_phrase($phr);
+            } else {
+                $msg->add(msg_id::LOAD_PHRASE_BY_ID_FAILED, [
+                    msg_id::VAR_PHRASE => $this->phrase()->dsp_id()
+                ]);
             }
         }
         return parent::reload_objects($msg);

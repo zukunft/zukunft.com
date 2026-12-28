@@ -66,6 +66,7 @@ include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED_CONST . 'def.php';
+include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'component_types.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
@@ -85,6 +86,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
@@ -158,6 +160,7 @@ class component_exe extends component
     ): string
     {
         global $mtr;
+        global $ui_sys;
 
         if ($dbo == null) {
             // the $dbo check and the message creation has already been done in the view level
@@ -225,9 +228,12 @@ class component_exe extends component
             // start page - components used for the start page
             component_types::PHRASE_NAME => $base->phrase_name($dbo),
             // TODO Prio 2 use a changeable spreadsheet for the start view; until it exists this
-            // component shows the values of the global problems as a table built from the data
+            // component shows the values of the global problems as a table built from the data,
+            // with the explanation of the config in the language of the page below its title
             //component_type::CALC_SHEET => $this->calc_sheet(),
-            component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr),
+            component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr,
+                $list->start_intro($list->start_intro_text($ui_sys?->cfg, $msg->lan,
+                    $ui_sys?->typ_lst_cache?->lan?->code_ids() ?? []))),
 
             // system form - components that can only be used for internal system forms
             // general form fields
@@ -244,14 +250,16 @@ class component_exe extends component
             component_types::FORM_FIELD_UI_MSG => $form->form_field_ui_msg($dbo),
 
             // select object fields
-            component_types::FORM_SELECT_PHRASE => $form->form_phrase($dbo, $form_name, $this->code_id, $phr_lst, $test_mode),
+            component_types::FORM_SELECT_PHRASE => $form->form_phrase($dbo, $form_name, $msg, $this->code_id, $phr_lst, $test_mode),
             component_types::FORM_SELECT_PHRASES => $form->form_phrases($dbo, $form_name, $this->code_id, $phr_lst, $test_mode),
-            component_types::FORM_SELECT_VERB => $form->form_verb($dbo, $form_name, $cfg->typ_lst_cache),
-            component_types::FORM_SELECT_VERBS => $form->form_verbs($dbo, $form_name, $cfg->typ_lst_cache),
+            component_types::FORM_SELECT_VERB => $form->form_verb($dbo, $form_name, $msg, $cfg->typ_lst_cache),
+            component_types::FORM_SELECT_VERBS => $form->form_verbs($dbo, $form_name, $msg, $cfg->typ_lst_cache),
             component_types::FORM_SELECT_SOURCE => $form->form_source($dbo, $form_name, $msg, $cfg->source_list(), $pattern, $test_mode),
             component_types::FORM_SELECT_SOURCES => $form->form_sources($dbo, $form_name, $msg, $cfg->source_list(), $test_mode),
             component_types::FORM_SELECT_REF => $form->form_ref($dbo, $form_name, $msg, $cfg->ref_list(), $pattern),
             component_types::FORM_SELECT_REFS => $form->form_refs($dbo, $form_name, $msg, $cfg->ref_list()),
+            component_types::FORM_REF_ROWS => $form->form_ref_rows($dbo, $form_name, $msg, $cfg, $url_arr, $test_mode),
+            component_types::FORM_TRIPLE_ROWS => $form->form_triple_rows($dbo, $form_name, $cfg, $url_arr),
             component_types::FORM_SELECT_VALUE => $form->form_value($dbo, $form_name, $cfg->value_list()),
             component_types::FORM_SELECT_VALUES => $form->form_values($dbo, $form_name, $cfg->value_list()),
             component_types::FORM_SELECT_FORMULA => $form->form_formula($dbo, $form_name, $cfg->formula_list()),
@@ -296,7 +304,7 @@ class component_exe extends component
             // other select fields
             component_types::FORM_SELECT_VIEW_DEFAULT => $form->form_view_default($dbo, $form_name, $msg, $select->view_list_for($dbo, $msg, $cfg)),
             component_types::FORM_SELECT_FILE => $port->select_file($dbo, $form_name, $cfg),
-            component_types::FORM_SELECT_FORMAT_EXPORT => $port->select_export_format($dbo, $form_name, $msg, $cfg),
+            component_types::FORM_SELECT_FORMAT_EXPORT => $port->select_export_format($form_name, $url_arr),
 
             // verb only fields
             component_types::FORM_FIELD_PLURAL => $form->form_field_plural($dbo, $style),
@@ -330,6 +338,8 @@ class component_exe extends component
             component_types::SYSTEM_BODY_USER_JOBS => $page->user_jobs($msg, $msk_id, $test_mode),
             component_types::SYSTEM_BODY_ALL_JOBS => $page->all_jobs($msg, $msk_id, $test_mode),
             component_types::SYSTEM_BODY_CONFIG_TREE => $page->config_tree($msg, $url_arr, $test_mode),
+            component_types::SYSTEM_BODY_IMPORT_PREVIEW => $page->import_preview($msg, $url_arr, $test_mode),
+            component_types::FORM_WIKIDATA_ID => $page->wikidata_key_form(),
             component_types::FORM_WORD_ADD_SIMPLE => $form->form_word_add_simple($style),
             component_types::FORM_TRIPLE_ADD_SIMPLE => $form->form_triple_add_simple($style),
 
@@ -352,7 +362,8 @@ class component_exe extends component
             component_types::FORM_FIELD_DOI => $form->form_field_doi($dbo, $style),
 
             // preview of the changes if confirmed
-            component_types::FORM_PREVIEW => $page->preview(),
+            component_types::FORM_PREVIEW => $page->preview(
+                $dbo, $msg, $this->ui_msg_code_id, $form_name, $msk_id, $cfg, $test_mode, $url_arr),
 
             // hidden - only used for formatting without functional behaviour
             component_types::FORM_HIDDEN_BACK => $form->form_back($msk_id, $dbo->id(), $url_arr),
@@ -372,7 +383,8 @@ class component_exe extends component
             component_types::SYSTEM_ADMIN_ERRORS_DELAYED_FIX => $page->admin_errors_delayed_fix($msg, $test_mode, $adm_dto->adm_sys_log),
             component_types::SYSTEM_ADMIN_JOBS_DELAYED => $page->admin_jobs_delayed($msg, $test_mode, $adm_dto->adm_job_lst, $adm_dto->snap_time),
             component_types::SYSTEM_ADMIN_USER_LOAD => $page->admin_user_load($msg, $test_mode, $adm_dto->adm_usr_log_sum_lst),
-            component_types::SELECT_LIST => $select->list_select($dbo, $cfg->typ_lst_cache->lan, $form_name),
+            // the list of all languages of the view "Language selection", each linked to its start page
+            component_types::SELECT_LIST => $cfg->typ_lst_cache->lan->start_page_links(),
             component_types::EXPRESSION => $base->expression($dbo),
             component_types::EXPRESSION_LATEX_LINK => $base->expression_latex_link($dbo),
             component_types::EXPRESSION_LATEX_LINK_FORM => $base->expression_latex_link_form($dbo),
@@ -384,7 +396,7 @@ class component_exe extends component
             component_types::FORM_BUTTON_CONFIRM => $form->button_confirm(),
             component_types::FORM_BUTTON_DEL => $form->button_del(),
             component_types::FORM_BUTTON_IMPORT => $form->button_import(),
-            component_types::FORM_BUTTON_EXPORT => $form->button_export(),
+            component_types::FORM_BUTTON_EXPORT => $form->button_export($msk_id),
 
             // simple close the form section
             component_types::FORM_END => $form->form_end(),
@@ -429,14 +441,20 @@ class component_exe extends component
             component_types::ASSUMPTION_FIELDS => $list->assumption_fields($dbo, $msg, $cfg, $form_name, $url_arr),
             component_types::FORMULA_NOTES => $list->formula_notes($dbo, $msg, $cfg),
             // calculator page - the parts are selected by the calculator triples of the page phrase
-            component_types::CALCULATOR_TITLE => $page->calculator_title($dbo, $cfg),
+            component_types::CALCULATOR_TITLE => $page->calculator_title($dbo, $msg, $cfg),
             component_types::CALCULATOR_INPUT => $page->calculator_input(
                 $dbo, $msg, $cfg, $form_name, $adm_dto->view_code_id($msk_id) ?: $msk_id, $url_arr),
-            component_types::CALCULATION_RESULT => $page->calculation_result($dbo, $msg, $cfg),
-            component_types::CALCULATOR_EDITOR => $page->calculator_editor($dbo, $msg, $cfg),
+            // the page of the server fills the cells of the sensitivity, because its script calculator.js does not
+            component_types::CALCULATION_RESULT => $page->calculation_result($dbo, $msg, $cfg, true, $form_name),
+            component_types::CALCULATOR_EDITOR => $page->calculator_editor(
+                $dbo, $msg, $cfg, $url_arr, $adm_dto->view_code_id($msk_id) == views::SIMPLE_CALCULATOR_EDITOR),
             component_types::FORMULA_EDITOR => $page->formula_editor($dbo, $msg, $cfg),
             component_types::FORMULA_SELECTOR => $page->formula_editor_selector($dbo, $msg),
             component_types::FORMULA_RESULT_COMPARE => $page->formula_result_compare($dbo, $msg),
+            // simple calculator page - the same with only the items that have a calculator simple triple
+            component_types::SIMPLE_CALCULATOR_TITLE => $page->simple_calculator_title($dbo, $msg, $cfg),
+            component_types::SIMPLE_CALCULATOR_INPUT => $page->simple_calculator_input($dbo, $msg, $cfg, $url_arr),
+            component_types::SIMPLE_CALCULATION_RESULT => $page->simple_calculation_result($dbo, $msg, $cfg, $url_arr),
             // the versions of the view are offered by the edit menu of the navbar (sandbox::menu_views_ui)
             component_types::RELATED_SYSTEM_VIEW_SELECTOR => '',
             component_types::SYSTEM_BODY_ABOUT => $page->about_body(),
@@ -448,10 +466,10 @@ class component_exe extends component
             component_types::SYSTEM_BODY_LOGOUT => $page->logout_body($url_arr),
             component_types::SYSTEM_BODY_SEARCH => $page->body_search($msg, $url_arr),
             component_types::SYSTEM_BODY_SEARCH_FULL => $page->body_search_full(),
-            component_types::SYSTEM_BODY_VALUE_DETAIL => $page->value_details(),
+            component_types::SYSTEM_BODY_VALUE_DETAIL => $page->value_details($dbo, $msg, $cfg, $test_mode, $url_arr),
             component_types::SYSTEM_BODY_RESULT_EXPLAIN => $page->result_explain(),
             component_types::SYSTEM_BODY_FORMULA_TEST => $page->formula_test(),
-            component_types::SYSTEM_BODY_SANDBOX => $page->sandbox(),
+            component_types::SYSTEM_BODY_SANDBOX => $page->sandbox($msg, $log_lst, $test_mode, $url_arr),
             component_types::SYSTEM_BODY_UNDO => $page->undo(),
             component_types::SYSTEM_BODY_USER_SETTINGS => $page->user_setting(),
             component_types::SYSTEM_BODY_PROCESS => $page->process(),
@@ -507,15 +525,14 @@ class component_exe extends component
             component_types::VALUE_NAME => $base->value_name($dbo),
             component_types::GROUP_NAME => $base->group_name($dbo),
             component_types::VALUE_NUMERIC => $base->num_value($msg, $dbo),
-            component_types::MAIN_VALUE => $base->main_value($dbo),
 
             // other
             component_types::FORM_TABLE_LINKED_VIEWS => $form->form_table_linked_view($dbo, $form_name, $msg, $select->view_list_for($dbo, $msg, $cfg)),
 
 
             // view only -
-            component_types::SHOW_NAME => $form->show_name($dbo, $this->code_id),
-            component_types::SHOW_NAME_BIG => $form->show_name_big($dbo, $this->code_id),
+            component_types::SHOW_NAME => $form->show_name($dbo, $msg, $this->code_id),
+            component_types::SHOW_NAME_BIG => $form->show_name_big($dbo, $msg, $this->code_id),
             component_types::SHOW_DESCRIPTION => $form->show_description($dbo),
             component_types::SHOW_PLURAL => $form->show_plural($dbo),
             component_types::SHOW_REVERSE => $form->show_reverse($dbo),
@@ -548,8 +565,8 @@ class component_exe extends component
             component_types::USED_IN_AS_TEXT => $form->used_as_text($dbo),
             component_types::USED_IN_AS_TEXT_WITH_LINK => $form->used_as_text_link($dbo),
             component_types::RANK_PHRASE => $rank->system_phrases($dbo),
-            component_types::RANKING_PARAMETERS => $rank->ranking_parameters($dbo),
-            component_types::RANKING_LIST => $rank->ranking_list($dbo),
+            component_types::RANKING_PARAMETERS => $rank->ranking_parameters(),
+            component_types::RANKING_LIST => $rank->ranking_list($msg, $dbo, $cfg),
 
             // name display components for admin-editable system objects
             component_types::SOURCE_NAME => $base->source_name($dbo),
@@ -558,8 +575,8 @@ class component_exe extends component
             component_types::REFERENCE_NAME => $base->reference_name($dbo),
             component_types::LANGUAGE_NAME => $base->language_name($dbo),
             component_types::RESULTS_RELATED => $list->results_related($dbo, $msg, $cfg, $url_arr),
-            component_types::PHRASES_RELATED => $list->phrases_related($msg, $dbo, $cfg),
-            component_types::BUTTON_REQUEST => $form->button_request(),
+            component_types::PHRASES_RELATED => $list->phrases_related($msg, $this->list_phrase($dbo, $cfg, $msg, $test_mode), $cfg),
+            component_types::BUTTON_REQUEST => $form->button_request($msg),
             component_types::SYSTEM_CHANGE_LOG => $log->system_change_log($dbo, $log_lst, $msg, $url_arr, $test_mode),
             component_types::CHANGE_LOG_TABLE_PURE => $log->change_log_table_pure($dbo, $log_lst, $msg, $test_mode),
             component_types::USER_SYSTEM_ERRORS => $log->user_system_errors($err_lst, $msg, $this->ui_msg_code_id),
@@ -584,7 +601,7 @@ class component_exe extends component
                 $this->table_phrase($dbo, $cfg, $msg), $msg, $cfg, false, true, $url_arr),
             component_types::TABLE_WITH_OWN_COLUMNS => $list->table_with_related_columns(
                 $this->table_phrase($dbo, $cfg, $msg), $msg, $cfg, false, true, $url_arr,
-                col_names: $this->column_names($cfg, $msg)),
+                col_ids: $this->column_ids($cfg, $msg)),
             component_types::TRIPLE_LIST => $list->triples_of_types($dbo, $this->col_phrase, $msg, $cfg, $url_arr),
             component_types::VALUE_CHART => $list->value_chart($dbo, $msg, $cfg),
             component_types::VIEW_TAB_BOX => $list->view_tab_box($dbo, $msg, $test_mode, $url_arr),
@@ -671,24 +688,53 @@ class component_exe extends component
     }
 
     /**
-     * the names of the column phrases of a table component, e.g. lifetime and annual for the main
-     * results of a use case page, so that the table has its own columns instead of the system
-     * column tiers that are shared by all tables, e.g. of the start page
+     * the phrase whose related phrases a list component shows: the row phrase of the component, e.g.
+     * "solution" for the problem solutions of the global problem view, else the phrase of the page;
+     * a test renders without a backend, so it takes the row phrase from the request cache only
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the object of the page
+     * @param data_object|null $cfg the request cache of the page with the phrases
+     * @param user_message $msg to report a problem of the load
+     * @param bool $test_mode true to use the request cache only without a backend call
+     * @return db_object|type_object|combine_named|sandbox_list|null the phrase of the list, null if the row phrase is missing
+     */
+    private function list_phrase(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        ?data_object                                          $cfg,
+        user_message                                          $msg,
+        bool                                                  $test_mode
+    ): db_object|type_object|combine_named|sandbox_list|null
+    {
+        $result = $dbo;
+        if ($this->row_phrase != null and $this->row_phrase != 0) {
+            $result = null;
+            if (!$test_mode or $cfg?->phr_lst->has_id($this->row_phrase)) {
+                $result = $this->layout_phrase($this->row_phrase, $cfg, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the phrase ids of the column phrases of a table component, e.g. of lifetime and annual for the
+     * main results of a use case page, so that the table has its own columns instead of the system
+     * column tiers that are shared by all tables, e.g. of the start page; ids, because the table
+     * joins the phrases of the numbers by id (see value_list::table_by_related_columns)
      *
      * @param data_object|null $cfg the request cache of the page with the phrases
      * @param user_message $msg to report a problem of the load
-     * @return array the names of the column phrases, the main column first
+     * @return array the phrase ids of the column phrases, the main column first
      */
-    private function column_names(?data_object $cfg, user_message $msg): array
+    private function column_ids(?data_object $cfg, user_message $msg): array
     {
-        $names = [];
+        $ids = [];
         foreach ([$this->col_phrase, $this->col_sub_phrase] as $id) {
             $phr = $this->layout_phrase($id, $cfg, $msg);
             if ($phr != null) {
-                $names[] = $phr->name();
+                $ids[] = $phr->phrase()->id();
             }
         }
-        return $names;
+        return $ids;
     }
 
     /**

@@ -54,7 +54,7 @@ class sheet
      * TODO Prio 2 fill it based on the parameters
      * @return string html code to display a spreadsheet
      */
-    function calc_sheet(?data_object $data = null, ?position_list $pos_lst = null, user_message $msg): string
+    function calc_sheet(?data_object $data, ?position_list $pos_lst, user_message $msg): string
     {
         // loop over the position list and get the related object
 
@@ -83,7 +83,7 @@ class sheet
         $result .= ' ';
         // temp code
         $wrd = new word();
-        $wrd->load_by_name('htp', $msg);
+        $wrd->load_by_name('HTP', $msg);
         $result .= $wrd->name_link();
         $result .= '</th>
     </tr>

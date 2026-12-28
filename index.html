@@ -1,35 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- page language: written by the test run --><html lang="en"><!-- page language end -->
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>zukunft.com - calc with words</title>
+    <!-- title: written by the test run from the translations --><title>zukunft.com - calc with words</title><!-- title end -->
+    <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
     <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+    <!-- font and colours: written by the test run from config.yaml --><style>
+:root { --font-page: sans-serif; }
+:root { --page-grey: #9ea09e; --page-link: #385eb7; --page-deep: #274b8f; --page-border: #b9c6d6; --page-white: #ffffff; --page-rule: #dee2e6; --page-panel: #f9fafb; --page-input: #ccc; --page-changed: #6b86c2; --page-tab: #f8f9fa; --page-highlight: #dbe4f5; --page-shadow: rgba(0, 0, 0, 0.1); --page-menu: #f0f0f0; --page-faint: #aaa; --page-label: #777; --page-file: #6e706e; --page-negative: #dc3545; --page-success: #198754; --page-warning: #ffc107; --page-hover: #7a9fbf; --page-black: black; --bg: #eef2f8; --surface: #ffffff; --surface-2: #f6f8fc; --ink: #1b2f5c; --ink-2: #4b5d83; --muted: #7b88a3; --line: #d2dbe9; --accent: #385eb7; --accent-deep: #274b8f; --accent-soft: #dbe4f5; --shared: #8a5a07; --shared-soft: #fbf0db; --danger: #c23b30; --danger-soft: #fbe4e1; --ok: #2f7d55; --ok-soft: #dff1e7; --pv-text: #274b8f; --pv-label: #385eb7; --pv-muted: #9ea09e; --pv-panel: #f9fafb; --pv-border: #b9c6d6; --pv-field: #ffffff; --pv-rule: #dee2e6; --pv-sec: #dbe4f5; --pv-assumed: #6b86c2; --pv-neg: #dc3545; color-scheme: light; }
+</style>
+<!-- font and colours end -->
 </head>
 <body>
 
 <main class="main-container">
-    <div class="logo-section">
-        <a href="/http/view.php">
-            <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="brand-logo">
-        </a>
+    <div class="logo-section logo-small">
+        <!-- logo: written by the test run --><a href="/http/view.php"><img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="brand-logo"></a><!-- logo end -->
     </div>
+
+    <!-- welcome text: written by the test run from config.yaml --><div class="welcome-section"><p>Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. <br><a href="/http/docs.php?doc=idea_and_intro">Click here for more details.</a><br> This early version 0.0.3 already contains some samples:</p></div><!-- welcome text end -->
+
+    <!-- pinned views: written by the test run from config.yaml --><div class="pinned-section"><p><a href="/http/view.php?m=1&amp;dla=table_chart" title="the global issues that are expected to cause the damage with the suggested solution to solve the problem">Global problems</a><br>the global issues that are expected to cause the damage with the suggested solution to solve the problem</p><p><a href="/http/view.php?m=16&amp;id=-3849" title="calculate the effects of a local photovoltaic installation on the climate gas emissions">PV and climate</a><br>calculate the effects of a local photovoltaic installation on the climate gas emissions</p><p><a href="/http/view.php?m=202&amp;id=-4109" title="calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter">new CH npp</a><br>calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter</p><p><a href="/http/view.php?m=16&amp;id=-4851" title="step by step process to calculate the splitting of an investment portfolio taking the round lots into account">Portfolio split</a><br>step by step process to calculate the splitting of an investment portfolio taking the round lots into account</p><p><a href="/http/view.php?m=16&amp;id=-5599" title="decide whether to buy, hold or sell a share using five valuation methods, with the ABB share as an example">Company sheet</a><br>decide whether to buy, hold or sell a share using five valuation methods, with the ABB share as an example</p></div><!-- pinned views end -->
+
+    <!-- search text: written by the test run from config.yaml --><div class="search-text-section"><p>Use the field below for some more keyword pages.</p></div><!-- search text end -->
 
     <div class="search-section">
         <form action="/http/view.php" method="get" class="search-form">
             <label for="search-input" class="search-label"></label>
 
-            <input type="text"
-                   id="search-input"
-                   name="q"
-                   list="search-suggestions"
-                   placeholder="e.g. decision, raking, global, problem, solution ..."
-                   class="standard-input">
-            <button type="submit" class="btn btn-search">Search</button>
+            <!-- search field: written by the test run from the translations --><input type="hidden" name="m" value="word_find"><input type="text" id="search-input" name="pattern" list="search-suggestions" placeholder="e.g. decision, ranking, global, problem, solution ..." class="standard-input"><button type="submit" class="btn btn-search">Search</button><!-- search field end -->
 
             <datalist id="search-suggestions">
                 <option value="decision">
-                <option value="raking">
+                <option value="ranking">
                 <option value="global">
                 <option value="problem">
                 <option value="solution">
@@ -40,31 +44,22 @@
         </form>
     </div>
 
-    <!-- pinned views: written by the test run from config.yaml --><div class="pinned-section"><a href="/http/view.php?m=1&amp;dla=table_chart" title="the global issues that are expected to cause the damage with the suggested solution to solve the problem">Global problems</a><a href="http://localhost/http/view.php?m=16&amp;id=-2780" title="calculate the effects of a local photovoltaic installation on the climate gas emissions">PV and climate</a><a href="/http/view.php?m=4&amp;id=1954" title="step by step process to calculate the installation of photovoltaic panels including the prices and payoff">PV payoff</a><a href="/http/view.php?m=4&amp;id=1954" title="step by step process to calculate the carbon border adjustment">CBAM Calculator</a><a href="/http/view.php?m=4&amp;id=1954" title="step by step process to calculate the splitting of an investment portfolio taking the round lots into account">Portfolio split</a><a href="/http/view.php?m=4&amp;id=1954" title="compare two or more key figure sheets related to a company">Company sheet</a></div><!-- pinned views end -->
+    <!-- search hint: written by the test run from config.yaml --><div class="search-hint-section"><p>Do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in.</p></div><!-- search hint end -->
+
+    <!-- pinned links: written by the test run from config.yaml --><!-- pinned links end -->
 
     <div class="cta-section">
-        <p>To be able to change data in this version 0.0.3, please</p>
+        <!-- login text: written by the test run from config.yaml --><p>To be able to change data in this version 0.0.3, please</p><!-- login text end -->
         <div class="auth-links">
-            <a href="/http/view.php?m=60" class="btn">signup</a>
-            <span>or</span>
-            <a href="/http/view.php?m=61" class="btn">login</a>
+            <!-- signup and login: written by the test run from the translations --><a href="/http/view.php?m=signup&amp;9ix=1" class="btn">signup</a> <span>or</span> <a href="/http/view.php?m=login&amp;9ix=1" class="btn">login</a><!-- signup and login end -->
         </div>
     </div>
 
 </main>
 
 <footer class="site-footer">
-    <nav>
-        <a href="/http/about.php" title="About">About</a> &middot;
-        <a href="/http/privacy_policy.html" title="Privacy Policy">Privacy Policy</a>
-    </nav>
-    <p>
-        All structured data is available under the
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">Creative Commons CC0</a>
-        Licence unless otherwise stated and the
-        <a href="https://github.com/zukunft/zukunft.com" title="program code">program code</a>
-        under the <a href="https://www.gnu.org/licenses/agpl.html" title="AGPL3">AGPL3</a> Licence.
-    </p>
+    <!-- languages: written by the test run from the database --><div class="language-links"><a href="/http/view.php?m=language_select&amp;9ix=1" title="Select language"><i class="fas fa-globe"></i></a> <span aria-current="page">English</span> &middot; <a href="/index_de.html">Deutsch</a> &middot; <a href="/index_it.html">Italiano</a> &middot; <a href="/index_fr.html">Français</a> &middot; <a href="/index_es.html">Español</a> &middot; <a href="/index_zh.html">漢語</a> &middot; <a href="/index_ar.html">العربية</a></div><!-- languages end -->
+    <!-- footer links: written by the test run from the translations --><nav ><a href="/http/about.php">About</a> &middot; <a href="/http/docs.php?doc=privacy_policy">Privacy Policy</a></nav><p>All structured data is available under the <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">Creative Commons CC0</a> Licence unless otherwise stated and the <a href="https://github.com/zukunft/zukunft.com">program code</a> under the <a href="https://www.gnu.org/licenses/agpl.html">AGPL3</a> Licence.</p><!-- footer links end -->
 </footer>
 
 </body>

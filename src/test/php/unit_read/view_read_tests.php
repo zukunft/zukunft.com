@@ -52,7 +52,9 @@ use Zukunft\ZukunftCom\main\php\shared\const\views as view_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types as comp_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\view_link_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_types as view_type_shared;
+use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class view_read_tests
@@ -98,6 +100,25 @@ class view_read_tests
         // TODO Prio 2 activate
         //$msk->load_by_term($t_frm->formula()->term());
         //$t->assert($test_name, $msk->name(), views::TN_FORM_NEW);
+
+        // a view of an import may be assigned to a term of another file only by its name, so before the save the
+        // term link gets the term of the database by the name
+        $test_name = 'a term link by name gets the term of the database';
+        $msk_trm = new view($t->usr1);
+        $msk_trm->add_term(new test_terms($t)->by_name(word_names::MATH), $msg);
+        $msk_trm->set_term_links_by_db_name($msg);
+        $lnk = $msk_trm->trm_msk_lst->lst()[0];
+        $t->assert($test_name, $lnk->term()->id_obj(), word_names::MATH_ID);
+        $msg->reset();
+        // negative: a term that no earlier file has added keeps its link without a database term
+        $test_name = '... but a term that is not in the database stays without id';
+        $msk_miss = new view($t->usr1);
+        $msk_miss->set_name(views::TEST_ADD_NAME);
+        $msk_miss->add_term(new test_terms($t)->by_name(word_names::TEST_NOT_IN_DB), $msg);
+        $msk_miss->set_term_links_by_db_name($msg);
+        $lnk_miss = $msk_miss->trm_msk_lst->lst()[0];
+        $t->assert($test_name, $lnk_miss->term()->id_obj(), 0);
+        $msg->reset();
 
         $t->subheader($ts . 'types');
 
@@ -174,6 +195,9 @@ class view_read_tests
         // the editors change other views, so editor_views.json gives them the editor type
         $test_name = 'the calculator editor is an editor view';
         $msk_typ_code = $lst->get_by_code_id(view_shared::CALCULATOR_EDITOR)?->type_code_id();
+        $t->assert($test_name, $msk_typ_code, view_type_shared::EDITOR);
+        $test_name = 'the simple calculator editor is an editor view';
+        $msk_typ_code = $lst->get_by_code_id(view_shared::SIMPLE_CALCULATOR_EDITOR)?->type_code_id();
         $t->assert($test_name, $msk_typ_code, view_type_shared::EDITOR);
         $test_name = 'the table editor is an editor view';
         $msk_typ_code = $lst->get_by_code_id(view_shared::TABLE_EDITOR)?->type_code_id();

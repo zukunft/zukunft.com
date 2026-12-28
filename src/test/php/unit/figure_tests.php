@@ -76,15 +76,19 @@ class figure_tests
 
         $t->subheader($ts . 'sql statement');
 
-        // if the user has changed the formula, that related figure is not standard anymore
-        /*
-        $frm = new formula($usr);
-        $frm->usr_cfg_id = 1;
-        $fig = new figure($usr);
-        $fig->obj = $frm;
-        $result = $fig->is_std();
-        $t->assert('figure->is_std if formula is changed by the user', $result, false);
-        */
+        $t->subheader($ts . 'standard');
+
+        // a number without a row of its user gives a standard result (result::save)
+        $test_name = 'a value without a row of the user is the standard number';
+        $std_fig = $t_fig->figure_value($msg);
+        $std_is_std = $std_fig->is_std();
+        $t->assert_true($test_name, $std_is_std);
+        // negative: a value of the user gives a result of the user
+        $test_name = '... but not a value of the user';
+        $usr_fig = $t_fig->figure_value($msg);
+        $usr_fig->obj()->usr_cfg_id = $t->usr1->id();
+        $usr_is_std = $usr_fig->is_std();
+        $t->assert_false($test_name, $usr_is_std);
 
 
         $t->subheader($ts . 'set and get');
@@ -186,7 +190,10 @@ class figure_tests
         $fig = $t_fig->figure_value($msg);
         $dsp = $tl->ui_obj($fig, new figure_ui());
         $html_link = $dsp->display_linked($msg_ui);
-        $t->assert_text_contains('figure html link', $html_link, url_var::MASK . '=' . views::RESULT_EDIT_ID);
+        $t->assert_text_contains('the figure of a value links to the value edit view', $html_link, url_var::MASK . '=' . views::VALUE_EDIT_ID);
+        // negative: a result figure opens the result edit view and not the value edit view
+        $res_link = $tl->ui_obj($t_fig->figure_result(), new figure_ui())->display_linked($msg_ui);
+        $t->assert_text_contains('... and the figure of a result to the result edit view', $res_link, url_var::MASK . '=' . views::RESULT_EDIT_ID);
 
     }
 

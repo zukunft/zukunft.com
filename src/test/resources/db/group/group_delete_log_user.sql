@@ -13,10 +13,16 @@ BEGIN
     DELETE
       FROM user_groups
      WHERE group_id = _group_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE group_delete_log_user_call
+        (bigint, smallint, smallint, text, text) AS
+SELECT group_delete_log_user
+        ($1,$2,$3,$4,$5);
 
 SELECT group_delete_log_user
        (3::bigint,

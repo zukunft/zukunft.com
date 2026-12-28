@@ -1,12 +1,31 @@
 /* base design */
+/* the font --font-page and the colours --page-* of every page are the css variables that the page */
+/* head sets from config.yaml frontend.layout (html_base::theme_style), so this file has no font */
+/* and no colour value */
 body {
-    font-family: sans-serif; /* Sets the font to a clean, no-serif style */
+    font-family: var(--font-page); /* Sets the font of every page */
     margin: 0; /* Removes the default browser margin from the edges */
     display: flex; /* Enables flexbox layout for the entire page body */
     flex-direction: column; /* Stacks the body content (main and footer) vertically */
     min-height: 100vh; /* Ensures the page is at least as tall as the full screen */
-    color: #9ea09e; /* Sets the default text color to the zukunft.com specific grey */
+    color: var(--page-grey); /* Sets the default text color to the zukunft.com specific grey */
+    background: var(--page-white); /* the light or in the dark mode the dark background of the page */
     text-align: center; /* Centers all inline text content globally */
+}
+
+/* the switch of the user menu to the other mode than the one the page is shown with: if the user */
+/* follows the browser, both entries are in the menu and only the one to the other mode is shown */
+/* (html_base::theme_switch) */
+@media (prefers-color-scheme: dark) {
+    .theme-to-dark {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .theme-to-light {
+        display: none;
+    }
 }
 
 /* opt-in left alignment for a column or component that should not inherit the body's */
@@ -32,8 +51,8 @@ body {
 
 /* header / navbar */
 .site-header {
-    background: #f9fafb; /* Light grey-blue background for the top header */
-    border-bottom: 1px solid #b9c6d6; /* Subtle darker grey-blue line under the header */
+    background: var(--page-panel); /* Light grey-blue background for the top header */
+    border-bottom: 1px solid var(--page-border); /* Subtle darker grey-blue line under the header */
     padding: 0.5rem 1rem; /* Comfortable inner spacing on all sides */
     display: flex; /* Lay out logo, search and nav in a row */
     flex-wrap: wrap; /* Allow wrapping on narrow screens */
@@ -43,8 +62,9 @@ body {
     position: relative; /* anchor for the centered form inside */
 }
 
+/* only the search form of the header, not e.g. the form of the mode switch inside the user menu */
 .site-header .form-inline,
-.site-header form {
+.site-header > form {
     position: absolute; /* take the form out of the normal flex flow */
     left: 50%; /* move its left edge to the screen middle */
     transform: translateX(-50%); /* shift back by half its own width to truly center it */
@@ -83,36 +103,42 @@ body {
     position: absolute; /* float over the page */
     top: 100%; /* directly below the icon */
     right: 0; /* align to right edge of icon */
-    background: white;
-    border: 1px solid #ccc;
+    background: var(--page-white);
+    border: 1px solid var(--page-input);
     border-radius: 4px;
     padding: 0.5rem 0;
     margin: 0;
     list-style: none; /* no bullets */
     min-width: 8rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px var(--page-shadow);
     z-index: 1040; /* above the navbar */
 }
 
+/* the submit of the mode switch in the user menu (html_base::theme_switch) is a row like a link */
 .view-menu ul a,
 .lang-menu ul a,
-.user-menu ul a {
+.user-menu ul a,
+.user-menu ul .text-button {
     display: block; /* make the whole row clickable */
+    width: 100%; /* a button fills the row like a link */
+    text-align: start; /* a button is left aligned like a link */
     padding: 0.4rem 1rem;
     white-space: nowrap; /* keep menu items on one line */
+    color: var(--page-link);
 }
 
 .view-menu ul a:hover,
 .lang-menu ul a:hover,
-.user-menu ul a:hover {
-    background: #f0f0f0;
+.user-menu ul a:hover,
+.user-menu ul .text-button:hover {
+    background: var(--page-menu);
 }
 
 /* the up / down icons behind a column header that sort the rows by the column: grey and
    never bold, and the icon of the order that the page shows in the text colour */
 .sort-icon {
     font-weight: normal;
-    color: #aaa;
+    color: var(--page-faint);
     margin-left: 0.15em;
 }
 
@@ -123,7 +149,7 @@ body {
 /* a sub header inside the edit menu e.g. "columns and values", "alternative views" and "customize" */
 .view-menu ul .menu-header {
     padding: 0.4rem 1rem 0.1rem;
-    color: #777;
+    color: var(--page-label);
     font-size: 0.85em;
     white-space: nowrap;
 }
@@ -166,6 +192,49 @@ body {
     margin-top: 0; /* remove any inherited top margin */
 }
 
+/* a markdown document of /docs/ (http/docs.php): a readable text column on the left */
+.doc-page {
+    width: 100%;
+    max-width: 50rem;
+    text-align: start;
+    line-height: 1.5;
+    overflow-wrap: anywhere; /* a long url wraps on a small screen */
+}
+
+.doc-page h1,
+.doc-page h2,
+.doc-page h3 {
+    margin-top: 1.5rem;
+}
+
+.doc-page pre {
+    background: var(--page-panel);
+    border: 1px solid var(--page-rule);
+    padding: 0.75rem;
+    overflow-x: auto;
+}
+
+.doc-page table {
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.doc-page th,
+.doc-page td {
+    border: 1px solid var(--page-rule);
+    padding: 0.25rem 0.5rem;
+}
+
+.doc-page blockquote {
+    border-left: 3px solid var(--page-border);
+    padding-left: 1rem;
+    color: var(--page-label);
+}
+
+.doc-page img {
+    max-width: 100%;
+}
+
 .main-container > form {
     width: 90%; /* match the table's full-width behaviour */
 }
@@ -189,6 +258,20 @@ body {
     margin-bottom: 3rem; /* Adds a large gap (approx. 48px) below the logo section */
 }
 
+/* the smaller logo of the start page, so that the welcome text below it is seen at once */
+.logo-section.logo-small {
+    width: 25%;
+    max-width: 500px;
+    margin-bottom: 1rem; /* Adds a gap (approx. 16px) between the logo and the welcome text */
+}
+
+/* the welcome text below the logo of the start page */
+.welcome-section {
+    width: 60%; /* As wide as the search section below */
+    text-align: center;
+    margin: 0 0 1rem 0;
+}
+
 /* search section */
 .search-section {
     width: 60%; /* Sets the container for the logo to 60% of the screen width */
@@ -206,14 +289,37 @@ body {
     width: 100%;
 }
 
-/* the links to the pinned views below the search field of the start page */
+/* the links to the pinned views below the welcome text of the start page, one line per link with its tooltip */
 .pinned-section {
+    width: 60%; /* As wide as the search section below */
+    margin: 0 0 1rem 0;
+}
+
+.pinned-section p {
+    margin: 0 0 0.5rem 0;
+}
+
+/* the links to the pinned views in one row below the search field of a start page without texts */
+.pinned-links {
     width: 60%; /* As wide as the search section above */
     display: flex;
     flex-wrap: wrap; /* Moves a link to the next line if the screen is too narrow */
     justify-content: center;
     gap: 10px 20px;
     margin: 1rem 0;
+}
+
+/* the text above the search field of the start page */
+.search-text-section {
+    width: 60%; /* As wide as the search section below */
+    margin: 0;
+}
+
+/* the rest of the search text below the search field of the start page, smaller because it only explains the limits */
+.search-hint-section {
+    width: 60%; /* As wide as the search section above */
+    font-size: 0.85rem;
+    margin: 0;
 }
 
 /* signup and login section */
@@ -262,6 +368,72 @@ body {
     height: 4em;
 }
 
+/* one column on the screen of a phone, below the width where bootstrap shows the col-md-* columns beside each other */
+@media (max-width: 767.98px) {
+    /* the search on a line of its own below the logo and the icons */
+    .site-header > form {
+        position: static;
+        transform: none;
+        order: 1;
+        flex-basis: 100%;
+        margin: 0.5rem 0 0 !important; /* wins over the bootstrap margin classes of the form */
+    }
+
+    .site-header > .col-md-2 {
+        width: auto;
+    }
+
+    /* an open menu stays inside the screen */
+    .view-menu,
+    .lang-menu,
+    .user-menu {
+        position: static;
+    }
+
+    .view-menu ul,
+    .lang-menu ul,
+    .user-menu ul {
+        top: 4rem;
+        right: 1rem;
+        max-width: calc(100vw - 2rem);
+        max-height: 80vh;
+        overflow: auto;
+    }
+
+    .view-menu ul a,
+    .lang-menu ul a,
+    .user-menu ul a {
+        white-space: normal;
+    }
+
+    /* the buttons of a form as wide as their text */
+    .main-container form .btn.col-1 {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    /* the phrases of a value wrap beside its number */
+    .value-items .value-name {
+        white-space: normal;
+        text-align: start;
+    }
+
+    .value-items .value-num {
+        white-space: nowrap;
+    }
+
+    /* a long word of a table wraps, and a table that is still wider scrolls without moving the page */
+    .main-container > * {
+        max-width: 100%;
+    }
+
+    .main-container table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
 /* logo on about page */
 .logo-big {
     height: 30%;
@@ -275,7 +447,7 @@ body {
 /* search input field */
 .standard-input {
     padding: 10px; /* Adds space inside the text box for better readability */
-    border: 1px solid #ccc; /* Adds a light grey border around the input */
+    border: 1px solid var(--page-input); /* Adds a light grey border around the input */
     border-radius: 4px; /* Rounds the corners of the input field slightly */
     width: 70%; /* Sets a width to half of the flew container for the search and login inputs */
 }
@@ -283,7 +455,7 @@ body {
 /* submit button: same height as standard-input, horizontal padding creates a proportional width */
 .submit-input {
     padding: 10px 40px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--page-input);
     border-radius: 4px;
 }
 
@@ -370,10 +542,19 @@ body {
 }
 
 /* buttons */
+/* the colour set "main button": every button of the pages and the main buttons of the editors */
+/* e.g. load and save of the calculator editor (calculator_editor.css); an inactive button keeps */
+/* the colours with a lower intensity (see src/test/resources/web/html/object_pages/buttons.html) */
+:root {
+    --btn-main: var(--page-grey); /* zukunft.com specific grey */
+    --btn-main-hover: var(--page-hover); /* subtle grey blue when the mouse is over the button */
+    --btn-main-ink: var(--page-white); /* the text on the grey and on the grey blue */
+}
+
 .btn {
-    background: #9ea09e; /* Sets the button background to zukunft.com specific grey */
-    color: white !important; /* Forces the text color to white, overriding link defaults */
-    padding: 10px 20px; /* Adds space inside the button (top/bottom and left/right) */
+    background: var(--btn-main); /* Sets the button background to zukunft.com specific grey */
+    color: var(--btn-main-ink) !important; /* Forces the text color to white, overriding link defaults */
+    padding: 7px 20px; /* Adds space inside the button, top/bottom so that it is as high as an input field */
     border-radius: 4px; /* Matches the rounded corners of the input fields */
     text-decoration: none; /* Removes the underline typically found on links */
     border: none; /* Removes the default browser button border */
@@ -395,12 +576,12 @@ body {
 }
 
 .btn:hover {
-    background: #7a9fbf; /* Changes background to a subtle blue when the mouse is over it */
+    background: var(--btn-main-hover); /* Changes background to a subtle blue when the mouse is over it */
 }
 
 /* links & footer */
 a {
-    color: #385eb7; /* Sets all links to a specific blue color */
+    color: var(--page-link); /* Sets all links to a specific blue color */
     text-decoration: none; /* Removes underlines from all links */
     transition: 0.3s; /* Smoothly fades link color changes */
 }
@@ -410,22 +591,22 @@ a:hover {
 }
 
 .grey {
-    color: #9ea09e; /* the zukunft.com grey used for the old value of a change */
+    color: var(--page-grey); /* the zukunft.com grey used for the old value of a change */
 }
 
 /* the invisible change log table (class "table table-borderless grey") shows its cells in the
    standard zukunft.com grey; the extra .grey class raises the specificity above the bootstrap
    ".table > :not(caption) > * > *" cell color rule, which a plain .grey on the table would lose to */
 .table.grey > :not(caption) > * > * {
-    color: #9ea09e;
+    color: var(--page-grey);
 }
 
 .changed {
-    color: #6b86c2; /* a light blue between the grey old value and the #385eb7 link blue to mark a changed value */
+    color: var(--page-changed); /* a light blue between the grey old value and the var(--page-link) link blue to mark a changed value */
 }
 
 .user-logged {
-    color: #274b8f; /* a dark blue variant of the #385eb7 link blue to show that a non-ip user is logged in */
+    color: var(--page-deep); /* a dark blue variant of the var(--page-link) link blue to show that a non-ip user is logged in */
 }
 
 /* TODO Prio 3 review and combine with the other width
@@ -471,6 +652,25 @@ a:hover {
     font-size: 0.8rem; /* Makes the footer text slightly smaller than main text */
 }
 
+/* the line of the links to the major languages above About and Privacy Policy in the footer of the start page */
+.language-links {
+    margin-bottom: 0.5rem;
+}
+
+/* a list of links in up to seven columns e.g. the list of all languages (language_list::start_page_links); */
+/* without the dots, because each entry is a link */
+.list-columns {
+    width: 76rem; /* room for seven columns and their gaps */
+    max-width: 100%; /* a narrower screen shows fewer columns */
+    columns: 10rem 7; /* each column at least 10rem wide, so a long name e.g. "Crnogorski / црногорски" wraps */
+    list-style: none;
+    margin-inline: auto; /* centred also in the flex row of bootstrap e.g. <div class="row col-md-12"> */
+    padding-inline: 0; /* without the indent of a list and the padding of a bootstrap row child */
+}
+.list-columns > li {
+    break-inside: avoid; /* a long name that wraps stays in one column */
+}
+
 /* formula fraction: render a latex \frac as the numerator over the denominator */
 .frac {
     display: inline-block;
@@ -479,7 +679,7 @@ a:hover {
 }
 .frac > .num {
     display: block;
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid var(--page-black);
     padding: 0 0.3em;
 }
 .frac > .den {
@@ -505,11 +705,11 @@ a:hover {
     order: 0;
     padding: 0.5rem 1rem;
     margin-right: 2px;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--page-rule);
     border-bottom: none;
     border-radius: 0.25rem 0.25rem 0 0;
-    background: #f8f9fa;
-    color: #385eb7;
+    background: var(--page-tab);
+    color: var(--page-link);
     cursor: pointer;
 }
 .css-tab-pane {
@@ -517,12 +717,12 @@ a:hover {
     width: 100%;
     display: none;
     padding: 1rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--page-rule);
     border-top: none;
 }
 /* the tab selected by the url fragment: show its content and highlight its label */
 .css-tab:target > .css-tab-label {
-    background: #fff;
+    background: var(--page-white);
     font-weight: bold;
 }
 .css-tab:target > .css-tab-pane {
@@ -530,7 +730,7 @@ a:hover {
 }
 /* default to the first tab when the url carries no fragment */
 .css-tabs:not(:has(> .css-tab:target)) > .css-tab:first-child > .css-tab-label {
-    background: #fff;
+    background: var(--page-white);
     font-weight: bold;
 }
 .css-tabs:not(:has(> .css-tab:target)) > .css-tab:first-child > .css-tab-pane {
@@ -610,12 +810,12 @@ a:hover {
 /* the read only tree of the system configuration (web/helper/config_tree): a toolbar with the
    search and the scope chips above the top level keys as cards in up to three columns; a node
    opens and closes without javascript, so the marker shows + if closed and - if open; the
-   colors are the zukunft.com grey (#9ea09e) and blues (#385eb7 links, #274b8f dark, #b9c6d6 lines) */
+   colors are the zukunft.com grey (var(--page-grey)) and blues (var(--page-link) links, var(--page-deep) dark, var(--page-border) lines) */
 .config-toolbar {
     display: grid;
     gap: 0.75rem;
-    background: #f9fafb;
-    border: 1px solid #b9c6d6;
+    background: var(--page-panel);
+    border: 1px solid var(--page-border);
     border-radius: 8px;
     padding: 0.875rem;
     margin-bottom: 1.25rem;
@@ -638,14 +838,14 @@ a:hover {
     min-width: 0;
     font: inherit;
     padding: 0.4rem 0.6rem;
-    border: 1px solid #b9c6d6;
+    border: 1px solid var(--page-border);
     border-radius: 6px;
-    background: #fff;
-    color: #274b8f;
+    background: var(--page-white);
+    color: var(--page-deep);
 }
 .config-search input:focus-visible,
 .config-node > summary:focus-visible {
-    outline: 2px solid #385eb7;
+    outline: 2px solid var(--page-link);
     outline-offset: 2px;
 }
 .config-scope {
@@ -658,18 +858,18 @@ a:hover {
 }
 .config-scope li {
     padding: 0.15rem 0.75rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--page-rule);
     border-radius: 999px;
-    background: #fff;
+    background: var(--page-white);
     font-size: 0.85rem;
 }
 .config-scope li a {
     text-decoration: none;
 }
 .config-scope li.config-scope-shown {
-    border-color: #385eb7;
-    background: #f8f9fa;
-    color: #274b8f;
+    border-color: var(--page-link);
+    background: var(--page-tab);
+    color: var(--page-deep);
     font-weight: 500;
 }
 .config-columns {
@@ -689,8 +889,8 @@ a:hover {
 }
 .config-column > .config-tree > li > .config-node,
 .config-column > .config-tree > li > dl {
-    background: #fff;
-    border: 1px solid #b9c6d6;
+    background: var(--page-white);
+    border: 1px solid var(--page-border);
     border-radius: 6px;
     padding: 0.5rem 0.875rem;
 }
@@ -702,7 +902,7 @@ a:hover {
 }
 .config-column > .config-tree > li > dl > dt {
     font-weight: 500;
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .config-column > .config-tree > li > dl > dt,
 .config-column > .config-tree > li > dl > dd {
@@ -714,7 +914,7 @@ a:hover {
 .config-node > .config-tree {
     padding-left: 1rem;
     margin-left: 0.3rem;
-    border-left: 1px solid #dee2e6;
+    border-left: 1px solid var(--page-rule);
 }
 /* a setting row starts behind the +/- marker of the keys of the same level,
    so a value is always indented compared to the next key with entries below it */
@@ -725,7 +925,7 @@ a:hover {
     list-style: none;
     cursor: pointer;
     font-weight: 500;
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .config-node > summary::-webkit-details-marker {
     display: none;
@@ -735,7 +935,7 @@ a:hover {
     content: "+";
     display: inline-block;
     width: 1.1em;
-    color: #9ea09e;
+    color: var(--page-grey);
 }
 .config-node[open] > summary::before {
     content: "\2212";
@@ -744,7 +944,7 @@ a:hover {
 .admin-more > summary {
     list-style: none;
     cursor: pointer;
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .admin-more > summary::-webkit-details-marker {
     display: none;
@@ -753,13 +953,13 @@ a:hover {
     content: "+";
     display: inline-block;
     width: 1.1em;
-    color: #9ea09e;
+    color: var(--page-grey);
 }
 .admin-more[open] > summary::before {
     content: "\2212";
 }
 .admin-more > summary:focus-visible {
-    outline: 2px solid #385eb7;
+    outline: 2px solid var(--page-link);
     outline-offset: 2px;
 }
 /* an admin dashboard column limits its tables to the column width, so a long text wraps instead of widening it;
@@ -786,7 +986,7 @@ a:hover {
 .config-hit dt,
 .config-hit dd {
     padding: 0.25rem 0;
-    border-bottom: 1px dashed #dee2e6;
+    border-bottom: 1px dashed var(--page-rule);
     margin: 0;
 }
 /* no underline, so that the names of the settings read like the names of the keys; the cursor hints the tooltip */
@@ -799,17 +999,17 @@ a:hover {
     font-variant-numeric: tabular-nums;
     text-align: right;
     padding-left: 1rem;
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .config-unit {
-    color: #9ea09e;
+    color: var(--page-grey);
     font-size: 0.8rem;
     margin-left: 0.25rem;
 }
 /* the config.yaml value behind a database value that differs from it; a darker shade of the
    zukunft.com grey, because unlike the unit this small text is the only hint that the value differs */
 .config-file-value {
-    color: #6e706e;
+    color: var(--page-file);
     font-size: 0.8rem;
     margin-left: 0.5rem;
 }
@@ -840,8 +1040,8 @@ a:hover {
     margin-bottom: 0.625rem;
 }
 .config-hit {
-    background: #fff;
-    border: 1px solid #b9c6d6;
+    background: var(--page-white);
+    border: 1px solid var(--page-border);
     border-radius: 6px;
     padding: 0.5rem 0.875rem;
     margin-bottom: 0.625rem;
@@ -857,10 +1057,10 @@ a:hover {
 .config-path {
     font-family: ui-monospace, monospace;
     font-size: 0.78rem;
-    color: #9ea09e;
+    color: var(--page-grey);
 }
 .config-hit mark {
-    background: #dbe4f5;
+    background: var(--page-highlight);
     color: inherit;
     border-radius: 2px;
     padding: 0 1px;
@@ -871,12 +1071,13 @@ a:hover {
 /* the two panels stack on phones; the colours are the zukunft.com blues and grey of this file */
 .use-case {
     width: 100%;
-    max-width: 1180px;
+    /* the input panel, the gap and the result panel, whose width a calculator page can set */
+    max-width: calc(340px + 24px + var(--calc-result-width, 816px));
     margin: 0 auto;
     display: grid;
     gap: 24px;
     text-align: left;
-    color: #274b8f;
+    color: var(--page-deep);
     line-height: 1.5;
 }
 .use-case .grid {
@@ -891,11 +1092,13 @@ a:hover {
     }
 }
 .use-case .panel {
-    background: #f9fafb;
-    border: 1px solid #b9c6d6;
+    background: var(--page-panel);
+    border: 1px solid var(--page-border);
     border-radius: 8px;
     padding: 18px;
     display: grid;
+    /* a wide table scrolls inside of the panel and never widens it across its border */
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     min-width: 0;
 }
@@ -905,19 +1108,23 @@ a:hover {
 }
 .use-case header h4 {
     margin: 0;
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .use-case header p {
     margin: 6px 0 0;
-    color: #9ea09e;
+    color: var(--page-grey);
     max-width: 70ch;
+}
+/* the introduction behind "... more" below the title fills the whole width of the page */
+.use-case header details p {
+    max-width: none;
 }
 /* the section headings of a panel e.g. inputs, main results and sources */
 .use-case h2 {
     font-size: .78rem;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: #9ea09e;
+    color: var(--page-grey);
     margin: 0;
     font-weight: 600;
 }
@@ -934,11 +1141,13 @@ a:hover {
     font-weight: 500;
 }
 .use-case .inputs .field label {
-    color: #385eb7;
+    color: var(--page-link);
 }
-.use-case .field .hint {
+.use-case .field .hint,
+.use-case .check .hint,
+.use-case p.hint {
     font-size: .76rem;
-    color: #9ea09e;
+    color: var(--page-grey);
 }
 /* the input and its unit in one line; only inside a field, because the layout of the page */
 /* uses the bootstrap row, whose rule would make every child of the field full width */
@@ -958,13 +1167,106 @@ a:hover {
 .use-case .field .row > input {
     flex: 1 1 auto;
 }
+/* the remove button of an instance keeps its button padding that the row rule above resets */
+.use-case .field .row > .btn {
+    padding: 2px 8px;
+    flex-shrink: 0;
+}
+/* the button to add an instance is as wide as its text */
+.use-case .inputs > .btn-sm {
+    justify-self: start;
+    padding: .25rem .5rem;
+    font-size: .875rem;
+}
+/* the save button is as wide as the other buttons of the input panel */
+.use-case .panel form .btn {
+    width: 100%;
+    margin-left: 0;
+}
+/* two buttons per line below the inputs, the form of the save button takes one place like a button */
+.use-case .input-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.use-case .input-actions .btn {
+    width: 100%;
+    margin-left: 0;
+}
+/* the copy buttons of a table e.g. "Copy as zukunft.com JSON" and "Copy as CSV" in one line on the right with a small
+   gap; the open box of the csv takes the whole line for its text, with its button on the right */
+.use-case .copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+}
+.use-case .copy-actions .btn {
+    margin-left: 0;
+}
+.use-case .copy-actions details[open] {
+    flex-basis: 100%;
+}
+.use-case .copy-actions details[open] summary {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+}
+/* the values of a field that differ only by their unit e.g. the exchange rates: a label and an input per line */
+.use-case .fx {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: center;
+    font-size: .85rem;
+    margin-bottom: 16px;
+}
+/* the last step of the report below the buttons, so that the page stays while the report is created */
+.use-case .report-frame {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 2rem;
+    border: 0;
+}
+/* the selector keeps its arrow, which the bootstrap form-control removes */
+.use-case select {
+    appearance: auto;
+}
+/* a checkbox with its label and below it the hint */
+.use-case .check {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: .88rem;
+}
+.use-case .check span {
+    display: grid;
+}
+.use-case input[type=checkbox] {
+    width: auto;
+    accent-color: var(--page-link);
+}
+.use-case .ro {
+    padding: 7px 9px;
+    border: 1px dashed var(--page-border);
+    border-radius: 6px;
+    width: 100%;
+    color: var(--page-grey);
+}
+.use-case .warn {
+    font-size: .8rem;
+    color: var(--page-negative);
+}
 .use-case input,
 .use-case select {
     font: inherit;
     font-size: .95rem;
-    background: #ffffff;
-    color: #274b8f;
-    border: 1px solid #b9c6d6;
+    background: var(--page-white);
+    color: var(--page-deep);
+    border: 1px solid var(--page-border);
     border-radius: 6px;
     padding: 7px 9px;
     width: 100%;
@@ -973,32 +1275,34 @@ a:hover {
 .use-case input:focus-visible,
 .use-case select:focus-visible,
 .use-case summary:focus-visible {
-    outline: 2px solid #385eb7;
+    outline: 2px solid var(--page-link);
     outline-offset: 1px;
 }
 .use-case .unit {
     font-size: .8rem;
-    color: #9ea09e;
+    color: var(--page-grey);
     white-space: nowrap;
     min-width: 3.5em;
 }
-/* the tag behind a label: m for a measured value with a source, a for an assumed value */
+/* the tag below a label, as wide as its text: m for a measured value with a source, a for an assumed value */
 .use-case .tag {
+    display: block;
+    width: fit-content;
+    margin-top: 2px;
     font-size: .68rem;
     padding: 1px 6px;
     border-radius: 4px;
-    border: 1px solid #b9c6d6;
-    color: #9ea09e;
-    margin-left: 6px;
+    border: 1px solid var(--page-border);
+    color: var(--page-grey);
     font-weight: 400;
 }
 .use-case .tag.m {
-    color: #385eb7;
-    border-color: #385eb7;
+    color: var(--page-link);
+    border-color: var(--page-link);
 }
 .use-case .tag.a {
-    color: #6b86c2;
-    border-color: #6b86c2;
+    color: var(--page-changed);
+    border-color: var(--page-changed);
 }
 /* the collapsed blocks e.g. the assumptions and the monthly details */
 .use-case details summary {
@@ -1006,7 +1310,7 @@ a:hover {
     font-size: .78rem;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: #9ea09e;
+    color: var(--page-grey);
     font-weight: 600;
 }
 .use-case details[open] summary {
@@ -1030,7 +1334,7 @@ a:hover {
 .use-case th,
 .use-case td {
     padding: 8px 10px;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--page-rule);
     text-align: left;
     vertical-align: baseline;
 }
@@ -1038,7 +1342,7 @@ a:hover {
     font-size: .74rem;
     letter-spacing: .06em;
     text-transform: uppercase;
-    color: #9ea09e;
+    color: var(--page-grey);
     font-weight: 600;
 }
 .use-case td.n,
@@ -1047,14 +1351,19 @@ a:hover {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
+/* the number columns of the result table have the same width e.g. each beneficiary and the total, and the labels take
+   the rest; with many columns the browser shrinks them alike, but never below their numbers */
+.use-case table.result th.n {
+    width: 18%;
+}
 /* the section row of a row group and the key row of a highlighted item */
 .use-case tr.sec td {
-    background: #dbe4f5;
+    background: var(--page-highlight);
     font-weight: 600;
     font-size: .8rem;
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .use-case tr.key td {
     font-weight: 600;
@@ -1062,19 +1371,267 @@ a:hover {
 .use-case td .sub {
     display: block;
     font-size: .76rem;
-    color: #9ea09e;
+    color: var(--page-grey);
     font-weight: 400;
+}
+/* the header, the detail cells and the diagram line of a column with the keyword calculator colour: a single column, then the instances cycling */
+.use-case .col-first {
+    color: #274b8f;
+}
+.use-case .col-1 {
+    color: #385eb7;
+}
+.use-case .col-2 {
+    color: #6b86c2;
+}
+.use-case .col-3 {
+    color: #5476c8;
+}
+.use-case .col-4 {
+    color: #8ea3d3;
+}
+/* the status of a row of the check table */
+.use-case .pill {
+    display: inline-block;
+    font-size: .72rem;
+    padding: 1px 7px;
+    border-radius: 10px;
+    border: 1px solid currentColor;
+}
+.use-case .fail {
+    color: var(--page-negative);
+}
+/* the line diagram: the lines and points take the colour of their group */
+.use-case .chart svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.use-case .chart line {
+    stroke: var(--page-border);
+    stroke-dasharray: 3 3;
+}
+.use-case .chart line:nth-of-type(2) {
+    stroke-dasharray: none;
+}
+.use-case .chart polyline {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.use-case .chart circle {
+    fill: currentColor;
+}
+.use-case .chart text {
+    font-size: 11px;
+    fill: var(--page-grey);
+}
+/* the three numbers of the scale are the first texts of the svg (html_base::line_diagram, lineDiagram of calculator_json.js) */
+.use-case .chart text:nth-of-type(-n+3) {
+    font-family: ui-monospace, monospace;
+}
+.use-case .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: .8rem;
+    color: var(--page-grey);
+    margin-top: 6px;
+}
+/* the arguments of both sides below the title of a calculator page */
+.use-case .arguments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+}
+@media (max-width: 760px) {
+    .use-case .arguments {
+        grid-template-columns: 1fr;
+    }
+}
+/* a coloured dot in front of the heading tells the side without changing the heading style */
+.use-case .pro h2::before,
+.use-case .contra h2::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.use-case .pro h2::before {
+    background: var(--page-success);
+}
+.use-case .contra h2::before {
+    background: var(--page-negative);
+}
+.use-case .argument-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: .9rem;
+}
+.use-case .argument-list li {
+    padding: 8px 0;
+    border-top: 1px solid var(--page-border);
+}
+.use-case .argument-list li:first-child {
+    border-top: 0;
+}
+/* the arguments behind "... more" continue the list, so their first one keeps the line */
+.use-case details .argument-list li:first-child {
+    border-top: 1px solid var(--page-border);
+}
+.use-case .argument-list b {
+    display: block;
+}
+.use-case .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+.use-case .ref {
+    font-size: .76rem;
+    color: var(--page-grey);
+}
+/* the range of a slider field is no text field, so it has no border and no padding */
+.use-case .field .row > input[type=range] {
+    border: 0;
+    padding: 0;
+    background: none;
+    flex: 1 1 100%;
+}
+/* the slider in its own line and the number with its unit in the line below */
+.use-case .field .row:has(> input[type=range]) {
+    flex-wrap: wrap;
+}
+.use-case .field .row > input[type=range] + input[type=number] {
+    flex: 0 0 6.5rem;
+    font-variant-numeric: tabular-nums;
+}
+.use-case .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+/* the verdict of a decision with the meter from the first to the second state */
+.use-case .verdict {
+    border: 2px solid var(--page-border);
+    border-radius: 8px;
+    padding: 18px;
+    display: grid;
+    gap: 6px;
+}
+.use-case .verdict.yes {
+    border-color: var(--page-success);
+}
+.use-case .verdict.no {
+    border-color: var(--page-negative);
+}
+.use-case .verdict.open {
+    border-color: var(--page-warning);
+}
+.use-case .verdict p {
+    margin: 0;
+}
+.use-case .verdict .headline {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.use-case .verdict .sub {
+    font-size: .76rem;
+    color: var(--page-grey);
+}
+.use-case .verdict .meter {
+    position: relative;
+    height: 10px;
+    background: linear-gradient(90deg, var(--page-success) 0 45%, var(--page-border) 45% 55%, var(--page-negative) 55% 100%);
+    border-radius: 5px;
+    margin-top: 8px;
+}
+.use-case .verdict .needle {
+    position: absolute;
+    top: -5px;
+    width: 4px;
+    height: 20px;
+    background: var(--page-link);
+    border-radius: 2px;
+}
+.use-case .verdict .scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: .76rem;
+    color: var(--page-grey);
+}
+/* simple calculator (view style use-case simple): narrow, the results below the inputs, three sliders side by side */
+/* and the verdict in one line; the button of the active preset is blue */
+.use-case.simple {
+    max-width: 760px;
+}
+.use-case.simple .grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+.use-case.simple .sliders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 24px;
+}
+@media (max-width: 700px) {
+    .use-case.simple .sliders {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.use-case.simple .sliders label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+}
+.use-case.simple .verdict {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+}
+/* the sliders of the server page and their button have the same space as the other parts of the panel */
+.use-case.simple .panel form {
+    display: contents;
+}
+.use-case.simple .panel form .btn {
+    width: auto;
+    justify-self: start;
+}
+/* the same space above the arguments as between the panels, also if they are part of the header */
+.use-case.simple header .arguments {
+    margin-top: 36px;
+}
+/* the link to the full page is part of the result panel of the server page, but shown below its box */
+.use-case.simple section.panel:has(> .text-center) {
+    position: relative;
+    margin-bottom: 48px;
+}
+.use-case.simple section.panel > .text-center {
+    position: absolute;
+    top: calc(100% + 24px);
+    left: 0;
+    right: 0;
+    margin: 0;
+}
+.use-case.simple .presets .btn.active {
+    background: var(--page-link);
+    border-color: var(--page-link);
+    color: var(--btn-main-ink) !important; /* also in the page preview of the editor, whose buttons have a dark text */
 }
 /* the sign of a number of a signed row group; red is the bootstrap danger colour */
 .use-case .pos {
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .use-case .neg {
-    color: #dc3545;
+    color: var(--page-negative);
 }
 .use-case .notes {
     font-size: .82rem;
-    color: #9ea09e;
+    color: var(--page-grey);
     display: grid;
     gap: 6px;
     max-width: 80ch;
@@ -1083,7 +1640,7 @@ a:hover {
     margin: 0;
 }
 .use-case .notes strong {
-    color: #274b8f;
+    color: var(--page-deep);
 }
 .use-case .src h2 {
     margin-bottom: 8px;

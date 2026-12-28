@@ -14,7 +14,8 @@ BEGIN
     UPDATE user_formula_links
        SET order_nbr = _order_nbr
      WHERE formula_link_id = _formula_link_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

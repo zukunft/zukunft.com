@@ -58,19 +58,20 @@ include_once paths::MODEL_SYSTEM . 'system_time_type_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_log.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'language_codes.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
+include_once paths::SHARED_HELPER . 'api_status.php';
 include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 
-use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
@@ -84,12 +85,14 @@ use Zukunft\ZukunftCom\main\php\cfg\system\system_time_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_log;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
+use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
@@ -120,6 +123,7 @@ class application
         // init system
         $code_name = 'api/' . $code_name;
         $sys = new system_object($code_name);
+        $sys->api_answer = true;
         // show the main processing steps from '&debug=9' upward (url_var::DEBUG_LEVEL_MAIN_STEP)
         // to see the request lifecycle without the message flood of the levels above
         log_debug('start script ' . $code_name, url_var::DEBUG_LEVEL_MAIN_STEP);
@@ -154,12 +158,15 @@ class application
         // or with one select per type list if the cache is missing or outdated
         $sys->times->switch(system_time_type::LOAD_TYPES);
         $sys->typ_lst->load_cached($db_con, $msg);
+        // the language of the request for every api script, resolved with the type cache loaded just before
+        $msg->set_language_by_code_id($_GET[rest_ctrl::LANGUAGE] ?? null);
 
         $this->load_system_config($msg);
 
         // honor the pod switch for the types cache, which is only known once the config is loaded
         global $cfg;
         $sys->typ_lst->reload_if_cache_denied($db_con, $msg, $cfg->cache_allowed(db_cache_types::TYPES));
+        $this->start_status($_SERVER);
 
         // the rest of the request is the work of the api controller
         $sys->times->switch(system_time_type::API_CTRL);
@@ -185,6 +192,7 @@ class application
 
         $code_name = 'api/' . $code_name;
         $sys = new system_object($code_name);
+        $sys->api_answer = true;
         // the includes of the api script are done before the timing starts
         $sys->times->add_script_loading(server_guard::request_start_time(), $sys->start_time);
         // show the main processing steps from '&debug=9' upward (url_var::DEBUG_LEVEL_MAIN_STEP)
@@ -224,16 +232,37 @@ class application
         // or with one select per type list if the cache is missing or outdated
         $sys->times->switch(system_time_type::LOAD_TYPES);
         $sys->load_type_lists_cached($db_con, $msg);
+        // the language of the request for every api script, resolved with the type cache loaded just before
+        $msg->set_language_by_code_id($_GET[rest_ctrl::LANGUAGE] ?? null);
 
         $this->load_system_config($msg);
 
         // honor the pod switch for the types cache, which is only known once the config is loaded
         global $cfg;
         $sys->typ_lst->reload_if_cache_denied($db_con, $msg, $cfg->cache_allowed(db_cache_types::TYPES));
+        $this->start_status($_SERVER);
 
         // the rest of the request is the work of the api controller
         $sys->times->switch(system_time_type::API_CTRL);
         return $db_con;
+    }
+
+    /**
+     * let a slow api call send a status line with the step that runs after each response time target of
+     * config.yaml, if the client has asked for it (see api_status); each switch of the time category is a step
+     *
+     * @param array $server the server vars of the request, read once by the api bootstrap
+     * @return void
+     */
+    private function start_status(array $server): void
+    {
+        global $sys;
+        global $cfg;
+        if (api_status::requested($server)) {
+            $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+            $sts = new api_status($sys->start_time, (float)$cfg->get_by($names, def::FALLBACK_RESPONSE_TIME_TARGET));
+            $sys->times->on_switch = fn(string $step) => $sts->send($sys->times->status_step($step));
+        }
     }
 
     /**
@@ -334,10 +363,12 @@ class application
             log_info('environment ' . getenv(ENVIRONMENT));
         }
 
-        // TODO Prio 0 combine with frontend.php
+        // TODO Prio 2 combine with frontend.php once the frontend and the backend are split into two apps,
+        //      because until then docs/llm/coding.md keeps their start() apart and changes both
         $sys->pod_name = POD_NAME;
 
         $sys->errors = 0;
+        $sys->error_texts = [];
 
         log_debug($code_name . ': session_start');
 
@@ -374,7 +405,8 @@ class application
         $db_con->open();
         if (!$db_con->is_open()) {
             log_debug($code_name . ': start db setup');
-            if ($db_con->setup()) {
+            // an api request never creates the database, because its open may fail only for a moment
+            if ($db_con->setup_on_failed_open(PHP_SAPI) and $db_con->setup()) {
                 $db_con->open();
                 if (!$db_con->is_open()) {
                     log_fatal('Cannot connect to database', 'prg_restart');
@@ -388,7 +420,7 @@ class application
             $db_chk = new db_check();
             $msg = new user_message(user::system()); // the db check is a system call, see above
             if (!$db_chk->db_check($db_con, $msg)) {
-                echo '\n';
+                echo "\n";
                 echo $msg->all_message_text();
                 $db_con->close();
                 $db_con = null;
@@ -490,7 +522,7 @@ class application
         global $sys;
         global $cfg;
 
-        $usr_id = $msg->usr?->data_user_id(server_guard::requested_user_id(), server_guard::from_own_pod()) ?? 0;
+        $usr_id = $msg->usr?->data_user_id(server_guard::requested_user_id(), server_guard::from_own_frontend()) ?? 0;
         if ($db_con->is_open() and $usr_id > 0 and user_log::allowed($msg, $usr_id, $cfg)) {
             $is_update = server_guard::request_method() != rest_ctrl::GET;
             $usr_log = new user_log();

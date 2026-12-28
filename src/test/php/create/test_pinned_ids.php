@@ -8,7 +8,9 @@
     the tests pin the seed database id of many objects as *_ID consts, which shift as soon as
     an object is added to or removed from a seed import; this check takes the name or the code id
     of each pinned object and compares the pinned id with the id in the list.csv of the class
-    and in the database, so that a shift is reported with the new id
+    and in the database, so that a shift is reported with the new id;
+    the check of an installed pod (test/test_installation.php) compares the pinned ids only with
+    the database and the id and the name of each row with a code id with the list.csv
 
 
     This file is part of zukunft.com - calc with words
@@ -40,6 +42,7 @@ namespace Zukunft\ZukunftCom\test\php\create;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_COMPONENT . 'component.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_LOG . 'change_field.php';
@@ -59,6 +62,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -70,6 +74,7 @@ include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
@@ -81,6 +86,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\formulas;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
@@ -160,16 +166,10 @@ class test_pinned_ids
         [word_names::HTP, word_names::HTP_ID],
         [word_names::TRILLION, word_names::TRILLION_ID],
         [word_names::USD, word_names::USD_ID],
-        [word_names::CHART_TYPE, word_names::CHART_TYPE_ID],
         [word_names::DEFAULT, word_names::DEFAULT_ID],
-        [word_names::MAYOR, word_names::MAYOR_ID],
+        [word_names::MAJOR, word_names::MAJOR_ID],
         [word_names::MINOR, word_names::MINOR_ID],
-        [word_names::LEVERAGE_PLOT, word_names::LEVERAGE_PLOT_ID],
         [word_names::ALTERNATIVE, word_names::ALTERNATIVE_ID],
-        [word_names::RANGE_BARS, word_names::RANGE_BARS_ID],
-        [word_names::SCATTER_PLOT, word_names::SCATTER_PLOT_ID],
-        [word_names::SORT_ORDER, word_names::SORT_ORDER_ID],
-        [word_names::NUMERIC_DESCENDING, word_names::NUMERIC_DESCENDING_ID],
         [word_names::REASON, word_names::REASON_ID],
         [word_names::SALES, word_names::SALES_ID],
         [word_names::CASH, word_names::CASH_ID],
@@ -183,7 +183,6 @@ class test_pinned_ids
         [word_names::BE, word_names::BE_ID],
         [word_names::GE, word_names::GE_ID],
         [word_names::INHABITANTS, word_names::INHABITANT_ID],
-        [word_names::FIFTEEN_YEAR, word_names::FIFTEEN_YEAR_ID],
         [word_names::YEAR_2013, word_names::YEAR_2013_ID],
         [word_names::YEAR_2014, word_names::YEAR_2014_ID],
         [word_names::YEAR_2015, word_names::YEAR_2015_ID],
@@ -224,6 +223,7 @@ class test_pinned_ids
         [word_names::PRIOR_NAME, word_names::PRIOR_ID],
         [word_names::EUR, word_names::EUR_ID],
         [word_names::GDP, word_names::GDP_ID],
+        [word_names::ANNUAL, word_names::ANNUAL_ID],
         [word_names::EURO, word_names::EURO_ID],
         [word_names::DOLLAR, word_names::DOLLAR_ID],
         [word_names::EURO_SIGN, word_names::EURO_SIGN_ID],
@@ -333,7 +333,7 @@ class test_pinned_ids
         [triple_names::GROSS_DOMESTIC_USAGE, triple_names::GROSS_DOMESTIC_USAGE_ID],
         [triple_names::FREE_SOFTWARE, triple_names::FREE_SOFTWARE_ID],
         [triple_names::SYSTEM_COLUMN, triple_names::SYSTEM_COLUMN_ID],
-        [triple_names::SYSTEM_COLUMN_MAYOR, triple_names::SYSTEM_COLUMN_MAYOR_ID],
+        [triple_names::SYSTEM_COLUMN_MAJOR, triple_names::SYSTEM_COLUMN_MAJOR_ID],
         [triple_names::POPULISM_SOLUTION, triple_names::POPULISM_SOLUTION_ID],
         [triple_names::SYSTEM_COLUMN_MAIN, triple_names::SYSTEM_COLUMN_MAIN_ID],
         [triple_names::USE_JAVASCRIPT, triple_names::USE_JAVASCRIPT_ID],
@@ -341,7 +341,7 @@ class test_pinned_ids
         [triple_names::SYSTEM_CHART_TYPE, triple_names::SYSTEM_CHART_TYPE_ID],
         [triple_names::SYSTEM_CHART_TYPE_DEFAULT, triple_names::SYSTEM_CHART_TYPE_DEFAULT_ID],
         [triple_names::SYSTEM_CHART_TYPE_ALTERNATIVE, triple_names::SYSTEM_CHART_TYPE_ALTERNATIVE_ID],
-        [triple_names::SYSTEM_CHART_TYPE_MAYOR, triple_names::SYSTEM_CHART_TYPE_MAYOR_ID],
+        [triple_names::SYSTEM_CHART_TYPE_MAJOR, triple_names::SYSTEM_CHART_TYPE_MAJOR_ID],
         [triple_names::GAIN_AND_LOSS, triple_names::GAIN_AND_LOSS_ID],
         [triple_names::LEVERAGE_OF_GAIN_AND_LOSS, triple_names::LEVERAGE_OF_GAIN_AND_LOSS_ID],
         [triple_names::CHART_LEVERAGE_OF_GAIN_AND_LOSS, triple_names::CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID],
@@ -357,6 +357,10 @@ class test_pinned_ids
         [triple_names::COLUMN_LOSS_REDUCTION, triple_names::COLUMN_LOSS_REDUCTION_ID],
         [triple_names::COLUMN_INITIAL_EFFORT, triple_names::COLUMN_INITIAL_EFFORT_ID],
         [triple_names::COLUMN_REWARD_RATIO, triple_names::COLUMN_REWARD_RATIO_ID],
+        [triple_names::RANGE_BARS, triple_names::RANGE_BARS_ID],
+        [triple_names::SCATTER_PLOT, triple_names::SCATTER_PLOT_ID],
+        [triple_names::LEVERAGE_PLOT, triple_names::LEVERAGE_PLOT_ID],
+        [triple_names::NUMERIC_DESCENDING, triple_names::NUMERIC_DESCENDING_ID],
         [triple_names::RANGE_BARS_OF_LOSS, triple_names::RANGE_BARS_OF_LOSS_ID],
         [triple_names::GAIN_AND_EFFORT, triple_names::GAIN_AND_EFFORT_ID],
         [triple_names::SCATTER_OF_GAIN_AND_EFFORT, triple_names::SCATTER_OF_GAIN_AND_EFFORT_ID],
@@ -415,6 +419,7 @@ class test_pinned_ids
         [triple_names::M_SYMBOL, triple_names::M_SYMBOL_ID],
         [triple_names::FACTOR_SYMBOL, triple_names::FACTOR_SYMBOL_ID],
         [triple_names::PERCENT_SYMBOL, triple_names::PERCENT_SYMBOL_ID],
+        [triple_names::PERCENT_HTP, triple_names::PERCENT_HTP_ID],
         [triple_names::CHF_SYMBOL, triple_names::CHF_SYMBOL_ID],
         [triple_names::SWISS_FRANC, triple_names::SWISS_FRANC_ID],
         [triple_names::SWISS_FRANC_CURRENCY, triple_names::SWISS_FRANC_CURRENCY_ID],
@@ -434,6 +439,7 @@ class test_pinned_ids
         [triple_names::IN_EUR, triple_names::IN_EUR_ID],
         [triple_names::COMPANY_VESTAS, triple_names::COMPANY_VESTAS_ID],
         [triple_names::COMPANY_ABB, triple_names::COMPANY_ABB_ID],
+        [triple_names::FIFTEEN_YEAR, triple_names::FIFTEEN_YEAR_ID],
         [triples::SYSTEM_CONFIG, triples::SYSTEM_CONFIG_ID],
     ];
 
@@ -449,6 +455,7 @@ class test_pinned_ids
         [formula_names::GLOBAL_HTP, formula_names::GLOBAL_HTP_ID],
         [formula_names::JOULE_DEF, formula_names::JOULE_DEF_ID],
         [formula_names::CITY_POPULATION, formula_names::CITY_POPULATION_ID],
+        [formula_names::ANNUAL_DAMAGE, formula_names::ANNUAL_DAMAGE_ID],
         [formulas::INCREASE, formulas::INCREASE_ID],
     ];
 
@@ -463,6 +470,7 @@ class test_pinned_ids
         [verbs::HAS, verbs::HAS_ID],
         [verbs::CAN_BE_PART_OF, verbs::CAN_BE_PART_OF_ID],
         [verbs::FOLLOW, verbs::FOLLOW_ID],
+        [verbs::ALTERNATIVE_FOLLOW, verbs::ALTERNATIVE_FOLLOW_ID],
         [verbs::MEASURE, verbs::MEASURE_ID],
         [verbs::ALIAS, verbs::ALIAS_ID],
         [verbs::CAN_CONTAIN, verbs::CAN_CONTAIN_ID],
@@ -535,7 +543,10 @@ class test_pinned_ids
         [views::CALCULATOR, views::CALCULATOR_ID],
         [views::COMPARISON_TABLE, views::COMPARISON_TABLE_ID],
         [views::TABLE_EDITOR, views::TABLE_EDITOR_ID],
+        [views::CALCULATOR_EDITOR, views::CALCULATOR_EDITOR_ID],
         [views::FORMULA_EDITOR, views::FORMULA_EDITOR_ID],
+        [views::SIMPLE_CALCULATOR, views::SIMPLE_CALCULATOR_ID],
+        [views::SIMPLE_CALCULATOR_EDITOR, views::SIMPLE_CALCULATOR_EDITOR_ID],
         [views::VALUE_OVERWRITE, views::VALUE_OVERWRITE_ID],
         [views::RESULT_OVERWRITE, views::RESULT_OVERWRITE_ID],
         [views::VALUE_ADD_NO_JS, views::VALUE_ADD_NO_JS_ID],
@@ -720,8 +731,8 @@ class test_pinned_ids
     const array SOURCES = [
         [sources::SIB, sources::SIB_ID],
         [sources::WIKIDATA, sources::WIKIDATA_ID],
-        [sources::BFS, sources::BFS_ID],
         [sources::TRUST_ME_BRO, sources::TRUST_ME_BRO_ID],
+        [sources::BFS, sources::BFS_ID],
     ];
 
     // a reference is pinned by its external key
@@ -766,6 +777,11 @@ class test_pinned_ids
         change_field::class => self::CHANGE_FIELDS,
     ];
 
+    // between the rows of a code id that has more than one row, because the database has no unique index on the
+    // code id e.g. of a view, and what is named for a code id that the list.csv repeats too
+    const string ROWS_AND = ' and ';
+    const string CODE_ID_ONE_ROW = ', but the code selects only one of them';
+
     // the classes that define the pinned id consts of each class, which a re-pin may rewrite
     const array CONST_CLASSES = [
         word::class => [word_names::class, words::class],
@@ -808,8 +824,7 @@ class test_pinned_ids
             if (!$t->assert_empty($test_name, $this->id_diff($pinned, $file_ids))) {
                 $result = false;
             }
-            $test_name = 'the pinned ' . $name . ' ids match the database:';
-            if (!$t->assert_empty($test_name, $this->id_diff($pinned, $db_ids))) {
+            if (!$this->assert_db_ids($t, $class, $pinned, $db_ids)) {
                 $result = false;
             }
             $re_pin_lst = $this->re_pin_list($class, $pinned, $file_ids, $db_ids);
@@ -827,6 +842,59 @@ class test_pinned_ids
             if ($this->findings_changed($md_txt)) {
                 $t->update_path_file(test_files::DOCS_PINNED_ID_FINDINGS, $md_txt);
             }
+        }
+        return $result;
+    }
+
+    /**
+     * compare the pinned id of each object only with the database, without the list.csv, the report file and a
+     * re-pin, so that an installed pod is checked without any change
+     *
+     * @param test_cleanup $t the test environment that collects the results
+     * @param array $db_rows the csv lines of each class of PINNED_IDS as just read from the database
+     * @return bool true if all pinned ids match the database
+     */
+    function check_db(test_cleanup $t, array $db_rows): bool
+    {
+        $result = true;
+        foreach (self::PINNED_IDS as $class => $pinned) {
+            $db_ids = $this->key_ids($db_rows[$class], $class);
+            if (!$this->assert_db_ids($t, $class, $pinned, $db_ids)) {
+                $result = false;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * compare the id and the name of each row with a code id, because the code selects these rows by the code id,
+     * so each row that has moved, is renamed, is missing, is not expected or is a second row of its code id is named
+     *
+     * @param array $expected the csv lines of one class as the list.csv has them, starting with the header line
+     * @param array $actual the csv lines of the same class as read from the database, starting with the header line
+     * @param string $class the class of the rows e.g. view, which names the field of the name e.g. view_name
+     * @return string each difference e.g. "calculator is 3 Calculator not 16 Calculator; " or an empty text
+     */
+    function code_id_diff(array $expected, array $actual, string $class): string
+    {
+        $result = '';
+        $expected_rows = $this->code_id_rows($expected, $class);
+        $actual_rows = $this->code_id_rows($actual, $class);
+        foreach ($expected_rows as $code_id => $rows) {
+            $expected_txt = implode(self::ROWS_AND, $rows);
+            if (!array_key_exists($code_id, $actual_rows)) {
+                $result .= $code_id . ' is missing, expected ' . $expected_txt . '; ';
+            } elseif ($actual_rows[$code_id] !== $rows) {
+                $actual_txt = implode(self::ROWS_AND, $actual_rows[$code_id]);
+                $result .= $code_id . ' is ' . $actual_txt . ' not ' . $expected_txt . '; ';
+            } elseif (count($rows) > 1) {
+                // the same rows as in the list.csv, but the code selects only one of them
+                $result .= $code_id . ' is ' . $expected_txt . self::CODE_ID_ONE_ROW . '; ';
+            }
+        }
+        $unexpected_rows = array_diff_key($actual_rows, $expected_rows);
+        foreach ($unexpected_rows as $code_id => $rows) {
+            $result .= $code_id . ' is ' . implode(self::ROWS_AND, $rows) . ', but not expected; ';
         }
         return $result;
     }
@@ -1031,6 +1099,55 @@ class test_pinned_ids
                     if ($key != '') {
                         $result[$key][] = (int)$fields[0];
                     }
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param test_cleanup $t the test environment that collects the result
+     * @param string $class the class of the pinned objects e.g. view
+     * @param array $pinned the pairs of the name or code id and the pinned id
+     * @param array $db_ids the ids of each name and code id in the database
+     * @return bool true if each pinned id is one of the ids of its name or code id in the database
+     */
+    private function assert_db_ids(test_cleanup $t, string $class, array $pinned, array $db_ids): bool
+    {
+        $lib = new library();
+        $test_name = 'the pinned ' . $lib->class_to_name($class) . ' ids match the database:';
+        $result = $t->assert_empty($test_name, $this->id_diff($pinned, $db_ids));
+        return $result;
+    }
+
+    /**
+     * @param array $csv the csv lines of one class starting with the header line
+     * @param string $class the class of the rows e.g. view
+     * @return array the id and the name of each row of a code id e.g. ["16 Calculator"] for the code id calculator,
+     *               a list, because the database has no unique index on the code id e.g. of a view;
+     *               the name is the field of the class e.g. view_name or the type name of a type
+     */
+    private function code_id_rows(array $csv, string $class): array
+    {
+        $lib = new library();
+        $result = [];
+        $header = [];
+        if (count($csv) > 0) {
+            $header = $lib->csv_line_to_array($csv[0]);
+        }
+        $code_col = array_search(fields::FLD_CODE_ID, $header);
+        $name_fields = [$lib->class_to_name($class) . sql_db::FLD_EXT_NAME, fields::FLD_TYPE_NAME];
+        $name_cols = array_keys(array_intersect($header, $name_fields));
+        // a class without code id has no row that the code selects
+        if ($code_col !== false) {
+            foreach (array_slice($csv, 1) as $line) {
+                $fields = $lib->csv_line_to_array($line);
+                // a line shorter than the header has empty fields at its end
+                $fields = array_pad($fields, count($header), '');
+                $code_id = $fields[$code_col];
+                $names = array_intersect_key($fields, array_flip($name_cols));
+                if ($code_id != '') {
+                    $result[$code_id][] = $fields[0] . ' ' . implode(' ', $names);
                 }
             }
         }

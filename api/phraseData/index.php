@@ -68,7 +68,7 @@ if ($db_con->is_open()) {
     // the session user may differ from the data user e.g. the own frontend asks for the browsing
     // user of the page; the data user is included in the request in url_var::USER and the walk
     // reads it from the message
-    $usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+    $usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
     $msg->usr = $usr;
 
     $result = ''; // reset the json message string
@@ -90,14 +90,15 @@ if ($db_con->is_open()) {
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
     $cac_key = '';
-    $cac_page = '';
+    // an object also without a user, so that the cache header can read why nothing has been cached
+    $cac_page = new db_cache_page();
     if ($usr->id > 0 and $walk != null) {
         $cac_par = [
             url_var::ID => $phr_id,
             url_var::PHRASE_DATA_WALK => $walk->value,
             url_var::INCL_RESULTS => $incl_res_text
         ];
-        $cac_key = db_cache_page::api_key(phrase_data::class, $cac_par, $usr->id);
+        $cac_key = db_cache_page::api_key(phrase_data::class, $cac_par, $usr->id, $msg->lan_id);
         $cac_page = new db_cache_page();
         $result = $cac_page->json_by_key($cac_key, $msg);
     }
@@ -110,14 +111,13 @@ if ($db_con->is_open()) {
         $phd = new phrase_data();
         $vars = $phd->export_json((int)$phr_id, $walk, $incl_res_text == url_var::TRUE, $msg);
         $result = json_encode($vars);
-        // e.g. the answer for an unknown phrase id is not cached, so that the phrase can be added later
-        if ($msg->is_ok()) {
-            $cac_page->save_json($cac_key, $result, $snap_time, $msg);
-        }
+        // e.g. the answer for an unknown phrase id is not cached, so that the phrase can be added later;
+        // save_json refuses it and names the message as the reason
+        $cac_page->save_json($cac_key, $result, $snap_time, $msg);
     }
 
     $ctrl = new controller();
-    $ctrl->cache_header($cac_hit);
+    $ctrl->cache_header($cac_hit, $cac_page->not_saved);
     $ctrl->get_json($result, $msg);
 
 

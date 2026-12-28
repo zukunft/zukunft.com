@@ -5,7 +5,7 @@ CREATE PROCEDURE config_update_log_1021
      _field_id_config_name smallint,
      _config_name_old      text,
      _config_name          text,
-     _config_id            smallint,
+     _config_id            bigint,
      _field_id_value       smallint,
      _value_old            text,
      _value                text,

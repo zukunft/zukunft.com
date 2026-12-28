@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'config_tree.php';
 include_once paths::DB . 'sql.php';
@@ -56,6 +57,7 @@ include_once test_paths::CREATE . 'test_words.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -64,6 +66,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_tree;
 use Zukunft\ZukunftCom\main\php\service\config;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -176,6 +179,38 @@ class config_tests
         $test_name = 'an unknown cache switch is reported and the cache is not used';
         $t->assert_false($test_name, $t_val->config_empty()->cache_allowed('unexpected_cache_type'));
 
+        $t->subheader($ts . 'cache files');
+
+        // e.g. an import of config.yaml into the database makes the cached config of every user outdated
+        $test_name = 'the drop of the cache files removes the config of every user, but not another cache';
+        $folder = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('zukunft_config_cache_') . DIRECTORY_SEPARATOR;
+        mkdir($folder, 0700);
+        $cfg_file = files::CACHE_CONFIG . files::SEP . $t->usr1->id();
+        $cfg_files = [$cfg_file . files::JSON, $cfg_file . files::SEP . words::FRONTEND . files::JSON];
+        foreach ([...$cfg_files, files::CACHE_KNOWN_PHRASES] as $file_name) {
+            file_put_contents($folder . $file_name, '');
+        }
+        config_numbers::del_file_cache($msg, $folder);
+        $left = array_values(array_diff(scandir($folder), ['.', '..']));
+        $t->assert($test_name, $left, [files::CACHE_KNOWN_PHRASES]);
+        // negative: a drop without a cached config finds nothing to remove and reports no error
+        $test_name = '... and a second drop reports no error';
+        config_numbers::del_file_cache($msg, $folder);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        // negative: a cached config that stays would be read instead of the imported one
+        $test_name = 'a cached config that cannot be removed is reported';
+        $usr_cfg_file = $cfg_files[0];
+        file_put_contents($folder . $usr_cfg_file, '');
+        // a read only folder, because the tests never run as root, who could remove the file anyway
+        chmod($folder, 0500);
+        config_numbers::del_file_cache($msg, $folder);
+        $t->assert_msg_false($test_name, $msg, $usr_cfg_file);
+        chmod($folder, 0700);
+        unlink($folder . $usr_cfg_file);
+        unlink($folder . files::CACHE_KNOWN_PHRASES);
+        rmdir($folder);
+
         $t->subheader($ts . 'cached json lookup');
 
         // the config lookup uses the flat rows of the cached json
@@ -262,6 +297,37 @@ class config_tests
         $cfg = $cfg_pod;
 
 
+        $t->subheader($ts . 'of the yaml');
+
+        // the setup imports the system data before the config, so it reads the settings direct from config.yaml
+        $cfg_yaml = $t_val->config_empty();
+        $yml_arr = new test_config_trees($t)->yaml();
+        $test_name = 'a parsed config.yaml fills the lookup rows';
+        $t->assert_true($test_name, $cfg_yaml->set_yaml($yml_arr));
+        $test_name = '... with a plain setting';
+        $names = [test_config_trees::RETRY, test_config_trees::START_DELAY, test_config_trees::SEC];
+        $t->assert($test_name, $cfg_yaml->get_by($names), (float)test_config_trees::START_DELAY_VALUE);
+        $test_name = '... with a boolean of a sys-conf-value as a number like the import';
+        $t->assert($test_name, $cfg_yaml->get_by([test_config_trees::CACHE, test_config_trees::PAGE]), (float)true);
+        $test_name = '... with a text of a sys-conf-value';
+        $names = [test_config_trees::USER, test_config_trees::LANGUAGE];
+        $t->assert($test_name, $cfg_yaml->get_by($names), test_config_trees::LANGUAGE_VALUE);
+        // negative: a tooltip only describes its key and an empty text is no setting
+        $test_name = '... but a tooltip is no setting';
+        $t->assert_null($test_name, $cfg_yaml->get_by_names([words::TOOLTIP_COMMENT]));
+        $test_name = '... and neither an empty text';
+        $t->assert_null($test_name, $cfg_yaml->get_by_names([test_config_trees::PV, test_config_trees::VIEW_NAME]));
+        $test_name = 'the config of the setup has the import settings without a database';
+        $cfg_setup = $t_val->config_empty();
+        $cfg_setup->load_yaml($msg);
+        $max_err = (int)$cfg_setup->get_by([triples::MAX_ERRORS, words::IMPORT]);
+        // reading and parsing config.yaml takes longer than a normal unit function
+        $t->assert_greater_zero($test_name, $max_err, $t::TIMEOUT_LIMIT_FILE);
+        // negative: an empty config.yaml
+        $test_name = 'an empty config.yaml does not fill the lookup rows';
+        $t->assert_false($test_name, $t_val->config_empty()->set_yaml([]));
+
+
         $t->subheader($ts . 'tree');
 
         // the tree of config.yaml keeps the key order and the tooltips for the frontend
@@ -324,6 +390,33 @@ class config_tests
         // negative: without a database value there is nothing to overwrite
         $test_name = '... but a setting without a database value has no id';
         $t->assert_key_not_exists($test_name, json_fields::ID, $default_node);
+        // e.g. the empty view name of a pinned view, which the import does not save
+        $test_name = 'a text setting without a database value names the phrase ids of its yaml path for the first save';
+        $view_node = $t_cft->node_by_name($nodes, test_config_trees::VIEW_NAME);
+        $view_names = array_merge(config_tree::ROOT_KEYS,
+            [test_config_trees::SYSTEM, test_config_trees::STARTUP, test_config_trees::PV, test_config_trees::VIEW_NAME]);
+        $t->assert($test_name, $view_node[json_fields::CONFIG_PHRASE_IDS] ?? [], array_map([$t_cft, 'phrase_id'], $view_names));
+        $test_name = '... as a text setting';
+        $t->assert($test_name, $view_node[json_fields::CONFIG_IS_TEXT] ?? false, true);
+        // negative: a text with a database value is changed by the id of the value
+        $test_name = '... but a text setting with a database value has no phrase ids';
+        $url_node = $t_cft->node_by_name($nodes, test_config_trees::URL);
+        $t->assert_key_not_exists($test_name, json_fields::CONFIG_PHRASE_IDS, $url_node);
+        // negative: a number without a database value is still not added by the settings page
+        $test_name = '... and neither a number setting';
+        $t->assert_key_not_exists($test_name, json_fields::CONFIG_PHRASE_IDS, $default_node);
+        $test_name = '... and a number is no text setting';
+        $t->assert_key_not_exists($test_name, json_fields::CONFIG_IS_TEXT, $default_node);
+        // the settings page finds the font setting by the code id of its word and not by its name
+        $test_name = 'a setting names the code id of its word e.g. of the font';
+        $font_node = $t_cft->node_by_name($nodes, test_config_trees::FONT);
+        $t->assert($test_name, $font_node[json_fields::CODE_ID] ?? '', words::FONT_CODE_ID);
+        $test_name = '... and of a triple e.g. of the colour mode';
+        $mode_node = $t_cft->node_by_name($nodes, test_config_trees::COLOUR_MODE);
+        $t->assert($test_name, $mode_node[json_fields::CODE_ID] ?? '', triples::COLOUR_MODE_CODE_ID);
+        // negative: a word without code id names none
+        $test_name = '... but a word without code id names none';
+        $t->assert_key_not_exists($test_name, json_fields::CODE_ID, $default_node);
         // negative: a config.yaml without a key has no node, even if the database has values
         $test_name = 'an empty config.yaml has no node';
         $empty_nodes = $cft->nodes([], $t_cft->cfg());

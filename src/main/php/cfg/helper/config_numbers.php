@@ -36,7 +36,9 @@ namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_HELPER . 'config_tree.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_type.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -58,6 +60,7 @@ include_once paths::SHARED_TYPES . 'db_cache_statuum.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -92,6 +95,8 @@ class config_numbers extends value_list
     private array $lookup_rows = [];
     // the cached config json to build the complete value objects only on demand
     private ?array $cache_json = null;
+    // when the held config values have started to be read, the age of an answer built from them
+    public ?DateTime $snap_time = null;
 
     // the db cache types used to cache the config values, one cache entry per type and user
     const array CACHE_TYPES = [
@@ -143,6 +148,16 @@ class config_numbers extends value_list
     const array USER_LOG_PATH = [...triples::CONFIG_SYSTEM_PATH, words::POD, words::LIMITS, words::USER, words::LOG];
     const array USER_LOG_ALLOWED_NAMES = [...config_numbers::USER_LOG_PATH, words::ALLOWED];
     const array IP_USER_LOG_ALLOWED_NAMES = [...config_numbers::USER_LOG_PATH, triples::IP_USER, words::ALLOWED];
+
+    // the complete phrase set of the hour of the daily status report (config.yaml pod > email > report > daily > hour)
+    const array REPORT_HOUR_NAMES = [
+        ...triples::CONFIG_SYSTEM_PATH,
+        words::POD,
+        words::EMAIL,
+        words::REPORT,
+        words::DAILY,
+        words::HOUR,
+    ];
 
     // list of word that should be hidden be default for normal selections
     // TODO Prio 2 check on pod start that these words exists and are of hidden type
@@ -263,9 +278,9 @@ class config_numbers extends value_list
         [words::AVERAGE_COM, words::AVERAGE],
         [words::DEFAULT_COM, words::DEFAULT],
         [words::DATABASE_COM, words::DATABASE],
-        [words::LISTS, words::LISTS_COM],
-        [words::MOST, words::MOST_COM],
-        [words::RELEVANT, words::RELEVANT_COM],
+        [words::LISTS_COM, words::LISTS],
+        [words::MOST_COM, words::MOST],
+        [words::RELEVANT_COM, words::RELEVANT],
     ];
 
 
@@ -349,6 +364,70 @@ class config_numbers extends value_list
     }
 
     /**
+     * the phrase ids of the config values by name, e.g. for the config tree that offers to add a
+     * text setting without a database value; built once from the values, so no phrase is loaded
+     *
+     * @return array the phrase id by phrase name, negative for a triple
+     */
+    function phrase_ids(): array
+    {
+        $result = [];
+        if ($this->cache_json === null) {
+            foreach ($this->lst() as $val) {
+                foreach ($val->grp()->phrase_list()->lst() as $phr) {
+                    $result[$phr->name()] = $phr->id();
+                }
+            }
+        } else {
+            foreach ($this->cache_json as $api_row) {
+                foreach ($api_row[json_fields::PHRASES] ?? [] as $phr_row) {
+                    $result[$phr_row[json_fields::NAME] ?? ''] = $this->phrase_id_of_row($phr_row);
+                }
+            }
+        }
+        unset($result['']);
+        return $result;
+    }
+
+    /**
+     * the code ids of the words of the config values by name, e.g. for the config tree that offers
+     * the font selection for the setting whose word has the font code id; built once from the values
+     *
+     * @return array the code id by phrase name of the words that have a code id
+     */
+    function phrase_code_ids(): array
+    {
+        $result = [];
+        if ($this->cache_json === null) {
+            foreach ($this->lst() as $val) {
+                foreach ($val->grp()->phrase_list()->lst() as $phr) {
+                    $result[$phr->name()] = $phr->code_id() ?? '';
+                }
+            }
+        } else {
+            foreach ($this->cache_json as $api_row) {
+                foreach ($api_row[json_fields::PHRASES] ?? [] as $phr_row) {
+                    $result[$phr_row[json_fields::NAME] ?? ''] = $phr_row[json_fields::CODE_ID] ?? '';
+                }
+            }
+        }
+        return array_filter($result);
+    }
+
+    /**
+     * @param array $phr_row a phrase of a cached config value e.g. {"id":754,"name":"pinned views","class":"triple"}
+     * @return int the phrase id, which is negative for a triple
+     */
+    private function phrase_id_of_row(array $phr_row): int
+    {
+        $id = (int)($phr_row[json_fields::ID] ?? 0);
+        if (($phr_row[json_fields::OBJECT_CLASS] ?? '') == json_fields::CLASS_TRIPLE) {
+            $id = -$id;
+        }
+        return $id;
+    }
+
+    /**
      * @param array $names the phrase names of a config value in any order
      * @return string the key of the complete phrase set, the same for each order and never cut
      */
@@ -389,6 +468,64 @@ class config_numbers extends value_list
             }
         }
         return $this->lookup_rows != [];
+    }
+
+    /**
+     * use the settings of config.yaml for the value lookups without a database read, e.g. for the setup,
+     * which imports the system data before the config itself
+     *
+     * @param user_message $msg to report that config.yaml cannot be read
+     * @return bool true if at least one config lookup row has been found
+     */
+    function load_yaml(user_message $msg): bool
+    {
+        $result = false;
+        $yml_arr = yaml_parse_file(files::SYSTEM_CONFIG);
+        if (is_array($yml_arr)) {
+            $result = $this->set_yaml($yml_arr);
+        } else {
+            $msg->add_id(msg_id::CONFIG_NOT_LOADED);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $yml_arr the parsed config.yaml
+     * @return bool true if at least one config lookup row has been found
+     */
+    function set_yaml(array $yml_arr): bool
+    {
+        $this->cache_json = null;
+        $this->lookup_rows = $this->yaml_rows($yml_arr, []);
+        return $this->lookup_rows != [];
+    }
+
+    /**
+     * the settings below one key of config.yaml with the same names and values as the import of the yaml
+     * (see import::get_data_object_yaml_loop), but without the phrases, which need the types of the database
+     *
+     * @param array $yml_arr the parsed yaml below one key
+     * @param array $names the yaml keys above the given part as the keys of the array
+     * @return array the lookup rows of the settings (see lookup_rows), without a value id
+     */
+    private function yaml_rows(array $yml_arr, array $names): array
+    {
+        $result = [];
+        foreach ($yml_arr as $key => $entry) {
+            $is_value = ($key === words::SYS_CONF_VALUE);
+            // the other meta keys only describe their parent key
+            if ($is_value or !in_array($key, config_tree::META_KEYS, true)) {
+                $row_names = $is_value ? $names : $names + [$key => true];
+                if (is_array($entry)) {
+                    $result = array_merge($result, $this->yaml_rows($entry, $row_names));
+                } elseif (is_string($entry) and $entry !== '') {
+                    $result[] = [$row_names, $entry, true, 0];
+                } elseif (is_scalar($entry) and !is_string($entry)) {
+                    $result[] = [$row_names, (float)$entry, false, 0];
+                }
+            }
+        }
+        return $result;
     }
 
     /**
@@ -462,8 +599,13 @@ class config_numbers extends value_list
             $phr_sys_cfg->load_by_name(triples::SYSTEM_CONFIG, $load_msg);
             // the snap time is taken before the read, so that a change during the read is never cached as included
             $snap_time = new DateTime();
+            $this->snap_time = $snap_time;
             // TODO Prio 3 speed: loading the phrases upfront with $phr_lst = $root_phr->all_children(); may be faster
-            $this->load_by_phr($phr_sys_cfg, $load_msg);
+            // before the config is imported, e.g. during the initial setup, the config phrase does not exist,
+            // which is reported below as an empty config
+            if ($phr_sys_cfg->id() != 0) {
+                $this->load_by_phr($phr_sys_cfg, $load_msg);
+            }
             // all config values are sent to the frontend, also the values of the other config parts
             // and their phrases, because the additional context is expected to be useful
             // and the complete config is expected to stay small
@@ -484,6 +626,28 @@ class config_numbers extends value_list
         }
         $msg->merge($load_msg);
         return $load_msg->is_ok();
+    }
+
+    /**
+     * remove the cached config files of every user, because is_file_cache_valid can see a newer config.yaml,
+     * but not an import of config.yaml into the database after the cache has been written
+     *
+     * @param user_message $msg to report a cache file that cannot be removed
+     * @param string $folder the folder of the cache files, which only a unit test changes
+     * @return bool true if no cached config file is left
+     */
+    static function del_file_cache(user_message $msg, string $folder = paths::CACHE): bool
+    {
+        $result = true;
+        $files = glob($folder . files::CACHE_CONFIG . files::SEP . '*' . files::JSON) ?: [];
+        foreach ($files as $file_name) {
+            // a file is removed by the right to write its folder
+            if (!is_writable($folder) or !unlink($file_name)) {
+                $msg->add(msg_id::FILE_REMOVE_FAILED, [msg_id::VAR_FILE_NAME => $file_name]);
+                $result = false;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -533,6 +697,7 @@ class config_numbers extends value_list
             if (!$cac->is_outdated()) {
                 if (is_array($cac->data)) {
                     $result = $this->set_cache_json($cac->data);
+                    $this->snap_time = $cac->last_update;
                 }
             }
         }
@@ -573,6 +738,8 @@ class config_numbers extends value_list
             $array = json_decode($json, true);
             if (is_array($array)) {
                 $result = $this->set_cache_json($array);
+                // the time of the file is the snap time of its data (write_file_cache)
+                $this->snap_time = new DateTime('@' . filemtime($this->cache_file($usr, $phr)));
             } else {
                 log_err_msg('config json seems to have a problem ' . $json, $msg);
             }
@@ -601,7 +768,7 @@ class config_numbers extends value_list
             if (CACHE_LOCATION == ENV_CACHE_DATABASE) {
                 $this->write_db_cache($typ, $usr, $snap_time, $msg);
             } else {
-                $this->write_file_cache($usr, $msg, $phr);
+                $this->write_file_cache($usr, $snap_time, $msg, $phr);
             }
         }
     }
@@ -654,12 +821,29 @@ class config_numbers extends value_list
         }
     }
 
-    private function write_file_cache(user $usr, user_message $msg, ?phrase $phr = null): void
+    /**
+     * write the config part of the given user to the file cache
+     *
+     * @param user $usr for whom the configuration is cached, because each user can overwrite the config values
+     * @param DateTime $snap_time the time of the config snap, which becomes the time of the file (read_file_cache)
+     * @param user_message $msg to report a cache file that cannot be written
+     * @param phrase|null $phr to select either the user or frontend configuration values
+     * @return void
+     */
+    private function write_file_cache(user $usr, DateTime $snap_time, user_message $msg, ?phrase $phr = null): void
     {
         $file_name = $this->cache_file($usr, $phr);
         $array = $this->cache_array($msg);
         $json = json_encode($array);
-        file_put_contents($file_name, $json);
+        if (!is_safe_cache_file($file_name) or file_put_contents($file_name, $json) === false) {
+            // only a warning like in write_db_cache, because the user already has the config values, but each request
+            // loads them again from the database until the web user may write the file
+            log_warning_msg('caching the config for ' . $usr->dsp_id()
+                . ' failed because ' . $file_name . ' cannot be written', $msg);
+        } elseif (!touch($file_name, $snap_time->getTimestamp())) {
+            log_warning_msg('the cached config for ' . $usr->dsp_id()
+                . ' looks younger than its data, because the time of ' . $file_name . ' cannot be set', $msg);
+        }
     }
 
     /**
@@ -905,6 +1089,16 @@ class config_numbers extends value_list
     function ip_user_log_allowed(): bool
     {
         return $this->pod_switch(self::IP_USER_LOG_ALLOWED_NAMES);
+    }
+
+    /**
+     * not by get_by, because midnight is the number zero, for which get_by returns the fallback
+     * @return int the hour of the day from which the daily status report is sent
+     */
+    function report_hour(): int
+    {
+        $val = $this->exact_lookup()[self::names_key(self::REPORT_HOUR_NAMES)] ?? null;
+        return (int)($val?->number() ?? def::FALLBACK_REPORT_HOUR);
     }
 
 }

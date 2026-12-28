@@ -11,6 +11,7 @@
     {"name": "accountability"},
     {"name": "action"},
     {"name": "acute"},
+    {"name": "administered"},
     {"name": "AI"},
     {"name": "announced"},
     {"name": "answer"},
@@ -19,6 +20,7 @@
     {"name": "anxiety"},
     {"name": "appeal"},
     {"name": "asking"},
+    {"name": "assessed"},
     {"name": "assumed"},
     {"name": "attack"},
     {"name": "availability"},
@@ -52,6 +54,7 @@
     {"name": "dependency"},
     {"name": "depth"},
     {"name": "difference"},
+    {"name": "directed"},
     {
       "name": "direction",
       "description": "the sign of an effect where the sources give no pooled effect size: 1 if the first phrase raises the second, -1 if it lowers it"
@@ -69,15 +72,17 @@
     {"name": "fear"},
     {"name": "gap"},
     {"name": "global", "description": "aggregate across all markets surveyed"},
-    {"name": "government-directed"},
+    {"name": "government"},
     {"name": "grid"},
-    {"name": "hand-holding"},
+    {"name": "hand"},
     {"name": "health"},
     {"name": "Hedges", "description": "Larry Hedges, who defined the bias-corrected standardised mean difference g used as an effect size"},
+    {"name": "holding"},
     {"name": "illusion"},
     {"name": "indication", "description": "stated condition under which a system is the appropriate instrument"},
     {"name": "information"},
     {"name": "infrastructure"},
+    {"name": "initiated"},
     {"name": "internal"},
     {"name": "intervention"},
     {"name": "irreducible"},
@@ -98,12 +103,11 @@
     {"name": "provenance"},
     {"name": "question"},
     {"name": "response"},
-    {"name": "robot-administered"},
+    {"name": "robot"},
     {"name": "safety"},
     {"name": "scoped"},
     {"name": "seeking"},
-    {"name": "self-assessed"},
-    {"name": "self-initiated"},
+    {"name": "self", "description": "of oneself"},
     {"name": "share", "description": "attributable proportion of a whole, 0..1"},
     {"name": "shutdown"},
     {"name": "size"},
@@ -131,6 +135,11 @@
     {"name": "window"}
   ],
   "triples": [
+    {"name": "government-directed", "from": "directed", "verb": "kind of", "to": "government"},
+    {"name": "hand-holding", "from": "holding", "verb": "of", "to": "hand"},
+    {"name": "robot-administered", "from": "administered", "verb": "kind of", "to": "robot"},
+    {"name": "self-assessed", "from": "assessed", "verb": "kind of", "to": "self"},
+    {"name": "self-initiated", "from": "initiated", "verb": "kind of", "to": "self"},
     {
       "name": "confidence value",
       "from": "value",
@@ -714,13 +723,13 @@
       "number": -0.3,
       "description": "Conjecture. The trust decline is co-determined by political polarization, platformisation and election cycles; the share attributable to answer abundance as such is not separately identified by any source here. Low confidence, stated only to make the unmeasured term explicit rather than to hide it."
     },
-    {"words": ["answer abundance", "trust in news", "correlation coefficient", "confidence value"], "number": 0.25},
+    {"words": ["answer abundance", "trust in news", "correlation coefficient", "confidence"], "number": 0.25},
     {
       "words": ["verification cost", "prior probability weighting", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture: traceability lowers verification cost but does not by itself supply prior probability weighting, and an answer set without priors is anxiogenic regardless of how well each element is sourced. Testable prediction: a sourced-but-unranked answer set should produce anxiety comparable to an unsourced one, while a ranked estimate with an explicit likelihood should not."
     },
-    {"words": ["verification cost", "prior probability weighting", "confidence value"], "number": 0.6},
+    {"words": ["verification cost", "prior probability weighting", "confidence"], "number": 0.6},
     {
       "words": ["acute stress response", "irreducible uncertainty", "direction"],
       "number": 1,
@@ -744,19 +753,19 @@
       "number": -1,
       "description": "Conjecture: contradiction between accessible sources converts an object-level question into the meta-level question of credibility, which has no natural stopping rule. The resulting regress, not the volume of information, is proposed as the dominant anxiogenic factor under answer abundance. Testable against the DNR trust series: markets with higher measured source disagreement should show higher avoidance at equal news volume."
     },
-    {"words": ["termination criterion", "source contradiction", "confidence value"], "number": 0.65},
+    {"words": ["termination criterion", "source contradiction", "confidence"], "number": 0.65},
     {
       "words": ["self-initiated question", "termination criterion", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture: an answer to a question the person posed can terminate that question; an answer pushed by a feed adds threat load without a corresponding question to close, so it cannot terminate. Predicts that search and feed differ in affective outcome even at identical content."
     },
-    {"words": ["self-initiated question", "termination criterion", "confidence value"], "number": 0.5},
+    {"words": ["self-initiated question", "termination criterion", "confidence"], "number": 0.5},
     {
       "words": ["possibility space", "action space", "termination criterion", "assumed", "direction"],
       "number": 1,
       "description": "Summary conjecture integrating the three measured moderators: an answer produces trust when it narrows the possibility space and widens the action space, and fear when it widens the possibility space and leaves the action space unchanged. Online symptom search is the canonical instance of the second case. Caveat: narrowing the possibility space is also the mechanism of the Fisher et al. illusion, so closure is necessary but not sufficient for calibration."
     },
-    {"words": ["possibility space", "action space", "termination criterion", "confidence value"], "number": 0.7},
+    {"words": ["possibility space", "action space", "termination criterion", "confidence"], "number": 0.7},
     {
       "words": ["spousal hand-holding", "stranger hand-holding", "social buffering", "direction"],
       "number": 1,
@@ -792,61 +801,61 @@
       "number": 3,
       "description": "Conjecture: what an available human answerer supplies decomposes into exactly these three functions. Only accountability is fully engineerable into an information system, case context partially, co-regulation not at all. Consequence: source traceability is a surrogate for accountability, since it records provenance but not who bears the cost of being wrong. Durable named authorship is the closer substitute."
     },
-    {"words": ["answerer accountability", "case context conditioning", "social buffering", "confidence value"], "number": 0.7},
+    {"words": ["answerer accountability", "case context conditioning", "social buffering", "confidence"], "number": 0.7},
     {
       "words": ["parasocial availability", "answerer accountability", "assumed", "direction"],
       "number": -1,
       "description": "Conjecture: creator-mediated news satisfies the demand for an available answerer while removing the accountability that made the available answerer trustworthy. Predicts that creator reliance rises fastest in markets with the largest declines in institutional trust."
     },
-    {"words": ["parasocial availability", "answerer accountability", "confidence value"], "number": 0.6},
+    {"words": ["parasocial availability", "answerer accountability", "confidence"], "number": 0.6},
     {
       "words": ["asking cost", "answerer accountability", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture: the social price of asking a person (exposed ignorance, obligation, reciprocity) is both the reason search displaced asking and the reason a human answer carries weight. The two cannot be separated: an answer that costs nothing to obtain commits nobody. Counter-consideration against over-valuing proximate human answerers: familiarity optimises affective calibration, not accuracy, and confidently wrong advice from a trusted proximate source is a well-documented misinformation channel."
     },
-    {"words": ["asking cost", "answerer accountability", "confidence value"], "number": 0.55},
+    {"words": ["asking cost", "answerer accountability", "confidence"], "number": 0.55},
     {
       "words": ["traceable knowledge system", "contraindication", "irreducible uncertainty", "assumed", "direction"],
       "number": 1,
       "description": "Derived from de Berker et al.: a system that enumerates the possibility space enlarges it. Under acute arousal with irreducible uncertainty, its output is structurally equivalent to symptom search. Contraindicated. A demonstrated contraindication is a result, not a cost to the project."
     },
-    {"words": ["traceable knowledge system", "contraindication", "irreducible uncertainty", "confidence value"], "number": 0.7},
+    {"words": ["traceable knowledge system", "contraindication", "irreducible uncertainty", "confidence"], "number": 0.7},
     {
       "words": ["traceable knowledge system", "contraindication", "efficacy statement", "assumed", "direction"],
       "number": 1,
       "description": "Derived from Tannenbaum et al.: threat magnitude without an available action produces avoidance rather than action. Contraindicated where the user holds no lever over the modelled quantity."
     },
-    {"words": ["traceable knowledge system", "contraindication", "efficacy statement", "confidence value"], "number": 0.7},
+    {"words": ["traceable knowledge system", "contraindication", "efficacy statement", "confidence"], "number": 0.7},
     {
       "words": ["traceable knowledge system", "contraindication", "verification cost", "assumed", "direction"],
       "number": 1,
       "description": "Contraindicated where verification cost exceeds decision value: cheap, reversible, low-stakes decisions. Tracing is net negative there."
     },
-    {"words": ["traceable knowledge system", "contraindication", "verification cost", "confidence value"], "number": 0.75},
+    {"words": ["traceable knowledge system", "contraindication", "verification cost", "confidence"], "number": 0.75},
     {
       "words": ["traceable knowledge system", "contraindication", "case context conditioning", "assumed", "direction"],
       "number": 1,
       "description": "Contraindicated where an accountable human with case knowledge is available and better conditioned on the particular situation, and where the question does not decompose into number-bound triples (grief, loyalty, aesthetic judgement)."
     },
-    {"words": ["traceable knowledge system", "contraindication", "case context conditioning", "confidence value"], "number": 0.6},
+    {"words": ["traceable knowledge system", "contraindication", "case context conditioning", "confidence"], "number": 0.6},
     {
       "words": ["traceable knowledge system", "indication", "assumed", "direction"],
       "number": 1,
       "description": "The complement of the contraindications: irreversible, contested, multi-party decisions where the disagreement runs over numbers, where the parties need to locate the exact point of divergence, and where no single accountable person has jurisdiction. Narrower than 'decision infrastructure' but sharply bounded."
     },
-    {"words": ["traceable knowledge system", "indication", "confidence value"], "number": 0.7},
+    {"words": ["traceable knowledge system", "indication", "confidence"], "number": 0.7},
     {
       "words": ["contraindication", "structural accountability", "declarative accountability", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture answering the accountability gap identified in v0.0.3: a published contraindication list states where the builder accepts failure, is falsifiable and carries reputational cost, which a source chain does not. But declared warnings are cheap. It counts as accountability only when the system acts on it, by refusing, routing elsewhere or degrading to 'ask a person'. Structural, not declarative."
     },
-    {"words": ["contraindication", "structural accountability", "declarative accountability", "confidence value"], "number": 0.65},
+    {"words": ["contraindication", "structural accountability", "declarative accountability", "confidence"], "number": 0.65},
     {
       "words": ["information dose", "possibility space", "therapeutic window", "assumed", "direction"],
       "number": 1,
       "description": "Operationalisation of dose for a knowledge system: the amount of possibility space presented at once. The same underlying data yields the full branched model for a deliberating body and a single figure with error bars plus one next step for an individual under pressure. Two doses of one thing, not two products."
     },
-    {"words": ["information dose", "possibility space", "therapeutic window", "confidence value"], "number": 0.65},
+    {"words": ["information dose", "possibility space", "therapeutic window", "confidence"], "number": 0.65},
     {
       "words": ["government directed shutdown", "connectivity loss", "2026", "direction"],
       "number": 1,
@@ -870,25 +879,25 @@
       "number": -1,
       "description": "Conjecture, and a prediction the existing values already generate: fear of losing the answer infrastructure should be largely absent despite near-total dependency. Two mechanisms converge. Per de Berker, stress tracks represented uncertainty, and most people hold no distribution over this event. Per Tannenbaum, threat without an available action produces avoidance rather than preparation, and an individual has no lever over a cable cut or a state shutdown. Predicts high dependency with near-zero private mitigation, which is what is observed."
     },
-    {"words": ["infrastructure dependency awareness", "acute stress response", "confidence value"], "number": 0.6},
+    {"words": ["infrastructure dependency awareness", "acute stress response", "confidence"], "number": 0.6},
     {
       "words": ["exposure fear", "illusion of explanatory depth", "connectivity loss", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture: the affectively loaded component is not loss of a tool but retroactive falsification of self-assessed knowledge, given the Fisher et al. finding that access is conflated with understanding. Disconnection would reveal the misattribution. Predicts avoidance of the topic rather than worry about it, and that the effect is strongest in those who search most."
     },
-    {"words": ["exposure fear", "illusion of explanatory depth", "connectivity loss", "confidence value"], "number": 0.5},
+    {"words": ["exposure fear", "illusion of explanatory depth", "connectivity loss", "confidence"], "number": 0.5},
     {
       "words": ["provenance portability", "traceable knowledge system", "assumed", "direction"],
       "number": 1,
       "description": "A source chain is printable; a search ranking is not. Design consequence following the structural accountability criterion in v0.0.4: a knowledge system that cannot state what it knows without a server has made its users' knowledge conditional on its own uptime, which institutionalises the Fisher effect rather than correcting it."
     },
-    {"words": ["provenance portability", "traceable knowledge system", "confidence value"], "number": 0.75},
+    {"words": ["provenance portability", "traceable knowledge system", "confidence"], "number": 0.75},
     {
       "words": ["offline staleness", "provenance portability", "assumed", "direction"],
       "number": -1,
       "description": "Counter-cost, stated against the preceding value: a stale local model is more dangerous than none, because the provenance chain continues to look authoritative after its sources have moved. Offline capability trades currency for availability. A dosing question, not a free gain."
     },
-    {"words": ["offline staleness", "provenance portability", "confidence value"], "number": 0.7},
+    {"words": ["offline staleness", "provenance portability", "confidence"], "number": 0.7},
     {
       "words": ["cyberchondria", "safety behaviour", "direction"],
       "number": 1,
@@ -912,128 +921,128 @@
       "number": -1,
       "description": "Conjecture against the annual-shutdown proposal, derived from de Berker: an announced drill has zero uncertainty about onset, duration and end, and therefore trains the one case that is not the problem. Real disruptions are of unbounded duration; the Iranian shutdown ran from 8 January to at least late April. Habituation to a bounded outage does not transfer to an unbounded one."
     },
-    {"words": ["announced drill", "irreducible uncertainty", "confidence value"], "number": 0.75},
+    {"words": ["announced drill", "irreducible uncertainty", "confidence"], "number": 0.75},
     {
       "words": ["announced drill", "shutdown capability", "government directed shutdown", "assumed", "direction"],
       "number": -1,
       "description": "Conjecture: at national scale, the party able to run the drill is the party the resilience is needed against. The two most complete national outages observed in Q1 2026 were state-ordered. An institutionalised annual shutdown normalises and rehearses the capability; population and apparatus are trained together and only one benefits. Additional cost: emergency calls, medical telemetry, payments and socially isolated people make a national outage an incident with casualties rather than an exercise."
     },
-    {"words": ["announced drill", "shutdown capability", "government directed shutdown", "confidence value"], "number": 0.7},
+    {"words": ["announced drill", "shutdown capability", "government directed shutdown", "confidence"], "number": 0.7},
     {
       "words": ["scoped failure drill", "infrastructure dependency awareness", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture: at organisational and individual scale the proposal holds, but its yield is the dependency inventory rather than emotional habituation. Bounded drills therefore find more unknown dependencies per unit of harm than total ones, which inverts the intuition that a bigger drill teaches more."
     },
-    {"words": ["scoped failure drill", "infrastructure dependency awareness", "confidence value"], "number": 0.7},
+    {"words": ["scoped failure drill", "infrastructure dependency awareness", "confidence"], "number": 0.7},
     {
       "words": ["explanation probe", "exposure fear", "exposure with response prevention", "assumed", "direction"],
       "number": 1,
       "description": "Conjecture: for exposure fear specifically, disconnection is the wrong instrument. The misattribution is 'I know this' versus 'I can retrieve this', and the Rozenblit-Keil probe targets it directly, costs minutes, requires no infrastructure and can be run while online, therefore often. Disconnection tests availability; explanation tests possession."
     },
-    {"words": ["explanation probe", "exposure fear", "exposure with response prevention", "confidence value"], "number": 0.65},
+    {"words": ["explanation probe", "exposure fear", "exposure with response prevention", "confidence"], "number": 0.65},
     {
       "words": ["explanation probe", "calibration gap", "traceable knowledge system", "assumed", "direction"],
       "number": 1,
       "description": "Buildable design consequence: require the user to state an expected order of magnitude before the source chain is revealed, and show the gap. This is the annual drill run continuously at zero blast radius, and it is the mechanism by which a traceable system can avoid institutionalising the Fisher effect rather than merely not causing it. Untested: eliciting a guess first may also anchor the user on their own estimate, which would work against calibration."
     },
-    {"words": ["explanation probe", "calibration gap", "traceable knowledge system", "confidence value"], "number": 0.6},
+    {"words": ["explanation probe", "calibration gap", "traceable knowledge system", "confidence"], "number": 0.6},
     {
-      "words": ["open question of online health information seeking", "answer count"],
+      "words": ["open question of online health information seeking", "answer count", "assumed"],
       "number": 0,
       "description": "Direction of causality between online health searching and anxiety is not established by the meta-analyses; both are cross-sectional in the main."
     },
     {
-      "words": ["open question of provenance portability", "answer count"],
+      "words": ["open question of provenance portability", "answer count", "assumed"],
       "number": 0,
       "description": "No source here measures whether people who can trace a claim to its source actually do so more often than people who cannot."
     },
     {
-      "words": ["open question of self-initiated question", "answer count"],
+      "words": ["open question of self-initiated question", "answer count", "assumed"],
       "number": 0,
       "description": "Whether 'life questions' resist lookup answering in kind or only in degree is a conceptual claim in this dialogue, not a measured one."
     },
     {
-      "words": ["open question of acute stress response", "answer count"],
+      "words": ["open question of acute stress response", "answer count", "assumed"],
       "number": 0,
       "description": "The de Berker paradigm uses an immediate physical stressor over minutes; transfer to slow, diffuse informational threat (climate, geopolitics) is assumed here, not demonstrated."
     },
     {
-      "words": ["open question of fear appeal effectiveness", "answer count"],
+      "words": ["open question of fear appeal effectiveness", "answer count", "assumed"],
       "number": 0,
       "description": "Tannenbaum et al. measure persuasion outcomes, not affective burden. A message can be more behaviourally effective and more distressing at once; the two outcome families are not identified separately in that meta-analysis."
     },
     {
-      "words": ["open question of irreducible uncertainty", "answer count"],
+      "words": ["open question of irreducible uncertainty", "answer count", "assumed"],
       "number": 0,
       "description": "No source here measures whether an explicit order-of-magnitude estimate with error bars reduces residual anxiety relative to a sourced but unranked answer set. This is the central testable claim of the Fermi approach and it is currently unmeasured."
     },
     {
-      "words": ["open question of toucher familiarity", "answer count"],
+      "words": ["open question of toucher familiarity", "answer count", "assumed"],
       "number": 0,
       "description": "The Coan and Packheiser results disagree on whether the identity of the other person matters in adults. Whether this is a construct difference (acute threat response versus cumulative intervention outcome) or a power problem in the n=16 study is not resolved by either source."
     },
     {
-      "words": ["open question of declarative accountability", "answer count"],
+      "words": ["open question of declarative accountability", "answer count", "assumed"],
       "number": 0,
       "description": "Whether accountability alone, without physical presence, reproduces any of the anxiety-reducing effect of an available human answerer is untested. This is the sharpest open question for any traceability-based system."
     },
     {
-      "words": ["open question of calibration gap", "answer count"],
+      "words": ["open question of calibration gap", "answer count", "assumed"],
       "number": 0,
       "description": "No source here measures the accuracy of proximate human answerers against internet sources on the same questions. The claim that familiarity trades accuracy for calibration is asserted, not measured."
     },
     {
-      "words": ["open question of contraindication", "answer count"],
+      "words": ["open question of contraindication", "answer count", "assumed"],
       "number": 0,
       "description": "The indication and contraindication set in v0.0.4 is derived from measured moderators but has not itself been tested. Each item is a falsifiable prediction about when a traceable model helps or harms, and none has been run."
     },
     {
-      "words": ["open question of information dose", "answer count"],
+      "words": ["open question of information dose", "answer count", "assumed"],
       "number": 0,
       "description": "The dose-response curve for possibility space is assumed monotonic in the contraindicated direction and is probably not. There is likely an inverted-U: too few branches conceals the uncertainty, too many enlarges it. The optimum is unmeasured."
     },
     {
-      "words": ["open question of termination criterion", "answer count"],
+      "words": ["open question of termination criterion", "answer count", "assumed"],
       "number": 0,
       "description": "Whether a system that refuses on contraindication is trusted more or less than one that always answers is unknown, and the two effects plausibly run in opposite directions for expert and lay users."
     },
     {
-      "words": ["open question of connectivity loss", "answer count"],
+      "words": ["open question of connectivity loss", "answer count", "assumed"],
       "number": 0,
       "description": "No source here measures public concern about connectivity loss. The claim that the fear is largely absent is inferred from revealed preference (near-zero private mitigation) and from the model's own predictions, not from any attitude survey. A single question in a general population survey would settle it."
     },
     {
-      "words": ["open question of physical infrastructure attack", "answer count"],
+      "words": ["open question of physical infrastructure attack", "answer count", "assumed"],
       "number": 0,
       "description": "The Cloudflare figures are traffic observations from a vendor with a commercial interest in resilience, and the author states the list is not exhaustive. They establish that severe disruptions occurred, not their base rate or trend."
     },
     {
-      "words": ["open question of government directed shutdown", "answer count"],
+      "words": ["open question of government directed shutdown", "answer count", "assumed"],
       "number": 0,
       "description": "Almost every disruption recorded in Q1 2026 was regional and caused by state action or power failure rather than by failure of the network itself. Whether the correctly specified threat model is 'the network breaks', 'the grid fails' or 'a jurisdiction switches me off' changes the mitigation entirely, and this file does not distinguish their probabilities."
     },
     {
-      "words": ["open question of announced drill", "answer count"],
+      "words": ["open question of announced drill", "answer count", "assumed"],
       "number": 0,
       "description": "Whether habituation from a bounded, announced outage transfers at all to an unbounded, unannounced one is asserted here on theoretical grounds and has not been tested for this stimulus class."
     },
     {
-      "words": ["open question of explanation probe", "answer count"],
+      "words": ["open question of explanation probe", "answer count", "assumed"],
       "number": 0,
       "description": "The proposed pre-reveal estimate has an untested downside: asking for a guess first may anchor the user on their own number, so the calibration gain could be offset by an anchoring loss. This is directly testable with an A/B design and should be run before the feature is built."
     },
     {
-      "words": ["open question of infrastructure dependency awareness", "answer count"],
+      "words": ["open question of infrastructure dependency awareness", "answer count", "assumed"],
       "number": 0,
       "description": "Chaos engineering's benefit is documented for systems, not for the humans operating them. Whether a dependency inventory changes individual behaviour, or merely produces a document, is not established by anything in this file."
     },
     {
-      "words": ["open question count"],
+      "words": ["open question count", "assumed"],
       "number": 18,
       "description": "the questions this file raises and none of its sources settles, one value each above"
     },
     {
-      "words": ["answered question count"],
+      "words": ["answered question count", "assumed"],
       "number": 0,
       "description": "no question of the list above is settled by a source of this file yet"
     }

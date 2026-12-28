@@ -53,6 +53,9 @@ include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -78,6 +81,8 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
@@ -146,8 +151,8 @@ class sandbox_link_named extends sandbox_link
         string       $type_fld = ''
     ): bool
     {
-        parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld);
-        if ($this->id() != 0) {
+        $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld);
+        if ($result) {
             if (array_key_exists($name_fld, $db_row)) {
                 if ($db_row[$name_fld] != null) {
                     $this->set_name($db_row[$name_fld]);
@@ -176,8 +181,9 @@ class sandbox_link_named extends sandbox_link
         if (array_key_exists(json_fields::NAME, $api_json)) {
             $this->set_name($api_json[json_fields::NAME]);
         }
+        // also an empty description, which a user sends to clear the description, like sandbox_named::api_mapper
         if (array_key_exists(json_fields::DESCRIPTION, $api_json)) {
-            if ($api_json[json_fields::DESCRIPTION] <> '') {
+            if ($api_json[json_fields::DESCRIPTION] !== null) {
                 $this->description = $api_json[json_fields::DESCRIPTION];
             }
         }
@@ -260,6 +266,55 @@ class sandbox_link_named extends sandbox_link
         $vars[json_fields::TYPE] = $this->type_id($msg);
 
         return $vars;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
+    // which uses the texts of a named link: the description of every link (sandbox_link) and the name given here
+    // (docs/llm/dev-log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
+
+    /**
+     * @return array the json fields of the texts that can be translated, the same as of a named object
+     */
+    function translation_fields(): array
+    {
+        return array_merge([json_fields::NAME], parent::translation_fields());
+    }
+
+    /**
+     * set the texts of this named link from a translation
+     * a translation without name keeps the name e.g. the generated name of a triple
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        parent::set_translation($trl);
+        if ($trl->name !== null) {
+            $this->set_name($trl->name);
+        }
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->name = $db_row[$this->name_field()];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated
+     */
+    function translation_db_fields(): array
+    {
+        return array_merge([$this->name_field()], parent::translation_db_fields());
     }
 
 
@@ -424,7 +479,7 @@ class sandbox_link_named extends sandbox_link
             if ($typ_lst->has_code_id($code_id)) {
                 $result = $this->set_type_id($typ_lst->id($code_id), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $code_id
                 ]);
                 $this->type_id = null;
@@ -459,7 +514,7 @@ class sandbox_link_named extends sandbox_link
             if ($typ_lst->has_name($name)) {
                 $result = $this->set_type_id($typ_lst->id_by_name($name), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $name
                 ]);
                 $this->type_id = null;
@@ -533,7 +588,9 @@ class sandbox_link_named extends sandbox_link
         if ($std_obj->name !== $this->name) {
             $result->name = $this->name;
         }
-        if ($std_obj->description !== $this->description) {
+        // null and '' both mean no description, like sandbox_named::delta, so an empty description clears
+        // only a standard description for the user
+        if (($std_obj->description ?? '') !== ($this->description ?? '')) {
             $result->description = $this->description;
         }
         if ($std_obj->type_id !== $this->type_id) {
@@ -680,7 +737,8 @@ class sandbox_link_named extends sandbox_link
         if ($this->name === null and $obj->name != null) {
             $this->name = $obj->name;
         }
-        if ($this->description === null and $obj->description != '') {
+        // also an empty description, because it can be the overwrite of a user that clears the standard description
+        if ($this->description === null and $obj->description !== null) {
             $this->description = $obj->description;
         }
 
@@ -926,7 +984,8 @@ class sandbox_link_named extends sandbox_link
 
         $lst = parent::db_fields_changed($obj, $msg, $sc_par_lst);
         // for insert statements of user sandbox rows user id fields always needs to be included
-        $lst->add_name_and_description($this, $obj, $do_log, $table_id);
+        $lst->add_name_and_description($this, $obj, $do_log, $table_id,
+            $sc_par_lst->is_usr_tbl() and $sc_par_lst->is_update());
         return $lst;
     }
 

@@ -79,6 +79,8 @@ class user_log_sum_list
     const array DAYS_NAMES = [words::DAYS, words::DASHBOARD, words::LOG, words::USER, words::LIMITS, words::POD];
     // the config.yaml path of the number of users that are sent to the admin dashboard
     const array TOP_NAMES = [words::TOP, words::DASHBOARD, words::LOG, words::USER, words::LIMITS, words::POD];
+    // the config.yaml path of the thresholds from which a user is critical
+    const array THRESHOLD_NAMES = [words::THRESHOLD, words::DASHBOARD, words::LOG, words::USER, words::LIMITS, words::POD];
 
 
     /*

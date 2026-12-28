@@ -34,6 +34,8 @@ namespace Zukunft\ZukunftCom\main\php\web\word;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::SANDBOX . 'ListBase.php';
+// only used by instanceof, which needs no loaded class
+//include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -47,6 +49,7 @@ include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'phrase_types.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\sandbox\ListBase;
@@ -62,6 +65,11 @@ use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 
 class triple_list extends ListBase
 {
+
+    // the loops over many triples e.g. of the verb page, which the test log names while they run (step_progress)
+    const string STEP_BY_VERB = 'triples of a verb';
+    const string STEP_NAMES = 'triple names';
+
 
     /*
      * set and get
@@ -92,6 +100,7 @@ class triple_list extends ListBase
         $trp_lst = new triple_list();
         if ($vrb != null) {
             foreach ($this->lst() as $trp) {
+                $this->step_progress(self::STEP_BY_VERB);
                 if ($trp->has_verb($vrb)) {
                     $trp_lst->add($trp, $msg);
                 }
@@ -135,11 +144,26 @@ class triple_list extends ListBase
     {
         $result = array();
         foreach ($this->lst() as $trp) {
+            $this->step_progress(self::STEP_NAMES);
             if (!$trp->is_hidden($msg)) {
                 $result[] = $trp->name_link($url_arr);
             }
         }
         return $result;
+    }
+
+    /**
+     * name the loop that runs, so that the test log gets a line while a long list is looped (data_object::progress)
+     *
+     * @param string $step the name of the loop e.g. self::STEP_NAMES
+     * @return void
+     */
+    private function step_progress(string $step): void
+    {
+        global $ui_sys;
+        if ($ui_sys instanceof data_object) {
+            $ui_sys->progress($step);
+        }
     }
 
     /**
@@ -166,140 +190,6 @@ class triple_list extends ListBase
             $cols .= $html->td($add_url);
         }
         return $html->tbl($html->tr($cols), styles::STYLE_BORDERLESS);
-    }
-
-    /**
-     * TODO Prio 2 move the relevant parts to other functions
-     * shows all words the link to the given word
-     * returns the html code to select a word that can be edited
-     */
-    function graph(user_message $msg, array $url_arr = []): string
-    {
-        global $ui_sys;
-
-        $html = new html_base();
-        $result = '';
-
-        // check the all minimal input parameters
-        if (isset($this->wrd)) {
-            log_debug('graph->display for ' . $this->wrd->name() . ' called from ' . $html->page_url($url_arr));
-        }
-        $prev_verb_id = 0;
-
-        // loop over the graph elements
-        foreach (array_keys($this->lst()) as $lnk_key) {
-            // reset the vars
-            $directional_link_type_id = 0;
-
-            $lnk = $this->get_by_key($lnk_key, $msg);
-            // get the next link to detect if there is more than one word linked with the same link type
-            // TODO Prio 2 check with a unit test if last element is used
-            if ($this->count() - 1 > $lnk_key) {
-                $next_lnk = $this->get_by_key($lnk_key + 1, $msg);
-            } else {
-                $next_lnk = $lnk;
-            }
-
-            // display type header
-            if (!$lnk->has_verb()) {
-                log_warning('graph->display type is missing');
-            } else {
-                if ($lnk->get_verb_id() <> $prev_verb_id) {
-                    log_debug('graph->display type "' . $lnk->get_verb()->name() . '"');
-
-                    // select the same side of the verb
-                    if ($this->direction == foaf_direction::DOWN) {
-                        $directional_link_type_id = $lnk->get_verb()->id();
-                    } else {
-                        $directional_link_type_id = $lnk->get_verb()->id() * -1;
-                    }
-
-                    // display the link type
-                    if ($lnk->get_verb()->id() == $next_lnk->get_verb()->id()) {
-                        if ($this->wrd != null) {
-                            $result .= $this->wrd->plural();
-                        }
-                        if ($this->direction == foaf_direction::DOWN) {
-                            $result .= " " . $lnk->get_verb()->rev_plural;
-                        } else {
-                            $result .= " " . $lnk->get_verb()->plural();
-                        }
-                    } else {
-                        $result .= $this->wrd->name();
-                        if ($this->direction == foaf_direction::DOWN) {
-                            $result .= " " . $lnk->get_verb()->reverse();
-                        } else {
-                            $result .= " " . $lnk->get_verb()->name;
-                        }
-                    }
-                }
-                $result .= $html->dsp_tbl_start_half();
-                $prev_verb_id = $lnk->get_verb()->id();
-
-                // display the word
-                if ($lnk->fob() == null) {
-                    log_warning('graph->display from is missing');
-                } else {
-                    log_debug('word->dsp_graph display word ' . $lnk->from_name());
-                    $result .= '  <tr>' . "\n";
-                    if ($lnk->tob() != null) {
-                        $dsp_obj = $lnk->tob()->get_dsp_obj();
-                        $result .= $dsp_obj->dsp_tbl_cell(0);
-                    }
-                    $api_msg = new user_message(); // not reported: a legacy display function without a message, see graph
-                    $lnk_ui = new triple_ui($lnk->api_json([], $api_msg));
-                    $result .= $lnk_ui->btn_edit($lnk->fob()->dsp_obj());
-                    if ($lnk->fob() != null) {
-                        $dsp_obj = $lnk->fob()->get_dsp_obj();
-                        $result .= $dsp_obj->dsp_unlink($lnk->id());
-                    }
-                    $result .= '  </tr>' . "\n";
-                }
-
-                // use the last word as a sample for the new word type
-                $last_linked_word_id = 0;
-                if ($lnk->get_verb()->id() == $ui_sys->typ_lst_cache->vrb->id(verbs::FOLLOW)) {
-                    $last_linked_word_id = $lnk->get_to()->id();
-                }
-
-                // in case of the verb "following" continue the series after the last element
-                $start_id = 0;
-                if ($lnk->get_verb()->id() == $ui_sys->typ_lst_cache->vrb->id(verbs::FOLLOW)) {
-                    $start_id = $last_linked_word_id;
-                    // and link with the same direction (looks like not needed!)
-                    /* if ($directional_link_type_id > 0) {
-                      $directional_link_type_id = $directional_link_type_id * -1;
-                    } */
-                } else {
-                    if ($lnk->fob() == null) {
-                        log_warning('graph->display from is missing');
-                    } else {
-                        $start_id = $lnk->fob()->id(); // to select a similar word for the verb following
-                    }
-                }
-
-                if ($lnk->get_verb()->id() <> $next_lnk->get_verb()->id()) {
-                    if ($lnk->fob() == null) {
-                        log_warning('graph->display from is missing');
-                    } else {
-                        $start_id = $lnk->fob()->id();
-                    }
-                    // give the user the possibility to add a similar word
-                    $result .= '  <tr>';
-                    $result .= '    <td>';
-                    // TODO Prio 1 add a tooltip like "Add similar word",
-                    //                            $html->url_back(views::WORD_ADD_ID, 0, $url_arr, 'verb=' .
-                    //                                $directional_link_type_id . '&word=' . $start_id . '&type=' . $lnk->tob()->type_id)
-                    $result .= '      ' . $lnk->tob()->btn_add();
-                    $result .= '    </td>';
-                    $result .= '  </tr>';
-
-                    $result .= $html->dsp_tbl_end();
-                    $result .= '<br>';
-                }
-            }
-        }
-        return $result;
     }
 
 

@@ -25,5 +25,6 @@ PREPARE component_by_name FROM
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
                                 AND u.user_id = ?
+                                AND u.language_id = 1
          WHERE (u.component_name = ? OR (s.component_name = ?
            AND u.component_name IS NULL))';

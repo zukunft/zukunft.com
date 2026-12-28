@@ -32,6 +32,7 @@
 
 namespace Zukunft\ZukunftCom\main\php\shared;
 
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 
 class api
@@ -42,6 +43,8 @@ class api
      */
 
     const string HOST_SAME = '/';
+    // the static start page index.html in the docroot
+    const string START_PAGE = self::HOST_SAME;
 
     // to select the configuration part that should be updated in the frontend e.g. all, frontend or user
     const string CONFIG_ALL = 'all';
@@ -58,19 +61,45 @@ class api
     const string MAIN_SCRIPT_EXT = self::SCRIPT_PATH_NAME . 'view.php';
     const string MAIN_SCRIPT = self::SCRIPT_PATH . 'view.php';
     const string ABOUT_SCRIPT = self::SCRIPT_PATH . 'about.php';
-    const string PRIVACY_SCRIPT = self::SCRIPT_PATH . 'privacy_policy.html';
+    // shows a markdown document of /docs/ as html (see http/docs.php)
+    const string DOCS_SCRIPT = self::SCRIPT_PATH . 'docs.php';
     // the server admin page has its own authentication (see http/server_admin.php)
     const string SERVER_ADMIN_SCRIPT = self::SCRIPT_PATH . 'server_admin.php';
-    const string FIND_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::WORD_FIND_ID;
-    const string LOGIN_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_ID;
-    const string SIGNUP_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::SIGNUP_ID;
-    const string LOGIN_ACTIVATE_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_ACTIVATE_ID;
-    const string LOGOUT_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGOUT_ID;
-    const string RESET_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_RESET_ID;
+    // creates the pdf of the posted data of the calculator editor (see http/calculator_pdf.php)
+    const string CALCULATOR_PDF_SCRIPT = self::SCRIPT_PATH . 'calculator_pdf.php';
+    // with the code id of the view, so that the url is the same on every pod; a page with the view cache writes the
+    // id of its pod (see html_base::view_url)
+    const string FIND_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::WORD_FIND;
+    const string LOGIN_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN;
+    const string SIGNUP_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::SIGNUP;
+    const string LOGIN_ACTIVATE_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_ACTIVATE;
+    const string LOGOUT_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGOUT;
+    const string RESET_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_RESET;
 
     // the http header name of the per session anti csrf token that must be sent with every
     // api write call of a session (see server_guard::csrf_token_valid)
     const string CSRF_TOKEN_HEADER = 'X-CSRF-Token';
+    // the key of the anti csrf header in the server vars of php, which is the header name in upper case with HTTP_
+    const string CSRF_TOKEN_SERVER_KEY = 'HTTP_X_CSRF_TOKEN';
+    // the http headers with which the own html frontend sends the pod secret of the .env and the id of the visitor
+    // with each api call (see server_guard::from_own_frontend and rest_call::frontend_headers)
+    const string POD_SECRET_HEADER = 'X-Zukunft-Pod-Secret';
+    const string POD_SECRET_SERVER_KEY = 'HTTP_X_ZUKUNFT_POD_SECRET';
+    const string POD_USER_HEADER = 'X-Zukunft-Pod-User';
+    const string POD_USER_SERVER_KEY = 'HTTP_X_ZUKUNFT_POD_USER';
+    // the http header with which a client asks for a status line of a slow api call before the answer
+    // (see api_status), so that a client that does not read them gets the answer as before
+    const string STATUS_HEADER = 'X-Zukunft-Status';
+    const string STATUS_SERVER_KEY = 'HTTP_X_ZUKUNFT_STATUS';
+    const string STATUS_REQUESTED = '1';
+    // the http header that asks a proxy to pass each part of an answer at once e.g. the start of a slow page
+    const string HEADER_NO_BUFFERING = 'X-Accel-Buffering: no';
+    // the http headers of every api answer, sent with its first part, which is the first status line of a slow call
+    const array ANSWER_HEADERS = [
+        'Access-Control-Allow-Origin: *',
+        'Content-Type: application/json; charset=' . def::ENCODING,
+        'Access-Control-Allow-Methods: GET,POST,PUT,DELETE'
+    ];
     // the http header that names if an api answer comes from the cache, sent only if def::DEBUG_API_CACHE is true
     const string CACHE_HEADER = 'X-Zukunft-Cache';
     const string CACHE_HIT = 'hit';
@@ -83,15 +112,15 @@ class api
     const string RESET_FORWARD = DIRECTORY_SEPARATOR . 'reset';
     const string LOGOUT_FORWARD = DIRECTORY_SEPARATOR . 'logout';
     const string FIND_FORWARD = DIRECTORY_SEPARATOR . 'find';
-    // the view that each static forward page in the docroot opens; the test run rewrites a page
-    // if its view id has changed (see html_base::forward_page and base_ui_tests)
+    // the code id of the view that each static forward page in the docroot opens, which is the same on every pod;
+    // the test run writes the pages (see html_base::forward_page and base_ui_tests)
     const array FORWARD_VIEWS = [
-        self::LOGIN_FORWARD => views::LOGIN_ID,
-        self::SIGNUP_FORWARD => views::SIGNUP_ID,
-        self::LOGIN_ACTIVATE_FORWARD => views::LOGIN_ACTIVATE_ID,
-        self::LOGOUT_FORWARD => views::LOGOUT_ID,
-        self::FIND_FORWARD => views::WORD_FIND_ID,
-        self::SETTINGS_REL => views::SYSTEM_CONFIG_ID,
+        self::LOGIN_FORWARD => views::LOGIN,
+        self::SIGNUP_FORWARD => views::SIGNUP,
+        self::LOGIN_ACTIVATE_FORWARD => views::LOGIN_ACTIVATE,
+        self::LOGOUT_FORWARD => views::LOGOUT,
+        self::FIND_FORWARD => views::WORD_FIND,
+        self::SETTINGS_REL => views::SYSTEM_CONFIG,
     ];
     const string URL_DEV = THIS_URL . api::MAIN_SCRIPT_EXT . url_var::PAR . url_var::MASK . url_var::EQ;
 
@@ -157,6 +186,10 @@ class api
     const string JSON_LIST_SYSTEM_PHRASES = 'system_phrases';
     const string JSON_LIST_SYSTEM_FORMULAS = 'system_formulas';
     const string JSON_LIST_PHRASE_IDS = 'phrase_ids';
+    // the phrases that a result of the phrase_ids may have at most, e.g. the context of the results of a table
+    const string JSON_LIST_CONTEXT_IDS = 'context_ids';
+    // the page of a value or result list answer, starting with 0, which the answer fills up to the row limit of the backend
+    const string JSON_LIST_PAGE = 'page';
 
 
     /*
@@ -189,6 +222,16 @@ class api
         if ($msg_ok) {
             if (array_key_exists($body_key, $api_msg)) {
                 $body = $api_msg[$body_key];
+            } elseif (array_is_list($api_msg)) {
+                // a list api e.g. wordList sends the json list of the objects without header
+                $body = $api_msg;
+            } elseif (array_key_exists(json_fields::MSG, $api_msg)) {
+                // the error answer of controller::get_response has no header, and the caller shows its text
+                $body = $api_msg;
+            } elseif (array_key_exists(url_var::ID, $api_msg)
+                and array_diff(array_keys($api_msg), [url_var::ID, json_fields::API_TIME]) == []) {
+                // the answer of a saved change has only the id and no header (controller::curl_response)
+                $body = $api_msg;
             } else {
                 // TODO Prio 3 activate next line and avoid these cases
                 // $msg_ok = false;

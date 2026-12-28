@@ -37,17 +37,23 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST . 'formulas.php';
 include_once paths::SHARED_ENUM . 'chart_types.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_phrases.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_verbs;
@@ -56,16 +62,22 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class phrase_list_read_tests
 {
+
+    // the German names of solution_prio.json that the start table shows with q=de
+    const string POPULISM_DE = 'Populismus';
+    const string POTENTIAL_LOSS_DE = 'potenzieller Verlust';
 
     function run(test_cleanup $t): void
     {
@@ -109,6 +121,24 @@ class phrase_list_read_tests
         // negative: an empty list has no ids
         $test_name = 'an empty phrase list has no ids';
         $t->assert($test_name, new phrase_list($t->usr1)->obj_id_lst(), []);
+        // the table of a page in German names the phrases of its numbers with one more call of api/phraseList by
+        // their ids, which translates the names like load_by_ids
+        $test_name = 'the phrase names by ids are in the language of the request';
+        $msg_de = new user_message($t->usr1); // the message of a request with q=de
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $phr_ids = new phr_ids([word_names::POPULISM_ID, -triple_names::POTENTIAL_LOSS_ID]);
+        $lst = new phrase_list($t->usr1);
+        $lst->load_names_by_ids($phr_ids, $msg_de);
+        $lst->translate($msg_de);
+        $t->assert_contains($test_name, $lst->names(), [self::POPULISM_DE, self::POTENTIAL_LOSS_DE]);
+        $t->assert_msg($test_name, $msg_de);
+        $msg_de->reset();
+        // negative: the request in the default language keeps the names of the default language
+        $test_name = '... but in the default language without a language of the request';
+        $lst = new phrase_list($t->usr1);
+        $lst->load_names_by_ids($phr_ids, $msg);
+        $lst->translate($msg);
+        $t->assert_contains($test_name, $lst->names(), [word_names::POPULISM, triple_names::POTENTIAL_LOSS]);
         $test_name = 'Switzerland is part of the phrase list staring with S';
         $switzerland = new phrase($t->usr1);
         $switzerland->load_by_name(words::CH, $msg);
@@ -122,7 +152,8 @@ class phrase_list_read_tests
             . '" are the constant triple and the word';
         $lst = new phrase_list($t->usr1);
         $lst->load_like(word_names::MATH_PATTERN, $msg);
-        $t->assert($test_name, $lst->names(), [triple_names::MATH_CONST, word_names::MATH]);
+        $seed_names = $t->phrase_names_without_test_rows($lst);
+        $t->assert($test_name, $seed_names, [triple_names::MATH_CONST, word_names::MATH]);
 
         // before anything is typed the phrase select offers the base phrases, which the frontend
         // knows by name and id without a backend call (see phrase_list_ui::load_fallback), so the
@@ -165,21 +196,26 @@ class phrase_list_read_tests
         $phr = new phrase($t->usr1);
         $phr->load_by_name(triple_names::GLOBAL_PROBLEM, $msg);
         $lst = new phrase_list($t->usr1);
+        $empty_before = count($t->open_log_ids(word_list::EMPTY_SEARCH, $msg));
         $lst->load_by_phr($phr, $msg, null, foaf_direction::DOWN);
         $t->assert_contains($test_name, $lst->names(), triple_names::GLOBAL_WARMING_PROBLEM);
         $this->assert_names_file($t, '... and are the saved fixed list',
             $this->names_by_id($lst), 'list_global_problem_children.csv');
+        // negative: the load by phrase does not search the linked words of an empty word list
+        $test_name = '... without an entry about an empty word list in the system log';
+        $t->assert($test_name, count($t->open_log_ids(word_list::EMPTY_SEARCH, $msg)) - $empty_before, 0);
         // read by the verb (the verb page lists the triples that use the verb)
         $test_name = 'the triples with the verb "is a" contain the global warming problem';
         $t_vrb = new test_verbs($t);
         $trp_lst = new triple_list($t->usr1);
         $trp_lst->load_by_verb($t_vrb->verb_is(), $msg, false, sql_db::ROW_MAX);
-        $t->assert_contains($test_name, $trp_lst->names(), triple_names::GLOBAL_WARMING_PROBLEM);
+        // reads all triples of the verb, which are more than thousand
+        $t->assert_contains($test_name, $trp_lst->names(), triple_names::GLOBAL_WARMING_PROBLEM, $t::TIMEOUT_LIMIT_LONG);
         $names_by_id = [];
         foreach ($trp_lst->lst() as $trp) {
             // a triple of a test word is created and deleted by every run, so its id changes
             // each time and it is no part of the fixed list of the seed data
-            if (!in_array($trp->get_from()?->name(), word_names::TEST_WORDS)) {
+            if (!$this->uses_test_word($trp)) {
                 $names_by_id[$trp->id() * -1] = $trp->name();
             }
         }
@@ -216,17 +252,25 @@ class phrase_list_read_tests
         //      but Switzerland is expected to be related
         //$t->assert_contains($test_name, $phr_lst->names(), array(words::TN_ZH, words::TN_CH));
 
+        // the verb "are" gives the phrases that are a city, which are read from the database
+        $test_name = 'test the verb "are" by getting the phrases that are a city';
+        $wrd_city = $t_db->load_word($msg, word_names::CITY);
+        $city_lst = $wrd_city->are($msg);
+        $target = new test_phrases($t)->phrase_list_cities();
+        // TODO Prio 2 activate
+        //$t->assert_contains($test_name, $city_lst->names(), $target->names());
+
 
         $t->subheader($ts . 'linked sides');
 
         // a list load fills the from and to of each link with the id and the name only, so a
         // triple nested as the from of a link carries no from and to of its own; the frontend
         // needs them e.g. to match the parts of the "potential loss" column, so load_linked_sides
-        // adds them with one read; the column definitions of the mayor tier are such links,
+        // adds them with one read; the column definitions of the major tier are such links,
         // because the "column potential loss" definition is built from the triple "potential loss"
         $lst = new phrase_list($t->usr1);
         $tier = new phrase($t->usr1);
-        $tier->set_obj_from_id(triple_names::SYSTEM_COLUMN_MAYOR_ID * -1);
+        $tier->set_obj_from_id(triple_names::SYSTEM_COLUMN_MAJOR_ID * -1);
         $lst->load_by_phr($tier, $msg, null, foaf_direction::DOWN);
         $col_phr = $lst->get_by_name(triple_names::COLUMN_POTENTIAL_LOSS, $msg);
         $test_name = 'the column definitions of a tier are loaded';
@@ -350,6 +394,20 @@ class phrase_list_read_tests
      * @param string $file_name the name of the expected csv file in the phrase resource folder
      * @return void
      */
+    /**
+     * @param triple $trp a triple loaded from the database
+     * @return bool true if the from or the to of the triple is a test word, e.g. a seed word linked to a test word
+     */
+    private function uses_test_word(triple $trp): bool
+    {
+        $from_name = $trp->get_from()?->name();
+        $to_name = $trp->get_to()?->name();
+        // Bremen is no reserved test name, but only the add word workflow writes it with its
+        // "is a" triples e.g. "Bremen (big city)" (see word_write_url_tests::add_word_with_suggestions)
+        $test_names = array_merge(word_names::TEST_WORDS, [word_names::BREMEN]);
+        return (in_array($from_name, $test_names) or in_array($to_name, $test_names));
+    }
+
     private function assert_names_file(test_cleanup $t, string $test_name, array $names_by_id, string $file_name): void
     {
         $lib = new library();
@@ -360,7 +418,7 @@ class phrase_list_read_tests
         $csv_text = implode("\n", $csv_lines) . "\n";
         $csv_file_path = test_paths::UNIT_RES . 'phrase' . DIRECTORY_SEPARATOR . $file_name;
         if (file_exists($csv_file_path)) {
-            $t->assert_file($test_name, $csv_text, $csv_file_path);
+            $t->assert_file($test_name, $csv_text, $csv_file_path, test_files::CSV);
         } else {
             $t->assert_true($test_name . ' and the expected file exists', false);
             if (test_files::AUTO_UPDATE_TEST_FILES) {

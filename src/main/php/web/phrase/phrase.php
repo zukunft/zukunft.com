@@ -48,6 +48,9 @@ include_once html_paths::VERB . 'verb_list.php';
 //include_once html_paths::WORD . 'word.php';
 //include_once html_paths::WORD . 'word_list.php';
 include_once html_paths::WORD . 'triple.php';
+// after the triple, which loads the reference classes in the order they need
+include_once html_paths::REF . 'ref.php';
+include_once html_paths::SHARED_CONST . 'chars.php';
 include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST . 'words.php';
@@ -55,6 +58,7 @@ include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'ref_types.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED . 'api.php';
 include_once html_paths::SHARED . 'json_fields.php';
@@ -62,6 +66,7 @@ include_once html_paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\ref\ref;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
@@ -70,12 +75,15 @@ use Zukunft\ZukunftCom\main\php\web\verb\verb_list;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -83,6 +91,11 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class phrase extends combine_named
 {
+
+    // the qualifier in brackets at the end of a name that tells two meanings apart e.g. " (Skalierung)"
+    const string QUALIFIER_PATTERN = '/\s+\([^()]*\)$/u';
+    // between the full name and the description in the tooltip of a name without its qualifier
+    const string TIP_SEP = ': ';
 
     /*
      * construct and map
@@ -113,7 +126,7 @@ class phrase extends combine_named
         } elseif ($obj instanceof word) {
             $obj->url_mapper($url_array, $msg, $dto);
         } else {
-            $msg->add_error_text('Phrase class missing in url ' . json_encode($url_array));
+            $msg->add_error_text('Phrase class missing in url ' . json_encode(url_var::without_secrets($url_array)));
         }
         return $msg;
     }
@@ -185,17 +198,6 @@ class phrase extends combine_named
         return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
     }
 
-    /**
-     * set the vars of this phrase html display object bases on the api message
-     * @param string $json_api_msg an api json message as a string
-     * @param user_message $msg ok or a warning e.g. if the server version does not match
-     * @return bool true if the mapping has been completed successfully
-     */
-    function set_from_json(string $json_api_msg, user_message $msg): bool
-    {
-        return $this->api_mapper(json_decode($json_api_msg, true), $msg);
-    }
-
 
     /*
      * set and get
@@ -246,7 +248,8 @@ class phrase extends combine_named
     function get_verb(): ?verb
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_verb();
+            // null safe, because a phrase without an object counts as a triple and the unit symbol asks every phrase
+            return $this->obj()?->get_verb();
         } else {
             return null;
         }
@@ -267,7 +270,7 @@ class phrase extends combine_named
     function get_from(): ?phrase
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_from();
+            return $this->obj()?->get_from();
         } else {
             return null;
         }
@@ -276,7 +279,7 @@ class phrase extends combine_named
     function get_to(): ?phrase
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_to();
+            return $this->obj()?->get_to();
         } else {
             return null;
         }
@@ -444,13 +447,15 @@ class phrase extends combine_named
     }
 
     /**
-     * the unit of a number in a field or a table cell, shortened by its symbol like behind a number
+     * the unit of a number in a field or a table cell, shortened by its symbol; unlike number_symbol a unit that is a
+     * symbol itself e.g. "USD" is shown as it is and not by the symbol of its owner "$", like the calculator page of
+     * the browser (calculator_json.js unitOf), whose seed has no symbols of the owner
      *
-     * @return string the symbol of this unit e.g. "kWh/a" or "€" for "EUR", else the name of this phrase
+     * @return string the symbol of this unit e.g. "kWh/a" or "x" of factor, else the name of this phrase e.g. "USD"
      */
     function unit_text(user_message $msg): string
     {
-        $result = $this->symbol_owner()->symbol_name($msg);
+        $result = $this->symbol_name($msg);
         if ($result == '') {
             $result = $this->name();
         }
@@ -460,14 +465,29 @@ class phrase extends combine_named
     /**
      * the name of the symbol that stands for this phrase, e.g. "%" for percent or "x" for the
      * factor, taken from the request cache, which knows the symbol only if the page has loaded
-     * the triple that defines it (see phrase_list::symbol_of)
+     * the triple that defines it (see phrase_list::symbol_of); a quotient or a product without
+     * an own symbol shows the symbols of its parts e.g. "kWh/kWp·a" for {{kWh per kWp} per year}
      *
      * the symbol is nowhere coded, so an empty result is a normal state and never an error: the
      * caller then shows the number without the symbol and names the phrase like any other
      *
-     * @return string the symbol name, empty if the cache knows no symbol of this phrase
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbol name, empty if the cache knows no symbol of this phrase and it is no quotient or product
      */
     function symbol_name(user_message $msg): string
+    {
+        $result = $this->own_symbol_name($msg);
+        if ($result == '') {
+            $result = $this->derived_symbol_name($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbol of this phrase that the request cache knows e.g. "kWh", empty if it knows none
+     */
+    private function own_symbol_name(user_message $msg): string
     {
         global $ui_sys;
 
@@ -480,6 +500,72 @@ class phrase extends combine_named
             }
         }
         return $symbol?->name() ?? '';
+    }
+
+    /**
+     * a unit like kWh/kWp·a is no word but built from the symbols of the parts of its triple, each falling back to
+     * its name, so that nothing is lost; a quotient whose from is a quotient joins the second divisor with "·",
+     * because a unit symbol has one slash only, and every other derived part is set in brackets
+     *
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbols of the parts joined by "/" or "⋅", empty if this phrase is no quotient or product
+     */
+    private function derived_symbol_name(user_message $msg): string
+    {
+        $result = '';
+        $op = $this->unit_operator();
+        $from = $this->get_from();
+        $to = $this->get_to();
+        if ($op == chars::DIV and $from->derived_operator($msg) == chars::DIV) {
+            $result = $from->unit_text($msg) . chars::UNIT_DIVISOR_JOIN . $to->unit_part_text($msg);
+        } elseif ($op != '') {
+            $result = $from->unit_part_text($msg) . $op . $to->unit_part_text($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the operator of a unit symbol by the verb of this triple: "/" for per, "⋅" for times, empty for
+     *                another verb, a word or a triple without both parts
+     */
+    private function unit_operator(): string
+    {
+        $result = '';
+        if ($this->get_from() != null and $this->get_to() != null) {
+            $result = match ($this->get_verb()?->get_code_id()) {
+                verbs::PER => chars::DIV,
+                verbs::TIMES => chars::UNIT_TIMES,
+                default => '',
+            };
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the operator of the symbol that is derived for this phrase, empty if it has an own symbol
+     */
+    private function derived_operator(user_message $msg): string
+    {
+        $result = '';
+        if ($this->own_symbol_name($msg) == '') {
+            $result = $this->unit_operator();
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the unit text of this phrase as a part of a quotient or a product, in brackets if it is derived
+     *                itself e.g. "CHF/(kW⋅h)", so that the symbol reads as the triple means it
+     */
+    private function unit_part_text(user_message $msg): string
+    {
+        $result = $this->unit_text($msg);
+        if ($this->derived_operator($msg) != '') {
+            $result = chars::BRACKET_OPEN . $result . chars::BRACKET_CLOSE;
+        }
+        return $result;
     }
 
     /**
@@ -644,7 +730,7 @@ class phrase extends combine_named
         // e.g. for "Swiss franc is a currency" collect all currencies: Swiss franc, Euro and US Dollar
         foreach ($phr_lst->children($this, $msg)->lst() as $is_a_trp) {
             $vrb = $is_a_trp->get_verb();
-            if ($vrb?->id() == verbs::IS_ID) {
+            if ($vrb?->get_code_id() == verbs::IS) {
                 foreach ($phr_lst->parents($is_a_trp->get_to(), $msg, $vrb)->lst() as $sibling) {
                     $result->add_phrase($sibling);
                 }
@@ -713,10 +799,54 @@ class phrase extends combine_named
     {
         if ($this->own_view_id() > 0) {
             $html = new html_base();
-            return $html->ref($html->url_back($this->own_view_id(), $this->id()), $this->name(), $this->get_description());
+            return $this->name_link_to($html->url_back($this->own_view_id(), $this->id()));
         } else {
             return $this->obj()->name_link();
         }
+    }
+
+    /**
+     * the name of the phrase as a link to a page that the caller has selected, e.g. the calculator
+     * of a table row or the list behind the "..." of a table cell
+     *
+     * @param string $url the url of the page that the name should open
+     * @returns string the html code of the phrase name with its description as the tooltip
+     */
+    function name_link_to(string $url): string
+    {
+        $html = new html_base();
+        return $html->ref($url, $this->name(), $this->get_description());
+    }
+
+    /**
+     * the name without its qualifier in brackets as the link body, e.g. "Billion" for the scaling
+     * "Billion (Skalierung)" in a column header, where the number already says which meaning is used;
+     * the tooltip names the full name, so the qualifier can still be read
+     *
+     * @returns string the html code of the name without the qualifier, the one of name_link for a name without one
+     */
+    function name_link_short(): string
+    {
+        $result = $this->name_link();
+        $short = $this->name_without_qualifier();
+        if ($short != $this->name()) {
+            $html = new html_base();
+            $url = $html->url_back($this->view_id(), $this->id());
+            $tip = $this->name();
+            if (($this->get_description() ?? '') != '') {
+                $tip .= self::TIP_SEP . $this->get_description();
+            }
+            $result = $html->ref($url, $short, $tip);
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the name without the qualifier in brackets at its end e.g. "Billion" for "Billion (Skalierung)"
+     */
+    function name_without_qualifier(): string
+    {
+        return preg_replace(self::QUALIFIER_PATTERN, '', $this->name());
     }
 
     /**
@@ -760,26 +890,50 @@ class phrase extends combine_named
     /**
      * the default view of the phrase e.g. the calculator of example PV installation, which a link
      * calls with the phrase id, negative for a triple (see frontend::dbo_for_url); only a phrase
-     * view takes a phrase id, so any other default view is not used
+     * view takes a phrase id, so any other default view is not used; instead of the simple calculator
+     * the full page is used if the config of the user asks for it (config::links_simple_calculator)
      *
      * @return int the database id of the default phrase view of the phrase or 0 if it has none
      */
     function own_view_id(): int
     {
+        global $ui_sys;
         $msk_id = $this->obj()?->view_id() ?? 0;
-        return in_array($msk_id, views::PHRASE_MASKS_IDS) ? $msk_id : 0;
+        $code_id = url_var::view_code_id($msk_id);
+        if ($code_id === views::SIMPLE_CALCULATOR and $ui_sys?->cfg?->links_simple_calculator() === false) {
+            $msk_id = url_var::view_id(views::CALCULATOR);
+        }
+        return in_array($code_id, views::PHRASE_MASKS_CODE_IDS, true) ? $msk_id : 0;
     }
 
     /**
-     * @return int the view id that name_link uses for this phrase class
+     * @return bool true if this phrase is a triple by which a phrase with a calculator view refines
+     *              another phrase, e.g. "global climate change cost 2026" refines "potential loss",
+     *              so that the calculator explains the numbers of that phrase (phrase_list::calculator_url)
      */
-    private function view_id(): int
+    function is_calculator_refinement(): bool
     {
-        if ($this->is_triple()) {
-            return views::TRIPLE_ID;
-        } else {
-            return views::WORD_ID;
-        }
+        $refines = ($this->get_verb()?->get_code_id() == verbs::REFINES);
+        $refines_phrase = ($refines and $this->get_to() != null);
+        $from_view_id = $refines_phrase ? ($this->get_from()?->own_view_id() ?? 0) : 0;
+        return in_array(url_var::view_code_id($from_view_id), views::CALCULATOR_VIEWS, true);
+    }
+
+    /**
+     * @return int|string the view that name_link uses for this phrase class as html_base::view_for_url names it, also the
+     *                    back target of a page that the phrase opens
+     */
+    function view_id(): int|string
+    {
+        return html_base::view_for_url($this->is_triple() ? views::TRIPLE : views::WORD);
+    }
+
+    /**
+     * @return int|string the edit view of the word or the triple as html_base::view_for_url names it e.g. to change the description
+     */
+    function edit_view_id(): int|string
+    {
+        return html_base::view_for_url($this->is_triple() ? views::TRIPLE_EDIT : views::WORD_EDIT);
     }
 
     /**
@@ -946,5 +1100,384 @@ class phrase extends combine_named
         }
         log_debug('for ' . $this->dsp_id());
         return $result;
+    }
+
+
+    /*
+     * wikipedia
+     */
+
+    /**
+     * the page that offers the description or the wikidata id that the backend takes from the
+     * wikipedia page of this phrase, so that the user confirms them like an own change
+     *
+     * @param array $url_array the url of the refresh icon with the edit view and the id of this phrase
+     * @param user_message $msg with the requesting user and to tell why nothing can be taken from wikipedia
+     * @return array the url of the reference add page or of the confirm page, or of the edit view if wikipedia cannot be read
+     */
+    function wikipedia_confirm_url(array $url_array, user_message $msg): array
+    {
+        $id = $this->obj_id();
+        $usr_id = $msg->usr?->id() ?? 0;
+        $old = $this->new_obj();
+        $new = $this->new_obj();
+        $refresh = [url_var::REFRESH => url_var::REFRESH_WIKIPEDIA, url_var::INCL_RELATED => url_var::TRUE];
+        $edit_url = $url_array;
+        unset($edit_url[url_var::REFRESH]);
+        // if wikipedia cannot be read, the user stays on the page of the phrase with the message why
+        $result = $this->url_of_page($edit_url);
+        // the phrase as stored is the from side of the confirm page and the wikipedia answer the to side
+        if ($old->load_by_id_with_related($id, $msg, $usr_id)
+            and $new->load_by_id($id, $msg, $refresh, $usr_id)) {
+            $result = $this->confirm_url_of_refresh($edit_url, $old, $new, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the url of the refresh e.g. with the edit view of this phrase
+     * @return array the url of the default page of this phrase, where the refresh icon has been pressed
+     */
+    private function url_of_page(array $url_array): array
+    {
+        $result = $url_array;
+        $result[url_var::MASK] = $this->view_id();
+        $result[url_var::ID] = $this->obj_id();
+        return $result;
+    }
+
+    // the row of the wikidata reference on the confirm page of a wikipedia refresh (see url_var::REF_ROW)
+    const int REFRESH_WIKIDATA_ROW = 1;
+
+    /**
+     * one confirm page for all that the wikipedia refresh takes over: the description and, as a
+     * reference row, the add of the missing or the change of the different wikidata reference;
+     * if neither wikipedia nor the phrase names a wikidata item, the user stays on the page of the
+     * phrase and is told that no wikidata link has been found, and if the description and the
+     * wikidata id are already those of wikipedia, the user stays there and is told so
+     *
+     * @param array $url_array the url of the edit view of this phrase without the refresh
+     * @param word|triple $old the phrase as stored
+     * @param word|triple $new the phrase with the description and the references taken from wikipedia
+     * @param user_message $msg to report a problem of the url mapping, that wikipedia names no wikidata item or that nothing is to update
+     * @return array the url of the confirm page with the description and the reference rows, or of the page of the phrase
+     */
+    function confirm_url_of_refresh(array $url_array, word|triple $old, word|triple $new, user_message $msg): array
+    {
+        $new_key = $this->wikidata_id($new);
+        if ($new_key == '') {
+            $msg->add_finding_with_vars(msg_id::WIKIPEDIA_NO_WIKIDATA, [msg_id::VAR_NAME => $old->name()]);
+            $result = $this->url_of_page($url_array);
+        } elseif ($this->is_in_line_with_wikipedia($old, $new)) {
+            $this->add_in_line_message($old, $new, $msg);
+            $result = $this->url_of_page($url_array);
+        } else {
+            $result = $this->description_url_of_refresh($url_array, $old, $new, $msg);
+            $wd_ref = $old->ref_lst?->get_by_type_code_id(ref_types::WIKIDATA);
+            $old_key = $wd_ref?->external_key() ?? '';
+            // the wikidata item of the phrase needs no reference change
+            if ($new_key != $old_key) {
+                $row_url = $this->wikidata_row_url($wd_ref, $new_key);
+                $result = array_merge($result, $row_url);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param word|triple $old the phrase as stored
+     * @param word|triple $new the phrase with the description and the references taken from wikipedia
+     * @return bool true if the stored description and wikidata id are those of wikipedia, so that nothing is to confirm
+     */
+    private function is_in_line_with_wikipedia(word|triple $old, word|triple $new): bool
+    {
+        // === because == would compare two numeric texts as numbers
+        $same_description = ($old->get_description() === $new->get_description());
+        $same_wikidata_id = ($this->wikidata_id($old) === $this->wikidata_id($new));
+        return ($same_description and $same_wikidata_id);
+    }
+
+    /**
+     * @param word|triple $old the phrase as stored to name it in the message
+     * @param word|triple $new the phrase as the backend answers the refresh with the time of the wikipedia page
+     * @param user_message $msg to tell the user that nothing is to update, which is an info and no warning
+     * @return void
+     */
+    private function add_in_line_message(word|triple $old, word|triple $new, user_message $msg): void
+    {
+        $wiki_ref = $new->ref_lst?->get_by_type_code_id(ref_types::WIKIPEDIA);
+        $time = $wiki_ref?->page_time_text($msg) ?? '';
+        if ($time == '') {
+            $msg->add(msg_id::WIKIPEDIA_IN_LINE_NO_TIME, [msg_id::VAR_NAME => $old->name()], true);
+        } else {
+            $vars = [msg_id::VAR_NAME => $old->name(), msg_id::VAR_TIME => $time];
+            $msg->add(msg_id::WIKIPEDIA_IN_LINE, $vars, true);
+        }
+    }
+
+    /**
+     * @param ref|null $wd_ref the stored wikidata reference of this phrase, null if it has none
+     * @param string $new_key the wikidata id of the wikipedia page e.g. "Q71"
+     * @return array the url vars of the reference row that adds or changes the wikidata reference
+     */
+    private function wikidata_row_url(?ref $wd_ref, string $new_key): array
+    {
+        $fields = [
+            url_var::ACTION => url_var::CRUD_CREATE,
+            url_var::REF_TYPE => $this->wikidata_type_id(),
+            url_var::EXTERNAL_KEY => $new_key,
+        ];
+        $pre_fields = [];
+        if ($wd_ref != null) {
+            $fields[url_var::ACTION] = url_var::CRUD_UPDATE;
+            $fields[url_var::REF] = $wd_ref->id();
+            $pre_fields = [
+                url_var::REF_TYPE => $wd_ref->predicate_id(),
+                url_var::EXTERNAL_KEY => $wd_ref->external_key(),
+            ];
+        }
+        $row = self::REFRESH_WIKIDATA_ROW;
+        return url_var::ref_row_url_array([$row => $fields], [$row => $pre_fields]);
+    }
+
+    /**
+     * @param array $url_array the url of the edit view of this phrase without the refresh
+     * @param word|triple $old the phrase as stored
+     * @param word|triple $new the phrase with the description taken from wikipedia
+     * @param user_message $msg to report a problem of the url mapping of the stored phrase
+     * @return array the url of the confirm page with the changed description
+     */
+    private function description_url_of_refresh(array $url_array, word|triple $old, word|triple $new, user_message $msg): array
+    {
+        // the confirm writes the complete phrase like an edit form, e.g. a triple with its from,
+        // verb and to, and the '8' values of the stored phrase limit the write to the description;
+        // the stored name is carried unchanged, because without it the update would remove the given
+        // name of a triple (see docs/llm/pending_prio_2.md "wikipedia refresh leftovers")
+        $old_url = $old->to_url_array($msg);
+        $back_url = $this->url_back_to_phrase($url_array);
+        $result = array_merge($back_url, $old_url, html_base::pre_url_array($old_url));
+        // like the confirm view of a form submit (see frontend::url_to_action)
+        $result[url_var::ORIGIN_MASK] = $url_array[url_var::MASK] ?? $this->edit_view_id();
+        $result[url_var::MASK] = html_base::view_for_url(views::CONFIRM_EDIT);
+        $result[url_var::STEP] = url_var::STEP_CONFIRMED;
+        $result[url_var::DESCRIPTION] = $new->get_description();
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the url of the edit view of this phrase
+     * @return array the url with the page of this phrase as back target, so that cancel and the write return to it
+     */
+    private function url_back_to_phrase(array $url_array): array
+    {
+        $result = $url_array;
+        if (!array_key_exists(url_var::BACK . url_var::MASK, $result)) {
+            $result[url_var::BACK . url_var::MASK] = $this->view_id();
+            $result[url_var::BACK . url_var::ID] = $this->obj_id();
+        }
+        return $result;
+    }
+
+    /**
+     * write the reference rows that the user has confirmed together with the change of this phrase
+     * (see url_var::REF_ROW): add, change or delete each reference in the row order
+     *
+     * @param array $url_array the confirmed url with the '6'-prefixed reference rows
+     * @param user_message $msg with the requesting user to report the result of each reference write
+     * @return array the url with only the rows that could not be written, so that the confirm page can show them again
+     */
+    function save_ref_rows(array $url_array, user_message $msg): array
+    {
+        $result = $url_array;
+        foreach (url_var::ref_rows($url_array) as $row => $fields) {
+            $row_msg = $msg->clone_reset(); // the result of this row only, merged into $msg right away
+            $this->save_ref_row($fields, $row_msg);
+            $msg->merge($row_msg);
+            if ($row_msg->is_ok()) {
+                $result = url_var::without_ref_row($result, $row);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * add the triples that the user has confirmed together with this new word (see url_var::TRIPLE_ROW)
+     * e.g. "Hamburg" "is a" "city"; a to phrase that the pod does not have yet is added as a new word
+     *
+     * @param array $url_array the confirmed url with the '5'-prefixed triple rows
+     * @param user_message $msg with the requesting user to report the result of each triple add
+     * @return array the url with only the rows that could not be written, so that the confirm page can show them again
+     */
+    function save_triple_rows(array $url_array, user_message $msg): array
+    {
+        $result = $url_array;
+        foreach (url_var::triple_rows($url_array) as $row => $fields) {
+            $row_msg = $msg->clone_reset(); // the result of this row only, merged into $msg right away
+            $this->add_triple_of_row($fields, $row_msg);
+            $msg->merge($row_msg);
+            if ($row_msg->is_ok()) {
+                $result = url_var::without_ref_row($result, $row, url_var::TRIPLE_ROW);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $fields the url vars of a triple row e.g. ['a' => 'a', 'b' => 2, 'pt' => 'city']
+     * @param user_message $msg with the requesting user to report the result of the add
+     * @return void
+     */
+    private function add_triple_of_row(array $fields, user_message $msg): void
+    {
+        $to = $this->phrase_of_row((string)$fields[url_var::PHRASE_TO], $msg);
+        if ($to != null) {
+            $trp = new triple();
+            $trp->set_from($this);
+            $trp->set_verb_by_id((int)($fields[url_var::VERB] ?? 0));
+            $trp->set_to($to);
+            $msg->merge($trp->add_via_api($msg));
+        }
+    }
+
+    /**
+     * @param string $name the name of the to phrase of a triple row e.g. "city"
+     * @param user_message $msg with the requesting user to report a failed add of the new word
+     * @return phrase|null the phrase with this name, added as a new word if the pod has none, null if the add failed
+     */
+    private function phrase_of_row(string $name, user_message $msg): ?phrase
+    {
+        $result = new phrase();
+        $find_msg = $msg->clone_reset(); // an unknown name is no error here, because the word is added then
+        if (!$result->load_by_name($name, $find_msg)) {
+            $wrd = new word();
+            $wrd->set_name($name);
+            $add_msg = $wrd->add_via_api($msg);
+            $msg->merge($add_msg);
+            $result = null;
+            if ($add_msg->is_ok()) {
+                $result = $wrd->phrase();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $fields the url vars of one reference row e.g. ['a' => 'u', 'l' => 279, 'ek' => 'Q71']
+     * @param user_message $msg with the requesting user to report the result of the write
+     * @return void
+     */
+    private function save_ref_row(array $fields, user_message $msg): void
+    {
+        $action = $fields[url_var::ACTION];
+        if ($action == url_var::CRUD_CREATE) {
+            $this->add_ref_of_row($fields, $msg);
+        } else {
+            $ref = $this->stored_ref_of_row($fields, $msg);
+            if ($ref != null and $action == url_var::CRUD_UPDATE) {
+                // the stored reference keeps all fields that the row does not change
+                $ref_url = array_merge($ref->to_url_array($msg), $this->ref_url_of_row($fields));
+                $ref->url_mapper($ref_url, $msg);
+                $msg->merge($ref->update($msg));
+            } elseif ($ref != null) {
+                $msg->merge($ref->del($msg));
+            }
+        }
+    }
+
+    /**
+     * add the reference of a create row, but never a second reference of the same type to this phrase,
+     * because the backend would then change the stored reference of that type instead of adding one
+     * (see the backend ref::get_similar), which the confirm page has not shown to the user
+     *
+     * @param array $fields the url vars of a create row e.g. ['a' => 'a', 'lt' => 2, 'ek' => 'Q71']
+     * @param user_message $msg with the requesting user to report the result of the add
+     * @return void
+     */
+    private function add_ref_of_row(array $fields, user_message $msg): void
+    {
+        global $ui_sys;
+        $type_id = (int)($fields[url_var::REF_TYPE] ?? 0);
+        // loaded for each create row, so that an earlier row of the same confirm is included
+        $cur = $this->new_obj();
+        $cur->load_by_id_with_related($this->obj_id(), $msg, $msg->usr?->id() ?? 0);
+        if ($cur->ref_lst?->get_by_type_id($type_id) != null) {
+            $msg->add(msg_id::REF_ROW_TYPE_USED, [
+                msg_id::VAR_NAME => $this->name(),
+                msg_id::VAR_TYPE => $ui_sys->typ_lst_cache->ref_typ->name($type_id),
+            ]);
+        } else {
+            $ref = new ref();
+            $ref->url_mapper($this->ref_url_of_row($fields), $msg);
+            $msg->merge($ref->add_via_api($msg));
+        }
+    }
+
+    /**
+     * @param array $fields the url vars of one reference row
+     * @return array the url vars of the reference of the row for its url_mapper, always of this phrase
+     */
+    private function ref_url_of_row(array $fields): array
+    {
+        $result = $fields;
+        unset($result[url_var::REF]);
+        $result[url_var::PHRASE] = $this->id();
+        if (array_key_exists(url_var::REF, $fields)) {
+            $result[url_var::ID] = $fields[url_var::REF];
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $fields the url vars of a row that changes or deletes a reference
+     * @param user_message $msg to tell the user that the reference does not belong to this phrase
+     * @return ref|null the stored reference of the row, null if it is not a reference of this phrase
+     */
+    private function stored_ref_of_row(array $fields, user_message $msg): ?ref
+    {
+        $id = (int)($fields[url_var::REF] ?? 0);
+        $ref = new ref();
+        $loaded = ($id > 0 and $ref->load_by_id($id, $msg, [], $msg->usr?->id() ?? 0));
+        $result = null;
+        // a typed url must never change the reference of another phrase
+        if ($loaded and $ref->phrase()->id() == $this->id()) {
+            $result = $ref;
+        } else {
+            $msg->add(msg_id::REF_ROW_OF_OTHER_PHRASE, [
+                msg_id::VAR_ID => $id,
+                msg_id::VAR_NAME => $this->name(),
+            ]);
+        }
+        return $result;
+    }
+
+    /**
+     * @return word|triple an empty object of the class of this phrase e.g. to load it again
+     */
+    private function new_obj(): word|triple
+    {
+        $result = new word();
+        if ($this->is_triple()) {
+            $result = new triple();
+        }
+        return $result;
+    }
+
+    /**
+     * @param word|triple $phr_obj a loaded phrase with its references
+     * @return string the external key of the wikidata reference e.g. "Q72", empty if the phrase has none
+     */
+    private function wikidata_id(word|triple $phr_obj): string
+    {
+        $wd_ref = $phr_obj->ref_lst?->get_by_type_code_id(ref_types::WIKIDATA);
+        return $wd_ref?->external_key() ?? '';
+    }
+
+    /**
+     * @return int the database id of the wikidata reference type
+     */
+    private function wikidata_type_id(): int
+    {
+        global $ui_sys;
+        return $ui_sys->typ_lst_cache->ref_typ->id(ref_types::WIKIDATA);
     }
 }

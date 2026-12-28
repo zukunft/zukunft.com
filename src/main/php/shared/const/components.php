@@ -54,7 +54,7 @@ class components
     // component default page, because it has a description and a type and is used by a view;
     // the id is the import position, so re-baseline it from unit/component/list.csv after a reset
     const string SOLUTION_PRIO_TITLE_NAME = 'Title solution priority';
-    const int SOLUTION_PRIO_TITLE_ID = 428;
+    const int SOLUTION_PRIO_TITLE_ID = 431;
 
     // text components to test the side or below position types
     // with ids that are far above the component ids used in the database
@@ -142,6 +142,13 @@ class components
     const string CALCULATOR_INPUT_NAME = 'calculator input';
     const string CALCULATION_RESULT = 'calculation_result';
     const string CALCULATION_RESULT_NAME = 'calculation result';
+    // the three components of the simple calculator view (calculator_views.json)
+    const string SIMPLE_CALCULATOR_TITLE = 'simple_calculator_title';
+    const string SIMPLE_CALCULATOR_TITLE_NAME = 'simple calculator title';
+    const string SIMPLE_CALCULATOR_INPUT = 'simple_calculator_input';
+    const string SIMPLE_CALCULATOR_INPUT_NAME = 'simple calculator input';
+    const string SIMPLE_CALCULATION_RESULT = 'simple_calculation_result';
+    const string SIMPLE_CALCULATION_RESULT_NAME = 'simple calculation result';
 
     // select object types
     const string FORM_PHRASE_TYPE = 'form_field_phrase_type';
@@ -167,7 +174,9 @@ class components
     const string FORM_PHRASE_COL_SUB = 'form_field_select_phrase_col_sub';
 
     // ref only fields
-    const string FORM_PHRASE_REF_CODE_ID = 'form_select_phrase_ref';
+    // the code id of the component "system form select reference phrase" of system_views.json,
+    // not its ui_msg_code_id form_select_phrase_ref, because the form selects the field by the code id
+    const string FORM_PHRASE_REF_CODE_ID = 'form_field_ref_phrase';
 
     const string FORM_SHARE_TYPE = 'form_field_share_type';
     const string FORM_SHARE_TYPE_NAME = 'form field share type';
@@ -185,6 +194,10 @@ class components
     const string FORM_END_NAME = 'form end';
     const string FORM_END_COM = 'just to indicate the end of the form';
     const string TN_SHOW_NAME = 'system show field name';
+    const string SHOW_NAME = 'show_field_name';
+    const string SHOW_NAME_BIG = 'show_field_name_big';
+    // the components that show the name of the object itself and not e.g. of its formula
+    const array SHOW_OWN_NAME = [self::SHOW_NAME, self::SHOW_NAME_BIG];
 
     // hidden form fields
     const string FORM_BACK = 'form_back_stack';

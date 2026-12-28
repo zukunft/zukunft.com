@@ -48,7 +48,6 @@ namespace Zukunft\ZukunftCom\main\php\cfg\log;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_LOG . 'change_log.php';
-//include_once paths::MODEL_COMPONENT . 'component.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
@@ -60,24 +59,21 @@ include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
 include_once paths::MODEL_LOG . 'change_log.php';
-//include_once paths::MODEL_FORMULA . 'formula.php';
+// language.php includes this file, so the class is loaded before a change is written
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 //include_once paths::MODEL_GROUP . 'group.php';
 //include_once paths::MODEL_GROUP . 'group_db.php';
 //include_once paths::MODEL_USER . 'user.php';
 //include_once paths::MODEL_USER . 'user_db.php';
 //include_once paths::MODEL_USER . 'user_message.php';
-//include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_base.php';
-//include_once paths::MODEL_VIEW . 'view.php';
-//include_once paths::MODEL_WORD . 'word.php';
-include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
-use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
@@ -88,17 +84,14 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
-use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
-use Zukunft\ZukunftCom\main\php\cfg\value\value;
-use Zukunft\ZukunftCom\main\php\cfg\view\view;
-use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
-use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -131,6 +124,7 @@ class change extends change_log
     const string FLD_NEW_ID = 'new_id';
     const sql_field_type FLD_NEW_ID_SQL_TYP = sql_field_type::INT;
     const string FLD_OLD_EXT = '_old';
+    const string FLD_LANGUAGE_COM = 'the language of a changed translation; null for the default language';
 
     // TODO Prio 2 move to config
     const string DEFAULT_DATE_TIME_FORMAT = 'd-m-Y H:i';
@@ -155,6 +149,7 @@ class change extends change_log
         [change::FLD_NEW_VALUE, change::FLD_NEW_VALUE_SQL_TYP, sql_field_default::NULL, '', '', ''],
         [change::FLD_OLD_ID, change::FLD_OLD_ID_SQL_TYP, sql_field_default::NULL, '', '', change::FLD_OLD_ID_COM],
         [change::FLD_NEW_ID, change::FLD_NEW_ID_SQL_TYP, sql_field_default::NULL, '', '', change::FLD_NEW_ID_COM],
+        [language::FLD_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, '', language::class, self::FLD_LANGUAGE_COM],
     );
 
 
@@ -169,6 +164,7 @@ class change extends change_log
     public ?int $new_id = null;            // the reference id after the user change e.g. for fields using a sub table such as status
     public string|float|int|DateTime|null $std_value = null;  // the standard field value for all users that does not have changed it
     public ?int $std_id = null;        // the standard reference id for all users that does not have changed it
+    public ?int $language_id = null;   // the language of a changed translation; null for the default language
 
 
     /*
@@ -186,11 +182,9 @@ class change extends change_log
     function row_mapper(?array $db_row, user_message $msg, string $id_fld = '', ?user $usr = null): bool
     {
         global $debug;
-        global $sys;
 
         $result = parent::row_mapper($db_row, $msg, self::FLD_ID);
-        // map the fields if the id has been set from a found row, independent of the message state
-        if ($this->id() != 0) {
+        if ($result) {
             $this->action_id = $db_row[self::FLD_ACTION];
             $this->field_id = $db_row[self::FLD_FIELD_ID];
             if (array_key_exists(self::FLD_ROW_ID, $db_row)) {
@@ -207,18 +201,12 @@ class change extends change_log
             if (array_key_exists(self::FLD_NEW_ID, $db_row)) {
                 $this->new_id = $db_row[self::FLD_NEW_ID];
             }
-
-            $fld_tbl = $sys->typ_lst->cng_fld->get($this->field_id);
-            $tbl_id = preg_replace("/[^0-9]/", '', $fld_tbl->name);
-            if (is_numeric($tbl_id)) {
-                if (preg_match('/^\d+$/', $tbl_id) !== 1) {
-                    log_warning('table id "' . $tbl_id . '" extracted from "' . $fld_tbl->name . '" is numeric but not an integer');
-                } else {
-                    $this->table_id = $tbl_id;
-                }
-            } else {
-                log_warning('Cannot get table id from ' . $fld_tbl->name);
+            // the changes, changes_norm and changes_big table have the language, the change log of a value not
+            if (array_key_exists(language::FLD_ID, $db_row)) {
+                $this->language_id = $db_row[language::FLD_ID];
             }
+
+            $this->set_table_by_field($msg);
             // TODO Prio 3 check if not the complete user should be loaded
             $usr_set = false;
             if ($usr != null) {
@@ -316,6 +304,49 @@ class change extends change_log
     }
 
     /**
+     * load the last change of a field of a row in a language e.g. the removal of a German name
+     * @param int $field_id the id of the changed field e.g. of word_name in user_words
+     * @param int $row_id the id of the changed row e.g. the word id
+     * @param int $lan_id the language of the changed translation
+     * @param user_message $msg to collect e.g. the mapping errors
+     * @return bool true if a change is found
+     */
+    function load_by_field_row_and_language(int $field_id, int $row_id, int $lan_id, user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = false;
+        $qp = $this->load_sql_by_field_row_and_language($db_con->sql_creator(), $field_id, $row_id, $lan_id);
+        $db_row = $db_con->get1($qp, $msg);
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            $result = $this->row_mapper($db_row, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * create an SQL statement to retrieve the last change of a field of a row in a language
+     * with the language as field, which only the changes table has
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param int $field_id the id of the changed field
+     * @param int $row_id the id of the changed row
+     * @param int $lan_id the language of the changed translation
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_by_field_row_and_language(sql_creator $sc, int $field_id, int $row_id, int $lan_id): sql_par
+    {
+        $qp = $this->load_sql($sc, 'field_row_language');
+        $sc->set_fields(array_merge(self::FLD_NAMES, [language::FLD_ID]));
+        $sc->add_where(self::FLD_FIELD_ID, $field_id);
+        $sc->add_where(self::FLD_ROW_ID, $row_id);
+        $sc->add_where(language::FLD_ID, $lan_id);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
      * create the SQL statement to retrieve the parameters of the change log by name
      *
      * @param sql_db $db_con the db connection object as a function parameter for unit testing
@@ -332,79 +363,6 @@ class change extends change_log
         $qp->sql = $db_con->select_by_set_id();
         $qp->par = $db_con->get_par();
 
-        return $qp;
-    }
-
-    function load_sql_old(string $type, int $limit = 0): sql_par
-    {
-        global $sys;
-        global $db_con;
-
-        $result = ''; // reset the html code var
-
-        $qp = new sql_par(self::class);
-
-        // set default values
-        if ($limit <= 0) {
-            $limit = sql_db::ROW_LIMIT;
-        }
-
-        // select the change table to use
-        $sql_where = '';
-        $sql_row = '';
-        $sql_user = '';
-        // the setting for most cases
-        $sql_row = ' s.row_id  = $2 ';
-        // the class specific settings
-        if ($type == user::class) {
-            $sql_where = " (f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::WORD) . " 
-                   OR f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::WORD_USR) . ") AND ";
-            $sql_row = '';
-            $sql_user = 's.user_id = u.user_id
-                AND s.user_id = ' . $this->get_user()->id . ' ';
-        } elseif ($type == word::class) {
-            //$db_con->add_par(sql_par_type::INT, $sys->typ_lst->cng_tbl->id(change_tables::WORD));
-            //$db_con->add_par(sql_par_type::INT, $sys->typ_lst->cng_tbl->id(change_tables::WORD_USR));
-            $sql_where = " s.change_field_id = $1 ";
-        } elseif ($type == value::class) {
-            $sql_where = " (f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::VALUE) . " 
-                     OR f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::VALUE_USR) . ") AND ";
-        } elseif ($type == formula::class) {
-            $sql_where = " (f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::FORMULA) . " 
-                     OR f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::FORMULA_USR) . ") AND ";
-        } elseif ($type == view::class) {
-            $sql_where = " (f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::VIEW) . " 
-                     OR f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::VIEW_USR) . ") AND ";
-        } elseif ($type == component::class) {
-            $sql_where = " (f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::VIEW_COMPONENT) . " 
-                     OR f.table_id = " . $sys->typ_lst->cng_tbl->id(change_tables::VIEW_COMPONENT_USR) . ") AND ";
-        }
-
-        if ($sql_where == '') {
-            log_err("Internal error: object not defined for showing the changes.", "user_log_display->dsp_hist");
-        } else {
-            // get word changes by the user that are not standard
-            $qp->sql = "SELECT s.change_id, 
-                     s.user_id, 
-                     s.change_time, 
-                     s.change_action_id, 
-                     s.change_field_id, 
-                     s.row_id, 
-                     s.old_value, 
-                     s.old_id, 
-                     s.new_value,
-                     s.new_id, 
-                     l.user_name,
-                     l2.table_id
-                FROM changes s 
-           LEFT JOIN users l ON s.user_id = l.user_id
-           LEFT JOIN change_fields l2 ON s.change_field_id = l2.change_field_id
-               WHERE " . $sql_where . " AND " . $sql_row . " 
-            ORDER BY s.change_time DESC
-               LIMIT " . $limit . ";";
-            log_debug('user_log_display->dsp_hist ' . $qp->sql);
-            $db_con->usr_id = $this->get_user()->id;
-        }
         return $qp;
     }
 
@@ -434,6 +392,10 @@ class change extends change_log
         $vars[json_fields::NEW_ID] = $this->new_id;
         $vars[json_fields::STD_VALUE] = $this->std_value;
         $vars[json_fields::STD_ID] = $this->std_id;
+        // only for a translation, because a change without language is a change in the default language
+        if ($this->language_id !== null and $this->language_id != languages::DEFAULT_ID) {
+            $vars[json_fields::LANGUAGE] = $this->language_id;
+        }
 
         return $vars;
     }
@@ -537,6 +499,10 @@ class change extends change_log
             $row_typ = sql_par_type::TEXT;
         }
         $fvt_lst->add_field(self::FLD_ROW_ID, $this->row_id, $row_typ);
+        // so that e.g. a German name change can be told from an English one
+        if ($this->language_id !== null) {
+            $fvt_lst->add_field(language::FLD_ID, $this->language_id, sql_par_type::INT_SMALL);
+        }
         return $fvt_lst;
     }
 

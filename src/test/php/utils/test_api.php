@@ -88,6 +88,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_mappers;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
@@ -163,13 +164,16 @@ class test_api extends test_base
      * @param object $usr_obj the user sandbox object that should be tested
      * @param string $filename the exceptional filename that overwrites the generated filename
      * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param bool $contains true if the answer may have more parts than the expected file
+     * @param bool $ignore_id true if the ids differ between the runs e.g. of the entries of the system log
      * @return bool true if everything is fine
      */
     function assert_api(
         object              $usr_obj,
         string              $filename = '',
         api_type_list|array $typ_lst = [],
-        bool                $contains = false
+        bool                $contains = false,
+        bool                $ignore_id = false
     ): bool
     {
         $msg = new user_message();
@@ -187,7 +191,7 @@ class test_api extends test_base
         // create the api json message and revert it to an array for better compare
         $actual = json_decode($usr_obj->api_json($typ_lst, $msg, $this->usr1), true);
 
-        return $this->assert_api_compare($class, $actual, null, $filename, '', $contains);
+        return $this->assert_api_compare($class, $actual, null, $filename, '', $contains, $ignore_id);
     }
 
     /**
@@ -999,7 +1003,8 @@ class test_api extends test_base
         $dbo_ui->set_from_json($dbo->api_json(), $msg_ui);
         // replacement for the api call
         $name = $dbo->name();
-        $ctrl->post_json($dbo_ui->api_array([], $msg_ui), $dbo, $msg);
+        $api_json = $dbo_ui->api_array([], $msg_ui);
+        $this->api_write_with_csrf_token(fn() => $ctrl->post_json($api_json, $dbo, $msg));
         $dbo->load_by_name($name, $msg);
 
         return $this->assert_greater_zero($test_name, $dbo->id());
@@ -1032,7 +1037,7 @@ class test_api extends test_base
         $dbo->load_by_name($dbo->name(), $msg);
         $dbo_ui = $t_map->class_to_ui_object($class);
         $dbo_ui->set_from_json($dbo->api_json(), $usr_msg_ui);
-        $ctrl->delete($dbo_ui->id(), $dbo, $msg);
+        $this->api_write_with_csrf_token(fn() => $ctrl->delete($dbo_ui->id(), $dbo, $msg));
 
         $dbo->load_by_name($dbo->name(), $msg);
         return $this->assert($test_name, $dbo->id(), 0);
@@ -1070,16 +1075,13 @@ class test_api extends test_base
         $msg->usr = $usr;
 
         // simulate the api post (add) call and capture the echoed rejection
-        ob_start();
-        $ctrl->post_json($dbo_ui->api_array([], $msg_ui), $dbo, $msg);
-        $post_response = ob_get_clean();
+        $api_json = $dbo_ui->api_array([], $msg_ui);
+        $post_response = $this->api_write_with_csrf_token(fn() => $ctrl->post_json($api_json, $dbo, $msg));
         $test_name = 'the api post of a ' . $class_name . ' by an ip user is refused';
         $post_blocked = $this->assert_text_contains($test_name, $post_response, $blocked_txt);
 
         // simulate the api delete call and capture the echoed rejection
-        ob_start();
-        $ctrl->delete($dbo_ui->id(), $dbo, $msg);
-        $del_response = ob_get_clean();
+        $del_response = $this->api_write_with_csrf_token(fn() => $ctrl->delete($dbo_ui->id(), $dbo, $msg));
         $test_name = 'the api delete of a ' . $class_name . ' by an ip user is refused';
         $del_blocked = $this->assert_text_contains($test_name, $del_response, $blocked_txt);
 
@@ -1115,11 +1117,28 @@ class test_api extends test_base
         $msg = new user_message();
 
         // simulate the api post (add) call and capture the echoed rejection
-        ob_start();
-        $ctrl->post_json($dbo_ui->api_array([], $msg_ui), $dbo, $msg);
-        $response = ob_get_clean();
+        $api_json = $dbo_ui->api_array([], $msg_ui);
+        $response = $this->api_write_with_csrf_token(fn() => $ctrl->post_json($api_json, $dbo, $msg));
         $test_name = 'the api post of a ' . $class_name . ' without a requesting user is refused';
         return $this->assert_text_contains($test_name, $response, $blocked_txt);
+    }
+
+    /**
+     * simulate an api write with the csrf header that the browser of a logged-in user sends, so that
+     * controller::change_permitted passes the session token check and reaches the user check;
+     * the header is removed again, so that no later test sends it unintended
+     *
+     * @param callable $api_call the simulated api write e.g. controller::post_json or controller::delete
+     * @return string the answer that the api write has echoed
+     */
+    private function api_write_with_csrf_token(callable $api_call): string
+    {
+        $_SERVER[api::CSRF_TOKEN_SERVER_KEY] = test_const::DUMMY_SESSION_TOKEN;
+        ob_start();
+        $api_call();
+        $response = ob_get_clean();
+        unset($_SERVER[api::CSRF_TOKEN_SERVER_KEY]);
+        return $response;
     }
 
 
@@ -1159,11 +1178,16 @@ class test_api extends test_base
         if ($from_file) {
             $expected = json_decode($this->api_json_expected($class_for_file, $filename), true);
         }
+        $actual = $this->pod_neutral($actual);
+        $expected = $this->pod_neutral($expected);
 
         // remove the change time
+        $actual_file = $actual;
         if ($actual != null) {
-            $actual = $this->json_remove_volatile($actual, $ignore_id);
-            $actual = $this->json_remove_fields_only_to_ui($actual);
+            $actual_file = $this->json_remove_volatile($actual, $ignore_id);
+            // only the compare leaves out the fields that only the frontend gets e.g. the usage, because the ui tests
+            // read them e.g. from the type list cache, which is the expected file of the type lists
+            $actual = $this->json_remove_fields_only_to_ui($actual_file);
         }
         if ($expected != null) {
             $expected = $this->json_remove_volatile($expected, $ignore_id);
@@ -1177,14 +1201,14 @@ class test_api extends test_base
         }
         $path = test_paths::RESOURCE . self::API_PATH . DIRECTORY_SEPARATOR . $class_for_file
             . DIRECTORY_SEPARATOR . $file . self::JSON_EXT;
-        $this->write_api_actual_file($path, $actual);
+        $this->write_api_actual_file($path, $actual_file);
 
         if ($expected === null) {
             // an expected file that does not exist yet is created from the api answer if the auto
             // update of the test files is on, like a missing csv or html expected file, and the
             // missing file is reported, so that the created file is checked before it is committed
-            if (test_files::AUTO_UPDATE_TEST_FILES and $actual !== null) {
-                $this->update_path_file($path, library::json_for_humans($actual) . "\n");
+            if (test_files::AUTO_UPDATE_TEST_FILES and $this->api_json_usable($actual)) {
+                $this->update_path_file($path, library::json_for_humans($actual_file) . "\n");
             }
             $result = $this->assert_true($class . ' API GET and the expected file ' . $file
                 . ' for ' . $class_for_file . ' exists', false);
@@ -1195,19 +1219,47 @@ class test_api extends test_base
             $json_expected = json_encode($expected);
             if ($contains) {
                 // the actual json comes from a real http REST call, so a REST timeout is used to avoid a false timeout
-                $result = $this->assert($class . ' API GET', $lib->json_contains($expected, $actual), true, self::TIMEOUT_LIMIT_REST);
+                // the parts of the expected file that the answer does not have explain a failed check
+                $missing = $lib->json_missing($expected, $actual);
+                $comment = '';
+                if (count($missing) > 0) {
+                    $comment = 'the answer does not have these parts of ' . $file . ': ' . json_encode($missing);
+                }
+                $result = $this->assert($class . ' API GET', count($missing) == 0, true, self::TIMEOUT_LIMIT_REST, $comment);
             } else {
                 $result = $this->assert_json($class . ' API GET', $actual, $expected);
                 // a failed compare updates the expected file if the auto update is on, so that one
                 // run re-baselines all api files and the diff shows what the change has changed;
                 // only the exact compare of a file may do this, because a "contains" file is a
                 // subset of the api answer on purpose and writing the answer would lose that
-                if (!$result and $from_file and test_files::AUTO_UPDATE_TEST_FILES and $actual !== null) {
-                    $this->update_path_file($path, library::json_for_humans($actual) . "\n");
+                if (!$result and $from_file and test_files::AUTO_UPDATE_TEST_FILES and $this->api_json_usable($actual)) {
+                    $this->update_path_file($path, library::json_for_humans($actual_file) . "\n");
                 }
             }
         }
         return $result;
+    }
+
+    /**
+     * true if the api response json can be used to update the expected test resource:
+     * the response must exist and must contain more than just a message,
+     * because e.g. the login rejection of the pod ("This pod does not allow changes
+     * without a login ...") or an unreachable deployment must never overwrite
+     * a type list resource with the error message
+     * the failure itself is already reported by the assert of the calling function
+     *
+     * @param array|null $created the decoded json of the api response or null if the call failed
+     * @return bool true if the json is a usable api object and not just an error message
+     */
+    function api_json_usable(?array $created): bool
+    {
+        $usable = false;
+        if ($created !== null) {
+            if (array_keys($created) != [json_fields::MSG]) {
+                $usable = true;
+            }
+        }
+        return $usable;
     }
 
     /**

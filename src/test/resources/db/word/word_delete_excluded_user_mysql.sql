@@ -1,4 +1,1 @@
-PREPARE word_delete_excluded_user FROM
-     'DELETE FROM user_words
-            WHERE word_id = ?
-             AND excluded = 1';
+PREPARE word_delete_excluded_user FROM 'DELETE FROM user_words WHERE word_id = ? AND language_id = 1 AND excluded = 1'; 

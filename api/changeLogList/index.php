@@ -103,7 +103,8 @@ if ($db_con->is_open()) {
             if (is_numeric($id)) {
                 $id = (int)$id;
             }
-            $lst->load_by_obj_fld($class, $msg, $id, $usr, $fld);
+            // the changes in the language of the request, because a translation is no change of the object
+            $lst->load_by_obj_fld($class, $msg, $id, $usr, $fld, $msg->lan_id);
             $result = $lst->api_json([], $msg);
         } else {
             // TODO Prio 2 deprecate

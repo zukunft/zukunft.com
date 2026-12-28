@@ -49,21 +49,26 @@ enum sys_log_levels: string
     const int INFO_ID = 3;
     const string INFO_NAME = "Info";
     const string INFO_COM = "Information only message for debugging and execution time details";
+    const string FINDING = "log_finding";
+    const int FINDING_ID = 4;
+    const string FINDING_NAME = "Finding";
+    const string FINDING_COM = "if a finding has been shown to the user, which only the user can act on e.g. a refused change or a slow page";
     const string WARNING = "log_warning";
-    const int WARNING_ID = 4;
+    const int WARNING_ID = 5;
     const string WARNING_NAME = "Warning";
     const string WARNING_COM = "if a message has been shown to the user";
     const string ERROR = "log_error";
-    const int ERROR_ID = 5;
+    const int ERROR_ID = 6;
     const string ERROR_NAME = "Error";
     const string ERROR_COM = "if the process has not been completed";
     const string FATAL = "log_fatal";
-    const int FATAL_ID = 6;
+    const int FATAL_ID = 7;
     // the levels from the most critical to the least, e.g. to list the most critical errors first
     const array CRITICAL_FIRST = [
         sys_log_levels::FATAL,
         sys_log_levels::ERROR,
         sys_log_levels::WARNING,
+        sys_log_levels::FINDING,
         sys_log_levels::INFO,
         sys_log_levels::DEBUG,
         sys_log_levels::UNDEFINED,

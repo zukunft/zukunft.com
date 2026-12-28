@@ -40,9 +40,12 @@ include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
+include_once paths::SHARED . 'json_fields.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
+include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
@@ -50,14 +53,21 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as backend_user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class test_phrases
 {
+
+    // the text behind the name of each phrase of list_global_problems_renamed_ui, like the api names the phrases in the
+    // language of the page
+    const string RENAMED_SUFFIX = ' [de]';
 
     /*
      * init
@@ -863,6 +873,80 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list the quotients {{kWh per kWp} per year}, {CHF per MWh} and {CHF per kilowatt hour}, the
+     *                     product {kilowatt times hour} and their parts, but no symbol triple
+     */
+    function list_unit_parts_cache(): phrase_list
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($t_wrd->word_kwh()->phrase());
+        $lst->add($t_wrd->word_kwp()->phrase());
+        $lst->add($t_wrd->word_year()->phrase());
+        $lst->add($t_wrd->word_chf()->phrase());
+        $lst->add($t_wrd->word_mwh()->phrase());
+        $lst->add($t_wrd->word_kilowatt()->phrase());
+        $lst->add($t_wrd->word_hour()->phrase());
+        $lst->add($t_trp->kwh_per_kwp()->phrase());
+        $lst->add($t_trp->kwh_per_kwp_year()->phrase());
+        $lst->add($t_trp->chf_per_mwh()->phrase());
+        $lst->add($t_trp->kilowatt_hour()->phrase());
+        $lst->add($t_trp->chf_per_kilowatt_hour()->phrase());
+        return $lst;
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the derived unit symbols, which knows only the symbol "a" of year
+     */
+    function list_unit_part_symbol_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_year_symbol()->phrase());
+        $lst->add($t_trp->year_symbol()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $related true for the second meaning "year (duration unit)" of the symbol "a", which qualifies year,
+     *                      false for the unrelated second meaning kilowatt
+     * @return phrase_list_ui the request cache of the derived unit symbols, in which "a" has a second meaning
+     */
+    function list_unit_part_ambiguous_symbol_cache_ui(bool $related): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_year_symbol()->phrase());
+        $lst->add($t_trp->year_symbol()->phrase());
+        if ($related) {
+            $lst->add($t_wrd->word_duration_unit()->phrase());
+            $lst->add($t_trp->year_duration_unit()->phrase());
+            $lst->add($t_trp->year_duration_unit_symbol()->phrase());
+        } else {
+            $lst->add($t_trp->kilowatt_a_symbol()->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache that knows the own symbols "kWh/kWp·a" and "kWh" of a quotient and of
+     *                        a product, but not the symbol "a" of year
+     */
+    function list_unit_own_symbol_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_kwh_per_kwp_year_symbol()->phrase());
+        $lst->add($t_trp->kwh_per_kwp_year_symbol()->phrase());
+        $lst->add($t_trp->kwh_symbol()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list the unit, percent and scaling words of the system phrases with the hidden scaling
      *                     word "one" and the word "mathematics" without a type to test which phrase is a unit
      */
@@ -884,6 +968,17 @@ class test_phrases
     function list_units_cache_ui(): phrase_list_ui
     {
         return $this->ui_list($this->list_units_cache());
+    }
+
+    /**
+     * @return phrase_list_ui the frontend cache of the unit, percent and scaling words with the chemical formula "CO2"
+     */
+    function list_chemical_formula_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $lst = $this->list_units_cache();
+        $lst->add($t_wrd->word_co2()->phrase());
+        return $this->ui_list($lst);
     }
 
     function phrase_list_zh_mio(): phrase_list
@@ -1331,10 +1426,10 @@ class test_phrases
         $lst->add($t_trp->gross_domestic_usage_solution()->phrase());
         $lst->add($t_trp->free_software_solution()->phrase());
         // the default charts of the ranking like phrase_list::load_chart_definitions loads them:
-        // the chart type words with the code id that selects the chart type, the tiers, the
+        // the chart types with the code id that selects the chart type, the tiers, the
         // chart triples with the plotted columns and their assignment to the default tier
-        $lst->add($t_wrd->word_range_bars()->phrase());
-        $lst->add($t_wrd->word_scatter_plot()->phrase());
+        $lst->add($t_trp->range_bars()->phrase());
+        $lst->add($t_trp->scatter_plot()->phrase());
         $lst->add($t_trp->chart_type_default()->phrase());
         $lst->add($t_trp->chart_type_alternative()->phrase());
         $lst->add($t_trp->range_bars_of_loss()->phrase());
@@ -1347,7 +1442,7 @@ class test_phrases
 
     /**
      * @return phrase_list_ui the table editor example: "populism solution" with the link up to
-     *         "global problem", the mayor and the minor column tier of "column (system)" and one
+     *         "global problem", the major and the minor column tier of "column (system)" and one
      *         column of each tier that is related to "populism solution" and one that is not
      */
     function list_column_tiers_ui(): phrase_list_ui
@@ -1358,7 +1453,7 @@ class test_phrases
         $lst->add($t_trp->populism_problem()->phrase());
         $lst->add($t_trp->global_problem()->phrase());
         $lst->add($t_trp->column_system()->phrase());
-        $lst->add($t_trp->column_tier_mayor()->phrase());
+        $lst->add($t_trp->column_tier_major()->phrase());
         $lst->add($t_trp->column_tier_minor()->phrase());
         $lst->add($t_trp->column_problem()->phrase());
         $lst->add($t_trp->column_solution()->phrase());
@@ -1375,10 +1470,54 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the global problems as the api sends them for a page in another language: each phrase with
+     *         another name, but with the same id and code id, while the numbers keep the names of the default language
+     */
+    function list_global_problems_renamed_ui(): phrase_list_ui
+    {
+        $json = json_decode($this->list_global_problems()->api_json([api_types::INCL_PHRASES]), true);
+        return new phrase_list_ui(json_encode($this->renamed_json($json)));
+    }
+
+    /**
+     * @param array $json a part of the api json of a phrase list
+     * @return array the part with RENAMED_SUFFIX behind each name except the names of the verbs, which the api sends in
+     *               the default language for every page
+     */
+    private function renamed_json(array $json): array
+    {
+        foreach ($json as $key => $value) {
+            if (is_array($value) and $key !== json_fields::VERB) {
+                $json[$key] = $this->renamed_json($value);
+            } elseif ($key === json_fields::NAME and is_string($value) and $value != '') {
+                $json[$key] = $value . self::RENAMED_SUFFIX;
+            }
+        }
+        return $json;
+    }
+
+    /**
+     * @return phrase_list_ui the global problems with the potential loss that the add view asks for and the potential
+     *         gain that it offers for a new global problem (editor_views.json)
+     */
+    function list_global_problems_add_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_problem_loss()->phrase());
+        $lst->add($t_trp->global_problem_gain()->phrase());
+        $lst->add($t_trp->add_mandatory()->phrase());
+        $lst->add($t_trp->add_suggested()->phrase());
+        $lst->add($t_trp->global_problem_loss_mandatory()->phrase());
+        $lst->add($t_trp->global_problem_gain_suggested()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list_ui the start page definitions with every problem of solution_prio.json
      *         linked to "global problem", so that a longer list of the ranking shows more rows,
      *         and with the minor and the marginal columns, so that each column selection shows
-     *         its own columns, and with the leverage plot, the chart of the mayor columns only
+     *         its own columns, and with the leverage plot, the chart of the major columns only
      */
     function list_global_problems_all_ui(): phrase_list_ui
     {
@@ -1389,12 +1528,26 @@ class test_phrases
         foreach ($links as $trp) {
             $lst->add($trp->phrase());
         }
-        // the mayor chart like phrase_list::load_chart_definitions loads it
-        $lst->add($t_wrd->word_leverage_plot()->phrase());
-        $lst->add($t_trp->chart_type_mayor()->phrase());
+        // the major chart like phrase_list::load_chart_definitions loads it
+        $lst->add($t_trp->leverage_plot()->phrase());
+        $lst->add($t_trp->chart_type_major()->phrase());
         $lst->add($t_trp->gain_and_loss()->phrase());
         $lst->add($t_trp->leverage_of_gain_and_loss()->phrase());
         $lst->add($t_trp->chart_leverage_of_gain_and_loss()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the global problems with the minor and the marginal columns, so that the default scatter
+     *         plot finds its initial effort column, but without the major chart, which would replace the default charts
+     */
+    function list_global_problems_columns_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        foreach ($t_trp->column_minor_and_marginal_definitions() as $trp) {
+            $lst->add($trp->phrase());
+        }
         return $this->ui_list($lst);
     }
 
@@ -1419,6 +1572,57 @@ class test_phrases
         $lst->add($t_trp->climate_gas_emissions_global_warming_reason()->phrase());
         $lst->add($t_trp->heat_mortality_global_warming_reason()->phrase());
         return $this->ui_list($lst);
+    }
+
+    /**
+     * @param int $msk_id the id of the default view of the phrase that refines global warming, 0 if it has none
+     * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
+     * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
+     *         only "global warming", so that the cost calculator explains every number of the row of
+     *         global warming that no other calculator explains better
+     */
+    function list_global_warming_calculator_ui(
+        int  $msk_id = views::CALCULATOR_ID,
+        bool $with_gain = false
+    ): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_warming_cost_calculator($msk_id)->phrase());
+        if ($with_gain) {
+            $this->add_gain_calculator($lst);
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
+     * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
+     *         "global warming" and "potential loss" like climate_change_costs.json, so that the cost
+     *         calculator explains only the loss of global warming
+     */
+    function list_global_warming_loss_calculator_ui(bool $with_gain = false): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_warming_cost_calculator()->phrase());
+        $lst->add($t_trp->global_warming_cost_calculator_loss()->phrase());
+        if ($with_gain) {
+            $this->add_gain_calculator($lst);
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param phrase_list $lst the list that gets the links of the gain calculator of global warming,
+     *                         which refines "global warming" and "potential gain"
+     * @return void
+     */
+    private function add_gain_calculator(phrase_list $lst): void
+    {
+        $t_trp = new test_triples($this->env);
+        $lst->add($t_trp->cbam_gain_calculator_problem()->phrase());
+        $lst->add($t_trp->cbam_gain_calculator_gain()->phrase());
     }
 
     /**
@@ -1515,14 +1719,17 @@ class test_phrases
     }
 
     /**
+     * @param string|null $plural the plural of the page phrase in the language of the page or null without plural
      * @return phrase_list_ui the page phrase of the global issues table, which is the context
      *         that every row of that table is assumed to be about
      */
-    function list_global_problem_context_ui(): phrase_list_ui
+    function list_global_problem_context_ui(?string $plural = null): phrase_list_ui
     {
         $t_trp = new test_triples($this->env);
         $lst = new phrase_list($this->env->usr1);
-        $lst->add($t_trp->global_problem()->phrase());
+        $trp = $t_trp->global_problem();
+        $trp->plural = $plural;
+        $lst->add($trp->phrase());
         return $this->ui_list($lst);
     }
 
@@ -1557,9 +1764,8 @@ class test_phrases
      */
     private function add_sort_definitions(phrase_list $lst): void
     {
-        $t_wrd = new test_words($this->env);
         $t_trp = new test_triples($this->env);
-        $lst->add($t_wrd->word_numeric_descending()->phrase());
+        $lst->add($t_trp->numeric_descending()->phrase());
         $lst->add($t_trp->sort_order_default()->phrase());
         $lst->add($t_trp->numeric_desc_of_loss()->phrase());
         $lst->add($t_trp->sort_numeric_desc_of_loss()->phrase());
@@ -1610,6 +1816,39 @@ class test_phrases
         $chart->set_from($trp->phrase());
         $lst = new phrase_list($this->env->usr1);
         $lst->add($chart->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the chart assignments of the ranking like list_chart_assignments_ui, but with the name of
+     *         the default chart tier in German as the api sends it for a page in German, so that only the code id
+     *         names the tier
+     */
+    function list_chart_assignments_de_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        foreach ([$t_trp->chart_range_bars_of_loss(), $t_trp->chart_scatter_of_gain_and_effort()] as $chart) {
+            $chart->get_to()->obj()->set_name(triple_names::SYSTEM_CHART_TYPE_DEFAULT_DE);
+            $lst->add($chart->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the chart assignments of the ranking like list_chart_assignments_ui, but with a default
+     *         chart tier without its code id and with the name in German, e.g. a triple that a user has named like the
+     *         tier in German, which is no tier
+     */
+    function list_chart_assignments_de_without_code_id_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        foreach ([$t_trp->chart_range_bars_of_loss(), $t_trp->chart_scatter_of_gain_and_effort()] as $chart) {
+            $chart->get_to()->obj()->set_name(triple_names::SYSTEM_CHART_TYPE_DEFAULT_DE);
+            $chart->get_to()->obj()->set_code_id_db(null);
+            $lst->add($chart->phrase());
+        }
         return $this->ui_list($lst);
     }
 
@@ -1710,6 +1949,49 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the "loss" column definition alone, but with the name of its tier in German as the api
+     *         sends it for a page in German, so that only the code id names the tier
+     */
+    function list_columns_loss_de_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $trp = $t_trp->column_loss();
+        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAJOR_DE);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($trp->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the "loss" column definition alone, but with a tier without its code id like the phrase
+     *         data answer sends it, which names the sides of a triple only
+     */
+    function list_columns_loss_tier_without_code_id_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $trp = $t_trp->column_loss();
+        $trp->get_to()->obj()->set_code_id_db(null);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($trp->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the "loss" column definition alone, but with a tier without its code id and with the name
+     *         in German, e.g. a triple that a user has named like a tier in German, which is no tier
+     */
+    function list_columns_loss_de_without_code_id_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $trp = $t_trp->column_loss();
+        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAJOR_DE);
+        $trp->get_to()->obj()->set_code_id_db(null);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($trp->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list_ui the "loss" and the "potential loss" column definitions, so that the
      *         more specific "potential loss" column takes the values with "potential" and "loss"
      */
@@ -1724,7 +2006,7 @@ class test_phrases
 
     /**
      * @return phrase_list_ui the "potential gain" column defined per unit like in solution_prio.json:
-     *         in EUR as a mayor and in htp as a minor column, without a definition for any unit
+     *         in EUR as a major and in HTP as a minor column, without a definition for any unit
      */
     function list_columns_gain_units_ui(): phrase_list_ui
     {
@@ -1888,12 +2170,145 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the request cache of the button test: the calculator input test with a download button
+     */
+    function list_calculator_button_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_button());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the unit place test: the calculator input test with the unit settings
+     *         of a row, its row group and the page
+     */
+    function list_calculator_unit_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_unit());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the check table test: the calculator input test with the check group
+     */
+    function list_calculator_check_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_check());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the warning test: the calculator input test with a warning of the inhabitants
+     */
+    function list_calculator_warning_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_warning());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the field type test: the calculator input test
+     *         with a read only, a checkbox and a repeated field
+     */
+    function list_calculator_fields_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_fields());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the field type test with an own tag of the read only field
+     */
+    function list_calculator_read_only_tag_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_read_only_tag());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the test with two instances of a repeated field and the imports
+     */
+    function list_calculator_instances_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_instances());
+    }
+
+    /**
      * @return phrase_list_ui the request cache of the calculation result test: the calculator
      *         input test with the result column, the signed row group and the detail table
      */
     function list_calculator_result_ui(): phrase_list_ui
     {
         return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_result());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the calculation result test with a colour and a hint of the detail table
+     */
+    function list_calculator_detail_style_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_detail_style());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the calculation result test with the sign flag on a row
+     */
+    function list_calculator_signed_row_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_signed_row());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the number note test: the calculation result test
+     *         with a note behind the unit of the number of the row inhabitants
+     */
+    function list_calculator_number_note_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        return $this->calculator_input_ui([...$t_trp->calculator_zh_result(), ...$t_trp->calculator_zh_number_note()]);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the test of a page for a decision: the calculation result test with test_triples::calculator_zh_decision
+     */
+    function list_calculator_decision_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        return $this->calculator_input_ui([...$t_trp->calculator_zh_result(), ...$t_trp->calculator_zh_decision()]);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the simple page test: the decision test with test_triples::calculator_zh_simple
+     */
+    function list_calculator_simple_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        return $this->calculator_input_ui([...$t_trp->calculator_zh_result(),
+            ...$t_trp->calculator_zh_decision(), ...$t_trp->calculator_zh_simple()]);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the table editor test: the calculator input test with the own table of Zurich (city)
+     */
+    function list_table_definition_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->table_definition_zh());
+    }
+
+    /**
+     * @param array $columns the own columns as triples in their order e.g. potential gain in HTP
+     * @return phrase_list_ui the related phrases of a table of Zurich (city) with own columns that name their unit
+     */
+    function list_table_definition_units_ui(array $columns): phrase_list_ui
+    {
+        $lst = new phrase_list($this->env->usr1);
+        foreach (new test_triples($this->env)->table_definition_units($columns) as $trp) {
+            $lst->add($trp->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the proposed keyword test: the calculator input
+     *         test with a triple from the inputs to a keyword that the page does not show yet
+     */
+    function list_calculator_proposed_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_proposed());
     }
 
     /**

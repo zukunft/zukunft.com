@@ -90,7 +90,7 @@ class change_log_link_list extends ListBase
     function load_by_object(string $class, user_message $msg, int|string $id = 1, user|null $usr = null): user_message
     {
         $json = $this->load_api_by_object($class, $msg, $id, $usr);
-        $this->set_from_json(json_decode($json, true));
+        $msg->merge($this->set_from_json($json));
         return $msg;
     }
 
@@ -107,12 +107,12 @@ class change_log_link_list extends ListBase
     {
         $lib = new library();
         $log_class = $lib->class_to_name(change_log_link_list::class);
-        $url = THIS_URL . url_var::API_PATH . $lib->camelize_ex_1($log_class);
+        $url = new html_base()->url_api($lib->camelize_ex_1($log_class));
         $data = [];
         $data[url_var::LOG_CLASS] = $lib->class_to_api_name($class);
         $ctrl = new rest_call();
         $data = $ctrl->id_data($id, $data);
-        return $ctrl->api_call(rest_ctrl::GET, $url, $ctrl->data_with_user($data, $msg));
+        return $ctrl->api_call(rest_ctrl::GET, $url, $ctrl->data_with_user($data, $msg), $msg);
     }
 
 

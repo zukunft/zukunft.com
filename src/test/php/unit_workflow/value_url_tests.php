@@ -152,6 +152,7 @@ class value_url_tests extends url_test_base
     {
         $this->wf_start($wf_nbr, workflows::WF_ADD_VALUE_WITH_PHRASE, $this->t->usr1, 0, $do_it);
         $this->set_phrase_norm_ids();
+        $this->add_base_words_to_cache();
 
         $city = word_names::CITY_ID;
         $one = $this->phrase_id(word_names::TEST_ADD, word_names::TEST_ADD_ID);
@@ -193,6 +194,7 @@ class value_url_tests extends url_test_base
     {
         $this->wf_start($wf_nbr, workflows::WF_ADD_VALUE_REMOVE_PHRASE, $this->t->usr1, 0, $do_it);
         $this->set_phrase_norm_ids();
+        $this->add_base_words_to_cache();
 
         $city = word_names::CITY_ID;
         $canton = word_names::CANTON_ID;
@@ -245,6 +247,7 @@ class value_url_tests extends url_test_base
     {
         $this->wf_start($wf_nbr, workflows::WF_ADD_VALUE_DETAILS, $this->t->usr1, 0, $do_it);
         $this->set_phrase_norm_ids();
+        $this->add_base_words_to_cache();
 
         $city = word_names::CITY_ID;
         $one = $this->phrase_id(word_names::TEST_ADD, word_names::TEST_ADD_ID);
@@ -329,11 +332,12 @@ class value_url_tests extends url_test_base
      */
     protected function value_id(array $phr_ids): int
     {
+        $msg = new user_message(); // a test helper is an entry point, so it creates the message the conversion reports into
         $phr_lst = new phrase_list($this->t->usr1);
         foreach ($phr_ids as $phr_id) {
             $phr_lst->add_id($phr_id);
         }
-        return $phr_lst->get_grp_id(false)->id();
+        return $phr_lst->get_grp_id($msg, false)->id();
     }
 
     /**
@@ -404,8 +408,32 @@ class value_url_tests extends url_test_base
         $url_arr[url_var::PHRASE_LIST] = $chosen_ids;
         $url_arr[url_var::NUMERIC_VALUE] = values::SAMPLE_FLOAT;
         $url_arr[url_var::BACK . url_var::MASK] = views::VALUE_DEFAULT_ID;
+        $this->set_value_norm_id($chosen_ids);
         // the form posts the mask of the pure add view itself, which is an add mask like the detailed one
         $this->assert_step(workflows::CONFIRMED, $url_arr, views::VALUE_ADD_NO_JS_ID);
+    }
+
+    /**
+     * add the group id of the new value to the snapshot id normalization, because the saved value
+     * is shown by its id, which is the group id of its phrases and so changes with the ids of the
+     * test words e.g. after an import of the setup; the fixed id is the group id of the same phrases
+     * with the fixed test ids, like the fixed id of the change_value_group workflow
+     *
+     * @param string $chosen_ids the ids of the phrases of the new value e.g. "203,3271,3272"
+     */
+    private function set_value_norm_id(string $chosen_ids): void
+    {
+        $real_ids = array_map('intval', explode(',', $chosen_ids));
+        $fixed_ids = [];
+        foreach ($real_ids as $phr_id) {
+            $fixed_ids[] = $this->wf_norm_ids[$phr_id] ?? $phr_id;
+        }
+        $real_grp_id = $this->value_id($real_ids);
+        $fixed_grp_id = $this->value_id($fixed_ids);
+        // a read run uses the fixed ids already, so there is nothing to replace
+        if ($real_grp_id != $fixed_grp_id) {
+            $this->wf_norm_ids[$real_grp_id] = $fixed_grp_id;
+        }
     }
 
     /**
@@ -435,6 +463,27 @@ class value_url_tests extends url_test_base
             => word_names::TEST_ADD_TO_ID,
         ];
         $this->add_test_words_to_cache();
+    }
+
+    /**
+     * the base words that the add value workflows preset or select in the request cache of a read run,
+     * which takes the phrases of the add form and the names of the saved value only from the cache
+     * (see ui_select::phrases_by_ids), so it would else drop the preset city from the form and link it
+     * without a name on the page of the saved value; a write run renders like a pod, which loads the
+     * names from the backend (see sandbox_value::load_missing_phrase_names), so its snapshots show what a user sees
+     */
+    private function add_base_words_to_cache(): void
+    {
+        if ($this->req->test_mode) {
+            $t_wrd = new test_words($this->t);
+            $lst = new phrase_list($this->t->usr1);
+            foreach ([$t_wrd->word_city(), $t_wrd->word_canton()] as $wrd) {
+                if ($this->req->dto->phr_lst->get($wrd->id()) == null) {
+                    $lst->add($wrd->phrase());
+                }
+            }
+            $this->add_phrases_to_cache($lst);
+        }
     }
 
     /**

@@ -5,7 +5,6 @@ CREATE PROCEDURE formula_delete_log_user
      _field_id_formula_name smallint,
      _formula_name          text,
      _formula_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,       old_value,    row_id)
@@ -14,9 +13,13 @@ BEGIN
     DELETE
       FROM user_formulas
      WHERE formula_id = _formula_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
+
+PREPARE formula_delete_log_user_call FROM
+    'SELECT formula_delete_log_user (?,?,?,?,?)';
 
 SELECT formula_delete_log_user
        (3,

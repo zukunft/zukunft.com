@@ -37,7 +37,10 @@ namespace Zukunft\ZukunftCom\main\php\api;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'server_guard.php';
+include_once paths::MODEL_IMPORT . 'update_put.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_REF . 'source.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_SYSTEM . 'system_time_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_WORD . 'word.php';
@@ -50,6 +53,9 @@ include_once paths::SHARED . 'json_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -64,9 +70,24 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 class controller
 {
 
+    // the warning of an api answer that is neither a message with header nor a known answer without header
+    const string HEADER_MISSING = 'message header missing in api message';
+
     /*
      * interface functions used by api
      */
+
+    /**
+     * read the body of the current write request as it has been sent e.g. a json file to import
+     *
+     * @param int|null $max_bytes the most bytes to read e.g. one more than the import limit, null for the whole body
+     * @return string the body or an empty string if the request has none
+     */
+    function request_text(?int $max_bytes = null): string
+    {
+        $result = file_get_contents(rest_ctrl::REQUEST_BODY_FILENAME, false, null, 0, $max_bytes);
+        return $result === false ? '' : $result;
+    }
 
     /**
      * read the json body of the current write request (post/put/delete)
@@ -75,8 +96,7 @@ class controller
      */
     function request_json(): array
     {
-        $request_text = file_get_contents(rest_ctrl::REQUEST_BODY_FILENAME);
-        $result = json_decode($request_text, true);
+        $result = json_decode($this->request_text(), true);
         // an empty or malformed body decodes to null; return an empty array so the : array return
         // type never fatals and the caller (a write with no/invalid body) maps nothing
         return is_array($result) ? $result : [];
@@ -167,16 +187,47 @@ class controller
         }
 
         $result = ''; // reset the json message string
-        $dbo->api_mapper($api_json, $msg);
-        $dbo->id = $id;
+        $readable = true;
+        if ($id > 0 and $dbo instanceof sandbox) {
+            $class = $dbo::class;
+            $db_obj = new $class($msg->usr);
+            $readable = ($db_obj->load_by_id($id, $msg) != 0 and $db_obj->is_readable_by($msg->usr));
+            if (!$readable and $msg->is_ok()) {
+                $lib = new library();
+                $msg->add(msg_id::OBJECT_NOT_FOUND, [
+                    msg_id::VAR_CLASS_NAME => $lib->class_to_name($class),
+                    msg_id::VAR_ID => (string)$id
+                ]);
+            }
+        }
+        if ($readable and $msg->is_ok()) {
+            // the texts of a page in another language than the default are the translation of the user, and the
+            // standard row is saved in the default language (docs/llm/dev-log/2026-12-09_language_L4b.md)
+            $upd = new update_put();
+            $trl_lst = new translation_list();
+            $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);
+            $sav_msg = $upd->in_default_language($msg); // the problems of the save, merged into $msg below
+            $dbo->api_mapper($api_json, $sav_msg);
+            $upd->expression_in_language($dbo, $msg);
+            $dbo->id = $id;
+            // set after the mapper, which starts from an object without translation
+            if ($dbo instanceof sandbox and !$trl_lst->is_empty()) {
+                $dbo->trl_lst = $trl_lst;
+            }
 
-        // update the db object e.g. word
-        $dbo->save($msg);
+            // update the db object e.g. word
+            $dbo->save($sav_msg);
+            $msg->merge($sav_msg);
 
-        // if update was fine ...
-        if ($msg->is_ok()) {
-            // TODO Prio 1 return only the id of the added word?
-            $result = $dbo->api_json([api_types::HEADER], $msg);
+            // if update was fine ...
+            if ($msg->is_ok()) {
+                // the answer with the texts in the language of the request, which the save has written as the translation
+                if (!$trl_lst->is_empty()) {
+                    $dbo->load_by_id($dbo->id(), $msg);
+                }
+                // TODO Prio 1 return only the id of the added word?
+                $result = $dbo->api_json([api_types::HEADER], $msg);
+            }
         }
         // return either the api json with the id of the created word
         // or the message why the adding of the word has failed
@@ -206,17 +257,21 @@ class controller
         }
 
         $result = ''; // reset the json message string
+        $lib = new library();
         if ($id > 0) {
             $dbo->load_by_id($id, $msg);
+            $readable = ($dbo->id() > 0 and (!($dbo instanceof sandbox) or $dbo->is_readable_by($msg->usr)));
+            if ($readable) {
+                // delete or exclude the word
+                $dbo->del($msg);
 
-            // delete or exclude the word
-            $dbo->del($msg);
-
-            if ($msg->is_ok()) {
-                $result = $dbo->api_json([api_types::HEADER], $msg);
+                if ($msg->is_ok()) {
+                    $result = $dbo->api_json([api_types::HEADER], $msg);
+                }
+            } elseif ($msg->is_ok()) {
+                $msg->add_message_text($lib->class_to_name($dbo::class) . ' id is missing');
             }
         } else {
-            $lib = new library();
             $msg->add_message_text($lib->class_to_name($dbo::class) . ' id is missing');
         }
 
@@ -261,12 +316,13 @@ class controller
             $permitted = false;
             $msg->add(msg_id::CHANGE_BLOCKED_CROSS_ORIGIN, []);
             $this->not_permitted($msg);
-        } elseif (!server_guard::csrf_token_valid()) {
+        } elseif (!server_guard::csrf_token_valid() and !server_guard::from_own_frontend()) {
             // require the per-session csrf token in the X-CSRF-Token header (synchronizer token,
             // closes the same_origin both-headers-absent fail-open); a forged cross-site write
             // cannot supply it. see server_guard::csrf_token_valid
+            // the own frontend calls without the session, but has checked the token of the form of the visitor
             $permitted = false;
-            $msg->add(msg_id::CHANGE_BLOCKED_CROSS_ORIGIN, []);
+            $msg->add(msg_id::CHANGE_BLOCKED_SESSION_TOKEN, []);
             $this->not_permitted($msg);
         } elseif ($msg->usr == null or $msg->usr->is_blocked()) {
             $permitted = false;
@@ -289,13 +345,18 @@ class controller
      * (see rest_call::api_call); only if def::DEBUG_API_CACHE is switched on
      *
      * @param bool $is_cached true if the answer has been read from the cache, false if it has been created
+     * @param string $not_saved why a created answer has not been cached (db_cache_page::not_saved); empty if it has been
      * @return void
      */
-    function cache_header(bool $is_cached): void
+    function cache_header(bool $is_cached, string $not_saved = ''): void
     {
         if (def::DEBUG_API_CACHE and !headers_sent()) {
             $state = $is_cached ? api::CACHE_HIT : api::CACHE_MISS;
-            header(api::CACHE_HEADER . ': ' . $state);
+            if ($not_saved != '') {
+                $state .= ', ' . $not_saved;
+            }
+            // a line break in a message text would end the header
+            header(api::CACHE_HEADER . ': ' . str_replace(["\r", "\n"], ' ', $state));
         }
     }
 
@@ -337,6 +398,39 @@ class controller
     }
 
     /**
+     * send the internal errors of this api request that no message has reported together with the answer,
+     * so that the frontend shows them to the user (see rest_call::without_internal_errors); added after the
+     * cache like the time, so that a cached answer never carries the errors of its creation
+     *
+     * @param string $api_json the answer as it has been created
+     * @return string the answer with the log links of the internal errors, unchanged without such an error
+     */
+    private function with_internal_errors(string $api_json): string
+    {
+        global $sys;
+        $links = [];
+        if (log_in_api_answer()) {
+            $links = $sys->error_links;
+        }
+        return self::json_with_internal_errors($api_json, $links);
+    }
+
+    /**
+     * @param string $api_json the answer as it has been created, which can also be a list, an error message or empty
+     * @param array $links the log link of each internal error, empty if no error has been logged
+     * @return string the answer as a json string next to the links, so that the frontend gets it back exactly; unchanged without links
+     */
+    static function json_with_internal_errors(string $api_json, array $links): string
+    {
+        $result = $api_json;
+        if ($links != []) {
+            $wrap = [json_fields::INTERNAL_ERRORS => $links, json_fields::API_ANSWER => $api_json];
+            $result = json_encode($wrap, JSON_INVALID_UTF8_SUBSTITUTE);
+        }
+        return $result;
+    }
+
+    /**
      * set the http response code only if the response headers have not been sent yet
      * during the test run the log writer may already have emitted output (e.g. a test header),
      * which sends the headers, so setting the response code afterwards would raise a php warning
@@ -353,6 +447,20 @@ class controller
     }
 
     /**
+     * the required headers of the answer, which a status line of a slow call has already sent (see api_status)
+     *
+     * @return void
+     */
+    private function answer_headers(): void
+    {
+        if (!headers_sent()) {
+            foreach (api::ANSWER_HEADERS as $header) {
+                header($header);
+            }
+        }
+    }
+
+    /**
      * response to a get request
      *
      * @param string $api_obj the object as a json string that should be returned
@@ -362,12 +470,7 @@ class controller
      */
     private function get_response(string $api_obj, string $msg, int $err_code = 400): void
     {
-        // required headers
-        if (!headers_sent()) {
-            header("Access-Control-Allow-Origin: *");
-            header("Content-Type: application/json; charset=" . def::ENCODING);
-            header("Access-Control-Allow-Methods: GET,POST,PUT,DELETE");
-        }
+        $this->answer_headers();
 
         // the answer is collected, so that the time of a slow answer can be added (see with_time)
         ob_start();
@@ -391,7 +494,23 @@ class controller
                 array(json_fields::MSG => $msg)
             );
         }
-        echo $this->with_time(ob_get_clean());
+        $this->send_answer($this->with_internal_errors($this->with_time(ob_get_clean())));
+    }
+
+    /**
+     * send the answer after the end of the status lines of a slow call (see api_status), because a status line
+     * behind the answer, e.g. of the database writes of application::end_api, makes the answer unreadable
+     *
+     * @param string $answer the complete answer of the api call e.g. the json message or an exported csv file
+     * @return void
+     */
+    function send_answer(string $answer): void
+    {
+        global $sys;
+        if ($sys != null) {
+            $sys->times->on_switch = null;
+        }
+        echo $answer;
     }
 
     /**
@@ -412,12 +531,7 @@ class controller
         db_object_seq_id|null $obj = null
     ): void
     {
-        // required headers
-        if (!headers_sent()) {
-            header("Access-Control-Allow-Origin: *");
-            header("Content-Type: application/json; charset=" . def::ENCODING);
-            header("Access-Control-Allow-Methods: GET,POST,PUT,DELETE");
-        }
+        $this->answer_headers();
 
         // method switch. put_json / delete have already run change_permitted and saved / deleted the
         // object before calling this, so here only format the response - never map+save or delete
@@ -520,7 +634,34 @@ class controller
                 }
                 break;
         }
-        echo $this->with_time(ob_get_clean());
+        $this->send_answer($this->with_internal_errors($this->with_time(ob_get_clean())));
+    }
+
+    /**
+     * true if the api sends the answer without header by design: the error answer of get_response and
+     * curl_response, whose text the caller shows e.g. config::load, and the answer of a saved change,
+     * which has the id and maybe the time of a slow answer (with_time), the object of an object api e.g. a triple
+     * and the json list of a list api e.g. wordList, which send the objects without header (api_json without
+     * api_types::HEADER), and the value list with each phrase once (sandbox_value_list::with_phrases_once)
+     *
+     * @param array $api_msg the complete api answer without the body key
+     * @return bool true if the missing header is expected
+     */
+    function is_answer_without_header(array $api_msg): bool
+    {
+        return array_is_list($api_msg)
+            or array_key_exists(json_fields::MSG, $api_msg)
+            or array_key_exists(url_var::ID, $api_msg)
+            or array_key_exists(json_fields::PHRASES, $api_msg);
+    }
+
+    /**
+     * @param array $api_msg the api answer without header and not expected without header
+     * @return string the warning text with the fields of the answer, so that the api that has sent it can be found
+     */
+    function header_missing_text(array $api_msg): string
+    {
+        return self::HEADER_MISSING . ' with the fields ' . implode(', ', array_keys($api_msg));
     }
 
     /**
@@ -539,11 +680,13 @@ class controller
             if ($msg_ok) {
                 if (array_key_exists($body_key, $api_msg)) {
                     $body = $api_msg[$body_key];
+                } elseif ($this->is_answer_without_header($api_msg)) {
+                    $body = $api_msg;
                 } else {
                     // TODO Prio 3 activate next line and avoid these cases
                     // $msg_ok = false;
                     $body = $api_msg;
-                    log_warning('message header missing in api message');
+                    log_warning($this->header_missing_text($api_msg));
                 }
             }
             if ($msg_ok) {

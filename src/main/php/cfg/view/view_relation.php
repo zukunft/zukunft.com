@@ -115,6 +115,8 @@ class view_relation extends sandbox_link
     const string FLD_ID = view_relation_db::FLD_ID;
     const array FLD_LST_LINK = view_relation_db::FLD_LST_LINK;
     const array FLD_LST_MUST_BUT_STD_ONLY = view_relation_db::FLD_LST_MUST_BUT_STD_ONLY;
+    // the language in the key of the user table (see sql_creator::has_language_key)
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = view_relation_db::FLD_LST_MUST_BUT_USER_CAN_CHANGE;
     const array FLD_LST_USER_CAN_CHANGE = view_relation_db::FLD_LST_USER_CAN_CHANGE;
     const array FLD_NAMES = view_relation_db::FLD_NAMES;
     const array FLD_NAMES_USR = view_relation_db::FLD_NAMES_USR;
@@ -283,6 +285,10 @@ class view_relation extends sandbox_link
         }
         if (key_exists(json_fields::DESCRIPTION, $in_ex_json)) {
             $this->description = $in_ex_json[json_fields::DESCRIPTION];
+        }
+        // after the views, because the messages of the translations name the relation
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
         }
 
         return $msg->is_ok();
@@ -558,18 +564,22 @@ class view_relation extends sandbox_link
      */
 
     /**
-     * create an array with the export json fields of this component
+     * create an array with the export json fields of this view relation
      * which does not include the internal database id
      * @param user_message $msg to collect the export errors
-     * @param export_type_list|array $exp_typ define the export format
+     * @param export_type_list|array $exp_typ define the export format e.g. with INCL_LINKED
+     *                                        to export the parent and the child view as objects and not by name
      * @param bool $do_load true if any missing data should be loaded while creating the array
      * @return array with the json fields
      */
     function export_json(user_message $msg, export_type_list|array $exp_typ = [], bool $do_load = true): array
     {
         $vars = parent::export_json($msg, $exp_typ, $do_load);
-        // TODO Prio 0 if requested export the object
-        if (!$do_load) {
+        if (is_array($exp_typ)) {
+            $exp_typ = new export_type_list($exp_typ);
+        }
+        // the import reads the parent and the child view by name or as an object
+        if ($exp_typ->incl_linked()) {
             $vars[json_fields::PARENT] = $this->parent()?->export_json($msg, $exp_typ, $do_load);
             $vars[json_fields::CHILD] = $this->child()?->export_json($msg, $exp_typ, $do_load);
         } else {
@@ -694,6 +704,8 @@ class view_relation extends sandbox_link
 
         $sc->set_class($class);
         $sc->set_name($qp->name);
+        // the description in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(view_relation_db::FLD_NAMES);
         $sc->set_usr_fields(view_relation_db::FLD_NAMES_USR);
@@ -905,6 +917,7 @@ class view_relation extends sandbox_link
         return array_merge(
             view_relation_db::FLD_NAMES,
             view_relation_db::FLD_NAMES_USR,
+            view_relation_db::FLD_NAMES_NUM_USR,
             array(user_db::FLD_ID));
     }
 

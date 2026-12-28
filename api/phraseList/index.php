@@ -76,6 +76,9 @@ if ($db_con->is_open()) {
     $phr_ids = $_GET[url_var::ID_LST] ?? '';
     $phr_id = $_GET[url_var::PHRASE] ?? '';
     $phr_name = $_GET[url_var::NAME] ?? '';
+    // e.g. the start view asks for the children of "global problem" by its code id, which is the same in every
+    // language, while the name is the name in the language of the request
+    $code_id = $_GET[url_var::CODE_ID] ?? '';
     $direction_text = $_GET[url_var::DIRECTION] ?? '';
     // one level loads the direct links only, more levels also follow the links of the phrases
     // just found; load_by_phr_levels bounds the requested number
@@ -86,18 +89,20 @@ if ($db_con->is_open()) {
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
     $cac_key = '';
-    $cac_page = '';
+    // an object also without a user, so that the cache header can read why nothing has been cached
+    $cac_page = new db_cache_page();
     if ($usr->id > 0) {
         $cac_par = [
             url_var::ID_LST => $phr_ids,
             url_var::PHRASE => $phr_id,
             url_var::NAME => $phr_name,
+            url_var::CODE_ID => $code_id,
             url_var::DIRECTION => $direction_text,
             url_var::LEVELS => $levels_text,
             url_var::PATTERN => $pattern,
             url_var::VERB => $vrb_id
         ];
-        $cac_key = db_cache_page::api_key(phrase_list::class, $cac_par, $usr->id);
+        $cac_key = db_cache_page::api_key(phrase_list::class, $cac_par, $usr->id, $msg->lan_id);
         $cac_page = new db_cache_page();
         $result = $cac_page->json_by_key($cac_key, $msg);
     }
@@ -146,13 +151,20 @@ if ($db_con->is_open()) {
             $api_types = [api_types::INCL_PHRASES];
         } elseif ($phr_ids != '') {
             $lst->load_names_by_ids(new phr_ids(explode(",", $phr_ids)), $msg);
-        } elseif ($phr_id != '' or $phr_name != '') {
+            // e.g. the names of the phrases of the numbers of a table in the language of the page, because
+            // api/valueList sends them in the default language
+            $lst->translate($msg);
+        } elseif ($phr_id != '' or $phr_name != '' or $code_id != '') {
             $phr = new phrase($usr);
             if ($phr_id != '') {
                 $phr->set_id($phr_id);
+            } elseif ($code_id != '') {
+                // a system phrase is requested by its code id, because the frontend knows the code id from a shared
+                // const e.g. "global_problem" and the code id does not depend on the language of the request
+                $phr->load_by_code_id($code_id, $msg);
             } else {
                 // a system phrase is requested by its name, because the frontend knows the name
-                // from a shared const but not the database id e.g. "mayor column (system)"
+                // from a shared const but not the database id e.g. "major column (system)"
                 $phr->load_by_name($phr_name, $msg);
             }
             if ($phr->id() != 0) {
@@ -174,7 +186,7 @@ if ($db_con->is_open()) {
     }
 
     $ctrl = new controller();
-    $ctrl->cache_header($cac_hit);
+    $ctrl->cache_header($cac_hit, $cac_page->not_saved);
     $ctrl->get_json($result, $msg);
 
 

@@ -43,17 +43,24 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_verbs;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class verb_tests
 {
+    // a description that differs from the one of the preloaded verb "not set"
+    const string VERB_CHANGED_DESCRIPTION = 'changed by a normal user';
+
     function run(test_cleanup $t): void
     {
 
@@ -80,6 +87,17 @@ class verb_tests
         $t->assert_sql_by_id($sc, $vrb);
         $t->assert_sql_by_name($sc, $vrb);
         $t->assert_sql_by_code_id($sc, $vrb);
+        // the usage check of a delete, which comes before the last used verb of every user is cleared
+        $vrb = $t_vrb->verb();
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $vrb->not_used_sql($sc);
+        $t->assert_qp($qp, $sc->db_type);
+        // negative: the triples of every user count, so the user rows are not joined
+        $test_name = 'the usage check reads the triples of every user';
+        $t->assert_text_not_contains($test_name, $qp->sql, sql_db::TBL_USER_PREFIX);
+        $sc->reset(sql_db::MYSQL);
+        $qp = $vrb->not_used_sql($sc);
+        $t->assert_qp($qp, $sc->db_type);
 
         $t->subheader($ts . 'sql write');
         $vrb = $t_vrb->verb_name_only();
@@ -227,6 +245,51 @@ class verb_tests
         $name_generated = $trp_name_only->generate_name();
         $t->assert($test_name, $name_generated, '');
 
+        // the verb names in a language are the texts of the translation file, because verbs have no user rows
+        // (docs/llm/dev-log/2026-12-08_language_L3b.md)
+        $t->subheader($ts . 'name in a language');
+        global $sys;
+        $mtr_de = new Translator(languages::TRANSLATE);
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $test_name = 'a verb has its German name from the translation file';
+        $vrb = $t_vrb->verb_is();
+        $t->assert($test_name, $vrb->name_translated($mtr_de), $mtr_de->txt(msg_id::VERB_NAME_IS));
+        $test_name = '... and its German reverse name';
+        $vrb = $t_vrb->verb_part();
+        $t->assert($test_name, $vrb->name_translated($mtr_de, true), $mtr_de->txt(msg_id::VERB_NAME_REVERSE_CONTAINS));
+        $test_name = 'the verb list gives the German name of a verb by its id';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID, languages::TRANSLATE_ID, $msg_de);
+        $t->assert($test_name, $vrb_name, $mtr_de->txt(msg_id::VERB_NAME_CONTAINS));
+        $test_name = '... and the German reverse name by the negative id';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID * -1, languages::TRANSLATE_ID, $msg_de);
+        $t->assert($test_name, $vrb_name, $mtr_de->txt(msg_id::VERB_NAME_REVERSE_CONTAINS));
+        // negative: the default language and a verb that the translation file does not have
+        $test_name = 'the verb list gives the name of the verb in the default language';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID, languages::DEFAULT_ID, $msg);
+        $t->assert($test_name, $vrb_name, verbs::PART_NAME);
+        $test_name = 'a verb without text in the translation file has no German name, so its default name is shown';
+        $vrb = $t_vrb->verb_add();
+        $t->assert_true($test_name, $vrb->name_translated($mtr_de) === null);
+        $test_name = '... also a verb without code id';
+        $vrb = $t_vrb->verb_name_only();
+        $t->assert_true($test_name, $vrb->name_translated($mtr_de) === null);
+        $test_name = 'an unknown verb id has no name in a language';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(0, languages::TRANSLATE_ID, $msg_de);
+        $t->assert($test_name, $vrb_name, '');
+        $msg_de->reset();
+        // the names of all verbs in a language for the search of a generated triple name, which reports nothing,
+        // because a search shows no verb (docs/llm/dev-log/2026-12-09_language_L4d.md)
+        $test_name = 'the verb list gives the German names of all verbs';
+        $vrb_names = $sys->typ_lst->vrb->names_in_language(languages::TRANSLATE_ID);
+        $vrb_name = $vrb_names[verbs::PART_ID] ?? '';
+        $t->assert($test_name, $vrb_name, $mtr_de->txt(msg_id::VERB_NAME_CONTAINS));
+        // negative: the default language gives the names of the verbs
+        $test_name = '... and the names in the default language';
+        $vrb_names = $sys->typ_lst->vrb->names_in_language(languages::DEFAULT_ID);
+        $vrb_name = $vrb_names[verbs::PART_ID] ?? '';
+        $t->assert($test_name, $vrb_name, verbs::PART_NAME);
+
         $t->subheader($ts . 'debug id');
 
         // the debug id names the user of the verb
@@ -240,6 +303,51 @@ class verb_tests
         $vrb = $t_vrb->verb_is();
         $dsp = $vrb->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, users::SYSTEM_TEST_NAME);
+
+        // the triples of every user use the verbs, so only an admin or the system may add, change or delete one
+        $t->subheader($ts . 'rights');
+        $msg_nrm = new user_message($t->usr_normal);
+        $test_name = 'an admin may change a verb';
+        $vrb = $t_vrb->verb();
+        $t->assert_true($test_name, $vrb->can_be_changed_by(new user_message($t->usr_admin)));
+        $test_name = '... and the system e.g. for the import of the verbs at the setup';
+        $t->assert_true($test_name, $vrb->can_be_changed_by(new user_message($t->usr_system)));
+        // the system test user with its test profile, because the profile of usr1 depends on the test run
+        $test_name = '... and the test user, which imports the test data';
+        $t->assert_true($test_name, $vrb->can_be_changed_by(new user_message(test_users::user_sys_test())));
+        // negative: e.g. the api call of a normal user
+        $test_name = '... but not a normal user';
+        $t->assert_false($test_name, $vrb->can_be_changed_by($msg_nrm));
+        $test_name = '... who is told';
+        $t->assert_text_contains($test_name, $msg_nrm->text(), users::SYSTEM_TEST_NORMAL_NAME);
+        $msg_nrm->reset();
+        // the save is refused before the database is read
+        $test_name = 'a normal user cannot add a verb';
+        $vrb = $t_vrb->verb_name_only();
+        $t->assert_false($test_name, $vrb->save($msg_nrm));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $msg_nrm->text(), users::SYSTEM_TEST_NORMAL_NAME);
+        $msg_nrm->reset();
+        $test_name = 'a normal user cannot change a verb';
+        $vrb = clone $sys->verb(verbs::NOT_SET);
+        $vrb->set_description(self::VERB_CHANGED_DESCRIPTION);
+        $t->assert_false($test_name, $vrb->save($msg_nrm));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $msg_nrm->text(), users::SYSTEM_TEST_NORMAL_NAME);
+        $msg_nrm->reset();
+        // e.g. the verb list of a triple import of a normal user names the verbs of its triples
+        $test_name = '... but may import a verb that exists already unchanged without a change of the database';
+        $vrb = clone $sys->verb(verbs::NOT_SET);
+        $saved = $vrb->save($msg_nrm);
+        $t->assert($test_name, $saved, true, $t::TIMEOUT_LIMIT, $msg_nrm->text());
+        $msg_nrm->reset();
+        // the delete is refused before the load and before the last used verb of every user is cleared
+        $test_name = 'a normal user cannot delete a verb';
+        $vrb = $t_vrb->verb_name_only();
+        $t->assert_false($test_name, $vrb->del($msg_nrm));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $msg_nrm->text(), users::SYSTEM_TEST_NORMAL_NAME);
+        $msg_nrm->reset();
 
         $t->subheader($ts . 'preloaded verb');
 

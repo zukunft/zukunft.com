@@ -36,12 +36,17 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_ELEMENT . 'element_list.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_PHRASE . 'term.php';
 include_once html_paths::ELEMENT . 'element_group.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\element\element_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\element_types;
 use Zukunft\ZukunftCom\main\php\web\element\element_group as element_group_ui;
@@ -80,6 +85,12 @@ class element_list_tests
         $frm = $t_frm->formula();
         $t->assert_sql_by_frm_id($sc, $elm_lst, $frm->id(), $test_name);
 
+        $test_name = 'sql to load the elements of one formula of every user e.g. to delete them with the formula';
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($elm_lst->load_sql_by_frm_all_users($sc, $frm->id()), $sc->db_type, $test_name);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($elm_lst->load_sql_by_frm_all_users($sc, $frm->id()), $sc->db_type, $test_name);
+
         $test_name = 'sql to load one type of elements related in one formula';
         $elm_type_id = $sys->typ_lst->elm_typ->id(element_types::WORD_SELECTOR);
         $this->assert_sql_by_frm_and_type_id($t, $sc, $elm_lst, $frm->id(), $elm_type_id, $test_name);
@@ -95,12 +106,11 @@ class element_list_tests
         $this->assert_sql_del_by_id_lst($t, $sc, $elm_lst, $test_name);
 
         $test_name = 'element list name of the elements of one formula';
-        // TODO Prio 0 add fail test cases
         $frm = $t_frm->formula();
         $trm_lst = $t_trm->term_list_time();
         $elm_lst = $frm->elements($msg, $trm_lst);
         $result = $elm_lst->dsp_id();
-        $target = '"minute" (element_id 1/100) for user 3 (zukunft.com system test)';
+        $target = '"minute" (element_id 1/' . word_names::MINUTE_ID . ') for user 3 (zukunft.com system test)';
         $t->assert($test_name, $result, $target);
 
         $test_name = 'element list reports a term id that is not a number';
@@ -108,6 +118,22 @@ class element_list_tests
         $frm->ref_text = formula_names::SCALE_TO_SEC_EXP_REF_ID_NOT_A_NUMBER;
         $frm->elements($msg, $trm_lst);
         $t->assert_msg_false($test_name, $msg, '"' . formula_names::REF_ID_NOT_A_NUMBER . '"');
+
+        // the biggest valid id, because a term that is missing in the list is loaded from the database if it is open
+        $test_name = 'element list reports a term id that is not in the term list';
+        $frm = $t_frm->formula();
+        $missing_sym = chars::TERM_START . chars::WORD_SYMBOL . term::OBJ_ID_MAX . chars::TERM_END;
+        $frm->ref_text = str_replace(formula_names::SCALE_TO_SEC_MINUTE_SYMBOL, $missing_sym, formula_names::SCALE_TO_SEC_EXP_REF);
+        $frm->elements($msg, $trm_lst);
+        $t->assert_msg_false($test_name, $msg, (string)term::OBJ_ID_MAX);
+
+        // an id whose term id would not fit into an int is reported as not valid instead of ending in a fatal
+        $test_name = 'element list reports a term id that is too big';
+        $frm = $t_frm->formula();
+        $too_big_sym = chars::TERM_START . chars::WORD_SYMBOL . PHP_INT_MAX . chars::TERM_END;
+        $frm->ref_text = str_replace(formula_names::SCALE_TO_SEC_MINUTE_SYMBOL, $too_big_sym, formula_names::SCALE_TO_SEC_EXP_REF);
+        $frm->elements($msg, $trm_lst);
+        $t->assert_msg_false($test_name, $msg, (string)PHP_INT_MAX);
 
         $t->subheader($ts . 'add');
 
@@ -117,6 +143,27 @@ class element_list_tests
         $elm_lst->add($t_frm->element());
         $cnt = $elm_lst->count();
         $t->assert($test_name, $cnt, 1);
+
+        $t->subheader($ts . 'info');
+        $test_name = 'the elements of the owner have each term of the elements of a user';
+        $elm_lst = $t_frm->element_list();
+        $t->assert_true($test_name, $elm_lst->has_terms_of($t_frm->element_list()));
+        // negative: e.g. an owner who has created the formula without an import
+        $test_name = '... but not if the owner has no elements';
+        $empty_lst = new element_list($t->usr1);
+        $t->assert_false($test_name, $empty_lst->has_terms_of($elm_lst));
+        $test_name = '... nor if the owner has only the element of another term';
+        $elm_this = $t_frm->element();
+        $elm_this->obj = $t_frm->formula_this();
+        $other_lst = new element_list($t->usr1);
+        $other_lst->add($elm_this);
+        $t->assert_false($test_name, $other_lst->has_terms_of($elm_lst));
+        $test_name = '... nor if a term of the user is not loaded';
+        $elm_empty = $t_frm->element();
+        $elm_empty->obj = new formula($t->usr1);
+        $not_loaded_lst = new element_list($t->usr1);
+        $not_loaded_lst->add($elm_empty);
+        $t->assert_false($test_name, $not_loaded_lst->has_terms_of($not_loaded_lst));
 
         $t->subheader($ts . 'api mapper');
         $test_name = 'the frontend api mapper adds every element of the group';
@@ -146,6 +193,21 @@ class element_list_tests
         $vars = $elm_grp->api_json_array([], $msg);
         $t->assert_key_not_exists($test_name, json_fields::PHRASES, $vars);
         $msg->reset();
+
+        $t->subheader($ts . 'group prior row');
+
+        // negative: an operand without prior next to another phrase stays a normal operand or the time jump
+        $test_name = 'an element group without prior next to another phrase reads no previous row';
+        $elm_grp = $t_frm->element_group();
+        $t->assert($test_name, $elm_grp->reads_prior_row(), false);
+
+        // the prior formula is detected by the code id of its formula type, also without a database row
+        $test_name = 'an element group with prior next to another phrase reads the previous row';
+        $elm_grp = $t_frm->element_group();
+        $elm_prior = $t_frm->element();
+        $elm_prior->obj = $t_frm->formula_prior();
+        $elm_grp->add_obj($elm_prior, true, $msg);
+        $t->assert($test_name, $elm_grp->reads_prior_row(), true);
 
         $t->subheader($ts . 'group debug id');
 

@@ -178,6 +178,58 @@ class test_jobs
     }
 
     /**
+     * fixture for the job dashboard of a user: two running jobs, of which the one requested later has started
+     * later, so that the order of the start differs from the order of the request, one waiting job requested
+     * first and two ended jobs; the jobs are appended in a non-sorted order so the dashboard has to sort them
+     *
+     * @return job_list the running jobs 41 and 42, the waiting job 43 and the ended jobs 44 and 45
+     */
+    function job_list_dashboard(): job_list
+    {
+        $t_usr = new test_users($this->env);
+        $sys_usr = $t_usr->system_user();
+        $job_lst = new job_list($sys_usr);
+
+        // ended first
+        $job_ended_first = new job($sys_usr, new DateTime(sys_log_tests::TV_TIME));
+        $job_ended_first->id = 44;
+        $job_ended_first->set_type(job_types::BASE_IMPORT, $sys_usr);
+        $job_ended_first->start_time = new DateTime(sys_log_tests::TV_TIME);
+        $job_ended_first->end_time = new DateTime(sys_log_tests::TV_TIME_ASSIGNED);
+        $job_lst->add_obj($job_ended_first);
+
+        // running, requested later and started later
+        $job_started_later = new job($sys_usr, new DateTime(sys_log_tests::TV_TIME_TWO));
+        $job_started_later->id = 42;
+        $job_started_later->set_type(job_types::BASE_IMPORT, $sys_usr);
+        $job_started_later->start_time = new DateTime(sys_log_tests::TV_TIME_ASSIGNED);
+        $job_lst->add_obj($job_started_later);
+
+        // waiting, requested first but not yet started
+        $job_waiting = new job($sys_usr, new DateTime(sys_log_tests::TV_TIME));
+        $job_waiting->id = 43;
+        $job_waiting->set_type(job_types::BASE_IMPORT, $sys_usr);
+        $job_lst->add_obj($job_waiting);
+
+        // ended last
+        $job_ended_last = new job($sys_usr, new DateTime(sys_log_tests::TV_TIME));
+        $job_ended_last->id = 45;
+        $job_ended_last->set_type(job_types::BASE_IMPORT, $sys_usr);
+        $job_ended_last->start_time = new DateTime(sys_log_tests::TV_TIME_TWO);
+        $job_ended_last->end_time = new DateTime(sys_log_tests::TV_TIME_CLOSED);
+        $job_lst->add_obj($job_ended_last);
+
+        // running, requested first and started first
+        $job_started_first = new job($sys_usr, new DateTime(sys_log_tests::TV_TIME));
+        $job_started_first->id = 41;
+        $job_started_first->set_type(job_types::BASE_IMPORT, $sys_usr);
+        $job_started_first->start_time = new DateTime(sys_log_tests::TV_TIME_TWO);
+        $job_lst->add_obj($job_started_first);
+
+        return $job_lst;
+    }
+
+    /**
      * fixture for the job_runner due-job selection: two new jobs with a request time in the past (due)
      * with a different priority, one new job scheduled in the future (not due) and one already done job
      * (not due); the status is set to the loaded status id so it matches what due_jobs compares against;

@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once html_paths::SANDBOX . 'ListBase.php';
 include_once html_paths::FORMULA . 'formula.php';
 include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::HELPER . 'list_size.php';
 include_once html_paths::HTML . 'button.php';
 // TODO Prio 2 move phr_ids to shared objects
 include_once html_paths::CONST . 'icons.php';
@@ -47,10 +48,16 @@ include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::GROUP . 'group.php';
 include_once html_paths::GROUP . 'group_list.php';
+include_once html_paths::EXECUTE . 'calculator.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::REF . 'source.php';
 //include_once html_paths::RESULT . 'result_list.php';
+// not included, because formula_calc and result include formula_list, which includes config, which extends this value_list
+//include_once html_paths::FORMULA . 'formula_calc.php';
+//include_once html_paths::RESULT . 'result.php';
+// not included, because number_format includes formula_list too; ui_list includes it before any table is built
+//include_once html_paths::HELPER . 'number_format.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::TYPES . 'type_object.php';
@@ -73,24 +80,31 @@ include_once html_paths::SHARED_HELPER . 'CombineObject.php';
 include_once html_paths::SHARED_HELPER . 'IdObject.php';
 include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
 include_once html_paths::SHARED_ENUM . 'chart_types.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_ENUM . 'table_forms.php';
 include_once html_paths::SHARED_ENUM . 'table_orders.php';
 include_once html_paths::SHARED_TYPES . 'position_types.php';
 include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\web\formula\formula;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_calc;
 use Zukunft\ZukunftCom\main\php\web\group\group;
 use Zukunft\ZukunftCom\main\php\web\group\group_list;
+use Zukunft\ZukunftCom\main\php\web\helper\list_size;
+use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\button;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\ref\source;
+use Zukunft\ZukunftCom\main\php\web\result\result;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\sandbox\ListBase;
@@ -99,6 +113,7 @@ use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\types\type_object;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
@@ -106,6 +121,7 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -124,7 +140,7 @@ class value_list extends ListBase
     // show every row of a table instead of the configured number (like type_list::LIMIT_ALL)
     const int LIMIT_ALL = 0;
     // the column tiers of a table to show: the number says how many tiers of
-    // triples::SYSTEM_COLUMN_TIERS are left out from the bottom, so a higher number is a
+    // triples::SYSTEM_COLUMN_TIER_CODE_IDS are left out from the bottom, so a higher number is a
     // narrower table and zero shows every tier, every unit and the variance; the edit menu of
     // the navbar selects one of them (docs/llm/frontend.md)
     const int COLUMN_TIERS_ALL = 0;
@@ -133,21 +149,21 @@ class value_list extends ListBase
     const int COLUMN_TIERS_EX_MAIN = 3;
     // the name of each column tier selection for the edit menu, the narrowest table first
     const array COLUMN_TIER_NAMES = [
-        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAYOR,
+        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAJOR,
         self::COLUMN_TIERS_EX_MINOR => msg_id::TABLE_COLUMNS_MAIN,
         self::COLUMN_TIERS_EX_MARGINAL => msg_id::TABLE_COLUMNS_MINOR,
         self::COLUMN_TIERS_ALL => msg_id::TABLE_COLUMNS_ALL,
     ];
     // the tooltip of each column tier selection
     const array COLUMN_TIER_TIPS = [
-        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAYOR_TIP,
+        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAJOR_TIP,
         self::COLUMN_TIERS_EX_MINOR => msg_id::TABLE_COLUMNS_MAIN_TIP,
         self::COLUMN_TIERS_EX_MARGINAL => msg_id::TABLE_COLUMNS_MINOR_TIP,
         self::COLUMN_TIERS_ALL => msg_id::TABLE_COLUMNS_ALL_TIP,
     ];
     // the tooltip of each column tier selection with the variance of each number
     const array COLUMN_TIER_VARIANCE_TIPS = [
-        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAYOR_VARIANCE_TIP,
+        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAJOR_VARIANCE_TIP,
         self::COLUMN_TIERS_EX_MINOR => msg_id::TABLE_COLUMNS_MAIN_VARIANCE_TIP,
         self::COLUMN_TIERS_EX_MARGINAL => msg_id::TABLE_COLUMNS_MINOR_VARIANCE_TIP,
         self::COLUMN_TIERS_ALL => msg_id::TABLE_COLUMNS_ALL_VARIANCE_TIP,
@@ -171,6 +187,19 @@ class value_list extends ListBase
     // the column names per column tier selection of the last table or chart created from this
     // list (see table_model::tier_names), which the page hands to the column menu of the navbar
     public array $tier_names = [];
+    // the csv of the table of this list if the url asks for the export, which the entry point sends as a download
+    public string $table_csv = '';
+    const string CSV_NUMBER_SEPARATOR = '; ';
+    // the entries of the column menu per table design (def::TABLE_DESIGNS)
+    const array TABLE_DESIGN_NAMES = [
+        words::PLAIN => msg_id::TABLE_DESIGN_PLAIN,
+        words::BORDERED => msg_id::TABLE_DESIGN_BORDERED,
+    ];
+    // true if the table of this list has own columns, so that the column menu offers the values that fit none of them
+    public bool $own_columns = false;
+    // the phrases of the numbers in the language of the page (see load_lan_phrases), which the table and its charts
+    // show instead of the phrases of api/valueList in the default language; null for a page in the default language
+    public ?phrase_list $lan_phr_lst = null;
 
     /*
      * set and get
@@ -183,7 +212,9 @@ class value_list extends ListBase
      */
     function api_mapper(array $json_array): user_message
     {
-        return parent::api_mapper_list($json_array, new value());
+        $msg = new user_message(); // the message IS the return value, so the caller merges it
+        $this->api_mapper_with_phrases($json_array, json_fields::VALUES, new value(), $msg);
+        return $msg;
     }
 
 
@@ -201,19 +232,45 @@ class value_list extends ListBase
     function load_by_phr_lst(phrase_list $phr_lst, user_message $msg): bool
     {
         $result = false;
-        $rest = new rest_call();
-
         $data = array();
         // comma separated like every other id list of the api e.g. url_var::ID_LST
         $data[api::JSON_LIST_PHRASE_IDS] = implode(',', $phr_lst->ids());
-        $json_body = $rest->api_get(self::class, $data, $msg);
-        $msg->merge($this->api_mapper($json_body));
+        $this->load_pages(self::class, $data, $msg, $phr_lst->short_names());
         if (!$this->is_empty()) {
             $result = true;
         }
         return $result;
     }
 
+
+    /**
+     * load the phrases of the numbers of this list and the sides of their triples (phrase_list_with_sides) in the
+     * language of the page with one call by their ids, because
+     * api/valueList sends them in the default language; the table and its charts show these names, while the checks
+     * of a phrase by its name in the default language e.g. the variance bounds keep the phrases of the numbers
+     *
+     * @param user_message $msg with the language of the page, which the api call sends
+     * @return bool true if at least one phrase has been loaded
+     */
+    function load_lan_phrases(user_message $msg): bool
+    {
+        $lst = new phrase_list();
+        $result = $lst->load_by_ids($this->phrase_list_with_sides()->ids(), $msg);
+        $this->lan_phr_lst = $lst;
+        return $result;
+    }
+
+    /**
+     * @return array per phrase id the phrase of a number in the language of the page (see load_lan_phrases)
+     */
+    private function lan_phrases_by_id(): array
+    {
+        $result = [];
+        foreach ($this->lan_phr_lst?->lst() ?? [] as $phr) {
+            $result[$phr->id()] = $phr;
+        }
+        return $result;
+    }
 
     /**
      * the phrases that the values of this list carry
@@ -227,6 +284,28 @@ class value_list extends ListBase
             foreach ($val->grp->phr_lst()->lst() as $phr) {
                 if (!$result->has_id($phr->id())) {
                     $result->add_phrase($phr);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the phrases that the values of this list carry and the sides of their triples, because a column is named by
+     * the other side of its triple if the table header names one side for every value (column_head), e.g. "loss" of
+     * "potential loss", so that side needs a name in the language of the page too (load_lan_phrases)
+     *
+     * @return phrase_list every phrase of every value group and every side of these triples, each phrase only once
+     */
+    function phrase_list_with_sides(): phrase_list
+    {
+        $result = $this->phrase_list();
+        foreach ($result->lst() as $phr) {
+            if ($phr->is_triple()) {
+                foreach ([$phr->obj()->get_from(), $phr->obj()->get_to()] as $side) {
+                    if ($this->is_known($side) and !$result->has_id($side->id())) {
+                        $result->add_phrase($side);
+                    }
                 }
             }
         }
@@ -248,7 +327,8 @@ class value_list extends ListBase
     {
         $result = null;
         foreach ($this->lst() as $val) {
-            if ($result == null) {
+            // only a value, because add_results can add results to this list, which return no value here
+            if ($result == null and $val instanceof value) {
                 if ($val->match_all($names)) {
                     $result = $val;
                 }
@@ -284,17 +364,60 @@ class value_list extends ListBase
      * add the given results to this list, so that a table shows the calculated numbers of a row
      * next to the measured ones, e.g. the reward ratio next to the potential loss of a problem
      *
-     * a result that repeats the phrase group of a value of this list is refused and reported,
-     * because the same group says the same thing twice, once measured and once calculated
+     * a result of the phrases of a value of this list has the same id, e.g. a measured GDP and the
+     * sum of its expenditure parts, so the measured value is kept like the calculation takes the
+     * values first (formula_calc::value_of), and the result is only reported if its number differs
      *
      * @param result_list $res_lst the results to show with the values of this list
-     * @param user_message $msg to report a result that repeats the group of a value
+     * @param user_message $msg to report a result that differs from the value of its phrases or a double result
      * @return void
      */
     function add_results(result_list $res_lst, user_message $msg): void
     {
         foreach ($res_lst->lst() as $res) {
-            $this->add_obj($res, false, $msg);
+            $val = $this->value_of_id($res->id());
+            if ($val != null) {
+                $this->report_differing_result($val, $res, $msg);
+            } else {
+                $this->add_obj($res, false, $msg);
+            }
+        }
+    }
+
+    /**
+     * @param int|string $id the id of a result, which is the id of its phrase group
+     * @return value|null the measured value of this list with the same id or null if the list has none
+     */
+    private function value_of_id(int|string $id): ?value
+    {
+        $result = null;
+        if ($this->has_id($id)) {
+            $held = $this->get($id);
+            if ($held instanceof value) {
+                $result = $held;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the double calculation check of a measured value and the result of the same phrases
+     *
+     * @param value $val the measured value that is shown
+     * @param result $res the result that its formula calculates for the same phrases
+     * @param user_message $msg to report a difference of the two numbers
+     * @return void
+     */
+    private function report_differing_result(value $val, result $res, user_message $msg): void
+    {
+        $val_num = $val->number();
+        $res_num = $res->number();
+        if ($val_num !== null and $res_num !== null and formula_calc::differs($val_num, $res_num)) {
+            $msg->add_finding_with_vars(msg_id::RESULT_DIFFERS_FROM_VALUE, [
+                msg_id::VAR_NAME => $res->name(),
+                msg_id::VAR_VALUE => $val_num,
+                msg_id::VAR_VALUE_CHK => $res_num
+            ]);
         }
     }
 
@@ -314,12 +437,13 @@ class value_list extends ListBase
         if ($dbo::class == word::class or $dbo::class == triple::class) {
             // a value of a child phrase belongs to the page phrase too, e.g. a "global warming"
             // value is shown on the "global problem" page, because the context list contains
-            // the triple "global warming (global problem)"
-            $child_names = $ctx_lst?->child_names($dbo->phrase()) ?? [];
+            // the triple "global warming (global problem)"; by id, because the api sends the
+            // phrases of a value in the default language and the context in the language of the page
+            $child_ids = $ctx_lst?->row_ids($dbo->phrase()) ?? [];
             foreach ($this->lst() as $val) {
                 if ($val->has_phrase($dbo->phrase(), $msg)) {
                     $val_lst->add($val, $msg);
-                } elseif (array_intersect($child_names, $val->grp->phr_lst()->names()) != []) {
+                } elseif (array_intersect($child_ids, $val->grp->phr_lst()->ids()) != []) {
                     $val_lst->add($val, $msg);
                 }
             }
@@ -655,7 +779,9 @@ class value_list extends ListBase
      * the values that share no column phrase are shown in a last column headed by "Values"
      *
      * @param phrase_list $context_phr_lst the phrases assumed by the reader e.g. the phrase of the page
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first; the table joins the
+     *                         phrases of the numbers with the related phrases by id, because the api sends the
+     *                         numbers in the default language and the related phrases in the language of the page
      * @param bool $with_header true to name the selected phrase centred above the table, false
      *                          where the page already says which phrase the table is about; a
      *                          table of several rows shows more than one item of the phrase, so
@@ -684,6 +810,8 @@ class value_list extends ListBase
      * @param bool $value_rows_only true to leave out the rows without a number in a shown column,
      *                              so that the table has no empty row e.g. the ranking of the
      *                              start page; false to show such a row with its phrases
+     * @param string $intro_html the html code of an explanation below the header and above the table e.g. of the
+     *                           global problems of the start view, '' for none
      * @return string the html code of the value table or '' if this list is empty
      */
     function table_by_related_columns(
@@ -698,7 +826,8 @@ class value_list extends ListBase
         bool         $col_values_only = false,
         int          $col_tiers = self::COLUMN_TIERS_ALL,
         bool         $with_variance = true,
-        bool         $value_rows_only = false
+        bool         $value_rows_only = false,
+        string       $intro_html = ''
     ): string
     {
         $result = '';
@@ -710,13 +839,85 @@ class value_list extends ListBase
             $model = $this->table_model($msg, $context_phr_lst, $col_order, $rel_lst, $limit,
                 $url_array, $col_values_only, $col_tiers, $value_rows_only);
             $this->tier_names = $model->tier_names;
-            $result = $this->table_html($model, $msg, $context_phr_lst, $rel_lst,
+            if (url_var::is_csv_export($url_array)) {
+                $this->table_csv = $this->table_to_csv($model);
+            }
+            $result = $intro_html . $this->table_html($model, $msg, $context_phr_lst, $rel_lst,
                 $url_array, $with_variance, $with_border);
             if ($with_header) {
                 $result = $this->table_header($model, $context_phr_lst) . $result;
             }
         }
         return $result;
+    }
+
+    /**
+     * the complete table as csv: every row, also behind the limit of the page, and the numbers without rounding
+     *
+     * @param table_model $model the rows and columns of the table
+     * @return string the csv text, the header in the first line
+     */
+    private function table_to_csv(table_model $model): string
+    {
+        $lib = new library();
+        $rest_col = false;
+        foreach ($model->all_keys as $row_key) {
+            $rest_col = ($rest_col or ($model->cells[$row_key][''] ?? []) != []);
+        }
+        $header = [$model->row_col?->name() ?? ''];
+        foreach ($model->col_ids as $col_id) {
+            $phr = $model->col_phr[$col_id] ?? $model->phr_col[$col_id];
+            $unit_lst = $model->col_unit[$col_id] ?? new phrase_list();
+            $header[] = $lib->html_to_text($this->column_header($model, $this->column_head($phr, $model->tbl_phr), $unit_lst));
+        }
+        if ($rest_col) {
+            $header[] = msg_id::FORM_SUB_TITLE_VALUES->text();
+        }
+        $rows = [$header];
+        foreach ($model->all_keys as $row_key) {
+            $row = [$lib->html_to_text($model->row_label[$row_key])];
+            foreach ($model->col_ids as $col_id) {
+                $row[] = $this->csv_cell($model, $row_key, $col_id);
+            }
+            if ($rest_col) {
+                $row[] = $this->csv_numbers($model, $row_key, '');
+            }
+            $rows[] = $row;
+        }
+        return $lib->csv_text($rows);
+    }
+
+    /**
+     * @param table_model $model the rows and columns of the table
+     * @param string $row_key the key of the row
+     * @param int|string $col_id the id of the column
+     * @return string the numbers of a value column or the phrase of a phrase column, followed by ", ..." if the row has more of them
+     */
+    private function csv_cell(table_model $model, string $row_key, int|string $col_id): string
+    {
+        if (array_key_exists($col_id, $model->col_phr)) {
+            return $this->csv_numbers($model, $row_key, $col_id);
+        }
+        $result = $model->shown($model->phr_cells[$row_key][$col_id] ?? null)?->name() ?? '';
+        if ($model->phr_cells_more[$row_key][$col_id] ?? false) {
+            $result .= ', ' . msg_id::THREE_POINTS->text();
+        }
+        return $result;
+    }
+
+    /**
+     * @param table_model $model the rows and columns of the table
+     * @param string $row_key the key of the row
+     * @param int|string $col_id the id of the column, '' for the values without a column
+     * @return string the numbers of the cell without their variance and confidence, several joined by a semicolon
+     */
+    private function csv_numbers(table_model $model, string $row_key, int|string $col_id): string
+    {
+        $numbers = [];
+        foreach ($model->cell_centres($row_key, $col_id) as $val) {
+            $numbers[] = (string)($val->number() ?? $val->text_value() ?? '');
+        }
+        return implode(self::CSV_NUMBER_SEPARATOR, $numbers);
     }
 
     /**
@@ -760,13 +961,16 @@ class value_list extends ListBase
         $html = new html_base();
         // a phrase of every value stays singular, because it describes the values of the
         // table and not its items, e.g. "global problems, potential"
-        $tbl_name = $model->tbl_phr->name_link_list();
+        $tbl_lst = new phrase_list();
+        $tbl_lst->set_lst($model->shown_lst($model->tbl_phr->lst()));
+        $tbl_name = $tbl_lst->name_link_list();
         if ($tbl_name != '') {
             $tbl_name = ', ' . $tbl_name;
         }
         if (count($model->row_label) > 1) {
-            // a table of several items is a list of its own, so its header is a headline
-            $header_html = $html->text_h2($context_phr_lst->plural() . $tbl_name);
+            // a table of several items is a list of its own, so its header is a headline; the plural is guessed for
+            // the default language only, so that a German page shows no "globales Problems"
+            $header_html = $html->text_h2($context_phr_lst->plural($model->lan) . $tbl_name);
         } else {
             // a table of one item only labels that item, so the header stays small
             $header_html = $html->text_h3($context_phr_lst->name_link_list() . $tbl_name);
@@ -784,15 +988,15 @@ class value_list extends ListBase
      * @param chart_types $type how the rows are drawn
      * @param user_message $msg to report a chart column that the table does not have
      * @param phrase_list $context_phr_lst the phrases of the page e.g. "global problem", which name the chart
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
      * @param int|null $limit the max number of rows to show, null for the size named by the url
      *                        or else the configured limit, and self::LIMIT_ALL for every row
      * @param array $url_array the url parameters of the page that shows the chart
      * @param bool $col_values_only true to leave out the values that share no column phrase
      * @param bool $value_rows_only true to leave out the rows without a number in a shown column
-     * @param array $chart_cols the names of the value columns to plot, the y axis first, e.g.
-     *                          ["gain", "cost"] for the gain against the cost; empty to plot the
+     * @param array $chart_cols the phrases of the value columns to plot, the y axis first, e.g.
+     *                          "gain" and "cost" for the gain against the cost; empty to plot the
      *                          first value columns of the table
      * @return string the svg code of the chart or '' if the table has nothing to plot
      */
@@ -856,7 +1060,7 @@ class value_list extends ListBase
      * @param chart_types $type how the rows are drawn
      * @param user_message $msg to report a chart column that the table does not have
      * @param phrase_list $context_phr_lst the phrases of the page e.g. "global problem", which name the chart
-     * @param array $chart_cols the names of the value columns to plot, the y axis first (see table_to_svg)
+     * @param array $chart_cols the phrases of the value columns to plot, the y axis first (see table_to_svg)
      * @return string the svg code of the chart or '' if the table has nothing to plot
      */
     static function model_to_svg(
@@ -892,9 +1096,14 @@ class value_list extends ListBase
         // the table asks for the children of the same phrases many times and does not change
         // the related phrases, so they are linked once for the whole build
         $rel_lst = $rel_lst?->with_link_index();
+        // an own column can name its unit e.g. "potential gain in EUR", but the values carry the phrase and the unit
+        // a grid of its columns e.g. the ranking of the start page has fixed columns
+        $own_cols = $col_values_only ? [] : $this->own_columns_of($context_phr_lst, $rel_lst);
+        $this->own_columns = ($own_cols != []);
+        $col_order = $this->columns_without_unit($col_order, $own_cols);
         // the phrase that names the rows, e.g. "reason" on the reasons page, heads the row column,
         // so it is no column of the values and a column of it with another phrase, e.g. "potential
-        // loss of reason", is the column of the other phrase, e.g. the mayor column "potential loss"
+        // loss of reason", is the column of the other phrase, e.g. the major column "potential loss"
         $row_col = $this->row_column($context_phr_lst, $col_order);
         $tbl_cols = $this->without_row_column($col_order, $row_col, $rel_lst);
         // a value that names the phrases of two phrase columns, e.g. the gain of the solution of a
@@ -902,7 +1111,71 @@ class value_list extends ListBase
         // that phrase, e.g. the reasons page, before it can make a value column of a phrase column
         $own_lst = $this->without_values_of_two_phrase_columns($tbl_cols, $rel_lst, $msg);
         return $own_lst->table_model_of_columns($msg, $context_phr_lst, $row_col, $tbl_cols, $rel_lst,
-            $limit, $url_array, $col_values_only, $col_tiers, $value_rows_only);
+            $limit, $url_array, $col_values_only, $col_tiers, $value_rows_only, $own_cols);
+    }
+
+    /**
+     * @param phrase_list $context_phr_lst the phrases of the page e.g. the phrase of the table
+     * @param phrase_list|null $rel_lst the phrases related to the page phrase with the table definition
+     * @return array per own column phrase id e.g. of "potential gain in EUR" the phrase id of the column and the phrase
+     *               id of the unit, 0 for any unit
+     */
+    private function own_columns_of(phrase_list $context_phr_lst, ?phrase_list $rel_lst): array
+    {
+        $result = [];
+        if ($rel_lst != null) {
+            foreach ($context_phr_lst->lst() as $phr) {
+                foreach (new calculator($phr, $rel_lst)->table_column_phrases() as $col) {
+                    [$col_phr, $unit] = $rel_lst->column_and_unit($col);
+                    $result[$col->id()] = [$col_phr?->id() ?? $col->id(), $unit?->id() ?? 0];
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $col_order the defined column phrase ids, which can be an own column with its unit
+     * @param array $own_cols the own columns of own_columns_of
+     * @return array the defined column phrase ids without the units and without a double id
+     */
+    private function columns_without_unit(array $col_order, array $own_cols): array
+    {
+        $result = [];
+        foreach ($col_order as $phr_id) {
+            $col_id = $own_cols[$phr_id][0] ?? $phr_id;
+            if (!in_array($col_id, $result)) {
+                $result[] = $col_id;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $own_cols the own columns of own_columns_of
+     * @param array $col_phr the value columns by column id
+     * @param array $phr_col the phrase columns by column id, which have no unit
+     * @param array $val_col per value id the id of its column
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return array per column id the phrase id of the own column in the order of the definition
+     */
+    private function own_column_ids(array $own_cols, array $col_phr, array $phr_col, array $val_col, user_message $msg): array
+    {
+        if ($own_cols == []) {
+            return [];
+        }
+        $result = [];
+        $col_unit = $this->column_units($col_phr, $val_col, $msg);
+        foreach ($own_cols as $own_id => [$col_phr_id, $unit_id]) {
+            foreach ($col_phr + $phr_col as $col_id => $phr) {
+                $unit_ids = isset($col_unit[$col_id]) ? $col_unit[$col_id]->ids() : [];
+                $fits_unit = ($unit_id == 0 or in_array($unit_id, $unit_ids));
+                if ($phr->id() == $col_phr_id and $fits_unit) {
+                    $result[$col_id] = $own_id;
+                }
+            }
+        }
+        return $result;
     }
 
     /**
@@ -911,13 +1184,14 @@ class value_list extends ListBase
      * @param user_message $msg to report a problem of the table
      * @param phrase_list $context_phr_lst the phrases assumed by the reader e.g. the phrase of the page
      * @param phrase|null $row_col the phrase that heads the row column e.g. "reason" on the reasons page
-     * @param array $col_order the defined column phrase names without the row column
+     * @param array $col_order the defined column phrase ids without the row column
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
      * @param int|null $limit the number of rows shown, null for the list size that the url names
      * @param array $url_array the url parameters of the page that shows the table
      * @param bool $col_values_only true to leave out the values that fit no column
      * @param int $col_tiers the number of column tiers left out from the bottom
      * @param bool $value_rows_only true to drop a row without a number in a shown column
+     * @param array $own_cols the own columns of own_columns_of, which come first and without url_var::DISPLAY_LIST_UNMATCHED are the only ones
      * @return table_model the rows, columns, units and variance of the table
      */
     private function table_model_of_columns(
@@ -930,10 +1204,13 @@ class value_list extends ListBase
         array        $url_array,
         bool         $col_values_only,
         int          $col_tiers,
-        bool         $value_rows_only
+        bool         $value_rows_only,
+        array        $own_cols
     ): table_model
     {
         $model = new table_model();
+        $model->lan = $msg->lan ?? languages::DEFAULT;
+        $model->lan_phr = $this->lan_phrases_by_id();
         // the url of the page names the column tiers, e.g. after a click in the edit menu,
         // and wins over the default of the caller
         if (array_key_exists(url_var::DISPLAY_LIST_COLUMNS, $url_array)) {
@@ -944,7 +1221,7 @@ class value_list extends ListBase
         // a phrase that every value carries describes the whole table, so the header names
         // it once and no row repeats it
         $tbl_phr = $this->phrases_of_every_value(
-            $this->column_names_with_parts($col_order, $rel_lst));
+            $this->column_ids_with_parts($col_order, $rel_lst));
         // the unit and the phrases of the whole table say nothing about a single row, so
         // both are assumed like the phrase of the page
         $grp_ctx = $this->context_with_units($context_phr_lst, $msg, $tbl_phr);
@@ -960,23 +1237,42 @@ class value_list extends ListBase
             $phr_by_id = $this->columns_by_definition(
                 $all_by_id, $phr_by_id, $col_order, $rel_lst);
         }
+        // the preloaded scaling formulas e.g. "one" = "million" * 1000000
+        $fmt = new number_format();
         [$col_phr, $col_parts, $val_col] = $this->value_columns(
-            $phr_by_id, $all_by_id, $val_phr_ids, $col_order, $rel_lst, $msg);
+            $phr_by_id, $all_by_id, $val_phr_ids, $col_order, $rel_lst, $fmt, $msg);
+        // a column shows its numbers in one scaling, so a number of another scaling is converted to the scaling of
+        // most numbers of the column e.g. 1'800 billion EUR to 1.8 trillion EUR, and the rows are ordered again
+        if ($this->convert_to_column_scaling($val_col, $fmt, $msg)) {
+            $this->sort_by_impact($msg);
+        }
         // a defined column that no value carries names a phrase of the row instead of a
         // number, e.g. the "solution" column shows the solution of the problem row
         $phr_col = $this->phrase_columns($col_order, $col_phr, $rel_lst, $msg, $tbl_phr);
         // a table that is a grid of its columns leaves out the values that fit no column, e.g.
         // the measured figures of a problem that are no part of the ranking of the start page
         $vals = $this->lst();
-        if ($col_values_only) {
+        $own_ids = $this->own_column_ids($own_cols, $col_phr, $phr_col, $val_col, $msg);
+        $own_value_ids = array_intersect_key($own_ids, $col_phr);
+        // the own columns of a table say what it shows, so a value of another column is only shown if the url asks for
+        // it; if no value fits an own column, all values stay visible, because an empty table would hide the problem
+        $hide_unmatched = ($own_value_ids != [] and !url_var::show_unmatched($url_array));
+        if ($hide_unmatched) {
+            $val_col = array_filter($val_col, fn($col_id) => array_key_exists($col_id, $own_ids));
+        }
+        if ($col_values_only or $hide_unmatched) {
             $vals = array_filter($vals, fn($val) => array_key_exists($val->id(), $val_col));
         }
         [$row_label, $row_phr, $cells, $phr_cells, $phr_more] = $this->table_cells(
             $vals, $val_col, $col_parts, $all_by_id, $phr_col, $rel_lst, $grp_ctx);
+        // the rows are named in the language of the page e.g. "Populismus", but found by the phrases of the numbers
+        $row_label = $model->shown_labels($row_label, $row_phr);
         // a phrase column is defined like a value column, so both kinds are shown in one
         // order, e.g. the "solution" column between the "loss" and the "gain" column
         $col_ids = $this->column_id_order($col_order, $col_phr, $phr_col);
-        // a simple table shows the first tiers only, and the table of the mayor tier alone
+        $other_ids = $hide_unmatched ? [] : array_diff($col_ids, array_keys($own_ids));
+        $col_ids = [...array_keys($own_ids), ...$other_ids];
+        // a simple table shows the first tiers only, and the table of the major tier alone
         // one unit per column; the columns left out are still reachable via the edit menu of
         // the navbar
         // the unit describes the number of a whole column, so its own header names it and a
@@ -985,11 +1281,11 @@ class value_list extends ListBase
         // the tooltip of each entry of the column menu names the columns of its selection
         foreach (array_keys(self::COLUMN_TIER_NAMES) as $tiers) {
             $tier_ids = $this->columns_of_tiers($col_ids, $col_phr, $phr_col, $col_unit, $rel_lst, $tiers, $cells, $msg);
-            $model->tier_names[$tiers] = $this->column_head_names($tier_ids, $col_phr, $phr_col, $tbl_phr);
+            $model->tier_names[$tiers] = $this->column_head_names($model, $tier_ids, $col_phr, $phr_col, $tbl_phr);
         }
         $col_ids = $this->columns_of_tiers($col_ids, $col_phr, $phr_col, $col_unit, $rel_lst, $col_tiers, $cells, $msg);
         // a row whose numbers are all in columns that this table does not show says nothing
-        // to the reader, e.g. the reward ratio of a problem in a table of the mayor tiers,
+        // to the reader, e.g. the reward ratio of a problem in a table of the major tiers,
         // so such a row is dropped before the cut and uses up none of the shown rows
         if ($value_rows_only) {
             $row_label = array_filter($row_label,
@@ -1010,8 +1306,12 @@ class value_list extends ListBase
             $model->col_head[$col_id] = $this->column_head($phr, $tbl_phr);
         }
         $model->col_unit = $col_unit;
-        // the names are set before the orders, because a defined order names its column
-        $model->col_names = $this->column_names_of($col_phr, $model->col_head, $col_parts, $all_by_id);
+        // the phrase ids are set before the orders, because a defined order names its column
+        $model->col_phr_ids = $this->column_phrase_ids_of($col_phr, $model->col_head, $col_parts, $all_by_id);
+        // an own sorting names the own column e.g. "numeric descending of potential gain in EUR"
+        foreach ($own_value_ids as $col_id => $own_id) {
+            $model->col_phr_ids[$col_id][] = $own_id;
+        }
         // a page must not fill the screen, because the user messages are shown below the
         // view and would else be hidden below the fold, so the rows are cut to the number
         // named by the url or else the configured number before the header is built; the
@@ -1021,8 +1321,9 @@ class value_list extends ListBase
         // the url or the definition can ask for another order than the impact, e.g. the rows by
         // the name of their solution, which is applied before the cut, so that the first page
         // shows the first rows of that order
-        $model->orders = $this->row_orders($url_array, $model, $rel_lst, $msg);
+        $model->orders = $this->row_orders($url_array, $model, $context_phr_lst, $rel_lst, $msg);
         $model->sort_rows($rel_lst);
+        $model->all_keys = $model->shown_keys;
         if ($model->row_limit != self::LIMIT_ALL) {
             $model->first_row = $this->first_row($url_array, $model->row_limit);
             $model->shown_keys = array_slice($model->shown_keys, $model->first_row, $model->row_limit);
@@ -1033,17 +1334,36 @@ class value_list extends ListBase
     }
 
     /**
+     * @param phrase_list $context_phr_lst the phrases of the page e.g. the phrase of the table
+     * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
+     * @param user_message $msg to report a condition word without the code id of a condition
+     * @return array per order the condition and the phrase of the column: the own sorting of the table, else the orders of all tables
+     */
+    private function defined_orders(phrase_list $context_phr_lst, ?phrase_list $rel_lst, user_message $msg): array
+    {
+        $own = [];
+        if ($rel_lst != null) {
+            foreach ($context_phr_lst->lst() as $phr) {
+                $orders = new calculator($phr, $rel_lst)->table_sorts();
+                $own = [...$own, ...$rel_lst->sort_definitions_of($orders, $msg)];
+            }
+        }
+        return $own ?: ($rel_lst?->sort_definitions($msg) ?? []);
+    }
+
+    /**
      * the orders of the rows, the prime order first: the orders that the url asks for, or else
      * the default orders of the table definition (phrase_list::sort_definitions)
      *
      * @param array $url_array the url parameters of the page that shows the table
      * @param table_model $model the rows and columns of the table
+     * @param phrase_list $context_phr_lst the phrases of the page, whose own sorting wins over the defined orders of all tables
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
      * @param user_message $msg to warn of an order that names no column of the table or an unknown
      *                          condition, which keeps the table with the impact order
      * @return array per order the phrase id of the column and the condition (table_orders)
      */
-    private function row_orders(array $url_array, table_model $model, ?phrase_list $rel_lst, user_message $msg): array
+    private function row_orders(array $url_array, table_model $model, phrase_list $context_phr_lst, ?phrase_list $rel_lst, user_message $msg): array
     {
         $result = [];
         $orders = [];
@@ -1054,17 +1374,19 @@ class value_list extends ListBase
                 $orders[] = [$value, ...table_orders::parse($value)];
             }
         }
-        // a url without any order shows the defined order, a url with a wrong order the impact order
+        // a url without any order shows the defined order, a url with a wrong order the impact order;
+        // the defined order names its column by a phrase in the language of the page, so the id selects it
         if ($orders == []) {
-            foreach ($rel_lst?->sort_definitions($msg) ?? [] as [$cond, $name]) {
-                $orders[] = [$name, $model->col_id_of_name($name) ?? 0, $cond];
+            foreach ($this->defined_orders($context_phr_lst, $rel_lst, $msg) as [$cond, $col_phr]) {
+                $col_id = $col_phr == null ? null : $model->col_id_of_phrase($col_phr);
+                $orders[] = [$col_phr?->name() ?? '', $col_id ?? 0, $cond];
             }
         }
         foreach ($orders as [$value, $phr_id, $cond]) {
             if ($cond != null and $model->has_column($phr_id)) {
                 $result[] = [$phr_id, $cond];
             } else {
-                $msg->add_warning_with_vars(msg_id::TABLE_ORDER_UNKNOWN, [msg_id::VAR_VALUE => $value]);
+                $msg->add_finding_with_vars(msg_id::TABLE_ORDER_UNKNOWN, [msg_id::VAR_VALUE => $value]);
             }
         }
         return $result;
@@ -1076,19 +1398,21 @@ class value_list extends ListBase
      * @param array $phr_by_id the column phrases keyed by phrase id in the order they should be shown
      * @param array $all_by_id every groupable phrase keyed by phrase id
      * @param array $val_phr_ids per value id the ids of its groupable phrases
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
+     * @param number_format $fmt with the scaling formulas, so that a convertible scaling opens no column of its own
      * @param user_message $msg to report a problem of reading a phrase type
      * @return array per column id the phrase, per column id the phrase ids a value must carry
      *               to belong to it and per value id the id of its column
      */
     private function value_columns(
-        array        $phr_by_id,
-        array        $all_by_id,
-        array        $val_phr_ids,
-        array        $col_order,
-        ?phrase_list $rel_lst,
-        user_message $msg
+        array         $phr_by_id,
+        array         $all_by_id,
+        array         $val_phr_ids,
+        array         $col_order,
+        ?phrase_list  $rel_lst,
+        number_format $fmt,
+        user_message  $msg
     ): array
     {
         $col_phr = [];
@@ -1099,7 +1423,7 @@ class value_list extends ListBase
             // a defined column is shown on the screens its tier says, so only the columns that
             // the data suggests are limited to the number that fit on the widest screen; no
             // break in the loop, so the free column count is checked per phrase
-            $defined = in_array($phr->name(), $col_order);
+            $defined = in_array($phr->id(), $col_order);
             if ($defined or count($col_phr) < position_types::MAX_SIDE_COLUMNS) {
                 $parts = $this->column_parts($phr, $all_by_id);
                 [$members, $rest] = $this->split_by_parts($remaining, $parts, $val_phr_ids);
@@ -1108,10 +1432,10 @@ class value_list extends ListBase
                 // so it is left to the phrase column, where the column phrase says only what kind
                 // of phrase it names; a linked phrase that is a defined column names no row phrase
                 [$members, $rest] = $this->without_values_of_children(
-                    $members, $rest, array_diff($rel_lst?->child_names($phr) ?? [], $col_order));
+                    $members, $rest, array_diff($rel_lst?->child_ids($phr) ?? [], $col_order));
                 // a column shows one measure, so a phrase with values in several units gets
                 // one column per unit, the unit of the most relevant value first
-                foreach ($this->split_by_unit($members, $phr->name(), $rel_lst, $msg) as $unit_members) {
+                foreach ($this->split_by_unit($members, $phr->id(), $rel_lst, $fmt, $msg) as $unit_members) {
                     $col_id = $this->unit_column_id($id, $col_phr);
                     $col_phr[$col_id] = $phr;
                     $col_parts[$col_id] = $parts;
@@ -1155,10 +1479,10 @@ class value_list extends ListBase
         phrase_list  $grp_ctx
     ): array
     {
-        // the names that belong into each phrase column, read once for the whole table
-        $phr_col_names = [];
+        // the phrase ids that belong into each phrase column, read once for the whole table
+        $phr_col_children = [];
         foreach ($phr_col as $phr_col_id => $phr) {
-            $phr_col_names[$phr_col_id] = $rel_lst->child_names($phr);
+            $phr_col_children[$phr_col_id] = $rel_lst->child_ids($phr);
         }
         $row_label = [];
         $row_phr = [];
@@ -1179,7 +1503,7 @@ class value_list extends ListBase
             // which says only what kind of phrase it is, e.g. "reason" for the climate gas emissions
             $phr_cell = [];
             foreach ($phr_col as $phr_col_id => $col_phr) {
-                $child = $this->phrase_of_column($val, $phr_col_names[$phr_col_id]);
+                $child = $this->phrase_of_column($val, $phr_col_children[$phr_col_id]);
                 if ($child != null) {
                     $ctx->add_phrase($child);
                     $ctx->add_phrase($col_phr);
@@ -1275,25 +1599,25 @@ class value_list extends ListBase
     }
 
     /**
-     * per value column the names that select it for a chart: the phrase of the column, the
-     * phrase shown in its header and the parts of a triple column, e.g. "potential loss",
-     * "loss" and "potential"
+     * per value column the phrase ids that select it for a chart or an order: the phrase of the
+     * column, the phrase shown in its header and the parts of a triple column, e.g. of "potential
+     * loss", "loss" and "potential"
      *
      * @param array $col_phr the columns that hold a value, keyed by column id
      * @param array $col_head per column id the phrase shown in the header of the column
      * @param array $col_parts per column id the phrase ids a value must carry to belong to it
      * @param array $all_by_id every groupable phrase keyed by phrase id
-     * @return array per column id the names of the column
+     * @return array per column id the phrase ids of the column
      */
-    private function column_names_of(array $col_phr, array $col_head, array $col_parts, array $all_by_id): array
+    private function column_phrase_ids_of(array $col_phr, array $col_head, array $col_parts, array $all_by_id): array
     {
         $result = [];
         foreach ($col_phr as $col_id => $phr) {
-            $names = [$phr->name(), $col_head[$col_id]->name()];
+            $ids = [$phr->id(), $col_head[$col_id]->id()];
             foreach ($col_parts[$col_id] as $part_id) {
-                $names[] = $all_by_id[$part_id]->name();
+                $ids[] = $all_by_id[$part_id]->id();
             }
-            $result[$col_id] = array_values(array_unique($names));
+            $result[$col_id] = array_values(array_unique($ids));
         }
         return $result;
     }
@@ -1344,10 +1668,10 @@ class value_list extends ListBase
             $phr = $model->col_phr[$col_id] ?? $model->phr_col[$col_id];
             // a phrase column names a phrase of the row, so it has no unit
             $unit_lst = $model->col_unit[$col_id] ?? new phrase_list();
-            $tier = $this->column_tier($col_id, $phr->name(), $rel_lst, $unit_lst->names());
+            $tier = $this->column_tier($col_id, $phr->id(), $rel_lst, $unit_lst->ids());
             $col_style[$col_id] = $this->column_style($tier);
             $head_phr = $this->column_head($phr, $model->tbl_phr);
-            $col_head = $this->column_header($head_phr, $unit_lst);
+            $col_head = $this->column_header($model, $head_phr, $unit_lst);
             // a further column of the same phrase in another unit has no icons, because the
             // url names a column by its phrase, which is the column of the first unit
             if (is_int($col_id)) {
@@ -1360,19 +1684,22 @@ class value_list extends ListBase
         }
         // the column menu is part of the edit menu of the navbar (columns_menu_items)
         $rows = $html->tr($header);
+        // each number opens the calculator that explains it best, so what the calculators refine is read once
+        $calc_refines = $rel_lst?->calculator_refines() ?? [];
         foreach ($model->shown_keys as $row_key) {
-            $row = $html->td($model->row_label[$row_key]);
+            $calc_url = $this->row_calculator_url($model, $row_key, $calc_refines, $url_array);
+            $row = $html->td($this->row_label($model, $row_key, $calc_url));
             foreach ($model->col_ids as $col_id) {
                 // a phrase column names a phrase of the row, a value column its values
                 if (array_key_exists($col_id, $model->col_phr)) {
                     $row .= $this->cell($model->cells[$row_key][$col_id] ?? [],
-                        $msg, $url_array, $col_style[$col_id], $with_variance);
+                        $msg, $url_array, $col_style[$col_id], $with_variance, $calc_refines);
                 } else {
                     $row .= $html->td($this->phrase_cell($model, $row_key, $col_id, $url_array, $rel_lst), $col_style[$col_id]);
                 }
             }
             if ($rest_col) {
-                $row .= $this->cell($model->cells[$row_key][''] ?? [], $msg, $url_array, '', $with_variance);
+                $row .= $this->cell($model->cells[$row_key][''] ?? [], $msg, $url_array, '', $with_variance, $calc_refines);
             }
             $rows .= $html->tr($row);
         }
@@ -1385,7 +1712,49 @@ class value_list extends ListBase
             $more_url = $this->more_url($url_array, $model->row_limit, $msg);
             $rows .= $this->tr_more($model->rows_behind, $context_phr_lst, $pad_styles, $more_url);
         }
-        return $html->tbl($rows, $with_border ? html_base::SIZE_FULL : styles::TABLE_PUR);
+        return $with_border ? $html->tbl_design($rows, $url_array, $msg) : $html->tbl($rows, styles::TABLE_PUR);
+    }
+
+    /**
+     * the calculator that the phrases of a row open: the one of the first number of the row that
+     * has one, e.g. the loss calculator of global warming, because the first number is the most
+     * important one of the row; a row phrase with its own calculator view opens it by its name link
+     *
+     * @param table_model $model the rows and columns of the table
+     * @param string $row_key the key of the row
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines (phrase_list::calculator_refines)
+     * @param array $url_array the url parameters of the page that shows the table, for the back link
+     * @return string the url of the calculator of the first number that has one, '' if none has
+     */
+    private function row_calculator_url(table_model $model, string $row_key, array $calc_refines, array $url_array): string
+    {
+        $result = '';
+        // the numbers without a column are in the last column
+        foreach ([...$model->col_ids, ''] as $col_id) {
+            foreach ($model->cells[$row_key][$col_id] ?? [] as $val) {
+                if ($result == '') {
+                    $result = $val->phr_lst()->calculator_url($calc_refines, $url_array);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param table_model $model the rows and columns of the table
+     * @param string $row_key the key of the row
+     * @param string $calc_url the calculator of the row, which every phrase of the row opens, '' for the page of each phrase
+     * @return string the html code of the phrases that name the row
+     */
+    private function row_label(table_model $model, string $row_key, string $calc_url): string
+    {
+        $result = $model->row_label[$row_key];
+        if ($calc_url != '') {
+            $phr_lst = new phrase_list();
+            $phr_lst->set_lst($model->shown_lst($model->row_phr[$row_key]));
+            $result = $phr_lst->name_link_list(null, $calc_url);
+        }
+        return $result;
     }
 
     /**
@@ -1393,7 +1762,8 @@ class value_list extends ListBase
      * e.g. the reason of global warming that causes the biggest loss, and ", ..." if the row
      * or the triple that lists them, e.g. "global warming solution", names more of them, which
      * links to the table of them if the definitions name one, e.g. the table page of "global
-     * warming reason", else to the page of the row
+     * warming reason", else to the page of the row; the "..." is the more relevant link, but
+     * small, so the phrase in front of it opens the same page
      *
      * @param table_model $model the rows and columns of the table
      * @param string $row_key the key of the row
@@ -1410,7 +1780,9 @@ class value_list extends ListBase
         ?phrase_list $rel_lst
     ): string
     {
-        $result = ($model->phr_cells[$row_key][$col_id] ?? null)?->name_link() ?? '';
+        // the phrase in the language of the page, which has the id of the phrase of the number
+        $cell_phr = $model->shown($model->phr_cells[$row_key][$col_id] ?? null);
+        $result = $cell_phr?->name_link() ?? '';
         $row_phr = array_values($model->row_phr[$row_key] ?? [])[0] ?? null;
         $lst_phr = null;
         if ($result != '' and $row_phr != null) {
@@ -1419,7 +1791,7 @@ class value_list extends ListBase
         // the list triple can name more phrases than the values of the row, e.g. a solution of
         // global warming whose gain belongs to a reason and is therefore no number of the row
         $more = ($model->phr_cells_more[$row_key][$col_id] ?? false);
-        if ($lst_phr != null and count($rel_lst->child_names($lst_phr)) > 1) {
+        if ($lst_phr != null and count($rel_lst->child_ids($lst_phr)) > 1) {
             $more = true;
         }
         if ($more and $row_phr != null) {
@@ -1427,8 +1799,9 @@ class value_list extends ListBase
             $url = $row_phr->phrase_page_url($url_array);
             if ($lst_phr != null) {
                 // the table is a phrase page, so it is called with the phrase id, which is negative for a triple
-                $url = $html->url_back(views::TABLE_ID, $lst_phr->id(), $url_array);
+                $url = $html->url_back(views::TABLE, $lst_phr->id(), $url_array);
             }
+            $result = $cell_phr?->name_link_to($url) ?? '';
             $result .= ', ' . $html->ref($url, msg_id::THREE_POINTS->text(), msg_id::TABLE_MORE_PHRASES_TIP->text());
         }
         return $result;
@@ -1446,8 +1819,9 @@ class value_list extends ListBase
     private function column_list_phrase(?phrase_list $rel_lst, phrase $col_phr, phrase $row_phr): ?phrase
     {
         $result = null;
-        foreach ($rel_lst?->column_list_phrases([$col_phr->name()])->lst() ?? [] as $lst_phr) {
-            if ($result == null and $lst_phr->obj()->get_to()?->name() == $row_phr->name()) {
+        // by id, because the row phrase is a phrase of a number, which the api sends in the default language
+        foreach ($rel_lst?->column_list_phrases([$col_phr->id()])->lst() ?? [] as $lst_phr) {
+            if ($result == null and $row_phr->id() != 0 and $lst_phr->obj()->get_to()?->id() == $row_phr->id()) {
                 $result = $lst_phr;
             }
         }
@@ -1458,7 +1832,7 @@ class value_list extends ListBase
      * true if the phrase describes the number instead of the row or the column
      *
      * the scaling, the measure, the percent format and the factor all belong to the value, e.g.
-     * "35.2 billion htp", "10 percent" or "13.2 x", so such a phrase is shown once in the column
+     * "35.2 billion HTP", "10 percent" or "13.2 x", so such a phrase is shown once in the column
      * header behind the phrase that names the column and never heads a column of its own; the
      * same holds for what is measured e.g. the "GDP" of "0.3 percent GDP", which is no unit but
      * describes the number as well (phrase type "measure non unit")
@@ -1489,7 +1863,7 @@ class value_list extends ListBase
     /**
      * the phrases that a table neither names a row nor a column by
      *
-     * a unit describes the number and is shown with it (e.g. "35.2 billion htp"), so like the
+     * a unit describes the number and is shown with it (e.g. "35.2 billion HTP"), so like the
      * phrase of the page it says nothing about the row; the target layout in the view-validation
      * of solution_prio.json names the unit in the column header instead
      *
@@ -1540,7 +1914,7 @@ class value_list extends ListBase
      * a value carries a phrase also as a part of one of its triples, e.g. "potential" of the
      * triples "potential loss" and "potential gain" (see docs/llm/json_structure.md)
      *
-     * @param array $col_order the defined column phrase names, the leftmost column first
+     * @param array $col_order the defined column phrase ids, the leftmost column first
      * @return phrase_list the phrases of the first value that every other value carries too
      */
     private function phrases_of_every_value(array $col_order): phrase_list
@@ -1557,7 +1931,7 @@ class value_list extends ListBase
             foreach ($candidates->lst() as $phr) {
                 // a defined column shows its phrase in the column header already, so the reader
                 // sees it there instead of in the table header
-                if (!in_array($phr->name(), $col_order)) {
+                if (!in_array($phr->id(), $col_order)) {
                     $result->add_phrase($phr);
                 }
             }
@@ -1687,18 +2061,25 @@ class value_list extends ListBase
      * the names shown in the headers of the given columns, each name once, because a further
      * unit column of a phrase has the same header name as its first unit column
      *
+     * @param table_model $model with the phrases in the language of the page
      * @param array $col_ids the ids of the columns in the order they are shown
      * @param array $col_phr the value column phrases by column id
      * @param array $phr_col the phrase column phrases by column id
      * @param phrase_list $tbl_phr the phrases that the table header names for every value
      * @return array the header names e.g. "loss" and "gain"
      */
-    private function column_head_names(array $col_ids, array $col_phr, array $phr_col, phrase_list $tbl_phr): array
+    private function column_head_names(
+        table_model $model,
+        array       $col_ids,
+        array       $col_phr,
+        array       $phr_col,
+        phrase_list $tbl_phr
+    ): array
     {
         $names = [];
         foreach ($col_ids as $col_id) {
             $phr = $col_phr[$col_id] ?? $phr_col[$col_id];
-            $names[] = $this->column_head($phr, $tbl_phr)->name();
+            $names[] = $model->shown($this->column_head($phr, $tbl_phr))->name();
         }
         return array_values(array_unique($names));
     }
@@ -1745,20 +2126,22 @@ class value_list extends ListBase
      * the unit is separated from the phrases that name the column by a translatable word, so
      * that the header reads like a sentence e.g. "cost in trillion EUR"
      *
+     * @param table_model $model with the phrases in the language of the page
      * @param phrase $phr the phrase that heads the column
      * @param phrase_list $unit_lst the unit phrases of that column, empty if it has no common unit
      * @return string the html of the header cell e.g. 'cost in trillion EUR'
      */
-    private function column_header(phrase $phr, phrase_list $unit_lst): string
+    private function column_header(table_model $model, phrase $phr, phrase_list $unit_lst): string
     {
-        $result = $phr->name_link();
+        $result = $model->shown($phr)->name_link();
         $unit_html = '';
         foreach ($unit_lst->lst() as $unit_phr) {
             // the parts of a unit are read as one term, so a space and not a comma joins them
             if ($unit_html != '') {
                 $unit_html .= ' ';
             }
-            $unit_html .= $unit_phr->name_link();
+            // the column names a number, so the unit needs no qualifier e.g. "Billion" for "Billion (Skalierung)"
+            $unit_html .= $model->shown($unit_phr)->name_link_short();
         }
         if ($unit_html != '') {
             $result .= ' ' . msg_id::VALUE_TBL_UNIT->text() . ' ' . $unit_html;
@@ -1797,6 +2180,8 @@ class value_list extends ListBase
      * @param user_message $msg to report a problem of the value display
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the css class of the column, which hides it on the screens its tier excludes
+     * @param bool $with_variance false to leave out the variance bounds of the simple table
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines, so that each number opens the calculator that explains it best
      * @return string the html of the cell, the centre values separated by a comma
      */
     private function cell(
@@ -1804,7 +2189,8 @@ class value_list extends ListBase
         user_message $msg,
         array        $url_arr,
         string       $style,
-        bool         $with_variance = true
+        bool         $with_variance = true,
+        array        $calc_refines = []
     ): string
     {
         $html = new html_base();
@@ -1817,10 +2203,12 @@ class value_list extends ListBase
         $txt_lst = [];
         $conf_used = [];
         foreach ($centre_lst as $val) {
-            $txt = $val->value_edit($msg, $url_arr);
+            // each number has its own tooltip e.g. a bound its calculation, so that the reader
+            // sees which number the tooltip explains; the cell title keeps only the qualifiers
+            $txt = $val->value_edit($msg, $url_arr, $calc_refines);
             $key = $this->variance_key($val);
             if (array_key_exists($key, $bound)) {
-                $txt .= $this->variance_html($bound[$key], $msg, $url_arr);
+                $txt .= $this->variance_html($bound[$key], $msg, $url_arr, $calc_refines);
                 unset($bound[$key]);
             }
             foreach ($conf_lst as $conf_key => $conf_val) {
@@ -1834,13 +2222,13 @@ class value_list extends ListBase
         // a bound without a centre is shown like a value, so that nothing is lost
         foreach ($bound as $bound_by_word) {
             foreach ($bound_by_word as $val) {
-                $txt_lst[] = $val->value_edit($msg, $url_arr);
+                $txt_lst[] = $val->value_edit($msg, $url_arr, $calc_refines);
             }
         }
         // the same for a confidence value that qualifies no value of this cell
         foreach ($conf_lst as $conf_key => $conf_val) {
             if (!in_array($conf_key, $conf_used)) {
-                $txt_lst[] = $conf_val->value_edit($msg, $url_arr);
+                $txt_lst[] = $conf_val->value_edit($msg, $url_arr, $calc_refines);
             }
         }
         $title = implode(', ', array_unique($title_lst));
@@ -1854,16 +2242,17 @@ class value_list extends ListBase
      * @param array $bound the bounds of one centre value keyed by the variance bound triple name
      * @param user_message $msg to report a problem of the value display
      * @param array $url_arr the url vars of the calling page for the back link
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines, so that each bound opens the calculator that explains it best
      * @return string the html of the variance in brackets
      */
-    private function variance_html(array $bound, user_message $msg, array $url_arr): string
+    private function variance_html(array $bound, user_message $msg, array $url_arr, array $calc_refines = []): string
     {
         // a variance normally has both bounds, but a missing one leaves its place empty
         $low = $bound[triples::SYSTEM_VARIANCE_LOW] ?? null;
         $high = $bound[triples::SYSTEM_VARIANCE_HIGH] ?? null;
         // a bound has the quality of its centre value, which shows the mark once
-        $low_txt = $low?->value_edit_link($msg, $url_arr) ?? '';
-        $high_txt = $high?->value_edit_link($msg, $url_arr) ?? '';
+        $low_txt = $low?->value_edit_link($msg, $url_arr, $calc_refines) ?? '';
+        $high_txt = $high?->value_edit_link($msg, $url_arr, $calc_refines) ?? '';
         return self::VARIANCE_START . $low_txt . self::VARIANCE_SEP . $high_txt . self::VARIANCE_END;
     }
 
@@ -1964,41 +2353,203 @@ class value_list extends ListBase
 
     /**
      * @param sandbox_value $val the value or result to key
-     * @return string the names of the unit phrases of the value, encoded like the variance key, so
-     *                that the values of one measure share the key e.g. "trillion EUR"
+     * @param number_format $fmt with the scaling formulas
+     * @return string the phrase ids of the unit phrases of the value, encoded like the variance key, so
+     *                that the values of one measure share the key e.g. of "trillion EUR"; without a
+     *                scaling that can be converted, because convert_to_column_scaling converts it; ids,
+     *                because column_tier compares them with the units of a definition in the language of the page
      */
-    private function unit_key(sandbox_value $val, user_message $msg): string
+    private function unit_key(sandbox_value $val, number_format $fmt, user_message $msg): string
     {
-        $names = [];
+        $ids = [];
         foreach ($val->grp->phr_lst()->lst() as $phr) {
-            if ($this->is_unit($phr, $msg)) {
-                $names[] = $phr->name();
+            if ($this->is_unit($phr, $msg) and !$this->is_convertible_scaling($phr, $fmt, $msg)) {
+                $ids[] = $phr->id();
             }
         }
-        sort($names);
-        return json_encode($names);
+        sort($ids);
+        return json_encode($ids);
+    }
+
+    /**
+     * @param phrase $phr a phrase of a value e.g. "billion"
+     * @param number_format $fmt with the scaling formulas
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return bool true if the phrase is a scaling that a formula scales to one, so that its numbers can be converted
+     */
+    private function is_convertible_scaling(phrase $phr, number_format $fmt, user_message $msg): bool
+    {
+        return $phr->is_scaling($msg) and $fmt->scaling_to_one($phr) !== null;
+    }
+
+    /**
+     * replace each number of a column whose scaling differs from the scaling of most numbers of the column by a copy
+     * in that scaling, e.g. 1'800 billion EUR by 1.8 trillion EUR, so that the cells, the csv, the sorting and the
+     * charts compare the numbers of a column directly; the values themselves stay unchanged for the page cache
+     *
+     * @param array $val_col per value id the id of its column
+     * @param number_format $fmt with the scaling formulas
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return bool true if at least one number has been converted, so that the rows need to be ordered again
+     */
+    private function convert_to_column_scaling(array $val_col, number_format $fmt, user_message $msg): bool
+    {
+        $leads = $this->lead_scalings($val_col, $msg);
+        $result = false;
+        $lst = [];
+        foreach ($this->lst() as $val) {
+            $col_id = $val_col[$val->id()] ?? '';
+            // a confidence value is a share, which has no scaling (see split_by_unit)
+            if (array_key_exists($col_id, $leads) and !$this->is_confidence($val)) {
+                $cnv = $this->in_scaling($val, $leads[$col_id], $fmt, $msg);
+                if ($cnv != null) {
+                    $val = $cnv;
+                    $result = true;
+                }
+            }
+            $lst[] = $val;
+        }
+        if ($result) {
+            $this->set_lst($lst);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $val_col per value id the id of its column
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return array per id of a column with more than one scaling the scaling of most of its numbers, the first in
+     *               the order of the impact if two scalings have as many numbers, null for the numbers without scaling
+     */
+    private function lead_scalings(array $val_col, user_message $msg): array
+    {
+        $counts = [];
+        $scalings = [];
+        foreach ($this->lst() as $val) {
+            $col_id = $val_col[$val->id()] ?? '';
+            if ($col_id !== '' and !$this->is_confidence($val)) {
+                $scl = $this->scaling_of($val, $msg);
+                $name = '';
+                if ($scl != null) {
+                    $name = $scl->name();
+                }
+                $counts[$col_id][$name] = ($counts[$col_id][$name] ?? 0) + 1;
+                $scalings[$col_id][$name] = $scl;
+            }
+        }
+        $result = [];
+        foreach ($counts as $col_id => $by_name) {
+            if (count($by_name) > 1) {
+                $lead_name = array_search(max($by_name), $by_name);
+                $result[$col_id] = $scalings[$col_id][$lead_name];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox_value $val a number of the column
+     * @param phrase|null $target the scaling of the column e.g. "trillion", null for the numbers without scaling
+     * @param number_format $fmt with the scaling formulas
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return sandbox_value|null a copy of the value in the target scaling e.g. 1.8 trillion EUR for 1'800 billion EUR
+     *                            or null if the value has the target scaling, no number or no factor to one
+     */
+    private function in_scaling(sandbox_value $val, ?phrase $target, number_format $fmt, user_message $msg): ?sandbox_value
+    {
+        $result = null;
+        $own = $this->scaling_of($val, $msg);
+        $own_to_one = $this->to_one($own, $fmt);
+        $target_to_one = $this->to_one($target, $fmt);
+        $is_other = ($own?->name() != $target?->name());
+        $can_convert = ($own_to_one !== null and $target_to_one !== null and $val->number() !== null);
+        if ($is_other and $can_convert) {
+            $result = clone $val;
+            $result->number = $val->number() * $own_to_one / $target_to_one;
+            $result->grp = $this->group_in_scaling($val->grp, $own, $target);
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox_value $val a value or result
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return phrase|null the scaling of the number e.g. "billion" or null if the number has none
+     */
+    private function scaling_of(sandbox_value $val, user_message $msg): ?phrase
+    {
+        $result = null;
+        foreach ($val->grp->phr_lst()->lst() as $phr) {
+            if ($result == null and $phr->is_scaling($msg)) {
+                $result = $phr;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase|null $scaling a scaling e.g. "billion" or null for a number without scaling
+     * @param number_format $fmt with the scaling formulas
+     * @return float|null the factor to one e.g. 1000000000 for billion, 1 without scaling and null if it is unknown
+     */
+    private function to_one(?phrase $scaling, number_format $fmt): ?float
+    {
+        $result = 1.0;
+        if ($scaling != null) {
+            $result = $fmt->scaling_to_one($scaling);
+        }
+        return $result;
+    }
+
+    /**
+     * @param group $grp the phrases of a number
+     * @param phrase|null $own the scaling of the number, null if it has none
+     * @param phrase|null $target the scaling of the converted number, null for a number without scaling
+     * @return group a copy of the phrases with the target scaling instead of the own scaling
+     */
+    private function group_in_scaling(group $grp, ?phrase $own, ?phrase $target): group
+    {
+        $phrases = [];
+        foreach ($grp->lst() as $phr) {
+            if ($own == null or $phr->name() != $own->name()) {
+                $phrases[] = $phr;
+            }
+        }
+        if ($target != null) {
+            $phrases[] = $target;
+        }
+        $result = clone $grp;
+        $result->set_lst($phrases);
+        return $result;
     }
 
     /**
      * split the values of one column phrase into the values of each unit, e.g. the potential
-     * loss in trillion EUR and the potential loss in percent htp, because a column shows one
-     * measure; the table with the mayor tier only shows the leading unit (see columns_of_tiers),
+     * loss in trillion EUR and the potential loss in percent HTP, because a column shows one
+     * measure; the table with the major tier only shows the leading unit (see columns_of_tiers),
      * so the unit that a column definition puts in the higher tier leads, e.g. the potential
-     * gain in EUR before the gain in htp; among units of the same tier the unit with the most
+     * gain in EUR before the gain in HTP; among units of the same tier the unit with the most
      * values leads, e.g. the potential loss in trillion EUR of every problem and not the one
-     * potential loss in htp of a single problem, which has the bigger number; units with the
+     * potential loss in HTP of a single problem, which has the bigger number; units with the
      * same tier and number of values keep the order of the impact
      *
      * a confidence value is a share whatever the unit of the value it qualifies, so it follows
      * the value with the same subject instead of its own unit (see cell)
      *
      * @param array $members the values of the column phrase in the order of the impact
-     * @param string $name the name of the column phrase e.g. "potential gain"
+     * @param int $phr_id the phrase id of the column phrase e.g. of "potential gain"
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the column definitions
+     * @param number_format $fmt with the scaling formulas, so that a convertible scaling opens no column of its own
      * @param user_message $msg to report a problem of reading a phrase type
      * @return array per unit the values of that unit, the leading unit first
      */
-    private function split_by_unit(array $members, string $name, ?phrase_list $rel_lst, user_message $msg): array
+    private function split_by_unit(
+        array         $members,
+        int           $phr_id,
+        ?phrase_list  $rel_lst,
+        number_format $fmt,
+        user_message  $msg
+    ): array
     {
         $result = [];
         $conf_lst = [];
@@ -2006,12 +2557,12 @@ class value_list extends ListBase
             if ($this->is_confidence($val)) {
                 $conf_lst[] = $val;
             } else {
-                $result[$this->unit_key($val, $msg)][] = $val;
+                $result[$this->unit_key($val, $fmt, $msg)][] = $val;
             }
         }
         $level = [];
         foreach (array_keys($result) as $unit_key) {
-            $level[$unit_key] = $this->tier_level($rel_lst?->column_tier($name, json_decode($unit_key)) ?? '');
+            $level[$unit_key] = $this->tier_level($rel_lst?->column_tier($phr_id, json_decode($unit_key)) ?? '');
         }
         // the higher tier first and then the most values; a stable sort, so units with the same
         // tier and number of values keep the impact order
@@ -2026,12 +2577,15 @@ class value_list extends ListBase
                 }
             }
         }
+        // a confidence value qualifies a value but never another confidence value, so the placed
+        // confidence values are not added to the values that are searched
+        $val_by_unit = $result;
         foreach ($conf_lst as $conf_val) {
-            $found = $this->unit_of_qualified($result, $conf_val, $subjects, $msg);
+            $found = $this->unit_of_qualified($val_by_unit, $conf_val, $subjects, $msg);
             // a confidence value that qualifies no value of the column keeps its own unit, where
             // it is shown like a value instead of a tooltip (see cell), so that it is not lost
             if ($found == '') {
-                $found = $this->unit_key($conf_val, $msg);
+                $found = $this->unit_key($conf_val, $fmt, $msg);
             }
             $result[$found][] = $conf_val;
         }
@@ -2137,7 +2691,7 @@ class value_list extends ListBase
      * built from "problem", that word heads the row column as soon as it is a defined column
      *
      * @param phrase_list $context_phr_lst the phrases assumed by the reader e.g. the phrase of the page
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @return phrase|null the phrase to head the row column or null if the page phrase names none
      */
     private function row_column(phrase_list $context_phr_lst, array $col_order): ?phrase
@@ -2146,7 +2700,7 @@ class value_list extends ListBase
         foreach ($context_phr_lst->lst() as $phr) {
             if ($result == null and $phr->is_triple()) {
                 $from = $phr->obj()->get_from();
-                if ($from != null and in_array($from->name(), $col_order)) {
+                if ($from != null and in_array($from->id(), $col_order)) {
                     $result = $from;
                 }
             }
@@ -2159,24 +2713,24 @@ class value_list extends ListBase
      * from it, e.g. without "reason" and "potential loss of reason" on the reasons page, so that
      * the loss of a reason is in the column "potential loss"
      *
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @param phrase|null $row_col the phrase that heads the row column or null to keep every column
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
-     * @return array the defined column names that can head a column of the table
+     * @return array the defined column phrase ids that can head a column of the table
      */
     private function without_row_column(array $col_order, ?phrase $row_col, ?phrase_list $rel_lst): array
     {
         $result = [];
         $col_phr_lst = $rel_lst?->column_phrases() ?? [];
-        foreach ($col_order as $name) {
-            $phr = $col_phr_lst[$name] ?? null;
-            $parts = [$name];
+        foreach ($col_order as $phr_id) {
+            $phr = $col_phr_lst[$phr_id] ?? null;
+            $parts = [$phr_id];
             if ($phr != null and $phr->is_triple()) {
-                $parts[] = $phr->obj()->get_from()?->name();
-                $parts[] = $phr->obj()->get_to()?->name();
+                $parts[] = $phr->obj()->get_from()?->id();
+                $parts[] = $phr->obj()->get_to()?->id();
             }
-            if ($row_col == null or !in_array($row_col->name(), $parts)) {
-                $result[] = $name;
+            if ($row_col == null or !in_array($row_col->id(), $parts)) {
+                $result[] = $phr_id;
             }
         }
         return $result;
@@ -2186,7 +2740,7 @@ class value_list extends ListBase
      * this list without the values that name a linked phrase of two defined columns, e.g. without
      * the gain of the solution of a reason, which names a reason and a solution
      *
-     * @param array $col_order the defined column phrase names without the row column
+     * @param array $col_order the defined column phrase ids without the row column
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
      * @param user_message $msg to report a problem of copying an entry
      * @return value_list the values and results that belong to a row of this table
@@ -2202,21 +2756,23 @@ class value_list extends ListBase
         // "potential gain" of the chart triple "potential gain and potential loss"
         $col_children = [];
         $col_phr_lst = $rel_lst?->column_phrases() ?? [];
-        foreach ($col_order as $name) {
-            $phr = $col_phr_lst[$name] ?? null;
-            $children = ($phr == null) ? [] : array_diff($rel_lst->child_names($phr), $col_order);
+        foreach ($col_order as $phr_id) {
+            $phr = $col_phr_lst[$phr_id] ?? null;
+            $children = ($phr == null) ? [] : array_diff($rel_lst->child_ids($phr), $col_order);
             if ($children != []) {
                 $col_children[] = $children;
             }
         }
         $result = new value_list();
+        // the table model is built from this copy, so it needs the names of the page language too
+        $result->lan_phr_lst = $this->lan_phr_lst;
         foreach ($this->lst() as $val) {
             // a phrase linked to two columns, e.g. a reason that is also a kind of loss, is named once
             $named = [];
             foreach ($col_children as $children) {
                 $child = $this->phrase_of_column($val, $children);
                 if ($child != null) {
-                    $named[$child->name()] = true;
+                    $named[$child->id()] = true;
                 }
             }
             if (count($named) < 2) {
@@ -2232,7 +2788,7 @@ class value_list extends ListBase
      * e.g. the "solution" column of solution_prio.json: no value carries the phrase "solution",
      * but the solutions are linked to it, so the column can show the solution of the problem row
      *
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @param array $col_phr the columns that hold a value, keyed by phrase id
      * @param phrase_list|null $rel_lst the phrases related to the page phrase
      * @param user_message $msg to report a problem of reading the phrase type
@@ -2254,13 +2810,13 @@ class value_list extends ListBase
             $head_ids[] = $this->column_head($val_col_phr, $tbl_phr)->id();
         }
         $col_phr_lst = $rel_lst?->column_phrases() ?? [];
-        foreach ($col_order as $name) {
-            $phr = $col_phr_lst[$name] ?? null;
+        foreach ($col_order as $phr_id) {
+            $phr = $col_phr_lst[$phr_id] ?? null;
             // a column that already holds the values of this phrase cannot name a phrase too,
             // and a unit describes the number, so it heads no column of its own either
             if ($phr != null and !array_key_exists($phr->id(), $col_phr)
                 and !in_array($phr->id(), $head_ids) and !$this->is_unit($phr, $msg)) {
-                if ($rel_lst->child_names($phr) != []) {
+                if ($rel_lst->child_ids($phr) != []) {
                     $result[$phr->id()] = $phr;
                 }
             }
@@ -2275,7 +2831,7 @@ class value_list extends ListBase
      * column stands between the value columns; a column that no definition names is shown behind
      * them, because only the data suggested it and its order is the impact ranking
      *
-     * @param array $col_order the defined column phrase names, the leftmost column first
+     * @param array $col_order the defined column phrase ids, the leftmost column first
      * @param array $col_phr the columns that hold a value, keyed by phrase id
      * @param array $phr_col the columns that name a phrase of the row, keyed by phrase id
      * @return array the ids of all columns of the table, the leftmost column first
@@ -2285,9 +2841,9 @@ class value_list extends ListBase
         // a phrase column is never a value column too, so the two lists share no id
         $all = $col_phr + $phr_col;
         $result = [];
-        foreach ($col_order as $name) {
+        foreach ($col_order as $phr_id) {
             foreach ($all as $id => $phr) {
-                if ($phr->name() == $name and !in_array($id, $result)) {
+                if ($phr->id() == $phr_id and !in_array($id, $result)) {
                     $result[] = $id;
                 }
             }
@@ -2321,14 +2877,14 @@ class value_list extends ListBase
      * the phrase of the given value that belongs into a phrase column
      *
      * @param sandbox_value $val the value or result whose phrases are searched
-     * @param array $child_names the names of the phrases linked to the column phrase
+     * @param array $child_ids the phrase ids of the phrases linked to the column phrase
      * @return phrase|null the first phrase of the value that the column covers or null if none
      */
-    private function phrase_of_column(sandbox_value $val, array $child_names): ?phrase
+    private function phrase_of_column(sandbox_value $val, array $child_ids): ?phrase
     {
         $result = null;
         foreach ($val->grp->phr_lst()->lst() as $phr) {
-            if ($result == null and in_array($phr->name(), $child_names)) {
+            if ($result == null and in_array($phr->id(), $child_ids)) {
                 $result = $phr;
             }
         }
@@ -2342,7 +2898,7 @@ class value_list extends ListBase
      *
      * @param array $all every groupable phrase keyed by phrase id, whatever its usage count
      * @param array $ranked the impact ranked phrases keyed by phrase id
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @return array the column phrases keyed by phrase id in the order they should be shown
      */
     private function columns_by_definition(
@@ -2356,10 +2912,10 @@ class value_list extends ListBase
         $by_phrase = [];
         $col_phr_lst = $rel_lst?->column_phrases() ?? [];
         // the defined columns first, in the order of the definition
-        foreach ($col_order as $name) {
+        foreach ($col_order as $phr_id) {
             $found = false;
             foreach ($all as $id => $phr) {
-                if ($phr->name() == $name and !array_key_exists($id, $by_phrase)) {
+                if ($phr->id() == $phr_id and !array_key_exists($id, $by_phrase)) {
                     $by_phrase[$id] = $phr;
                     $found = true;
                 }
@@ -2368,7 +2924,7 @@ class value_list extends ListBase
             // its two parts (see column_parts); it takes its values before the column of one of
             // the parts, because it names more of the phrases of a value, so it comes first
             if (!$found) {
-                $col_phr = $col_phr_lst[$name] ?? null;
+                $col_phr = $col_phr_lst[$phr_id] ?? null;
                 if ($col_phr != null and count($this->column_parts($col_phr, $all)) > 1) {
                     $by_parts[$col_phr->id()] = $col_phr;
                 }
@@ -2409,7 +2965,7 @@ class value_list extends ListBase
     }
 
     /**
-     * the phrase names that a column definition names, directly or as a part of a defined column
+     * the phrase ids that a column definition names, directly or as a part of a defined column
      *
      * a column of a triple stands for the values that carry both parts of the triple (see
      * column_parts), so a part must stay groupable even if every value carries it; else the
@@ -2418,20 +2974,20 @@ class value_list extends ListBase
      * carries the triple itself, the column takes it as it is and the parts stay free to name
      * the whole table (see column_head)
      *
-     * @param array $col_order the defined column phrase names, the leftmost column first
+     * @param array $col_order the defined column phrase ids, the leftmost column first
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
-     * @return array the defined column names plus the parts of the defined triple columns
+     * @return array the defined column phrase ids plus the ids of the parts of the defined triple columns
      */
-    private function column_names_with_parts(array $col_order, ?phrase_list $rel_lst): array
+    private function column_ids_with_parts(array $col_order, ?phrase_list $rel_lst): array
     {
         $result = $col_order;
         $col_phr_lst = $rel_lst?->column_phrases() ?? [];
-        foreach ($col_order as $name) {
-            $phr = $col_phr_lst[$name] ?? null;
+        foreach ($col_order as $phr_id) {
+            $phr = $col_phr_lst[$phr_id] ?? null;
             if ($phr != null and $phr->is_triple() and !$this->is_carried($phr)) {
                 foreach ([$phr->obj()->get_from(), $phr->obj()->get_to()] as $part) {
-                    if ($part != null and !in_array($part->name(), $result)) {
-                        $result[] = $part->name();
+                    if ($part != null and !in_array($part->id(), $result)) {
+                        $result[] = $part->id();
                     }
                 }
             }
@@ -2523,14 +3079,14 @@ class value_list extends ListBase
      *
      * @param array $members the values that carry the phrases of a column
      * @param array $rest the values still to be placed
-     * @param array $child_names the names of the phrases linked to the column phrase
+     * @param array $child_ids the phrase ids of the phrases linked to the column phrase
      * @return array [array the members that name no linked phrase, array the values still to be placed]
      */
-    private function without_values_of_children(array $members, array $rest, array $child_names): array
+    private function without_values_of_children(array $members, array $rest, array $child_ids): array
     {
         $own = [];
         foreach ($members as $val) {
-            if ($this->phrase_of_column($val, $child_names) == null) {
+            if ($this->phrase_of_column($val, $child_ids) == null) {
                 $own[] = $val;
             } else {
                 $rest[] = $val;
@@ -2819,15 +3375,15 @@ class value_list extends ListBase
         if ($col_tiers != self::COLUMN_TIERS_ALL) {
             // the tiers are left out from the bottom, so e.g. a table that leaves out the
             // marginal tier shows every column up to the tier above it
-            $last_tier = count(triples::SYSTEM_COLUMN_TIERS) - $col_tiers;
+            $last_tier = count(triples::SYSTEM_COLUMN_TIER_CODE_IDS) - $col_tiers;
             $level_of_shown = [];
             foreach ($col_ids as $col_id) {
                 $phr = $col_phr[$col_id] ?? $phr_col[$col_id];
                 $is_first_unit = !str_contains((string)$col_id, self::UNIT_COLUMN_SEP);
                 $unit_shown = ($is_first_unit or $this->unit_column_complete((string)$col_id, $cells));
                 // a phrase column names a phrase of the row, so it has no unit
-                $unit_names = isset($col_unit[$col_id]) ? $col_unit[$col_id]->names() : [];
-                $level = $this->tier_level($this->column_tier($col_id, $phr->name(), $rel_lst, $unit_names));
+                $unit_ids = isset($col_unit[$col_id]) ? $col_unit[$col_id]->ids() : [];
+                $level = $this->tier_level($this->column_tier($col_id, $phr->id(), $rel_lst, $unit_ids));
                 if ($unit_shown and $level <= $last_tier) {
                     $level_of_shown[$col_id] = $level;
                 }
@@ -2864,7 +3420,7 @@ class value_list extends ListBase
     /**
      * a further unit column states the measure of its phrase a second way, which a reduced table
      * shows only if it does so for every row, e.g. the potential loss in percent of the GDP of
-     * every problem, but not the potential loss in htp of a single problem, which is left to the
+     * every problem, but not the potential loss in HTP of a single problem, which is left to the
      * full table
      *
      * @param string $col_id the id of the further unit column e.g. "125|1"
@@ -2890,31 +3446,31 @@ class value_list extends ListBase
      * besides the loss in trillion EUR, so it is a minor column at most
      *
      * @param int|string $col_id the id of the column, which names a further unit e.g. "125|1"
-     * @param string $name the name of the column phrase e.g. "loss"
+     * @param int $phr_id the phrase id of the column phrase e.g. of "loss"
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
-     * @param array $unit_names the names of the unit phrases of the column e.g. "trillion" and "EUR"
-     * @return string the tier name e.g. "minor column (system)" or '' if the column is not defined
+     * @param array $unit_ids the phrase ids of the unit phrases of the column e.g. of "trillion" and "EUR"
+     * @return string the code id of the tier e.g. "system_column_minor" or '' if the column is not defined
      */
-    private function column_tier(int|string $col_id, string $name, ?phrase_list $rel_lst, array $unit_names): string
+    private function column_tier(int|string $col_id, int $phr_id, ?phrase_list $rel_lst, array $unit_ids): string
     {
-        $result = $rel_lst?->column_tier($name, $unit_names) ?? '';
+        $result = $rel_lst?->column_tier($phr_id, $unit_ids) ?? '';
         if (str_contains((string)$col_id, self::UNIT_COLUMN_SEP)
-            and $this->tier_level($result) < $this->tier_level(triples::SYSTEM_COLUMN_MINOR)) {
-            $result = triples::SYSTEM_COLUMN_MINOR;
+            and $this->tier_level($result) < $this->tier_level(triples::SYSTEM_COLUMN_MINOR_CODE_ID)) {
+            $result = triples::SYSTEM_COLUMN_MINOR_CODE_ID;
         }
         return $result;
     }
 
     /**
-     * @param string $tier the tier name of a column e.g. "mayor column (system)" or '' if not defined
-     * @return int the tier level of the column, 1 for a mayor column; a column that the data
+     * @param string $tier the code id of the tier of a column e.g. "system_column_major" or '' if not defined
+     * @return int the tier level of the column, 1 for a major column; a column that the data
      *             suggests has no definition and counts as a main column
      */
     private function tier_level(string $tier): int
     {
-        $pos = array_search($tier, triples::SYSTEM_COLUMN_TIERS);
+        $pos = array_search($tier, triples::SYSTEM_COLUMN_TIER_CODE_IDS);
         if ($pos === false) {
-            $pos = array_search(triples::SYSTEM_COLUMN_MAIN, triples::SYSTEM_COLUMN_TIERS);
+            $pos = array_search(triples::SYSTEM_COLUMN_MAIN_CODE_ID, triples::SYSTEM_COLUMN_TIER_CODE_IDS);
         }
         return $pos + 1;
     }
@@ -2928,9 +3484,10 @@ class value_list extends ListBase
      * @param array $url_array the url parameters of the page that shows the table
      * @param array $tier_names per column tier selection the column names of the tables of the
      *                          page (table_model::tier_names), which the tooltips name
+     * @param bool $own_columns true if a table of the page has own columns, so that the entry for the values that fit none of them has an effect
      * @return string the html list items of the menu entries
      */
-    function columns_menu_items(array $url_array, array $tier_names = []): string
+    function columns_menu_items(array $url_array, array $tier_names = [], bool $own_columns = false): string
     {
         $html = new html_base();
         $result = '';
@@ -2943,6 +3500,17 @@ class value_list extends ListBase
                 $result .= $this->columns_menu_item($url_array, $tiers, $tier_msg, false, $names);
                 $result .= $this->columns_menu_item($url_array, $tiers, $tier_msg, true, $names);
             }
+            if ($own_columns) {
+                $result .= $this->unmatched_menu_item($url_array);
+            }
+            $result .= $html->list_item(msg_id::TABLE_MENU_DESIGN->text(), styles::MENU_HEADER);
+            // the design shown is not offered again, like the form below
+            $shown_design = $url_array[url_var::DISPLAY_LIST_DESIGN] ?? $html->table_design_configured();
+            foreach (self::TABLE_DESIGN_NAMES as $design => $design_msg) {
+                if ($design != $shown_design) {
+                    $result .= $this->design_menu_item($url_array, $design, $design_msg);
+                }
+            }
             // the form shown is not offered again, so the menu names only the ways to change
             $result .= $html->list_item(msg_id::TABLE_MENU_AS->text(), styles::MENU_HEADER);
             foreach (table_forms::cases() as $form) {
@@ -2950,6 +3518,22 @@ class value_list extends ListBase
                     $result .= $this->form_menu_item($url_array, $form);
                 }
             }
+        }
+        return $result;
+    }
+
+    /**
+     * the im- and export entries of the edit menu of the navbar for the value tables of the page,
+     * shown at the end of the menu below their own sub header (html_base::view_change_list)
+     *
+     * @param array $url_array the url parameters of the page that shows the table
+     * @return string the html list items of the menu entries or an empty text if the page is not known
+     */
+    function export_menu_items(array $url_array): string
+    {
+        $result = '';
+        if ($url_array != []) {
+            $result = $this->csv_menu_item($url_array);
         }
         return $result;
     }
@@ -3068,40 +3652,67 @@ class value_list extends ListBase
     }
 
     /**
+     * @param array $url_array the url parameters of the page that shows the table
+     * @return string the menu entry that downloads the table with the selected columns as csv, also if the page shows only its charts
+     */
+    private function csv_menu_item(array $url_array): string
+    {
+        $html = new html_base();
+        $url_pars = html_base::page_url_array($url_array);
+        unset($url_pars[url_var::DISPLAY_LIST_AS]);
+        $url_pars[url_var::DISPLAY_LIST_CSV] = url_var::TRUE;
+        $url = api::MAIN_SCRIPT . url_var::PAR . http_build_query($url_pars);
+        return $html->list_item($html->ref($url, msg_id::TABLE_EXPORT_CSV->text()));
+    }
+
+    /**
+     * @param array $url_array the url parameters of the page that shows the table
+     * @return string the menu entry that shows the values that fit no own column or hides them again
+     */
+    private function unmatched_menu_item(array $url_array): string
+    {
+        $html = new html_base();
+        $url_pars = html_base::page_url_array($url_array);
+        $shown = url_var::show_unmatched($url_array);
+        unset($url_pars[url_var::DISPLAY_LIST_UNMATCHED]);
+        if (!$shown) {
+            $url_pars[url_var::DISPLAY_LIST_UNMATCHED] = url_var::TRUE;
+        }
+        $name_msg = $shown ? msg_id::TABLE_UNMATCHED_HIDE : msg_id::TABLE_UNMATCHED_SHOW;
+        $url = api::MAIN_SCRIPT . url_var::PAR . http_build_query($url_pars);
+        return $html->list_item($html->ref($url, $name_msg->text()));
+    }
+
+    /**
+     * @param array $url_array the url parameters of the page that shows the table
+     * @param string $design the name of the table design
+     * @param msg_id $design_msg the text of the menu entry
+     * @return string the menu entry that shows the table in the design
+     */
+    private function design_menu_item(array $url_array, string $design, msg_id $design_msg): string
+    {
+        $html = new html_base();
+        $url_pars = html_base::page_url_array($url_array);
+        $url_pars[url_var::DISPLAY_LIST_DESIGN] = $design;
+        $url = api::MAIN_SCRIPT . url_var::PAR . http_build_query($url_pars);
+        return $html->list_item($html->ref($url, $design_msg->text()));
+    }
+
+    /**
      * the css class of a table column, which follows its tier
      *
-     * @param string $tier the tier name of the column (see column_tier)
+     * @param string $tier the code id of the tier of the column (see column_tier)
      * @return string the css class that hides the column on the screens its tier excludes, or ''
      */
     private function column_style(string $tier): string
     {
         $result = '';
-        if ($tier == triples::SYSTEM_COLUMN_MAIN) {
+        if ($tier == triples::SYSTEM_COLUMN_MAIN_CODE_ID) {
             $result = styles::COL_MAIN;
-        } elseif ($tier == triples::SYSTEM_COLUMN_MINOR) {
+        } elseif ($tier == triples::SYSTEM_COLUMN_MINOR_CODE_ID) {
             $result = styles::COL_MINOR;
-        } elseif ($tier == triples::SYSTEM_COLUMN_MARGINAL) {
+        } elseif ($tier == triples::SYSTEM_COLUMN_MARGINAL_CODE_ID) {
             $result = styles::COL_MARGINAL;
-        }
-        return $result;
-    }
-
-    /**
-     * the configured number of rows shown in a value table
-     * (config.yaml "select > initial > entries", falling back to config::LIMIT_SHORT_LIST if the
-     * config is not loaded), which is the short version of a list; the more and the all version
-     * are not wired yet (see docs/llm/frontend.md "Short, more and all")
-     *
-     * @param user_message $msg to report a problem of reading the config
-     * @return int the maximum number of table rows to show
-     */
-    private function configured_row_limit(user_message $msg): int
-    {
-        global $ui_sys;
-        $result = config::LIMIT_SHORT_LIST;
-        if ($ui_sys?->cfg !== null) {
-            $result = (int)$ui_sys->cfg->get_by(
-                [words::ENTRIES, words::INITIAL, words::SELECT], $msg, config::LIMIT_SHORT_LIST);
         }
         return $result;
     }
@@ -3131,7 +3742,7 @@ class value_list extends ListBase
         if ($more_url != '') {
             $result = $html->ref($more_url, $txt);
         } elseif ($phr != null) {
-            $result = $html->ref($html->url_back(views::PHRASE_VALUES_ID, $phr->id(), [], $variance_par), $txt);
+            $result = $html->ref($html->url_back(views::PHRASE_VALUES, $phr->id(), [], $variance_par), $txt);
         } else {
             $result = $txt;
         }
@@ -3148,7 +3759,7 @@ class value_list extends ListBase
      */
     private function row_limit(array $url_array, user_message $msg): int
     {
-        $result = $this->configured_row_limit($msg);
+        $result = list_size::short_list($msg);
         if (array_key_exists(url_var::DISPLAY_LIST_SIZE, $url_array)) {
             $result = (int)$url_array[url_var::DISPLAY_LIST_SIZE];
         }
@@ -3200,28 +3811,9 @@ class value_list extends ListBase
     private function next_row_limit(int $row_limit, user_message $msg): int
     {
         $result = self::LIMIT_ALL;
-        $more_limit = $this->configured_more_limit($msg);
+        $more_limit = list_size::more_list($msg);
         if ($row_limit < $more_limit) {
             $result = $more_limit;
-        }
-        return $result;
-    }
-
-    /**
-     * the configured number of rows of the more version of a list
-     * (config.yaml "select > more > entries", falling back to config::LIMIT_MORE_LIST if the
-     * config is not loaded)
-     *
-     * @param user_message $msg to report a problem of reading the config
-     * @return int the number of rows of the more list
-     */
-    private function configured_more_limit(user_message $msg): int
-    {
-        global $ui_sys;
-        $result = config::LIMIT_MORE_LIST;
-        if ($ui_sys?->cfg !== null) {
-            $result = (int)$ui_sys->cfg->get_by(
-                [words::ENTRIES, words::MORE, words::SELECT], $msg, config::LIMIT_MORE_LIST);
         }
         return $result;
     }
@@ -3807,167 +4399,5 @@ class value_list extends ListBase
         return $result;
     }
     */
-
-    /**
-     * return the html code to display all values related to a given word
-     * $phr->id is the related word that should not be included in the display
-     * $this->user()->id() is a parameter, because the viewer must not be the owner of the value
-     * @param array $url_arr the url vars of the calling page for the back link
-     */
-    function html(user_message $msg, array $url_arr = []): string
-    {
-        $lib = new library();
-        $html = new html_base();
-        log_debug($lib->dsp_count($this->lst()));
-        $result = '';
-
-        $html = new html_base();
-
-        // get common words
-        $common_phr_ids = array();
-        foreach ($this->lst() as $val) {
-            if ($val->check() > 0) {
-                log_warning('The group id for value ' . $val->id . ' has not been updated, but should now be correct.', "value_list->html");
-            }
-            $val->load_phrases();
-            log_debug('value_list->html loaded');
-            $val_phr_lst = $val->phr_lst;
-            if ($val_phr_lst->count() > 0) {
-                log_debug('get words ' . $val->phr_lst->dsp_id() . ' for "' . $val->number() . '" (' . $val->id . ')');
-                if (empty($common_phr_ids)) {
-                    $common_phr_ids = $val_phr_lst->id_lst();
-                } else {
-                    $common_phr_ids = array_intersect($common_phr_ids, $val_phr_lst->id_lst());
-                }
-            }
-        }
-
-        log_debug('common ');
-        $common_phr_ids = array_diff($common_phr_ids, array($this->ids()));  // exclude the list word
-        $common_phr_ids = array_values($common_phr_ids);            // cleanup the array
-
-        // display the common words
-        log_debug('common dsp');
-        if (!empty($common_phr_ids)) {
-            $common_phr_lst = new word_list();
-            $common_phr_lst->load_by_ids($common_phr_ids, $msg);
-            $common_phr_lst_dsp = $common_phr_lst->dsp_obj();
-            $result .= ' in (' . implode(",", $common_phr_lst_dsp->names_linked()) . ')<br>';
-        }
-
-        // instead of the saved result maybe display the calculated result based on formulas that matches the word pattern
-        log_debug('tbl_start');
-        $result .= $html->dsp_tbl_start();
-
-        // to avoid repeating the same words in each line and to offer a useful "add new value"
-        $last_phr_lst = array();
-
-        log_debug('add new button');
-        foreach ($this->lst() as $val) {
-            //$this->user()->id()  = $val->user()->id();
-
-            // get the words
-            $val->load_phrases();
-            if (isset($val->phr_lst)) {
-                $val_phr_lst = $val->phr_lst;
-
-                // remove the main word from the list, because it should not be shown on each line
-                log_debug('remove main ' . $val->id);
-                $dsp_phr_lst = $val_phr_lst->dsp_obj();
-                log_debug('cloned ' . $val->id);
-                if (isset($this->phr)) {
-                    if ($this->phr->id() != null) {
-                        $dsp_phr_lst->diff_by_ids(array($this->phr->id()));
-                    }
-                }
-                log_debug('removed ' . $this->phr->id());
-                $dsp_phr_lst->diff_by_ids($common_phr_ids);
-                // remove the words of the previous row, because it should not be shown on each line
-                if (isset($last_phr_lst->ids)) {
-                    $dsp_phr_lst->diff_by_ids($last_phr_lst->ids);
-                }
-
-                //if (isset($val->time_phr)) {
-                log_debug('add time ' . $val->id);
-                if ($val->time_phr != null) {
-                    if ($val->time_phr->id() > 0) {
-                        $time_phr = new phrase();
-                        $time_phr->load_by_id($val->time_phr->id(), $msg);
-                        $val->time_phr = $time_phr;
-                        $dsp_phr_lst->add($time_phr, $msg);
-                        log_debug('add time word ' . $val->time_phr->name());
-                    }
-                }
-
-                $result .= '  <tr>';
-                $result .= '    <td>';
-                log_debug('linked words ' . $val->id);
-                $ref_edit = $val->dsp_obj()->ref_edit();
-                $result .= '      ' . $dsp_phr_lst->name_linked() . $ref_edit;
-                log_debug('linked words ' . $val->id . ' done');
-                // list the results that use this value; they are sent with the value of a page
-                // request (see value::api_mapper), because the frontend never loads from the
-                // database itself - the backend result_list::load_by_val selects them
-                if ($val->results_related != null) {
-                    $result .= $val->results_related->frm_links_html($url_arr);
-                }
-                $result .= '    </td>';
-                log_debug('formula results ' . $val->id . ' loaded');
-
-                // the reused button object
-
-                if ($last_phr_lst != $val_phr_lst) {
-                    $last_phr_lst = $val_phr_lst;
-                    $result .= '    <td>';
-                    $result .= \Zukunft\ZukunftCom\main\php\web\html\btn_add_value($val_phr_lst, Null, $url_arr);
-
-                    $result .= '    </td>';
-                }
-                $result .= '    <td>';
-                $url = $html->url_back(views::VALUE_EDIT_ID, $val->id(), $url_arr);
-                $btn = new button($url, $url_arr);
-                $result .= '      ' . $btn->edit_value($val_phr_lst, $val->id, $url_arr);
-                $result .= '    </td>';
-                $result .= '    <td>';
-                $url = $html->url_back(views::VALUE_DEL_ID, $val->id(), $url_arr);
-                $btn = new button($url, $url_arr);
-                $result .= '      ' . $btn->del_value($val_phr_lst, $val->id, $url_arr);
-                $result .= '    </td>';
-                $result .= '  </tr>';
-            }
-        }
-        log_debug('add new button done');
-
-        $result .= $html->dsp_tbl_end();
-
-        // allow the user to add a completely new value
-        log_debug('new');
-        if (empty($common_phr_ids)) {
-            $common_phr_lst_new = new word_list();
-            $common_phr_ids[] = $this->phr->id();
-            $common_phr_lst_new->load_by_ids($common_phr_ids, $msg);
-        }
-
-        $common_phr_lst = $common_phr_lst->phrase_list($msg);
-
-        // TODO Prio 2 review probably wrong call from /var/www/default/src/main/php/model/view/view.php(267): component_dsp->all(Object(word), 291, 17
-        /*
-        if (get_class($this->phr) == word::class or get_class($this->phr) == word::class) {
-            $this->phr = $this->phr->phrase();
-        }
-        */
-        if ($common_phr_lst->is_valid()) {
-            if (!empty($common_phr_lst->lst())) {
-                $common_phr_lst->add($this->phr, $msg);
-                $phr_lst_ui = new phrase_list($common_phr_lst->api_json([], $msg));
-                $result .= $phr_lst_ui->btn_add_value($url_arr);
-            }
-        }
-
-        log_debug("value_list->html ... done");
-
-        return $result;
-    }
-
 
 }

@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_link_list as change_log_link_list_cfg;
+use Zukunft\ZukunftCom\main\php\web\component\component_exe;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\log\change_log;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_link_list as change_log_link_list_ui;
@@ -46,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_named;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -148,6 +150,15 @@ class change_log_ui_tests
         $wrd->set_id(word_names::MATH_ID);
         $test_name = 'change_log_list->filter keeps all changes of a word despite id 0';
         $t->assert_true($test_name, $log_ui->filter($wrd)->count() > 1);
+
+        // the component page shows a component_exe, whose changes are logged for the components table
+        $cmp = new component_exe();
+        $cmp->set_id(components::MATRIX_ID);
+        $test_name = 'change_log_list->filter finds the change of the component of a component page';
+        $t->assert($test_name, $log_ui->filter($cmp)->count(), 1);
+        $cmp->set_id(components::WORD_ID);
+        $test_name = '... but not for another component';
+        $t->assert($test_name, $log_ui->filter($cmp)->count(), 0);
 
         $t->subheader($ts . 'sort');
 

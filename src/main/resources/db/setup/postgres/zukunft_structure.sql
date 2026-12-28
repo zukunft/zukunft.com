@@ -238,12 +238,14 @@ CREATE TABLE IF NOT EXISTS db_cache_pages
     db_cache_page_id BIGSERIAL PRIMARY KEY,
     url              text NOT NULL,
     html_page        text DEFAULT NULL,
+    user_id          bigint DEFAULT NULL,
     last_update      timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP);
 
 COMMENT ON TABLE db_cache_pages IS 'cached html pages of view-only requests keyed by the url for faster response times';
 COMMENT ON COLUMN db_cache_pages.db_cache_page_id IS 'the internal unique primary index';
 COMMENT ON COLUMN db_cache_pages.url IS 'the request url that the cached html page belongs to';
 COMMENT ON COLUMN db_cache_pages.html_page IS 'the pre-rendered html page returned for the url';
+COMMENT ON COLUMN db_cache_pages.user_id IS 'the user of a personal page, zero for a page without login and empty if not known';
 COMMENT ON COLUMN db_cache_pages.last_update IS 'timestamp of the last rendering of the cached html page';
 
 -- --------------------------------------------------------
@@ -329,7 +331,8 @@ CREATE TABLE IF NOT EXISTS jobs
     end_time        timestamp DEFAULT NULL,
     parameter       bigint    DEFAULT NULL,
     change_field_id smallint  DEFAULT NULL,
-    row_id          bigint    DEFAULT NULL,
+    row_id          text      DEFAULT NULL,
+    row_ids         text      DEFAULT NULL,
     source_id       bigint    DEFAULT NULL,
     ref_id          bigint    DEFAULT NULL,
     priority        smallint  DEFAULT NULL
@@ -346,6 +349,7 @@ COMMENT ON COLUMN jobs.end_time IS 'timestamp when the job has been completed or
 COMMENT ON COLUMN jobs.parameter IS 'id of the phrase with the snapped parameter set for this job start';
 COMMENT ON COLUMN jobs.change_field_id IS 'e.g. for undo jobs the id of the field that should be changed';
 COMMENT ON COLUMN jobs.row_id IS 'e.g. for undo jobs the id of the row that should be changed';
+COMMENT ON COLUMN jobs.row_ids IS 'the ids of the rows of a job for several rows as a json list e.g. the values of an import';
 COMMENT ON COLUMN jobs.source_id IS 'used for import to link the source';
 COMMENT ON COLUMN jobs.ref_id IS 'used for import to link the reference';
 COMMENT ON COLUMN jobs.priority IS 'the base priority of the job';
@@ -468,6 +472,7 @@ CREATE TABLE IF NOT EXISTS users
     term_id            bigint       DEFAULT NULL,
     view_id            bigint       DEFAULT NULL,
     source_id          bigint       DEFAULT NULL,
+    verb_id            smallint     DEFAULT NULL,
     user_status_id     smallint     DEFAULT NULL,
     uses_sandbox       smallint     DEFAULT NULL,
     created            timestamp        NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -495,6 +500,7 @@ COMMENT ON COLUMN users.official_id IS 'e.g. the number of the passport';
 COMMENT ON COLUMN users.term_id IS 'the last term that the user had used';
 COMMENT ON COLUMN users.view_id IS 'the last mask that the user has used';
 COMMENT ON COLUMN users.source_id IS 'the last source used by this user to have a default for the next value';
+COMMENT ON COLUMN users.verb_id IS 'the last verb used by this user to have a default for the next triple';
 COMMENT ON COLUMN users.user_status_id IS 'e.g. to exclude inactive users';
 COMMENT ON COLUMN users.uses_sandbox IS 'true if the user has changed any data, so the pages for this user cannot be served from the cache of the standard pages';
 
@@ -642,7 +648,8 @@ CREATE TABLE IF NOT EXISTS changes
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           bigint DEFAULT NULL,
-    new_id           bigint DEFAULT NULL
+    new_id           bigint DEFAULT NULL,
+    language_id      smallint DEFAULT NULL
 );
 
 COMMENT ON TABLE changes IS 'to log all changes done by any user on all tables except value and link changes';
@@ -653,6 +660,7 @@ COMMENT ON COLUMN changes.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes.old_id IS 'old value id';
 COMMENT ON COLUMN changes.new_id IS 'new value id';
+COMMENT ON COLUMN changes.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -671,7 +679,8 @@ CREATE TABLE IF NOT EXISTS changes_norm
     old_value        text      DEFAULT NULL,
     new_value        text      DEFAULT NULL,
     old_id           char(112) DEFAULT NULL,
-    new_id           char(112) DEFAULT NULL
+    new_id           char(112) DEFAULT NULL,
+    language_id      smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE changes_norm IS 'to log all changes done by any user on the group name for values with up to 16 phrases';
@@ -682,6 +691,7 @@ COMMENT ON COLUMN changes_norm.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes_norm.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes_norm.old_id IS 'old value id';
 COMMENT ON COLUMN changes_norm.new_id IS 'new value id';
+COMMENT ON COLUMN changes_norm.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -700,7 +710,8 @@ CREATE TABLE IF NOT EXISTS changes_big
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           text   DEFAULT NULL,
-    new_id           text   DEFAULT NULL
+    new_id           text   DEFAULT NULL,
+    language_id      smallint DEFAULT NULL
 );
 
 COMMENT ON TABLE changes_big IS 'to log all changes done by any user on the group name for values with more than 16 phrases';
@@ -711,6 +722,7 @@ COMMENT ON COLUMN changes_big.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes_big.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes_big.old_id IS 'old value id';
 COMMENT ON COLUMN changes_big.new_id IS 'new value id';
+COMMENT ON COLUMN changes_big.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -1321,7 +1333,7 @@ CREATE TABLE IF NOT EXISTS user_words
 COMMENT ON TABLE user_words IS 'for a short text, that can be used to search for values or results with a 64 bit database key because humans will never be able to use more than a few million words';
 COMMENT ON COLUMN user_words.word_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_words.user_id IS 'the changer of the word';
-COMMENT ON COLUMN user_words.language_id IS 'the text used for searching';
+COMMENT ON COLUMN user_words.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_words.word_name IS 'the text used for searching';
 COMMENT ON COLUMN user_words.plural IS 'to be replaced by a language form entry; TODO to be move to language forms';
 COMMENT ON COLUMN user_words.description IS 'to be replaced by a language form entry';
@@ -1380,6 +1392,7 @@ CREATE TABLE IF NOT EXISTS triples
     triple_name         varchar(255)      DEFAULT NULL,
     name_given          varchar(255)      DEFAULT NULL,
     name_generated      varchar(255)      DEFAULT NULL,
+    plural              varchar(255)      DEFAULT NULL,
     description         text              DEFAULT NULL,
     weight              double precision  DEFAULT NULL,
     triple_condition_id bigint            DEFAULT NULL,
@@ -1403,6 +1416,7 @@ COMMENT ON COLUMN triples.user_id IS 'the owner / creator of the triple';
 COMMENT ON COLUMN triples.triple_name IS 'the name used which must be unique within the terms of the user';
 COMMENT ON COLUMN triples.name_given IS 'the unique name manually set by the user,which can be null if the generated name should be used';
 COMMENT ON COLUMN triples.name_generated IS 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name';
+COMMENT ON COLUMN triples.plural IS 'to be replaced by a language form entry; TODO to be move to language forms';
 COMMENT ON COLUMN triples.description IS 'text that should be shown to the user in case of mouseover on the triple name';
 COMMENT ON COLUMN triples.weight IS 'the weight of this triple compared to others where 1 represents 100% weight';
 COMMENT ON COLUMN triples.triple_condition_id IS 'formula_id of a formula with a boolean result; the term is only added if formula result is true';
@@ -1428,6 +1442,7 @@ CREATE TABLE IF NOT EXISTS user_triples
     triple_name         varchar(255)      DEFAULT NULL,
     name_given          varchar(255)      DEFAULT NULL,
     name_generated      varchar(255)      DEFAULT NULL,
+    plural              varchar(255)      DEFAULT NULL,
     description         text              DEFAULT NULL,
     weight              double precision  DEFAULT NULL,
     triple_condition_id bigint            DEFAULT NULL,
@@ -1443,10 +1458,11 @@ CREATE TABLE IF NOT EXISTS user_triples
 COMMENT ON TABLE user_triples IS 'to link one word or triple with a verb to another word or triple';
 COMMENT ON COLUMN user_triples.triple_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_triples.user_id IS 'the changer of the triple';
-COMMENT ON COLUMN user_triples.language_id IS 'the name used which must be unique within the terms of the user';
+COMMENT ON COLUMN user_triples.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_triples.triple_name IS 'the name used which must be unique within the terms of the user';
 COMMENT ON COLUMN user_triples.name_given IS 'the unique name manually set by the user,which can be null if the generated name should be used';
 COMMENT ON COLUMN user_triples.name_generated IS 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name';
+COMMENT ON COLUMN user_triples.plural IS 'to be replaced by a language form entry; TODO to be move to language forms';
 COMMENT ON COLUMN user_triples.description IS 'text that should be shown to the user in case of mouseover on the triple name';
 COMMENT ON COLUMN user_triples.weight IS 'the weight of this triple compared to others where 1 represents 100% weight';
 COMMENT ON COLUMN user_triples.triple_condition_id IS 'formula_id of a formula with a boolean result; the term is only added if formula result is true';
@@ -1549,6 +1565,7 @@ CREATE TABLE IF NOT EXISTS user_groups
 (
     group_id    char(112)     NOT NULL,
     user_id     bigint        NOT NULL,
+    language_id smallint      NOT NULL DEFAULT 1,
     group_name  text      DEFAULT NULL,
     description text      DEFAULT NULL
 );
@@ -1556,6 +1573,7 @@ CREATE TABLE IF NOT EXISTS user_groups
 COMMENT ON TABLE user_groups IS 'to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups.group_id IS 'the 512-bit prime index to find the user group';
 COMMENT ON COLUMN user_groups.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups.description IS 'the user-specific description for mouse over helps';
 
@@ -1585,6 +1603,7 @@ CREATE TABLE IF NOT EXISTS user_groups_prime
 (
     group_id    bigint        NOT NULL,
     user_id     bigint        NOT NULL,
+    language_id smallint      NOT NULL DEFAULT 1,
     group_name  text      DEFAULT NULL,
     description text      DEFAULT NULL
 );
@@ -1592,6 +1611,7 @@ CREATE TABLE IF NOT EXISTS user_groups_prime
 COMMENT ON TABLE user_groups_prime IS 'to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups_prime.group_id IS 'the 64-bit prime index to find the user group';
 COMMENT ON COLUMN user_groups_prime.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups_prime.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups_prime.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups_prime.description IS 'the user-specific description for mouse over helps';
 
@@ -1621,6 +1641,7 @@ CREATE TABLE IF NOT EXISTS user_groups_big
 (
     group_id    text          NOT NULL,
     user_id     bigint        NOT NULL,
+    language_id smallint      NOT NULL DEFAULT 1,
     group_name  text      DEFAULT NULL,
     description text      DEFAULT NULL
 );
@@ -1628,6 +1649,7 @@ CREATE TABLE IF NOT EXISTS user_groups_big
 COMMENT ON TABLE user_groups_big IS 'to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups_big.group_id IS 'the text index for more than 16 phrases to find the group';
 COMMENT ON COLUMN user_groups_big.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups_big.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups_big.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups_big.description IS 'the user-specific description for mouse over helps';
 
@@ -1701,6 +1723,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 (
     source_id      bigint           NOT NULL,
     user_id        bigint           NOT NULL,
+    language_id    smallint         NOT NULL DEFAULT 1,
     source_name    varchar(255) DEFAULT NULL,
     description    text         DEFAULT NULL,
     source_type_id smallint     DEFAULT NULL,
@@ -1717,6 +1740,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 COMMENT ON TABLE user_sources                 IS 'for the original sources for the numeric, time and geo values';
 COMMENT ON COLUMN user_sources.source_id      IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_sources.user_id        IS 'the changer of the source';
+COMMENT ON COLUMN user_sources.language_id    IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_sources.source_name    IS 'the unique name of the source used e.g. as the primary search key';
 COMMENT ON COLUMN user_sources.description    IS 'the user-specific description of the source for mouse over helps';
 COMMENT ON COLUMN user_sources.source_type_id IS 'link to the source type';
@@ -1796,6 +1820,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 (
     ref_id        bigint           NOT NULL,
     user_id       bigint           NOT NULL,
+    language_id   smallint         NOT NULL DEFAULT 1,
     external_key  varchar(255) DEFAULT NULL,
     url           text         DEFAULT NULL,
     source_id     bigint       DEFAULT NULL,
@@ -1808,6 +1833,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 COMMENT ON TABLE user_refs IS 'to link external data to internal for synchronisation';
 COMMENT ON COLUMN user_refs.ref_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_refs.user_id IS 'the changer of the ref';
+COMMENT ON COLUMN user_refs.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_refs.external_key IS 'the unique external key used in the other system';
 COMMENT ON COLUMN user_refs.url IS 'the concrete url for the entry including the item id';
 COMMENT ON COLUMN user_refs.source_id IS 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid';
@@ -2977,6 +3003,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 (
     formula_id        bigint               NOT NULL,
     user_id           bigint               NOT NULL,
+    language_id       smallint             NOT NULL DEFAULT 1,
     formula_name      varchar(255)     DEFAULT NULL,
     formula_text      text             DEFAULT NULL,
     resolved_text     text             DEFAULT NULL,
@@ -2996,6 +3023,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 COMMENT ON TABLE user_formulas IS 'the mathematical expression to calculate results based on values and results';
 COMMENT ON COLUMN user_formulas.formula_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formulas.user_id IS 'the changer of the formula';
+COMMENT ON COLUMN user_formulas.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formulas.formula_name IS 'the text used to search for formulas that must also be unique for all terms (words,triples,verbs and formulas)';
 COMMENT ON COLUMN user_formulas.formula_text IS 'the internal formula expression with the database references e.g. {f1} for formula with id 1';
 COMMENT ON COLUMN user_formulas.resolved_text IS 'the formula expression in user readable format as shown to the user which can include formatting for better readability';
@@ -3068,6 +3096,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 (
     formula_link_id      bigint       NOT NULL,
     user_id              bigint       NOT NULL,
+    language_id          smallint     NOT NULL DEFAULT 1,
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
     description          text     DEFAULT NULL,
@@ -3080,6 +3109,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 COMMENT ON TABLE user_formula_links IS 'for the link of a formula to phrases e.g. if the term pattern of a value matches this term pattern';
 COMMENT ON COLUMN user_formula_links.formula_link_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formula_links.user_id IS 'the changer of the formula_link';
+COMMENT ON COLUMN user_formula_links.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formula_links.excluded IS 'true if a user,but not all,have removed it';
 COMMENT ON COLUMN user_formula_links.share_type_id IS 'to restrict the access';
 COMMENT ON COLUMN user_formula_links.protect_id IS 'to protect against unwanted changes';
@@ -3164,7 +3194,8 @@ CREATE TABLE IF NOT EXISTS results
     user_id         bigint           DEFAULT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE results                  IS 'to cache the formula numeric results related to up to 16 phrases';
@@ -3177,6 +3208,7 @@ COMMENT ON COLUMN results.user_id         IS 'the id of the user who has request
 COMMENT ON COLUMN results.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to cache the user-specific changes of numeric results related to up to 16 phrases
@@ -3192,7 +3224,8 @@ CREATE TABLE IF NOT EXISTS user_results
     formula_id      bigint               NOT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results                  IS 'to cache the user-specific changes of numeric results related to up to 16 phrases';
@@ -3205,6 +3238,7 @@ COMMENT ON COLUMN user_results.formula_id      IS 'the id of the formula which h
 COMMENT ON COLUMN user_results.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3225,7 +3259,8 @@ CREATE TABLE IF NOT EXISTS results_prime
     user_id         bigint           DEFAULT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE results_prime                  IS 'to cache the formula most often requested numeric results related up to four prime phrase';
@@ -3241,6 +3276,7 @@ COMMENT ON COLUMN results_prime.user_id         IS 'the id of the user who has r
 COMMENT ON COLUMN results_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes for the most often requested numeric results related up to four prime phrase
@@ -3259,7 +3295,8 @@ CREATE TABLE IF NOT EXISTS user_results_prime
     formula_id      bigint               NOT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_prime                  IS 'to store the user-specific changes for the most often requested numeric results related up to four prime phrase';
@@ -3275,6 +3312,7 @@ COMMENT ON COLUMN user_results_prime.formula_id      IS 'the id of the formula w
 COMMENT ON COLUMN user_results_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3299,7 +3337,8 @@ CREATE TABLE IF NOT EXISTS results_main
     user_id         bigint           DEFAULT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE results_main                  IS 'to cache the formula second most often requested numeric results related up to eight prime phrase';
@@ -3319,6 +3358,7 @@ COMMENT ON COLUMN results_main.user_id         IS 'the id of the user who has re
 COMMENT ON COLUMN results_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes to cache the formula second most often requested numeric results related up to eight prime phrase
@@ -3341,7 +3381,8 @@ CREATE TABLE IF NOT EXISTS user_results_main
     formula_id      bigint               NOT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_main                  IS 'to store the user-specific changes to cache the formula second most often requested numeric results related up to eight prime phrase';
@@ -3361,6 +3402,7 @@ COMMENT ON COLUMN user_results_main.formula_id      IS 'the id of the formula wh
 COMMENT ON COLUMN user_results_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3378,7 +3420,8 @@ CREATE TABLE IF NOT EXISTS results_big
     user_id         bigint           DEFAULT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE results_big                  IS 'to cache the formula numeric results related to more than 16 phrases';
@@ -3391,6 +3434,7 @@ COMMENT ON COLUMN results_big.user_id         IS 'the id of the user who has req
 COMMENT ON COLUMN results_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes of numeric results related to more than 16 phrases
@@ -3406,7 +3450,8 @@ CREATE TABLE IF NOT EXISTS user_results_big
     formula_id      bigint               NOT NULL,
     excluded        smallint         DEFAULT NULL,
     share_type_id   smallint         DEFAULT NULL,
-    protect_id      smallint         DEFAULT NULL
+    protect_id      smallint         DEFAULT NULL,
+    outdated        smallint         DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_big                  IS 'to store the user-specific changes of numeric results related to more than 16 phrases';
@@ -3419,6 +3464,7 @@ COMMENT ON COLUMN user_results_big.formula_id      IS 'the id of the formula whi
 COMMENT ON COLUMN user_results_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3500,7 +3546,8 @@ CREATE TABLE IF NOT EXISTS results_text
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_text                  IS 'to cache the formula text results related to up to 16 phrases';
@@ -3513,6 +3560,7 @@ COMMENT ON COLUMN results_text.user_id         IS 'the id of the user who has re
 COMMENT ON COLUMN results_text.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_text.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_text.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_text.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to cache the user-specific changes of text results related to up to 16 phrases
@@ -3528,7 +3576,8 @@ CREATE TABLE IF NOT EXISTS user_results_text
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_text                  IS 'to cache the user-specific changes of text results related to up to 16 phrases';
@@ -3541,6 +3590,7 @@ COMMENT ON COLUMN user_results_text.formula_id      IS 'the id of the formula wh
 COMMENT ON COLUMN user_results_text.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_text.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_text.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_text.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3561,7 +3611,8 @@ CREATE TABLE IF NOT EXISTS results_text_prime
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_text_prime                  IS 'to cache the formula most often requested text results related up to four prime phrase';
@@ -3577,6 +3628,7 @@ COMMENT ON COLUMN results_text_prime.user_id         IS 'the id of the user who 
 COMMENT ON COLUMN results_text_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_text_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_text_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_text_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes for the most often requested text results related up to four prime phrase
@@ -3595,7 +3647,8 @@ CREATE TABLE IF NOT EXISTS user_results_text_prime
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_text_prime                  IS 'to store the user-specific changes for the most often requested text results related up to four prime phrase';
@@ -3611,6 +3664,7 @@ COMMENT ON COLUMN user_results_text_prime.formula_id      IS 'the id of the form
 COMMENT ON COLUMN user_results_text_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_text_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_text_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_text_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3635,7 +3689,8 @@ CREATE TABLE IF NOT EXISTS results_text_main
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_text_main                  IS 'to cache the formula second most often requested text results related up to eight prime phrase';
@@ -3655,6 +3710,7 @@ COMMENT ON COLUMN results_text_main.user_id         IS 'the id of the user who h
 COMMENT ON COLUMN results_text_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_text_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_text_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_text_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes to cache the formula second most often requested text results related up to eight prime phrase
@@ -3677,7 +3733,8 @@ CREATE TABLE IF NOT EXISTS user_results_text_main
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_text_main                  IS 'to store the user-specific changes to cache the formula second most often requested text results related up to eight prime phrase';
@@ -3697,6 +3754,7 @@ COMMENT ON COLUMN user_results_text_main.formula_id      IS 'the id of the formu
 COMMENT ON COLUMN user_results_text_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_text_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_text_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_text_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3714,7 +3772,8 @@ CREATE TABLE IF NOT EXISTS results_text_big
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_text_big                  IS 'to cache the formula text results related to more than 16 phrases';
@@ -3727,6 +3786,7 @@ COMMENT ON COLUMN results_text_big.user_id         IS 'the id of the user who ha
 COMMENT ON COLUMN results_text_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_text_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_text_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_text_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes of text results related to more than 16 phrases
@@ -3742,7 +3802,8 @@ CREATE TABLE IF NOT EXISTS user_results_text_big
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_text_big                  IS 'to store the user-specific changes of text results related to more than 16 phrases';
@@ -3755,6 +3816,7 @@ COMMENT ON COLUMN user_results_text_big.formula_id      IS 'the id of the formul
 COMMENT ON COLUMN user_results_text_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_text_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_text_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_text_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3836,7 +3898,8 @@ CREATE TABLE IF NOT EXISTS results_time
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time                  IS 'to cache the formula time results related to up to 16 phrases';
@@ -3849,6 +3912,7 @@ COMMENT ON COLUMN results_time.user_id         IS 'the id of the user who has re
 COMMENT ON COLUMN results_time.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_time.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to cache the user-specific changes of time results related to up to 16 phrases
@@ -3864,7 +3928,8 @@ CREATE TABLE IF NOT EXISTS user_results_time
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time                  IS 'to cache the user-specific changes of time results related to up to 16 phrases';
@@ -3877,6 +3942,7 @@ COMMENT ON COLUMN user_results_time.formula_id      IS 'the id of the formula wh
 COMMENT ON COLUMN user_results_time.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3897,7 +3963,8 @@ CREATE TABLE IF NOT EXISTS results_time_prime
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time_prime                  IS 'to cache the formula most often requested time results related up to four prime phrase';
@@ -3913,6 +3980,7 @@ COMMENT ON COLUMN results_time_prime.user_id         IS 'the id of the user who 
 COMMENT ON COLUMN results_time_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_time_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes for the most often requested time results related up to four prime phrase
@@ -3931,7 +3999,8 @@ CREATE TABLE IF NOT EXISTS user_results_time_prime
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time_prime                  IS 'to store the user-specific changes for the most often requested time results related up to four prime phrase';
@@ -3947,6 +4016,7 @@ COMMENT ON COLUMN user_results_time_prime.formula_id      IS 'the id of the form
 COMMENT ON COLUMN user_results_time_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -3971,7 +4041,8 @@ CREATE TABLE IF NOT EXISTS results_time_main
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time_main                  IS 'to cache the formula second most often requested time results related up to eight prime phrase';
@@ -3991,6 +4062,7 @@ COMMENT ON COLUMN results_time_main.user_id         IS 'the id of the user who h
 COMMENT ON COLUMN results_time_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_time_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes to cache the formula second most often requested time results related up to eight prime phrase
@@ -4013,7 +4085,8 @@ CREATE TABLE IF NOT EXISTS user_results_time_main
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time_main                  IS 'to store the user-specific changes to cache the formula second most often requested time results related up to eight prime phrase';
@@ -4033,6 +4106,7 @@ COMMENT ON COLUMN user_results_time_main.formula_id      IS 'the id of the formu
 COMMENT ON COLUMN user_results_time_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4050,7 +4124,8 @@ CREATE TABLE IF NOT EXISTS results_time_big
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time_big                  IS 'to cache the formula time results related to more than 16 phrases';
@@ -4063,6 +4138,7 @@ COMMENT ON COLUMN results_time_big.user_id         IS 'the id of the user who ha
 COMMENT ON COLUMN results_time_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_time_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes of time results related to more than 16 phrases
@@ -4078,7 +4154,8 @@ CREATE TABLE IF NOT EXISTS user_results_time_big
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time_big                  IS 'to store the user-specific changes of time results related to more than 16 phrases';
@@ -4091,6 +4168,7 @@ COMMENT ON COLUMN user_results_time_big.formula_id      IS 'the id of the formul
 COMMENT ON COLUMN user_results_time_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4172,7 +4250,8 @@ CREATE TABLE IF NOT EXISTS results_geo
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_geo                  IS 'to cache the formula geo results related to up to 16 phrases';
@@ -4185,6 +4264,7 @@ COMMENT ON COLUMN results_geo.user_id         IS 'the id of the user who has req
 COMMENT ON COLUMN results_geo.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_geo.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_geo.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_geo.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to cache the user-specific changes of geo results related to up to 16 phrases
@@ -4200,7 +4280,8 @@ CREATE TABLE IF NOT EXISTS user_results_geo
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_geo                  IS 'to cache the user-specific changes of geo results related to up to 16 phrases';
@@ -4213,6 +4294,7 @@ COMMENT ON COLUMN user_results_geo.formula_id      IS 'the id of the formula whi
 COMMENT ON COLUMN user_results_geo.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_geo.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_geo.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_geo.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4233,7 +4315,8 @@ CREATE TABLE IF NOT EXISTS results_geo_prime
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_geo_prime                  IS 'to cache the formula most often requested geo results related up to four prime phrase';
@@ -4249,6 +4332,7 @@ COMMENT ON COLUMN results_geo_prime.user_id         IS 'the id of the user who h
 COMMENT ON COLUMN results_geo_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_geo_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_geo_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_geo_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes for the most often requested geo results related up to four prime phrase
@@ -4267,7 +4351,8 @@ CREATE TABLE IF NOT EXISTS user_results_geo_prime
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_geo_prime                  IS 'to store the user-specific changes for the most often requested geo results related up to four prime phrase';
@@ -4283,6 +4368,7 @@ COMMENT ON COLUMN user_results_geo_prime.formula_id      IS 'the id of the formu
 COMMENT ON COLUMN user_results_geo_prime.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_geo_prime.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_geo_prime.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_geo_prime.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4307,7 +4393,8 @@ CREATE TABLE IF NOT EXISTS results_geo_main
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_geo_main                  IS 'to cache the formula second most often requested geo results related up to eight prime phrase';
@@ -4327,6 +4414,7 @@ COMMENT ON COLUMN results_geo_main.user_id         IS 'the id of the user who ha
 COMMENT ON COLUMN results_geo_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_geo_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_geo_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_geo_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes to cache the formula second most often requested geo results related up to eight prime phrase
@@ -4349,7 +4437,8 @@ CREATE TABLE IF NOT EXISTS user_results_geo_main
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_geo_main                  IS 'to store the user-specific changes to cache the formula second most often requested geo results related up to eight prime phrase';
@@ -4369,6 +4458,7 @@ COMMENT ON COLUMN user_results_geo_main.formula_id      IS 'the id of the formul
 COMMENT ON COLUMN user_results_geo_main.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_geo_main.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_geo_main.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_geo_main.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4386,7 +4476,8 @@ CREATE TABLE IF NOT EXISTS results_geo_big
     user_id         bigint    DEFAULT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_geo_big                  IS 'to cache the formula geo results related to more than 16 phrases';
@@ -4399,6 +4490,7 @@ COMMENT ON COLUMN results_geo_big.user_id         IS 'the id of the user who has
 COMMENT ON COLUMN results_geo_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_geo_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN results_geo_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_geo_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure to store the user-specific changes of geo results related to more than 16 phrases
@@ -4414,7 +4506,8 @@ CREATE TABLE IF NOT EXISTS user_results_geo_big
     formula_id      bigint        NOT NULL,
     excluded        smallint  DEFAULT NULL,
     share_type_id   smallint  DEFAULT NULL,
-    protect_id      smallint  DEFAULT NULL
+    protect_id      smallint  DEFAULT NULL,
+    outdated        smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_geo_big                  IS 'to store the user-specific changes of geo results related to more than 16 phrases';
@@ -4427,6 +4520,7 @@ COMMENT ON COLUMN user_results_geo_big.formula_id      IS 'the id of the formula
 COMMENT ON COLUMN user_results_geo_big.excluded        IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_geo_big.share_type_id   IS 'to restrict the access';
 COMMENT ON COLUMN user_results_geo_big.protect_id      IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_geo_big.outdated        IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4444,7 +4538,8 @@ CREATE TABLE IF NOT EXISTS results_time_series
     user_id               bigint    DEFAULT NULL,
     excluded              smallint  DEFAULT NULL,
     share_type_id         smallint  DEFAULT NULL,
-    protect_id            smallint  DEFAULT NULL
+    protect_id            smallint  DEFAULT NULL,
+    outdated              smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time_series                        IS 'for the common parameters for a list of numbers that differ only by the timestamp';
@@ -4457,6 +4552,7 @@ COMMENT ON COLUMN results_time_series.user_id               IS 'the id of the us
 COMMENT ON COLUMN results_time_series.excluded              IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time_series.share_type_id         IS 'to restrict the access';
 COMMENT ON COLUMN results_time_series.protect_id            IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time_series.outdated              IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure for the common parameters for a list of numbers that differ only by the timestamp
@@ -4472,7 +4568,8 @@ CREATE TABLE IF NOT EXISTS user_results_time_series
     formula_id            bigint        NOT NULL,
     excluded              smallint  DEFAULT NULL,
     share_type_id         smallint  DEFAULT NULL,
-    protect_id            smallint  DEFAULT NULL
+    protect_id            smallint  DEFAULT NULL,
+    outdated              smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time_series                        IS 'for the common parameters for a list of numbers that differ only by the timestamp';
@@ -4485,6 +4582,7 @@ COMMENT ON COLUMN user_results_time_series.formula_id IS 'the id of the formula 
 COMMENT ON COLUMN user_results_time_series.excluded              IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time_series.share_type_id         IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time_series.protect_id            IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time_series.outdated              IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4505,7 +4603,8 @@ CREATE TABLE IF NOT EXISTS results_time_series_prime
     user_id               bigint    DEFAULT NULL,
     excluded              smallint  DEFAULT NULL,
     share_type_id         smallint  DEFAULT NULL,
-    protect_id            smallint  DEFAULT NULL
+    protect_id            smallint  DEFAULT NULL,
+    outdated              smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time_series_prime                        IS 'for the common parameters for a list of numbers that differ only by the timestamp';
@@ -4521,6 +4620,7 @@ COMMENT ON COLUMN results_time_series_prime.user_id               IS 'the id of 
 COMMENT ON COLUMN results_time_series_prime.excluded              IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time_series_prime.share_type_id         IS 'to restrict the access';
 COMMENT ON COLUMN results_time_series_prime.protect_id            IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time_series_prime.outdated              IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure for the common parameters for a list of numbers that differ only by the timestamp
@@ -4539,7 +4639,8 @@ CREATE TABLE IF NOT EXISTS user_results_time_series_prime
     formula_id            bigint        NOT NULL,
     excluded              smallint  DEFAULT NULL,
     share_type_id         smallint  DEFAULT NULL,
-    protect_id            smallint  DEFAULT NULL
+    protect_id            smallint  DEFAULT NULL,
+    outdated              smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time_series_prime                        IS 'for the common parameters for a list of numbers that differ only by the timestamp';
@@ -4555,6 +4656,7 @@ COMMENT ON COLUMN user_results_time_series_prime.formula_id            IS 'the i
 COMMENT ON COLUMN user_results_time_series_prime.excluded              IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time_series_prime.share_type_id         IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time_series_prime.protect_id            IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time_series_prime.outdated              IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4572,7 +4674,8 @@ CREATE TABLE IF NOT EXISTS results_time_series_big
     user_id               bigint    DEFAULT NULL,
     excluded              smallint  DEFAULT NULL,
     share_type_id         smallint  DEFAULT NULL,
-    protect_id            smallint  DEFAULT NULL
+    protect_id            smallint  DEFAULT NULL,
+    outdated              smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE results_time_series_big                        IS 'for the common parameters for a list of numbers that differ only by the timestamp';
@@ -4585,6 +4688,7 @@ COMMENT ON COLUMN results_time_series_big.user_id               IS 'the id of th
 COMMENT ON COLUMN results_time_series_big.excluded              IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN results_time_series_big.share_type_id         IS 'to restrict the access';
 COMMENT ON COLUMN results_time_series_big.protect_id            IS 'to protect against unwanted changes';
+COMMENT ON COLUMN results_time_series_big.outdated              IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 --
 -- table structure for the common parameters for a list of numbers that differ only by the timestamp
@@ -4600,7 +4704,8 @@ CREATE TABLE IF NOT EXISTS user_results_time_series_big
     formula_id            bigint        NOT NULL,
     excluded              smallint  DEFAULT NULL,
     share_type_id         smallint  DEFAULT NULL,
-    protect_id            smallint  DEFAULT NULL
+    protect_id            smallint  DEFAULT NULL,
+    outdated              smallint  DEFAULT NULL
 );
 
 COMMENT ON TABLE user_results_time_series_big                        IS 'for the common parameters for a list of numbers that differ only by the timestamp';
@@ -4613,6 +4718,7 @@ COMMENT ON COLUMN user_results_time_series_big.formula_id            IS 'the id 
 COMMENT ON COLUMN user_results_time_series_big.excluded              IS 'true if a user, but not all, have removed it';
 COMMENT ON COLUMN user_results_time_series_big.share_type_id         IS 'to restrict the access';
 COMMENT ON COLUMN user_results_time_series_big.protect_id            IS 'to protect against unwanted changes';
+COMMENT ON COLUMN user_results_time_series_big.outdated              IS 'true if the number is from before an input has been deleted, so it cannot be calculated again';
 
 -- --------------------------------------------------------
 
@@ -4710,7 +4816,7 @@ CREATE TABLE IF NOT EXISTS user_views
 COMMENT ON TABLE user_views IS 'to store all user interfaces entry points';
 COMMENT ON COLUMN user_views.view_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_views.user_id IS 'the changer of the view';
-COMMENT ON COLUMN user_views.language_id IS 'the name of the view used for searching';
+COMMENT ON COLUMN user_views.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_views.view_name IS 'the name of the view used for searching';
 COMMENT ON COLUMN user_views.description IS 'to explain the view to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_views.view_type_id IS 'to link coded functionality to views e.g. to use a view for the startup page';
@@ -4779,6 +4885,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 (
     term_view_id bigint       NOT NULL,
     user_id           bigint       NOT NULL,
+    language_id       smallint     NOT NULL DEFAULT 1,
     view_link_type_id smallint DEFAULT NULL,
     order_nbr         bigint   DEFAULT NULL,
     view_style_id     smallint DEFAULT NULL,
@@ -4791,6 +4898,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 COMMENT ON TABLE user_term_views IS 'to link view to a word,triple,verb or formula with an n:m relation';
 COMMENT ON COLUMN user_term_views.term_view_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_term_views.user_id IS 'the changer of the term_view';
+COMMENT ON COLUMN user_term_views.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_term_views.order_nbr IS 'to set the priority of the views linked to one term';
 COMMENT ON COLUMN user_term_views.view_style_id IS 'the display style of the view if it is shown for this term';
 COMMENT ON COLUMN user_term_views.excluded IS 'true if a user,but not all,have removed it';
@@ -4854,6 +4962,7 @@ CREATE TABLE IF NOT EXISTS user_view_relations
 (
     view_relation_id      bigint       NOT NULL,
     user_id               bigint       NOT NULL,
+    language_id           smallint     NOT NULL DEFAULT 1,
     start_pos             bigint   DEFAULT NULL,
     description           text     DEFAULT NULL,
     excluded              smallint DEFAULT NULL,
@@ -4864,6 +4973,7 @@ CREATE TABLE IF NOT EXISTS user_view_relations
 COMMENT ON TABLE user_view_relations IS 'to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view';
 COMMENT ON COLUMN user_view_relations.view_relation_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_view_relations.user_id IS 'the changer of the view_relation';
+COMMENT ON COLUMN user_view_relations.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_view_relations.excluded IS 'true if a user,but not all,have removed it';
 COMMENT ON COLUMN user_view_relations.share_type_id IS 'to restrict the access';
 COMMENT ON COLUMN user_view_relations.protect_id IS 'to protect against unwanted changes';
@@ -4992,6 +5102,7 @@ CREATE TABLE IF NOT EXISTS user_components
 (
     component_id           bigint           NOT NULL,
     user_id                bigint           NOT NULL,
+    language_id            smallint         NOT NULL DEFAULT 1,
     component_name         varchar(255) DEFAULT NULL,
     description            text         DEFAULT NULL,
     component_type_id      smallint     DEFAULT NULL,
@@ -5012,6 +5123,7 @@ CREATE TABLE IF NOT EXISTS user_components
 COMMENT ON TABLE user_components IS 'for the single components of a view';
 COMMENT ON COLUMN user_components.component_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_components.user_id IS 'the changer of the component';
+COMMENT ON COLUMN user_components.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_components.component_name IS 'the unique name used to select a component by the user';
 COMMENT ON COLUMN user_components.description IS 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_components.component_type_id IS 'to select the predefined functionality';
@@ -5172,6 +5284,7 @@ CREATE OR REPLACE VIEW user_prime_phrases AS
            w.protect_id
     FROM user_words AS w
     WHERE w.word_id < 32767
+      AND w.language_id = 1
 UNION
     SELECT t.triple_id * -1 AS phrase_id,
            t.user_id,
@@ -5188,7 +5301,8 @@ UNION
            t.share_type_id,
            t.protect_id
     FROM user_triples AS t
-    WHERE t.triple_id < 32767;
+    WHERE t.triple_id < 32767
+      AND t.language_id = 1;
 
 --
 -- structure for view user_phrases (phrases with an id that is not prime)
@@ -5206,6 +5320,7 @@ CREATE OR REPLACE VIEW user_phrases AS
            w.share_type_id,
            w.protect_id
     FROM user_words AS w
+    WHERE w.language_id = 1
 UNION
     SELECT t.triple_id * -1 AS phrase_id,
            t.user_id,
@@ -5221,7 +5336,8 @@ UNION
            t.excluded,
            t.share_type_id,
            t.protect_id
-    FROM user_triples AS t;
+    FROM user_triples AS t
+    WHERE t.language_id = 1;
 
 -- --------------------------------------------------------
 
@@ -5390,6 +5506,7 @@ CREATE OR REPLACE VIEW user_prime_terms AS
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
+       AND w.language_id = 1
 UNION
     SELECT t.triple_id * -2 + 1       AS term_id,
            t.user_id,
@@ -5410,6 +5527,7 @@ UNION
            ''                         AS latex
       FROM user_triples AS t
      WHERE t.triple_id < 32767
+       AND t.language_id = 1
 UNION
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
@@ -5426,6 +5544,7 @@ UNION
            f.latex
       FROM user_formulas AS f
      WHERE f.formula_id < 32767
+       AND f.language_id = 1
 UNION
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
@@ -5463,6 +5582,7 @@ CREATE OR REPLACE VIEW user_terms AS
            ''                AS latex
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
+       AND w.language_id = 1
 UNION
     SELECT t.triple_id * -2 + 1       AS term_id,
            t.user_id,
@@ -5482,6 +5602,7 @@ UNION
            ''                         AS resolved_text,
            ''                         AS latex
       FROM user_triples AS t
+     WHERE t.language_id = 1
 UNION
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
@@ -5497,6 +5618,7 @@ UNION
            f.resolved_text,
            f.latex
       FROM user_formulas AS f
+     WHERE f.language_id = 1
 UNION
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
@@ -6042,6 +6164,7 @@ CREATE INDEX triples_user_idx           ON triples (user_id);
 CREATE INDEX triples_triple_name_idx    ON triples (triple_name);
 CREATE INDEX triples_name_given_idx     ON triples (name_given);
 CREATE INDEX triples_name_generated_idx ON triples (name_generated);
+CREATE INDEX triples_plural_idx         ON triples (plural);
 CREATE INDEX triples_weight_idx         ON triples (weight);
 CREATE INDEX triples_phrase_type_idx    ON triples (phrase_type_id);
 CREATE INDEX triples_view_idx           ON triples (view_id);
@@ -6057,6 +6180,7 @@ CREATE INDEX user_triples_language_idx       ON user_triples (language_id);
 CREATE INDEX user_triples_triple_name_idx    ON user_triples (triple_name);
 CREATE INDEX user_triples_name_given_idx     ON user_triples (name_given);
 CREATE INDEX user_triples_name_generated_idx ON user_triples (name_generated);
+CREATE INDEX user_triples_plural_idx         ON user_triples (plural);
 CREATE INDEX user_triples_weight_idx         ON user_triples (weight);
 CREATE INDEX user_triples_phrase_type_idx    ON user_triples (phrase_type_id);
 CREATE INDEX user_triples_view_idx           ON user_triples (view_id);
@@ -6097,8 +6221,9 @@ CREATE INDEX groups_user_idx ON groups (user_id);
 --
 -- indexes for table user_groups
 --
-ALTER TABLE user_groups ADD CONSTRAINT user_groups_pkey PRIMARY KEY (group_id, user_id);
+ALTER TABLE user_groups ADD CONSTRAINT user_groups_pkey PRIMARY KEY (group_id, user_id, language_id);
 CREATE INDEX user_groups_user_idx ON user_groups (user_id);
+CREATE INDEX user_groups_language_idx ON user_groups (language_id);
 
 --
 -- indexes for table groups_prime
@@ -6108,8 +6233,9 @@ CREATE INDEX groups_prime_user_idx ON groups_prime (user_id);
 --
 -- indexes for table user_groups_prime
 --
-ALTER TABLE user_groups_prime ADD CONSTRAINT user_groups_prime_pkey PRIMARY KEY (group_id, user_id);
+ALTER TABLE user_groups_prime ADD CONSTRAINT user_groups_prime_pkey PRIMARY KEY (group_id, user_id, language_id);
 CREATE INDEX user_groups_prime_user_idx ON user_groups_prime (user_id);
+CREATE INDEX user_groups_prime_language_idx ON user_groups_prime (language_id);
 
 --
 -- indexes for table groups_big
@@ -6119,8 +6245,9 @@ CREATE INDEX groups_big_user_idx ON groups_big (user_id);
 --
 -- indexes for table user_groups_big
 --
-ALTER TABLE user_groups_big ADD CONSTRAINT user_groups_big_pkey PRIMARY KEY (group_id, user_id);
+ALTER TABLE user_groups_big ADD CONSTRAINT user_groups_big_pkey PRIMARY KEY (group_id, user_id, language_id);
 CREATE INDEX user_groups_big_user_idx ON user_groups_big (user_id);
+CREATE INDEX user_groups_big_language_idx ON user_groups_big (language_id);
 
 -- --------------------------------------------------------
 
@@ -6145,9 +6272,10 @@ CREATE INDEX sources_view_idx ON sources (view_id);
 -- indexes for table user_sources
 --
 
-ALTER TABLE user_sources ADD CONSTRAINT user_sources_pkey PRIMARY KEY (source_id,user_id);
+ALTER TABLE user_sources ADD CONSTRAINT user_sources_pkey PRIMARY KEY (source_id,user_id,language_id);
 CREATE INDEX user_sources_source_idx      ON user_sources (source_id);
 CREATE INDEX user_sources_user_idx        ON user_sources (user_id);
+CREATE INDEX user_sources_language_idx    ON user_sources (language_id);
 CREATE INDEX user_sources_source_name_idx ON user_sources (source_name);
 CREATE INDEX user_sources_source_type_idx ON user_sources (source_type_id);
 CREATE INDEX user_sources_view_idx ON user_sources (view_id);
@@ -6177,9 +6305,10 @@ CREATE INDEX refs_ref_type_idx ON refs (ref_type_id);
 --
 
 ALTER TABLE user_refs
-    ADD CONSTRAINT user_refs_pkey PRIMARY KEY (ref_id,user_id);
+    ADD CONSTRAINT user_refs_pkey PRIMARY KEY (ref_id,user_id,language_id);
 CREATE INDEX user_refs_ref_idx ON user_refs (ref_id);
 CREATE INDEX user_refs_user_idx ON user_refs (user_id);
+CREATE INDEX user_refs_language_idx ON user_refs (language_id);
 CREATE INDEX user_refs_external_key_idx ON user_refs (external_key);
 CREATE INDEX user_refs_source_idx ON user_refs (source_id);
 
@@ -6544,9 +6673,10 @@ CREATE INDEX formulas_view_idx ON formulas (view_id);
 --
 -- indexes for table user_formulas
 --
-ALTER TABLE user_formulas ADD CONSTRAINT user_formulas_pkey PRIMARY KEY (formula_id,user_id);
+ALTER TABLE user_formulas ADD CONSTRAINT user_formulas_pkey PRIMARY KEY (formula_id,user_id,language_id);
 CREATE INDEX user_formulas_formula_idx ON user_formulas (formula_id);
 CREATE INDEX user_formulas_user_idx ON user_formulas (user_id);
+CREATE INDEX user_formulas_language_idx ON user_formulas (language_id);
 CREATE INDEX user_formulas_formula_name_idx ON user_formulas (formula_name);
 CREATE INDEX user_formulas_formula_type_idx ON user_formulas (formula_type_id);
 CREATE INDEX user_formulas_view_idx ON user_formulas (view_id);
@@ -6574,9 +6704,10 @@ CREATE INDEX formula_links_phrase_idx ON formula_links (phrase_id);
 -- indexes for table user_formula_links
 --
 
-ALTER TABLE user_formula_links ADD CONSTRAINT user_formula_links_pkey PRIMARY KEY (formula_link_id,user_id);
+ALTER TABLE user_formula_links ADD CONSTRAINT user_formula_links_pkey PRIMARY KEY (formula_link_id,user_id,language_id);
 CREATE INDEX user_formula_links_formula_link_idx ON user_formula_links (formula_link_id);
 CREATE INDEX user_formula_links_user_idx ON user_formula_links (user_id);
+CREATE INDEX user_formula_links_language_idx ON user_formula_links (language_id);
 CREATE INDEX user_formula_links_formula_link_type_idx ON user_formula_links (formula_link_type_id);
 
 -- --------------------------------------------------------
@@ -7162,9 +7293,10 @@ CREATE INDEX term_views_view_style_idx ON term_views (view_style_id);
 --
 
 ALTER TABLE user_term_views
-    ADD CONSTRAINT user_term_views_pkey PRIMARY KEY (term_view_id,user_id);
+    ADD CONSTRAINT user_term_views_pkey PRIMARY KEY (term_view_id,user_id,language_id);
 CREATE INDEX user_term_views_term_view_idx ON user_term_views (term_view_id);
 CREATE INDEX user_term_views_user_idx ON user_term_views (user_id);
+CREATE INDEX user_term_views_language_idx ON user_term_views (language_id);
 CREATE INDEX user_term_views_view_link_type_idx ON user_term_views (view_link_type_id);
 CREATE INDEX user_term_views_view_style_idx ON user_term_views (view_style_id);
 
@@ -7192,9 +7324,10 @@ CREATE INDEX view_relations_view_relation_type_idx ON view_relations (view_relat
 --
 
 ALTER TABLE user_view_relations
-    ADD CONSTRAINT user_view_relations_pkey PRIMARY KEY (view_relation_id,user_id);
+    ADD CONSTRAINT user_view_relations_pkey PRIMARY KEY (view_relation_id,user_id,language_id);
 CREATE INDEX user_view_relations_view_relation_idx ON user_view_relations (view_relation_id);
 CREATE INDEX user_view_relations_user_idx ON user_view_relations (user_id);
+CREATE INDEX user_view_relations_language_idx ON user_view_relations (language_id);
 
 -- --------------------------------------------------------
 
@@ -7242,9 +7375,10 @@ CREATE INDEX components_link_type_idx ON components (link_type_id);
 -- indexes for table user_components
 --
 
-ALTER TABLE user_components ADD CONSTRAINT user_components_pkey PRIMARY KEY (component_id,user_id);
+ALTER TABLE user_components ADD CONSTRAINT user_components_pkey PRIMARY KEY (component_id,user_id,language_id);
 CREATE INDEX user_components_component_idx ON user_components (component_id);
 CREATE INDEX user_components_user_idx ON user_components (user_id);
+CREATE INDEX user_components_language_idx ON user_components (language_id);
 CREATE INDEX user_components_component_name_idx ON user_components (component_name);
 CREATE INDEX user_components_component_type_idx ON user_components (component_type_id);
 CREATE INDEX user_components_view_style_idx ON user_components (view_style_id);
@@ -7344,6 +7478,7 @@ ALTER TABLE users
     ADD CONSTRAINT users_triple2_fk FOREIGN KEY (geo_triple_id) REFERENCES triples (triple_id),
     ADD CONSTRAINT users_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id),
     ADD CONSTRAINT users_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id),
+    ADD CONSTRAINT users_verb_fk FOREIGN KEY (verb_id) REFERENCES verbs (verb_id),
     ADD CONSTRAINT users_user_status_fk FOREIGN KEY (user_status_id) REFERENCES user_statuum (user_status_id);
 
 --
@@ -7370,7 +7505,8 @@ ALTER TABLE change_fields
 ALTER TABLE changes
     ADD CONSTRAINT changes_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7381,7 +7517,8 @@ ALTER TABLE changes
 ALTER TABLE changes_norm
     ADD CONSTRAINT changes_norm_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_norm_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_norm_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_norm_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_norm_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7392,7 +7529,8 @@ ALTER TABLE changes_norm
 ALTER TABLE changes_big
     ADD CONSTRAINT changes_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_big_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_big_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_big_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_big_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7622,7 +7760,8 @@ ALTER TABLE groups
 --
 
 ALTER TABLE user_groups
-    ADD CONSTRAINT user_groups_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 --
 -- constraints for table groups_prime
@@ -7636,7 +7775,8 @@ ALTER TABLE groups_prime
 --
 
 ALTER TABLE user_groups_prime
-    ADD CONSTRAINT user_groups_prime_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_prime_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_prime_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 --
 -- constraints for table groups_big
@@ -7650,7 +7790,8 @@ ALTER TABLE groups_big
 --
 
 ALTER TABLE user_groups_big
-    ADD CONSTRAINT user_groups_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_big_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7671,6 +7812,7 @@ ALTER TABLE sources
 ALTER TABLE user_sources
     ADD CONSTRAINT user_sources_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id),
     ADD CONSTRAINT user_sources_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_sources_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_sources_source_type_fk FOREIGN KEY (source_type_id) REFERENCES source_types (source_type_id),
     ADD CONSTRAINT user_sources_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
@@ -7692,6 +7834,7 @@ ALTER TABLE refs
 ALTER TABLE user_refs
     ADD CONSTRAINT user_refs_ref_fk FOREIGN KEY (ref_id) REFERENCES refs (ref_id),
     ADD CONSTRAINT user_refs_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_refs_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_refs_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id);
 
 -- --------------------------------------------------------
@@ -7988,6 +8131,7 @@ ALTER TABLE formulas
 ALTER TABLE user_formulas
     ADD CONSTRAINT user_formulas_formula_fk FOREIGN KEY (formula_id) REFERENCES formulas (formula_id),
     ADD CONSTRAINT user_formulas_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_formulas_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_formulas_formula_type_fk FOREIGN KEY (formula_type_id) REFERENCES formula_types (formula_type_id),
     ADD CONSTRAINT user_formulas_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
@@ -8009,6 +8153,7 @@ ALTER TABLE formula_links
 ALTER TABLE user_formula_links
     ADD CONSTRAINT user_formula_links_formula_link_fk FOREIGN KEY (formula_link_id) REFERENCES formula_links (formula_link_id),
     ADD CONSTRAINT user_formula_links_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_formula_links_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_formula_links_formula_link_type_fk FOREIGN KEY (formula_link_type_id) REFERENCES formula_link_types (formula_link_type_id);
 
 -- --------------------------------------------------------
@@ -8329,6 +8474,7 @@ ALTER TABLE term_views
 ALTER TABLE user_term_views
     ADD CONSTRAINT user_term_views_term_view_fk FOREIGN KEY (term_view_id) REFERENCES term_views (term_view_id),
     ADD CONSTRAINT user_term_views_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_term_views_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_term_views_view_link_type_fk FOREIGN KEY (view_link_type_id) REFERENCES view_link_types (view_link_type_id),
     ADD CONSTRAINT user_term_views_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id);
 
@@ -8350,7 +8496,8 @@ ALTER TABLE view_relations
 
 ALTER TABLE user_view_relations
     ADD CONSTRAINT user_view_relations_view_relation_fk FOREIGN KEY (view_relation_id) REFERENCES view_relations (view_relation_id),
-    ADD CONSTRAINT user_view_relations_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_view_relations_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_view_relations_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -8374,6 +8521,7 @@ ALTER TABLE components
 ALTER TABLE user_components
     ADD CONSTRAINT user_components_component_fk FOREIGN KEY (component_id) REFERENCES components (component_id),
     ADD CONSTRAINT user_components_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_components_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_components_component_type_fk FOREIGN KEY (component_type_id) REFERENCES component_types (component_type_id),
     ADD CONSTRAINT user_components_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id),
     ADD CONSTRAINT user_components_formula_fk FOREIGN KEY (formula_id) REFERENCES formulas (formula_id);

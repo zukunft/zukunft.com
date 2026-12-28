@@ -14,7 +14,8 @@ BEGIN
     UPDATE user_refs
        SET description = _description
      WHERE ref_id = _ref_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

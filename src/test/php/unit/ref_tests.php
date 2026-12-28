@@ -33,44 +33,74 @@
 namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_USER . 'user_message.php';
+include_once html_paths::PHRASE . 'phrase_list.php';
+include_once html_paths::USER . 'user_message.php';
+include_once paths::MODEL_REF . 'ref_link_conceptnet.php';
+include_once paths::SHARED_CONST . 'components.php';
 include_once paths::SHARED_CONST . 'impacts.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref_link_conceptnet;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_type;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\ref_fields;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
+use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\ref\ref as ref_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_refs;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_types;
+use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use DateTime;
+use DateTimeInterface;
 
 class ref_tests
 {
+    // the names of the given conceptnet answer of the 'is a' concepts of Hamburg
+    const string CN_HAMBURG = word_names::HAMBURG;
+    const string CN_PORT = 'port';
+    const string CN_STADT = 'Stadt';
+    const string CN_GERMAN = 'de';
+    const string CN_NEW_YORK = 'New York';
+    const string CN_NEW_YORK_KEY = 'new_york';
+
     function run(test_cleanup $t): void
     {
 
@@ -106,6 +136,30 @@ class ref_tests
         $ref = $t_ref->reference();
         $t->assert_sql_standard_by_type_link($sc, $ref);
 
+        // the user table of a reference can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $ref = $t_ref->reference();
+        $msg_lan = new user_message($t->usr1);
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a reference has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(ref::class));
+        $test_name = 'the user join of a reference reads the default language';
+        $qp = $ref->load_sql_by_id($sc, $ref->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a reference reads the default language';
+        $qp = $ref->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a reference deletes the default language';
+        $qp = $ref->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $t->assert_true($test_name . ' without problems', $msg_lan->is_ok());
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a reference has no language';
+        $qp = $ref->load_sql_standard($ref->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
         $t->subheader($ts . 'sql read all type');
         $ref_type_list = new ref_type_list();
         $t->assert_sql_all($sc, $ref_type_list);
@@ -122,6 +176,12 @@ class ref_tests
         $t->assert_qp($ref_lst->load_sql_by_phr_id($sc, 1), sql_db::POSTGRES);
         $sc->reset(sql_db::MYSQL);
         $t->assert_qp($ref_lst->load_sql_by_phr_id($sc, 1), sql_db::MYSQL);
+        // the wikidata references of the items that a wikidata import names, by the key that the user sees
+        $wd_keys = [refs::ZURICH_CITY_WIKIDATA_KEY, refs::GENEVA_KEY];
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($ref_lst->load_sql_by_type_and_keys($sc, ref_types::WIKIDATA_ID, $wd_keys), sql_db::POSTGRES);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($ref_lst->load_sql_by_type_and_keys($sc, ref_types::WIKIDATA_ID, $wd_keys), sql_db::MYSQL);
 
         $t->subheader($ts . 'sql write insert');
         $ref = $t_ref->reference();
@@ -136,6 +196,21 @@ class ref_tests
         $ref = $t_ref->reference_incomplete();
         $t->assert_sql_insert_fail($sc, $ref, [sql_type::LOG]);
 
+        // the external key is the to of a reference, but a user can overwrite it, so a user who changes
+        // the key of a reference of another owner must find the new key in the own overlay row
+        $test_name = 'the overlay row of a user who changes the external key includes the external key';
+        $msg = new user_message($t->usr1);
+        $std_ref = $t_ref->reference_math();
+        $usr_ref = $t_ref->reference_math();
+        $usr_ref->set_external_key(refs::CHANGE_NEW_KEY);
+        $par_lst = new sql_type_list([sql_type::LOG, sql_type::USER, sql_type::INSERT, sql_type::NO_ID_RETURN]);
+        $fvt_lst = $usr_ref->db_fields_changed($std_ref, $msg, $par_lst);
+        $qp = $usr_ref->sql_insert_switch(new sql_creator(), $fvt_lst, $usr_ref->db_fields_all(), $msg, $par_lst);
+        $usr_tbl = sql_db::TBL_USER_PREFIX . new library()->class_to_table(ref::class);
+        $usr_insert = substr($qp->sql, strpos($qp->sql, $usr_tbl));
+        $t->assert_text_contains($test_name, $usr_insert, ref_fields::FLD_EX_KEY);
+        $t->assert_msg($test_name, $msg);
+
         $t->subheader($ts . 'sql write update');
         $ref = $t_ref->reference_change();
         $ref_changed = $ref->cloned_linked(refs::CHANGE_NEW_KEY);
@@ -145,14 +220,91 @@ class ref_tests
         $t->assert_sql_update($sc, $ref_changed, $ref, [sql_type::LOG]);
         $t->assert_sql_update($sc, $ref_changed, $ref, [sql_type::LOG, sql_type::USER]);
 
+        $t->subheader($ts . 'do not update a link guard');
+        // the phrase and the reference type identify a reference
+        global $sys;
+        $t_wrd = new test_words($t);
+        $ref_from = $ref->clone_all();
+        $ref_from->set_fob($t_wrd->word()->phrase());
+        $ref_type = $ref->clone_all();
+        $ref_type->set_predicate_id($sys->typ_lst->ref_typ->id(ref_types::WIKIPEDIA));
+        $t->assert_link_guard($sc, $ref, ['phrase' => $ref_from, 'type' => $ref_type]);
+        // ... but the external key is a normal field, e.g. if a later import names another wikipedia page
+        $test_name = 'another external key is no link change';
+        $ref_key = $ref->cloned_linked(refs::CHANGE_OLD_KEY);
+        $t->assert_false($test_name, $ref_key->is_link_changed($ref));
+
         $t->subheader($ts . 'sql delete');
         // TODO Prio 1 log deleting the link by logging the change of the external link to empty
-        $t->assert_sql_delete($sc, $ref);
+        // the delete with and without log is covered by the horizontal tests, because an object with translations is
+        // always deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         $t->assert_sql_delete($sc, $ref, [sql_type::LOG, sql_type::USER]);
+
+        // the description of a reference in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $t->assert_sql_by_id($sc_lan, new ref($t->usr1));
+        $test_name = 'a reference in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $ref->load_sql_by_id($sc_lan, $ref->id());
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language builds the statement of today
+        $test_name = 'a reference in the default language reads as before';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $ref->load_sql_by_id($sc, $ref->id());
+        $t->assert_text_not_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+
+        $t->subheader($ts . 'sql write of a translation');
+        $ref = $t_ref->reference();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->description = refs::PI_COM . ' ' . languages::TRANSLATE;
+        $trl_chg = clone $trl;
+        $trl_chg->description .= ' 2';
+        $t->assert_sql_translation($ref->translation_object($trl), $ref->translation_object($trl_chg));
+        $test_name = 'a reference has a description to translate';
+        $t->assert_true($test_name, $ref->is_translatable());
+        $test_name = '... but no name, because the external key is the same in every language';
+        $t->assert($test_name, $ref->translation_fields(), [json_fields::DESCRIPTION]);
+        $test_name = 'the delete of a reference removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $ref->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $test_name = 'the removal of a translation of a reference is logged as a change of its description';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $ref->translation_object($trl)->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, new library()->class_to_table(change_link::class));
+        $t->assert_msg($ts . 'the translation sql of a reference has no message', $msg_lan);
 
         $t->subheader($ts . 'base object handling');
         $ref = $t_ref->ref_filled();
         $t->assert_reset($ref);
+
+        // the user row of a reference has only the fields of ref_fields::ALL_NAMES (sandbox::load_user_changes)
+        $t->subheader($ts . 'row mapper');
+        $usr_row = [
+            ref_fields::FLD_ID => refs::PI_ID,
+            ref_fields::FLD_EX_KEY => refs::PI_KEY,
+            fields::FLD_URL => null,
+            fields::FLD_DESCRIPTION => null,
+            fields::FLD_EXCLUDED => null,
+        ];
+        $test_name = 'a user row without the phrase, the type and the source is mapped without a message';
+        $ref_usr = $t_ref->reference();
+        $ref_usr->row_mapper_sandbox($usr_row, $msg, true);
+        $t->assert_msg($test_name, $msg);
+        $test_name = '... with its external key';
+        $t->assert($test_name, $ref_usr->get_external_key(), refs::PI_KEY);
+        // the row mapper resets the object (db_object_seq_id::row_mapper) and sandbox::save_user_row loads the
+        // user row into a reset clone, so the user row object has only the fields of the user row
+        $test_name = '... and no type, which only the standard row has';
+        $t->assert_null($test_name, $ref_usr->predicate_id());
+        // negative: the type of a standard row is used
+        $test_name = '... but a row with a type sets the type';
+        $wp_id = $sys->typ_lst->ref_typ->id(ref_types::WIKIPEDIA);
+        $ref_std = $t_ref->reference();
+        $ref_std->row_mapper_sandbox($usr_row + [ref_fields::FLD_TYPE => $wp_id], $msg, true);
+        $t->assert($test_name, $ref_std->predicate_id(), $wp_id);
 
         $t->subheader($ts . 'debug id');
 
@@ -236,6 +388,13 @@ class ref_tests
         $t->assert($test_name, $ref_map->phrase_id(), 0);
         $msg->reset();
 
+        // a reference of a triple must stay linked to the triple and not move to the word with the same id
+        $test_name = 'the api mapper keeps the negative phrase id of a triple';
+        $trp_phr_id = triple_names::CANTON_ZURICH_ID * -1;
+        $ref_map->api_mapper([json_fields::ID => refs::ZURICH_CANTON_WIKIDATA_ID, json_fields::PHRASE_ID => $trp_phr_id], $msg);
+        $t->assert($test_name, $ref_map->phrase_id(), $trp_phr_id);
+        $msg->reset();
+
         // the base url of a reference type is part of the pod setup, so a trusted source sets it
         $test_name = 'the trusted api mapper sets the base url of a reference type';
         $ref_typ = new ref_type();
@@ -311,6 +470,28 @@ class ref_tests
         $t->assert_key_not_exists($test_name, json_fields::IMPACT, $vars);
         $msg->reset();
 
+        // the time of the external page is sent with its time zone, so that the frontend can convert it
+        $test_name = 'the page time of a refreshed wikipedia reference';
+        $ref = $t_ref->reference_math_wikipedia();
+        $ref->set_page_time(new DateTime(test_const::DUMMY_DATETIME));
+        $vars = $ref->api_json_array([], $msg);
+        $page_time = $vars[json_fields::PAGE_TIME] ?? '';
+        $t->assert($test_name, $page_time, test_const::DUMMY_DATETIME);
+        $msg->reset();
+
+        // a reused reference must not keep the time of an earlier refresh
+        $test_name = 'a reset reference has no page time';
+        $ref->reset(true);
+        $page_time = $ref->page_time()?->format(DateTimeInterface::ATOM);
+        $t->assert_null($test_name, $page_time);
+
+        // negative: a reference that has not been refreshed sends no page time
+        $test_name = 'no page time of a reference without refresh';
+        $ref = $t_ref->reference_math_wikipedia();
+        $vars = $ref->api_json_array([], $msg);
+        $t->assert_key_not_exists($test_name, json_fields::PAGE_TIME, $vars);
+        $msg->reset();
+
         // a reference list sends one entry per reference
         $test_name = 'one entry per reference of a list';
         $ref_lst = $t_ref->ref_list_math();
@@ -345,6 +526,17 @@ class ref_tests
         $t->subheader($ts . 'frontend');
         $ref = $t_ref->reference_plus();
         $t->assert_api_to_ui($ref, new ref_ui());
+
+        $test_name = 'the frontend reference reads the page time of the refresh';
+        $ref = $t_ref->reference_math_wikipedia();
+        $ref->set_page_time(new DateTime(test_const::DUMMY_DATETIME));
+        $ref_ui = new ref_ui($ref->api_json([api_types::TEST_MODE]));
+        $t->assert($test_name, $ref_ui->page_time, test_const::DUMMY_DATETIME);
+
+        // negative: a reference without refresh has no page time in the frontend
+        $test_name = 'a frontend reference without refresh has no page time';
+        $ref_ui = new ref_ui($t_ref->reference_math_wikipedia()->api_json([api_types::TEST_MODE]));
+        $t->assert_null($test_name, $ref_ui->page_time);
 
         // the ref edit view shows the last update time and the system calculated impact as
         // display only info, because the user can never change these two db fields
@@ -402,6 +594,56 @@ class ref_tests
         $test_name = 'the ref edit form title of a phrase without name has no phrase link';
         $ttl_plain_html = $form->form_tile(views::REF_EDIT, msg_id::FORM_TITLE_REF_EDIT, $ref_plain);
         $t->assert_text_not_contains($test_name, $ttl_plain_html, '<a ');
+        // the add ref view of a word page gets the word by the url (ref_list::add_link), so its phrase
+        // field shows the word; a test render reads no phrase, so the word is taken from the given list
+        $msg_ui = new user_message_ui();
+        $phr_lst_ui = new phrase_list_ui();
+        $phr_lst_ui->add($ref_ui->phrase(), $msg_ui);
+        // only the input before the datalist, because the options of the datalist name the suggested phrases too
+        $test_name = 'the add ref view shows the word of the reference in the phrase field';
+        $phr_html = $form->form_phrase($ref_ui, views::REF_ADD, $msg_ui, components::FORM_PHRASE_REF_CODE_ID,
+            $phr_lst_ui, true);
+        $t->assert_text_contains($test_name, (string)strstr($phr_html, '<datalist', true), 'value="' . word_names::PI . '"');
+        // negative: a new reference without a phrase shows an empty phrase field, but still the suggestions
+        $test_name = 'the add ref view of a new reference shows an empty phrase field';
+        $phr_html = $form->form_phrase($ref_empty, views::REF_ADD, $msg_ui, components::FORM_PHRASE_REF_CODE_ID,
+            $phr_lst_ui, true);
+        $t->assert_text_not_contains($test_name, (string)strstr($phr_html, '<datalist', true), 'value=');
+        // the suggested phrases of the add ref view are sorted by name like the other phrase fields,
+        // so "CHF" is shown before "Pi" although the list has it after "Pi"
+        $test_name = 'the add ref view sorts the suggested phrases by name';
+        $phr_sort_lst = clone $phr_lst_ui;
+        $phr_sort_lst->add($t_wrd->chf_ui()->phrase(), $msg_ui);
+        $phr_html = $form->form_phrase($ref_ui, views::REF_ADD, $msg_ui, components::FORM_PHRASE_REF_CODE_ID,
+            $phr_sort_lst, true);
+        $pos_chf = strpos($phr_html, 'value="' . words::CHF . '"');
+        $pos_pi = strpos($phr_html, 'value="' . word_names::PI . '"', strpos($phr_html, '<datalist'));
+        $t->assert_true($test_name, $pos_chf !== false and $pos_pi !== false and $pos_chf < $pos_pi);
+
+        // the 'is a' concepts of conceptnet that the add word button suggests as triples; a given answer in the
+        // format of the conceptnet query api, because a unit test reads no live api
+        $t->subheader($ts . 'conceptnet is a');
+        $cpn = new ref_link_conceptnet();
+        $cn_end = fn(string $label, string $lan) => [
+            ref_link_conceptnet::CN_END => [
+                ref_link_conceptnet::CN_LABEL => $label,
+                ref_link_conceptnet::CN_LANGUAGE => $lan,
+            ]
+        ];
+        $cn_answer = [ref_link_conceptnet::CN_EDGES => [
+            $cn_end(word_names::CITY, ref_link_conceptnet::LANGUAGE),
+            $cn_end(word_names::CITY, ref_link_conceptnet::LANGUAGE),
+            $cn_end(self::CN_HAMBURG, ref_link_conceptnet::LANGUAGE),
+            $cn_end(self::CN_STADT, self::CN_GERMAN),
+            $cn_end(self::CN_PORT, ref_link_conceptnet::LANGUAGE),
+        ]];
+        $test_name = 'the english is a concepts are suggested each once';
+        $t->assert($test_name, $cpn->names_of_answer($cn_answer, self::CN_HAMBURG), [word_names::CITY, self::CN_PORT]);
+        // negative: an answer without edges e.g. of an unknown concept suggests nothing
+        $test_name = 'an answer without is a edges suggests no parent';
+        $t->assert($test_name, $cpn->names_of_answer([], self::CN_HAMBURG), []);
+        $test_name = 'the concept key is the lower case name with underscores';
+        $t->assert($test_name, $cpn->concept_key(self::CN_NEW_YORK), self::CN_NEW_YORK_KEY);
 
         $t->subheader($ts . 'import and export');
         $t->assert_ex_and_import($t_ref->reference(), $t->usr_system);
@@ -466,6 +708,31 @@ class ref_tests
         $exp = $ref->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
         $msg->reset();
+
+        // the translations of the description like the ones of a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $test_name = 'the import reads the translation of a reference';
+        $imp_msg = new user_message($t->usr1);
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => refs::PI_COM . ' ' . languages::TRANSLATE]];
+        $ref_json = [json_fields::NAME => refs::PI_KEY, json_fields::TRANSLATIONS => $trl_json];
+        $ref_in = new ref($t->usr1);
+        $ref_in->import_mapper($ref_json, $imp_msg);
+        $t->assert($test_name, $ref_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, refs::PI_COM . ' ' . languages::TRANSLATE);
+        $test_name = '... which the export writes';
+        $exp = $ref_in->export_json($imp_msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        // negative: a name in a language is reported, because the external key is the same in every language
+        $test_name = 'a translated name of a reference is reported';
+        $ref_json[json_fields::TRANSLATIONS] = [languages::TRANSLATE => [json_fields::NAME => refs::PI_KEY]];
+        $ref_in = new ref($t->usr1);
+        $ref_in->import_mapper($ref_json, $imp_msg);
+        $t->assert_false($test_name, $imp_msg->is_ok());
+        $imp_msg->reset();
+        // negative: a reference without translations in the import keeps the translations of the database
+        $test_name = 'a reference imported without translations keeps the ones of the database';
+        unset($ref_json[json_fields::TRANSLATIONS]);
+        $ref_in = new ref($t->usr1);
+        $ref_in->import_mapper($ref_json, $imp_msg);
+        $t->assert_null($test_name, $ref_in->trl_lst);
 
         // the url of a reference is exported
         $test_name = 'export url';

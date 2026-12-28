@@ -13,10 +13,16 @@ BEGIN
     DELETE
       FROM user_components
      WHERE component_id = _component_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE component_delete_log_user_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT component_delete_log_user
+        ($1,$2,$3,$4,$5);
 
 SELECT component_delete_log_user
        (3::bigint,

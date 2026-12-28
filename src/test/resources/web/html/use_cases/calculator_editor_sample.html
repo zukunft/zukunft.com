@@ -1,16 +1,21 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Calculator Editor - zukunft.com</title>
     <!-- the same stylesheets as every page of the pod, so the navbar, the footer and the colors match -->
-    <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
-    <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
-    <link rel="stylesheet" href="/main/resources/style/style_html.css">
+    <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+    <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
     <style>body {
         margin: 0
     }</style>
+    <!-- the theme colours that the pod sets in the page head (html_base::theme_style), e.g. of the navbar -->
+    <style>
+        :root { --font-page: sans-serif; }
+        :root { --page-grey: #9ea09e; --page-link: #385eb7; --page-deep: #274b8f; --page-border: #b9c6d6; --page-white: #ffffff; --page-rule: #dee2e6; --page-panel: #f9fafb; --page-input: #ccc; --page-changed: #6b86c2; --page-tab: #f8f9fa; --page-highlight: #dbe4f5; --page-shadow: rgba(0, 0, 0, 0.1); --page-menu: #f0f0f0; --page-faint: #aaa; --page-label: #777; --page-file: #6e706e; --page-negative: #dc3545; --page-success: #198754; --page-warning: #ffc107; --page-hover: #7a9fbf; --page-black: black; color-scheme: light; }
+    </style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -123,14 +128,6 @@
         display: none !important;
     }
 
-    body {
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--font-ui);
-        font-size: 14px;
-        line-height: 1.45;
-    }
-
     body::before {
         content: "";
         position: fixed;
@@ -190,20 +187,23 @@
         align-items: center;
     }
 
-    .btn {
+    /* only the buttons of the editor, so that the button of the navbar keeps the look of the pod */
+    .editor .btn {
         border: 1px solid var(--line);
         background: var(--surface);
         border-radius: var(--r);
         padding: 6px 11px;
         cursor: pointer;
         white-space: nowrap;
+        /* the pod forces white button text with !important, which is invisible on the light editor buttons */
+        color: var(--ink) !important;
     }
 
-    .btn:hover {
+    .editor .btn:hover {
         border-color: var(--accent);
     }
 
-    a.btn {
+    .editor a.btn {
         text-decoration: none;
         color: inherit;
         display: inline-block;
@@ -215,36 +215,36 @@
         color: var(--ok);
     }
 
-    .btn:disabled {
+    .editor .btn:disabled {
         opacity: .45;
         cursor: default;
         border-color: var(--line);
     }
 
-    .btn.primary {
+    .editor .btn.primary {
         background: var(--accent);
         border-color: var(--accent);
-        color: var(--accent-ink);
+        color: var(--accent-ink) !important;
         font-weight: 500;
     }
 
-    .btn.small {
+    .editor .btn.small {
         padding: 2px 8px;
         font-size: 12px;
     }
 
-    .btn.ghost {
+    .editor .btn.ghost {
         border-color: transparent;
         background: transparent;
     }
 
-    .btn.ghost:hover {
+    .editor .btn.ghost:hover {
         background: var(--accent-soft);
         border-color: transparent;
     }
 
-    .btn.danger {
-        color: var(--danger);
+    .editor .btn.danger {
+        color: var(--danger) !important;
     }
 
     .chip {
@@ -1244,34 +1244,26 @@
     }
 
     /* the editor inside the main container of the pod: full width and left aligned instead of the centred */
-    /* text of the pod body, and the phrase label in its row instead of above the input like a form label */
+    /* text of the pod body, and the phrase label in its row instead of above the input like a form label; */
+    /* only the editor has the editor colours, so that the white page around it is its border like on the pod */
     .editor {
         width: 100%;
         text-align: left;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.45;
     }
 
     .main-container .phrasebar label {
         display: inline;
-    }
-
-    /* the pod forces white button text with !important, which is invisible on the light editor buttons */
-    .editor .btn {
-        color: var(--ink) !important;
-    }
-
-    .editor .btn.primary {
-        color: var(--accent-ink) !important;
-    }
-
-    .editor .btn.danger {
-        color: var(--danger) !important;
     }
 </style>
 
 <!-- the zukunft.com navbar as rendered by html_base::header: logo, search, language and user menu -->
 <nav class="navbar site-header fixed-top">
     <a href="/http/view.php" title="zukunft.com" class="navbar-brand">
-        <img src="/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+        <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
     </a>
     <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
         <input type="hidden" name="m" value="107">
@@ -1838,7 +1830,7 @@
         {
             "id": 1752,
             "name": "CO2-eq",
-            "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
+            "description": "carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.",
             "type_code_id": "default"
         },
         {
@@ -2369,7 +2361,7 @@
         },
         {
             "id": 271,
-            "name": "mayor",
+            "name": "major",
             "type_code_id": "default"
         },
         {
@@ -2810,7 +2802,7 @@
             "id": 105,
             "protection": "admin_protection",
             "name": "year",
-            "description": "A year is the time taken for astronomical objects to complete one orbit. For example, a year on Earth is the time taken for Earth to revolve around the Sun.",
+            "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.",
             "type_code_id": "time",
             "type": "time"
         },
@@ -4425,7 +4417,7 @@
             "description": "the table column 'consumption mix' with the figures of the comparison without the displacement concept, shown on every screen",
             "from": "consumption mix",
             "verb": "can be",
-            "to": "mayor column (system)"
+            "to": "major column (system)"
         },
         {
             "id": 144,
@@ -4492,11 +4484,11 @@
         },
         {
             "id": 201,
-            "name": "mayor column (system)",
+            "name": "major column (system)",
             "description": "keyword for columns that should be shown in a table even if the screen is small",
             "from": "column (system)",
             "verb": "can be",
-            "to": "mayor"
+            "to": "major"
         },
         {
             "id": 2710,
@@ -6463,31 +6455,31 @@
         },
         {
             "id": 256,
-            "name": "gruenes.haus tilt and orientation table",
+            "name": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "Janßen K.: Photovoltaik-Neigungswinkel: Tabelle und optimale Dachneigung. gruenes.haus. Annual yield relative to south with 30 degree tilt at 30 degree tilt: south 100, south-east or south-west 95, east or west 82, north 59 percent; flat roof without tilt about 88, east-west with flat tilt about 85 percent. A German installer table, so the figures are indicative for the Swiss plateau.",
             "url": "https://gruenes.haus/?p=485"
         },
         {
             "id": 252,
-            "name": "treeze monthly electricity mixes 2025",
+            "name": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "description": "Frischknecht R. (treeze Ltd.): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, for the Amt für Hochbauten der Stadt Zürich, Uster, 4 June 2025. Table 5.1: monthly greenhouse gas emissions of the Swiss consumer mix at low voltage 2018 to 2022 and the mean of the five years; chapter 6: the monthly European production mix 2022 varies between about 350 (May) and 440 (September) g CO2-eq per kWh.",
             "url": "https://www.stadt-zuerich.ch/content/dam/web/de/aktuell/publikationen/2025/studien-netto-null/oekobilanz-monatliche-strombereitstellung-studie.pdf"
         },
         {
             "id": 253,
-            "name": "Swissolar PV fact sheet 2024",
+            "name": "Swissolar: Fiche d'information Photovoltaïque, Feb 2024 (European residual mix)",
             "description": "Swissolar: Fiche d'information Photovoltaïque, édition février 2024. Footnote 2 names the reference mixes of the CO2 saving: Swiss consumer mix 128 g CO2-eq per kWh and European residual mix 523 g CO2-eq per kWh, after treeze, Ökobilanz Strom aus Photovoltaikanlagen, Factsheet 1.0, Update 2020.",
             "url": "https://www.swissolar.ch/01_wissen/swissolar-publikationen/branchen-faktenblatt_pv_ch_f.pdf"
         },
         {
             "id": 251,
-            "name": "IEA PVPS Task 12 fact sheet 2023",
+            "name": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
             "description": "Stucki M., Götz M., de Wild-Scholten M., Frischknecht R.: Ökobilanz von Strom aus PV-Anlagen, Aktualisierung der Daten für das Jahr 2023. IEA PVPS Task 12 fact sheet, 2024. Reference system: 3 kWp mono-crystalline pitched roof system in Switzerland, 976 kWh/kWp annual yield including a linear degradation of 0.7 percent per year, 30 years lifetime, 35.8 g CO2-eq per kWh AC (modules 20.2, inverter 9.9, rest 5.8).",
             "url": "https://iea-pvps.org/wp-content/uploads/2024/09/Task-12-Fact-Sheet-Stucki.pdf"
         },
         {
             "id": 229,
-            "name": "BAFU Swiss electricity mixes 2018",
+            "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
             "description": "Krebs L., Frischknecht R. (treeze Ltd.): Umweltbilanz Strommixe Schweiz 2018, version 2.01, for the Swiss Federal Office for the Environment (BAFU). The Swiss consumer mix of 2018 at low voltage emits 128 g CO2-eq per kWh including the imports per hour.",
             "url": "https://www.bafu.admin.ch/dam/bafu/de/dokumente/klima/fachinfo-daten/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf.download.pdf/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf"
         },
@@ -6505,13 +6497,13 @@
         },
         {
             "id": 255,
-            "name": "HTW Berlin solar storage climate 2019",
+            "name": "HTW Berlin (Weniger et al.) 2019: Sind Solarstromspeicher Klimaschützer? (212 kg CO₂-eq/kWh)",
             "description": "Weniger J., Orth N., Böhme N., Quaschning V. (HTW Berlin): Sind Solarstromspeicher Klimaschützer? 2019. Uses 212 kg CO2-eq per kWh of battery capacity for the production of a lithium home storage system, the upper end of the literature.",
             "url": "https://solar.htw-berlin.de/wp-content/uploads/WENIGER-2019-Sind-Solarstromspeicher-Klimaschuetzer.pdf"
         },
         {
             "id": 254,
-            "name": "Lithium-ion cell LCA comparison 2025",
+            "name": "Comparative LCA of Li-ion, Na-ion and solid-state cells, J. Industrial Ecology 29 (2025): 58–92 kg CO₂-eq/kWh cell, LFP down to ~37",
             "description": "Comparative life cycle assessment of lithium-ion, sodium-ion, and solid-state battery cells for electric vehicles. Journal of Industrial Ecology 29(1):113-128, 2025. Cradle-to-gate production of lithium-ion cells emits about 58 to 92 kg CO2-eq per kWh of cell capacity, optimised LFP cells about 37 kg; the figure covers the cells only, not the housing, inverter and control of a home storage system.",
             "url": "https://ideas.repec.org/a/bla/inecol/v29y2025i1p113-128.html"
         }
@@ -6583,7 +6575,7 @@
                 "percent",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "30 degree tilt facing north",
             "number": 0.59
         },
@@ -6624,7 +6616,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 141.4
         },
         {
@@ -6833,7 +6825,7 @@
                 "life cycle",
                 "residual mix"
             ],
-            "source": "Swissolar PV fact sheet 2024",
+            "source": "Swissolar: Fiche d'information Photovoltaïque, Feb 2024 (European residual mix)",
             "description": "the European residual mix that Swissolar uses as the replacement mix for the CO2 saving of PV; the European production mix 2022 of treeze is lower, 350 to 440 g per month",
             "number": 523
         },
@@ -6846,7 +6838,7 @@
                 "life cycle",
                 "PV in Switzerland"
             ],
-            "source": "IEA PVPS Task 12 fact sheet 2023",
+            "source": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
             "description": "life cycle emission of one kWh AC from a 3 kWp mono-crystalline pitched roof system in Switzerland with the module technology of 2023; the 2018 figure of KBOB is 46.8, see the use case PV in Switzerland",
             "number": 35.8
         },
@@ -6885,7 +6877,7 @@
                 "gram per kWh",
                 "life cycle"
             ],
-            "source": "BAFU Swiss electricity mixes 2018",
+            "source": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
             "description": "the average Swiss consumption mix of 2018 incl. the imports per hour at low voltage as the BAFU report gives it; the KBOB table rounds it per MJ (CH-Verbrauchermix 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh gives 126)",
             "number": 128
         },
@@ -6976,7 +6968,7 @@
                 "south-west",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "30 degree tilt facing south-west",
             "number": 0.95
         },
@@ -6987,7 +6979,7 @@
                 "PV installation",
                 "year (duration unit)"
             ],
-            "source": "IEA PVPS Task 12 fact sheet 2023",
+            "source": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
             "description": "the reference lifetime of the life cycle assessment",
             "number": 30
         },
@@ -7117,7 +7109,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 79.5
         },
         {
@@ -7127,7 +7119,7 @@
                 "west",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "30 degree tilt facing west",
             "number": 0.82
         },
@@ -7277,7 +7269,7 @@
                 "east-west",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "half east, half west with a flat tilt of 10 to 15 degree, the usual flat roof layout; the orientation of the example installation, the second input of the page",
             "number": 0.85
         },
@@ -7449,7 +7441,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 129.6
         },
         {
@@ -7569,7 +7561,7 @@
                 "life cycle",
                 "production mix"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "description": "the European production mix of 2022 as the alternative replacement mix: the midpoint of the monthly range of about 350 (May) to 440 (September) g CO2-eq per kWh",
             "number": 395
         },
@@ -7598,7 +7590,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 152.8
         },
         {
@@ -7613,7 +7605,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 134.6
         },
         {
@@ -7723,7 +7715,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 69.1
         },
         {
@@ -7747,7 +7739,7 @@
                 "battery production emission",
                 "kg per kWh"
             ],
-            "source": "HTW Berlin solar storage climate 2019",
+            "source": "HTW Berlin (Weniger et al.) 2019: Sind Solarstromspeicher Klimaschützer? (212 kg CO₂-eq/kWh)",
             "description": "the production of a complete lithium home storage system with housing, inverter and control, the upper end of the literature",
             "number": 212
         },
@@ -7770,7 +7762,7 @@
                 "south",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "the best case, the reference of the factor",
             "number": 1
         },
@@ -7792,7 +7784,7 @@
                 "percent",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "flat roof without tilt",
             "number": 0.88
         },
@@ -7888,7 +7880,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 163.7
         },
         {
@@ -7925,7 +7917,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 88.8
         },
         {
@@ -8134,7 +8126,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "description": "monthly mean of the five years 2018 to 2022 at low voltage, table 5.1; the twelve values are the base of the PV-weighted consumption mix",
             "number": 150.8
         },
@@ -8378,7 +8370,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 100
         },
         {
@@ -8411,7 +8403,7 @@
                 "south-east",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "30 degree tilt facing south-east",
             "number": 0.95
         },
@@ -8651,7 +8643,7 @@
                 "percent",
                 "yield factor"
             ],
-            "source": "gruenes.haus tilt and orientation table",
+            "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
             "description": "30 degree tilt facing east",
             "number": 0.82
         },
@@ -8674,7 +8666,7 @@
                 "kilowatthours per kilowatt peak and year",
                 "PV yield"
             ],
-            "source": "IEA PVPS Task 12 fact sheet 2023",
+            "source": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
             "description": "the lifetime average annual yield of the reference system, a pitched roof facing south in Switzerland, including the linear degradation of 0.7 percent per year",
             "number": 976
         },
@@ -8856,7 +8848,7 @@
                 "battery production emission",
                 "kg per kWh"
             ],
-            "source": "Lithium-ion cell LCA comparison 2025",
+            "source": "Comparative LCA of Li-ion, Na-ion and solid-state cells, J. Industrial Ecology 29 (2025): 58–92 kg CO₂-eq/kWh cell, LFP down to ~37",
             "description": "the upper end of the cradle-to-gate production of lithium-ion cells, 58 to 92 kg per kWh of cell capacity; optimised LFP cells about 37 kg",
             "number": 92
         },
@@ -8872,7 +8864,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 146.9
         },
         {
@@ -8911,7 +8903,7 @@
                 "consumption mix",
                 "gram per kWh"
             ],
-            "source": "treeze monthly electricity mixes 2025",
+            "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
             "number": 87.7
         },
         {

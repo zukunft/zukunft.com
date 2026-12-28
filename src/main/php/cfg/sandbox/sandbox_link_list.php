@@ -233,10 +233,35 @@ class sandbox_link_list extends sandbox_list
      */
     protected function add_direct(IdObject|TextIdObject|CombineObject|value_types|component_link|term_view|view_relation $obj_to_add): void
     {
-        if (!$this->is_key_list_dirty()) {
-            $this->key_pos_lst[$obj_to_add->get_key()] = count($this->lst());
-        }
         parent::add_direct($obj_to_add);
+        // the key of the appended entry and not the count, which is lower after an unset left a gap
+        if (!$this->is_key_list_dirty()) {
+            $this->key_pos_lst[$obj_to_add->get_key()] = array_key_last($this->lst());
+        }
+    }
+
+
+    /*
+     * filter
+     */
+
+    /**
+     * drop the links the requesting user may not read, so a list returned by the api never discloses
+     * another user's non-public link (see sandbox::is_readable_by), like sandbox_list_named::filter_readable_by
+     *
+     * @param user|null $usr the user who has requested to read the list
+     * @return sandbox_link_list this list with only the links readable by the given user
+     */
+    function filter_readable_by(?user $usr): sandbox_link_list
+    {
+        $result = array();
+        foreach ($this->lst() as $lnk) {
+            if ($lnk->is_readable_by($usr)) {
+                $result[] = $lnk;
+            }
+        }
+        $this->set_lst($result);
+        return $this;
     }
 
 

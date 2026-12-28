@@ -87,9 +87,6 @@ class verb extends sandbox_named
     const string VIEW_ADD = views::VERB_ADD;
     const string VIEW_EDIT = views::VERB_EDIT;
     const string VIEW_DEL = views::VERB_DEL;
-    const int VIEW_ADD_ID = views::VERB_ADD_ID;
-    const int VIEW_EDIT_ID = views::VERB_EDIT_ID;
-    const int VIEW_DEL_ID = views::VERB_DEL_ID;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::VERB_ADD;
@@ -128,7 +125,7 @@ class verb extends sandbox_named
      */
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
@@ -151,7 +148,7 @@ class verb extends sandbox_named
             }
             if (array_key_exists(url_var::NAME_IN_FORMULA, $url_array)) {
                 if ($url_array[url_var::NAME_IN_FORMULA] != null) {
-                    $this->frm_name = $url_array[url_var::IMPACT];
+                    $this->frm_name = $url_array[url_var::NAME_IN_FORMULA];
                 }
             }
             if (array_key_exists(url_var::IMPACT, $url_array)) {
@@ -325,13 +322,13 @@ class verb extends sandbox_named
      * display the verb with a link to the main page for the verb
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::VERB_ID,
+        int|string $msk_id = views::VERB,
         string $base_url = ''
     ): string
     {

@@ -47,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::SHARED . 'library.php';
@@ -57,6 +58,7 @@ include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
@@ -177,6 +179,11 @@ class horizontal_ui_tests
             if ($filled_obj::class == triple::class) {
                 $refilled_obj->name_given = $filled_obj->name_given;
             }
+            // the reference text of a formula is converted from the expression by the backend and no form transports
+            // it, so it is backfilled like the impact; only a null is filled so the diff still catches a wrong value
+            if ($filled_obj::class == formula::class and $refilled_obj->ref_text === null) {
+                $refilled_obj->ref_text = $filled_obj->ref_text;
+            }
             // TODO Prio 1 remove exception
             if ($filled_obj::class == component::class and $refilled_obj::class == component::class) {
                 $refilled_obj->ui_msg_code_id = $filled_obj->ui_msg_code_id;
@@ -191,10 +198,13 @@ class horizontal_ui_tests
                 $refilled_obj->last_login = $filled_obj->last_login;
                 $refilled_obj->last_logoff = $filled_obj->last_logoff;
                 $refilled_obj->right_level = $filled_obj->right_level;
-                // the type and the status are set by the verification and admin processes, not by
+                // the profile, the type and the status are set by the verification and admin processes, not by
                 // a form, and api_mapper keeps a missing field null instead of fabricating the
                 // default (see docs/llm/constants.md), so the refilled user cannot know them;
                 // only a null is filled so the diff still catches a wrongly mapped real value
+                if ($refilled_obj->profile_id === null) {
+                    $refilled_obj->profile_id = $filled_obj->profile_id;
+                }
                 if ($refilled_obj->type_id === null) {
                     $refilled_obj->type_id = $filled_obj->type_id;
                 }

@@ -236,6 +236,74 @@ enum messages: string
     case RESERVED_NAME = 'reserved_name';
     case NOT_SIMILAR = 'not_similar';
     case RELOAD = 'reload';
+    // the tooltip of the refresh icon of a wikipedia reference and the problems of that refresh
+    case WIKIPEDIA_REFRESH = 'wikipedia_refresh';
+    case WIKIPEDIA_REF_MISSING = 'wikipedia_ref_missing';
+    case WIKIPEDIA_READ_FAILED = 'wikipedia_read_failed';
+    // a request to an external server e.g. wikipedia or wikidata without any answer, e.g. because the
+    // pod has no internet connection or no dns server, instead of the read failed message of the page
+    case CONNECTION_MISSING = 'connection_missing';
+    case WIKIPEDIA_NO_DESCRIPTION = 'wikipedia_no_description';
+    case WIKIPEDIA_NO_WIKIDATA = 'wikipedia_no_wikidata';
+    // the info that a refresh has found nothing to update, with and without the time of the wikipedia page
+    case WIKIPEDIA_IN_LINE = 'wikipedia_in_line';
+    case WIKIPEDIA_IN_LINE_NO_TIME = 'wikipedia_in_line_no_time';
+    // the tooltip of the refresh icon of a wikidata reference, the problems of the import preview and its parts
+    case WIKIDATA_REFRESH = 'wikidata_refresh';
+    case WIKIDATA_REF_MISSING = 'wikidata_ref_missing';
+    case WIKIDATA_READ_FAILED = 'wikidata_read_failed';
+    case WIKIDATA_PROPERTY_UNKNOWN = 'wikidata_property_unknown';
+    case WIKIDATA_IN_LINE = 'wikidata_in_line';
+    case WIKIDATA_IMPORTED = 'wikidata_imported';
+    case WIKIDATA_NAME_USED = 'wikidata_name_used';
+    case WIKIDATA_ID_FIELD = 'wikidata_id_field';
+    // the suggestions of the add word button of a search (see ref_link_wikipedia::suggest_from_url)
+    case CONCEPTNET_READ_FAILED = 'conceptnet_read_failed';
+    case SUGGEST_WIKIPEDIA_MISSING = 'suggest_wikipedia_missing';
+    case SUGGEST_PARENTS_MISSING = 'suggest_parents_missing';
+    // the steps of the suggestions that the add view shows to the user
+    case SUGGEST_READ_WIKIPEDIA = 'suggest_read_wikipedia';
+    case SUGGEST_READ_CONCEPTNET = 'suggest_read_conceptnet';
+    case SUGGEST_READ_WIKIDATA = 'suggest_read_wikidata';
+    case SUGGEST_FOUND_DESCRIPTION = 'suggest_found_description';
+    case SUGGEST_FOUND_WIKIDATA = 'suggest_found_wikidata';
+    case SUGGEST_FOUND_PARENTS = 'suggest_found_parents';
+    case SUGGEST_NO_PARENTS = 'suggest_no_parents';
+    case SUGGEST_NO_ANSWER = 'suggest_no_answer';
+    case IMPORT_PREVIEW_WORDS_NEW = 'import_preview_words_new';
+    case IMPORT_PREVIEW_TRIPLES_NEW = 'import_preview_triples_new';
+    case IMPORT_PREVIEW_VALUES_NEW = 'import_preview_values_new';
+    case IMPORT_PREVIEW_VALUES_SAME = 'import_preview_values_same';
+    case IMPORT_PREVIEW_VALUES_CONFLICT = 'import_preview_values_conflict';
+    case IMPORT_PREVIEW_AS_USER_VALUE = 'import_preview_as_user_value';
+    case IMPORT_PREVIEW_WITH_WORD = 'import_preview_with_word';
+    case IMPORT_PREVIEW_PROBLEMS = 'import_preview_problems';
+    case IMPORT_PREVIEW_CONFIRM = 'import_preview_confirm';
+    case IMPORT_PREVIEW_CHANGED = 'import_preview_changed';
+    case IMPORT_PREVIEW_SHOW = 'import_preview_show';
+    // the upload of the import view (import::put_upload) and the export of a phrase selection (export::file_text)
+    case IMPORT_UPLOAD_NOT_PERMITTED = 'import_upload_not_permitted';
+    case IMPORT_UPLOAD_MISSING = 'import_upload_missing';
+    case IMPORT_UPLOAD_NO_JSON = 'import_upload_no_json';
+    case IMPORT_UPLOAD_EMPTY = 'import_upload_empty';
+    case IMPORT_UPLOAD_TOO_BIG = 'import_upload_too_big';
+    case IMPORT_UPLOAD_DONE = 'import_upload_done';
+    // the json of api/json PUT is read only up to the import limit (import::body_refused)
+    case IMPORT_BODY_TOO_BIG = 'The json to import is bigger than the import limit of '
+        . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END
+        . ' MB, so nothing has been imported; please split the file into smaller parts.';
+    // a key used twice in one object of an import json (import_file::has_unique_keys)
+    case IMPORT_JSON_KEY_DOUBLE = 'import_json_key_double';
+    case EXPORT_PHRASE_MISSING = 'export_phrase_missing';
+    case EXPORT_FORMAT_UNKNOWN = 'export_format_unknown';
+    case EXPORT_FORMULA_MISSING = 'export_formula_missing';
+    case EXPORT_FORMULA_NAME_MISSING = 'export_formula_name_missing';
+    // the reference rows that the confirm of a phrase change writes too (see url_var::REF_ROW)
+    case INFO_CONFIRM_REFS = 'info_confirm_refs';
+    case REF_ROW_OF_OTHER_PHRASE = 'ref_row_of_other_phrase';
+    case REF_ROW_TYPE_USED = 'ref_row_type_used';
+    // the triple rows that the confirm of a new word adds too (see url_var::TRIPLE_ROW)
+    case INFO_CONFIRM_TRIPLES = 'info_confirm_triples';
     case OF_DEFAULT = 'of_default';
     case FAILED = 'failed';
     case READ = 'read';
@@ -246,15 +314,15 @@ enum messages: string
     case AND_MORE = '... more';
     // the entries of the edit menu of the navbar that select the column tiers of a table to show
     // and whether each number is shown with its variance
-    case TABLE_COLUMNS_MAYOR = 'table_columns_mayor';
+    case TABLE_COLUMNS_MAJOR = 'table_columns_major';
     case TABLE_COLUMNS_MAIN = 'table_columns_main';
     case TABLE_COLUMNS_MINOR = 'table_columns_minor';
     case TABLE_COLUMNS_ALL = 'table_columns_all';
     // added to the entry above for the same columns with the variance of each number
     case TABLE_COLUMNS_WITH_VARIANCE = 'table_columns_with_variance';
     // the tooltips of the column tier entries, each without and with the variance
-    case TABLE_COLUMNS_MAYOR_TIP = 'table_columns_mayor_tip';
-    case TABLE_COLUMNS_MAYOR_VARIANCE_TIP = 'table_columns_mayor_variance_tip';
+    case TABLE_COLUMNS_MAJOR_TIP = 'table_columns_major_tip';
+    case TABLE_COLUMNS_MAJOR_VARIANCE_TIP = 'table_columns_major_variance_tip';
     case TABLE_COLUMNS_MAIN_TIP = 'table_columns_main_tip';
     case TABLE_COLUMNS_MAIN_VARIANCE_TIP = 'table_columns_main_variance_tip';
     case TABLE_COLUMNS_MINOR_TIP = 'table_columns_minor_tip';
@@ -266,6 +334,14 @@ enum messages: string
     // the sub headers of the edit menu and the entries that select the form of the table (table_forms)
     case TABLE_MENU_COLUMNS = 'table_menu_columns';
     case TABLE_MENU_AS = 'table_menu_as';
+    case TABLE_MENU_DESIGN = 'table_menu_design';
+    case TABLE_UNMATCHED_SHOW = 'table_unmatched_show';
+    case TABLE_UNMATCHED_HIDE = 'table_unmatched_hide';
+    case TABLE_DESIGN_PLAIN = 'table_design_plain';
+    case TABLE_DESIGN_BORDERED = 'table_design_bordered';
+    case TABLE_DESIGN_UNKNOWN = 'table_design_unknown';
+    case TABLE_EXPORT_CSV = 'table_export_csv';
+    case TABLE_CSV_EMPTY = 'table_csv_empty';
     case TABLE_AS_TABLE = 'table_as_table';
     case TABLE_AS_CHART = 'table_as_chart';
     case TABLE_AS_TABLE_CHART = 'table_as_table_chart';
@@ -481,12 +557,31 @@ enum messages: string
         . self::VAR_START . self::VAR_SANDBOX_NAME . self::VAR_END
         . '"';
 
-    case INTERNAL = 'an internal system error has occurred that you can track with this link: '
+    // the var is the text of the error without the sys_log id (log_msg)
+    case INTERNAL = 'an internal system error has occurred and the admin has been informed: '
         . self::VAR_START . self::VAR_LOG_LINK . self::VAR_END;
-    case INTERNAL_WARNING = 'a system warning has been logged that you can track with this link: '
+    // like INTERNAL without a link, because the var is what log_msg returns for a warning, which is empty (log_warning_msg)
+    case INTERNAL_WARNING = 'a system warning has occurred and the admin has been informed: '
         . self::VAR_START . self::VAR_LOG_LINK . self::VAR_END;
+    // the line below a critical error that the log writer shows (log_msg)
+    case INTERNAL_ADMIN_INFORMED = 'internal_admin_informed';
     case BACKEND_OLDER_THAN_DB = 'The zukunft.com backend is older than the database used. '
         . 'This may cause damage on the database. Please upgrade the backend program.';
+    // an empty database in the prod or test environment is set up only if the .env allows it (db_check::setup_allowed)
+    case DB_SETUP_OFF = 'The zukunft.com database is empty, but the setup of the database is switched off. '
+        . 'Please check the database connection or set DB_SETUP=true in the .env file to create the database.';
+    // the setup switches the flag off again, so that it allows one setup only (db_check::switch_setup_off)
+    case DB_SETUP_NOT_SWITCHED_OFF = 'The zukunft.com database has been set up, but DB_SETUP could not be switched off '
+        . 'in the .env file. Please set DB_SETUP=false by hand, so that an empty database is not set up again.';
+    // a reset deletes all data, so it needs dev in the .env and in the database (db_check::reset_allowed)
+    case DB_RESET_REFUSED = 'The reset of the zukunft.com database has been refused, because it deletes all data. '
+        . 'It is only possible if the environment is dev in the .env file and in the config table of the database.';
+    // the setup drops all tables, so it never runs on a database that has a config table or, outside dev, any table
+    // (sql_db::setup_db)
+    case DB_SETUP_REFUSED = 'The setup of the zukunft.com database has been refused, because the database is not empty. '
+        . 'Please reset the database by hand if it should really be created again.';
+    // only one process sets up the database, e.g. the install and not a page call during the install (sql_db::setup_lock)
+    case DB_SETUP_RUNNING = 'The zukunft.com database is just being set up. Please try again in some minutes.';
 
     case LOAD_FORMULA_ID = 'unexpected formula id '
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
@@ -521,6 +616,10 @@ enum messages: string
         . self::VAR_START . self::VAR_CLASS_NAME . self::VAR_END
         . ' cannot be added without a from and a to phrase';
     case PHRASE_NAME_NOT_FOUND = 'no word or triple found with the name "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '"';
+    // e.g. a pinned view of config.yaml whose view the pod does not have, so its static page is not written
+    case VIEW_NAME_NOT_FOUND = 'no view found with the name "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '"';
     case TYPE_CHANGE_NOT_ALLOWED = 'changing the type of the '
@@ -800,6 +899,12 @@ enum messages: string
         . ' differs from the result '
         . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END
         . ' calculated with the values of this page, which is shown instead';
+    // a measured value and its formula result of the same phrases, e.g. a GDP and the sum of its expenditure parts
+    case RESULT_DIFFERS_FROM_VALUE = 'result_differs_from_value';
+    // the recalculation of a stored result by a value update job (result::update)
+    case RESULT_RECALC_NOT_ONE_NUMBER = 'result_recalc_not_one_number';
+    // results of a value update job that use each other e.g. by a loop of the "is follower of" chain
+    case RESULT_CHAIN_CYCLE = 'result_chain_cycle';
     case XBRL_FACT_VALUE_CONFLICT = 'the XBRL fact "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" for the context "'
@@ -812,6 +917,16 @@ enum messages: string
     case FILE_WRITE_FAILED = 'could not write the file "'
         . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
         . '"';
+    // e.g. the template index.html of the static start pages, without which no start page is written
+    case FILE_READ_FAILED = 'could not read the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
+    // e.g. the outdated short url page of a pinned view that has no target any more
+    case FILE_REMOVE_FAILED = 'could not remove the file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '"';
+    // e.g. a config that could not be loaded, so the static start pages are not replaced by pages without pinned views
+    case PINNED_VIEWS_NOT_FOUND = 'no pinned views found in the configuration of the pod below "system view startup"';
     case FORMULA_ID_MISSING = 'formula id is missing in the import message '
         . self::VAR_START . self::VAR_JSON_TEXT . self::VAR_END;
     case FORMULA_JSON_MISSING = 'formula JSON is missing in the import message '
@@ -856,6 +971,13 @@ enum messages: string
         . '" of formula "'
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
         . '" is missing';
+    case EXPRESSION_REF_TEXT_DIFFERS = 'the stored reference text "'
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . '" of formula "'
+        . self::VAR_START . self::VAR_FORMULA_NAME . self::VAR_END
+        . '" does not match its expression "'
+        . self::VAR_START . self::VAR_FORMULA . self::VAR_END
+        . '", so the formula should be saved again';
     case EXPRESSION_REF_IS_NULL = 'the database format of the formula expression of "'
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
         . '" is null';
@@ -966,6 +1088,125 @@ enum messages: string
         . '" is not imported, because the name of its wikidata criterion "'
         . self::VAR_START . self::VAR_ID . self::VAR_END
         . '" cannot be read';
+    // a wikidata claim that is not imported, named by its entity, its property, its claim id and its number
+    case WIKIDATA_NO_VALUE = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '" of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" is not imported, because wikidata names no number for it e.g. because the value is unknown';
+    case WIKIDATA_DEPRECATED = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because wikidata marks it as deprecated';
+    case WIKIDATA_QUALIFIER_UNKNOWN = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because its qualifier "'
+        . self::VAR_START . self::VAR_FIELD_NAME . self::VAR_END
+        . '" may change what the number means';
+    case WIKIDATA_TIME_TWICE = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because it has more than one point in time';
+    case WIKIDATA_TIME_UNKNOWN = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because its point in time "'
+        . self::VAR_START . self::VAR_TIME . self::VAR_END
+        . '" cannot be read';
+    case WIKIDATA_TIME_PRECISION = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because its point in time "'
+        . self::VAR_START . self::VAR_TIME . self::VAR_END
+        . '" is less precise than a year';
+    case WIKIDATA_SAME_WORDS = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because another value has the same words "'
+        . self::VAR_START . self::VAR_NAME_LIST . self::VAR_END
+        . '", so the import cannot know which number is meant';
+    case WIKIDATA_ID_TWICE = 'the values of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" with the wikidata id "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '" are not imported, because the id is the reference of more than one phrase "'
+        . self::VAR_START . self::VAR_NAME_LIST . self::VAR_END
+        . '"; please keep the wikidata reference only at one of them';
+    // the price of a currency in another currency is a value of the listed currency pair e.g. "EUR per USD"
+    case WIKIDATA_CURRENCY_PAIR_MISSING = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because no currency pair of it and the currency "'
+        . self::VAR_START . self::VAR_NAME_TO . self::VAR_END
+        . '" is listed, so the import cannot know which currency is the base; please ask the admin to add the pair';
+    case WIKIDATA_CURRENCY_PRICE_ZERO = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is not imported, because a price of zero has no inverse for the listed reverse currency pair "'
+        . self::VAR_START . self::VAR_TRIPLE_NAME . self::VAR_END
+        . '"';
+    case WIKIDATA_CURRENCY_PAIR_INVERTED = 'the "'
+        . self::VAR_START . self::VAR_PHRASE_NAME . self::VAR_END
+        . '" value '
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . ' of "'
+        . self::VAR_START . self::VAR_NAME . self::VAR_END
+        . '" (wikidata claim "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '") is imported as its inverse '
+        . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END
+        . ' of the currency pair "'
+        . self::VAR_START . self::VAR_TRIPLE_NAME . self::VAR_END
+        . '", because only this reverse pair is listed; the inverse is rounded to the digits of wikidata';
+    // only an offline test reads the wikidata answers from a folder, so a missing file is a missing test resource
+    case WIKIDATA_FIXTURE_MISSING = 'the wikidata answer of "'
+        . self::VAR_START . self::VAR_ID . self::VAR_END
+        . '" is not read, because the test file "'
+        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
+        . '" is missing; please add it to the test resources';
     case CONFIG_PART = 'configuration part '
         . self::VAR_START . self::VAR_PART . self::VAR_END
         . ' cannot yet be selected';
@@ -1142,6 +1383,8 @@ enum messages: string
     case PASSWORD_WRONG_TITLE = 'Request to reset the password';
     case SIGN_UP = 'Sign Up';
     case LOGIN_FAILED = 'Login failed';
+    // shown at each failed login, so that it does not reveal which users of 0.0.2 exist
+    case LOGIN_FAILED_UPGRADE_HINT = 'login_failed_upgrade_hint';
     case USERNAME_MISSING = 'username missing for '
         . self::VAR_START . self::VAR_NAME . self::VAR_END;
     case USERNAME_TOO_LONG = 'username must not exceed '
@@ -1169,11 +1412,21 @@ enum messages: string
         . '" stays empty, because its phrases select the different numbers "'
         . self::VAR_START . self::VAR_VALUE_LIST . self::VAR_END
         . '" equally; add the phrase that selects one of them to the calculator triples of the cell';
+    // a saved instance without stored results gets the results of the first instance (ui_list::add_instance_results)
+    case CALCULATOR_INSTANCE_RESULTS_MISSING = 'the results "'
+        . self::VAR_START . self::VAR_NAME_LIST . self::VAR_END
+        . '" of an instance without stored results are not shown, because the page cannot calculate them from its numbers';
     case CHART_TYPE_UNKNOWN = 'the chart type "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" has no code id of a known chart type, so the chart is not shown';
     case TABLE_COLUMNS_NOT_IMPLEMENTED = 'the table with related columns is not yet implemented for '
         . self::VAR_START . self::VAR_CLASS_NAME . self::VAR_END;
+    // the query of a list load has no order, so a list that fills the row limit misses a random part
+    case LIST_ROW_LIMIT_REACHED = 'the list of '
+        . self::VAR_START . self::VAR_CLASS_NAME . self::VAR_END
+        . ' has reached the row limit of '
+        . self::VAR_START . self::VAR_COUNTER . self::VAR_END
+        . ' rows, so some may be missing';
     case SORT_CONDITION_UNKNOWN = 'the sort condition "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" has no code id of a known condition, so the default order is not used';
@@ -1402,6 +1655,12 @@ enum messages: string
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
         . ' with the expression '
         . self::VAR_START . self::VAR_EXPRESSION . self::VAR_END;
+    case FORMULA_FUNCTION_MISSING = 'formula_function_missing';
+    case FORMULA_DIVISION_BY_ZERO = 'formula_division_by_zero';
+    case FORMULA_FUNCTION_NO_NUMBER = 'formula_function_no_number';
+    case FORMULA_NO_NUMBER = 'formula_no_number';
+    case FORMULA_LIST_ARGUMENT = 'formula_list_argument';
+    case FORMULA_LIST_TOO_LONG = 'formula_list_too_long';
     case FORMULA_WORD_RENAME_FAILED = 'formula "'
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
         . '" cannot be renamed to '
@@ -1862,20 +2121,682 @@ enum messages: string
     case QUALITY_MARK_ASSUMED = 'quality_mark_assumed';
     case QUALITY_MARK_NO_SOURCE = 'quality_mark_no_source';
     case QUALITY_MARK_PEER_REVIEWED = 'quality_mark_peer_reviewed';
+    // the tooltip of the note of a converted number without a description (sandbox_value::note_mark)
+    case QUALITY_MARK_CONVERTED = 'quality_mark_converted';
+    // the last line of the tooltip of a result, because the link leads to the page of the result
+    case RESULT_TOOLTIP_DETAILS = 'result_tooltip_details';
+    // the tooltip of the grey "!" behind a result whose input has been deleted (result::outdated_mark)
+    case RESULT_OUTDATED = 'result_outdated';
     // the tag behind the label of an assumption field: a number with a source or an estimate
     case FIELD_TAG_MEASURED = 'field_tag_measured';
     case FIELD_TAG_ASSUMED = 'field_tag_assumed';
+    // the texts of the calculator editor script, which gets all messages with the prefix calc_editor_
+    // (see system_page::calculator_editor_texts); the toolbar e.g. "Calculator editor for example PV installation"
+    case CALC_EDITOR_FOR = 'calc_editor_for';
+    case CALC_EDITOR_PHRASE_PLACEHOLDER = 'calc_editor_phrase_placeholder';
+    case CALC_EDITOR_LOAD = 'calc_editor_load';
+    case CALC_EDITOR_LOADING = 'calc_editor_loading';
+    case CALC_EDITOR_NO_CHANGES = 'calc_editor_no_changes';
+    case CALC_EDITOR_CHANGE = 'calc_editor_change';
+    case CALC_EDITOR_CHANGES = 'calc_editor_changes';
+    case CALC_EDITOR_WARNING = 'calc_editor_warning';
+    case CALC_EDITOR_WARNINGS = 'calc_editor_warnings';
+    case CALC_EDITOR_UNDO = 'calc_editor_undo';
+    case CALC_EDITOR_UNDO_TIP = 'calc_editor_undo_tip';
+    case CALC_EDITOR_REDO = 'calc_editor_redo';
+    case CALC_EDITOR_REDO_TIP = 'calc_editor_redo_tip';
+    case CALC_EDITOR_DISCARD_CHANGES = 'calc_editor_discard_changes';
+    case CALC_EDITOR_DISCARD_TIP = 'calc_editor_discard_tip';
+    case CALC_EDITOR_VIEW_PAGE = 'calc_editor_view_page';
+    // the button that saves the loaded phraseData answer of the page phrase as a json file on the device
+    case CALC_EDITOR_EXPORT = 'calc_editor_export';
+    case CALC_EDITOR_EXPORT_TIP = 'calc_editor_export_tip';
+    case CALC_EDITOR_EXPORTED = 'calc_editor_exported';
+    // the button that imports a json file into the pod and loads its page phrase into the editor
+    case CALC_EDITOR_IMPORT = 'calc_editor_import';
+    case CALC_EDITOR_IMPORT_TIP = 'calc_editor_import_tip';
+    case CALC_EDITOR_IMPORT_BLOCKED = 'calc_editor_import_blocked';
+    case CALC_EDITOR_IMPORTING = 'calc_editor_importing';
+    case CALC_EDITOR_IMPORTED = 'calc_editor_imported';
+    case CALC_EDITOR_IMPORT_FAILED = 'calc_editor_import_failed';
+    case CALC_EDITOR_IMPORT_NO_JSON = 'calc_editor_import_no_json';
+    // the problems of a file that the editor does not send, because its names are wrong in any import (docs/json_structure.md)
+    case CALC_EDITOR_IMPORT_INVALID = 'calc_editor_import_invalid';
+    case CALC_EDITOR_IMPORT_WORD_TRIPLE = 'calc_editor_import_word_triple';
+    // the link next to the import button to the format of the file
+    case CALC_EDITOR_IMPORT_DOCS = 'calc_editor_import_docs';
+    case CALC_EDITOR_IMPORT_DOCS_TIP = 'calc_editor_import_docs_tip';
+    case CALC_EDITOR_SAVING = 'calc_editor_saving';
+    case CALC_EDITOR_SAVE_TIP = 'calc_editor_save_tip';
+    case CALC_EDITOR_CHIP_DATABASE = 'calc_editor_chip_database';
+    // the three columns of the calculator editor and the tabs of the preview column
+    case CALC_EDITOR_PAGE_STRUCTURE = 'calc_editor_page_structure';
+    case CALC_EDITOR_ITEM_COUNT = 'calc_editor_item_count';
+    case CALC_EDITOR_SETTINGS = 'calc_editor_settings';
+    case CALC_EDITOR_TAB_PAGE = 'calc_editor_tab_page';
+    case CALC_EDITOR_TAB_TEXTS = 'calc_editor_tab_texts';
+    case CALC_EDITOR_TAB_CHANGES = 'calc_editor_tab_changes';
+    // the json tab of the calculator editor and its copy
+    case CALC_EDITOR_TAB_JSON = 'calc_editor_tab_json';
+    case CALC_EDITOR_JSON_NOTE = 'calc_editor_json_note';
+    case CALC_EDITOR_COPY = 'calc_editor_copy';
+    case CALC_EDITOR_COPIED = 'calc_editor_copied';
+    case CALC_EDITOR_COPY_MANUAL = 'calc_editor_copy_manual';
+    // the PDF tab of the calculator editor, which the pod creates from the data of the editor
+    case CALC_EDITOR_TAB_PDF = 'calc_editor_tab_pdf';
+    case CALC_EDITOR_PDF_NOTE = 'calc_editor_pdf_note';
+    case CALC_EDITOR_PDF_CREATE = 'calc_editor_pdf_create';
+    case CALC_EDITOR_PDF_OFFLINE = 'calc_editor_pdf_offline';
+    case CALC_EDITOR_PDF_CREATING = 'calc_editor_pdf_creating';
+    case CALC_EDITOR_PDF_CREATED = 'calc_editor_pdf_created';
+    case CALC_EDITOR_PDF_FAILED = 'calc_editor_pdf_failed';
+    // the lists of a calculator page, the kinds of their items and the links to add an item
+    case CALC_EDITOR_LIST_COLUMNS = 'calc_editor_list_columns';
+    case CALC_EDITOR_LIST_ROWGROUPS = 'calc_editor_list_rowgroups';
+    case CALC_EDITOR_LIST_DETAILS = 'calc_editor_list_details';
+    case CALC_EDITOR_LIST_ARGUMENTS = 'calc_editor_list_arguments';
+    case CALC_EDITOR_LIST_VERDICT = 'calc_editor_list_verdict';
+    case CALC_EDITOR_LIST_SENSITIVITY = 'calc_editor_list_sensitivity';
+    case CALC_EDITOR_LIST_PRESETS = 'calc_editor_list_presets';
+    case CALC_EDITOR_LIST_NOTES = 'calc_editor_list_notes';
+    case CALC_EDITOR_KIND_PAGE = 'calc_editor_kind_page';
+    case CALC_EDITOR_KIND_INPUT = 'calc_editor_kind_input';
+    case CALC_EDITOR_KIND_ASSUMPTION = 'calc_editor_kind_assumption';
+    case CALC_EDITOR_KIND_COLUMN = 'calc_editor_kind_column';
+    case CALC_EDITOR_KIND_ROWGROUP = 'calc_editor_kind_rowgroup';
+    case CALC_EDITOR_KIND_ROW = 'calc_editor_kind_row';
+    case CALC_EDITOR_KIND_FILTER = 'calc_editor_kind_filter';
+    case CALC_EDITOR_KIND_DETAIL = 'calc_editor_kind_detail';
+    case CALC_EDITOR_KIND_DCOL = 'calc_editor_kind_dcol';
+    case CALC_EDITOR_KIND_DEXTRA = 'calc_editor_kind_dextra';
+    case CALC_EDITOR_KIND_DFILTER = 'calc_editor_kind_dfilter';
+    case CALC_EDITOR_KIND_SUB = 'calc_editor_kind_sub';
+    case CALC_EDITOR_KIND_ARGUMENT = 'calc_editor_kind_argument';
+    case CALC_EDITOR_KIND_VERDICT = 'calc_editor_kind_verdict';
+    case CALC_EDITOR_KIND_SAXIS = 'calc_editor_kind_saxis';
+    case CALC_EDITOR_KIND_SLEVEL = 'calc_editor_kind_slevel';
+    case CALC_EDITOR_KIND_PRESET = 'calc_editor_kind_preset';
+    case CALC_EDITOR_KIND_NOTE = 'calc_editor_kind_note';
+    case CALC_EDITOR_ADD_INPUT = 'calc_editor_add_input';
+    case CALC_EDITOR_ADD_ASSUMPTION = 'calc_editor_add_assumption';
+    case CALC_EDITOR_ADD_COLUMN = 'calc_editor_add_column';
+    case CALC_EDITOR_ADD_ROWGROUP = 'calc_editor_add_rowgroup';
+    case CALC_EDITOR_ADD_ROW = 'calc_editor_add_row';
+    case CALC_EDITOR_ADD_FILTER = 'calc_editor_add_filter';
+    case CALC_EDITOR_ADD_DETAIL = 'calc_editor_add_detail';
+    case CALC_EDITOR_ADD_DCOL = 'calc_editor_add_dcol';
+    case CALC_EDITOR_ADD_DEXTRA = 'calc_editor_add_dextra';
+    case CALC_EDITOR_ADD_ARGUMENT = 'calc_editor_add_argument';
+    // the fields of a pro or contra argument: the claim triple from the reason to the claim argued about
+    case CALC_EDITOR_ARGUMENT_REASON = 'calc_editor_argument_reason';
+    case CALC_EDITOR_ARGUMENT_SIDE = 'calc_editor_argument_side';
+    case CALC_EDITOR_ARGUMENT_PRO = 'calc_editor_argument_pro';
+    case CALC_EDITOR_ARGUMENT_CONTRA = 'calc_editor_argument_contra';
+    case CALC_EDITOR_ARGUMENT_TARGET = 'calc_editor_argument_target';
+    case CALC_EDITOR_ARGUMENT_TEXT = 'calc_editor_argument_text';
+    case CALC_EDITOR_ARGUMENT_TEXT_NOTE = 'calc_editor_argument_text_note';
+    // the states of the verdict and the texts of the verdict box below them
+    case CALC_EDITOR_ADD_VERDICT = 'calc_editor_add_verdict';
+    case CALC_EDITOR_VERDICT_BOX = 'calc_editor_verdict_box';
+    case CALC_EDITOR_VERDICT_BOX_NOTE = 'calc_editor_verdict_box_note';
+    case CALC_EDITOR_VERDICT_SCALE = 'calc_editor_verdict_scale';
+    case CALC_EDITOR_VERDICT_SCALE_NOTE = 'calc_editor_verdict_scale_note';
+    case CALC_EDITOR_VERDICT_NOTE = 'calc_editor_verdict_note';
+    case CALC_EDITOR_VERDICT_RESULT = 'calc_editor_verdict_result';
+    case CALC_EDITOR_VERDICT_RESULT_NOTE = 'calc_editor_verdict_result_note';
+    case CALC_EDITOR_VERDICT_THRESHOLD = 'calc_editor_verdict_threshold';
+    case CALC_EDITOR_VERDICT_THRESHOLD_NOTE = 'calc_editor_verdict_threshold_note';
+    case CALC_EDITOR_VERDICT_SCALE_MIN = 'calc_editor_verdict_scale_min';
+    case CALC_EDITOR_VERDICT_SCALE_MAX = 'calc_editor_verdict_scale_max';
+    case CALC_EDITOR_VERDICT_SCALE_LIMIT_NOTE = 'calc_editor_verdict_scale_limit_note';
+    // the axes, their values and the cells of the sensitivity table
+    case CALC_EDITOR_ADD_SAXIS = 'calc_editor_add_saxis';
+    case CALC_EDITOR_ADD_SLEVEL = 'calc_editor_add_slevel';
+    case CALC_EDITOR_SENSITIVITY_BOX = 'calc_editor_sensitivity_box';
+    case CALC_EDITOR_SENSITIVITY_BOX_NOTE = 'calc_editor_sensitivity_box_note';
+    case CALC_EDITOR_SENSITIVITY_HINT = 'calc_editor_sensitivity_hint';
+    case CALC_EDITOR_SENSITIVITY_CELL_MAIN = 'calc_editor_sensitivity_cell_main';
+    case CALC_EDITOR_SENSITIVITY_CELL_MAIN_NOTE = 'calc_editor_sensitivity_cell_main_note';
+    case CALC_EDITOR_SENSITIVITY_CELL_CHANGE = 'calc_editor_sensitivity_cell_change';
+    case CALC_EDITOR_SENSITIVITY_CELL_CHANGE_NOTE = 'calc_editor_sensitivity_cell_change_note';
+    case CALC_EDITOR_SENSITIVITY_NUMBER = 'calc_editor_sensitivity_number';
+    case CALC_EDITOR_SENSITIVITY_NUMBER_NOTE = 'calc_editor_sensitivity_number_note';
+    // the buttons that set several inputs at once and the numbers that each of them sets
+    case CALC_EDITOR_ADD_PRESET = 'calc_editor_add_preset';
+    case CALC_EDITOR_PRESET_VALUES = 'calc_editor_preset_values';
+    case CALC_EDITOR_PRESET_VALUES_NOTE = 'calc_editor_preset_values_note';
+    case CALC_EDITOR_ADD_NOTE = 'calc_editor_add_note';
+    case CALC_EDITOR_NOTE_TEXT = 'calc_editor_note_text';
+    case CALC_EDITOR_NOTE_TEXT_NOTE = 'calc_editor_note_text_note';
+    case CALC_EDITOR_LIST_SOURCES = 'calc_editor_list_sources';
+    case CALC_EDITOR_KIND_SOURCE = 'calc_editor_kind_source';
+    case CALC_EDITOR_SOURCE_NAME = 'calc_editor_source_name';
+    case CALC_EDITOR_SOURCE_NAME_NOTE = 'calc_editor_source_name_note';
+    case CALC_EDITOR_SOURCE_DESCRIPTION = 'calc_editor_source_description';
+    case CALC_EDITOR_SOURCE_DESCRIPTION_NOTE = 'calc_editor_source_description_note';
+    case CALC_EDITOR_SOURCE_URL = 'calc_editor_source_url';
+    case CALC_EDITOR_SOURCE_DOI = 'calc_editor_source_doi';
+    // where the shown label, hint or highlight of an item comes from e.g. "Empty: shows the phrase name."
+    case CALC_EDITOR_FROM_ITEM = 'calc_editor_from_item';
+    case CALC_EDITOR_FROM_NOTHING = 'calc_editor_from_nothing';
+    case CALC_EDITOR_FROM_PHRASE_NAME = 'calc_editor_from_phrase_name';
+    case CALC_EDITOR_FROM_PHRASE_LABEL = 'calc_editor_from_phrase_label';
+    case CALC_EDITOR_FROM_OTHER_LABEL = 'calc_editor_from_other_label';
+    case CALC_EDITOR_FROM_OTHER_NAME = 'calc_editor_from_other_name';
+    case CALC_EDITOR_FROM_PHRASE_HINT = 'calc_editor_from_phrase_hint';
+    case CALC_EDITOR_FROM_PHRASE = 'calc_editor_from_phrase';
+    case CALC_EDITOR_FROM_FILTER_PHRASE = 'calc_editor_from_filter_phrase';
+    case CALC_EDITOR_NO_PHRASE_YET = 'calc_editor_no_phrase_yet';
+    // the warnings of the changes before a save
+    case CALC_EDITOR_WARN_TRIPLE_TWICE = 'calc_editor_warn_triple_twice';
+    case CALC_EDITOR_WARN_NAME_TWICE = 'calc_editor_warn_name_twice';
+    case CALC_EDITOR_WARN_NO_PHRASE = 'calc_editor_warn_no_phrase';
+    // the page structure
+    case CALC_EDITOR_KEY_ROW_TIP = 'calc_editor_key_row_tip';
+    case CALC_EDITOR_CHIP_KEY = 'calc_editor_chip_key';
+    case CALC_EDITOR_CHIP_SIMPLE = 'calc_editor_chip_simple';
+    case CALC_EDITOR_SIGN_TIP = 'calc_editor_sign_tip';
+    case CALC_EDITOR_CHIP_SELECT = 'calc_editor_chip_select';
+    case CALC_EDITOR_PHRASE_SELECTOR = 'calc_editor_phrase_selector';
+    case CALC_EDITOR_CHIP_NEW = 'calc_editor_chip_new';
+    case CALC_EDITOR_CHIP_NO_PHRASE = 'calc_editor_chip_no_phrase';
+    case CALC_EDITOR_CHIP_CHANGED = 'calc_editor_chip_changed';
+    case CALC_EDITOR_CHIP_SHARED = 'calc_editor_chip_shared';
+    case CALC_EDITOR_MOVE_UP = 'calc_editor_move_up';
+    case CALC_EDITOR_MOVE_DOWN = 'calc_editor_move_down';
+    case CALC_EDITOR_REMOVE = 'calc_editor_remove';
+    case CALC_EDITOR_PAGE_NODE = 'calc_editor_page_node';
+    case CALC_EDITOR_LIST_EMPTY = 'calc_editor_list_empty';
+    // the settings of the page
+    case CALC_EDITOR_PAGE_PHRASE = 'calc_editor_page_phrase';
+    case CALC_EDITOR_READ_FROM = 'calc_editor_read_from';
+    case CALC_EDITOR_PAGE_TITLE = 'calc_editor_page_title';
+    case CALC_EDITOR_LEAD_TEXT = 'calc_editor_lead_text';
+    case CALC_EDITOR_MORE_TEXT = 'calc_editor_more_text';
+    case CALC_EDITOR_MORE_TEXT_NOTE = 'calc_editor_more_text_note';
+    case CALC_EDITOR_LIST_HEADINGS = 'calc_editor_list_headings';
+    case CALC_EDITOR_NO_HEADING = 'calc_editor_no_heading';
+    case CALC_EDITOR_LABEL_OF = 'calc_editor_label_of';
+    case CALC_EDITOR_PAGE_HELP = 'calc_editor_page_help';
+    // the settings of an item
+    case CALC_EDITOR_PHRASE = 'calc_editor_phrase';
+    case CALC_EDITOR_PHRASE_SHORT_PLACEHOLDER = 'calc_editor_phrase_short_placeholder';
+    case CALC_EDITOR_NOT_IN_FILE = 'calc_editor_not_in_file';
+    case CALC_EDITOR_LABEL_OWN_NOTE = 'calc_editor_label_own_note';
+    case CALC_EDITOR_EMPTY_SHOWS = 'calc_editor_empty_shows';
+    case CALC_EDITOR_LABEL_PAGE = 'calc_editor_label_page';
+    case CALC_EDITOR_HINT_PAGE = 'calc_editor_hint_page';
+    case CALC_EDITOR_ALREADY_KEY_ROW = 'calc_editor_already_key_row';
+    case CALC_EDITOR_BOLD_ROW = 'calc_editor_bold_row';
+    case CALC_EDITOR_KEY_ROW_PAGE = 'calc_editor_key_row_page';
+    case CALC_EDITOR_SHOW_SIGN = 'calc_editor_show_sign';
+    case CALC_EDITOR_SIGN_NOTE = 'calc_editor_sign_note';
+    case CALC_EDITOR_SIMPLE_PAGE = 'calc_editor_simple_page';
+    case CALC_EDITOR_SIMPLE_SHOW = 'calc_editor_simple_show';
+    case CALC_EDITOR_SIMPLE_NOTE = 'calc_editor_simple_note';
+    case CALC_EDITOR_SIMPLE_LABEL = 'calc_editor_simple_label';
+    case CALC_EDITOR_SIMPLE_TEXT = 'calc_editor_simple_text';
+    case CALC_EDITOR_TRIPLE_NAME = 'calc_editor_triple_name';
+    case CALC_EDITOR_FOLLOWS_PHRASE = 'calc_editor_follows_phrase';
+    case CALC_EDITOR_TRIPLE_NAME_NOTE = 'calc_editor_triple_name_note';
+    case CALC_EDITOR_REMOVE_ITEM = 'calc_editor_remove_item';
+    case CALC_EDITOR_SHOWN_NUMBER = 'calc_editor_shown_number';
+    case CALC_EDITOR_VALUE_NOTE = 'calc_editor_value_note';
+    // the shared settings of a phrase
+    case CALC_EDITOR_PHRASE_BOX = 'calc_editor_phrase_box';
+    case CALC_EDITOR_PHRASE_BOX_NOTE = 'calc_editor_phrase_box_note';
+    case CALC_EDITOR_GENERAL_LABEL = 'calc_editor_general_label';
+    case CALC_EDITOR_GENERAL_HINT = 'calc_editor_general_hint';
+    case CALC_EDITOR_KEY_FIGURE = 'calc_editor_key_figure';
+    case CALC_EDITOR_SIDE_RESULTS = 'calc_editor_side_results';
+    case CALC_EDITOR_SIDE_NOTE = 'calc_editor_side_note';
+    case CALC_EDITOR_SIDE_PHRASE = 'calc_editor_side_phrase';
+    case CALC_EDITOR_REMOVE_SIDE = 'calc_editor_remove_side';
+    case CALC_EDITOR_ADD_SIDE = 'calc_editor_add_side';
+    case CALC_EDITOR_FIELD_TYPE = 'calc_editor_field_type';
+    case CALC_EDITOR_TYPE_NUMBER = 'calc_editor_type_number';
+    case CALC_EDITOR_TYPE_LIMITS = 'calc_editor_type_limits';
+    case CALC_EDITOR_MINIMUM = 'calc_editor_minimum';
+    case CALC_EDITOR_MAXIMUM = 'calc_editor_maximum';
+    case CALC_EDITOR_STEP = 'calc_editor_step';
+    case CALC_EDITOR_VALUE_PHRASES = 'calc_editor_value_phrases';
+    case CALC_EDITOR_VALUE_PHRASES_NOTE = 'calc_editor_value_phrases_note';
+    case CALC_EDITOR_VALUE_PHRASE = 'calc_editor_value_phrase';
+    case CALC_EDITOR_REMOVE_VALUE_PHRASE = 'calc_editor_remove_value_phrase';
+    case CALC_EDITOR_ADD_VALUE_PHRASE = 'calc_editor_add_value_phrase';
+    case CALC_EDITOR_OPTIONS = 'calc_editor_options';
+    case CALC_EDITOR_OPTIONS_NOTE = 'calc_editor_options_note';
+    case CALC_EDITOR_OPTION_PHRASE = 'calc_editor_option_phrase';
+    case CALC_EDITOR_OPTION_LABEL = 'calc_editor_option_label';
+    case CALC_EDITOR_MOVE_OPTION_UP = 'calc_editor_move_option_up';
+    case CALC_EDITOR_REMOVE_OPTION = 'calc_editor_remove_option';
+    case CALC_EDITOR_ADD_OPTION = 'calc_editor_add_option';
+    case CALC_EDITOR_OPTIONS_ISA = 'calc_editor_options_isa';
+    case CALC_EDITOR_OPTIONS_ISA_NOTE = 'calc_editor_options_isa_note';
+    case CALC_EDITOR_ISA_OPTION_PHRASE = 'calc_editor_isa_option_phrase';
+    case CALC_EDITOR_ADD_ISA_OPTION = 'calc_editor_add_isa_option';
+    case CALC_EDITOR_VALUE_BASED = 'calc_editor_value_based';
+    case CALC_EDITOR_VALUE_BASED_NOTE = 'calc_editor_value_based_note';
+    case CALC_EDITOR_SELECTED_ON = 'calc_editor_selected_on';
+    case CALC_EDITOR_FIRST_OPTION = 'calc_editor_first_option';
+    case CALC_EDITOR_USES_NOTE = 'calc_editor_uses_note';
+    // the preview of the calculator page
+    case CALC_EDITOR_NO_OPTIONS = 'calc_editor_no_options';
+    case CALC_EDITOR_NO_VALUE = 'calc_editor_no_value';
+    case CALC_EDITOR_LEGEND_CLICK = 'calc_editor_legend_click';
+    case CALC_EDITOR_LEGEND_NUMBERS = 'calc_editor_legend_numbers';
+    case CALC_EDITOR_NO_INPUTS = 'calc_editor_no_inputs';
+    case CALC_EDITOR_NO_ASSUMPTIONS = 'calc_editor_no_assumptions';
+    case CALC_EDITOR_OTHER_OPERANDS = 'calc_editor_other_operands';
+    case CALC_EDITOR_NO_ROW_GROUPS = 'calc_editor_no_row_groups';
+    case CALC_EDITOR_NO_ROWS = 'calc_editor_no_rows';
+    case CALC_EDITOR_ROWS_NOTE = 'calc_editor_rows_note';
+    case CALC_EDITOR_FORMULAS_NOTE = 'calc_editor_formulas_note';
+    // the list of all texts
+    case CALC_EDITOR_LIST_HEADING = 'calc_editor_list_heading';
+    case CALC_EDITOR_KIND_HINT = 'calc_editor_kind_hint';
+    case CALC_EDITOR_PHRASE_LABEL = 'calc_editor_phrase_label';
+    case CALC_EDITOR_PHRASE_HINT = 'calc_editor_phrase_hint';
+    case CALC_EDITOR_OPTION_OF = 'calc_editor_option_of';
+    case CALC_EDITOR_TEXTS_INTRO = 'calc_editor_texts_intro';
+    case CALC_EDITOR_TEXTS_SHARED = 'calc_editor_texts_shared';
+    case CALC_EDITOR_COL_TRIPLE = 'calc_editor_col_triple';
+    case CALC_EDITOR_COL_TEXT = 'calc_editor_col_text';
+    // the list of the changes
+    case CALC_EDITOR_CHECK_BEFORE_SAVING = 'calc_editor_check_before_saving';
+    case CALC_EDITOR_NO_CHANGES_SINCE = 'calc_editor_no_changes_since';
+    case CALC_EDITOR_SAVE_SENDS = 'calc_editor_save_sends';
+    case CALC_EDITOR_ADDED_TRIPLES = 'calc_editor_added_triples';
+    case CALC_EDITOR_CHANGED_TRIPLES = 'calc_editor_changed_triples';
+    case CALC_EDITOR_REMOVED_TRIPLES = 'calc_editor_removed_triples';
+    case CALC_EDITOR_VALUES = 'calc_editor_values';
+    case CALC_EDITOR_NEW_WORDS = 'calc_editor_new_words';
+    case CALC_EDITOR_CHANGED_FORMULAS = 'calc_editor_changed_formulas';
+    case CALC_EDITOR_CHANGED_SOURCES = 'calc_editor_changed_sources';
+    // the notices and toasts of the load, the save, the undo and the draft
+    case CALC_EDITOR_REMOVED = 'calc_editor_removed';
+    case CALC_EDITOR_DISCARDED = 'calc_editor_discarded';
+    case CALC_EDITOR_POD_ANSWERED = 'calc_editor_pod_answered';
+    case CALC_EDITOR_POD_UNREACHABLE = 'calc_editor_pod_unreachable';
+    case CALC_EDITOR_SAVED_CHANGE = 'calc_editor_saved_change';
+    case CALC_EDITOR_SAVED_CHANGES = 'calc_editor_saved_changes';
+    case CALC_EDITOR_SAVE_REFUSED = 'calc_editor_save_refused';
+    // shown below a refusal with the status 401 e.g. without the token of the session, with a link to the login
+    case CALC_EDITOR_RELOGIN = 'calc_editor_relogin';
+    case CALC_EDITOR_RELOGIN_LINK = 'calc_editor_relogin_link';
+    case CALC_EDITOR_NO_ANSWER = 'calc_editor_no_answer';
+    case CALC_EDITOR_OWN_VERSION = 'calc_editor_own_version';
+    case CALC_EDITOR_SHARED_VERSION = 'calc_editor_shared_version';
+    case CALC_EDITOR_NOT_CONFIRMED = 'calc_editor_not_confirmed';
+    case CALC_EDITOR_SAVE_NOT_CONFIRMED = 'calc_editor_save_not_confirmed';
+    case CALC_EDITOR_NO_LISTS = 'calc_editor_no_lists';
+    case CALC_EDITOR_PHRASE_NOT_FOUND = 'calc_editor_phrase_not_found';
+    // a list answer with each phrase once names a phrase id that its phrase list does not contain
+    case API_PHRASE_ID_MISSING = 'api_phrase_id_missing';
+    // the answer of an api call cannot be read as json, e.g. because a status line follows it
+    case API_ANSWER_UNREADABLE = 'api_answer_unreadable';
+    case CALC_EDITOR_VERB_UNKNOWN = 'calc_editor_verb_unknown';
+    case CALC_EDITOR_READ_FAILED = 'calc_editor_read_failed';
+    case CALC_EDITOR_ENTER_NAME = 'calc_editor_enter_name';
+    case CALC_EDITOR_UNSAVED_LOST = 'calc_editor_unsaved_lost';
+    case CALC_EDITOR_LOAD_ANYWAY = 'calc_editor_load_anyway';
+    case CALC_EDITOR_CANCEL = 'calc_editor_cancel';
+    case CALC_EDITOR_LOADED = 'calc_editor_loaded';
+    case CALC_EDITOR_OFFLINE_ONLY = 'calc_editor_offline_only';
+    case CALC_EDITOR_READING = 'calc_editor_reading';
+    case CALC_EDITOR_NOT_ON_POD = 'calc_editor_not_on_pod';
+    case CALC_EDITOR_READING_ID = 'calc_editor_reading_id';
+    case CALC_EDITOR_UNSAVED_FROM = 'calc_editor_unsaved_from';
+    case CALC_EDITOR_RESTORE = 'calc_editor_restore';
+    case CALC_EDITOR_DISCARD = 'calc_editor_discard';
+    case CALC_EDITOR_RESTORED = 'calc_editor_restored';
+    // the texts of the formula editor script, which gets all messages with the prefix formula_editor_
+    // (see system_page::formula_editor_texts); the hosts, the toolbar and the tabs
+    case FORMULA_EDITOR_TITLE = 'formula_editor_title';
+    case FORMULA_EDITOR_FORMULA = 'formula_editor_formula';
+    case FORMULA_EDITOR_RESULTS = 'formula_editor_results';
+    case FORMULA_EDITOR_FORMULAS = 'formula_editor_formulas';
+    case FORMULA_EDITOR_FORMULAS_OF_PAGE = 'formula_editor_formulas_of_page';
+    case FORMULA_EDITOR_PHRASE = 'formula_editor_phrase';
+    case FORMULA_EDITOR_OTHER_PAGE_PLACEHOLDER = 'formula_editor_other_page_placeholder';
+    case FORMULA_EDITOR_LOAD = 'formula_editor_load';
+    case FORMULA_EDITOR_FILTER_PLACEHOLDER = 'formula_editor_filter_placeholder';
+    case FORMULA_EDITOR_PAGE = 'formula_editor_page';
+    case FORMULA_EDITOR_NO_CHANGES = 'formula_editor_no_changes';
+    case FORMULA_EDITOR_DISCARD_ALL = 'formula_editor_discard_all';
+    case FORMULA_EDITOR_SAVE_COUNT = 'formula_editor_save_count';
+    case FORMULA_EDITOR_TAB_COMPARE = 'formula_editor_tab_compare';
+    case FORMULA_EDITOR_TAB_CHANGES = 'formula_editor_tab_changes';
+    // why an expression cannot be parsed
+    case FORMULA_EDITOR_ERR_QUOTES_EMPTY = 'formula_editor_err_quotes_empty';
+    case FORMULA_EDITOR_ERR_COMMA_JOIN = 'formula_editor_err_comma_join';
+    case FORMULA_EDITOR_ERR_COMMA_PLACE = 'formula_editor_err_comma_place';
+    case FORMULA_EDITOR_ERR_CHAR = 'formula_editor_err_char';
+    case FORMULA_EDITOR_ERR_COMMA_END = 'formula_editor_err_comma_end';
+    case FORMULA_EDITOR_ERR_NO_EQUAL = 'formula_editor_err_no_equal';
+    case FORMULA_EDITOR_ERR_LEFT = 'formula_editor_err_left';
+    case FORMULA_EDITOR_ERR_RIGHT = 'formula_editor_err_right';
+    case FORMULA_EDITOR_ERR_ARITHMETIC = 'formula_editor_err_arithmetic';
+    case FORMULA_EDITOR_ERR_COMPARE_NOTE = 'formula_editor_err_compare_note';
+    // the formula list, the editor of the expression and the phrase picker
+    case FORMULA_EDITOR_FORMULA_COUNT = 'formula_editor_formula_count';
+    case FORMULA_EDITOR_RESULT_ONE = 'formula_editor_result_one';
+    case FORMULA_EDITOR_RESULT_MANY = 'formula_editor_result_many';
+    case FORMULA_EDITOR_CHIP_CHANGED = 'formula_editor_chip_changed';
+    case FORMULA_EDITOR_REMOVE_NAME = 'formula_editor_remove_name';
+    case FORMULA_EDITOR_REPLACE_BY = 'formula_editor_replace_by';
+    case FORMULA_EDITOR_ADD_PHRASE_TO = 'formula_editor_add_phrase_to';
+    case FORMULA_EDITOR_PHRASE_COUNTS = 'formula_editor_phrase_counts';
+    case FORMULA_EDITOR_IN_CONTEXT = 'formula_editor_in_context';
+    case FORMULA_EDITOR_MORE_PHRASES = 'formula_editor_more_phrases';
+    case FORMULA_EDITOR_PHRASES_OF_OPERAND = 'formula_editor_phrases_of_operand';
+    case FORMULA_EDITOR_ADD_PHRASE = 'formula_editor_add_phrase';
+    case FORMULA_EDITOR_PICKER_NOTE = 'formula_editor_picker_note';
+    case FORMULA_EDITOR_SEARCH_PHRASE = 'formula_editor_search_phrase';
+    case FORMULA_EDITOR_NUMBER = 'formula_editor_number';
+    case FORMULA_EDITOR_OPERATOR = 'formula_editor_operator';
+    case FORMULA_EDITOR_EDIT_EXPRESSION = 'formula_editor_edit_expression';
+    case FORMULA_EDITOR_CLICK_TOKEN = 'formula_editor_click_token';
+    case FORMULA_EDITOR_INSERT_AFTER = 'formula_editor_insert_after';
+    case FORMULA_EDITOR_MORE_SYMBOLS = 'formula_editor_more_symbols';
+    case FORMULA_EDITOR_INS_PHRASE = 'formula_editor_ins_phrase';
+    case FORMULA_EDITOR_INS_NUMBER = 'formula_editor_ins_number';
+    case FORMULA_EDITOR_SELECTION = 'formula_editor_selection';
+    case FORMULA_EDITOR_MOVE_LEFT = 'formula_editor_move_left';
+    case FORMULA_EDITOR_MOVE_RIGHT = 'formula_editor_move_right';
+    case FORMULA_EDITOR_REMOVE = 'formula_editor_remove';
+    case FORMULA_EDITOR_SELECT_FORMULA = 'formula_editor_select_formula';
+    case FORMULA_EDITOR_DISCARD = 'formula_editor_discard';
+    case FORMULA_EDITOR_ADD_OPERAND_TIP = 'formula_editor_add_operand_tip';
+    case FORMULA_EDITOR_EXPRESSION = 'formula_editor_expression';
+    case FORMULA_EDITOR_EXPRESSION_TEXT = 'formula_editor_expression_text';
+    case FORMULA_EDITOR_EXPRESSION_TEXT_NOTE = 'formula_editor_expression_text_note';
+    // the compare of the results until now and after the save
+    case FORMULA_EDITOR_NO_VALUE_NAMES = 'formula_editor_no_value_names';
+    case FORMULA_EDITOR_KIND_VALUE = 'formula_editor_kind_value';
+    case FORMULA_EDITOR_KIND_RESULT = 'formula_editor_kind_result';
+    case FORMULA_EDITOR_OUTSIDE_TIP = 'formula_editor_outside_tip';
+    case FORMULA_EDITOR_OUTSIDE = 'formula_editor_outside';
+    case FORMULA_EDITOR_NOT_CALCULATED = 'formula_editor_not_calculated';
+    case FORMULA_EDITOR_CHIP_SAME = 'formula_editor_chip_same';
+    case FORMULA_EDITOR_CHIP_CHANGES = 'formula_editor_chip_changes';
+    case FORMULA_EDITOR_CHIP_MISSING = 'formula_editor_chip_missing';
+    case FORMULA_EDITOR_SELECT_COMPARE = 'formula_editor_select_compare';
+    case FORMULA_EDITOR_OWN_RESULT_ONE = 'formula_editor_own_result_one';
+    case FORMULA_EDITOR_OWN_RESULT_MANY = 'formula_editor_own_result_many';
+    case FORMULA_EDITOR_OWN_CHANGES_ONE = 'formula_editor_own_changes_one';
+    case FORMULA_EDITOR_OWN_CHANGES_MANY = 'formula_editor_own_changes_many';
+    case FORMULA_EDITOR_OWN_MISSING = 'formula_editor_own_missing';
+    case FORMULA_EDITOR_OTHER_CHANGES = 'formula_editor_other_changes';
+    case FORMULA_EDITOR_NO_RESULT_CHANGES = 'formula_editor_no_result_changes';
+    case FORMULA_EDITOR_NO_STORED_RESULT = 'formula_editor_no_stored_result';
+    case FORMULA_EDITOR_USES_CHANGED = 'formula_editor_uses_changed';
+    case FORMULA_EDITOR_COMPARE_NOTE = 'formula_editor_compare_note';
+    case FORMULA_EDITOR_COL_RESULT = 'formula_editor_col_result';
+    case FORMULA_EDITOR_UNTIL_NOW = 'formula_editor_until_now';
+    case FORMULA_EDITOR_AFTER_SAVE = 'formula_editor_after_save';
+    // the changes, the save, the copy and the load
+    case FORMULA_EDITOR_NO_FORMULA_CHANGED = 'formula_editor_no_formula_changed';
+    case FORMULA_EDITOR_ERR_FIX = 'formula_editor_err_fix';
+    case FORMULA_EDITOR_FORMULA_ONE = 'formula_editor_formula_one';
+    case FORMULA_EDITOR_FORMULA_MANY = 'formula_editor_formula_many';
+    case FORMULA_EDITOR_PAGE_RESULTS_ONE = 'formula_editor_page_results_one';
+    case FORMULA_EDITOR_PAGE_RESULTS_MANY = 'formula_editor_page_results_many';
+    case FORMULA_EDITOR_UPDATE_PUT = 'formula_editor_update_put';
+    case FORMULA_EDITOR_COPY = 'formula_editor_copy';
+    case FORMULA_EDITOR_APPLY_LOCAL_TIP = 'formula_editor_apply_local_tip';
+    case FORMULA_EDITOR_APPLY_LOCAL = 'formula_editor_apply_local';
+    case FORMULA_EDITOR_SAVE_POSTS = 'formula_editor_save_posts';
+    case FORMULA_EDITOR_SAVING = 'formula_editor_saving';
+    case FORMULA_EDITOR_POD_ANSWERED = 'formula_editor_pod_answered';
+    case FORMULA_EDITOR_SAVED = 'formula_editor_saved';
+    case FORMULA_EDITOR_NOT_SAVED = 'formula_editor_not_saved';
+    case FORMULA_EDITOR_CHANGED_ONE = 'formula_editor_changed_one';
+    case FORMULA_EDITOR_CHANGED_MANY = 'formula_editor_changed_many';
+    case FORMULA_EDITOR_INVALID_TIP = 'formula_editor_invalid_tip';
+    case FORMULA_EDITOR_COPIED = 'formula_editor_copied';
+    case FORMULA_EDITOR_COPY_BLOCKED = 'formula_editor_copy_blocked';
+    case FORMULA_EDITOR_LOADED = 'formula_editor_loaded';
+    case FORMULA_EDITOR_LOAD_FAILED = 'formula_editor_load_failed';
+    case FORMULA_EDITOR_APPLIED = 'formula_editor_applied';
     // the headings of the calculator input if the calculator triples name no label, and its button
     case CALCULATOR_INPUTS = 'calculator_inputs';
     case CALCULATOR_ASSUMPTIONS = 'calculator_assumptions';
     case CALCULATOR_SAVE = 'calculator_save';
     // the confirmation of one saved number with its label, the new and the old number, or that no number has been changed
     case CALCULATOR_SAVED = 'calculator_saved';
+    // the confirmation of a number without a database row, of an added instance without a number and of an instance
+    // whose numbers of the page the save has excluded
+    case CALCULATOR_SAVED_NEW = 'calculator_saved_new';
+    case CALCULATOR_ADDED_SAVED = 'calculator_added_saved';
+    case CALCULATOR_REMOVED_SAVED = 'calculator_removed_saved';
     case CALCULATOR_NOTHING_CHANGED = 'calculator_nothing_changed';
     // the first header of the result table, the default summary of the details and the sources heading
     case CALCULATOR_RESULT = 'calculator_result';
     case CALCULATOR_DETAILS = 'calculator_details';
     case CALCULATOR_SOURCES = 'calculator_sources';
+    // the two copy buttons of a detail table of a calculator page
+    case CALCULATOR_COPY_JSON = 'calculator_copy_json';
+    case CALCULATOR_COPY_CSV = 'calculator_copy_csv';
+    case CALCULATOR_DIAGRAM_FINAL = 'calculator_diagram_final';
+    // the label of the field for the name of a case above the save button and the reason if the api does not name one
+    case CALCULATOR_CASE_NAME = 'calculator_case_name';
+    case CALCULATOR_CASE_FAILED = 'calculator_case_failed';
+    case CALCULATOR_CASE_NO_JS = 'calculator_case_no_js';
+    // the column headers of the target positions and the heading of the formulas of the pdf report of a calculator page
+    case CALCULATOR_REPORT_QUANTITY = 'calculator_report_quantity';
+    case CALCULATOR_REPORT_SECURITY = 'calculator_report_security';
+    case CALCULATOR_REPORT_ISIN = 'calculator_report_isin';
+    case CALCULATOR_REPORT_CURRENCY = 'calculator_report_currency';
+    case CALCULATOR_REPORT_PRICE = 'calculator_report_price';
+    case CALCULATOR_REPORT_FX_RATE = 'calculator_report_fx_rate';
+    case CALCULATOR_REPORT_VALUE_CHF = 'calculator_report_value_chf';
+    case CALCULATOR_REPORT_VALUE_EUR = 'calculator_report_value_eur';
+    case CALCULATOR_REPORT_FORMULAS = 'calculator_report_formulas';
+    // the pdf of the definition of a calculator, which the PDF tab of the calculator editor creates (calculator_definition_report)
+    case CALCULATOR_DEFINITION_FOOTER = 'calculator_definition_footer';
+    // the page number on the right of the footer, also of the portfolio split report (calculator_report::add_footer)
+    case CALCULATOR_DEFINITION_PAGE = 'calculator_definition_page';
+    case CALCULATOR_DEFINITION_CREATED = 'calculator_definition_created';
+    case CALCULATOR_DEFINITION_NO_CALCULATOR = 'calculator_definition_no_calculator';
+    // the technical setup after the page: every object of the data that defines the page
+    case CALCULATOR_DEFINITION_SETUP = 'calculator_definition_setup';
+    case CALCULATOR_DEFINITION_VALUES_FROM = 'calculator_definition_values_from';
+    case CALCULATOR_DEFINITION_VALUES_NO_SOURCE = 'calculator_definition_values_no_source';
+    case CALCULATOR_DEFINITION_RESULTS_OF = 'calculator_definition_results_of';
+    case CALCULATOR_DEFINITION_RESULTS_NO_FORMULA = 'calculator_definition_results_no_formula';
+    case CALCULATOR_DEFINITION_SOURCES = 'calculator_definition_sources';
+    case CALCULATOR_DEFINITION_WORDS = 'calculator_definition_words';
+    case CALCULATOR_DEFINITION_TRIPLES = 'calculator_definition_triples';
+    // the limits of an input field in a pdf report e.g. "from 3000 to 20000, step 100"
+    case CALCULATOR_REPORT_LIMITS = 'calculator_report_limits';
+    // the answer of the pdf of the definition if the request has no pdf
+    case CALCULATOR_DEFINITION_NO_LOGIN = 'calculator_definition_no_login';
+    case CALCULATOR_DEFINITION_NO_JSON = 'calculator_definition_no_json';
+    // the steps that the page shows while the pdf report is created, its result and its failure
+    case CALCULATOR_REPORT_STEP_LOAD = 'calculator_report_step_load';
+    case CALCULATOR_REPORT_STEP_NUMBERS = 'calculator_report_step_numbers';
+    case CALCULATOR_REPORT_STEP_POSITIONS = 'calculator_report_step_positions';
+    case CALCULATOR_REPORT_STEP_TABLES = 'calculator_report_step_tables';
+    case CALCULATOR_REPORT_STEP_FORMULAS = 'calculator_report_step_formulas';
+    case CALCULATOR_REPORT_STEP_FILE = 'calculator_report_step_file';
+    case CALCULATOR_REPORT_READY = 'calculator_report_ready';
+    case CALCULATOR_REPORT_FAILED = 'calculator_report_failed';
+    case CALCULATOR_REPORT_NONE = 'calculator_report_none';
+    // the texts of the table editor script, which gets all messages with this prefix (see system_page::table_editor_texts)
+    case TABLE_EDITOR_SHOW_TABLE = 'table_editor_show_table';
+    case TABLE_EDITOR_NO_JS = 'table_editor_no_js';
+    case TABLE_EDITOR_REFUSED = 'table_editor_refused';
+    case TABLE_EDITOR_UNREACHABLE = 'table_editor_unreachable';
+    // the label of a parameter group or field of the table editor is table_editor_<key> and its hint table_editor_<key>_hint
+    case TABLE_EDITOR_GROUP_COLUMNS = 'table_editor_group_columns';
+    case TABLE_EDITOR_COLUMN_LEVEL = 'table_editor_column_level';
+    case TABLE_EDITOR_COLUMN_MAJOR = 'table_editor_column_major';
+    case TABLE_EDITOR_COLUMN_MAJOR_HINT = 'table_editor_column_major_hint';
+    case TABLE_EDITOR_COLUMN_MAIN = 'table_editor_column_main';
+    case TABLE_EDITOR_COLUMN_MAIN_HINT = 'table_editor_column_main_hint';
+    case TABLE_EDITOR_GROUP_COLUMN_DETAILS = 'table_editor_group_column_details';
+    case TABLE_EDITOR_COLUMN_MINOR = 'table_editor_column_minor';
+    case TABLE_EDITOR_COLUMN_MINOR_HINT = 'table_editor_column_minor_hint';
+    case TABLE_EDITOR_COLUMN_MARGINAL = 'table_editor_column_marginal';
+    case TABLE_EDITOR_COLUMN_MARGINAL_HINT = 'table_editor_column_marginal_hint';
+    case TABLE_EDITOR_COLUMN_ORDER_RULE = 'table_editor_column_order_rule';
+    case TABLE_EDITOR_COLUMN_FROZEN = 'table_editor_column_frozen';
+    case TABLE_EDITOR_HEADER_LABEL = 'table_editor_header_label';
+    case TABLE_EDITOR_HEADER_SHOW_UNIT = 'table_editor_header_show_unit';
+    case TABLE_EDITOR_HEADER_ROTATE = 'table_editor_header_rotate';
+    case TABLE_EDITOR_COLUMN_PIVOT_PHRASE = 'table_editor_column_pivot_phrase';
+    case TABLE_EDITOR_COLUMN_PIVOT_PHRASE_HINT = 'table_editor_column_pivot_phrase_hint';
+    case TABLE_EDITOR_GROUP_ROWS = 'table_editor_group_rows';
+    case TABLE_EDITOR_ROW_PHRASE = 'table_editor_row_phrase';
+    case TABLE_EDITOR_ROW_PHRASE_HINT = 'table_editor_row_phrase_hint';
+    case TABLE_EDITOR_GROUP_ROW_DETAILS = 'table_editor_group_row_details';
+    case TABLE_EDITOR_ROW_VERB = 'table_editor_row_verb';
+    case TABLE_EDITOR_ROW_DIRECTION = 'table_editor_row_direction';
+    case TABLE_EDITOR_ROW_FILTER = 'table_editor_row_filter';
+    case TABLE_EDITOR_ROW_FILTER_HINT = 'table_editor_row_filter_hint';
+    case TABLE_EDITOR_ROW_ORDER = 'table_editor_row_order';
+    case TABLE_EDITOR_ROW_ORDER_HINT = 'table_editor_row_order_hint';
+    case TABLE_EDITOR_ROW_LIMIT = 'table_editor_row_limit';
+    case TABLE_EDITOR_ROW_SHOW_ALL = 'table_editor_row_show_all';
+    case TABLE_EDITOR_ROW_PAGE_SIZE = 'table_editor_row_page_size';
+    case TABLE_EDITOR_ROW_EMPTY = 'table_editor_row_empty';
+    case TABLE_EDITOR_ROW_LABEL_MODE = 'table_editor_row_label_mode';
+    case TABLE_EDITOR_ROW_PINNED = 'table_editor_row_pinned';
+    case TABLE_EDITOR_ROW_PINNED_HINT = 'table_editor_row_pinned_hint';
+    case TABLE_EDITOR_GROUP_HIERARCHY = 'table_editor_group_hierarchy';
+    case TABLE_EDITOR_HIERARCHY_VERB = 'table_editor_hierarchy_verb';
+    case TABLE_EDITOR_HIERARCHY_EXPAND = 'table_editor_hierarchy_expand';
+    case TABLE_EDITOR_HIERARCHY_MAX_DEPTH = 'table_editor_hierarchy_max_depth';
+    case TABLE_EDITOR_HIERARCHY_INDENT = 'table_editor_hierarchy_indent';
+    case TABLE_EDITOR_HIERARCHY_PARENT_VALUE = 'table_editor_hierarchy_parent_value';
+    case TABLE_EDITOR_HIERARCHY_ORPHANS = 'table_editor_hierarchy_orphans';
+    case TABLE_EDITOR_HIERARCHY_SORT_SCOPE = 'table_editor_hierarchy_sort_scope';
+    case TABLE_EDITOR_GROUP_VALUES = 'table_editor_group_values';
+    case TABLE_EDITOR_VALUE_FORMAT = 'table_editor_value_format';
+    case TABLE_EDITOR_VALUE_FORMAT_HINT = 'table_editor_value_format_hint';
+    case TABLE_EDITOR_VALUE_SCALE = 'table_editor_value_scale';
+    case TABLE_EDITOR_VALUE_SCALE_ONE = 'table_editor_value_scale_one';
+    case TABLE_EDITOR_VALUE_SCALE_BILLION = 'table_editor_value_scale_billion';
+    case TABLE_EDITOR_VALUE_SCALE_THOUSAND = 'table_editor_value_scale_thousand';
+    case TABLE_EDITOR_VALUE_UNIT = 'table_editor_value_unit';
+    case TABLE_EDITOR_VALUE_MISSING = 'table_editor_value_missing';
+    case TABLE_EDITOR_VALUE_DELTA = 'table_editor_value_delta';
+    case TABLE_EDITOR_VALUE_SHOW_SOURCE = 'table_editor_value_show_source';
+    case TABLE_EDITOR_VALUE_SHOW_CONFIDENCE = 'table_editor_value_show_confidence';
+    case TABLE_EDITOR_VALUE_CONDITIONAL_STYLE = 'table_editor_value_conditional_style';
+    case TABLE_EDITOR_VALUE_ALIGN = 'table_editor_value_align';
+    case TABLE_EDITOR_VALUE_TIME = 'table_editor_value_time';
+    case TABLE_EDITOR_VALUE_SOURCE_MODE = 'table_editor_value_source_mode';
+    case TABLE_EDITOR_GROUP_AGGREGATION = 'table_editor_group_aggregation';
+    case TABLE_EDITOR_TOTALS_ROW = 'table_editor_totals_row';
+    case TABLE_EDITOR_TOTALS_COLUMN = 'table_editor_totals_column';
+    case TABLE_EDITOR_SUBTOTALS = 'table_editor_subtotals';
+    case TABLE_EDITOR_AGGREGATION_SCOPE = 'table_editor_aggregation_scope';
+    case TABLE_EDITOR_GROUP_LAYOUT = 'table_editor_group_layout';
+    case TABLE_EDITOR_TITLE = 'table_editor_title';
+    case TABLE_EDITOR_CAPTION = 'table_editor_caption';
+    case TABLE_EDITOR_DENSITY = 'table_editor_density';
+    case TABLE_EDITOR_STRIPED = 'table_editor_striped';
+    case TABLE_EDITOR_BORDERS = 'table_editor_borders';
+    case TABLE_EDITOR_MAX_WIDTH = 'table_editor_max_width';
+    case TABLE_EDITOR_MAX_WIDTH_HINT = 'table_editor_max_width_hint';
+    case TABLE_EDITOR_TRANSPOSE = 'table_editor_transpose';
+    case TABLE_EDITOR_RESPONSIVE_MODE = 'table_editor_responsive_mode';
+    case TABLE_EDITOR_GROUP_INTERACTION = 'table_editor_group_interaction';
+    case TABLE_EDITOR_SORTABLE = 'table_editor_sortable';
+    case TABLE_EDITOR_SEARCHABLE = 'table_editor_searchable';
+    case TABLE_EDITOR_SELECTABLE = 'table_editor_selectable';
+    case TABLE_EDITOR_DRILLDOWN = 'table_editor_drilldown';
+    case TABLE_EDITOR_REFRESH_MODE = 'table_editor_refresh_mode';
+    case TABLE_EDITOR_GROUP_CONTEXT = 'table_editor_group_context';
+    case TABLE_EDITOR_LANGUAGE = 'table_editor_language';
+    case TABLE_EDITOR_TIME_REFERENCE = 'table_editor_time_reference';
+    case TABLE_EDITOR_PROFILE = 'table_editor_profile';
+    case TABLE_EDITOR_VIEW_OWNER = 'table_editor_view_owner';
+    case TABLE_EDITOR_VIEW_SHARED = 'table_editor_view_shared';
+    case TABLE_EDITOR_GROUP_EXPORT = 'table_editor_group_export';
+    case TABLE_EDITOR_EXPORT_FORMATS = 'table_editor_export_formats';
+    case TABLE_EDITOR_EXPORT_SCOPE = 'table_editor_export_scope';
+    case TABLE_EDITOR_EXPORT_INCLUDE_SOURCES = 'table_editor_export_include_sources';
+    case TABLE_EDITOR_GROUP_STATE = 'table_editor_group_state';
+    case TABLE_EDITOR_PERSIST_USER_CHANGES = 'table_editor_persist_user_changes';
+    case TABLE_EDITOR_VIEW_VERSION = 'table_editor_view_version';
+    // the texts of the top bar, the rail, the tabs and the table of the table editor (script/table_editor.js)
+    case TABLE_EDITOR_EXPORT_TIP = 'table_editor_export_tip';
+    case TABLE_EDITOR_OPEN_GROUPS = 'table_editor_open_groups';
+    case TABLE_EDITOR_CLOSE_GROUPS = 'table_editor_close_groups';
+    case TABLE_EDITOR_RAIL_NOTE = 'table_editor_rail_note';
+    case TABLE_EDITOR_TOKEN_PLACEHOLDER = 'table_editor_token_placeholder';
+    case TABLE_EDITOR_TOKEN_FIND = 'table_editor_token_find';
+    case TABLE_EDITOR_TOKEN_HINT = 'table_editor_token_hint';
+    case TABLE_EDITOR_TOKEN_EMPTY = 'table_editor_token_empty';
+    case TABLE_EDITOR_TOKEN_REMOVE = 'table_editor_token_remove';
+    case TABLE_EDITOR_NO_MATCH = 'table_editor_no_match';
+    case TABLE_EDITOR_TAB_TABLE = 'table_editor_tab_table';
+    case TABLE_EDITOR_TAB_JSON = 'table_editor_tab_json';
+    case TABLE_EDITOR_TEXTS_INTRO = 'table_editor_texts_intro';
+    case TABLE_EDITOR_COL_PART = 'table_editor_col_part';
+    case TABLE_EDITOR_TEXTS_COLUMN = 'table_editor_texts_column';
+    case TABLE_EDITOR_TEXTS_ROW = 'table_editor_texts_row';
+    case TABLE_EDITOR_CHANGED_PARAMS = 'table_editor_changed_params';
+    case TABLE_EDITOR_REMOVED = 'table_editor_removed';
+    case TABLE_EDITOR_JSON_NOTE = 'table_editor_json_note';
+    case TABLE_EDITOR_APPLY_JSON = 'table_editor_apply_json';
+    case TABLE_EDITOR_COPY = 'table_editor_copy';
+    case TABLE_EDITOR_APPLIED = 'table_editor_applied';
+    case TABLE_EDITOR_JSON_INVALID = 'table_editor_json_invalid';
+    case TABLE_EDITOR_COPIED = 'table_editor_copied';
+    case TABLE_EDITOR_COPY_MANUAL = 'table_editor_copy_manual';
+    case TABLE_EDITOR_CSV_ALL_ROWS = 'table_editor_csv_all_rows';
+    case TABLE_EDITOR_CSV_SOURCES = 'table_editor_csv_sources';
+    case TABLE_EDITOR_NO_ROWS = 'table_editor_no_rows';
+    case TABLE_EDITOR_SUM_TIP = 'table_editor_sum_tip';
+    case TABLE_EDITOR_LEVEL = 'table_editor_level';
+    case TABLE_EDITOR_SUBTOTAL = 'table_editor_subtotal';
+    case TABLE_EDITOR_TOTAL = 'table_editor_total';
+    case TABLE_EDITOR_COUNT = 'table_editor_count';
+    case TABLE_EDITOR_ROW = 'table_editor_row';
+    case TABLE_EDITOR_SELECT_ROW = 'table_editor_select_row';
+    case TABLE_EDITOR_TOGGLE_TIP = 'table_editor_toggle_tip';
+    case TABLE_EDITOR_ROWS_SHOWN = 'table_editor_rows_shown';
+    case TABLE_EDITOR_META_LEVEL = 'table_editor_meta_level';
+    case TABLE_EDITOR_AS_OF = 'table_editor_as_of';
+    case TABLE_EDITOR_SELECTED = 'table_editor_selected';
+    case TABLE_EDITOR_SEARCH_ROWS = 'table_editor_search_rows';
+    case TABLE_EDITOR_EXPAND_ALL = 'table_editor_expand_all';
+    case TABLE_EDITOR_COLLAPSE_ALL = 'table_editor_collapse_all';
+    case TABLE_EDITOR_PREVIOUS = 'table_editor_previous';
+    case TABLE_EDITOR_NEXT = 'table_editor_next';
+    case TABLE_EDITOR_PAGE = 'table_editor_page';
+    case TABLE_EDITOR_ROWS_HIDDEN = 'table_editor_rows_hidden';
+    case TABLE_EDITOR_NUMBER_INVALID = 'table_editor_number_invalid';
+    case TABLE_EDITOR_MEASURED = 'table_editor_measured';
+    // in front of the name of an instance on the button that removes it from a repeated input
+    case CALCULATOR_REMOVE = 'calculator_remove';
+    // the hint of an instance that the add button of a repeated input has added, until the save can keep it
+    case CALCULATOR_ADDED_NOT_SAVED = 'calculator_added_not_saved';
+    case CALCULATOR_ADDED_NO_NUMBER = 'calculator_added_no_number';
+    // in front of the names of the instances that the remove button has taken from the page but not from the database
+    case CALCULATOR_REMOVED_NOT_SAVED = 'calculator_removed_not_saved';
+    // in front of the labels of the changes of the other save form that a save loses, because it reloads the page
+    case CALCULATOR_UNSAVED_LOST = 'calculator_unsaved_lost';
+    // in front of the positions of an imported file that the page has not and of the holdings of the page that the
+    // file has not, because the import changes only the numbers of the rows of the page
+    case CALCULATOR_IMPORT_NEW = 'calculator_import_new';
+    case CALCULATOR_IMPORT_MISSING = 'calculator_import_missing';
+    // the header and the status texts of the check table of a calculator page
+    case CALCULATOR_CHECK_VALUE = 'calculator_check_value';
+    case CALCULATOR_CHECK_EXPECTED = 'calculator_check_expected';
+    case CALCULATOR_CHECK_CALCULATED = 'calculator_check_calculated';
+    case CALCULATOR_CHECK_STATUS = 'calculator_check_status';
+    case CALCULATOR_CHECK_MATCH = 'calculator_check_match';
+    case CALCULATOR_CHECK_DIFFERS = 'calculator_check_differs';
+    // the simple calculator page: the name of its preset buttons, the text behind the labels of the sliders whose
+    // numbers are of no preset and the text between the numbers of the two scenarios of a row
+    case CALCULATOR_SCENARIOS = 'calculator_scenarios';
+    case CALCULATOR_OWN_NUMBERS = 'calculator_own_numbers';
+    case CALCULATOR_INSTEAD_OF = 'calculator_instead_of';
 
     // text to be shown in buttons
     case ADD = 'add';
@@ -2055,6 +2976,8 @@ enum messages: string
     case FORM_TITLE_SEARCH_RESULT = 'system_title_search_result';
     // the button of a search without a result that suggests to add the pattern as a new word
     case SEARCH_ADD_WORD = 'system_search_add_word';
+    // the hint of the search that is shown instead of a view of a phrase if the url names no phrase
+    case SEARCH_PHRASE_FIRST = 'system_search_phrase_first';
     case FORM_TITLE_SEARCH_FULL = 'system_title_search_full';
     case FORM_TITLE_SANDBOX = 'system_title_sandbox';
     case FORM_TITLE_UNDO = 'system_title_undo';
@@ -2131,6 +3054,8 @@ enum messages: string
     case RESET_MAIL_KEY_INTRO = 'reset_mail_key_intro';
     case RESET_MAIL_LINK_INTRO = 'reset_mail_link_intro';
     case RESET_MAIL_IGNORE = 'reset_mail_ignore';
+    // added to RESET_MAIL_SENT for a user of 0.0.2 who has confirmed the name and the email
+    case RESET_PASSWORD_NOT_MOVED = 'reset_password_not_moved';
     // the mail with the link that confirms the email address of a new account
     case SIGNUP_MAIL_SUBJECT = 'signup_mail_subject';
     case SIGNUP_MAIL_KEY_INTRO = 'signup_mail_key_intro';
@@ -2189,8 +3114,32 @@ enum messages: string
     case CONFIG_TREE_FILE_VALUE = 'config_tree_file_value';
     case CONFIG_TREE_VALUE_SAVED = 'config_tree_value_saved';
     case CONFIG_TREE_DEFAULT_SAVED = 'config_tree_default_saved';
+    // the button of an admin on the settings page that removes all cached data
+    case CONFIG_CACHE_CLEAR = 'config_cache_clear';
+    case CONFIG_CACHE_CLEAR_TIP = 'config_cache_clear_tip';
+    case CONFIG_CACHE_CLEARED = 'config_cache_cleared';
+    case CONFIG_CACHE_CLEAR_ADMIN_ONLY = 'config_cache_clear_admin_only';
     case VALUE_SET_DEFAULT_DENIED = 'value_set_default_denied';
     case CONFIG_SYSTEM_ADMIN_ONLY = 'config_system_admin_only';
+    // an empty text has nothing to store and its api message would have no text, so e.g. the config could not be read
+    case VALUE_TEXT_EMPTY = 'value_text_empty';
+    // the database has no foreign key on the phrases of a value, so a phrase id that names no word or triple is refused before the insert
+    case VALUE_PHRASE_NOT_FOUND = 'value_phrase_not_found';
+    // the configured font of the pages (config.yaml frontend.layout.font) has a char that css could misread
+    case CONFIG_FONT_INVALID = 'config_font_invalid';
+    // the font selection of the settings page and its entries (see web/helper/config_tree::FONT_OPTIONS)
+    case CONFIG_FONT_SELECT = 'config_font_select';
+    case CONFIG_FONT_SANS_SERIF = 'config_font_sans_serif';
+    case CONFIG_FONT_SERIF = 'config_font_serif';
+    case CONFIG_FONT_MONOSPACE = 'config_font_monospace';
+    case CONFIG_FONT_SYSTEM_SANS = 'config_font_system_sans';
+    case CONFIG_FONT_SYSTEM_MONO = 'config_font_system_mono';
+    // the selection of the light or dark colours of the settings page (see web/helper/config_tree::MODE_OPTIONS)
+    case CONFIG_MODE_SELECT = 'config_mode_select';
+    case CONFIG_MODE_LIGHT = 'config_mode_light';
+    case CONFIG_MODE_DARK = 'config_mode_dark';
+    // a configured colour of the pages or the editors (config.yaml frontend.layout.colours) that css could misread
+    case CONFIG_COLOUR_INVALID = 'config_colour_invalid';
     case SYSTEM_TITLE_USER = 'system_title_user';
     case SYSTEM_TITLE_VERB = 'system_title_verb';
     // the class word in front of the object name of a page title e.g. view "Word"
@@ -2225,12 +3174,45 @@ enum messages: string
     case ADMIN_HEAD_UPDATES = 'admin_head_updates';
     case ADMIN_HEAD_REQUEST_MS = 'admin_head_request_ms';
     case ADMIN_HEAD_UPDATE_MS = 'admin_head_update_ms';
+    // the daily status report and the mail at critical events to the admin (see job_mail)
+    case STATUS_REPORT_SUBJECT = 'status_report_subject';
+    case STATUS_CRITICAL_SUBJECT = 'status_critical_subject';
+    case STATUS_MAIL_TITLE = 'status_mail_title';
+    case STATUS_MAIL_VERSION = 'status_mail_version';
+    case STATUS_MAIL_CHECK = 'status_mail_check';
+    case STATUS_MAIL_NUMBER = 'status_mail_number';
+    case STATUS_MAIL_LIMIT = 'status_mail_limit';
+    case STATUS_MAIL_NOT_SENT = 'status_mail_not_sent';
+    // the numbers of these mails (see pod_numbers)
+    case STATUS_CHECKS_FAILED = 'status_checks_failed';
+    case STATUS_REPAIRED_ROWS = 'status_repaired_rows';
+    case STATUS_NEW_ERRORS = 'status_new_errors';
+    case STATUS_FATAL_ERRORS = 'status_fatal_errors';
+    case STATUS_OPEN_ERRORS = 'status_open_errors';
+    case STATUS_FAILED_JOBS = 'status_failed_jobs';
+    case STATUS_DELAYED_JOBS = 'status_delayed_jobs';
+    case STATUS_WAITING_JOBS = 'status_waiting_jobs';
+    case STATUS_CRITICAL_USERS = 'status_critical_users';
+    case STATUS_SLOW_REQUESTS = 'status_slow_requests';
+    case STATUS_DATABASE_SIZE = 'status_database_size';
+    case STATUS_DISK_USED = 'status_disk_used';
+    case STATUS_MEMORY_USED = 'status_memory_used';
+    case STATUS_HOUR_REQUESTS = 'status_hour_requests';
+    case STATUS_LOG_SUPPRESSED = 'status_log_suppressed';
+    case STATUS_WHITELISTS_ON = 'status_whitelists_on';
+    case STATUS_DB_SETUP_ON = 'status_db_setup_on';
+    case STATUS_DB_CLOSED = 'status_db_closed';
+    case STATUS_ACCESS_LOG_CLOSED = 'status_access_log_closed';
     case INFO_NO_JOBS = 'info_no_jobs';
     case JOB_CHANGE_NOT_PERMITTED = 'job_change_not_permitted';
     case JOB_UPGRADE_ONLY_ADMIN = 'job_upgrade_only_admin';
     case JOB_ALREADY_CLOSED = 'job_already_closed';
     case JOB_ACTION_UNKNOWN = 'job_action_unknown';
     case JOB_LIST_ALL_ONLY_ADMIN = 'job_list_all_only_admin';
+    // the value of a value update job e.g. deleted after the request (job::value_of_row)
+    case JOB_VALUE_MISSING = 'job_value_missing';
+    // e.g. "../login", because the url name of a pinned view is the name of a file that is written into the docroot
+    case PINNED_URL_NAME_INVALID = 'pinned_url_name_invalid';
     case SYS_LOG_LIST_ONLY_ADMIN = 'sys_log_list_only_admin';
     case SYSTEM_TIME_LIST_ONLY_ADMIN = 'system_time_list_only_admin';
     case USER_LOG_SUM_LIST_ONLY_ADMIN = 'user_log_sum_list_only_admin';
@@ -2252,16 +3234,23 @@ enum messages: string
     case REQUEST_NOT_PERMITTED = 'request_not_permitted';
     // shown if an api write is rejected because it comes from a different origin (suspected csrf)
     case CHANGE_BLOCKED_CROSS_ORIGIN = 'change_blocked_cross_origin';
+    // shown if an api write is rejected because it does not carry the anti csrf token of the session e.g. after the session has expired
+    case CHANGE_BLOCKED_SESSION_TOKEN = 'change_blocked_session_token';
     // shown if an update put message names another user than the one of the session e.g. a page loaded before a login
     case UPDATE_PUT_OTHER_USER = 'update_put_other_user';
     // shown if an update put stops at a problem, with the number of the changes that are not saved
     case UPDATE_PUT_SKIPPED = 'update_put_skipped';
     // shown if an object of an update put is not changed by the save, so that a lost change is never confirmed as saved
     case UPDATE_PUT_UNCHANGED = 'update_put_unchanged';
+    // shown if a request sends another from, predicate or to for an existing link e.g. a triple, which is
+    // never changed, because another link is another object (the do not update a link guard, docs/llm/architecture.md)
+    case LINK_CHANGE_REFUSED = 'link_change_refused';
 
     // the start page, which ranks the global problems by the potential loss they can avoid
     case SOLUTION_PRIO_TITLE = 'solution_prio_title';
     case SOLUTION_PRIO_RANKING_TABLE = 'solution_prio_ranking_table';
+    // the ranking view, which lists the related phrases of a phrase with the highest impact first
+    case RANKING_BY_IMPACT = 'ranking_by_impact';
 
     // related phrase lines on the default word page e.g. 'has aliases: $, U.S. dollar'
     case PHRASE_HAS = 'phrase_has';
@@ -2279,10 +3268,30 @@ enum messages: string
     // if a database row of a term misses the id that selects the word, triple, formula or verb
     case TERM_ROW_ID_MISSING = 'term_row_id_missing';
 
+    // if the row mapper gets no database row or a row without its id, so that it cannot map it (see db_object_seq_id::row_mapper)
+    case DB_ROW_ID_MISSING = 'db_row_id_missing';
+
     // if an import step has not been checked, because its errors would only be a consequence
     // of an error reported above, so they are not yet certain, see docs/llm/dependent-errors.md
     // always added with ok = true, because it explains a suppression instead of causing one
     case IMPORT_STEP_SKIPPED = 'import_step_skipped';
+
+    // the problems of the csv of a bank statement of the positions (convert_csv), each naming the csv, the line and
+    // the position, because the position is left out of the import json
+    case IMPORT_CSV_NO_HEADER = 'import_csv_no_header';
+    case IMPORT_CSV_LINE_CELLS = 'import_csv_line_cells';
+    case IMPORT_CSV_UNKNOWN_KIND = 'import_csv_unknown_kind';
+    case IMPORT_CSV_CELL_EMPTY = 'import_csv_cell_empty';
+    case IMPORT_CSV_CELL_NOT_NUMBER = 'import_csv_cell_not_number';
+    // a cell with the flag csv positive of any csv format, so the text names no column
+    case IMPORT_CSV_CELL_NOT_POSITIVE = 'import_csv_cell_not_positive';
+    // the problems of the definition of a csv format (convert_csv), which the author of the definition can fix
+    case IMPORT_CSV_FORMAT_KEYWORD_MISSING = 'import_csv_format_keyword_missing';
+    case IMPORT_CSV_TEMPLATE_NUMBERS = 'import_csv_template_numbers';
+
+    // if a delete has only excluded the object for the user, because it is still used
+    // always added with ok = true, because the exclusion is the normal answer to the delete of a used object
+    case DELETE_EXCLUDED_IN_USE = 'delete_excluded_in_use';
 
 
     /*
@@ -2315,6 +3324,8 @@ enum messages: string
 
     // value and result fields
     case FORM_FIELD_VALUE = 'form_field_value';
+    // the label of the user who owns the object e.g. on the value detail page
+    case FORM_FIELD_OWNER = 'form_field_owner';
     case FORM_FIELD_GROUP = 'form_field_group';
     // the label of the field for the name or the first chars of a word or triple of a new value
     case FORM_FIELD_PHRASE_PATTERN = 'form_field_phrase_pattern';
@@ -2328,6 +3339,8 @@ enum messages: string
     case FORM_FIELD_URL = 'form_field_url';
     case FORM_FIELD_DOI = 'form_field_doi';
     case FORM_FIELD_EXTERNAL_KEY = 'form_field_external_key';
+    case FORM_FIELD_REF_DELETE = 'form_field_ref_delete';
+    case FORM_FIELD_ROW_INCLUDE = 'form_field_row_include';
 
     // formula fields
     case FORM_FIELD_FORMULA_LINK_PRIO = 'form_field_formula_link_prio';
@@ -2384,6 +3397,8 @@ enum messages: string
     case SOURCE_TYPE_GROUP_WEB = 'source_type_group_web';
     case FORM_SELECT_REF = 'form_select_ref';
     case FORM_SELECT_MULTI_REFS = 'form_select_multi_refs';
+    case FORM_REF_ROWS = 'form_ref_rows';
+    case FORM_TRIPLE_ROWS = 'form_triple_rows';
     case FORM_SELECT_REF_TYPE = 'form_select_ref_type';
 
     // value and result select fields
@@ -2457,6 +3472,9 @@ enum messages: string
 
     // TODO Prio 2 review
     case FORM_FIELD_PREVIEW_CHANGE_COMPONENTS = 'system_form_preview_change_component';
+    // the hints of the component preview without a sample phrase (system_page::preview)
+    case COMPONENT_PREVIEW_NO_SAMPLE = 'component_preview_no_sample';
+    case COMPONENT_PREVIEW_SAMPLE_NOT_FOUND = 'component_preview_sample_not_found';
     case FORM_LINK_TABLE_VIEW = 'form_link_table_view';
     case FORM_PHRASE_TYPE_FROM = 'form_phrase_type_from';
     case FORM_PHRASE_TYPE_TO = 'form_phrase_type_to';
@@ -2481,13 +3499,12 @@ enum messages: string
     // the button beside the expression and the latex field of the formula form that asks the
     // backend to read the entered text and to name the terms that it selects
     case FORM_BUTTON_VALIDATE = 'form_button_validate';
-    // the tooltips of the views tab of an object page: show the object with the view, set the view
-    // as the default view of the object and change the view itself (see view::open_link)
+    // the tooltips of the views in the edit menu of the navbar: show the object with the view and
+    // set the view as the default view of the object (see view::open_link)
     case BUTTON_VIEW_SHOW_TIP = 'button_view_show_tip';
     case BUTTON_VIEW_SWITCH_TIP = 'button_view_switch_tip';
     // the tooltip of the grey entry in the edit menu of the navbar of the view that shows the page
     case BUTTON_VIEW_USED_TIP = 'button_view_used_tip';
-    case BUTTON_VIEW_EDIT_TIP = 'button_view_edit_tip';
     case SYSTEM_BUTTON_IMPORT = 'system_button_import';
     case SYSTEM_BUTTON_EXPORT = 'system_button_export';
     // the button that links the selected object to the shown object e.g. a formula to a phrase
@@ -2524,6 +3541,61 @@ enum messages: string
     // around the counted seconds of the loading text e.g. "since 3 sec"
     case PAGE_LOADING_SINCE = 'page_loading_since';
     case PAGE_LOADING_SECONDS = 'page_loading_seconds';
+    // the step that a slow page is doing now, shown below the loading text (see rest_call::send_loading_step)
+    case PAGE_LOADING_STEP_DATA = 'page_loading_step_data';
+    case PAGE_LOADING_STEP_VALUES = 'page_loading_step_values';
+    case PAGE_LOADING_STEP_RESULTS = 'page_loading_step_results';
+    case PAGE_LOADING_STEP_PHRASES = 'page_loading_step_phrases';
+    case PAGE_LOADING_STEP_PHRASE_DATA = 'page_loading_step_phrase_data';
+    case PAGE_LOADING_STEP_VIEW = 'page_loading_step_view';
+    case PAGE_LOADING_STEP_FORMULAS = 'page_loading_step_formulas';
+    // the steps of the setup of a page before its view (see frontend::start_cache)
+    case PAGE_LOADING_STEP_USER_DATA = 'page_loading_step_user_data';
+    case PAGE_LOADING_STEP_TYPES = 'page_loading_step_types';
+    case PAGE_LOADING_STEP_CONFIG = 'page_loading_step_config';
+    // the creation of the html after the api calls (see rest_call::send_build_step)
+    case PAGE_LOADING_STEP_BUILD = 'page_loading_step_build';
+    // the step of a call for one named object e.g. the phrase data of a calculator page
+    case PAGE_LOADING_STEP_DATA_OF = 'page_loading_step_data_of';
+    case PAGE_LOADING_STEP_VALUES_OF = 'page_loading_step_values_of';
+    case PAGE_LOADING_STEP_RESULTS_OF = 'page_loading_step_results_of';
+    case PAGE_LOADING_STEP_FORMULAS_OF = 'page_loading_step_formulas_of';
+    case PAGE_LOADING_STEP_PHRASES_OF = 'page_loading_step_phrases_of';
+    // the steps of the creation of the html of a table or a calculator page (ui_list::MESSAGES_BY_STEP)
+    case PAGE_LOADING_STEP_START_PAGE_DATA = 'page_loading_step_start_page_data';
+    case PAGE_LOADING_STEP_TABLE_NUMBERS = 'page_loading_step_table_numbers';
+    case PAGE_LOADING_STEP_TABLE_COLUMNS = 'page_loading_step_table_columns';
+    case PAGE_LOADING_STEP_TABLE_RESULTS = 'page_loading_step_table_results';
+    case PAGE_LOADING_STEP_TABLE_CHECK = 'page_loading_step_table_check';
+    case PAGE_LOADING_STEP_TABLE_SOURCES = 'page_loading_step_table_sources';
+    case PAGE_LOADING_STEP_TABLE_DEFINITIONS = 'page_loading_step_table_definitions';
+    case PAGE_LOADING_STEP_TABLE_HTML = 'page_loading_step_table_html';
+    case PAGE_LOADING_STEP_TABLE_CHARTS = 'page_loading_step_table_charts';
+    case PAGE_LOADING_STEP_CALC_CHECK = 'page_loading_step_calc_check';
+    case PAGE_LOADING_STEP_CALC_COPIES = 'page_loading_step_calc_copies';
+    case PAGE_LOADING_STEP_CHECK_MISSING = 'page_loading_step_check_missing';
+    case PAGE_LOADING_STEP_CHECK_PAGE_LIST = 'page_loading_step_check_page_list';
+    case PAGE_LOADING_STEP_CHECK_CALC = 'page_loading_step_check_calc';
+    case PAGE_LOADING_STEP_CHECK_EXPRESSION = 'page_loading_step_check_expression';
+    case PAGE_LOADING_STEP_RECALCULATE = 'page_loading_step_recalculate';
+    case PAGE_LOADING_STEP_SENSITIVITY_CHANGES = 'page_loading_step_sensitivity_changes';
+    case PAGE_LOADING_STEP_SENSITIVITY_TEXT = 'page_loading_step_sensitivity_text';
+    case PAGE_LOADING_STEP_SENSITIVITY_VERDICT = 'page_loading_step_sensitivity_verdict';
+    case PAGE_LOADING_STEP_CALC_INPUT = 'page_loading_step_calc_input';
+    case PAGE_LOADING_STEP_CALC_NUMBERS = 'page_loading_step_calc_numbers';
+    case PAGE_LOADING_STEP_CALC_TABLE = 'page_loading_step_calc_table';
+    case PAGE_LOADING_STEP_CALC_SENSITIVITY = 'page_loading_step_calc_sensitivity';
+    case PAGE_LOADING_STEP_CALC_VERDICT = 'page_loading_step_calc_verdict';
+    case PAGE_LOADING_STEP_CALC_PAGE_CHECK = 'page_loading_step_calc_page_check';
+    case PAGE_LOADING_STEP_CALC_DIAGRAMS = 'page_loading_step_calc_diagrams';
+    case PAGE_LOADING_STEP_CALC_DETAILS = 'page_loading_step_calc_details';
+    case PAGE_LOADING_STEP_CALC_NOTES = 'page_loading_step_calc_notes';
+    case PAGE_LOADING_STEP_CALC_SOURCES = 'page_loading_step_calc_sources';
+    case PAGE_LOADING_STEP_CALC_SCRIPT = 'page_loading_step_calc_script';
+    case PAGE_LOADING_STEP_PDF_CACHE = 'page_loading_step_pdf_cache';
+    case PAGE_LOADING_STEP_PDF_LEAD = 'page_loading_step_pdf_lead';
+    case PAGE_LOADING_STEP_PDF_HTML = 'page_loading_step_pdf_html';
+    case PAGE_LOADING_STEP_PDF_SETUP = 'page_loading_step_pdf_setup';
     case FOOTER_LICENCE_UNLESS = 'footer_licence_unless';
     case FOOTER_OF_VERSION = 'footer_of_version';
     case FOOTER_UNDER_THE = 'footer_under_the';
@@ -2545,9 +3617,22 @@ enum messages: string
     // added to the tooltip above with the name of the shown object
     case NAVBAR_ADD_VIEW_FOR_TIP = 'navbar_add_view_for_tip';
     case NAVBAR_SERVER_ADMIN = 'navbar_server_admin';
+    // the sub header of the im- and export entries at the end of the edit menu
+    case NAVBAR_IM_EXPORT = 'navbar_im_export';
+    // the sub header of the import of a json file for every user and of the users for an admin (import_items)
+    case NAVBAR_IMPORT = 'navbar_import';
+    case NAVBAR_IMPORT_JSON = 'navbar_import_json';
+    case NAVBAR_IMPORT_USERS = 'navbar_import_users';
     case NAVBAR_LOGIN = 'navbar_login';
     case NAVBAR_SIGNUP = 'navbar_signup';
+    // the switch between the dark and the light mode of the user menu (see html_base::theme_switch)
+    case NAVBAR_DARK_MODE = 'navbar_dark_mode';
+    case NAVBAR_DARK_MODE_TIP = 'navbar_dark_mode_tip';
+    case NAVBAR_LIGHT_MODE = 'navbar_light_mode';
+    case NAVBAR_LIGHT_MODE_TIP = 'navbar_light_mode_tip';
     case NAVBAR_SETTINGS = 'navbar_settings';
+    // the job dashboard of a logged-in user (views::USER_JOBS, see system_page::user_jobs)
+    case NAVBAR_JOBS = 'navbar_jobs';
     case NAVBAR_DASHBOARD = 'navbar_dashboard';
     case NAVBAR_LOGOUT = 'navbar_logout';
 
@@ -2561,6 +3646,17 @@ enum messages: string
     case ABOUT_PORTFOLIO_MGMT = 'about_portfolio_mgmt';
     case ABOUT_TREAM_DEMO = 'about_tream_demo';
     case ABOUT_GITHUB_LINK = 'about_github_link';
+    // the links of the about page to the entry documents of /docs/ (see http/docs.php)
+    case ABOUT_DOCS = 'about_docs';
+    case ABOUT_DOC_INTRO = 'about_doc_intro';
+    case ABOUT_DOC_CONCEPT = 'about_doc_concept';
+    case ABOUT_DOC_FAQ = 'about_doc_faq';
+    // the text before the bank account for a donation on the about page
+    case ABOUT_DONATION = 'about_donation';
+    // the title and text of http/docs.php if the url names no document of /docs/
+    case DOC_NOT_FOUND = 'doc_not_found';
+    // the tooltip of the grey edit icon of http/docs.php for a user who is no admin
+    case DOC_CHANGE_ADMIN_ONLY = 'doc_change_admin_only';
 
     case UNDO = 'undo';
     case FIND = 'find';
@@ -2989,6 +4085,254 @@ enum messages: string
     case SYSTEM_DB_FIELD_WORD_NAME = 'system_db_field_word_name';
     case SYSTEM_DB_FIELD_WORDS = 'system_db_field_words';
 
+    // the language of an api request (rest_ctrl::LANGUAGE) that languages.csv does not name
+    case LANGUAGE_UNKNOWN = 'language_unknown';
+
+    // verb names (verbs.json) keyed by 'verb_' . <field> . '_' . <verb code_id> with the field name,
+    // name_plural, name_reverse or name_plural_reverse; a field that is empty in verbs.json has no case
+    case VERB_NAME_NOT_SET = 'verb_name_not_set';
+    case VERB_NAME_IS = 'verb_name_is';
+    case VERB_NAME_PLURAL_IS = 'verb_name_plural_is';
+    case VERB_NAME_REVERSE_IS = 'verb_name_reverse_is';
+    case VERB_NAME_PLURAL_REVERSE_IS = 'verb_name_plural_reverse_is';
+    case VERB_NAME_CONTAINS = 'verb_name_contains';
+    case VERB_NAME_PLURAL_CONTAINS = 'verb_name_plural_contains';
+    case VERB_NAME_REVERSE_CONTAINS = 'verb_name_reverse_contains';
+    case VERB_NAME_PLURAL_REVERSE_CONTAINS = 'verb_name_plural_reverse_contains';
+    case VERB_NAME_KIND_OF = 'verb_name_kind_of';
+    case VERB_NAME_PLURAL_KIND_OF = 'verb_name_plural_kind_of';
+    case VERB_NAME_REVERSE_KIND_OF = 'verb_name_reverse_kind_of';
+    case VERB_NAME_PLURAL_REVERSE_KIND_OF = 'verb_name_plural_reverse_kind_of';
+    case VERB_NAME_NAME_OF = 'verb_name_name_of';
+    case VERB_NAME_PLURAL_NAME_OF = 'verb_name_plural_name_of';
+    case VERB_NAME_REVERSE_NAME_OF = 'verb_name_reverse_name_of';
+    case VERB_NAME_PLURAL_REVERSE_NAME_OF = 'verb_name_plural_reverse_name_of';
+    case VERB_NAME_MUST_BE_ONE_OF = 'verb_name_must_be_one_of';
+    case VERB_NAME_PLURAL_MUST_BE_ONE_OF = 'verb_name_plural_must_be_one_of';
+    case VERB_NAME_CAN_BE_PART_OF = 'verb_name_can_be_part_of';
+    case VERB_NAME_PLURAL_CAN_BE_PART_OF = 'verb_name_plural_can_be_part_of';
+    case VERB_NAME_REVERSE_CAN_BE_PART_OF = 'verb_name_reverse_can_be_part_of';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_PART_OF = 'verb_name_plural_reverse_can_be_part_of';
+    case VERB_NAME_CAN_CONTAIN = 'verb_name_can_contain';
+    case VERB_NAME_PLURAL_CAN_CONTAIN = 'verb_name_plural_can_contain';
+    case VERB_NAME_REVERSE_CAN_CONTAIN = 'verb_name_reverse_can_contain';
+    case VERB_NAME_PLURAL_REVERSE_CAN_CONTAIN = 'verb_name_plural_reverse_can_contain';
+    case VERB_NAME_SELECTOR = 'verb_name_selector';
+    case VERB_NAME_PLURAL_SELECTOR = 'verb_name_plural_selector';
+    case VERB_NAME_REVERSE_SELECTOR = 'verb_name_reverse_selector';
+    case VERB_NAME_PLURAL_REVERSE_SELECTOR = 'verb_name_plural_reverse_selector';
+    case VERB_NAME_OF = 'verb_name_of';
+    case VERB_NAME_PLURAL_OF = 'verb_name_plural_of';
+    case VERB_NAME_REVERSE_OF = 'verb_name_reverse_of';
+    case VERB_NAME_PLURAL_REVERSE_OF = 'verb_name_plural_reverse_of';
+    case VERB_NAME_IN = 'verb_name_in';
+    case VERB_NAME_PLURAL_IN = 'verb_name_plural_in';
+    case VERB_NAME_AND = 'verb_name_and';
+    case VERB_NAME_PLURAL_AND = 'verb_name_plural_and';
+    case VERB_NAME_REVERSE_AND = 'verb_name_reverse_and';
+    case VERB_NAME_PLURAL_REVERSE_AND = 'verb_name_plural_reverse_and';
+    case VERB_NAME_TO = 'verb_name_to';
+    case VERB_NAME_PLURAL_TO = 'verb_name_plural_to';
+    case VERB_NAME_ON = 'verb_name_on';
+    case VERB_NAME_PLURAL_ON = 'verb_name_plural_on';
+    case VERB_NAME_REVERSE_ON = 'verb_name_reverse_on';
+    case VERB_NAME_PLURAL_REVERSE_ON = 'verb_name_plural_reverse_on';
+    case VERB_NAME_WITH = 'verb_name_with';
+    case VERB_NAME_PLURAL_WITH = 'verb_name_plural_with';
+    case VERB_NAME_BETWEEN = 'verb_name_between';
+    case VERB_NAME_PLURAL_BETWEEN = 'verb_name_plural_between';
+    case VERB_NAME_BY_PARTS = 'verb_name_by_parts';
+    case VERB_NAME_PLURAL_BY_PARTS = 'verb_name_plural_by_parts';
+    case VERB_NAME_SYMBOL = 'verb_name_symbol';
+    case VERB_NAME_PLURAL_SYMBOL = 'verb_name_plural_symbol';
+    case VERB_NAME_REVERSE_SYMBOL = 'verb_name_reverse_symbol';
+    case VERB_NAME_PLURAL_REVERSE_SYMBOL = 'verb_name_plural_reverse_symbol';
+    case VERB_NAME_ALIAS = 'verb_name_alias';
+    case VERB_NAME_PLURAL_ALIAS = 'verb_name_plural_alias';
+    case VERB_NAME_REVERSE_ALIAS = 'verb_name_reverse_alias';
+    case VERB_NAME_PLURAL_REVERSE_ALIAS = 'verb_name_plural_reverse_alias';
+    case VERB_NAME_ACRONYM = 'verb_name_acronym';
+    case VERB_NAME_PLURAL_ACRONYM = 'verb_name_plural_acronym';
+    case VERB_NAME_REVERSE_ACRONYM = 'verb_name_reverse_acronym';
+    case VERB_NAME_PLURAL_REVERSE_ACRONYM = 'verb_name_plural_reverse_acronym';
+    case VERB_NAME_CAN_BE_SYMBOL = 'verb_name_can_be_symbol';
+    case VERB_NAME_PLURAL_CAN_BE_SYMBOL = 'verb_name_plural_can_be_symbol';
+    case VERB_NAME_REVERSE_CAN_BE_SYMBOL = 'verb_name_reverse_can_be_symbol';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_SYMBOL = 'verb_name_plural_reverse_can_be_symbol';
+    case VERB_NAME_CAN_BE = 'verb_name_can_be';
+    case VERB_NAME_PLURAL_CAN_BE = 'verb_name_plural_can_be';
+    case VERB_NAME_REVERSE_CAN_BE = 'verb_name_reverse_can_be';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE = 'verb_name_plural_reverse_can_be';
+    case VERB_NAME_HAS = 'verb_name_has';
+    case VERB_NAME_PLURAL_HAS = 'verb_name_plural_has';
+    case VERB_NAME_REVERSE_HAS = 'verb_name_reverse_has';
+    case VERB_NAME_PLURAL_REVERSE_HAS = 'verb_name_plural_reverse_has';
+    case VERB_NAME_CAN = 'verb_name_can';
+    case VERB_NAME_PLURAL_CAN = 'verb_name_plural_can';
+    case VERB_NAME_CAN_HAVE = 'verb_name_can_have';
+    case VERB_NAME_PLURAL_CAN_HAVE = 'verb_name_plural_can_have';
+    case VERB_NAME_CAN_GET = 'verb_name_can_get';
+    case VERB_NAME_PLURAL_CAN_GET = 'verb_name_plural_can_get';
+    case VERB_NAME_PER = 'verb_name_per';
+    case VERB_NAME_PLURAL_PER = 'verb_name_plural_per';
+    case VERB_NAME_TIMES = 'verb_name_times';
+    case VERB_NAME_PLURAL_TIMES = 'verb_name_plural_times';
+    case VERB_NAME_REVERSE_TIMES = 'verb_name_reverse_times';
+    case VERB_NAME_PLURAL_REVERSE_TIMES = 'verb_name_plural_reverse_times';
+    case VERB_NAME_MEASURE_TYPE = 'verb_name_measure_type';
+    case VERB_NAME_PLURAL_MEASURE_TYPE = 'verb_name_plural_measure_type';
+    case VERB_NAME_REVERSE_MEASURE_TYPE = 'verb_name_reverse_measure_type';
+    case VERB_NAME_PLURAL_REVERSE_MEASURE_TYPE = 'verb_name_plural_reverse_measure_type';
+    case VERB_NAME_SCALED = 'verb_name_scaled';
+    case VERB_NAME_PLURAL_SCALED = 'verb_name_plural_scaled';
+    case VERB_NAME_REVERSE_SCALED = 'verb_name_reverse_scaled';
+    case VERB_NAME_PLURAL_REVERSE_SCALED = 'verb_name_plural_reverse_scaled';
+    case VERB_NAME_WEIGHTED = 'verb_name_weighted';
+    case VERB_NAME_PLURAL_WEIGHTED = 'verb_name_plural_weighted';
+    case VERB_NAME_REVERSE_WEIGHTED = 'verb_name_reverse_weighted';
+    case VERB_NAME_PLURAL_REVERSE_WEIGHTED = 'verb_name_plural_reverse_weighted';
+    case VERB_NAME_EXPECTED_FROM = 'verb_name_expected_from';
+    case VERB_NAME_PLURAL_EXPECTED_FROM = 'verb_name_plural_expected_from';
+    case VERB_NAME_REVERSE_EXPECTED_FROM = 'verb_name_reverse_expected_from';
+    case VERB_NAME_PLURAL_REVERSE_EXPECTED_FROM = 'verb_name_plural_reverse_expected_from';
+    case VERB_NAME_FOLLOW = 'verb_name_follow';
+    case VERB_NAME_PLURAL_FOLLOW = 'verb_name_plural_follow';
+    case VERB_NAME_REVERSE_FOLLOW = 'verb_name_reverse_follow';
+    case VERB_NAME_PLURAL_REVERSE_FOLLOW = 'verb_name_plural_reverse_follow';
+    case VERB_NAME_AFTER = 'verb_name_after';
+    case VERB_NAME_PLURAL_AFTER = 'verb_name_plural_after';
+    case VERB_NAME_REVERSE_AFTER = 'verb_name_reverse_after';
+    case VERB_NAME_PLURAL_REVERSE_AFTER = 'verb_name_plural_reverse_after';
+    case VERB_NAME_BEFORE = 'verb_name_before';
+    case VERB_NAME_PLURAL_BEFORE = 'verb_name_plural_before';
+    case VERB_NAME_REVERSE_BEFORE = 'verb_name_reverse_before';
+    case VERB_NAME_PLURAL_REVERSE_BEFORE = 'verb_name_plural_reverse_before';
+    case VERB_NAME_RANK = 'verb_name_rank';
+    case VERB_NAME_PLURAL_RANK = 'verb_name_plural_rank';
+    case VERB_NAME_REVERSE_RANK = 'verb_name_reverse_rank';
+    case VERB_NAME_PLURAL_REVERSE_RANK = 'verb_name_plural_reverse_rank';
+    case VERB_NAME_TIME_JUMP = 'verb_name_time_jump';
+    case VERB_NAME_PLURAL_TIME_JUMP = 'verb_name_plural_time_jump';
+    case VERB_NAME_REVERSE_TIME_JUMP = 'verb_name_reverse_time_jump';
+    case VERB_NAME_PLURAL_REVERSE_TIME_JUMP = 'verb_name_plural_reverse_time_jump';
+    case VERB_NAME_TERM_JUMP = 'verb_name_term_jump';
+    case VERB_NAME_CAN_CAUSE = 'verb_name_can_cause';
+    case VERB_NAME_PLURAL_CAN_CAUSE = 'verb_name_plural_can_cause';
+    case VERB_NAME_REVERSE_CAN_CAUSE = 'verb_name_reverse_can_cause';
+    case VERB_NAME_PLURAL_REVERSE_CAN_CAUSE = 'verb_name_plural_reverse_can_cause';
+    case VERB_NAME_INFLUENCE = 'verb_name_influence';
+    case VERB_NAME_PLURAL_INFLUENCE = 'verb_name_plural_influence';
+    case VERB_NAME_REVERSE_INFLUENCE = 'verb_name_reverse_influence';
+    case VERB_NAME_PLURAL_REVERSE_INFLUENCE = 'verb_name_plural_reverse_influence';
+    case VERB_NAME_REDUCES = 'verb_name_reduces';
+    case VERB_NAME_PLURAL_REDUCES = 'verb_name_plural_reduces';
+    case VERB_NAME_REVERSE_REDUCES = 'verb_name_reverse_reduces';
+    case VERB_NAME_PLURAL_REVERSE_REDUCES = 'verb_name_plural_reverse_reduces';
+    case VERB_NAME_LIMITS = 'verb_name_limits';
+    case VERB_NAME_PLURAL_LIMITS = 'verb_name_plural_limits';
+    case VERB_NAME_REVERSE_LIMITS = 'verb_name_reverse_limits';
+    case VERB_NAME_PLURAL_REVERSE_LIMITS = 'verb_name_plural_reverse_limits';
+    case VERB_NAME_ENABLES = 'verb_name_enables';
+    case VERB_NAME_PLURAL_ENABLES = 'verb_name_plural_enables';
+    case VERB_NAME_REVERSE_ENABLES = 'verb_name_reverse_enables';
+    case VERB_NAME_PLURAL_REVERSE_ENABLES = 'verb_name_plural_reverse_enables';
+    case VERB_NAME_ADDS_TO = 'verb_name_adds_to';
+    case VERB_NAME_PLURAL_ADDS_TO = 'verb_name_plural_adds_to';
+    case VERB_NAME_REVERSE_ADDS_TO = 'verb_name_reverse_adds_to';
+    case VERB_NAME_PLURAL_REVERSE_ADDS_TO = 'verb_name_plural_reverse_adds_to';
+    case VERB_NAME_COMPETES = 'verb_name_competes';
+    case VERB_NAME_PLURAL_COMPETES = 'verb_name_plural_competes';
+    case VERB_NAME_REVERSE_COMPETES = 'verb_name_reverse_competes';
+    case VERB_NAME_PLURAL_REVERSE_COMPETES = 'verb_name_plural_reverse_competes';
+    case VERB_NAME_AIMS_TO_TRIGGER = 'verb_name_aims_to_trigger';
+    case VERB_NAME_PLURAL_AIMS_TO_TRIGGER = 'verb_name_plural_aims_to_trigger';
+    case VERB_NAME_REVERSE_AIMS_TO_TRIGGER = 'verb_name_reverse_aims_to_trigger';
+    case VERB_NAME_PLURAL_REVERSE_AIMS_TO_TRIGGER = 'verb_name_plural_reverse_aims_to_trigger';
+    case VERB_NAME_LOWERS_BARRIER = 'verb_name_lowers_barrier';
+    case VERB_NAME_PLURAL_LOWERS_BARRIER = 'verb_name_plural_lowers_barrier';
+    case VERB_NAME_REVERSE_LOWERS_BARRIER = 'verb_name_reverse_lowers_barrier';
+    case VERB_NAME_PLURAL_REVERSE_LOWERS_BARRIER = 'verb_name_plural_reverse_lowers_barrier';
+    case VERB_NAME_CAN_USE = 'verb_name_can_use';
+    case VERB_NAME_PLURAL_CAN_USE = 'verb_name_plural_can_use';
+    case VERB_NAME_REVERSE_CAN_USE = 'verb_name_reverse_can_use';
+    case VERB_NAME_PLURAL_REVERSE_CAN_USE = 'verb_name_plural_reverse_can_use';
+    case VERB_NAME_USES = 'verb_name_uses';
+    case VERB_NAME_PLURAL_USES = 'verb_name_plural_uses';
+    case VERB_NAME_REVERSE_USES = 'verb_name_reverse_uses';
+    case VERB_NAME_PLURAL_REVERSE_USES = 'verb_name_plural_reverse_uses';
+    case VERB_NAME_USED_BY = 'verb_name_used_by';
+    case VERB_NAME_PLURAL_USED_BY = 'verb_name_plural_used_by';
+    case VERB_NAME_REVERSE_USED_BY = 'verb_name_reverse_used_by';
+    case VERB_NAME_PLURAL_REVERSE_USED_BY = 'verb_name_plural_reverse_used_by';
+    case VERB_NAME_USED_FOR = 'verb_name_used_for';
+    case VERB_NAME_PLURAL_USED_FOR = 'verb_name_plural_used_for';
+    case VERB_NAME_REVERSE_USED_FOR = 'verb_name_reverse_used_for';
+    case VERB_NAME_PLURAL_REVERSE_USED_FOR = 'verb_name_plural_reverse_used_for';
+    case VERB_NAME_ISSUE = 'verb_name_issue';
+    case VERB_NAME_PLURAL_ISSUE = 'verb_name_plural_issue';
+    case VERB_NAME_REVERSE_ISSUE = 'verb_name_reverse_issue';
+    case VERB_NAME_PLURAL_REVERSE_ISSUE = 'verb_name_plural_reverse_issue';
+    case VERB_NAME_CAN_BE_MADE_OF = 'verb_name_can_be_made_of';
+    case VERB_NAME_PLURAL_CAN_BE_MADE_OF = 'verb_name_plural_can_be_made_of';
+    case VERB_NAME_REVERSE_CAN_BE_MADE_OF = 'verb_name_reverse_can_be_made_of';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_MADE_OF = 'verb_name_plural_reverse_can_be_made_of';
+    case VERB_NAME_CAN_BE_PACKED_IN = 'verb_name_can_be_packed_in';
+    case VERB_NAME_PLURAL_CAN_BE_PACKED_IN = 'verb_name_plural_can_be_packed_in';
+    case VERB_NAME_REVERSE_CAN_BE_PACKED_IN = 'verb_name_reverse_can_be_packed_in';
+    case VERB_NAME_PLURAL_REVERSE_CAN_BE_PACKED_IN = 'verb_name_plural_reverse_can_be_packed_in';
+    case VERB_NAME_SUPPORTS = 'verb_name_supports';
+    case VERB_NAME_PLURAL_SUPPORTS = 'verb_name_plural_supports';
+    case VERB_NAME_REVERSE_SUPPORTS = 'verb_name_reverse_supports';
+    case VERB_NAME_PLURAL_REVERSE_SUPPORTS = 'verb_name_plural_reverse_supports';
+    case VERB_NAME_EXPLAINS = 'verb_name_explains';
+    case VERB_NAME_PLURAL_EXPLAINS = 'verb_name_plural_explains';
+    case VERB_NAME_REVERSE_EXPLAINS = 'verb_name_reverse_explains';
+    case VERB_NAME_PLURAL_REVERSE_EXPLAINS = 'verb_name_plural_reverse_explains';
+    case VERB_NAME_REFINES = 'verb_name_refines';
+    case VERB_NAME_PLURAL_REFINES = 'verb_name_plural_refines';
+    case VERB_NAME_REVERSE_REFINES = 'verb_name_reverse_refines';
+    case VERB_NAME_PLURAL_REVERSE_REFINES = 'verb_name_plural_reverse_refines';
+    case VERB_NAME_EVIDENCE = 'verb_name_evidence';
+    case VERB_NAME_PLURAL_EVIDENCE = 'verb_name_plural_evidence';
+    case VERB_NAME_REVERSE_EVIDENCE = 'verb_name_reverse_evidence';
+    case VERB_NAME_PLURAL_REVERSE_EVIDENCE = 'verb_name_plural_reverse_evidence';
+    case VERB_NAME_ANALOGOUS = 'verb_name_analogous';
+    case VERB_NAME_PLURAL_ANALOGOUS = 'verb_name_plural_analogous';
+    case VERB_NAME_REVERSE_ANALOGOUS = 'verb_name_reverse_analogous';
+    case VERB_NAME_PLURAL_REVERSE_ANALOGOUS = 'verb_name_plural_reverse_analogous';
+    case VERB_NAME_SINGLE_ATTEMPT = 'verb_name_single_attempt';
+    case VERB_NAME_PLURAL_SINGLE_ATTEMPT = 'verb_name_plural_single_attempt';
+    case VERB_NAME_REVERSE_SINGLE_ATTEMPT = 'verb_name_reverse_single_attempt';
+    case VERB_NAME_PLURAL_REVERSE_SINGLE_ATTEMPT = 'verb_name_plural_reverse_single_attempt';
+    case VERB_NAME_TERM_NEEDED = 'verb_name_term_needed';
+    case VERB_NAME_ALTERNATIVE_FOLLOW = 'verb_name_alternative_follow';
+    case VERB_NAME_PLURAL_ALTERNATIVE_FOLLOW = 'verb_name_plural_alternative_follow';
+    case VERB_NAME_REVERSE_ALTERNATIVE_FOLLOW = 'verb_name_reverse_alternative_follow';
+    case VERB_NAME_PLURAL_REVERSE_ALTERNATIVE_FOLLOW = 'verb_name_plural_reverse_alternative_follow';
+
+    // the translations of a named object (docs/llm/json_structure.md "Translations")
+    // the system log text of a name that is shown in the default language, because it has no translation
+    case TRANSLATION_MISSING = 'translation_missing';
+    case IMPORT_TRANSLATIONS_NOT_AN_OBJECT = 'import_translations_not_an_object';
+    case IMPORT_TRANSLATION_LANGUAGE_UNKNOWN = 'import_translation_language_unknown';
+    case IMPORT_TRANSLATION_DEFAULT_LANGUAGE = 'import_translation_default_language';
+    case IMPORT_TRANSLATION_FIELD_NOT_ALLOWED = 'import_translation_field_not_allowed';
+    case TRANSLATION_NAME_USED = 'translation_name_used';
+
+    // the texts of the static start page of config.yaml, each by its config.yaml key below startup
+    // (pinned_pages::startup_msg_id); config.yaml keeps the English text, which en.yaml repeats, so both are kept in sync;
+    // the pinned views have their name and tooltip in each of their languages in config.yaml (pinned_pages::pinned_views)
+    case STARTUP_WELCOME_TEXT = 'startup_welcome_text';
+    case STARTUP_INTRO_LINK = 'startup_intro_link';
+    case STARTUP_SEARCH_TEXT = 'startup_search_text';
+    case STARTUP_LOGIN_TEXT = 'startup_login_text';
+
+    // the labels of the static start page that are not in config.yaml (see html_base::start_labels)
+    case START_PAGE_TITLE = 'start_page_title';
+    // the examples are the names of the suggestions of index.html, which the search finds only by the English name
+    case START_PAGE_SEARCH_PLACEHOLDER = 'start_page_search_placeholder';
+    case LOGIN = 'login';
+
     public const array FORM_TYPE_SELECTOR_LABELS_SORT_BY_ALPHA_WITH_DEFAULT = [
         self::FORM_SELECT_PHRASE_TYPE,
         self::FORM_SELECT_FORMULA_TYPE,
@@ -3008,6 +4352,7 @@ enum messages: string
         self::FORM_SELECT_PHRASE,
         self::FORM_SELECT_PHRASE_FROM,
         self::FORM_SELECT_PHRASE_TO,
+        self::FORM_SELECT_PHRASE_REF,
         self::FORM_SELECT_PHRASE_ROW,
         self::FORM_SELECT_PHRASE_COL,
         self::FORM_SELECT_PHRASE_COL_SUB,

@@ -1,8 +1,10 @@
 #!/bin/bash
 
-# must be in current project lib external directory
-# e.g. /home/user/PhpProjects/zukunft.com/external_lib/
-# prepare once with: chmod 777 link_external.sh
+# must be run from the project root directory
+# e.g. /home/user/PhpProjects/zukunft.com
+# prepare once with: chmod u+x script/link_external.sh
+GREEN='\033[0;32m'
+NC='\033[0m'
 CURRENT_DIR=$(pwd)
 
 if [[ "$CURRENT_DIR" == */zukunft.com ]]; then

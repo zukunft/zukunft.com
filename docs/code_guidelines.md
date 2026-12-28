@@ -4,8 +4,9 @@ for coding new features the target process is before committing:
     1. create a unit test for the new feature
     2. code the feature and fix the unit tests and code smells
     3. create and fix the database read, write and integration test for the new feature if needed
-    4. run the unit tests using /test/test_unit.php and if successful run the complete test using /test/test.php
-    5. if all tests are fine commit and push
+    4. run the unit tests using /test/test_unit.php and if successful the tests that are likely to break by the change using /test/test_part.php (after /test/reset_db.php and /test/test_re_pin.php if a database id may have shifted), because the complete test /test/test.php takes almost an hour on a normal pc at the moment
+    5. as the final run before the commit run the complete test using /test/test.php, which must be error free
+    6. if all tests are fine commit and push
 
 if the database is corrupted by a mistake /test/reset_db.php can be used to recreate the database
 
@@ -174,7 +175,20 @@ log_debug   - write to the log only if a request contains the debug parameter or
 log_info    - write a message to the system log for later debugging (make sure that this is part of the round-robin clean-up process)
 log_warning - write a message to the system and user log so that the user can see the hist of the warning messages that he has created (and that he can flag some for an issue to be solved)
 log_err     - write a message to the system, admin and user log so that the issue can be solved either by an admin or even be a developer
+log_err_reported - like log_err, for an error that the code adds with its own text to $msg right after the call
+log_err_msg - like log_err, and the generic internal notice with the log link for the user on $msg
 log_fatal   - log a fatal error message, send a message to the admin and call a database clean-up
+
+which of the three error functions to use:
+
+| has $msg | adds its own text for this error to $msg right after the call | use                                                       |
+|----------|-----------------------------------------------------------------|-----------------------------------------------------------|
+| false    | false                                                           | log_err($txt)                                             |
+| false    | true                                                            | not possible: use log_err($txt) and give the function a $msg |
+| true     | false                                                           | log_err_msg($txt, $msg)                                   |
+| true     | true                                                            | log_err_reported($txt), then the add to $msg              |
+
+the reason and the examples are in docs/llm/structure.md "log_err, log_err_reported or log_err_msg"
 
 ## debug display functions
 

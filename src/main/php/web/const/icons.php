@@ -44,7 +44,7 @@ class icons
 
     // Font Awesome solid (fas) — the full css class string ready to drop into class="..."
     const string EDIT = 'fas fa-edit';
-    // shown in the views tab of an object page to set the view as the default view of the object
+    // shown in the edit menu of the navbar to set the view as the default view of the object
     const string VIEW_SWITCH = 'fas fa-shuffle';
     // shown to add a new object e.g. a source of a value or a formula of a word; the regular (outlined)
     // square plus is the Font Awesome 6 name of fa-plus-square-o, so no v4 shim css is needed
@@ -77,5 +77,11 @@ class icons
     const string SORT_DOWN = 'fas fa-sort-down';
     // the small save button of a value that is changed in place e.g. a setting of the settings page
     const string SAVE = 'fas fa-floppy-disk';
+    // in front of the text of the buttons of a calculator page by their keyword: the add button of a
+    // repeated input, a file import, the download and the link to the printable report
+    const string CALC_ADD = 'fas fa-plus';
+    const string CALC_IMPORT = 'fas fa-file-import';
+    const string CALC_DOWNLOAD = 'fas fa-download';
+    const string CALC_REPORT = 'fas fa-file-pdf';
 
 }

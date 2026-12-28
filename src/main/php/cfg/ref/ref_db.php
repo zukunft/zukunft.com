@@ -41,6 +41,10 @@ include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
+// loaded via word_db.php; not included here, because change_log includes this file before change_log is defined
+// and language.php includes the change log classes, so the include would be a fatal loop; the const list that
+// uses the language is evaluated only when it is used
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'source_fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'ref_fields.php';
@@ -53,6 +57,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
@@ -104,7 +109,9 @@ class ref_db
         [ref_fields::FLD_EX_KEY, self::FLD_EX_KEY_SQL_TYP, sql_field_default::NOT_NULL, sql::INDEX, '', ref_fields::FLD_EX_KEY_COM],
     );
     // list of fields that must be set, but CAN be changed by the user
+    // the language is part of the key of the user table, so a user row can be the translation of the reference
     const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
         [ref_fields::FLD_EX_KEY, self::FLD_EX_KEY_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', ref_fields::FLD_EX_KEY_COM],
     );
     // list of fields that CAN be changed by the user

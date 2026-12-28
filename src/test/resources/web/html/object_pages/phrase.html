@@ -9,10 +9,65 @@
         <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
         <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
     </head>
     <body>
         <nav  class="navbar site-header fixed-top">
-            <a href="/http/view.php" title="zukunft.com" class="navbar-brand">
+            <a href="/" title="zukunft.com" class="navbar-brand">
                 <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
             </a>
             <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
@@ -52,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -73,6 +136,11 @@
                                 <li>
                                     <a href="/http/view.php?m=1&amp;q=de" title="German">
                                         Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
                                     </a>
                                 </li>
                                 <li>
@@ -153,13 +221,18 @@
                 π (unit symbol)
             </a>
             <br>
+            triple phrase with link to a given page:
+            <a href="/http/view.php?m=2&amp;id=-5" title="ratio of the circumference of a circle to its diameter">
+                π (unit symbol)
+            </a>
+            <br>
             <h4>
                 values of city of Zurich as a table
             </h4>
             as table:
             <div class="container text-center">
                 <h5>
-                    <a href="/http/view.php?m=4&amp;id=107" title="Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.">
+                    <a href="/http/view.php?m=4&amp;id=199" title="Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.">
                         city of Zurich
                     </a>
                 </h5>
@@ -174,12 +247,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=217">
+                        <a href="/http/view.php?m=3&amp;id=295">
                             Zurich
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=14254187">
+                        <a href="/http/view.php?m=5&amp;id=19366087">
                             123.46
                         </a>
                         <sup>
@@ -197,11 +270,11 @@
             as table:
             <div class="container text-center">
                 <h4>
-                    <a href="/http/view.php?m=4&amp;id=105">
+                    <a href="/http/view.php?m=4&amp;id=197">
                         global problems
                     </a>
                     ,
-                    <a href="/http/view.php?m=3&amp;id=235">
+                    <a href="/http/view.php?m=3&amp;id=316">
                         potential
                     </a>
                 </h4>
@@ -209,53 +282,53 @@
             <table class="table">
                 <tr>
                     <th>
-                        <a href="/http/view.php?m=3&amp;id=209">
+                        <a href="/http/view.php?m=3&amp;id=287">
                             problem
                         </a>
                     </th>
                     <th>
-                        <a href="/http/view.php?m=3&amp;id=238">
+                        <a href="/http/view.php?m=3&amp;id=319">
                             loss
                         </a>
                         in
-                        <a href="/http/view.php?m=3&amp;id=284">
+                        <a href="/http/view.php?m=3&amp;id=365">
                             trillion
                         </a>
-                        <a href="/http/view.php?m=3&amp;id=288">
+                        <a href="/http/view.php?m=3&amp;id=369">
                             EUR
                         </a>
                     </th>
                     <th class="d-none d-md-table-cell">
-                        <a href="/http/view.php?m=3&amp;id=378">
+                        <a href="/http/view.php?m=3&amp;id=470">
                             reason
                         </a>
                     </th>
                     <th>
-                        <a href="/http/view.php?m=3&amp;id=227">
+                        <a href="/http/view.php?m=3&amp;id=308">
                             solution
                         </a>
                     </th>
                     <th>
-                        <a href="/http/view.php?m=3&amp;id=236">
+                        <a href="/http/view.php?m=3&amp;id=317">
                             gain
                         </a>
                         in
-                        <a href="/http/view.php?m=3&amp;id=159">
+                        <a href="/http/view.php?m=3&amp;id=226">
                             billion
                         </a>
-                        <a href="/http/view.php?m=3&amp;id=283">
-                            htp
+                        <a href="/http/view.php?m=3&amp;id=364">
+                            HTP
                         </a>
                     </th>
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=127">
+                        <a href="/http/view.php?m=4&amp;id=225" title="the long-term rise in Earth&#039;s average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.">
                             global warming
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066015219220622">
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-3h_3l_">
                             31.5
                         </a>
                         <sup>
@@ -267,12 +340,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=259">
+                        <a href="/http/view.php?m=4&amp;id=364" title="a transparent, publicly calculated climate tariff that prices the emissions of imports and exports and thereby stops carbon leakage (concept paper section 3)">
                             reduce climate gas emissions
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=21-0D-%2Fz-0T_2P_">
+                        <a href="/http/view.php?m=5&amp;id=3g-1n-1V-1W_3g_">
                             35.2
                         </a>
                         <sup>
@@ -284,12 +357,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=246" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+                        <a href="/http/view.php?m=3&amp;id=327" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
                             populism
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013079535758">
+                        <a href="/http/view.php?m=5&amp;id=1m-35_3h_3l_">
                             23.8
                         </a>
                         <sup>
@@ -301,12 +374,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=210">
+                        <a href="/http/view.php?m=4&amp;id=311" title="decisions based on precise and neutral knowledge instead of the emotional impulse of the group (concept paper section 4)">
                             avoid wrong decisions
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=1G-0D-0T_1q_2P_">
+                        <a href="/http/view.php?m=5&amp;id=2r-1n-1W_35_3g_">
                             34.1
                         </a>
                         <sup>
@@ -318,12 +391,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=264" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
+                        <a href="/http/view.php?m=3&amp;id=345" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
                             poverty
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013080715406">
+                        <a href="/http/view.php?m=5&amp;id=1m-3N_3h_3l_">
                             20.4
                         </a>
                         <sup>
@@ -335,12 +408,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=263">
+                        <a href="/http/view.php?m=3&amp;id=344" title="systematic investigation to discover new knowledge">
                             research
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=0D-0T_25_26_2P_">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3M_3N_3g_">
                             34.1
                         </a>
                         <sup>
@@ -352,12 +425,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=262" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+                        <a href="/http/view.php?m=3&amp;id=343" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
                             health
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013080584334">
+                        <a href="/http/view.php?m=5&amp;id=1m-3L_3h_3l_">
                             13.6
                         </a>
                         <sup>
@@ -369,12 +442,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=265">
+                        <a href="/http/view.php?m=3&amp;id=346" title="A tax is a mandatory financial charge imposed on a taxpayer by a governmental organisation to fund government spending and public expenditures.">
                             taxes
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=0D-0T_24_27_2P_">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3L_3O_3g_">
                             8.8
                         </a>
                         <sup>
@@ -386,12 +459,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=266" title="process of teaching and learning">
+                        <a href="/http/view.php?m=3&amp;id=347" title="process of teaching and learning">
                             education
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013080846478">
+                        <a href="/http/view.php?m=5&amp;id=1m-3P_3h_3l_">
                             9.4
                         </a>
                         <sup>
@@ -403,12 +476,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=267">
+                        <a href="/http/view.php?m=3&amp;id=348" title="an outlay of money for goods or services">
                             spending
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=0D-0T_28_29_2P_">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3P_3Q_3g_">
                             14.3
                         </a>
                         <sup>
@@ -428,7 +501,7 @@
                     About
                 </a>
                 &middot;
-                <a href="/http/privacy_policy.html">
+                <a href="/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

@@ -57,6 +57,11 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message;
 class system_time_list
 {
 
+    // the config.yaml path of the milliseconds from which a request is critical
+    // (pod > hardware > usage > response time > millisecond > warning)
+    const array WARNING_PATH = [words::WARNING, words::MILLISECOND, triples::RESPONSE_TIME, words::USAGE, words::HARDWARE, words::POD];
+
+
     /*
      *  object vars
      */
@@ -200,17 +205,13 @@ class system_time_list
     /**
      * @param user_message $msg to report a problem of the config lookup
      * @return int the milliseconds from which a request is critical
-     *             (config.yaml pod > limits > usage > response time > millisecond > warning)
      */
     static function critical_limit(user_message $msg): int
     {
         global $ui_sys;
         $limit = def::FALLBACK_RESPONSE_TIME_WARNING;
         if ($ui_sys?->cfg !== null) {
-            $limit = (int)$ui_sys->cfg->get_by(
-                [words::WARNING, words::MILLISECOND, triples::RESPONSE_TIME, words::USAGE, words::LIMITS, words::POD],
-                $msg, def::FALLBACK_RESPONSE_TIME_WARNING
-            );
+            $limit = (int)$ui_sys->cfg->get_by(self::WARNING_PATH, $msg, def::FALLBACK_RESPONSE_TIME_WARNING);
         }
         return $limit;
     }

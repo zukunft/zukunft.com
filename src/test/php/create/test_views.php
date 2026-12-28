@@ -44,6 +44,7 @@ include_once paths::MODEL_VIEW . 'view_relation_list.php';
 include_once paths::MODEL_VIEW . 'term_view.php';
 include_once paths::MODEL_VIEW . 'term_view_list.php';
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::SHARED_TYPES . 'share_types.php';
 include_once paths::SHARED_TYPES . 'view_styles.php';
@@ -66,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view_list;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
@@ -340,7 +342,7 @@ class test_views extends test_objects
         $msk->set_type(view_types::ENTRY, new user_message($this->env->usr1));
         $msk->set_style(view_styles::COL_SM_4, new user_message($this->env->usr1));
         $msk->set_usage(test_const::DUMMY_USAGE_VIEW);
-        $msk->exclude();
+        $msk->include();
         $msk->set_share_id($sys->typ_lst->shr_typ->id(share_types::GROUP));
         $msk->set_protection_id($sys->typ_lst->ptc_typ->id(protection_types::USER));
         return $msk;
@@ -618,7 +620,7 @@ class test_views extends test_objects
     function view_relation_filled(): view_relation
     {
         global $sys;
-        // TODO Prio 0 maybe use msk_rel instead of mrl
+        // TODO Prio 2 maybe use msk_rel instead of mrl
         $mrl = $this->view_relation();
         $mrl->description = test_const::VIEW_RELATION_COM;
         $mrl->exclude();
@@ -649,6 +651,20 @@ class test_views extends test_objects
         // TODO Prio 3 maybe used the added test view and component
         //$msk_rel->set_parent($this->view_filled_add());
         //$msk_rel->set_child($this->view_part_filled_add());
+        return $msk_rel;
+    }
+
+    /**
+     * @return view_relation with all fields set that links two test views with reserved names, because the db write
+     *         test adds both linked views and removes them again, which must never touch a seed view
+     */
+    function view_relation_test_views_add(): view_relation
+    {
+        $msk = new view($this->env->usr1);
+        $msk->set_name(views::TEST_CHILD_NAME);
+        $msk_rel = $this->view_relation_filled_add();
+        $msk_rel->set_parent($this->view_filled_add());
+        $msk_rel->set_child($msk);
         return $msk_rel;
     }
 
@@ -692,6 +708,21 @@ class test_views extends test_objects
         $trm_msk->set_predicate(view_link_types::DEFAULT);
         $trm_msk->set_view($this->view_math());
         return $trm_msk;
+    }
+
+    /**
+     * @return array the database row of the standard test link of a term to a view e.g. for the row mapper tests
+     */
+    function term_view_row(): array
+    {
+        $trm_msk = $this->term_view();
+        return [
+            term_view::FLD_ID => $trm_msk->id(),
+            term_view::FLD_FROM => $trm_msk->term()->id(),
+            term_view::FLD_PREDICATE => $trm_msk->predicate_id(),
+            term_view::FLD_TO => $trm_msk->get_view()->id(),
+            fields::FLD_DESCRIPTION => $trm_msk->description,
+        ];
     }
 
     function term_view_filled(): term_view

@@ -9,10 +9,65 @@
         <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
         <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
     </head>
     <body>
         <nav  class="navbar site-header fixed-top">
-            <a href="/http/view.php" title="zukunft.com" class="navbar-brand">
+            <a href="/" title="zukunft.com" class="navbar-brand">
                 <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
             </a>
             <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
@@ -52,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -73,6 +136,11 @@
                                 <li>
                                     <a href="/http/view.php?m=1&amp;q=de" title="German">
                                         Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
                                     </a>
                                 </li>
                                 <li>
@@ -143,11 +211,17 @@
                             </option>
                             <option value="cache">
                             </option>
+                            <option value="cbam">
+                            </option>
+                            <option value="colour mode">
+                            </option>
                             <option value="columns">
                             </option>
                             <option value="database">
                             </option>
                             <option value="default">
+                            </option>
+                            <option value="font">
                             </option>
                             <option value="initial">
                             </option>
@@ -165,6 +239,8 @@
                             </option>
                             <option value="pod">
                             </option>
+                            <option value="pv">
+                            </option>
                             <option value="retry">
                             </option>
                             <option value="row limit">
@@ -172,6 +248,8 @@
                             <option value="select">
                             </option>
                             <option value="start delay">
+                            </option>
+                            <option value="startup">
                             </option>
                             <option value="suggested">
                             </option>
@@ -183,7 +261,11 @@
                             </option>
                             <option value="types">
                             </option>
+                            <option value="url">
+                            </option>
                             <option value="user">
+                            </option>
+                            <option value="view name">
                             </option>
                         </datalist>
                         <button type="submit" class="btn">
@@ -301,6 +383,29 @@
                                             </dt>
                                             <dd>
                                                 5
+                                            </dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <dl>
+                                            <dt>
+                                                font
+                                            </dt>
+                                            <dd>
+                                                serif
+                                            </dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <dl>
+                                            <dt>
+                                                colour mode
+                                            </dt>
+                                            <dd>
+                                                2
+                                                <span class="config-file-value">
+                                                    default 1
+                                                </span>
                                             </dd>
                                         </dl>
                                     </li>
@@ -463,6 +568,62 @@
                                             </ul>
                                         </details>
                                     </li>
+                                    <li>
+                                        <details class="config-node" id="cfg-system/startup">
+                                            <summary>
+                                                startup
+                                            </summary>
+                                            <ul class="config-tree">
+                                                <li>
+                                                    <details class="config-node" id="cfg-system/startup/pv">
+                                                        <summary>
+                                                            pv
+                                                        </summary>
+                                                        <ul class="config-tree">
+                                                            <li>
+                                                                <dl>
+                                                                    <dt>
+                                                                        url
+                                                                    </dt>
+                                                                    <dd>
+                                                                        /http/view.php?m=4&amp;id=1954
+                                                                    </dd>
+                                                                </dl>
+                                                            </li>
+                                                            <li>
+                                                                <dl>
+                                                                    <dt>
+                                                                        view name
+                                                                    </dt>
+                                                                    <dd>
+                                                                    </dd>
+                                                                </dl>
+                                                            </li>
+                                                        </ul>
+                                                    </details>
+                                                </li>
+                                                <li>
+                                                    <details class="config-node" id="cfg-system/startup/cbam">
+                                                        <summary>
+                                                            cbam
+                                                        </summary>
+                                                        <ul class="config-tree">
+                                                            <li>
+                                                                <dl>
+                                                                    <dt>
+                                                                        view name
+                                                                    </dt>
+                                                                    <dd>
+                                                                        Calculator
+                                                                    </dd>
+                                                                </dl>
+                                                            </li>
+                                                        </ul>
+                                                    </details>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </li>
                                 </ul>
                             </details>
                         </li>
@@ -477,7 +638,7 @@
                     About
                 </a>
                 &middot;
-                <a href="/http/privacy_policy.html">
+                <a href="/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

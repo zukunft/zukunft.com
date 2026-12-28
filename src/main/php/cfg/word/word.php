@@ -92,6 +92,7 @@ include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
@@ -107,6 +108,8 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+// for used_by_data; loaded via value.php like in triple.php
+//include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_VERB . 'verb_db.php';
 include_once paths::MODEL_VERB . 'verb_list.php';
 // for sandbox_related::views_assigned, which cannot include it itself
@@ -153,6 +156,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -166,6 +170,7 @@ use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_related;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
@@ -282,6 +287,13 @@ class word extends sandbox_code_id
     // references; refs have no impact, so the frontend keeps the database (id) order
     public ?ref_list $references_related = null;
 
+    // the names of the 'is a' concepts that conceptnet suggests for a new word e.g. "city" for Hamburg,
+    // which the add view offers as triples (see ref_link_wikipedia::suggest_from_url)
+    public array $suggested_parents = [];
+    // the translated steps of the suggestions e.g. "get data from wikipedia 'https://en.wikipedia.org/wiki/Hamburg'",
+    // which the add view shows to the user in this order
+    public array $suggest_steps = [];
+
     // the views that can show this word: its own default view plus the default views of
     // its parent words; populated lazily by load_views_related() and only emitted via
     // api_json_array() when the api_types::INCL_RELATED flag is set
@@ -359,10 +371,8 @@ class word extends sandbox_code_id
         string       $name_fld = word_fields::FLD_NAME,
         string       $type_fld = phrase::FLD_TYPE): bool
     {
-        parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
-        // map the fields whenever the row has been mapped (id set), not based on the parent return,
-        // because an error left on $msg by an earlier operation must not lead to a half mapped word
-        if ($this->id() != 0) {
+        $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
+        if ($result) {
             if (array_key_exists(word_fields::FLD_PLURAL, $db_row)) {
                 $this->plural = $db_row[word_fields::FLD_PLURAL];
             }
@@ -508,6 +518,43 @@ class word extends sandbox_code_id
         return $msg->is_ok();
     }
 
+    /**
+     * @return array the json fields of the texts of a word that can be translated, which includes the plural
+     */
+    function translation_fields(): array
+    {
+        return array_merge(parent::translation_fields(), [json_fields::PLURAL]);
+    }
+
+    /**
+     * @return array the database fields of the texts of a word that can be translated, which includes the plural
+     */
+    function translation_db_fields(): array
+    {
+        return array_merge(parent::translation_db_fields(), [word_fields::FLD_PLURAL]);
+    }
+
+    /**
+     * set the texts of this word from a translation including the plural
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        parent::set_translation($trl);
+        $this->plural = $trl->plural;
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row including the plural
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->plural = $db_row[word_fields::FLD_PLURAL];
+        return $trl;
+    }
+
 
     /*
      * api
@@ -533,6 +580,10 @@ class word extends sandbox_code_id
             if ($typ_lst->phrase_names()) {
                 $vars[json_fields::ID] = $this->id();
                 $vars[json_fields::NAME] = $this->name();
+                // e.g. so that the settings page finds the font setting by the code id of its word
+                if ($this->get_code_id() != null) {
+                    $vars[json_fields::CODE_ID] = $this->get_code_id();
+                }
             } else {
                 $vars = parent::api_json_array($typ_lst, $msg, $usr);
                 $vars[json_fields::PLURAL] = $this->plural;
@@ -567,10 +618,9 @@ class word extends sandbox_code_id
                     // word (idor); see sandbox_multi::is_readable_by, same gate as api/valueList
                     $this->values_related?->filter_readable_by($usr);
                     if ($this->values_related != null and !$this->values_related->is_empty()) {
-                        // INCL_PHRASES so each value carries its group phrases, which the
-                        // frontend needs for the value name and to sort the list by impact
+                        // with the group phrases and the source of each value (api_type_list::VALUES_RELATED)
                         $vars[json_fields::VALUES] = $this->values_related->api_json_array(
-                            new api_type_list([api_types::INCL_PHRASES]), $msg, $usr);
+                            $typ_lst->values_related(), $msg, $usr);
                     }
                     if ($this->formulas_related == null and !$typ_lst->test_mode()) {
                         $this->load_formulas_related($msg);
@@ -628,6 +678,10 @@ class word extends sandbox_code_id
                     $vars = array_merge($vars,
                         new sandbox_related()->views_assigned_array($this->views_assigned, $msg, $usr));
                     $vars = array_merge($vars, $this->api_overwrites_array($typ_lst, $msg, $usr));
+                }
+                // a new word has no related data, but the suggestions of the add word button of a search
+                if ($this->id() == 0) {
+                    $vars = array_merge($vars, $this->suggestions_array($msg, $usr));
                 }
             }
         } elseif ($this->is_excluded() and $typ_lst->with_excluded_id()) {
@@ -689,7 +743,7 @@ class word extends sandbox_code_id
      */
     function load_values_related(user_message $msg): void
     {
-        $this->values_related = $this->reload_value_list($msg, 1, value_list::read_limit());
+        $this->values_related = $this->reload_value_list($msg, 0, value_list::read_limit());
     }
 
     /**
@@ -705,16 +759,15 @@ class word extends sandbox_code_id
     }
 
     /**
-     * load the formulas assigned to the ancestor phrases of this word (the full 'is a' / 'is symbol
-     * for' chain) into the in-memory parent_formulas_related list so that api_json_array() can emit
+     * load the formulas assigned to the ancestor phrases of this word (phrase::formula_ancestors)
+     * into the in-memory parent_formulas_related list so that api_json_array() can emit
      * them per ancestor under the INCL_RELATED flag; an ancestor without formulas is skipped
      * @param user_message $msg to enrich with problems and suggested solutions
      */
     function load_parent_formulas_related(user_message $msg): void
     {
         $result = [];
-        // all ancestors via any up-relation (is a, is symbol for, ...), nearest first
-        foreach ($this->phrase_list()->foaf_parents($msg)->lst() as $par_phr) {
+        foreach ($this->phrase()->formula_ancestors($msg)->lst() as $par_phr) {
             $frm_lst = new formula_list($this->get_user());
             $frm_lst->load_by_phr($par_phr, $msg);
             if (!$frm_lst->is_empty()) {
@@ -722,6 +775,26 @@ class word extends sandbox_code_id
             }
         }
         $this->parent_formulas_related = $result;
+    }
+
+    /**
+     * @param user_message $msg to collect the problems while creating the json of the references
+     * @param user|null $usr the user who has requested the suggestions
+     * @return array the suggested references and 'is a' concepts of a new word, empty without suggestions
+     */
+    private function suggestions_array(user_message $msg, ?user $usr): array
+    {
+        $vars = [];
+        if ($this->references_related != null and !$this->references_related->is_empty()) {
+            $vars[json_fields::REFERENCES] = $this->references_related->api_json_array([], $msg, $usr);
+        }
+        if ($this->suggested_parents != []) {
+            $vars[json_fields::SUGGESTED_PARENTS] = $this->suggested_parents;
+        }
+        if ($this->suggest_steps != []) {
+            $vars[json_fields::SUGGEST_STEPS] = $this->suggest_steps;
+        }
+        return $vars;
     }
 
     /**
@@ -762,7 +835,7 @@ class word extends sandbox_code_id
             }
         }
         // a word without an own default view and without parent views is shown with the system
-        // default word view, so the views tab of the word page offers at least this view
+        // default word view, so the edit menu of the word page offers at least this view
         if ($msk_lst->is_empty()) {
             $msk = new view($this->get_user());
             $msk->load_by_code_id(views_shared::WORD, $msg);
@@ -902,7 +975,8 @@ class word extends sandbox_code_id
         if (count($this->ref_lst) > 0) {
             $ref_lst = [];
             foreach ($this->ref_lst as $ref) {
-                $ref_lst[] = $ref->export_json($msg, []);
+                // without load e.g. for a unit test, because a ref has translations (docs/llm/dev-log/2026-12-09_language_L4a.md)
+                $ref_lst[] = $ref->export_json($msg, [], $do_load);
             }
             $vars[json_fields::REFS] = $ref_lst;
         }
@@ -1162,11 +1236,11 @@ class word extends sandbox_code_id
 
     /**
      * get a list of values related to this word
-     * @param int $page the offset / page
+     * @param int $page the page, starting with 0
      * @param int $size the number of values that should be returned
      * @return value_list a list object with the most relevant values related to this word
      */
-    function reload_value_list(user_message $msg, int $page = 1, int $size = sql_db::ROW_LIMIT): value_list
+    function reload_value_list(user_message $msg, int $page = 0, int $size = sql_db::ROW_LIMIT): value_list
     {
         $val_lst = new value_list($this->get_user());
         // the values of a symbol or alias belong to the page too (see phrase::value_selection),
@@ -1434,7 +1508,18 @@ class word extends sandbox_code_id
      */
     function fill(word|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
+        global $sys;
+
         $msg = parent::fill($obj, $usr_req);
+        // an import without type has the default type, but an expression must find the formula of a formula word;
+        // the types are only looked up for two different types, because e.g. the config load fills words before the types are loaded
+        $obj_typ_id = $obj->type_id($msg);
+        if ($obj_typ_id !== null and $obj_typ_id !== $this->type_id) {
+            $frm_typ_id = $sys->typ_lst->phr_typ->id(phrase_types::FORMULA_LINK);
+            if ($obj_typ_id === $frm_typ_id and $this->type_id === $sys->typ_lst->phr_typ->default_id()) {
+                $this->type_id = $frm_typ_id;
+            }
+        }
         if ($this->plural === null and $obj->plural != null) {
             $this->plural = $obj->plural;
         }
@@ -1781,7 +1866,7 @@ class word extends sandbox_code_id
         $db_con->set_class(word::class);
         $db_con->set_usr($this->get_user()->id);
         $db_con->set_fields(array(fields::FLD_VIEW));
-        $db_con->set_join_usr_count_fields(array(user_db::FLD_ID), word::class);
+        $db_con->set_join_usr_count_fields(array(user_db::FLD_ID), word::class, $this->id());
         $qp = new sql_par(self::class);
         $qp->name = 'word_view_most_used';
         $db_con->set_name($qp->name);
@@ -1789,25 +1874,6 @@ class word extends sandbox_code_id
         $qp->par = $db_con->get_par();
 
         return $qp;
-    }
-
-    /**
-     * calculates how many times a word is used, because this can be helpful for sorting
-     */
-    function calc_usage_old(): bool
-    {
-        global $db_con;
-
-        // TODO Prio 2 recreate based on the group
-        /*
-        $sql = 'UPDATE words t
-             SET ' . $db_con->sf("values") . ' = (
-          SELECT COUNT(group_id)
-            FROM group g
-           WHERE g.phrase_id = t.word_id);';
-        $db_con->exe_try('Calculate word usage', $sql);
-        */
-        return true;
     }
 
 
@@ -1885,6 +1951,20 @@ class word extends sandbox_code_id
         if ($this->get_view_id() > 0) {
             $has_cfg = true;
         }
+        // the impact and the refs are part of the export (see export_json), so a name-only entry would lose them
+        if ($this->impact != null) {
+            $has_cfg = true;
+        }
+        if (count($this->ref_lst) > 0) {
+            $has_cfg = true;
+        }
+        // only the translations in memory e.g. of an import, because a check of the database
+        // would load them a second time in the export (see word_list::export_json)
+        if ($this->trl_lst != null) {
+            if (!$this->trl_lst->is_empty()) {
+                $has_cfg = true;
+            }
+        }
         return $has_cfg;
     }
 
@@ -1904,6 +1984,57 @@ class word extends sandbox_code_id
         } else {
             return false;
         }
+    }
+
+    /**
+     * a word that a value, a result, a formula or a triple still uses is only excluded for the user
+     * by del(), because the delete would also delete its values and triples (del_links)
+     *
+     * @param user_message $msg to enrich with problems and suggested solutions
+     * @return bool true if the word must not be deleted, but only excluded for the user
+     */
+    function used_by_someone_else(user_message $msg): bool
+    {
+        return parent::used_by_someone_else($msg) or $this->used_by_data($msg);
+    }
+
+    /**
+     * the values and results first, because they are lost by a delete
+     * the data that the deleting user has excluded counts too, because other users may still use it
+     *
+     * @param user_message $msg to enrich with problems and suggested solutions
+     * @return bool true if a value, a result, a formula or a triple uses this word, false for a word without id
+     */
+    function used_by_data(user_message $msg): bool
+    {
+        // a word that is not in the database cannot be used by any data
+        if ($this->id() == 0) {
+            return false;
+        }
+        $phr = $this->phrase();
+        $val_lst = new value_list($this->get_user());
+        $val_lst->load_by_phr($phr, $msg, 1, 0, true);
+        $used = !$val_lst->is_empty();
+        if (!$used) {
+            $res_lst = new result_list($this->get_user());
+            $res_lst->load_by_phrase($phr, $msg);
+            $used = !$res_lst->is_empty();
+        }
+        if (!$used) {
+            // a formula linked to the word or a formula expression that names it
+            $frm_lst = new formula_list($this->get_user());
+            $frm_lst->load_by_phr($phr, $msg, true);
+            $frm_ref_lst = new formula_list($this->get_user());
+            $frm_ref_lst->load_by_word_ref($this, $msg, true);
+            $used = (!$frm_lst->is_empty() or !$frm_ref_lst->is_empty());
+        }
+        if (!$used) {
+            // a triple with this word as from or to
+            $trp_lst = new triple_list($this->get_user());
+            $trp_lst->load_by_phr($phr, $msg, null, foaf_direction::BOTH, true);
+            $used = !$trp_lst->is_empty();
+        }
+        return $used;
     }
 
     /**
@@ -2138,7 +2269,10 @@ class word extends sandbox_code_id
         // TODO Prio 2 review
         // do not overwrite a type with the default value
         // because this is set also if not specified by the import
-        if ($this->type_id($msg) == $sys->typ_lst->phr_typ->default_id() and $obj->type_id($msg) !== null) {
+        // e.g. a use case that names the system word "name" must not give it the normal type;
+        // only a new word (compared with the empty object, id 0) gets the default type
+        if ($this->type_id($msg) == $sys->typ_lst->phr_typ->default_id()
+            and ($obj->type_id($msg) !== null or $obj->id() != 0)) {
             // if not the user table
             if (!$sc_par_lst->is_usr_tbl()) {
                 $change_typ = false;
@@ -2181,22 +2315,7 @@ class word extends sandbox_code_id
                 $obj->view
             );
         }
-        // TODO Prio 2 move to language forms
-        if ($obj->plural !== $this->plural) {
-            if ($do_log) {
-                $lst->add_field(
-                    sql::FLD_LOG_FIELD_PREFIX . word_fields::FLD_PLURAL,
-                    $sys->typ_lst->cng_fld->id($table_id . word_fields::FLD_PLURAL),
-                    change::FLD_FIELD_ID_SQL_TYP
-                );
-            }
-            $lst->add_field(
-                word_fields::FLD_PLURAL,
-                $this->plural,
-                word_db::FLD_PLURAL_SQL_TYP,
-                $obj->plural
-            );
-        }
+        $lst->add_plural($this, $obj, $do_log, $table_id);
         if ($obj->impact !== $this->impact) {
             if ($do_log) {
                 $lst->add_field(

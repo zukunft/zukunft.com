@@ -9,7 +9,7 @@ PREPARE component_by_name (bigint, text) AS
                s.ui_msg_code_id_exception,
                s.ui_msg_value_exception,
                CASE WHEN (u.component_name  <> ''  IS NOT TRUE) THEN s.component_name         ELSE u.component_name         END AS component_name,
-               CASE WHEN (u.description     <> ''  IS NOT TRUE) THEN s.description            ELSE u.description            END AS description,
+               CASE WHEN (u.description            IS     NULL) THEN s.description            ELSE u.description            END AS description,
                CASE WHEN (u.component_type_id      IS     NULL) THEN s.component_type_id      ELSE u.component_type_id      END AS component_type_id,
                CASE WHEN (u.view_style_id          IS     NULL) THEN s.view_style_id          ELSE u.view_style_id          END AS view_style_id,
                CASE WHEN (u.word_id_row            IS     NULL) THEN s.word_id_row            ELSE u.word_id_row            END AS word_id_row,
@@ -25,5 +25,6 @@ PREPARE component_by_name (bigint, text) AS
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
                                 AND u.user_id = $1
+                                AND u.language_id = 1
          WHERE (u.component_name = $2 OR (s.component_name = $2
            AND u.component_name IS NULL));

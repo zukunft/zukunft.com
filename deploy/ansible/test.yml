@@ -1,0 +1,11 @@
+---
+# the pod for the user acceptance tests: the release branch in the test environment
+# run: ansible-playbook -i inventory.ini test.yml --ask-vault-pass [-e zukunft_initial_install=true]
+- name: Install zukunft.com for the user acceptance tests
+  hosts: zukunft_test
+  become: true
+  vars:
+    zukunft_env: test
+    zukunft_branch: release
+  roles:
+    - zukunft

@@ -72,7 +72,7 @@ if ($db_con->is_open()) {
     // the urls of the slow requests can contain the data that a user has requested, so they are admin-only
     // like the system log; the own html frontend calls this api server-to-server, so the validated browsing
     // user in url_var::USER is only trusted for a call of this pod itself (see api/sysLogList)
-    $load_usr = $usr->data_user($data_usr_id, $msg, server_guard::from_own_pod());
+    $load_usr = $usr->data_user($data_usr_id, $msg, server_guard::from_own_frontend());
     if ($load_usr->is_admin() or $load_usr->is_system()) {
         $slw_lst = new system_time_slow_list();
         $slw_lst->load($msg);

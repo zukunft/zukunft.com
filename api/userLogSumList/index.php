@@ -72,7 +72,7 @@ if ($db_con->is_open()) {
     // the server time per user shows who uses the pod how much, so it is admin-only like the slow
     // requests; the own html frontend calls this api server-to-server, so the validated browsing
     // user in url_var::USER is only trusted for a call of this pod itself (see api/sysLogList)
-    $load_usr = $usr->data_user($data_usr_id, $msg, server_guard::from_own_pod());
+    $load_usr = $usr->data_user($data_usr_id, $msg, server_guard::from_own_frontend());
     if ($load_usr->is_admin() or $load_usr->is_system()) {
         $usr_log_sum_lst = new user_log_sum_list();
         $usr_log_sum_lst->load($msg);

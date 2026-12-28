@@ -1,4 +1,5 @@
 -- --------------------------------------------------------
+
 --
 -- indexes for table formulas
 --
@@ -16,6 +17,7 @@ ALTER TABLE formulas
 ALTER TABLE user_formulas
     ADD KEY user_formulas_formula_idx (formula_id),
     ADD KEY user_formulas_user_idx (user_id),
+    ADD KEY user_formulas_language_idx (language_id),
     ADD KEY user_formulas_formula_name_idx (formula_name),
     ADD KEY user_formulas_formula_type_idx (formula_type_id),
     ADD KEY user_formulas_view_idx (view_id);

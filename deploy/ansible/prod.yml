@@ -1,0 +1,12 @@
+---
+# the production pod: the master branch in the prod environment, never with the tests
+# run: ansible-playbook -i inventory.ini prod.yml --ask-vault-pass [-e zukunft_initial_install=true]
+- name: Install zukunft.com for production
+  hosts: zukunft_prod
+  become: true
+  vars:
+    zukunft_env: prod
+    zukunft_branch: master
+    zukunft_run_tests: false
+  roles:
+    - zukunft

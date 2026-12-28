@@ -382,7 +382,7 @@ class ui_select
         foreach ($chosen->lst() as $phr) {
             $par = url_var::PHRASE_LIST . url_var::EQ . $chosen_ids
                 . url_var::ADD . url_var::UNLINK_PHRASE . url_var::EQ . $phr->id();
-            $url = $html->url_back($form_name, 0, $url_arr, $par);
+            $url = $html->url_back_as_named($form_name, 0, $url_arr, $par);
             $names[] = $phr->name_link() . $html->ref($url, $icon, $tip, styles::HEADING_ICON_INLINE, true);
         }
         if ($names == []) {
@@ -408,7 +408,7 @@ class ui_select
         $html = new html_base();
 
         $result = $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::VALUE_DEFAULT_ID);
+        $result .= $html->form_view_hidden(views::VALUE, prefix: url_var::BACK);
         return $result;
     }
 
@@ -510,7 +510,7 @@ class ui_select
         if ($chosen_ids != '') {
             array_unshift($preset, url_var::PHRASE_LIST . url_var::EQ . $chosen_ids);
         }
-        $url = $html->url_back(views::VALUE_ADD_DETAIL_ID, 0, $url_arr, implode(url_var::ADD, $preset));
+        $url = $html->url_back(views::VALUE_ADD_DETAIL, 0, $url_arr, implode(url_var::ADD, $preset));
         $link = $html->ref($url, $mtr->txt(msg_id::SYSTEM_BUTTON_MORE_DETAILS));
         return $html->div($link, view_styles::TEXT_LEFT);
     }

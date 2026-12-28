@@ -96,7 +96,7 @@ if ($db_con->is_open()) {
         if ($found) {
             if ($usr->is_admin() or $db_usr->id() == $usr->id) {
                 $result = $db_usr->api_json([], $msg);
-            } elseif (server_guard::from_own_pod()) {
+            } elseif (server_guard::from_own_frontend()) {
                 $result = $db_usr->api_json_core([], $msg);
             } else {
                 $msg->add_message_text('not permitted');

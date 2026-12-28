@@ -1,4 +1,4 @@
 <!DOCTYPE html>
-<script>const p = new URLSearchParams(location.search); p.set('m', '14'); location.replace('/http/view.php?' + p);</script>
-<noscript><meta http-equiv="refresh" content="0; url=/http/view.php?m=14"></noscript>
+<script>const p = new URLSearchParams(location.search); p.set('m', 'login_activate'); location.replace('/http/view.php?' + p);</script>
+<noscript><meta http-equiv="refresh" content="0; url=/http/view.php?m=login_activate"></noscript>
 </html>

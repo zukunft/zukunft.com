@@ -18,10 +18,16 @@ BEGIN
     DELETE
       FROM user_term_views
      WHERE term_view_id = _term_view_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE term_view_delete_log_user_call
+        (bigint, smallint, smallint, text, text, text, bigint, smallint, bigint, bigint) AS
+SELECT term_view_delete_log_user
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10);
 
 SELECT term_view_delete_log_user
        (3::bigint,

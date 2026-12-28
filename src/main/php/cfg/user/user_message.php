@@ -55,12 +55,16 @@ namespace Zukunft\ZukunftCom\main\php\cfg\user;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::DB . 'sql_type_list.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -74,6 +78,8 @@ class user_message extends Message
     // and who should see the problem descriptions
     // and the suggested solutions
     public user|null $usr;
+    // the database id of the language of the request (rest_ctrl::LANGUAGE), e.g. to load the names in this language
+    public int $lan_id = languages::DEFAULT_ID;
     private int|null $checksum = null;
 
     // the start time for longer processes
@@ -152,12 +158,16 @@ class user_message extends Message
 
     /**
      * create user message list without errors but with the original user
-     * @return user_message empty but with the same user
+     * @return user_message empty but with the same user and the same language
      */
     function clone_reset(): user_message
     {
         $msg = new user_message();
         $msg->usr = $this->usr;
+        // the loads of a buffer are done in the language of the request
+        $msg->lan_id = $this->lan_id;
+        // a buffer of a test that expects an internal error expects it too
+        $msg->log_test_only = $this->log_test_only;
         return $msg;
     }
 
@@ -174,6 +184,31 @@ class user_message extends Message
     {
         $this->msg_status = msg_id::OK;
 
+    }
+
+    /**
+     * set the language of the request from the code id of the api parameter rest_ctrl::LANGUAGE
+     * via the type cache; an unknown code is only a warning, so the request is answered in the default language
+     *
+     * @param mixed $code_id the value of the api parameter as given e.g. "de"; null or empty keeps the default language
+     * @return void
+     */
+    function set_language_by_code_id(mixed $code_id): void
+    {
+        global $sys;
+        if ($code_id === null or $code_id === '') {
+            return;
+        }
+        $lan_lst = $sys->typ_lst->lan;
+        if (is_string($code_id) and $lan_lst->has_code_id($code_id)) {
+            $this->lan_id = $lan_lst->id_by_code_id($code_id);
+        } else {
+            // a warning keeps the status ok and no sys log entry, because a wrong url is no problem of the admin
+            $this->add_with_severity(msg_id::LANGUAGE_UNKNOWN, [
+                msg_id::VAR_LANGUAGE => print_r($code_id, true),
+                msg_id::VAR_NAME_LIST => implode(', ', $lan_lst->code_ids())
+            ], msg_id::WARNING);
+        }
     }
 
     /**
@@ -235,7 +270,7 @@ class user_message extends Message
 
     /**
      * create a json array to send the messages to the frontend
-     * TODO Prio 0 move the message status to a shared const object
+     * with the status of the shared Message class, whose values are the consts of the shared enum messages
      * TODO Prio 1 move the text messages to id message and include it in the json
      * TODO Prio 2 add the solution with the prepared job id
      * @return array with the messages
@@ -316,12 +351,13 @@ class user_message extends Message
      */
     function add_info_with_vars(?msg_id $msg_id, array $var_lst): void
     {
-        $this->add($msg_id, $var_lst, true);
+        $this->add_with_severity($msg_id, $var_lst, msg_id::INFO);
     }
 
     /**
      * add a warning message with variables
      * and add the translated message to the log so that the admin can also see it
+     * a finding in the data or the refusal of a change of the user, which the admin cannot act on, uses add_finding_with_vars
      * TODO Prio 3 check if the causing user is added to the log
      *
      * @param msg_id|null $msg_id the message text to add
@@ -329,9 +365,9 @@ class user_message extends Message
      */
     function add_warning_with_vars(?msg_id $msg_id, array $var_lst): void
     {
-        $this->add($msg_id, $var_lst, true);
+        $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
         $msg = $this->get_last_message_translated();
-        log_warning($msg);
+        log_warning_on_msg($msg, $this);
     }
 
     /**
@@ -485,6 +521,30 @@ class user_message extends Message
         $this->added_depending = false;
     }
 
+    /**
+     * @param string $obj_name the object that the requesting user wants to change e.g. the dsp_id of a word
+     * @return bool true if the message has a requesting user, else the missing user is reported to this message
+     */
+    function has_user_for(string $obj_name): bool
+    {
+        $result = ($this->usr?->id() != 0);
+        if (!$result) {
+            $this->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $obj_name]);
+        }
+        return $result;
+    }
+
+    /**
+     * @param sql_type_list $sc_par_lst the parameters of the sql, which say if the change is logged for the requesting user
+     * @param user $obj_usr the user of the changed row
+     * @return user|null the user of the change log: the requesting user of this message e.g. the admin who sets a new
+     *                   owner, if the sql has one, else the user of the row
+     */
+    function log_user(sql_type_list $sc_par_lst, user $obj_usr): ?user
+    {
+        return $sc_par_lst->has_requesting_user() ? $this->usr : $obj_usr;
+    }
+
 
     /*
      * get
@@ -517,6 +577,25 @@ class user_message extends Message
      */
     function all_message_text(): string
     {
+        return $this->message_text($this->var_message_text());
+    }
+
+    /**
+     * the text of all messages, but of the messages with vars only the first errors e.g. for the log of a failed import
+     * @param int $limit the number of errors with vars that are named e.g. the max errors of the import in config.yaml
+     * @return string the message text in the ui language
+     */
+    function error_text(int $limit): string
+    {
+        return $this->message_text($this->var_error_text($limit));
+    }
+
+    /**
+     * @param string $var_part the translated text of the messages with vars
+     * @return string the text messages, the typed messages, the message ids and the given text of the messages with vars
+     */
+    private function message_text(string $var_part): string
+    {
         global $mtr;
         $msg = implode(", ", $this->msg_text);
         $part = '';
@@ -541,13 +620,10 @@ class user_message extends Message
             $msg .= $part;
         }
 
-        // get the text for all messages with vars
-        $part = $this->var_message_text();
-
-        if ($msg != '' and $part <> '') {
-            $msg = $msg . '; ' . $part;
+        if ($msg != '' and $var_part <> '') {
+            $msg = $msg . '; ' . $var_part;
         } else {
-            $msg .= $part;
+            $msg .= $var_part;
         }
         return $msg;
     }

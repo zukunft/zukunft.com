@@ -2,13 +2,13 @@
   "version": "0.0.3",
   "data_version": "0.0.1",
   "pod": "zukunft.com",
-  "description": "Affective political polarization worldwide, encoded from WTW (Willis Towers Watson) Political Risk Index H1 2025, section 'Mapping political polarization around the world'. Figure 3 global time series (1900-2024) included. Narrative findings carry their source; the Figure 3 series is a manual chart digitization and therefore tagged 'assumed value' with a confidence value per point.",
+  "description": "Affective political polarization worldwide, encoded from WTW (Willis Towers Watson) Political Risk Index H1 2025, section 'Mapping political polarization around the world'. Figure 3 global time series (1900-2024) included. Narrative findings carry their source; the Figure 3 series is a manual chart digitization and therefore tagged 'assumed value' with a confidence value per point. Figure 3 'Global average affective polarization' (unit: index, V-Dem expert scale; underlying data: Varieties of Democracy (V-Dem) Project): the 30 points of this series are in the values, each tagged 'assumed' and followed by its 'confidence'. Values manually digitized by reading the Figure 3 curve against its gridlines (axis 1.8-2.6, gridlines every 0.2). They are NOT published numbers. Confidence is per-point; turning points (1915 trough, 1944 spike, 1971 peak, 2003 trough, 2024 top) are more reliable than mid-segment interpolations. Replace with exact V-Dem v2cl_acjst / polarization series values when available.",
   "words": [
     {"name": "affective"},
     {"name": "assumed"},
     {"name": "average"},
     {"name": "confidence", "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."},
-    {"name": "cross-party"},
+    {"name": "cross"},
     {"name": "Democrats"},
     {"name": "displeasure"},
     {"name": "elite"},
@@ -17,6 +17,7 @@
     {"name": "ideological"},
     {"name": "index"},
     {"name": "marriage"},
+    {"name": "party"},
     {"name": "percent", "type": "percent"},
     {"name": "polarization", "description": "Division of a society or its political elite into mutually antagonistic groups."},
     {"name": "political"},
@@ -105,6 +106,7 @@
       "description": "V-Dem-derived expert-rated affective polarization score; scale shown 1.8-2.6 in Figure 3."
     },
     {"name": "share of voters", "from": "share", "verb": "of", "to": "voter", "description": "Percentage of surveyed voters."},
+    {"name": "cross-party", "from": "party", "verb": "kind of", "to": "cross"},
     {"name": "cross-party marriage", "from": "marriage", "verb": "kind of", "to": "cross-party"},
     {
       "name": "displeased if child married across party lines",
@@ -138,21 +140,17 @@
     {
       "name": "WTW Political Risk Index H1 2025",
       "publisher": "Willis Towers Watson (WTW), with Oxford Analytica",
-      "title": "Political Risk Index H1 2025 - Mapping political polarization around the world",
-      "url": "https://willistowerswatson.turtl.co/story/political-risk-index-h1-2025-gated/",
-      "modified": "2025-07-15",
-      "underlying_data": "Varieties of Democracy (V-Dem) Project; Fragile States Index",
-      "verified": "from uploaded PDF, 120 pp., page section 'Mapping political polarization'"
+      "description": "Political Risk Index H1 2025 - Mapping political polarization around the world; modified 2025-07-15; underlying data: Varieties of Democracy (V-Dem) Project; Fragile States Index; verified from uploaded PDF, 120 pp., page section 'Mapping political polarization'. Statements of the report: Affective polarization has been rising rapidly worldwide in recent years on a global-average basis. On the V-Dem-based measure, global affective polarization has shot up since around 2000 to levels unprecedented in modern history. Surges in polarization in democracies tend to be accompanied by the rise of populist movements and increased political violence. Truth-and-reconciliation processes (Uruguay, Timor-Leste, Chile) and international war (post-WWII Norway, Luxembourg, Denmark; Ukraine) have historically reduced polarization. The WTW measure relies on expert assessments (V-Dem, Fragile States Index) rather than opinion polls, which the report itself notes is probably less accurate than poll-based measures.",
+      "url": "https://willistowerswatson.turtl.co/story/political-risk-index-h1-2025-gated/"
     },
     {
       "name": "Iyengar Sood Lelkes 2012",
-      "title": "Affect, Not Ideology: A Social Identity Perspective on Polarization",
-      "note_for_user_not_in_schema": "Cited by WTW as the now-classic 2012 reframing; DOI not printed in the PDF and not verified here."
+      "description": "Affect, Not Ideology: A Social Identity Perspective on Polarization; cited by WTW as the now-classic 2012 reframing; DOI not printed in the PDF and not verified here."
     }
   ],
   "values": [
     {
-      "phrases": [
+      "words": [
         "global average affective polarization",
         "United States",
         "share of voters",
@@ -160,243 +158,211 @@
         "1960",
         "percent"
       ],
-      "number": 5,
+      "number": 0.05,
       "source": "WTW Political Risk Index H1 2025",
       "description": "US share of voters displeased by cross-party marriage, 1960 (~5%)"
     },
     {
-      "phrases": ["share of voters", "Republicans", "displeased if child married across party lines", "2010", "percent"],
-      "number": 40,
+      "words": ["share of voters", "Republicans", "displeased if child married across party lines", "2010", "percent"],
+      "number": 0.4,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Republican voters, above 40% by 2010"
     },
     {
-      "phrases": ["share of voters", "Democrats", "displeased if child married across party lines", "2010", "percent"],
-      "number": 30,
+      "words": ["share of voters", "Democrats", "displeased if child married across party lines", "2010", "percent"],
+      "number": 0.3,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Democratic voters, ~30% by 2010"
     },
     {
-      "phrases": ["share of voters", "displeased if child married across party lines", "2016", "percent"],
-      "number": 60,
+      "words": ["share of voters", "displeased if child married across party lines", "2016", "percent"],
+      "number": 0.6,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Both parties exceeded 60% in 2016"
     },
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1900", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1900", "assumed"],
       "number": 2.07,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1900", "confidence value"], "number": 0.6},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1900", "confidence"], "number": 0.6},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1905", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1905", "assumed"],
       "number": 2.06,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1905", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1905", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1910", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1910", "assumed"],
       "number": 2.05,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1910", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1910", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1915", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1915", "assumed"],
       "number": 2.02,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1915", "confidence value"], "number": 0.6},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1915", "confidence"], "number": 0.6},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1920", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1920", "assumed"],
       "number": 2.05,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1920", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1920", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1925", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1925", "assumed"],
       "number": 2.08,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1925", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1925", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1930", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1930", "assumed"],
       "number": 2.07,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1930", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1930", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1935", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1935", "assumed"],
       "number": 2.12,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1935", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1935", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1940", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1940", "assumed"],
       "number": 2.15,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1940", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1940", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1944", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1944", "assumed"],
       "number": 2.22,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Turning point of the curve (1944 spike), more reliable than a mid-segment interpolation."
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1944", "confidence value"], "number": 0.6},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1944", "confidence"], "number": 0.6},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1946", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1946", "assumed"],
       "number": 2.11,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1946", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1946", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1950", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1950", "assumed"],
       "number": 2.12,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1950", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1950", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1955", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1955", "assumed"],
       "number": 2.13,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1955", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1955", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1960", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1960", "assumed"],
       "number": 2.16,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1960", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1960", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1965", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1965", "assumed"],
       "number": 2.18,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1965", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1965", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1971", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1971", "assumed"],
       "number": 2.28,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Turning point of the curve (1971 peak), more reliable than a mid-segment interpolation."
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1971", "confidence value"], "number": 0.6},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1971", "confidence"], "number": 0.6},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1975", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1975", "assumed"],
       "number": 2.27,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1975", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1975", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1980", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1980", "assumed"],
       "number": 2.2,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1980", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1980", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1985", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1985", "assumed"],
       "number": 2.15,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1985", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1985", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1989", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1989", "assumed"],
       "number": 2.1,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1989", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1989", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1991", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1991", "assumed"],
       "number": 2.02,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1991", "confidence value"], "number": 0.55},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1991", "confidence"], "number": 0.55},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "1995", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "1995", "assumed"],
       "number": 2.01,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "1995", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "1995", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2000", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2000", "assumed"],
       "number": 1.96,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2000", "confidence value"], "number": 0.55},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2000", "confidence"], "number": 0.55},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2003", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2003", "assumed"],
       "number": 1.94,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Turning point of the curve (2003 trough), more reliable than a mid-segment interpolation."
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2003", "confidence value"], "number": 0.6},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2003", "confidence"], "number": 0.6},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2005", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2005", "assumed"],
       "number": 1.97,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2005", "confidence value"], "number": 0.5},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2005", "confidence"], "number": 0.5},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2010", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2010", "assumed"],
       "number": 2.02,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2010", "confidence value"], "number": 0.55},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2010", "confidence"], "number": 0.55},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2015", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2015", "assumed"],
       "number": 2.13,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2015", "confidence value"], "number": 0.55},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2015", "confidence"], "number": 0.55},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2020", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2020", "assumed"],
       "number": 2.3,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2020", "confidence value"], "number": 0.55},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2020", "confidence"], "number": 0.55},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2022", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2022", "assumed"],
       "number": 2.4,
       "source": "WTW Political Risk Index H1 2025"
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2022", "confidence value"], "number": 0.55},
+    {"words": ["global average affective polarization", "world", "polarization index value", "2022", "confidence"], "number": 0.55},
     {
-      "phrases": ["global average affective polarization", "world", "polarization index value", "2024", "assumed"],
+      "words": ["global average affective polarization", "world", "polarization index value", "2024", "assumed"],
       "number": 2.43,
       "source": "WTW Political Risk Index H1 2025",
       "description": "Turning point of the curve (2024 top), more reliable than a mid-segment interpolation."
     },
-    {"phrases": ["global average affective polarization", "world", "polarization index value", "2024", "confidence value"], "number": 0.6}
-  ],
-  "time_series": [
-    {
-      "name": "Global average affective polarization (Figure 3)",
-      "phrases": ["global average affective polarization", "world", "polarization index value"],
-      "source": "WTW Political Risk Index H1 2025",
-      "underlying_data": "Varieties of Democracy (V-Dem) Project",
-      "provenance_note_for_user": "The 30 points of this series are in the values above, each tagged 'assumed' and followed by its 'confidence value'. Values manually digitized by reading the Figure 3 curve against its gridlines (axis 1.8-2.6, gridlines every 0.2). They are NOT published numbers. Confidence is per-point; turning points (1915 trough, 1944 spike, 1971 peak, 2003 trough, 2024 top) are more reliable than mid-segment interpolations. Replace with exact V-Dem v2cl_acjst / polarization series values when available.",
-      "unit": "index (V-Dem expert scale)"
-    }
-  ],
-  "claims": [
-    {
-      "statement": "Affective polarization has been rising rapidly worldwide in recent years on a global-average basis.",
-      "source": "WTW Political Risk Index H1 2025"
-    },
-    {
-      "statement": "On the V-Dem-based measure, global affective polarization has shot up since around 2000 to levels unprecedented in modern history.",
-      "source": "WTW Political Risk Index H1 2025"
-    },
-    {
-      "statement": "Surges in polarization in democracies tend to be accompanied by the rise of populist movements and increased political violence.",
-      "source": "WTW Political Risk Index H1 2025"
-    },
-    {
-      "statement": "Truth-and-reconciliation processes (Uruguay, Timor-Leste, Chile) and international war (post-WWII Norway, Luxembourg, Denmark; Ukraine) have historically reduced polarization.",
-      "source": "WTW Political Risk Index H1 2025"
-    },
-    {
-      "statement": "The WTW measure relies on expert assessments (V-Dem, Fragile States Index) rather than opinion polls, which the report itself notes is probably less accurate than poll-based measures.",
-      "source": "WTW Political Risk Index H1 2025"
-    }
+    {"words": ["global average affective polarization", "world", "polarization index value", "2024", "confidence"], "number": 0.6}
   ]
 }

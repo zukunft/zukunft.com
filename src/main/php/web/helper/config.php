@@ -108,13 +108,13 @@ class config extends value_list
      * new value step by step, while a frontend with javascript selects them in the add value form
      *
      * @param string $type the frontend type e.g. shared_config::FRONTEND_PURE_HTML
-     * @return int the id of the view that adds a value
+     * @return string the code id of the view that adds a value
      */
-    static function value_add_view(string $type): int
+    static function value_add_view(string $type): string
     {
-        $result = views::VALUE_ADD_DETAIL_ID;
+        $result = views::VALUE_ADD_DETAIL;
         if ($type == shared_config::FRONTEND_PURE_HTML) {
-            $result = views::VALUE_ADD_NO_JS_ID;
+            $result = views::VALUE_ADD_NO_JS;
         }
         return $result;
     }
@@ -137,6 +137,17 @@ class config extends value_list
         $tier = array_key_exists($tier, self::DIGITS_FALLBACK) ? $tier : words::DEFAULT;
         $val = $this->get_by_names_specific([triples::NUMBER_FORMAT, words::DIGITS, $tier]);
         return $val?->number() === null ? self::DIGITS_FALLBACK[$tier] : (int)$val->number();
+    }
+
+    /**
+     * @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % per child of
+     *             70 % for three children (config.yaml number format > high round), the shared config const without
+     *             a config value
+     */
+    function high_round(): int
+    {
+        $val = $this->get_by_names_specific([triples::NUMBER_FORMAT, triples::HIGH_ROUND]);
+        return $val?->number() === null ? shared_config::DEFAULT_HIGH_ROUND : (int)$val->number();
     }
 
     function dec_point(): string
@@ -183,8 +194,9 @@ class config extends value_list
         }
         if ($msg->is_ok()) {
             $this->api_mapper($json_body);
+            // only for the admin, because the page is shown with the fallback values of the config
             if ($this->is_empty()) {
-                $msg->add_id(msg_id::CONFIG_API_MESSAGE_EMPTY);
+                log_warning(msg_id::CONFIG_API_MESSAGE_EMPTY->value);
             }
         }
         // continue with the section of the caller
@@ -211,18 +223,57 @@ class config extends value_list
     }
 
     /**
+     * @return bool true if a link to a phrase with a simple calculator opens the simple page, false for the full page
+     *              (config.yaml user > default > frontend > for calculator > view name), true without a config value
+     */
+    function links_simple_calculator(): bool
+    {
+        return $this->text_by([triples::FOR_CALCULATOR, triples::VIEW_NAME]) !== views::CALCULATOR_NAME;
+    }
+
+    /**
+     * the raw text of a frontend config value e.g. a font or a colour of the page head, because
+     * get_by returns the html escaped text e.g. &quot; for the quotes of "Segoe UI"; the most specific
+     * value, because e.g. the names of a light editor colour are also the names of its dark colour
+     *
+     * @param array $names with the phrase names to select the config value
+     * @param array $without the phrase names that the config value must not have e.g. "dark" for a light colour
+     * @return string|null the text of the config value or null if the config has no text value with these names
+     */
+    function text_by(array $names, array $without = []): ?string
+    {
+        return $this->value_by($names, $without)?->text_value();
+    }
+
+    /**
+     * the most specific frontend config value e.g. to save the dark mode of the user as an overwrite
+     * of the config value (see html_base::theme_switch)
+     *
+     * @param array $names with the phrase names to select the config value
+     * @param array $without the phrase names that the config value must not have e.g. "dark" for a light colour
+     * @return value|null the config value with all the names and the fewest other phrases
+     */
+    function value_by(array $names, array $without = []): ?value
+    {
+        return $this->get_by_names_specific($names, $without);
+    }
+
+    /**
      * the config value with all the names and the fewest other phrases, because the path of a
      * value may contain a name of a sibling key too e.g. "default" in "user > default > frontend"
      * of every precision tier, so the first match would depend on the order of the list
      *
      * @param array $names the phrase names that the config value must have
+     * @param array $without the phrase names that the config value must not have
      * @return value|null the most specific config value or null if no value has all the names
      */
-    private function get_by_names_specific(array $names): ?value
+    private function get_by_names_specific(array $names, array $without = []): ?value
     {
         $result = null;
         foreach ($this->lst() as $val) {
-            if ($val->match_all($names) and ($result == null
+            if ($val->match_all($names)
+                and array_intersect($without, $val->phr_lst()->names()) == []
+                and ($result == null
                     or count($val->phr_lst()->names()) < count($result->phr_lst()->names()))) {
                 $result = $val;
             }

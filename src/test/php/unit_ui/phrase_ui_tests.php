@@ -34,11 +34,16 @@ namespace Zukunft\ZukunftCom\test\php\unit_ui;
 
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\helper\list_size;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -47,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -64,6 +70,8 @@ class phrase_ui_tests
 {
     function run(test_cleanup $t): void
     {
+        global $ui_sys;
+
         $html = new html_base();
         $t_wrd = new test_words($t);
         $t_trp = new test_triples($t);
@@ -84,6 +92,8 @@ class phrase_ui_tests
         $test_page .= 'word phrase with link: ' . $wrd->name_link() . '<br>';
         $test_page .= 'triple phrase with tooltip: ' . $trp->name_tip() . '<br>';
         $test_page .= 'triple phrase with link: ' . $trp->name_link() . '<br>';
+        $test_page .= 'triple phrase with link to a given page: '
+            . $trp->name_link_to($html->url_back(views::TABLE_ID, $trp->id())) . '<br>';
 
         // the table view renders the values of a phrase with one column per related phrase;
         // word.html shows the word case, so here the triple case, because the component type
@@ -170,6 +180,71 @@ class phrase_ui_tests
         $t->assert_false($test_name, $phr_unit->is_shown_unit($msg));
         $msg->reset();
 
+        $t->subheader($ts . 'unit symbol');
+        // the symbol of a quotient or a product is derived from the symbols of its parts; the preload is emptied,
+        // because it knows symbols too
+        $phr_sys_keep = $ui_sys->typ_lst_cache->phr_sys;
+        $phr_lst_keep = $ui_sys->phr_lst;
+        $test_name = 'a quotient of a quotient joins the second divisor with a middle dot';
+        $ui_sys->typ_lst_cache->phr_sys = new phrase_list_ui();
+        $sym_lst = $t_phr->list_unit_part_symbol_cache_ui();
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $msg->reset();
+        $test_name = 'a quotient of two words without a symbol shows their names with a slash';
+        $phr_unit = $sym_lst->get_by_name(triple_names::CHF_PER_MWH, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), words::CHF . chars::DIV . word_names::MWH);
+        $msg->reset();
+        $test_name = 'a product shows the dot operator';
+        $phr_unit = $sym_lst->get_by_name(triple_names::KILOWATT_HOUR, $msg);
+        $kwh_txt = word_names::KILOWATT . chars::UNIT_TIMES . word_names::HOUR;
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), $kwh_txt);
+        $msg->reset();
+        $test_name = 'a quotient by a product puts the product in brackets';
+        $phr_unit = $sym_lst->get_by_name(triple_names::CHF_PER_KILOWATT_HOUR, $msg);
+        $chf_kwh_txt = words::CHF . chars::DIV . chars::BRACKET_OPEN . $kwh_txt . chars::BRACKET_CLOSE;
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), $chf_kwh_txt);
+        $msg->reset();
+        // negative: a word without a symbol has none, so that the caller names it like any other phrase
+        $test_name = 'a word without a symbol has none';
+        $phr_unit = $sym_lst->get_by_name(word_names::MWH, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), '');
+        $msg->reset();
+        // the symbol "a" stands also for year (duration unit) of the same page e.g. the lifetime of the NPP page,
+        // which qualifies year, so it is the same unit and "a" stays the symbol of year e.g. "CHF/a"
+        $test_name = 'a symbol of a qualifier of the phrase on the same page stays its symbol';
+        $sym_lst = $t_phr->list_unit_part_ambiguous_symbol_cache_ui(true);
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $msg->reset();
+        // negative: an unrelated meaning with a longer name on the same page takes the symbol from year
+        $test_name = '... but not a symbol of an unrelated phrase on the same page';
+        $sym_lst = $t_phr->list_unit_part_ambiguous_symbol_cache_ui(false);
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $kwh_kwp_txt = word_names::KWH . chars::DIV . word_names::KWP;
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), $kwh_kwp_txt . chars::UNIT_DIVISOR_JOIN . words::YEAR_CAP);
+        $msg->reset();
+        // negative: an own symbol wins over the derived one, which would be kWh/kWp·year without the symbol of year
+        $test_name = 'a quotient with an own symbol shows it';
+        $sym_lst = $t_phr->list_unit_own_symbol_cache_ui();
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $msg->reset();
+        $test_name = 'a product with an own symbol shows it';
+        $phr_unit = $sym_lst->get_by_name(triple_names::KILOWATT_HOUR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH);
+        $msg->reset();
+        $test_name = '... and a quotient by it needs no brackets';
+        $phr_unit = $sym_lst->get_by_name(triple_names::CHF_PER_KILOWATT_HOUR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), words::CHF . chars::DIV . word_names::KWH);
+        $msg->reset();
+        $ui_sys->typ_lst_cache->phr_sys = $phr_sys_keep;
+        $ui_sys->phr_lst = $phr_lst_keep;
+
         $t->subheader($ts . 'default view');
         // a phrase with an own view e.g. the calculator of a PV installation is linked to that
         // view with the phrase id, which is negative for a triple (frontend::dbo_for_url)
@@ -181,6 +256,7 @@ class phrase_ui_tests
         $test_name = '... with the phrase id';
         $t->assert_text_contains($test_name, $phr_msk->name_link(), 'id=' . $phr_msk->id());
         $t->assert_true($test_name, $phr_msk->id() < 0);
+        $this->simple_calculator_link_tests($t);
         // negative: a default view that is not a phrase view cannot take the phrase id, so the
         // phrase is linked to the triple view
         $trp_msk->set_view_id(views::MATH_CONST_ID);
@@ -194,6 +270,38 @@ class phrase_ui_tests
         $test_name = 'the page url of a word does not open the triple view';
         $wrd_page_url = $wrd->phrase_page_url();
         $t->assert_text_not_contains($test_name, $wrd_page_url, url_var::MASK . '=' . views::TRIPLE_ID);
+
+        $t->subheader($ts . 'calculator');
+        // like climate_change_costs.json a calculator explains the numbers of all phrases that it
+        // refines, e.g. the cost calculator the potential loss of global warming; which calculator
+        // a number opens is tested with the start page table in value_list_ui_tests
+        $calc_lst = $t_phr->list_global_warming_loss_calculator_ui(true);
+        $no_calc_lst = $t_phr->list_global_warming_calculator_ui(0);
+        $test_name = 'a triple by which a phrase with the calculator view refines a phrase is a calculator refinement';
+        $calc_lnk = $calc_lst->get_by_name(triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS, $msg);
+        $t->assert_true($test_name, $calc_lnk->is_calculator_refinement());
+        // negative: a refining phrase without the calculator view is no calculator
+        $test_name = 'a triple by which a phrase without the calculator view refines is no calculator refinement';
+        $no_calc_lnk = $no_calc_lst->get_by_name(triple_names::GLOBAL_WARMING_COST_CALCULATOR, $msg);
+        $t->assert_false($test_name, $no_calc_lnk->is_calculator_refinement());
+        $test_name = 'a triple with another verb is no calculator refinement';
+        $gw_trp = $calc_lst->get_by_name(triple_names::GLOBAL_WARMING, $msg);
+        $t->assert_false($test_name, $gw_trp->is_calculator_refinement());
+        $test_name = 'the calculators of the links are listed once each';
+        $calc_count = $calc_lst->calculators()->count();
+        $t->assert($test_name, $calc_count, 2);
+        $test_name = 'a link of a phrase without the calculator view adds no calculator';
+        $no_calc_count = $no_calc_lst->calculators()->count();
+        $t->assert($test_name, $no_calc_count, 0);
+        $test_name = 'a calculator refines the problem and the measure of the numbers that it explains';
+        $calc_refines = $calc_lst->calculator_refines();
+        $loss_calc = $calc_refines[-triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID] ?? [];
+        $loss_refines = $loss_calc[phrase_list_ui::CALC_REFINED] ?? [];
+        $t->assert($test_name, $loss_refines, [-triple_names::GLOBAL_WARMING_ID, -triple_names::POTENTIAL_LOSS_ID]);
+        $test_name = '... and is opened with its own view';
+        $t->assert($test_name, $loss_calc[phrase_list_ui::CALC_VIEW] ?? 0, views::CALCULATOR_ID);
+        $test_name = 'a phrase without the calculator view refines nothing for a number';
+        $t->assert($test_name, $no_calc_lst->calculator_refines(), []);
 
         $t->subheader($ts . 'all rows style');
         // the ranking has as many rows as the unit config allows, so the cut is forced with the
@@ -222,6 +330,19 @@ class phrase_ui_tests
         $test_name = '... but the list size of the url still cuts the rows';
         $t->assert_text_contains($test_name,
             $cmp_all->dsp_entries($trp_problem, $msg, '', 0, $dto_prio, null, '', true, $url_cut), msg_id::MORE->text());
+
+        $t->subheader($ts . 'related phrases of the row phrase');
+        // a related phrases component with a row phrase lists the phrases of that phrase instead of the
+        // page phrase, e.g. the global problems for the problem definition of the global problem view
+        $test_name = 'the related phrases of the row phrase are listed';
+        $cmp_rel = new component_ui($t_cmp->component_phrases_related_global_problem()->api_json());
+        $rel_html = $cmp_rel->dsp_entries($t_trp->global_warming_ui(), $msg, '', 0, $dto_prio, null, '', true);
+        // the list shows only the first config::LIMIT_NAME_LIST phrases by impact and name, so the check uses
+        // one of them that is not the page phrase
+        $t->assert_text_contains($test_name, $rel_html, triple_names::POPULISM_PROBLEM);
+        // negative: the cache holds the column definitions of the table too, which link no row phrase
+        $test_name = '... and not a phrase that is not linked to the row phrase';
+        $t->assert_text_not_contains($test_name, $rel_html, triple_names::COLUMN_COST);
 
         $t->subheader($ts . 'table with related columns');
         $tbl_html = $list->table_with_related_columns($trp_zh_city, $msg, $dto);
@@ -259,8 +380,12 @@ class phrase_ui_tests
         $t->assert_text_contains($test_name, $tbl_no_header, '<table');
 
         // the border is switched off where the page already groups the tables by a title
-        $test_name = 'with the border the table has the lines between the cells';
-        $t->assert_text_contains($test_name, $tbl_header, 'table-bordered');
+        $test_name = 'the default design has no lines between the cells';
+        $t->assert_text_contains($test_name, $tbl_header, 'table-borderless');
+        $test_name = 'the design with lines has the lines between the cells';
+        $tbl_bordered = $list->table_with_related_columns($trp_zh_city, $msg, $dto, true, true,
+            [url_var::DISPLAY_LIST_DESIGN => words::BORDERED]);
+        $t->assert_text_contains($test_name, $tbl_bordered, 'table-bordered');
         $test_name = 'without the border the table has no lines between the cells';
         $tbl_no_border = $list->table_with_related_columns($trp_zh_city, $msg, $dto, true, false);
         $t->assert_text_not_contains($test_name, $tbl_no_border, 'table-bordered');
@@ -294,15 +419,14 @@ class phrase_ui_tests
         $test_name = '... with the cost of the global warming problem';
         $t->assert_text_contains($test_name, $tbl_html, '31.5');
         // a page must not fill the screen, because the user messages are shown below the view,
-        // so the table shows at most the configured number of rows; the same config key and the
-        // same fallback as value_list::configured_row_limit, because the unit tests use an
-        // empty frontend config, so that here the fallback is the effective limit
-        global $ui_sys;
-        $row_limit = Config::LIMIT_SHORT_LIST;
-        if ($ui_sys?->cfg !== null) {
-            $row_limit = (int)$ui_sys->cfg->get_by(
-                [words::ENTRIES, words::INITIAL, words::SELECT], $msg, Config::LIMIT_SHORT_LIST);
-        }
+        // so the table shows at most the configured number of rows of list_size, which the value list uses too;
+        // the unit tests use an empty frontend config, so that here the fallback is the effective limit
+        $test_name = 'the short list of a unit test has the fallback size';
+        $row_limit = list_size::short_list($msg);
+        $t->assert($test_name, $row_limit, Config::LIMIT_SHORT_LIST);
+        $test_name = '... and the more list too';
+        $more_limit = list_size::more_list($msg);
+        $t->assert($test_name, $more_limit, Config::LIMIT_MORE_LIST);
         // one row per problem plus the header row; only the problems linked to "global problem"
         // are rows of this table, so it stays within the limit and is not cut
         $test_name = 'the table shows at most the configured number of rows';
@@ -314,7 +438,7 @@ class phrase_ui_tests
         $cut_limit = 2;
         $rel_lst = $t_phr->list_global_problems_ui();
         $tbl_cut = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, $cut_limit);
         // the shown rows plus the header row and the "... and n more" row
         $test_name = 'a table with more rows than the limit is cut to the limit';
@@ -330,10 +454,10 @@ class phrase_ui_tests
         // the same page with the size of the next list version instead (docs/llm/frontend.md
         // "Short, more and all"), so the reader stays on the page and sees more rows of it;
         // the more size is the config.yaml value, which the unit test reads from the cache
-        // (see value_list::configured_more_limit), so it is expected to equal the fallback const
+        // (see list_size::more_list), so it is expected to equal the fallback const
         $page_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_SIZE => $cut_limit];
         $tbl_page = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, null, $page_url);
         $test_name = 'the url names the number of rows shown';
         $t->assert($test_name, substr_count($tbl_page, '<' . html_base::TR . '>'), $cut_limit + 2);
@@ -350,7 +474,7 @@ class phrase_ui_tests
         $t->assert_text_contains($test_name, $tbl_page, '>' . triple_names::GLOBAL_WARMING . '</a>');
         $page_url[url_var::DISPLAY_LIST_PAGE] = 1;
         $tbl_page_two = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, null, $page_url);
         $test_name = 'the second list page does not repeat the first page';
         $t->assert_text_not_contains($test_name, $tbl_page_two, '>' . triple_names::GLOBAL_WARMING . '</a>');
@@ -359,7 +483,7 @@ class phrase_ui_tests
         // the rows behind the second page are all rows without the two pages, so the count is
         // taken from the table with every row instead of assuming the size of the fixture
         $tbl_all = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst, value_list_ui::LIMIT_ALL);
         $rest = substr_count($tbl_all, '<' . html_base::TR . '>') - 1 - 2 * $cut_limit;
         $test_name = '... and its tail counts the rows behind the second page only';
@@ -414,7 +538,7 @@ class phrase_ui_tests
         // so the column keeps the name of the triple
         $test_name = 'a triple that every value carries heads its column with its full name';
         $tbl_losses = $t_val->value_list_solution_prio_losses_ui()->table_by_related_columns(
-            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            $msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
             false, true, $rel_lst);
         $t->assert_text_contains($test_name, $lib->str_left_of($tbl_losses, '</tr>'),
             '>' . triple_names::POTENTIAL_LOSS . '</a>');
@@ -497,15 +621,15 @@ class phrase_ui_tests
         $test_name = '... and not by a reason column too';
         $t->assert($test_name, substr_count($hdr_reasons, '>' . word_names::REASON . '</a>'), 1);
         // the row column names the reason, so the loss of a reason is the potential loss of the row,
-        // which is a mayor column, and the simple table shows it
+        // which is a major column, and the simple table shows it
         $test_name = 'the simple reasons table shows the loss of the reason';
-        $mayor_url = [url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MAIN];
-        $tbl_mayor = $list->table_with_related_columns(
-            $t_trp->global_warming_reason_ui(), $msg, $dto_reasons, false, true, $mayor_url);
-        $t->assert_text_contains($test_name, $lib->html_to_text($tbl_mayor), '31.5');
+        $major_url = [url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MAIN];
+        $tbl_major = $list->table_with_related_columns(
+            $t_trp->global_warming_reason_ui(), $msg, $dto_reasons, false, true, $major_url);
+        $t->assert_text_contains($test_name, $lib->html_to_text($tbl_major), '31.5');
         // negative: the main column of the loss of a reason is left to the start page
         $test_name = '... in the potential loss column and not in the column of the loss of a reason';
-        $t->assert_text_not_contains($test_name, $lib->str_left_of($tbl_mayor, '</tr>'), triple_names::POTENTIAL_LOSS_OF_REASON);
+        $t->assert_text_not_contains($test_name, $lib->str_left_of($tbl_major, '</tr>'), triple_names::POTENTIAL_LOSS_OF_REASON);
         // the gain of the solution of a reason, which the start page leaves out, is shown here
         $test_name = 'the reasons page shows the solution of a reason';
         $dto_rsn_sol = new data_object();
@@ -566,6 +690,30 @@ class phrase_ui_tests
         $dto_no_reasons->phr_lst = $t_phr->list_global_problems_two_reasons_ui();
         $t->assert($test_name, $list->table_with_related_columns($t_trp->global_warming_reason_ui(), $msg, $dto_no_reasons), '');
 
+        $t->subheader($ts . 'mixed scaling');
+
+        // a column shows its numbers in one scaling, so the loss of 1'800 billion EUR is shown as 1.8 in the column of
+        // the losses in trillion EUR; the scaling formulas are preloaded like on a pod
+        $frm_sys_keep = $ui_sys->typ_lst_cache->frm_sys;
+        $ui_sys->typ_lst_cache->frm_sys = $t_frm->formula_list_scaling_ui();
+        $csv_url = [url_var::DISPLAY_LIST_CSV => url_var::TRUE];
+        $test_name = 'a loss in billion EUR is shown in the column of the losses in trillion EUR';
+        $mix_lst = $t_val->value_list_solution_prio_mixed_scaling_ui();
+        $mix_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
+            false, true, $rel_lst, value_list_ui::LIMIT_ALL, $csv_url);
+        $t->assert_text_not_contains($test_name, $mix_lst->table_csv, word_names::BILLION . ' ' . word_names::EUR);
+        $test_name = '... converted to trillion EUR';
+        $mix_row = $lib->str_left_of_or_all($lib->str_right_of($mix_lst->table_csv, triple_names::PROPRIETARY_SOFTWARE), "\n");
+        $t->assert_text_contains($test_name, $mix_row, ',1.8,');
+        // negative: a scaling without a formula to one cannot be converted, so its numbers keep a column of their own
+        $test_name = 'without the scaling formulas the loss in billion EUR has a column of its own';
+        $ui_sys->typ_lst_cache->frm_sys = new formula_list_ui();
+        $own_lst = $t_val->value_list_solution_prio_mixed_scaling_ui();
+        $own_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_ids(),
+            false, true, $rel_lst, value_list_ui::LIMIT_ALL, $csv_url);
+        $t->assert_text_contains($test_name, $own_lst->table_csv, word_names::BILLION . ' ' . word_names::EUR);
+        $ui_sys->typ_lst_cache->frm_sys = $frm_sys_keep;
+
         $t->subheader($ts . 'triple list');
 
         // the table editor lists the columns of each column tier
@@ -578,7 +726,7 @@ class phrase_ui_tests
         $col_html = $list->triples_of_types($t_trp->populism_solution_ui(), $typ_id, $msg, $dto_col);
         $t->assert_text_contains($test_name, $col_html, triple_names::COLUMN_PROBLEM);
         $test_name = '... below the name of the tier';
-        $t->assert_text_contains($test_name, $col_html, triple_names::SYSTEM_COLUMN_MAYOR);
+        $t->assert_text_contains($test_name, $col_html, triple_names::SYSTEM_COLUMN_MAJOR);
         $test_name = '... and the columns of the next tier below its name';
         $t->assert_text_contains($test_name,
             $lib->str_right_of($col_html, triple_names::SYSTEM_COLUMN_MINOR), triple_names::COLUMN_COST);
@@ -586,22 +734,23 @@ class phrase_ui_tests
         $t->assert_text_not_contains($test_name,
             $lib->str_left_of($col_html, triple_names::SYSTEM_COLUMN_MINOR), triple_names::COLUMN_COST);
         $test_name = 'the columns of one tier are shown behind each other';
-        $col_mayor = $lib->str_left_of($col_html, triple_names::SYSTEM_COLUMN_MINOR);
-        $t->assert_text_order($test_name, $col_mayor,
-            triple_names::COLUMN_PROBLEM, ', ', triple_names::COLUMN_SOLUTION);
+        $col_major = $lib->str_left_of($col_html, triple_names::SYSTEM_COLUMN_MINOR);
+        // right of the first column, because e.g. the style of the tier box can contain a comma too
+        $t->assert_text_order($test_name, $lib->str_right_of($col_major, triple_names::COLUMN_PROBLEM),
+            ', ', triple_names::COLUMN_SOLUTION);
         $test_name = '... each with a delete icon';
         $del_url = url_var::MASK . '=' . views::TRIPLE_DEL_ID . '&amp;' . url_var::ID . '=';
-        $t->assert_text_contains($test_name, $col_mayor, $del_url . triple_names::COLUMN_PROBLEM_ID);
-        $t->assert_text_contains($test_name, $col_mayor, $del_url . triple_names::COLUMN_SOLUTION_ID);
+        $t->assert_text_contains($test_name, $col_major, $del_url . triple_names::COLUMN_PROBLEM_ID);
+        $t->assert_text_contains($test_name, $col_major, $del_url . triple_names::COLUMN_SOLUTION_ID);
         // negative: the delete icon of a column is only shown in the column of its tier
         $test_name = '... but not for a column of another tier';
-        $t->assert_text_not_contains($test_name, $col_mayor, $del_url . triple_names::COLUMN_COST_ID);
+        $t->assert_text_not_contains($test_name, $col_major, $del_url . triple_names::COLUMN_COST_ID);
         $test_name = 'the tier has an add icon for a new column of the tier';
-        $t->assert_text_contains($test_name, $col_mayor,
-            url_var::MASK . '=' . views::TRIPLE_ADD_ID . '&amp;' . url_var::PHRASE_TO . '=' . -triple_names::SYSTEM_COLUMN_MAYOR_ID);
-        // negative: the add icon of the mayor tier does not add a column to the minor tier
+        $t->assert_text_contains($test_name, $col_major,
+            url_var::MASK . '=' . views::TRIPLE_ADD_ID . '&amp;' . url_var::PHRASE_TO . '=' . -triple_names::SYSTEM_COLUMN_MAJOR_ID);
+        // negative: the add icon of the major tier does not add a column to the minor tier
         $test_name = '... but not for a column of another tier';
-        $t->assert_text_not_contains($test_name, $col_mayor,
+        $t->assert_text_not_contains($test_name, $col_major,
             url_var::PHRASE_TO . '=' . -triple_names::SYSTEM_COLUMN_MINOR_ID);
         $test_name = 'without a phrase nothing is listed';
         $t->assert($test_name, $list->triples_of_types(null, $typ_id, $msg, $dto_col), '');
@@ -618,6 +767,48 @@ class phrase_ui_tests
         // so check for the message id instead of the ok status
         $test_name = 'a class that is not a phrase reports that the table is not implemented';
         $t->assert_true($test_name, $msg->has_msg_id(msg_id::TABLE_COLUMNS_NOT_IMPLEMENTED));
+    }
+
+    /**
+     * the link of a phrase with a simple calculator, which the config of the user can change to the full page
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function simple_calculator_link_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+        $t_val = new test_values($t);
+        $cfg_keep = $ui_sys->cfg;
+        $simple_url = url_var::MASK . '=' . views::SIMPLE_CALCULATOR_ID . '&';
+        $full_url = url_var::MASK . '=' . views::CALCULATOR_ID . '&';
+        $trp = new test_triples($t)->triple_pi();
+        $trp->set_view_id(views::SIMPLE_CALCULATOR_ID);
+        $phr = new phrase($trp->phrase()->api_json());
+
+        $test_name = 'a phrase with a simple calculator links to it without a config value';
+        $ui_sys->cfg = new config_ui();
+        $link = $phr->name_link();
+        $t->assert_text_contains($test_name, $link, $simple_url);
+        $test_name = '... and with the config value of config.yaml';
+        $cfg_simple = $t_val->value_list_config_calculator_view(views::SIMPLE_CALCULATOR_NAME);
+        $ui_sys->cfg = new config_ui($cfg_simple->api_json([api_types::INCL_PHRASES]));
+        $link = $phr->name_link();
+        $t->assert_text_contains($test_name, $link, $simple_url);
+        // negative: a user can prefer the full page
+        $test_name = '... but to the full page if the config of the user names it';
+        $cfg_full = $t_val->value_list_config_calculator_view(views::CALCULATOR_NAME);
+        $ui_sys->cfg = new config_ui($cfg_full->api_json([api_types::INCL_PHRASES]));
+        $link = $phr->name_link();
+        $t->assert_text_contains($test_name, $link, $full_url);
+        // negative: a phrase that a user has switched to the full page keeps it with every config
+        $test_name = 'a phrase with the full calculator as its own view links to the full page';
+        $ui_sys->cfg = new config_ui($cfg_simple->api_json([api_types::INCL_PHRASES]));
+        $trp->set_view_id(views::CALCULATOR_ID);
+        $phr_full = new phrase($trp->phrase()->api_json());
+        $link = $phr_full->name_link();
+        $t->assert_text_contains($test_name, $link, $full_url);
+        $ui_sys->cfg = $cfg_keep;
     }
 
 }

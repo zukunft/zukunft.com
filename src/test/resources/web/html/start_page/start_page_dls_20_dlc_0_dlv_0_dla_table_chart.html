@@ -9,10 +9,65 @@
         <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
         <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
         <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
     </head>
     <body>
         <nav  class="navbar site-header fixed-top">
-            <a href="/http/view.php" title="zukunft.com" class="navbar-brand">
+            <a href="/" title="zukunft.com" class="navbar-brand">
                 <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
             </a>
             <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
@@ -52,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -73,6 +136,11 @@
                                 <li>
                                     <a href="/http/view.php?m=1&amp;q=de" title="German">
                                         Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
                                     </a>
                                 </li>
                                 <li>
@@ -135,7 +203,7 @@
             </h4>
             <div class="container text-center">
                 <h4>
-                    <a href="/http/view.php?m=4&amp;id=105">
+                    <a href="/http/view.php?m=4&amp;id=197">
                         global problems
                     </a>
                 </h4>
@@ -143,84 +211,27 @@
             <table class="table">
                 <tr>
                     <th>
-                        <a href="/http/view.php?m=3&amp;id=209">
+                        <a href="/http/view.php?m=3&amp;id=287">
                             problem
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=209.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=287.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
                             <i class="fas fa-sort-up">
                             </i>
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=209.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=287.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
                             <i class="fas fa-sort-down">
                             </i>
                         </a>
                     </th>
                     <th>
-                        <a href="/http/view.php?m=4&amp;id=142">
-                            potential loss
-                        </a>
-                        in
-                        <a href="/http/view.php?m=3&amp;id=284">
-                            trillion
-                        </a>
-                        <a href="/http/view.php?m=3&amp;id=288">
-                            EUR
-                        </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-142.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
-                            <i class="fas fa-sort-up">
-                            </i>
-                        </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-142.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
-                            <i class="fas fa-sort-down">
-                            </i>
-                        </a>
-                    </th>
-                    <th class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=4&amp;id=142">
-                            potential loss
-                        </a>
-                        in
-                        <a href="/http/view.php?m=3&amp;id=160">
-                            percent
-                        </a>
-                        <a href="/http/view.php?m=3&amp;id=283">
-                            htp
-                        </a>
-                    </th>
-                    <th class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=4&amp;id=142">
-                            potential loss
-                        </a>
-                        in
-                        <a href="/http/view.php?m=3&amp;id=160">
-                            percent
-                        </a>
-                        <a href="/http/view.php?m=3&amp;id=290">
-                            GDP
-                        </a>
-                    </th>
-                    <th class="d-none d-md-table-cell">
-                        <a href="/http/view.php?m=3&amp;id=378">
-                            reason
-                        </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=378.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
-                            <i class="fas fa-sort-up">
-                            </i>
-                        </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=378.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
-                            <i class="fas fa-sort-down">
-                            </i>
-                        </a>
-                    </th>
-                    <th class="d-none d-md-table-cell">
                         <a href="/http/view.php?m=4&amp;id=242">
-                            potential loss of reason
+                            potential loss
                         </a>
                         in
-                        <a href="/http/view.php?m=3&amp;id=284">
+                        <a href="/http/view.php?m=3&amp;id=365">
                             trillion
                         </a>
-                        <a href="/http/view.php?m=3&amp;id=288">
+                        <a href="/http/view.php?m=3&amp;id=369">
                             EUR
                         </a>
                         <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-242.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
@@ -232,89 +243,143 @@
                             </i>
                         </a>
                     </th>
-                    <th>
-                        <a href="/http/view.php?m=3&amp;id=227">
-                            solution
+                    <th class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=4&amp;id=242">
+                            potential loss
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=227.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                        in
+                        <a href="/http/view.php?m=3&amp;id=227">
+                            percent
+                        </a>
+                        <a href="/http/view.php?m=3&amp;id=371">
+                            GDP
+                        </a>
+                    </th>
+                    <th class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=4&amp;id=242">
+                            potential loss
+                        </a>
+                        in
+                        <a href="/http/view.php?m=4&amp;id=1206">
+                            percent HTP
+                        </a>
+                    </th>
+                    <th class="d-none d-md-table-cell">
+                        <a href="/http/view.php?m=3&amp;id=470">
+                            reason
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=470.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
                             <i class="fas fa-sort-up">
                             </i>
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=227.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=470.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th class="d-none d-md-table-cell">
+                        <a href="/http/view.php?m=4&amp;id=347">
+                            potential loss of reason
+                        </a>
+                        in
+                        <a href="/http/view.php?m=3&amp;id=365">
+                            trillion
+                        </a>
+                        <a href="/http/view.php?m=3&amp;id=369">
+                            EUR
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-347.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-347.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
                             <i class="fas fa-sort-down">
                             </i>
                         </a>
                     </th>
                     <th>
-                        <a href="/http/view.php?m=4&amp;id=143">
+                        <a href="/http/view.php?m=3&amp;id=308">
+                            solution
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=308.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=308.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="/http/view.php?m=4&amp;id=243">
                             potential gain
                         </a>
                         in
-                        <a href="/http/view.php?m=3&amp;id=159">
+                        <a href="/http/view.php?m=3&amp;id=226">
                             billion
                         </a>
-                        <a href="/http/view.php?m=3&amp;id=283">
-                            htp
+                        <a href="/http/view.php?m=3&amp;id=364">
+                            HTP
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-143.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-243.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
                             <i class="fas fa-sort-up">
                             </i>
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-143.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-243.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
                             <i class="fas fa-sort-down">
                             </i>
                         </a>
                     </th>
                     <th class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=4&amp;id=165">
+                        <a href="/http/view.php?m=4&amp;id=266">
                             loss reduction
                         </a>
                         in
-                        <a href="/http/view.php?m=3&amp;id=160">
+                        <a href="/http/view.php?m=3&amp;id=227">
                             percent
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-165.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-266.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
                             <i class="fas fa-sort-up">
                             </i>
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-165.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-266.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
                             <i class="fas fa-sort-down">
                             </i>
                         </a>
                     </th>
                     <th class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=4&amp;id=166">
+                        <a href="/http/view.php?m=4&amp;id=267">
                             initial effort
                         </a>
                         in
-                        <a href="/http/view.php?m=4&amp;id=168">
+                        <a href="/http/view.php?m=4&amp;id=269">
                             person year
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-166.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-267.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
                             <i class="fas fa-sort-up">
                             </i>
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-166.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-267.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
                             <i class="fas fa-sort-down">
                             </i>
                         </a>
                     </th>
                     <th class="d-none d-xxl-table-cell">
-                        <a href="/http/view.php?m=4&amp;id=167">
+                        <a href="/http/view.php?m=4&amp;id=268">
                             reward ratio
                         </a>
                         in
-                        <a href="/http/view.php?m=3&amp;id=284">
+                        <a href="/http/view.php?m=3&amp;id=365">
                             trillion
                         </a>
-                        <a href="/http/view.php?m=3&amp;id=288">
+                        <a href="/http/view.php?m=3&amp;id=369">
                             EUR
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-167.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-268.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
                             <i class="fas fa-sort-up">
                             </i>
                         </a>
-                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-167.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                        <a href="/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;dla=table_chart&amp;dlo=-268.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
                             <i class="fas fa-sort-down">
                             </i>
                         </a>
@@ -322,12 +387,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=127">
+                        <a href="/http/view.php?m=4&amp;id=225" title="the long-term rise in Earth&#039;s average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.">
                             global warming
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066015219220622&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             31.5
                         </a>
                         <sup>
@@ -337,17 +402,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=79658107759722638&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            15 %
-                        </a>
-                        <sup>
-                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
-                                -
-                            </span>
-                        </sup>
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81628432596697230&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-1X_3n_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             30 %
                         </a>
                         <sup>
@@ -356,13 +411,23 @@
                             </span>
                         </sup>
                     </td>
+                    <td class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=5&amp;id=141706019374262&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            15
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
                     <td class="d-none d-md-table-cell">
-                        <a href="/http/view.php?m=4&amp;id=209">
+                        <a href="/http/view.php?m=4&amp;id=310">
                             climate gas emissions
                         </a>
                     </td>
                     <td class="d-none d-md-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1F-0C-%2Fz-2Q_2U_3u_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2q-1m-1V-3h_3l_5K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             31.5
                         </a>
                         <sup>
@@ -372,12 +437,12 @@
                         </sup>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=259">
+                        <a href="/http/view.php?m=4&amp;id=364" title="a transparent, publicly calculated climate tariff that prices the emissions of imports and exports and thereby stops carbon leakage (concept paper section 3)">
                             reduce climate gas emissions
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=21-0D-%2Fz-0T_2P_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=3g-1n-1V-1W_3g_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             35.2
                         </a>
                         <sup>
@@ -387,7 +452,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=689350607013&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=977119838474&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             35.2 %
                         </a>
                         <sup>
@@ -397,7 +462,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=141285107597480&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=141706021011725&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             352
                         </a>
                         <sup>
@@ -407,7 +472,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81066015219220647&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1V-3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.03
                         </a>
                         <sup>
@@ -419,12 +484,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=246" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+                        <a href="/http/view.php?m=3&amp;id=327" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
                             populism
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013079535758&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-35_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             23.8
                         </a>
                         <sup>
@@ -434,17 +499,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=79658474981589134&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            11.3 %
-                        </a>
-                        <sup>
-                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
-                                -
-                            </span>
-                        </sup>
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81628799818563726&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-1X_35_3n_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             22.7 %
                         </a>
                         <sup>
@@ -453,17 +508,27 @@
                             </span>
                         </sup>
                     </td>
+                    <td class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=5&amp;id=1406617683126&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            11.3
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=210">
+                        <a href="/http/view.php?m=4&amp;id=311" title="decisions based on precise and neutral knowledge instead of the emotional impulse of the group (concept paper section 4)">
                             avoid wrong decisions
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=1G-0D-0T_1q_2P_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2r-1n-1W_35_3g_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             34.1
                         </a>
                         <sup>
@@ -473,7 +538,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1056572473509&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1404469215498&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             34.1 %
                         </a>
                         <sup>
@@ -483,7 +548,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1058720350376&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1406619320589&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             341
                         </a>
                         <sup>
@@ -493,7 +558,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81066013079535783&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-35_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.02
                         </a>
                         <sup>
@@ -505,12 +570,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=264" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
+                        <a href="/http/view.php?m=3&amp;id=345" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
                             poverty
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013080715406&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-3N_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             20.4
                         </a>
                         <sup>
@@ -520,17 +585,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=79658552291000462&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            9.7 %
-                        </a>
-                        <sup>
-                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
-                                -
-                            </span>
-                        </sup>
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81628877127975054&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-1X_3N_3n_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             19.4 %
                         </a>
                         <sup>
@@ -539,17 +594,27 @@
                             </span>
                         </sup>
                     </td>
+                    <td class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=5&amp;id=1483927094454&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            9.7
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=263">
+                        <a href="/http/view.php?m=3&amp;id=344" title="systematic investigation to discover new knowledge">
                             research
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=0D-0T_25_26_2P_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3M_3N_3g_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             34.1
                         </a>
                         <sup>
@@ -559,7 +624,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1133881884837&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1481778626826&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             34.1 %
                         </a>
                         <sup>
@@ -569,7 +634,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1136029761704&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1483928731917&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             341
                         </a>
                         <sup>
@@ -579,7 +644,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81066013080715431&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-3N_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.02
                         </a>
                         <sup>
@@ -591,12 +656,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=262" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+                        <a href="/http/view.php?m=3&amp;id=343" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
                             health
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013080584334&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-3L_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             13.6
                         </a>
                         <sup>
@@ -606,17 +671,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=79658543701065870&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            6.5 %
-                        </a>
-                        <sup>
-                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
-                                -
-                            </span>
-                        </sup>
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81628868538040462&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-1X_3L_3n_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             13 %
                         </a>
                         <sup>
@@ -625,17 +680,27 @@
                             </span>
                         </sup>
                     </td>
+                    <td class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=5&amp;id=1475337159862&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            6.5
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=265">
+                        <a href="/http/view.php?m=3&amp;id=346" title="A tax is a mandatory financial charge imposed on a taxpayer by a governmental organisation to fund government spending and public expenditures.">
                             taxes
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=0D-0T_24_27_2P_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3L_3O_3g_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             8.8
                         </a>
                         <sup>
@@ -645,7 +710,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1125291950245&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1473188692234&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             8.8 %
                         </a>
                         <sup>
@@ -655,7 +720,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1127439827112&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1475338797325&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             88
                         </a>
                         <sup>
@@ -665,7 +730,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81066013080584359&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-3L_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.01
                         </a>
                         <sup>
@@ -677,12 +742,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=147">
+                        <a href="/http/view.php?m=4&amp;id=247" title="concentration of money and power that destroys democratic participation (concept paper section 5)">
                             wealth concentration
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0H-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1r-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             11.2
                         </a>
                         <sup>
@@ -692,8 +757,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0H-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            5.3 %
+                        <a href="/http/view.php?m=5&amp;id=1r-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            10.7 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -702,8 +767,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0H-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            10.7 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1r-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            5.3
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -716,12 +781,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=160">
+                        <a href="/http/view.php?m=4&amp;id=261" title="a proto unconditional basic income implemented as a negative income tax, started so low that almost nobody feels an effect and raised as long as the net effect stays positive (concept paper section 5)">
                             basic income
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0U-0H-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=23-1r-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             16
                         </a>
                         <sup>
@@ -731,7 +796,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581806170277&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1r-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             16 %
                         </a>
                         <sup>
@@ -741,7 +806,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339263461195944&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-1r-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             160
                         </a>
                         <sup>
@@ -751,7 +816,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-0H-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1r-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.01
                         </a>
                         <sup>
@@ -763,12 +828,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=266" title="process of teaching and learning">
+                        <a href="/http/view.php?m=3&amp;id=347" title="process of teaching and learning">
                             education
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=81066013080846478&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-3P_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             9.4
                         </a>
                         <sup>
@@ -778,17 +843,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=79658560880935054&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            4.5 %
-                        </a>
-                        <sup>
-                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
-                                -
-                            </span>
-                        </sup>
-                    </td>
-                    <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81628885717909646&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-1X_3P_3n_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             9 %
                         </a>
                         <sup>
@@ -797,17 +852,27 @@
                             </span>
                         </sup>
                     </td>
+                    <td class="d-none d-xl-table-cell">
+                        <a href="/http/view.php?m=5&amp;id=1492517029046&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            4.5
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=267">
+                        <a href="/http/view.php?m=3&amp;id=348" title="an outlay of money for goods or services">
                             spending
                         </a>
                     </td>
                     <td>
-                        <a href="/http/view.php?m=5&amp;id=0D-0T_28_29_2P_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3P_3Q_3g_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             14.3
                         </a>
                         <sup>
@@ -817,7 +882,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1142471819429&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1490368561418&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             14.3 %
                         </a>
                         <sup>
@@ -827,7 +892,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=1144619696296&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1492518666509&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             143
                         </a>
                         <sup>
@@ -837,7 +902,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell">
-                        <a href="/http/view.php?m=5&amp;id=81066013080846503&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-3P_3h_3l_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.01
                         </a>
                         <sup>
@@ -849,12 +914,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=3&amp;id=293">
+                        <a href="/http/view.php?m=3&amp;id=374" title="false information deliberately spread to deceive or mislead, often to influence opinion or obscure the truth.">
                             disinformation
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0C-2Q_2U_2Z_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1m-3h_3l_3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             8
                         </a>
                         <sup>
@@ -864,8 +929,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0C-0U_2P_2Z_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            3.8 %
+                        <a href="/http/view.php?m=5&amp;id=1m-1X_3n_3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            7.6 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -874,8 +939,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0C-0U_2W_2Z_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            7.6 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1m-3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            3.8
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -888,12 +953,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=158">
+                        <a href="/http/view.php?m=4&amp;id=259" title="democratically legitimised, transparent and justiciable rules against disinformation on internet platforms (concept paper section 2)">
                             platform regulation
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0S-0D-0T_2P_2Z_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=21-1n-1W_3g_3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             12
                         </a>
                         <sup>
@@ -903,7 +968,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91199150890188965&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1X_3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             12 %
                         </a>
                         <sup>
@@ -913,7 +978,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91199153038065832&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             120
                         </a>
                         <sup>
@@ -923,7 +988,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-2Q_2U_2Z_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-3h_3l_3q_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.01
                         </a>
                         <sup>
@@ -935,12 +1000,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=148">
+                        <a href="/http/view.php?m=4&amp;id=248" title="the ability of a market dominant company to prevent competition, dictate prices and shift profits to low tax jurisdictions (concept paper section 7)">
                             market power
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0I-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1s-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             7.3
                         </a>
                         <sup>
@@ -950,8 +1015,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0I-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            3.5 %
+                        <a href="/http/view.php?m=5&amp;id=1s-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            7 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -960,8 +1025,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0I-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            7 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1s-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            3.5
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -974,12 +1039,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=212">
+                        <a href="/http/view.php?m=4&amp;id=316" title="supplementary taxation of corporate profits linked to the market share in the smallest relevant market segment and levied where the economic use occurs (concept paper section 7)">
                             market share tax
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1I-0I-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2w-1s-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             6
                         </a>
                         <sup>
@@ -989,7 +1054,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581806235813&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1s-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             6 %
                         </a>
                         <sup>
@@ -999,7 +1064,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339267756163240&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-1s-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             60
                         </a>
                         <sup>
@@ -1009,7 +1074,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-0I-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1s-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.01
                         </a>
                         <sup>
@@ -1021,12 +1086,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=149">
+                        <a href="/http/view.php?m=4&amp;id=249" title="incomplete or one sided information used as the basis for political and social decisions (concept paper section 4)">
                             biased information
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0J-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1t-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             6.5
                         </a>
                         <sup>
@@ -1036,8 +1101,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0J-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            3.1 %
+                        <a href="/http/view.php?m=5&amp;id=1t-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            6.2 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1046,8 +1111,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0J-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            6.2 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1t-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            3.1
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1060,12 +1125,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=159">
+                        <a href="/http/view.php?m=4&amp;id=260" title="structured, iterative and anonymised consultation of experts, in a real time variant used to let transparent consensus building set the direction instead of the emotional impulse (concept paper section 4)">
                             Delphi method
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0T-0J-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=22-1t-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             9
                         </a>
                         <sup>
@@ -1075,7 +1140,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581806301349&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1t-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             9 %
                         </a>
                         <sup>
@@ -1085,7 +1150,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339272051130536&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-1t-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             90
                         </a>
                         <sup>
@@ -1095,7 +1160,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-0J-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1t-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0.01
                         </a>
                         <sup>
@@ -1107,12 +1172,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=208">
+                        <a href="/http/view.php?m=4&amp;id=309" title="proprietary AI systems without disclosed training data, open source code or accountability chain, which reproduce a text in its intended reading instead of exposing its weaknesses (concept paper section 6)">
                             black-box AI
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1E-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2p-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             4.5
                         </a>
                         <sup>
@@ -1122,8 +1187,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1E-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            2.1 %
+                        <a href="/http/view.php?m=5&amp;id=2p-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            4.3 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1132,8 +1197,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1E-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            4.3 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-2p-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            2.1
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1146,12 +1211,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=211">
+                        <a href="/http/view.php?m=4&amp;id=315" title="AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules (concept paper section 6)">
                             public AI
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1H-1E-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2v-2p-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             7
                         </a>
                         <sup>
@@ -1161,7 +1226,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581807349968&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2p-28-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             7 %
                         </a>
                         <sup>
@@ -1171,7 +1236,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339345065705680&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2p-2B-29-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             70
                         </a>
                         <sup>
@@ -1181,7 +1246,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1E-0b-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2p-2A-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0
                         </a>
                         <sup>
@@ -1193,12 +1258,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=151">
+                        <a href="/http/view.php?m=4&amp;id=252" title="the missing overview of the solidarity effects of an initiative, which reduces a multifaceted issue to a binary yes or no decision (concept paper section 10)">
                             citizen participation
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0L-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1w-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             3.2
                         </a>
                         <sup>
@@ -1208,8 +1273,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0L-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            1.5 %
+                        <a href="/http/view.php?m=5&amp;id=1w-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            3 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1218,8 +1283,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0L-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            3 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1w-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            1.5
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1232,12 +1297,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=163">
+                        <a href="/http/view.php?m=4&amp;id=264" title="a structured, argument based and iterative process in which every citizen can propose, debate and decide binding rules (concept paper section 10)">
                             fluid democracy
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0X-0L-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=26-1w-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             5.5
                         </a>
                         <sup>
@@ -1247,7 +1312,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581806432421&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1w-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             5.5 %
                         </a>
                         <sup>
@@ -1257,7 +1322,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339280641065128&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-1w-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             55
                         </a>
                         <sup>
@@ -1267,7 +1332,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-0L-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1w-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0
                         </a>
                         <sup>
@@ -1279,12 +1344,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=152">
+                        <a href="/http/view.php?m=4&amp;id=253" title="gross domestic product measures the market production and not the benefit, so free goods count as zero and unrepaired damage does not reduce it (concept paper section 11)">
                             GDP mismeasurement
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0M-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1x-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             2.5
                         </a>
                         <sup>
@@ -1294,8 +1359,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0M-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            1.2 %
+                        <a href="/http/view.php?m=5&amp;id=1x-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            2.4 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1304,8 +1369,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0M-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            2.4 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1x-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            1.2
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1318,12 +1383,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=213">
+                        <a href="/http/view.php?m=4&amp;id=317" title="a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result (concept paper section 11)">
                             gross domestic usage
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=1J-0M-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2x-1x-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             4
                         </a>
                         <sup>
@@ -1333,7 +1398,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581806497957&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1x-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             4 %
                         </a>
                         <sup>
@@ -1343,7 +1408,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339284936032424&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-1x-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             40
                         </a>
                         <sup>
@@ -1353,7 +1418,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-0M-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1x-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0
                         </a>
                         <sup>
@@ -1365,12 +1430,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=153">
+                        <a href="/http/view.php?m=4&amp;id=254" title="closed source software in the public sector that causes opacity, missing verifiability, vendor dependency and risks to national security (concept paper section 9)">
                             proprietary software
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0N-0C-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=1y-1m-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             1.8
                         </a>
                         <sup>
@@ -1380,8 +1445,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0N-0C-0U_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            0.9 %
+                        <a href="/http/view.php?m=5&amp;id=1y-1m-1X_3n_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            1.7 %
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1390,8 +1455,8 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0N-0C-0U_2W_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
-                            1.7 %
+                        <a href="/http/view.php?m=5&amp;id=Gq-1y-1m-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                            0.9
                         </a>
                         <sup>
                             <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
@@ -1404,12 +1469,12 @@
                     <td class="d-none d-md-table-cell">
                     </td>
                     <td>
-                        <a href="/http/view.php?m=4&amp;id=162">
+                        <a href="/http/view.php?m=4&amp;id=263" title="free, secure and transparent software in the public sector following the principle public money, public code (concept paper section 9)">
                             free software
                         </a>
                     </td>
                     <td title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0W-0N-0D-0T_2P_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=25-1y-1n-1W_3g_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             3
                         </a>
                         <sup>
@@ -1419,7 +1484,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91198581806563493&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=28-1y-1X_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             3 %
                         </a>
                         <sup>
@@ -1429,7 +1494,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=91339289230999720&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2B-29-1y-4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             30
                         </a>
                         <sup>
@@ -1439,7 +1504,7 @@
                         </sup>
                     </td>
                     <td class="d-none d-xxl-table-cell" title="assumed">
-                        <a href="/http/view.php?m=5&amp;id=0b-0N-2Q_2U_32_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
+                        <a href="/http/view.php?m=5&amp;id=2A-1y-3h_3l_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=0&amp;9dlv=0&amp;9dla=table_chart">
                             0
                         </a>
                         <sup>
@@ -1453,22 +1518,64 @@
             <div class="chart-row">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" width="740" height="470" role="img" aria-label="global problems: potential loss">
                     <style>
-                        :root { --bg: #fbfaf7; --fg: #1d1d1b; --muted: #77756f; --grid: #e3e0d8; --range: #f0c9a8; --accent: #c4561c; --accent2: #2d6a8a; --hover: #f4efe6; }
-        @media (prefers-color-scheme: dark) {
-        :root { --bg: #1b1b1a; --fg: #ecebe6; --muted: #9a978f; --grid: #353431; --range: #6b3d22; --accent: #f08a4b; --accent2: #4f93b8; --hover: #262523; }
-        }
-        svg { font-family: system-ui, sans-serif; }
-        .bg { fill: var(--bg); }
-        .h { fill: var(--fg); font-size: 18px; font-weight: 600; }
-        .sub { fill: var(--muted); font-size: 12px; }
-        .grid { stroke: var(--grid); stroke-width: 1; }
-        .ax { fill: var(--muted); font-size: 12px; }
-        .lbl { fill: var(--fg); font-size: 13.2px; text-anchor: end; dominant-baseline: central; }
-        .val { fill: var(--muted); font-size: 12px; dominant-baseline: central; }
-        .rng { fill: var(--range); }
-        .mid { fill: var(--accent); }
-        .hit { fill: transparent; }
-        .bar:hover .hit { fill: var(--hover); }
+                        :root {
+                            --chart-bg: #fbfaf7;
+                            --chart-fg: #1d1d1b;
+                            --chart-muted: #77756f;
+                            --chart-grid: #e3e0d8;
+                            --chart-range: #f0c9a8;
+                            --chart-accent: #c4561c;
+                            --chart-point: #2d6a8a;
+                            --chart-hover: #f4efe6;
+                            --chart-point-text: #fff;
+                            color-scheme: light;
+                        }
+                        svg {
+                            font-family: system-ui, sans-serif;
+                        }
+                        .bg {
+                            fill: var(--chart-bg);
+                        }
+                        .h {
+                            fill: var(--chart-fg);
+                            font-size: 18px;
+                            font-weight: 600;
+                        }
+                        .sub {
+                            fill: var(--chart-muted);
+                            font-size: 12px;
+                        }
+                        .grid {
+                            stroke: var(--chart-grid);
+                            stroke-width: 1;
+                        }
+                        .ax {
+                            fill: var(--chart-muted);
+                            font-size: 12px;
+                        }
+                        .lbl {
+                            fill: var(--chart-fg);
+                            font-size: 13.2px;
+                            text-anchor: end;
+                            dominant-baseline: central;
+                        }
+                        .val {
+                            fill: var(--chart-muted);
+                            font-size: 12px;
+                            dominant-baseline: central;
+                        }
+                        .rng {
+                            fill: var(--chart-range);
+                        }
+                        .mid {
+                            fill: var(--chart-accent);
+                        }
+                        .hit {
+                            fill: transparent;
+                        }
+                        .bar:hover .hit {
+                            fill: var(--chart-hover);
+                        }
                     </style>
                     <rect class="bg" width="740" height="470"/>
                     <text class="h" x="20" y="24">
@@ -1489,10 +1596,10 @@
                         <title>
                             climate gas emissions, reduce climate gas emissions (global warming)
 potential loss: 31.5 trillion EUR (25 – 40)
-potential loss: 15 % percent htp
 potential loss: 30 % percent GDP
+potential loss: 15 percent HTP
 potential loss of reason: 31.5 trillion EUR
-potential gain: 35.2 billion htp
+potential gain: 35.2 billion HTP
 loss reduction: 35.2 % percent
 initial effort: 352 person year
 reward ratio: 0.03 trillion EUR
@@ -1511,9 +1618,9 @@ reward ratio: 0.03 trillion EUR
                         <title>
                             avoid wrong decisions (populism)
 potential loss: 23.8 trillion EUR
-potential loss: 11.3 % percent htp
 potential loss: 22.7 % percent GDP
-potential gain: 34.1 billion htp
+potential loss: 11.3 percent HTP
+potential gain: 34.1 billion HTP
 loss reduction: 34.1 % percent
 initial effort: 341 person year
 reward ratio: 0.02 trillion EUR
@@ -1532,9 +1639,9 @@ reward ratio: 0.02 trillion EUR
                         <title>
                             research (poverty)
 potential loss: 20.4 trillion EUR
-potential loss: 9.7 % percent htp
 potential loss: 19.4 % percent GDP
-potential gain: 34.1 billion htp
+potential loss: 9.7 percent HTP
+potential gain: 34.1 billion HTP
 loss reduction: 34.1 % percent
 initial effort: 341 person year
 reward ratio: 0.02 trillion EUR
@@ -1553,9 +1660,9 @@ reward ratio: 0.02 trillion EUR
                         <title>
                             taxes (health)
 potential loss: 13.6 trillion EUR
-potential loss: 6.5 % percent htp
 potential loss: 13 % percent GDP
-potential gain: 8.8 billion htp
+potential loss: 6.5 percent HTP
+potential gain: 8.8 billion HTP
 loss reduction: 8.8 % percent
 initial effort: 88 person year
 reward ratio: 0.01 trillion EUR
@@ -1574,9 +1681,9 @@ reward ratio: 0.01 trillion EUR
                         <title>
                             basic income (wealth concentration)
 potential loss: 11.2a trillion EUR
-potential loss: 5.3 %a percent htp
 potential loss: 10.7 %a percent GDP
-potential gain: 16a billion htp
+potential loss: 5.3a percent HTP
+potential gain: 16a billion HTP
 loss reduction: 16 %a percent
 initial effort: 160a person year
 reward ratio: 0.01a trillion EUR
@@ -1595,9 +1702,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             spending (education)
 potential loss: 9.4 trillion EUR
-potential loss: 4.5 % percent htp
 potential loss: 9 % percent GDP
-potential gain: 14.3 billion htp
+potential loss: 4.5 percent HTP
+potential gain: 14.3 billion HTP
 loss reduction: 14.3 % percent
 initial effort: 143 person year
 reward ratio: 0.01 trillion EUR
@@ -1616,9 +1723,9 @@ reward ratio: 0.01 trillion EUR
                         <title>
                             platform regulation (disinformation)
 potential loss: 8a trillion EUR
-potential loss: 3.8 %a percent htp
 potential loss: 7.6 %a percent GDP
-potential gain: 12a billion htp
+potential loss: 3.8a percent HTP
+potential gain: 12a billion HTP
 loss reduction: 12 %a percent
 initial effort: 120a person year
 reward ratio: 0.01a trillion EUR
@@ -1637,9 +1744,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             market share tax (market power)
 potential loss: 7.3a trillion EUR
-potential loss: 3.5 %a percent htp
 potential loss: 7 %a percent GDP
-potential gain: 6a billion htp
+potential loss: 3.5a percent HTP
+potential gain: 6a billion HTP
 loss reduction: 6 %a percent
 initial effort: 60a person year
 reward ratio: 0.01a trillion EUR
@@ -1658,9 +1765,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             Delphi method (biased information)
 potential loss: 6.5a trillion EUR
-potential loss: 3.1 %a percent htp
 potential loss: 6.2 %a percent GDP
-potential gain: 9a billion htp
+potential loss: 3.1a percent HTP
+potential gain: 9a billion HTP
 loss reduction: 9 %a percent
 initial effort: 90a person year
 reward ratio: 0.01a trillion EUR
@@ -1679,9 +1786,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             public AI (black-box AI)
 potential loss: 4.5a trillion EUR
-potential loss: 2.1 %a percent htp
 potential loss: 4.3 %a percent GDP
-potential gain: 7a billion htp
+potential loss: 2.1a percent HTP
+potential gain: 7a billion HTP
 loss reduction: 7 %a percent
 initial effort: 70a person year
 reward ratio: 0a trillion EUR
@@ -1700,9 +1807,9 @@ reward ratio: 0a trillion EUR
                         <title>
                             fluid democracy (citizen participation)
 potential loss: 3.2a trillion EUR
-potential loss: 1.5 %a percent htp
 potential loss: 3 %a percent GDP
-potential gain: 5.5a billion htp
+potential loss: 1.5a percent HTP
+potential gain: 5.5a billion HTP
 loss reduction: 5.5 %a percent
 initial effort: 55a person year
 reward ratio: 0a trillion EUR
@@ -1721,9 +1828,9 @@ reward ratio: 0a trillion EUR
                         <title>
                             gross domestic usage (GDP mismeasurement)
 potential loss: 2.5a trillion EUR
-potential loss: 1.2 %a percent htp
 potential loss: 2.4 %a percent GDP
-potential gain: 4a billion htp
+potential loss: 1.2a percent HTP
+potential gain: 4a billion HTP
 loss reduction: 4 %a percent
 initial effort: 40a person year
 reward ratio: 0a trillion EUR
@@ -1742,9 +1849,9 @@ reward ratio: 0a trillion EUR
                         <title>
                             free software (proprietary software)
 potential loss: 1.8a trillion EUR
-potential loss: 0.9 %a percent htp
 potential loss: 1.7 %a percent GDP
-potential gain: 3a billion htp
+potential loss: 0.9a percent HTP
+potential gain: 3a billion HTP
 loss reduction: 3 %a percent
 initial effort: 30a person year
 reward ratio: 0a trillion EUR
@@ -1785,22 +1892,64 @@ reward ratio: 0a trillion EUR
                 </svg>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" width="640" height="590" role="img" aria-label="solutions: potential gain vs. initial effort">
                     <style>
-                        :root { --bg: #fbfaf7; --fg: #1d1d1b; --muted: #77756f; --grid: #e3e0d8; --range: #f0c9a8; --accent: #c4561c; --accent2: #2d6a8a; --hover: #f4efe6; }
-        @media (prefers-color-scheme: dark) {
-        :root { --bg: #1b1b1a; --fg: #ecebe6; --muted: #9a978f; --grid: #353431; --range: #6b3d22; --accent: #f08a4b; --accent2: #4f93b8; --hover: #262523; }
-        }
-        svg { font-family: system-ui, sans-serif; }
-        .bg { fill: var(--bg); }
-        .h { fill: var(--fg); font-size: 18px; font-weight: 600; }
-        .sub { fill: var(--muted); font-size: 12px; }
-        .grid { stroke: var(--grid); stroke-width: 1; }
-        .ax { fill: var(--muted); font-size: 12px; }
-        .pt circle { fill: var(--accent2); }
-        .pt text { fill: #fff; font-size: 10.8px; font-weight: 600; text-anchor: middle; }
-        .pt:hover circle { fill: var(--accent); }
-        .lg { fill: var(--fg); font-size: 12px; }
-        .lg tspan.p { fill: var(--muted); }
-        .lg tspan.n { font-weight: 600; fill: var(--accent2); }
+                        :root {
+                            --chart-bg: #fbfaf7;
+                            --chart-fg: #1d1d1b;
+                            --chart-muted: #77756f;
+                            --chart-grid: #e3e0d8;
+                            --chart-range: #f0c9a8;
+                            --chart-accent: #c4561c;
+                            --chart-point: #2d6a8a;
+                            --chart-hover: #f4efe6;
+                            --chart-point-text: #fff;
+                            color-scheme: light;
+                        }
+                        svg {
+                            font-family: system-ui, sans-serif;
+                        }
+                        .bg {
+                            fill: var(--chart-bg);
+                        }
+                        .h {
+                            fill: var(--chart-fg);
+                            font-size: 18px;
+                            font-weight: 600;
+                        }
+                        .sub {
+                            fill: var(--chart-muted);
+                            font-size: 12px;
+                        }
+                        .grid {
+                            stroke: var(--chart-grid);
+                            stroke-width: 1;
+                        }
+                        .ax {
+                            fill: var(--chart-muted);
+                            font-size: 12px;
+                        }
+                        .pt circle {
+                            fill: var(--chart-point);
+                        }
+                        .pt text {
+                            fill: var(--chart-point-text);
+                            font-size: 10.8px;
+                            font-weight: 600;
+                            text-anchor: middle;
+                        }
+                        .pt:hover circle {
+                            fill: var(--chart-accent);
+                        }
+                        .lg {
+                            fill: var(--chart-fg);
+                            font-size: 12px;
+                        }
+                        .lg tspan.p {
+                            fill: var(--chart-muted);
+                        }
+                        .lg tspan.n {
+                            font-weight: 600;
+                            fill: var(--chart-point);
+                        }
                     </style>
                     <rect class="bg" width="640" height="590"/>
                     <text class="h" x="20" y="24">
@@ -1863,10 +2012,10 @@ reward ratio: 0a trillion EUR
                         <title>
                             1 climate gas emissions, reduce climate gas emissions (global warming)
 potential loss: 31.5 trillion EUR (25 – 40)
-potential loss: 15 % percent htp
 potential loss: 30 % percent GDP
+potential loss: 15 percent HTP
 potential loss of reason: 31.5 trillion EUR
-potential gain: 35.2 billion htp
+potential gain: 35.2 billion HTP
 loss reduction: 35.2 % percent
 initial effort: 352 person year
 reward ratio: 0.03 trillion EUR
@@ -1880,9 +2029,9 @@ reward ratio: 0.03 trillion EUR
                         <title>
                             2 avoid wrong decisions (populism)
 potential loss: 23.8 trillion EUR
-potential loss: 11.3 % percent htp
 potential loss: 22.7 % percent GDP
-potential gain: 34.1 billion htp
+potential loss: 11.3 percent HTP
+potential gain: 34.1 billion HTP
 loss reduction: 34.1 % percent
 initial effort: 341 person year
 reward ratio: 0.02 trillion EUR
@@ -1896,9 +2045,9 @@ reward ratio: 0.02 trillion EUR
                         <title>
                             3 research (poverty)
 potential loss: 20.4 trillion EUR
-potential loss: 9.7 % percent htp
 potential loss: 19.4 % percent GDP
-potential gain: 34.1 billion htp
+potential loss: 9.7 percent HTP
+potential gain: 34.1 billion HTP
 loss reduction: 34.1 % percent
 initial effort: 341 person year
 reward ratio: 0.02 trillion EUR
@@ -1912,9 +2061,9 @@ reward ratio: 0.02 trillion EUR
                         <title>
                             4 taxes (health)
 potential loss: 13.6 trillion EUR
-potential loss: 6.5 % percent htp
 potential loss: 13 % percent GDP
-potential gain: 8.8 billion htp
+potential loss: 6.5 percent HTP
+potential gain: 8.8 billion HTP
 loss reduction: 8.8 % percent
 initial effort: 88 person year
 reward ratio: 0.01 trillion EUR
@@ -1928,9 +2077,9 @@ reward ratio: 0.01 trillion EUR
                         <title>
                             5 basic income (wealth concentration)
 potential loss: 11.2a trillion EUR
-potential loss: 5.3 %a percent htp
 potential loss: 10.7 %a percent GDP
-potential gain: 16a billion htp
+potential loss: 5.3a percent HTP
+potential gain: 16a billion HTP
 loss reduction: 16 %a percent
 initial effort: 160a person year
 reward ratio: 0.01a trillion EUR
@@ -1944,9 +2093,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             6 spending (education)
 potential loss: 9.4 trillion EUR
-potential loss: 4.5 % percent htp
 potential loss: 9 % percent GDP
-potential gain: 14.3 billion htp
+potential loss: 4.5 percent HTP
+potential gain: 14.3 billion HTP
 loss reduction: 14.3 % percent
 initial effort: 143 person year
 reward ratio: 0.01 trillion EUR
@@ -1960,9 +2109,9 @@ reward ratio: 0.01 trillion EUR
                         <title>
                             7 platform regulation (disinformation)
 potential loss: 8a trillion EUR
-potential loss: 3.8 %a percent htp
 potential loss: 7.6 %a percent GDP
-potential gain: 12a billion htp
+potential loss: 3.8a percent HTP
+potential gain: 12a billion HTP
 loss reduction: 12 %a percent
 initial effort: 120a person year
 reward ratio: 0.01a trillion EUR
@@ -1976,9 +2125,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             8 market share tax (market power)
 potential loss: 7.3a trillion EUR
-potential loss: 3.5 %a percent htp
 potential loss: 7 %a percent GDP
-potential gain: 6a billion htp
+potential loss: 3.5a percent HTP
+potential gain: 6a billion HTP
 loss reduction: 6 %a percent
 initial effort: 60a person year
 reward ratio: 0.01a trillion EUR
@@ -1992,9 +2141,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             9 Delphi method (biased information)
 potential loss: 6.5a trillion EUR
-potential loss: 3.1 %a percent htp
 potential loss: 6.2 %a percent GDP
-potential gain: 9a billion htp
+potential loss: 3.1a percent HTP
+potential gain: 9a billion HTP
 loss reduction: 9 %a percent
 initial effort: 90a person year
 reward ratio: 0.01a trillion EUR
@@ -2008,9 +2157,9 @@ reward ratio: 0.01a trillion EUR
                         <title>
                             10 public AI (black-box AI)
 potential loss: 4.5a trillion EUR
-potential loss: 2.1 %a percent htp
 potential loss: 4.3 %a percent GDP
-potential gain: 7a billion htp
+potential loss: 2.1a percent HTP
+potential gain: 7a billion HTP
 loss reduction: 7 %a percent
 initial effort: 70a person year
 reward ratio: 0a trillion EUR
@@ -2024,9 +2173,9 @@ reward ratio: 0a trillion EUR
                         <title>
                             11 fluid democracy (citizen participation)
 potential loss: 3.2a trillion EUR
-potential loss: 1.5 %a percent htp
 potential loss: 3 %a percent GDP
-potential gain: 5.5a billion htp
+potential loss: 1.5a percent HTP
+potential gain: 5.5a billion HTP
 loss reduction: 5.5 %a percent
 initial effort: 55a person year
 reward ratio: 0a trillion EUR
@@ -2040,9 +2189,9 @@ reward ratio: 0a trillion EUR
                         <title>
                             12 gross domestic usage (GDP mismeasurement)
 potential loss: 2.5a trillion EUR
-potential loss: 1.2 %a percent htp
 potential loss: 2.4 %a percent GDP
-potential gain: 4a billion htp
+potential loss: 1.2a percent HTP
+potential gain: 4a billion HTP
 loss reduction: 4 %a percent
 initial effort: 40a person year
 reward ratio: 0a trillion EUR
@@ -2056,9 +2205,9 @@ reward ratio: 0a trillion EUR
                         <title>
                             13 free software (proprietary software)
 potential loss: 1.8a trillion EUR
-potential loss: 0.9 %a percent htp
 potential loss: 1.7 %a percent GDP
-potential gain: 3a billion htp
+potential loss: 0.9a percent HTP
+potential gain: 3a billion HTP
 loss reduction: 3 %a percent
 initial effort: 30a person year
 reward ratio: 0a trillion EUR
@@ -2197,7 +2346,7 @@ reward ratio: 0a trillion EUR
                     About
                 </a>
                 &middot;
-                <a href="/http/privacy_policy.html">
+                <a href="/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

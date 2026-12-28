@@ -14,4 +14,6 @@ PREPARE view_list_by_type FROM
           FROM views s
      LEFT JOIN user_views u ON s.view_id = u.view_id
                            AND u.user_id = ?
-         WHERE s.view_type_id = ? ORDER BY s.view_name';
+                           AND u.language_id = 1
+         WHERE s.view_type_id = ?
+      ORDER BY s.view_name';

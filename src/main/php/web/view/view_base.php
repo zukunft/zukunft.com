@@ -102,9 +102,6 @@ class view_base extends sandbox_code_id
     const string VIEW_ADD = views::VIEW_ADD;
     const string VIEW_EDIT = views::VIEW_EDIT;
     const string VIEW_DEL = views::VIEW_DEL;
-    const int VIEW_ADD_ID = views::VIEW_ADD_ID;
-    const int VIEW_EDIT_ID = views::VIEW_EDIT_ID;
-    const int VIEW_DEL_ID = views::VIEW_DEL_ID;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::VIEW_ADD;
@@ -237,7 +234,7 @@ class view_base extends sandbox_code_id
         $vars = parent::api_array($typ_lst, $msg);
         $vars[json_fields::STYLE] = $this->get_style_id();
         $vars[json_fields::COMPONENTS] = $this->cmp_lst->api_array($typ_lst, $msg);
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        return $this->api_array_set($vars);
     }
 
 
@@ -315,13 +312,13 @@ class view_base extends sandbox_code_id
      * create the html code to show the component name with the link to change the component parameters
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::VIEW_EDIT_ID,
+        int|string $msk_id = views::VIEW_EDIT,
         string $base_url = ''
     ): string
     {
@@ -349,8 +346,11 @@ class view_base extends sandbox_code_id
             $name = $dbo->title_name($msg);
         }
         $view_name = $this->name();
-        if ($this->code_id == views::CALCULATOR and $dto != null and ($dbo instanceof word or $dbo instanceof triple)) {
-            $view_name = new calculator($dbo->phrase(), $dto->phr_lst)->page_label() ?: $view_name;
+        $is_calculator = in_array($this->code_id, views::CALCULATOR_VIEWS);
+        if ($is_calculator and $dto != null and ($dbo instanceof word or $dbo instanceof triple)) {
+            $calc = new calculator($dbo->phrase(), $dto->phr_lst);
+            $label = $this->code_id == views::SIMPLE_CALCULATOR ? $calc->simple_label($calc->simple_page()) : '';
+            $view_name = $label ?: $calc->page_label() ?: $view_name;
         }
         return $html->concat_title_text($name, $view_name, $msg);
     }

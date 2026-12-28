@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once test_paths::CONST . 'word_names.php';
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
@@ -49,6 +50,7 @@ include_once paths::SHARED_TYPES . 'verbs.php';
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
@@ -113,6 +115,8 @@ class user_write_tests
         $sandbox_rows = $usr_lst->count_user_rows($db_con, $usr_check->id(), $msg);
         $test_name = 'after the check the sandbox usage flag mirrors the remaining sandbox rows';
         $t->assert($test_name, $usr_check->uses_sandbox, $sandbox_rows > 0);
+
+        $this->run_user_of_ip($t, $ts);
 
         /*
 
@@ -213,6 +217,79 @@ class user_write_tests
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(user::class));
 
+    }
+
+    /**
+     * the api calls of the own frontend come from the ip of the pod, which can be the ip of the local admin: the command
+     * line runs as the local admin, a web request as the anonymous user of the ip and never with the rights of the admin,
+     * also when the anonymous row of the ip exists already (docs/llm/dev-log/2026-12-10_pod_secret.md)
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_user_of_ip(test_cleanup $t, string $ts): void
+    {
+        global $db_con;
+
+        $t->subheader($ts . 'user of the request ip');
+        // get() sets the requesting user of the database connection, which the next tests need unchanged
+        $usr_req_db = $db_con->usr_req;
+        $msg = new user_message(); // like an api entry point, which has no requesting user before get()
+
+        $test_name = 'the command line runs as the local admin';
+        $usr_cli = new user();
+        $usr_cli->ip_addr = users::SYSTEM_ADMIN_IP;
+        $usr_cli->get($msg, true);
+        $t->assert($test_name, $usr_cli->id(), users::SYSTEM_ADMIN_ID, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+
+        // the ip of the request is set, because the test may be started by the command line or in a browser on the pod
+        $server = $_SERVER;
+        $_SERVER[rest_ctrl::REMOTE_ADDR] = users::TEST_GUEST_NAMES[0];
+        $test_name = 'a web request of the pod itself is the fixed user localhost';
+        $usr_pod = new user();
+        $usr_pod->ip_addr = users::TEST_GUEST_NAMES[0];
+        $usr_pod->get($msg, false);
+        $t->assert($test_name, $usr_pod->name(), users::LOCALHOST_NAME, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+        $_SERVER[rest_ctrl::REMOTE_ADDR] = users::TEST_USER_IP;
+
+        $test_name = 'a web request from the ip of the local admin continues as the anonymous user of the ip';
+        $usr_web = new user();
+        $usr_web->ip_addr = users::SYSTEM_ADMIN_IP;
+        $usr_web->get($msg, false);
+        $t->assert($test_name, $usr_web->name(), users::SYSTEM_ADMIN_IP, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+        // negative: the admin row of the same ip must never give its rights to a web request
+        $test_name = '... without the rights of the admin';
+        $t->assert_false($test_name, $usr_web->is_admin());
+
+        // the next request finds the admin row and the anonymous row of the first request with the same ip and
+        // must use the anonymous row instead of adding a copy, which would be refused as the change of a foreign row
+        $test_name = '... also on the next request, when the anonymous row of the ip exists already';
+        $usr_next = new user();
+        $usr_next->ip_addr = users::SYSTEM_ADMIN_IP;
+        $result = $usr_next->get($msg, false);
+        $t->assert($test_name, $result, '');
+        $msg->reset();
+        $test_name = '... and the command line still runs as the local admin';
+        $usr_cli = new user();
+        $usr_cli->ip_addr = users::SYSTEM_ADMIN_IP;
+        $usr_cli->get($msg, true);
+        $t->assert($test_name, $usr_cli->id(), users::SYSTEM_ADMIN_ID, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $msg->reset();
+
+        $_SERVER = $server;
+        $db_con->usr_req = $usr_req_db;
+        // the anonymous row of the ip is no fixed row, like the guest users of the test calls to localhost
+        $t->write_named_cleanup_user(users::SYSTEM_ADMIN_IP, $t->usr_system);
+        // else each later request of the pod itself adds a user for its ip e.g. ::1
+        $test_name = 'the cleanup keeps the fixed user localhost';
+        $usr_pod = new user();
+        $t->write_named_cleanup_user(users::LOCALHOST_NAME, $t->usr_system);
+        $usr_pod->load_by_name(users::LOCALHOST_NAME, $msg);
+        $t->assert_true($test_name, $usr_pod->is_pod_visitor());
     }
 
     /**

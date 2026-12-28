@@ -68,7 +68,7 @@ if ($db_con->is_open()) {
     if ($usr->id > 0) {
 
         // the own html frontend requests the jobs of the browsing user whose session it has validated
-        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
         $lst = new job_list($load_usr);
         if ($all and !$load_usr->is_admin()) {
             $msg->add(msg_id::JOB_LIST_ALL_ONLY_ADMIN, []);

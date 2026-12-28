@@ -6,7 +6,6 @@ CREATE PROCEDURE value_delete_log_user
      _numeric_value          numeric,
      _group_id               text,
      _source_id              bigint)
-
 BEGIN
 
     INSERT INTO change_values_norm ( user_id, change_action_id, change_field_id,        old_value,     group_id)
@@ -19,6 +18,9 @@ BEGIN
        AND source_id <=> _source_id;
 
 END;
+
+PREPARE value_delete_log_user_call FROM
+    'SELECT value_delete_log_user (?,?,?,?,?,?)';
 
 SELECT value_delete_log_user
        (3,

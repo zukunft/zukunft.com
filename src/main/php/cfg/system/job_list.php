@@ -39,6 +39,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\system;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SYSTEM . 'list_db_write.php';
+include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::MODEL_SYSTEM . 'list_db_write.php';
@@ -49,8 +50,10 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_TYPES . 'job_statuum.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -58,6 +61,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use DateTime;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\job_statuum;
 use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 
 class job_list extends list_db_write
@@ -113,6 +117,18 @@ class job_list extends list_db_write
     {
         global $db_con;
         $qp = $this->load_sql_by_status($db_con->sql_creator(), $status_code_id);
+        return $this->load($qp, $msg);
+    }
+
+    /**
+     * load the new batch jobs that the job runner executes next
+     * @param user_message $msg to report a problem of the load
+     * @return bool true if at least one new job found
+     */
+    function load_next(user_message $msg): bool
+    {
+        global $db_con;
+        $qp = $this->load_sql_next($db_con->sql_creator());
         return $this->load($qp, $msg);
     }
 
@@ -187,7 +203,29 @@ class job_list extends list_db_write
     }
 
     /**
-     * prepare sql to get the jobs requested by the user of this list
+     * prepare sql to get the new jobs in the order of the job runner (job_runner::due_jobs), so that a job with a high
+     * priority is on the page also if more jobs are waiting
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @return sql_par
+     */
+    function load_sql_next(sql_creator $sc): sql_par
+    {
+        global $sys;
+        $job = new job($this->usr);
+        $qp = $job->load_sql($sc, 'next', self::class);
+        $sc->add_where(job_db::FLD_STATUS, $sys->typ_lst->job_sta->id(job_statuum::STATUS_NEW));
+        $sc->set_order_text(job_db::FLD_PRIO . ' ' . sql::ORDER_DESC . ', '
+            . job_db::FLD_TIME_REQUEST . ', ' . job_db::FLD_ID);
+        $sc->set_page($this->limit, $this->offset());
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
+     * prepare sql to get the jobs requested by the user of this list, the newest request first, so that the page
+     * holds the active and the last ended jobs of the job dashboard of the user and not the oldest jobs
      *
      * @param sql_creator $sc with the target db_type set
      * @return sql_par
@@ -197,6 +235,7 @@ class job_list extends list_db_write
         $job = new job($this->usr);
         $qp = $job->load_sql($sc, 'user', self::class);
         $sc->add_where(user_db::FLD_ID, $this->usr->id);
+        $sc->set_order(job_db::FLD_TIME_REQUEST, sql::ORDER_DESC, '', job_db::FLD_ID);
         $sc->set_page($this->limit, $this->offset());
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -236,9 +275,12 @@ class job_list extends list_db_write
             if ($db_rows != null) {
                 foreach ($db_rows as $db_row) {
                     $job = new job($this->usr);
-                    $job->row_mapper($db_row, $msg);
-                    $this->add_obj($job);
-                    $result = true;
+                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                    if ($job->row_mapper($db_row, $row_msg)) {
+                        $this->add_obj($job);
+                        $result = true;
+                    }
+                    $msg->merge($row_msg);
                 }
             }
         }

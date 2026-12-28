@@ -1,0 +1,15 @@
+---
+# the settings of zukunft_pod_settings for script/uninstall.sh, like rememberPod of script/install.sh; never a password
+- name: Create the folder for the settings of the uninstall
+  ansible.builtin.file:
+    path: /var/lib/zukunft
+    state: directory
+
+- name: Remember the settings for the uninstall
+  ansible.builtin.lineinfile:
+    path: /var/lib/zukunft/installed_pod
+    regexp: "^{{ item.key }}="
+    line: "{{ item.key }}={{ item.value }}"
+    create: true
+    mode: "0644"
+  loop: "{{ zukunft_pod_settings | dict2items }}"

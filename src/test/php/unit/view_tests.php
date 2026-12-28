@@ -35,10 +35,17 @@ namespace Zukunft\ZukunftCom\test\php\unit;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
@@ -52,12 +59,15 @@ use Zukunft\ZukunftCom\main\php\web\view\view as view_ui;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_figures;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_users;
+use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -90,6 +100,44 @@ class view_tests
         $t->assert_sql_by_name($sc, $msk);
         $t->assert_sql_by_code_id($sc, $msk);
         $t->assert_sql_by_term($sc, $msk, $t_trm->term());
+
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $lan_ext = sql_creator::SEP . sql_creator::LAN;
+        $msk = new view($t->usr1);
+        $t->assert_sql_by_id($sc_lan, $msk);
+        $t->assert_sql_by_name($sc_lan, $msk);
+        $test_name = 'a view in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $msk->load_sql_by_id($sc_lan, $msk->id());
+        $t->assert_text_contains($test_name, $qp->name, $lan_ext);
+        $test_name = '... that says if the name has been found in the language';
+        $t->assert_text_contains($test_name, $qp->sql, view_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
+        // negative: the default language builds the statement of today
+        $test_name = 'a view in the default language reads as before';
+        $sc_def = new sql_creator();
+        $sc_def->set_language(languages::DEFAULT_ID);
+        $qp_def = $msk->load_sql_by_id($sc_def, $msk->id());
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $msk->load_sql_by_id($sc, $msk->id());
+        $t->assert($test_name, $qp_def->sql, $qp->sql);
+        $test_name = '... with the name of today';
+        $t->assert($test_name, $qp_def->name, $qp->name);
+        // the user that most users follow, which is the next owner, is chosen by the rows of the default language,
+        // because a translation alone does not use the view (docs/llm/dev-log/2026-12-08_language_L3c.md "Open")
+        $msk = $t_msk->view_added();
+        $t->assert_sql_median_user($sc, $msk);
+        $test_name = 'the next owner of a view is chosen by the rows of the default language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $msk->load_sql_median_user($sc);
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' = ' . languages::DEFAULT_ID);
+        // negative: a class whose user table has no language reads every row
+        $test_name = '... but the next owner of a value by all rows';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = new test_values($t)->value_pi()->load_sql_median_user($sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $t->subheader($ts . 'sql read standard and user changes by id');
         $msk = new view($t->usr1);
@@ -131,13 +179,81 @@ class view_tests
         $t->assert_sql_update($sc, $msk_renamed, $msk, [sql_type::LOG, sql_type::USER]);
 
         $t->subheader($ts . 'sql write delete');
-        $t->assert_sql_delete($sc, $msk);
         $t->assert_sql_delete($sc, $msk, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $msk, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $msk, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $msk, [sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $msk, [sql_type::USER, sql_type::EXCLUDE]);
+
+        // a translation is the user row of its language with the language in the change log, written by the
+        // code that all translated objects share (docs/llm/dev-log/2026-12-08_language_L3b.md)
+        // an own sql creator, because a write sets the language of the creator to the one of the object
+        $t->subheader($ts . 'sql write of a translation');
+        $sc_trl = new sql_creator();
+        $msg_trl = new user_message($t->usr1);
+        $msk = $t_msk->view_added();
+        $name_de = $msk->name() . ' ' . languages::TRANSLATE;
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name_de;
+        $msk_de = $msk->translation_object($trl);
+        $t->assert_sql_insert($sc_trl, $msk_de, [sql_type::LOG, sql_type::USER]);
+        $trl_chg = clone $trl;
+        $trl_chg->description = views::TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        $msk_de_chg = $msk->translation_object($trl_chg);
+        $t->assert_sql_update($sc_trl, $msk_de_chg, $msk_de, [sql_type::LOG, sql_type::USER]);
+        $t->assert_sql_delete($sc_trl, $msk_de, [sql_type::LOG, sql_type::USER]);
+        $test_name = 'the translations of all users of a view are loaded together';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $t->assert_qp($msk->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $sc_trl->reset(sql_db::MYSQL);
+        $t->assert_qp($msk->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $test_name = 'the delete of a view removes its translations';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $msk->sql_delete($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $test_name = 'a view has texts to translate';
+        $t->assert_true($test_name, $msk->is_translatable());
+        // a view relation has the description as its text to translate (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $test_name = 'a view relation has a description to translate';
+        $mrl = $t_msk->view_relation();
+        $t->assert_true($test_name, $mrl->is_translatable());
+        $test_name = '... so its delete removes its translations';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $mrl->sql_delete($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $trl_mrl = new translation(languages::TRANSLATE_ID);
+        $trl_mrl->description = views::TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        $trl_mrl_chg = clone $trl_mrl;
+        $trl_mrl_chg->description .= ' 2';
+        $t->assert_sql_translation($mrl->translation_object($trl_mrl), $mrl->translation_object($trl_mrl_chg));
+        $sc_lan->reset(sql_db::POSTGRES);
+        $t->assert_sql_by_id($sc_lan, new view_relation($t->usr1));
+        // negative: a link without the language in the key of its user table has no translation
+        $test_name = 'a component link has no texts to translate';
+        $cmp_lnk = new test_components($t)->component_link();
+        $t->assert_false($test_name, $cmp_lnk->is_translatable());
+        $test_name = '... so its delete removes no translation';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $cmp_lnk->sql_delete($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $msg_trl->reset();
+
+        $test_name = 'the import reads the translation of a view';
+        $msk_in = new view($t->usr1);
+        $msk_in->import_mapper([
+            json_fields::NAME => views::TEST_ADD_NAME,
+            json_fields::TRANSLATIONS => [languages::TRANSLATE => [json_fields::NAME => $name_de]]
+        ], $msg_trl);
+        $t->assert($test_name, $msk_in->trl_lst?->get(languages::TRANSLATE_ID)?->name, $name_de);
+        $msg_trl->reset();
+        // negative: a view without translations in the import keeps the translations of the database
+        $test_name = 'a view imported without translations keeps the ones of the database';
+        $msk_in = new view($t->usr1);
+        $msk_in->import_mapper([json_fields::NAME => views::TEST_ADD_NAME], $msg_trl);
+        $t->assert_true($test_name, $msk_in->trl_lst === null);
+        $msg_trl->reset();
 
         $t->subheader($ts . 'base object handling');
         $msk = $t_msk->view_filled();
@@ -224,9 +340,19 @@ class view_tests
 
         $t->subheader($ts . 'base view of a change mask');
         $test_name = 'the word edit mask shows the word view';
-        $t->assert($test_name, new views()->id_to_base_id(views::WORD_EDIT_ID), views::WORD_ID);
+        $t->assert($test_name, new views()->system_to_base(views::WORD_EDIT), views::WORD);
         $test_name = 'a view that is no change mask has no base view';
-        $t->assert($test_name, new views()->id_to_base_id(views::WORD_ID), 0);
+        $t->assert($test_name, new views()->system_to_base(views::WORD), '');
+
+        // the edit view of an object is selected by its class
+        $test_name = 'class_to_edit of a view';
+        $result = new views()->class_to_edit(view::class);
+        $t->assert($test_name, $result, views::VIEW_EDIT);
+
+        // negative: a list has no edit view
+        $test_name = 'class_to_edit of a view list';
+        $result = new views()->class_to_edit(view_list::class);
+        $t->assert($test_name, $result, '');
 
         $t->subheader($ts . 'with components api');
         $msk = $t_msk->view_with_components();
@@ -378,6 +504,42 @@ class view_tests
         $t->assert_true($test_name, $is_ok);
         $msg->reset();
 
+        // the import mapper takes an assigned term only from the import and never reads the database, because e.g.
+        // a term of another file gets its database id before the save (view_list::set_term_links_by_db_name)
+        $test_name = 'an assigned term of the import is taken from the import';
+        $msk = new view($t->usr1);
+        $msk_json = [json_fields::NAME => views::TEST_ADD_NAME, json_fields::ASSIGNED => [word_names::MINUTE]];
+        $msk->import_mapper($msk_json, $msg, $t_trm->dto_minute_and_second());
+        $lnk = $msk->trm_msk_lst->lst()[0];
+        $t->assert($test_name, $lnk->term()->id_obj(), word_names::MINUTE_ID);
+        // negative: a term that the import does not know keeps only its name until the save
+        $test_name = '... but a term of another file keeps only its name';
+        $msk_json = [json_fields::NAME => views::TEST_ADD_NAME, json_fields::ASSIGNED => [word_names::PI]];
+        $msk->import_mapper($msk_json, $msg, $t_trm->dto_minute_and_second());
+        $lnk = $msk->trm_msk_lst->lst()[0];
+        $t->assert($test_name, $lnk->term()->name(), word_names::PI);
+        $test_name = '... and no database id';
+        $t->assert($test_name, $lnk->term()->id(), 0);
+        $msg->reset();
+
+        // before the save the terms of the term links get their database id by name, but a term with an id is kept
+        $test_name = 'a term link with a database id keeps its term';
+        $read_msg = new user_message($t->usr1);
+        $read_msg->log_test_only = true;
+        $msk = $t_msk->view();
+        $msk->add_term($t_trm->term(), $read_msg);
+        $msk->set_term_links_by_db_name($read_msg);
+        $lnk = $msk->trm_msk_lst->lst()[0];
+        $t->assert($test_name, $lnk->term()->id(), $t_trm->term()->id());
+        // negative: no database read for a term that is complete already
+        $test_name = '... without a database read';
+        $t->assert($test_name, $read_msg->log_test_txt, '');
+        $test_name = '... also as a view of a list';
+        $msk_lst = new view_list($t->usr1);
+        $msk_lst->add($msk);
+        $msk_lst->set_term_links_by_db_name($read_msg);
+        $t->assert($test_name, $read_msg->log_test_txt, '');
+
 
         $t->subheader($ts . 'im- and export');
         $t->assert_ex_and_import($t_msk->view(), $t->usr_system);
@@ -410,6 +572,15 @@ class view_tests
         // ... and the same for MySQL by replication the SQL builder statements
         $db_con->db_type = sql_db::MYSQL;
         $t->assert_qp($msk->load_components_sql($db_con), $db_con->db_type);
+
+        // the user table of the components has one row per language since L3c, so the join reads the default one
+        $test_name = 'the components of a view are joined in the default language';
+        $db_con->db_type = sql_db::POSTGRES;
+        $qp = $msk->load_components_sql($db_con);
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' = ' . languages::DEFAULT_ID);
+        // negative: the link rows of a view have no language
+        $test_name = '... but the links of the components have no language';
+        $t->assert_text_not_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . language::FLD_ID);
 
 
         /*
@@ -448,6 +619,15 @@ class view_tests
         $mrl_moved = clone $mrl;
         $mrl_moved->start_pos = $mrl->start_pos + 1;
         $t->assert_sql_update($sc, $mrl_moved, $mrl, [sql_type::LOG]);
+
+        $t->subheader($ts . 'do not update a link guard');
+        // the relation type of a view relation is a normal field, so only the parent and the child view identify the link
+        $mrl = $t_msk->view_relation();
+        $mrl_from = clone $mrl;
+        $mrl_from->set_fob($t_msk->view_table());
+        $mrl_to = clone $mrl;
+        $mrl_to->set_tob($t_msk->view_table_editor());
+        $t->assert_link_guard($sc, $mrl, ['parent view' => $mrl_from, 'child view' => $mrl_to]);
 
         // sql write delete is already tested in the horizontal tests
         // ... but not the logged removal of a user overwrite (sandbox::del_usr_cfg_exe)
@@ -518,21 +698,28 @@ class view_tests
 
         $t->subheader($ts . 'export');
 
-        // without the database load the parent and the child view are exported as objects
+        // if requested the parent and the child view are exported as objects
         $test_name = 'export parent';
         $mrl = $t_msk->view_relation();
-        $exp = $mrl->export_json($msg, [], false);
+        $exp = $mrl->export_json($msg, [export_type::INCL_LINKED], false);
         $parent = $exp[json_fields::PARENT];
         $t->assert($test_name, $parent[json_fields::NAME], views::WORD_EDIT);
         $test_name = 'export child';
         $child = $exp[json_fields::CHILD];
         $t->assert($test_name, $child[json_fields::NAME], views::WORD_LOG);
         $msg->reset();
+        // negative: without the request, also without the database load, only their names are exported
+        $test_name = '... but only the name of the parent if the objects are not requested';
+        $exp = $mrl->export_json($msg, [], false);
+        $t->assert($test_name, $exp[json_fields::PARENT], views::WORD_EDIT);
+        $test_name = '... and of the child';
+        $t->assert($test_name, $exp[json_fields::CHILD], views::WORD_LOG);
+        $msg->reset();
 
         // negative: a view relation without a child view exports no child view
         $test_name = 'export no child';
         $mrl = $t_msk->view_relation_incomplete();
-        $exp = $mrl->export_json($msg, [], false);
+        $exp = $mrl->export_json($msg, [export_type::INCL_LINKED], false);
         $t->assert_null($test_name, $exp[json_fields::CHILD]);
         $msg->reset();
 
@@ -555,6 +742,30 @@ class view_tests
         $mrl = $t_msk->view_relation();
         $exp = $mrl->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
+        $msg->reset();
+
+        // the translations of the description like the ones of a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $test_name = 'the import reads the translation of a view relation';
+        $dto = new data_object($t->usr1);
+        $dto->add_view($mrl->parent(), $msg);
+        $dto->add_view($mrl->child(), $msg);
+        $trl_txt = test_const::VIEW_RELATION_COM . ' ' . languages::TRANSLATE;
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $trl_txt]];
+        $mrl_json = $mrl->export_json($msg, [], false);
+        $mrl_json[json_fields::TRANSLATIONS] = $trl_json;
+        $mrl_in = new view_relation($t->usr1);
+        $mrl_in->import_mapper($mrl_json, $msg, $dto);
+        $t->assert($test_name, $mrl_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, $trl_txt);
+        $test_name = '... which the export writes';
+        $exp = $mrl_in->export_json($msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        $t->assert_msg($test_name . ' without message', $msg);
+        // negative: a view relation without translations in the import keeps the translations of the database
+        $test_name = 'a view relation imported without translations keeps the ones of the database';
+        unset($mrl_json[json_fields::TRANSLATIONS]);
+        $mrl_in = new view_relation($t->usr1);
+        $mrl_in->import_mapper($mrl_json, $msg, $dto);
+        $t->assert_null($test_name, $mrl_in->trl_lst);
         $msg->reset();
 
         // the start position of a view relation is exported if it is set

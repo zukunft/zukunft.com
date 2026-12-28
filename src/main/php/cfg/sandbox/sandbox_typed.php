@@ -117,7 +117,7 @@ class sandbox_typed extends sandbox_named
      * @param string $id_fld the name of the id field as defined in this child and given to the parent
      * @param string $name_fld the name of the name field as defined in this child class
      * @param string $type_fld the name of the type field as defined in this child class
-     * @return bool true if this object is loaded and valid
+     * @return bool $msg->is_ok(), so that a child mapper continues with if ($result); a missing row or a row without id is reported
      */
     function row_mapper_sandbox(
         ?array       $db_row,
@@ -128,16 +128,13 @@ class sandbox_typed extends sandbox_named
         string       $name_fld = '',
         string       $type_fld = ''): bool
     {
-        parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld);
-        // map the fields whenever the row has been mapped (id set), not based on the parent return,
-        // because an error left on $msg by an earlier operation must not lead to a half mapped object
-        if ($this->id() != 0) {
+        $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld);
+        if ($result) {
             // TODO Prio 2 easy use set_type_by_id function
             if (array_key_exists($type_fld, $db_row)) {
                 $this->type_id = $db_row[$type_fld];
             }
         }
-        // TODO Prio 0 if no row has been mapped and this should prevent a further execution this should be included in the $msg var, so that the return value could always be $msg->is_ok()
         return $msg->is_ok();
     }
 
@@ -279,7 +276,7 @@ class sandbox_typed extends sandbox_named
             if ($typ_lst->has_code_id($code_id)) {
                 $result = $this->set_type_id($typ_lst->id($code_id), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $code_id
                 ]);
                 $this->type_id = null;
@@ -314,7 +311,7 @@ class sandbox_typed extends sandbox_named
             if ($typ_lst->has_name($name)) {
                 $result = $this->set_type_id($typ_lst->id_by_name($name), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $name
                 ]);
                 $this->type_id = null;

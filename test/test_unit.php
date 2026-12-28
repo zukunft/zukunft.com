@@ -67,7 +67,7 @@ global $cac;
 // open database and display header
 $app = new test_app();
 $msg = new user_message();
-$db_con = $app->start("unit tests", $msg);
+$db_con = $app->start(test_app::UNIT_TESTS, $msg);
 
 if ($db_con->is_open()) {
 

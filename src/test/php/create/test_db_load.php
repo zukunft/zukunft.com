@@ -56,6 +56,7 @@ include_once paths::MODEL_COMPONENT . 'component_list.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_FORMULA . 'formula_link.php';
 include_once paths::MODEL_GROUP . 'group.php';
+include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'type_lists.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -74,8 +75,10 @@ include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_list.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'sources.php';
+include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
@@ -117,6 +120,7 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -134,8 +138,10 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
@@ -180,7 +186,12 @@ class test_db_load
 
     // the fixed rows of each class as read by csv_recreate after the database reset,
     // so that csv_leftover_check can name the rows that the write tests have left behind
+    // (also read by installation_check before the tests of an installed pod)
     private array $rows_after_reset = [];
+
+    // the tests that the message of csv_leftover_check names
+    const string TESTS_WRITE = 'write tests';
+    const string TESTS_INSTALLATION = 'installation tests';
 
     // the classes whose rows have a change log that the leftover check can show
     // (see change_log_list::table_field_to_query_name)
@@ -503,13 +514,15 @@ class test_db_load
                         string $to_name
     ): bool
     {
-        $trp = $this->load_triple($msg, $from_name, $verb_code_id, $to_name);
+        $del_msg = new user_message($this->env->usr1); // a fresh message per try that is merged into $msg, see docs/llm/dependent-errors.md
+        $trp = $this->load_triple($del_msg, $from_name, $verb_code_id, $to_name);
+        $result = false;
         if ($trp->id() <> 0) {
-            $trp->del(new user_message($this->env->usr1));
-            return true;
-        } else {
-            return false;
+            $trp->del($del_msg);
+            $result = true;
         }
+        $msg->merge($del_msg);
+        return $result;
     }
 
     function del_triple_by_name(string $name): bool
@@ -842,12 +855,13 @@ class test_db_load
      */
     function load_phrase_group(array $array_of_phrase_str): group
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $result = new group($this->env->usr1);
         $phr_lst = $this->load_phrase_list($array_of_phrase_str);
         $missing = array_diff($array_of_phrase_str, $phr_lst->names());
         $test_name = 'the phrases "' . implode('","', $array_of_phrase_str) . '" of the group exist';
         if ($this->env->assert($test_name, implode(',', $missing), '')) {
-            $result = $phr_lst->get_grp_id() ?? $result;
+            $result = $phr_lst->get_grp_id($msg) ?? $result;
         }
         return $result;
     }
@@ -869,15 +883,17 @@ class test_db_load
     }
 
     /**
-     * add a phrase group to the database
+     * create the phrase group of the given phrases with the given name, which is not saved (see add_group)
      * @param array $array_of_phrase_str the phrase names
      * @param string $name the name that should be shown to the user
-     * @return group the phrase group object including the database is
+     * @return group the phrase group object with the id of its phrases
      */
     function add_phrase_group(array $array_of_phrase_str, string $name, user_message $msg): group
     {
         $grp = new group($this->env->usr1);
-        $grp->get_by_phrase_list($this->load_phrase_list($array_of_phrase_str), $msg, $name);
+        // without save, because get_by_phrase_list cannot yet save a group name (see its TODO), and the tests use
+        // only the id of the phrases and the name of the object; the named group in the database is add_group
+        $grp->get_by_phrase_list($this->load_phrase_list($array_of_phrase_str), $msg, $name, '', false);
         return $grp;
     }
 
@@ -893,7 +909,12 @@ class test_db_load
         return $phr_grp->del($msg);
     }
 
-    function load_value_by_id(user $usr, int $id): value
+    /**
+     * @param user $usr the user for whom the value is loaded
+     * @param int|string $id the group id of the value: the 64-bit integer of a prime group or the text key
+     * @return value the loaded value
+     */
+    function load_value_by_id(user $usr, int|string $id): value
     {
         $msg = new user_message();
         $val = new value($this->env->usr1);
@@ -907,7 +928,7 @@ class test_db_load
 
         // the time separation is done here until there is a phrase series value table that can be used also to time phrases
         $phr_lst = $this->load_phrase_list($array_of_word_str);
-        $phr_grp = $phr_lst->get_grp_id();
+        $phr_grp = $phr_lst->get_grp_id($msg);
 
         $val = new value($this->env->usr1);
         if ($phr_grp == null) {
@@ -918,13 +939,27 @@ class test_db_load
         return $val;
     }
 
+    /**
+     * @param array $array_of_word_str the names of the phrases of a value
+     * @return bool true if at least one name is a test row e.g. "System Test Word Share"
+     */
+    function has_test_word_name(array $array_of_word_str): bool
+    {
+        foreach ($array_of_word_str as $wrd_txt) {
+            if (str_contains($wrd_txt, test_base::TEST_ROW_NAME_PART)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function add_value(array $array_of_word_str, float $target): value
     {
         $val = $this->load_value($array_of_word_str);
         if (!$val->is_saved()) {
             $msg = new user_message($this->env->usr1);
             $phr_lst = $this->load_phrase_list($array_of_word_str);
-            $phr_grp = $phr_lst->get_grp_id();
+            $phr_grp = $phr_lst->get_grp_id($msg);
 
             // add missing words
             if (count($array_of_word_str) > $phr_lst->count()) {
@@ -933,7 +968,7 @@ class test_db_load
                 }
                 // retry
                 $phr_lst = $this->load_phrase_list($array_of_word_str);
-                $phr_grp = $phr_lst->get_grp_id();
+                $phr_grp = $phr_lst->get_grp_id($msg);
             }
 
             // getting the latest value if selected without time phrase should be done when reading the value
@@ -953,6 +988,11 @@ class test_db_load
                 // so that the cleanup removes the value again (see test_cleanup::cleanup)
                 $this->env->test_val_ids[] = $val->id();
             }
+        } elseif ($this->has_test_word_name($array_of_word_str)) {
+            // a value of a test word that a stopped run has left e.g. by a ^C during the xbrl write
+            // tests is not added again, so it is registered also, because otherwise the cleanup keeps
+            // the value and with it its test words; a value of only seed words is never registered
+            $this->env->test_val_ids[] = $val->id();
         }
 
         return $val;
@@ -961,8 +1001,12 @@ class test_db_load
     function test_value(array $array_of_word_str, float $target): value
     {
         $val = $this->add_value($array_of_word_str, $target);
-        $result = $val->get_value();
-        $this->env->assert(', value->load for ' . $val->name(), $result, $target);
+        // reloaded, because the number of the added object is the one that has been set and not the one in the database
+        $val_db = $this->load_value($array_of_word_str);
+        $result = $val_db->get_value();
+        $db_info = $val_db->is_saved() ? '' : 'no row found for user ' . $this->env->usr1->name;
+        $this->env->assert(', value->load for ' . $val->name(), $result, $target,
+            test_base::TIMEOUT_LIMIT_DB_MULTI, $db_info);
         return $val;
     }
 
@@ -1316,7 +1360,6 @@ class test_db_load
      */
     function create_unit_test_db_entries(test_cleanup $t): void
     {
-        new view_relation_write_tests()->create_base_view_relations($t);
         new view_link_write_tests()->create_base_view_links($t);
     }
 
@@ -1346,6 +1389,7 @@ class test_db_load
         new component_write_tests()->create_test_components($t);
         new component_link_write_tests()->create_test_component_links($t);
         new value_write_tests()->create_test_values($t);
+        $t->remember_created_rows();
     }
 
     /**
@@ -1417,7 +1461,7 @@ class test_db_load
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
             $lib = new library();
             $created = $t->assert_result_api_get_list($class, $ids, $id_fld, $url_par);
-            if ($this->api_json_usable($created)) {
+            if ($t->api_json_usable($created)) {
                 // remove the volatile fields e.g. the change time before saving, so that the
                 // stored file does not change with every database reset; the compare ignores
                 // the volatile fields anyway (see test_api::json_remove_volatile)
@@ -1452,7 +1496,7 @@ class test_db_load
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
             $lib = new library();
             $created = $t->assert_result_api_chg_list($class, $id, $fld);
-            if ($this->api_json_usable($created)) {
+            if ($t->api_json_usable($created)) {
                 // remove the volatile fields e.g. the change time before saving, so that the
                 // stored file does not change with every database reset; the compare ignores
                 // the volatile fields anyway (see test_api::json_remove_volatile)
@@ -1489,17 +1533,14 @@ class test_db_load
 
         // easy one click update of the expected result if the test_files::AUTO_UPDATE_TEST_FILES flag is true
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
-            $lib = new library();
             $created = $t->assert_result_api_get($ui_cfg, $msg, [api_types::HEADER, api_types::INCL_COMPONENTS]);
-            if ($this->api_json_usable($created)) {
-                // remove the volatile fields e.g. the message timestamp before saving, so that the
-                // stored file does not change with every database reset; the compare ignores
-                // the volatile fields anyway (see test_api::json_remove_volatile)
-                $created = $t->json_remove_volatile($created);
-                $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath($ui_cfg::class);
-                $t->update_path_file($filepath, $lib->json_for_dev($created));
-            }
+            $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath($ui_cfg::class);
+            $this->type_file_update($t, $created, $filepath);
         }
+
+        // the api answers from the types cache row, which the write tests may have filled while their test words
+        // existed and which a delete of a word does not outdate, so it is removed to read the current database
+        new db_cache(user::system())->del_types($msg);
 
         // check if the list of types matches the expected json file
         // called upfront also from the reset db run because this is used for the unit tests
@@ -1507,41 +1548,49 @@ class test_db_load
 
         // easy one click update of the expected result if the test_files::AUTO_UPDATE_TEST_FILES flag is true
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
-            $lib = new library();
             $created = $t->assert_result_api_get_list(type_lists::class);
-            if ($this->api_json_usable($created)) {
-                // remove the volatile fields e.g. the message timestamp before saving, so that the
-                // stored file does not change with every database reset; the compare ignores
-                // the volatile fields anyway (see test_api::json_remove_volatile)
-                $created = $t->json_remove_volatile($created);
-                $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath(type_lists::class);
-                $t->update_path_file($filepath, $lib->json_for_dev($created));
-            }
+            $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath(type_lists::class);
+            $this->type_file_update($t, $created, $filepath);
         }
 
         return $result;
     }
 
     /**
-     * true if the api response json can be used to update the expected test resource:
-     * the response must exist and must contain more than just a message,
-     * because e.g. the login rejection of the pod ("This pod does not allow changes
-     * without a login ...") or an unreachable deployment must never overwrite
-     * a type list resource with the error message
-     * the failure itself is already reported by the assert of the calling function
+     * write the expected type list of the api, but never with a test word, because the preload of the system
+     * phrases (data_object::load_system_phrases) takes e.g. each measure word of the database, also a test word that
+     * the run has not yet removed
      *
-     * @param array|null $created the decoded json of the api response or null if the call failed
-     * @return bool true if the json is a usable api object and not just an error message
+     * @param test_cleanup $t to report a test word in the system phrases
+     * @param array|null $created the api message of the type lists as created by the backend
+     * @param string $filepath the expected json file e.g. type_lists.json
+     * @return void
      */
-    private function api_json_usable(?array $created): bool
+    private function type_file_update(test_cleanup $t, ?array $created, string $filepath): void
     {
-        $usable = false;
-        if ($created !== null) {
-            if (array_keys($created) != [json_fields::MSG]) {
-                $usable = true;
+        $lib = new library();
+        if ($t->api_json_usable($created)) {
+            $test_names = $this->system_phrase_test_names($created);
+            $test_name = 'the system phrases of ' . basename($filepath) . ' have no test word';
+            if ($t->assert($test_name, $test_names, [])) {
+                // remove the volatile fields e.g. the message timestamp before saving, so that the
+                // stored file does not change with every database reset; the compare ignores
+                // the volatile fields anyway (see test_api::json_remove_volatile)
+                $created = $t->json_remove_volatile($created);
+                $t->update_path_file($filepath, $lib->json_for_dev($created));
             }
         }
-        return $usable;
+    }
+
+    /**
+     * @param array $api_json the api message of the type lists with the system phrases in its body
+     * @return array the names of the system phrases that are test rows e.g. "System Test Measure Word e.g. CHF"
+     */
+    function system_phrase_test_names(array $api_json): array
+    {
+        $phrases = $api_json[json_fields::BODY][json_fields::LIST_SYSTEM_PHRASES] ?? [];
+        $names = array_map('strval', array_column($phrases, json_fields::NAME));
+        return array_values(array_filter($names, fn(string $name) => $this->has_test_word_name([$name])));
     }
 
     /**
@@ -1558,7 +1607,7 @@ class test_db_load
         foreach ($this->fixed_row_files() as $class => $csv_file_path) {
             $csv_db = $this->csv_of_class($class, $msg);
             $this->rows_after_reset[$class] = $csv_db;
-            if (!$this->csv_check_of_class($class, $csv_db, $csv_file_path)) {
+            if (!$this->csv_check_of_class($class, $csv_db, $csv_file_path, $msg)) {
                 $result = false;
             }
         }
@@ -1570,15 +1619,40 @@ class test_db_load
     }
 
     /**
-     * check that the write tests have removed every row they have added and have undone every
-     * change, by comparing the fixed rows with the rows that csv_recreate has read before the
-     * write tests, so that a row left behind is reported with its content e.g. the group that
-     * a test value has created
+     * check an installed pod without a change of its database or of a file: the pinned ids and the id and the name
+     * of each row with a code id are compared with the database, and the rows are kept, so that csv_leftover_check
+     * can name each row that a test of the run has changed
      *
      * @param user_message $msg to collect a problem of the database read
-     * @return bool true if no write test has left a row behind or changed a fixed row
+     * @return bool true if the pinned ids and the rows with a code id match the database
      */
-    function csv_leftover_check(user_message $msg): bool
+    function installation_check(user_message $msg): bool
+    {
+        $result = true;
+        foreach ($this->fixed_row_files() as $class => $csv_file_path) {
+            $csv_db = $this->csv_of_class($class, $msg);
+            $this->rows_after_reset[$class] = $csv_db;
+            if (!$this->code_id_check_of_class($class, $csv_db, $csv_file_path)) {
+                $result = false;
+            }
+        }
+        if (!new test_pinned_ids()->check_db($this->env, $this->rows_after_reset)) {
+            $result = false;
+        }
+        return $result;
+    }
+
+    /**
+     * check that the tests have removed every row they have added and have undone every change, by
+     * comparing the fixed rows with the rows that csv_recreate has read before the write tests or
+     * installation_check before the installation tests, so that a row left behind is reported with
+     * its content e.g. the group that a test value has created
+     *
+     * @param user_message $msg to collect a problem of the database read
+     * @param string $tests the tests since the read of the rows, which the message of a changed row names
+     * @return bool true if no test has left a row behind or changed a fixed row
+     */
+    function csv_leftover_check(user_message $msg, string $tests = self::TESTS_WRITE): bool
     {
         $lib = new library();
         $result = true;
@@ -1593,7 +1667,7 @@ class test_db_load
                 $leftover .= 'changed or removed: ' . rtrim($row) . $this->row_changes($class, $row, $msg) . "\n";
             }
             // shown only on failure, followed by the rows e.g. "... as they were: left behind: 13,::1,..."
-            $test_name = 'the write tests have not left the ' . $lib->class_to_name($class) . 's as they were:';
+            $test_name = 'the ' . $tests . ' have not left the ' . $lib->class_to_name($class) . 's as they were:';
             if (!$this->env->assert_empty($test_name, $leftover)) {
                 $result = false;
             }
@@ -1616,7 +1690,9 @@ class test_db_load
         $result = '';
         if (in_array($class, self::LOGGED_ROW_CLASSES)) {
             $chg_lst = new change_log_list();
-            $chg_lst->load_by_obj_fld($class, $msg, $lib->csv_line_to_array($row)[0], $this->env->usr1);
+            // a csv cell is a text, but the row id of the change log is a number
+            $id = $lib->csv_line_to_array($row)[0];
+            $chg_lst->load_by_obj_fld($class, $msg, is_numeric($id) ? (int)$id : $id, $this->env->usr1);
             foreach ($chg_lst->lst() as $chg) {
                 $result .= ' logged: ' . $chg->dsp();
             }
@@ -1665,6 +1741,10 @@ class test_db_load
             $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_PASSWORD);
             $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_ACTIVATION_TIMEOUT);
             $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_USES_SANDBOX);
+            // a guest user is created on demand by a call from localhost with the next free id,
+            // so its id depends on the calls before e.g. 13 after reset_db.php and 14 after
+            // test_part.php, and it is no fixed row
+            $csv_db = $lib->csv_remove_rows($csv_db, user_db::FLD_NAME, users::TEST_GUEST_NAMES);
         }
         return $csv_db;
     }
@@ -1679,16 +1759,27 @@ class test_db_load
      * @param string $class the class whose rows are checked e.g. component_type
      * @param array $csv_db the csv lines of the class as read from the database
      * @param string $csv_file_path the resource file with the expected rows
+     * @param user_message $msg to collect a problem of the database read
      * @return bool true if the database rows match the resource file
      */
-    private function csv_check_of_class(string $class, array $csv_db, string $csv_file_path): bool
+    private function csv_check_of_class(string $class, array $csv_db, string $csv_file_path, user_message $msg): bool
     {
         $lib = new library();
         $csv_text = implode('', $csv_db);
         $test_name = 'the ' . $lib->class_to_name($class) . 's of the database match ' . $csv_file_path;
         $exists = file_exists($csv_file_path);
         if ($exists) {
-            $result = $this->env->assert_file($test_name, $csv_text, $csv_file_path);
+            // the auto update writes the rows of the database, so it never uses the translated rows
+            if (!test_files::AUTO_UPDATE_TEST_FILES) {
+                $sample_users = json_decode(file_get_contents(test_files::IMPORT_V002_SAMPLE_USERS), true);
+                $csv_text = implode('', $this->csv_env_neutral(
+                    $class, $csv_db,
+                    $this->csv_of_class(user::class, $msg),
+                    file($lib->class_csv_file_path(user::class)),
+                    [ADMIN_USER, CO_ADMIN_USER, USER_NAME, CO_USER_NAME],
+                    array_column($sample_users[json_fields::USERS], json_fields::NAME)));
+            }
+            $result = $this->env->assert_file($test_name, $csv_text, $csv_file_path, test_files::CSV);
         } else {
             // a class that is checked for the first time has no expected file yet, which is reported
             // without the rows; assert_file cannot be used here, because reading the missing file
@@ -1697,6 +1788,108 @@ class test_db_load
             if (test_files::AUTO_UPDATE_TEST_FILES) {
                 $this->env->update_path_file($csv_file_path, $csv_text);
             }
+        }
+        return $result;
+    }
+
+    /**
+     * the rows of a class as a pod with the .env of the expected files has them: the ids of the users depend on the
+     * number of the users of the .env, so an owner is compared by the user name, and the users of the .env and the ip
+     * of the local admin are not compared
+     *
+     * @param string $class the class of the rows e.g. word
+     * @param array $csv_db the csv lines of the class as read from the database, starting with the header line
+     * @param array $usr_db the csv lines of the users as read from the database
+     * @param array $usr_file the csv lines of the expected users
+     * @param array $env_names the names of the users that this pod has created from its .env
+     * @param array $sample_names the names of the users of the sample data, which each pod with the test data has
+     * @return array the csv lines, where an owner that no expected user is has its name instead of the id
+     */
+    function csv_env_neutral(
+        string $class,
+        array  $csv_db,
+        array  $usr_db,
+        array  $usr_file,
+        array  $env_names,
+        array  $sample_names
+    ): array
+    {
+        $lib = new library();
+        $header = $lib->csv_line_to_array($csv_db[0] ?? '');
+        $owner_pos = array_search(user_db::FLD_ID, $header);
+        if ($owner_pos !== false) {
+            $file_ids = $this->csv_user_col($usr_file, user_db::FLD_NAME, user_db::FLD_ID);
+            $names = $this->csv_user_col($usr_db, user_db::FLD_ID, user_db::FLD_NAME);
+            $rows = array_slice($csv_db, 1);
+            if ($class == user::class) {
+                $env_names = array_diff($env_names, $sample_names);
+                $rows = array_filter($rows,
+                    fn(string $row) => !in_array($lib->csv_line_to_array($row)[array_search(user_db::FLD_NAME, $header)], $env_names));
+            }
+            foreach ($rows as $pos => $row) {
+                // only the ids before the owner are split, because a later text may contain the delimiter
+                $cells = explode(library::CSV_DELIMITER, $row, $owner_pos + 2);
+                $name = $names[$cells[$owner_pos]] ?? '';
+                if ($name != '') {
+                    $cells[$owner_pos] = $file_ids[$name] ?? $name;
+                    $rows[$pos] = implode(library::CSV_DELIMITER, $cells);
+                }
+            }
+            if ($class == user::class) {
+                $rows = str_replace(library::CSV_DELIMITER . SYSTEM_ADMIN_IP . library::CSV_DELIMITER,
+                    library::CSV_DELIMITER . SYSTEM_ADMIN_IP_FALLBACK . library::CSV_DELIMITER, $rows);
+                // the expected users that are neither fixed nor of the sample data are from the .env of another pod
+                $code_ids = $this->csv_user_col($usr_file, user_db::FLD_NAME, fields::FLD_CODE_ID);
+                foreach (array_slice($usr_file, 1) as $row) {
+                    $name = $lib->csv_line_to_array($row)[array_search(user_db::FLD_NAME, $header)];
+                    if ($code_ids[$name] == '' and !in_array($name, $sample_names)) {
+                        $rows[] = $row;
+                    }
+                }
+                usort($rows, fn(string $row, string $next) => (int)$row <=> (int)$next);
+            }
+            $csv_db = [$csv_db[0], ...array_values($rows)];
+        }
+        return $csv_db;
+    }
+
+    /**
+     * @param array $csv the csv lines of the users starting with the header line
+     * @param string $key_col the name of the column that selects the user e.g. user_name
+     * @param string $value_col the name of the column with the value e.g. user_id
+     * @return array the value of each user by the key
+     */
+    private function csv_user_col(array $csv, string $key_col, string $value_col): array
+    {
+        $lib = new library();
+        $rows = array_map($lib->csv_line_to_array(...), $csv);
+        $header = $rows[0] ?? [];
+        return array_column(
+            array_slice($rows, 1), array_search($value_col, $header), array_search($key_col, $header));
+    }
+
+    /**
+     * compare the id and the name of each row with a code id with the expected csv resource file, but not the other
+     * rows, because a user of an installed pod may have added e.g. a word, and not the other fields, because e.g.
+     * the usage of a word changes with each use
+     *
+     * @param string $class the class whose rows are checked e.g. view
+     * @param array $csv_db the csv lines of the class as read from the database
+     * @param string $csv_file_path the resource file with the expected rows
+     * @return bool true if each row with a code id has the id and the name of the resource file
+     */
+    private function code_id_check_of_class(string $class, array $csv_db, string $csv_file_path): bool
+    {
+        $lib = new library();
+        $test_name = 'the ' . $lib->class_to_name($class) . 's with a code id match ' . $csv_file_path . ':';
+        $exists = file_exists($csv_file_path);
+        if ($exists) {
+            $csv_file = file($csv_file_path);
+            $diff = new test_pinned_ids()->code_id_diff($csv_file, $csv_db, $class);
+            $result = $this->env->assert_empty($test_name, $diff);
+        } else {
+            // file() of a missing file gives false instead of the lines, which code_id_diff cannot compare
+            $result = $this->env->assert_true($test_name . ' and the expected file exists', $exists);
         }
         return $result;
     }

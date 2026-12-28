@@ -53,10 +53,14 @@
       "name": "risk"
     },
     {
-      "name": "self-enforcing"
+      "name": "self",
+      "description": "of oneself"
     },
     {
-      "name": "self-undermining"
+      "name": "enforcing"
+    },
+    {
+      "name": "undermining"
     },
     {
       "name": "strategy"
@@ -76,6 +80,18 @@
     }
   ],
   "triples": [
+    {
+      "name": "self-enforcing",
+      "from": "enforcing",
+      "verb": "kind of",
+      "to": "self"
+    },
+    {
+      "name": "self-undermining",
+      "from": "undermining",
+      "verb": "kind of",
+      "to": "self"
+    },
     {
       "name": "power reduction",
       "from": "reduction",
@@ -226,7 +242,7 @@
     {
       "words": [
         "distribution impossibility premise",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.9,
       "description": "probability that no single actor can guarantee even power distribution, given the self-undermining structure of the transfer"
@@ -234,7 +250,7 @@
     {
       "words": [
         "power reduction claim",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.75,
       "description": "probability that marginal reduction of concentrated power toward counterweights yields net benefit; raised from 0.7 in v0.0.1 because the revised premise supports the second-best argument"
@@ -242,7 +258,7 @@
     {
       "words": [
         "power reconcentration",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.85,
       "description": "probability that distributed power reconcentrates absent active counterbalancing"
@@ -250,7 +266,7 @@
     {
       "words": [
         "historical transition failure",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.9,
       "description": "probability that the Sulla and Diocletian cases show abdication without outcome guarantee"

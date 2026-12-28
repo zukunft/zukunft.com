@@ -14,7 +14,33 @@
       "name": "thousand",
       "description": "to specify numbers in thousand",
       "type": "scaling",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "Tausend",
+          "description": "um Zahlen in Tausend anzugeben"
+        },
+        "it": {
+          "name": "mille",
+          "description": "per indicare numeri in migliaia"
+        },
+        "fr": {
+          "name": "mille",
+          "description": "pour indiquer des nombres en milliers"
+        },
+        "es": {
+          "name": "mil",
+          "description": "para indicar números en miles"
+        },
+        "zh": {
+          "name": "千",
+          "description": "用于以千为单位表示数字"
+        },
+        "ar": {
+          "name": "ألف",
+          "description": "لتحديد الأرقام بالآلاف"
+        }
+      }
     },
     {
       "name": "million",
@@ -46,7 +72,27 @@
     },
     {
       "name": "tsd.",
-      "type": "scaling"
+      "type": "scaling",
+      "translations": {
+        "de": {
+          "name": "Tsd."
+        },
+        "it": {
+          "name": "migl."
+        },
+        "fr": {
+          "name": "tsd."
+        },
+        "es": {
+          "name": "tsd."
+        },
+        "zh": {
+          "name": "tsd."
+        },
+        "ar": {
+          "name": "tsd."
+        }
+      }
     },
     {
       "name": "m"
@@ -58,15 +104,93 @@
     {
       "name": "factor",
       "description": "how many times bigger one number is than the number it is compared with",
-      "type": "factor"
+      "type": "factor",
+      "translations": {
+        "de": {
+          "name": "Faktor",
+          "description": "wie viel Mal größer eine Zahl ist als die Zahl, mit der sie verglichen wird"
+        },
+        "it": {
+          "name": "fattore",
+          "description": "quante volte un numero è più grande del numero con cui viene confrontato"
+        },
+        "fr": {
+          "name": "facteur",
+          "description": "combien de fois un nombre est plus grand que le nombre auquel il est comparé"
+        },
+        "es": {
+          "name": "factor",
+          "description": "cuántas veces es mayor un número que el número con el que se compara"
+        },
+        "zh": {
+          "name": "倍数",
+          "description": "一个数是与之比较的数的多少倍"
+        },
+        "ar": {
+          "name": "عامل",
+          "description": "عدد المرات التي يكون فيها عدد ما أكبر من العدد الذي يُقارَن به"
+        }
+      }
     },
     {
       "name": "x",
-      "description": "the symbol shown behind a number that is a factor"
+      "description": "the symbol shown behind a number that is a factor",
+      "translations": {
+        "de": {
+          "name": "x",
+          "description": "das Symbol, das hinter einer Zahl angezeigt wird, die ein Faktor ist"
+        },
+        "it": {
+          "name": "x",
+          "description": "il simbolo mostrato dopo un numero che è un fattore"
+        },
+        "fr": {
+          "name": "x",
+          "description": "le symbole affiché après un nombre qui est un facteur"
+        },
+        "es": {
+          "name": "x",
+          "description": "el símbolo que se muestra detrás de un número que es un factor"
+        },
+        "zh": {
+          "name": "x",
+          "description": "显示在作为倍数的数字后面的符号"
+        },
+        "ar": {
+          "name": "x",
+          "description": "الرمز المعروض بعد العدد الذي يمثل عاملًا"
+        }
+      }
     },
     {
       "name": "%",
-      "description": "the symbol shown behind a number that is a percentage"
+      "description": "the symbol shown behind a number that is a percentage",
+      "translations": {
+        "de": {
+          "name": "%",
+          "description": "das Symbol, das hinter einer Zahl angezeigt wird, die ein Prozentsatz ist"
+        },
+        "it": {
+          "name": "%",
+          "description": "il simbolo mostrato dopo un numero che è una percentuale"
+        },
+        "fr": {
+          "name": "%",
+          "description": "le symbole affiché après un nombre qui est un pourcentage"
+        },
+        "es": {
+          "name": "%",
+          "description": "el símbolo que se muestra detrás de un número que es un porcentaje"
+        },
+        "zh": {
+          "name": "%",
+          "description": "显示在作为百分比的数字后面的符号"
+        },
+        "ar": {
+          "name": "%",
+          "description": "الرمز المعروض بعد العدد الذي يمثل نسبة مئوية"
+        }
+      }
     }
   ],
   "triples": [
@@ -101,7 +225,33 @@
       "name": "scale thousand to one",
       "description": "convert numbers in thousands to one and back, so that a value given in thousands can be compared and calculated with values given in ones",
       "expression": "\"one\" = \"thousand\" * 1000",
-      "assigned_word": "thousand"
+      "assigned_word": "thousand",
+      "translations": {
+        "de": {
+          "name": "Tausend auf Eins skalieren",
+          "description": "Zahlen in Tausend in Eins umrechnen und zurück, sodass ein in Tausend angegebener Wert mit in Eins angegebenen Werten verglichen und verrechnet werden kann"
+        },
+        "it": {
+          "name": "scalare da mille a uno",
+          "description": "convertire i numeri in migliaia in unità e viceversa, così che un valore espresso in migliaia possa essere confrontato e calcolato con valori espressi in unità"
+        },
+        "fr": {
+          "name": "mettre à l'échelle de mille à un",
+          "description": "convertir les nombres en milliers en unités et inversement, afin qu'une valeur exprimée en milliers puisse être comparée et calculée avec des valeurs exprimées en unités"
+        },
+        "es": {
+          "name": "escalar de mil a uno",
+          "description": "convertir los números en miles a unidades y viceversa, de modo que un valor expresado en miles pueda compararse y calcularse con valores expresados en unidades"
+        },
+        "zh": {
+          "name": "千换算为一",
+          "description": "将以千为单位的数字换算为以一为单位，反之亦然，使以千为单位给出的数值能够与以一为单位给出的数值进行比较和计算"
+        },
+        "ar": {
+          "name": "تحويل الألف إلى واحد",
+          "description": "تحويل الأرقام المعبَّر عنها بالآلاف إلى الآحاد والعكس، بحيث يمكن مقارنة قيمة معطاة بالآلاف بقيم معطاة بالآحاد وإجراء الحسابات معها"
+        }
+      }
     },
     {
       "name": "scale million to one",
@@ -109,13 +259,65 @@
       "expression": "\"one\" = \"million\" * 1000000",
       "type": "scaling",
       "assigned_word": "million",
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "Million auf Eins skalieren",
+          "description": "Zahlen in Millionen in Eins umrechnen und zurück"
+        },
+        "it": {
+          "name": "scalare da milione a uno",
+          "description": "convertire i numeri in milioni in unità e viceversa"
+        },
+        "fr": {
+          "name": "mettre à l'échelle de million à un",
+          "description": "convertir les nombres en millions en unités et inversement"
+        },
+        "es": {
+          "name": "escalar de millón a uno",
+          "description": "convertir los números en millones a unidades y viceversa"
+        },
+        "zh": {
+          "name": "百万换算为一",
+          "description": "将以百万为单位的数字换算为以一为单位，反之亦然"
+        },
+        "ar": {
+          "name": "تحويل المليون إلى واحد",
+          "description": "تحويل الأرقام المعبَّر عنها بالملايين إلى الآحاد والعكس"
+        }
+      }
     },
     {
       "name": "scale billion to one",
       "description": "convert numbers in billions (thousand millions) to one and back, so that a value given in billions can be compared and calculated with values given in ones",
       "expression": "\"one\" = \"billion\" * 1000000000",
-      "assigned_word": "billion"
+      "assigned_word": "billion",
+      "translations": {
+        "de": {
+          "name": "Milliarde auf Eins skalieren",
+          "description": "Zahlen in Milliarden (tausend Millionen) in Eins umrechnen und zurück, sodass ein in Milliarden angegebener Wert mit in Eins angegebenen Werten verglichen und verrechnet werden kann"
+        },
+        "it": {
+          "name": "scalare da miliardo a uno",
+          "description": "convertire i numeri in miliardi (mille milioni) in unità e viceversa, così che un valore espresso in miliardi possa essere confrontato e calcolato con valori espressi in unità"
+        },
+        "fr": {
+          "name": "mettre à l'échelle de milliard à un",
+          "description": "convertir les nombres en milliards (mille millions) en unités et inversement, afin qu'une valeur exprimée en milliards puisse être comparée et calculée avec des valeurs exprimées en unités"
+        },
+        "es": {
+          "name": "escalar de mil millones a uno",
+          "description": "convertir los números en miles de millones (mil millones) a unidades y viceversa, de modo que un valor expresado en miles de millones pueda compararse y calcularse con valores expresados en unidades"
+        },
+        "zh": {
+          "name": "十亿换算为一",
+          "description": "将以十亿（一千个百万）为单位的数字换算为以一为单位，反之亦然，使以十亿为单位给出的数值能够与以一为单位给出的数值进行比较和计算"
+        },
+        "ar": {
+          "name": "تحويل المليار إلى واحد",
+          "description": "تحويل الأرقام المعبَّر عنها بالمليارات (ألف مليون) إلى الآحاد والعكس، بحيث يمكن مقارنة قيمة معطاة بالمليارات بقيم معطاة بالآحاد وإجراء الحسابات معها"
+        }
+      }
     }
   ]
 }

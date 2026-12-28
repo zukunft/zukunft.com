@@ -13,14 +13,66 @@
     },
     {
       "name": "purchasing",
-      "description": "the act of buying a good or a service"
+      "description": "the act of buying a good or a service",
+      "translations": {
+        "de": {
+          "name": "Einkauf",
+          "description": "der Kauf einer Ware oder einer Dienstleistung"
+        },
+        "it": {
+          "name": "acquisto",
+          "description": "l'atto di acquistare un bene o un servizio"
+        },
+        "fr": {
+          "name": "achat",
+          "description": "l'acte d'acheter un bien ou un service"
+        },
+        "es": {
+          "name": "compra",
+          "description": "el acto de comprar un bien o un servicio"
+        },
+        "zh": {
+          "name": "购买",
+          "description": "购买商品或服务的行为"
+        },
+        "ar": {
+          "name": "الشراء",
+          "description": "فعل شراء سلعة أو خدمة"
+        }
+      }
     },
     {
       "name": "power"
     },
     {
       "name": "parity",
-      "description": "the state of being equal in value"
+      "description": "the state of being equal in value",
+      "translations": {
+        "de": {
+          "name": "Parität",
+          "description": "der Zustand der Gleichwertigkeit"
+        },
+        "it": {
+          "name": "parità",
+          "description": "la condizione di essere uguali in valore"
+        },
+        "fr": {
+          "name": "parité",
+          "description": "l'état d'égalité de valeur"
+        },
+        "es": {
+          "name": "paridad",
+          "description": "el estado de ser igual en valor"
+        },
+        "zh": {
+          "name": "平价",
+          "description": "价值相等的状态"
+        },
+        "ar": {
+          "name": "التكافؤ",
+          "description": "حالة التساوي في القيمة"
+        }
+      }
     }
   ],
   "triples": [
@@ -29,7 +81,33 @@
       "description": "the amount of goods and services that one unit of a currency can buy",
       "from": "power",
       "verb": "kind of",
-      "to": "purchasing"
+      "to": "purchasing",
+      "translations": {
+        "de": {
+          "name": "Kaufkraft",
+          "description": "die Menge an Waren und Dienstleistungen, die eine Einheit einer Währung kaufen kann"
+        },
+        "it": {
+          "name": "potere d'acquisto",
+          "description": "la quantità di beni e servizi che un'unità di una valuta può acquistare"
+        },
+        "fr": {
+          "name": "pouvoir d'achat",
+          "description": "la quantité de biens et de services qu'une unité d'une monnaie permet d'acheter"
+        },
+        "es": {
+          "name": "poder adquisitivo",
+          "description": "la cantidad de bienes y servicios que puede comprar una unidad de una moneda"
+        },
+        "zh": {
+          "name": "购买力",
+          "description": "一单位货币能够购买的商品和服务的数量"
+        },
+        "ar": {
+          "name": "القوة الشرائية",
+          "description": "كمية السلع والخدمات التي يمكن لوحدة واحدة من عملة ما شراؤها"
+        }
+      }
     },
     {
       "name": "purchasing power parity",
@@ -42,7 +120,33 @@
           "name": "Purchasing_power_parity",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kaufkraftparität",
+          "description": "der Wechselkurs, zu dem eine Einheit einer Währung in zwei Ländern denselben Warenkorb kauft"
+        },
+        "it": {
+          "name": "parità del potere d'acquisto",
+          "description": "il tasso di cambio al quale un'unità di una valuta acquista lo stesso paniere di beni in due paesi"
+        },
+        "fr": {
+          "name": "parité de pouvoir d'achat",
+          "description": "le taux de change auquel une unité d'une monnaie achète le même panier de biens dans deux pays"
+        },
+        "es": {
+          "name": "paridad del poder adquisitivo",
+          "description": "el tipo de cambio al que una unidad de una moneda compra la misma cesta de bienes en dos países"
+        },
+        "zh": {
+          "name": "购买力平价",
+          "description": "一单位货币在两个国家购买同一篮子商品时的汇率"
+        },
+        "ar": {
+          "name": "تعادل القوة الشرائية",
+          "description": "سعر الصرف الذي تشتري عنده وحدة واحدة من عملة ما سلة السلع نفسها في بلدين"
+        }
+      }
     }
   ],
   "formulas": [

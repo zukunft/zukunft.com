@@ -40,6 +40,7 @@ namespace Zukunft\ZukunftCom\main\php\web\types;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::HELPER . 'list_size.php';
 include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::TYPES . 'protection.php';
 include_once html_paths::HTML . 'html_base.php';
@@ -56,6 +57,7 @@ include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\web\helper\list_size;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\html_selector;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
@@ -63,7 +65,6 @@ use Zukunft\ZukunftCom\main\php\web\system\language;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\verb\verb;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
-use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -81,9 +82,9 @@ class type_list
     // the separator between two entries of a one line list
     // TODO Prio 1 read the separator from the config.yaml (user: frontend: lists: separator: entry)
     const string ENTRY_SEPARATOR = ', ';
-    // the view that shows the complete list, used as the target of the "... and n more" tail;
-    // overwritten by the child that has such a view, 0 keeps the tail an unlinked text
-    const int VIEW_ALL_ID = 0;
+    // the code id of the view that shows the complete list, used as the target of the "... and n more" tail;
+    // overwritten by the child that has such a view, an empty code id keeps the tail an unlinked text
+    const string VIEW_ALL = '';
     // the url var of the form field that selects an entry of this list, e.g. url_var::SHARE;
     // overwritten by every child that has a selector, so that the field name of a selector and
     // the '8'-prefixed name of its opening value are always the same (see db_object::add_pre_value)
@@ -232,6 +233,17 @@ class type_list
             $result[$obj->id()] = $obj->name();
         }
         return $result;
+    }
+
+    /**
+     * @return array the code ids of the entries of this list that have one e.g. "en" and "de" of the languages
+     */
+    function code_ids(): array
+    {
+        // as text, because array_keys returns a numeric code id as an int
+        $code_ids = array_map('strval', array_keys($this->hash));
+        // an entry without a code id is indexed by the empty text
+        return array_values(array_diff($code_ids, ['']));
     }
 
     /**
@@ -401,25 +413,41 @@ class type_list
 
     /**
      * the names of this list in one line, comma separated, each with its description as tooltip
-     * the short version of a list shows shared_config::LIMIT_SHORT_LIST entries, the more version
-     * shared_config::LIMIT_MORE_LIST and the all version every entry (self::LIMIT_ALL)
-     * @param int $limit the maximum number of entries to show, self::LIMIT_ALL for the complete list
+     * the short and the more version of a list show the number of entries of config.yaml (list_size)
+     * and the all version every entry (self::LIMIT_ALL)
+     * @param int|null $limit the maximum number of entries to show, self::LIMIT_ALL for the complete list or null for
+     *                        the configured short list
      * @return string the html code of the names in one line
      */
-    function name_tip(int $limit = shared_config::LIMIT_SHORT_LIST): string
+    function name_tip(?int $limit = null): string
     {
-        return $this->names_one_line($limit, false);
+        return $this->names_one_line($this->limit_or_short($limit), false);
     }
 
     /**
      * the names of this list in one line, comma separated, each linked to its own page
-     * @param int $limit the maximum number of entries to show, self::LIMIT_ALL for the complete list
+     * @param int|null $limit the maximum number of entries to show, self::LIMIT_ALL for the complete list or null for
+     *                        the configured short list
      * @param string $base_url to set an absolut html path for urls
      * @return string the html code of the linked names in one line
      */
-    function name_link(int $limit = shared_config::LIMIT_SHORT_LIST, string $base_url = ''): string
+    function name_link(?int $limit = null, string $base_url = ''): string
     {
-        return $this->names_one_line($limit, true, $base_url);
+        return $this->names_one_line($this->limit_or_short($limit), true, $base_url);
+    }
+
+    /**
+     * @param int|null $limit the number of entries that the caller has requested or null for the configured short list
+     * @return int the requested number or the number of entries of the short list of config.yaml
+     */
+    private function limit_or_short(?int $limit): int
+    {
+        $result = $limit;
+        if ($limit === null) {
+            $cfg_msg = new user_message(); // not reported: a display without message, which shows the fallback size
+            $result = list_size::short_list($cfg_msg);
+        }
+        return $result;
     }
 
     /**
@@ -435,6 +463,19 @@ class type_list
     {
         $lst = $this->lst();
         usort($lst, fn(verb|type_object $one, verb|type_object $two) => strcmp($one->name(), $two->name()));
+        return $lst;
+    }
+
+    /**
+     * the entries of this list ordered by their database id, e.g. the languages as the database has them, so that the
+     * html does not depend on the order of the api answer; returned like sort_by_name and not sorted in place
+     *
+     * @return array the list entries ordered by id
+     */
+    function sort_by_id(): array
+    {
+        $lst = $this->lst();
+        usort($lst, fn(verb|type_object $one, verb|type_object $two) => $one->id() <=> $two->id());
         return $lst;
     }
 
@@ -501,9 +542,9 @@ class type_list
     {
         $result = msg_id::THREE_POINTS->text() . ' ' . msg_id::AND_MORE_BEFORE->text() . ' '
             . $diff . ' ' . msg_id::MORE->text();
-        if ($with_link and $this::VIEW_ALL_ID != 0) {
+        if ($with_link and $this::VIEW_ALL != '') {
             $html = new html_base();
-            $result = $html->ref($html->url_back($this::VIEW_ALL_ID, base_url: $base_url), $result);
+            $result = $html->ref($html->url_back($this::VIEW_ALL, base_url: $base_url), $result);
         }
         return $result;
     }
@@ -541,7 +582,7 @@ class type_list
 
     /**
      * create the HTML code to select a type
-     * TODO Prio 0 use this var order for all selectors
+     * TODO Prio 1 use this var order for all selectors
      * TODO Prio 2 use the label_id for all function calls
      * @param string $form the unique name of the html form
      * @param int|null $selected the id of the preselected phrase

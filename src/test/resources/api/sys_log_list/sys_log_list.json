@@ -21,7 +21,7 @@
             "user": "zukunft.com system test",
             "function_id": 5,
             "trace": "the technical trace 2 back description for debugging",
-            "type_id": 5,
+            "type_id": 6,
             "text": "the log 2 text that describes the problem for the user or system admin",
             "description": "the error has been replicated and the fix will be deployed",
             "solver": 1,

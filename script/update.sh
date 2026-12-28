@@ -39,9 +39,17 @@ env_value() {
 while [[ "$#" -gt 0 ]]; do
     case $1 in
         --env=*) ENV="${1#*=}" ;;
-        --env) ENV="$2"; shift ;;
+        --env)
+            [[ "$#" -ge 2 ]] || die "missing value for --env"
+            ENV="$2"
+            shift
+            ;;
         --branch=*) BRANCH="${1#*=}" ;;
-        --branch) BRANCH="$2"; shift ;;
+        --branch)
+            [[ "$#" -ge 2 ]] || die "missing value for --branch"
+            BRANCH="$2"
+            shift
+            ;;
         *) echo "Updating with default environment";;
     esac
     shift
@@ -89,7 +97,7 @@ echo "Updating from $SOURCE_REPO_URL branch $TARGET_BRANCH"
 # server_admin.sh keeps a maintenance page live by copying it over index.html, but
 # index.html is under git control, so the changed file would block the checkout;
 # take the page down for the local git steps and put it back right after the merge
-# (the slow fetch above and the composer install afterwards still show the page)
+# (the slow fetch above and the database upgrade afterwards still show the page)
 MAINTENANCE_PAGE="${MAINTENANCE_PAGE:-}"
 if [[ -n "$MAINTENANCE_PAGE" ]]; then
     [[ -f "$ROOT/$MAINTENANCE_PAGE" ]] || die "maintenance page not found: $MAINTENANCE_PAGE"
@@ -149,24 +157,36 @@ show_maintenance_page
 
 echo "Now on branch: $(git -C "$ROOT" branch --show-current)"
 
+# a pod of an earlier install keeps its sudo rule, so renew it with the commands of this version for the same web
+# user and path; only as root e.g. by the server admin page and only on a pod with the rule, so not on a dev checkout
+if [[ $EUID -eq 0 ]]; then
+    source "$ROOT/script/admin_sudoers.sh"
+    read -r ADMIN_WEB_USER ADMIN_SCRIPT <<< "$(adminSudoersEntry)"
+    if [[ -n "$ADMIN_WEB_USER" ]]; then
+        writeAdminSudoers "$ADMIN_WEB_USER" "$ADMIN_SCRIPT" || die "invalid sudo rule not written: $ADMIN_SUDOERS_FILE"
+        echo "sudo rule of the server admin page renewed for $ADMIN_WEB_USER"
+    fi
+fi
+
 if [[ "$ENV" == "docker" ]]; then
     echo "Updating docker env ..."
+    cd "$ROOT" || die "cannot change directory to $ROOT"
 
-    # Stop and remove containers, volumes, and networks
-    docker-compose down -v --remove-orphans
+    # Stop and remove containers and networks, but never the volumes (-v), because they have the database
+    docker compose down --remove-orphans
 
     # delete not tagged images, appeared after rebuild
     docker image prune -f
 
     # docker image prune
-    docker image prune --filter "label=com.docker.compose.project=$(basename "$PWD")" -f
+    docker image prune --filter "label=com.docker.compose.project=$(basename "$ROOT")" -f
 
     # check deleting
-    docker images --filter "label=com.docker.compose.project=$(basename "$PWD")"
+    docker images --filter "label=com.docker.compose.project=$(basename "$ROOT")"
 
     # build
-    docker-compose build
+    docker compose build
 
     # run containers
-    docker-compose up -d
+    docker compose up -d
 fi

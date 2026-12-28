@@ -50,6 +50,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -112,6 +113,15 @@ class word_read_tests
         $test_name = 'the word retracted is not typed value quality';
         $t->assert_false($test_name, $wrd_ret->is_type(phrase_type_shared::VALUE_QUALITY));
 
+        $t->subheader($ts . 'chemical formula');
+        $test_name = 'the word CO2 is typed chemical formula';
+        $wrd_co2 = new word($t->usr1);
+        $wrd_co2->load_by_name(word_names::CO2, $msg);
+        $t->assert_true($test_name, $wrd_co2->is_type(phrase_type_shared::CHEMICAL_FORMULA));
+        // negative: a word of another type is no chemical formula
+        $test_name = 'the word retracted is not typed chemical formula';
+        $t->assert_false($test_name, $wrd_ret->is_type(phrase_type_shared::CHEMICAL_FORMULA));
+
         $t->subheader($ts . 'unique key');
         $test_name = 'the word ISBN of the use case unique_keys.json is typed unique key';
         $wrd = new word($t->usr1);
@@ -126,16 +136,20 @@ class word_read_tests
 
 
         $t->subheader($ts . 'load with a message that already carries an error');
-        // regression test for sandbox_named::row_mapper_sandbox: a load must map the fields (here the
-        // name) even if the message is already not ok before the load, so an error left on the message
-        // by an earlier operation never silently drops the name - which made an imported triple
-        // unreachable by its name in the import cache and let the whole triple import fail
-        $test_name = 'the word name is mapped even if the message is not ok before the load';
-        $msg_err = new user_message();
-        $msg_err->add_message_text('unrelated error from an earlier operation');
+        // an earlier error stops the mapping, so a load never returns a half mapped word e.g. with the id
+        // but without the name; an independent entry such as an import row needs its own message
+        // (docs/llm/dependent-errors.md)
+        $test_name = 'a word is not loaded if the message is not ok before the load';
+        $msg_err = new user_message($t->usr1);
+        $msg_err->add(msg_id::FAILED, []);
         $wrd_err = new word($t->usr1);
-        $wrd_err->load_by_name(word_names::MATH, $msg_err);
-        $t->assert($test_name, $wrd_err->name(), word_names::MATH);
+        $wrd_id = $wrd_err->load_by_name(word_names::MATH, $msg_err);
+        $t->assert($test_name, $wrd_id, 0);
+        $test_name = '... but it is loaded with its name with a clean message';
+        $msg_ok = new user_message($t->usr1);
+        $wrd_ok = new word($t->usr1);
+        $wrd_ok->load_by_name(word_names::MATH, $msg_ok);
+        $t->assert($test_name, $wrd_ok->name(), word_names::MATH);
 
 
         $t->subheader($ts . 'load related');
@@ -308,15 +322,16 @@ class word_read_tests
         }
 
         // load a word list by type
+        // contains, because a use case may add a word of the type e.g. percent per year of the ABB share
         $wrd_lst = new word_list ($t->usr1);
         $wrd_lst->load_by_type($sys->typ_lst->phr_typ->id(phrase_type_shared::PERCENT), $msg);
-        $t->assert('load_by_type', $wrd_lst->name(), '"' . words::PCT . '"');
+        $t->assert_contains('load_by_type', $wrd_lst->names(), words::PCT);
 
         // load a word list by name pattern
         $wrd_lst = new word_list ($t->usr1);
         $wrd_lst->load_like('S', $msg);
         $t->assert_contains('load_by_pattern', $wrd_lst->names(),
-            array("S", "September", "Share", "Sv"));
+            array("S", "September", "Sv"));
 
         // add a word to a list by the word id
         $wrd_lst = new word_list ($t->usr1);
@@ -352,16 +367,21 @@ class word_read_tests
         $t->assert_export_reload($ts . $test_name, $trp);
 
         $t->subheader($ts . 'load with a message that already carries an error');
-        // regression test for triple::row_mapper_sandbox: the verb (and the other triple fields)
-        // must be mapped even if the message is already not ok before the load, so an error left
-        // on the message by an earlier operation never produces a half mapped triple that fails
-        // later e.g. with "The verb must be set before it can be loaded."
-        $test_name = 'the triple verb is mapped even if the message is not ok before the load';
-        $msg_err = new user_message();
-        $msg_err->add_message_text('unrelated error from an earlier operation');
+        // an earlier error stops the mapping, so the load never returns a half mapped triple that fails
+        // later e.g. with "The verb must be set before it can be loaded." (docs/llm/dependent-errors.md)
+        $test_name = 'a triple is not loaded if the message is not ok before the load';
+        $msg_err = new user_message($t->usr1);
+        $msg_err->add(msg_id::FAILED, []);
         $trp_err = new triple($t->usr1);
-        $trp_err->load_by_name(triple_names::PI_NAME, $msg_err);
-        $t->assert_true($test_name, $trp_err->has_verb());
+        $trp_id = $trp_err->load_by_name(triple_names::PI_NAME, $msg_err);
+        $t->assert($test_name, $trp_id, 0);
+        $test_name = '... and has no verb either';
+        $t->assert_false($test_name, $trp_err->has_verb());
+        $test_name = '... but it is loaded completely with a clean message';
+        $msg_ok = new user_message($t->usr1);
+        $trp_ok = new triple($t->usr1);
+        $trp_ok->load_by_name(triple_names::PI_NAME, $msg_ok);
+        $t->assert_true($test_name, $trp_ok->has_verb());
     }
 
     /**

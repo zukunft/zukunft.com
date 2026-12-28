@@ -227,8 +227,9 @@ class element_group extends ListBase
             $val_phr_lst->set_lst($val_phr_lst_sort);
 
             //asort($val_phr_lst);
-            $val_phr_grp = $val_phr_lst->get_grp_id();
-            log_debug('words group for "' . $val_phr_lst->dsp_name() . '" = ' . $val_phr_grp->id());
+            // an empty list has no group, which get_grp_id reports
+            $val_phr_grp = $val_phr_lst->get_grp_id($msg);
+            log_debug('words group for "' . $val_phr_lst->dsp_name() . '" = ' . $val_phr_grp?->id());
 
             // try to get a normal value set by the user directly for the phrase list
             // display the word group value and offer the user to change it
@@ -283,6 +284,40 @@ class element_group extends ListBase
 
         log_debug($lib->dsp_count($fig_lst->lst()) . ' found');
         return $fig_lst;
+    }
+
+    /**
+     * the HTML code to display a figure list
+     * @param user_message $msg to report the problems of loading or mapping the figures
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @return string the html code of the linked figures
+     */
+    function dsp_values(user_message $msg, array $url_arr = []): string
+    {
+        log_debug();
+
+        $result = '';
+
+        $fig_lst = $this->figures($msg);
+        log_debug('got figures');
+
+        // show the time if adjusted by a special formula element
+        // build the html code to display the value with the link
+        foreach ($fig_lst->lst() as $fig) {
+            log_debug('display figure');
+            $api_json = $fig->api_json([api_types::INCL_PHRASES], $msg);
+            $fig_ui = new figure();
+            $fig_ui->set_from_json($api_json, $msg);
+            $result .= $fig_ui->display_linked($msg, $url_arr);
+        }
+
+        // TODO Prio 3 show the time phrase only if it differs from the main time phrase
+
+        // display alternative values
+
+
+        log_debug('result "' . $result . '"');
+        return $result;
     }
 
     /*
@@ -365,43 +400,5 @@ class element_group extends ListBase
 
         return $val_time_phr;
     }
-
-
-    /*
-     * deprecate
-     */
-
-    /**
-     * the HTML code to display a figure list
-     * @param array $url_arr the url vars of the calling page for the back link
-     */
-    function dsp_values_old(user_message $msg, array $url_arr = []): string
-    {
-        log_debug();
-
-        $result = '';
-
-        $fig_lst = $this->figures($msg);
-        log_debug('got figures');
-
-        // show the time if adjusted by a special formula element
-        // build the html code to display the value with the link
-        foreach ($fig_lst->lst() as $fig) {
-            log_debug('display figure');
-            $api_json = $fig->api_json([api_types::INCL_PHRASES], $msg);
-            $fig_ui = new figure();
-            $fig_ui->set_from_json($api_json, $msg);
-            $result .= $fig_ui->display_linked($msg, $url_arr);
-        }
-
-        // TODO Prio 3 show the time phrase only if it differs from the main time phrase
-
-        // display alternative values
-
-
-        log_debug('result "' . $result . '"');
-        return $result;
-    }
-
 
 }

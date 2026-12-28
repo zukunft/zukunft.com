@@ -17,6 +17,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE value_delete_log_call
+        (bigint, smallint, smallint, numeric, text) AS
+SELECT value_delete_log
+        ($1,$2,$3,$4,$5);
+
 SELECT value_delete_log
        (3::bigint,
         3::smallint,

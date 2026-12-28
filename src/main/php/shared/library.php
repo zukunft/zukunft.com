@@ -182,6 +182,15 @@ class library
 
     const int DIFF_NUM_PRECISION = 7;
 
+    // the opening tag of a data script e.g. the seed of an editor (html_base::script_data)
+    const string JSON_SCRIPT_TAG = '/^<script\b[^>]*\btype="application\/json"[^>]*>$/i';
+    // the same tag inside a page, behind which the json of the script follows (compact_json_scripts)
+    const string JSON_SCRIPT_OPEN = '/<script\b[^>]*\btype="application\/json"[^>]*>/i';
+    // the elements whose start and end a browser shows as a block border and not as a space, so the white space next to
+    // them is only the layout of the source (html_to_markdown)
+    const string MD_BLOCK_TAGS = 'html|head|body|main|nav|table|thead|tbody|tfoot|tr|th|td|caption|ul|ol|li|dl|dt|dd'
+        . '|h[1-6]|p|div|br|hr|section|header|footer|article|aside|details|summary|form|fieldset|pre|blockquote';
+
     // to separate two string for the human-readable format
     const string SEPARATOR = ',';
 
@@ -199,6 +208,8 @@ class library
     const string CSV_ENCLOSURE = '"';
     // but both quotes are accepted when a csv line is read e.g. to read 'one, two and three'
     const array CSV_ENCLOSURES = ['"', "'"];
+    // the first chars with which a spreadsheet starts a formula
+    const string CSV_FORMULA_START = '/^[=+\-@\t\r]/';
 
     // the compact json format (see json_compact_format)
     const int JSON_MAX_LINE_LEN = 140; // an object or array is kept on one line up to this length
@@ -208,6 +219,10 @@ class library
     const string PHP_TRACE_FILE_END = '.php(';
     // the sys_log function name used if no script name can be taken from the exception trace
     const string FUNCTION_UNKNOWN = 'unknown function';
+    // the number of functions that an internal error names as its callers (see caller_chain)
+    const int CALLER_DEPTH = 10;
+    // between two callers of the caller chain e.g. "word->load@expression.php:1155 < expression->load_word@..."
+    const string CALLER_SEPARATOR = ' < ';
 
     /*
      * internal const
@@ -230,6 +245,7 @@ class library
     private const string STR_DIFF_DEL_END = '//';
     private const int STR_DIFF_MSG_LEN = 100; // the max target length of the difference message to keep it human-readable
     private const int STR_DIFF_MATCH_LEN = 8; // the min length of a matching pattern to keep the diff human-readable
+    private const int CSV_DIFF_MAX_LINES = 10; // the different lines of a csv shown by default
 
     // the expected minimal length of 80% of the words
     private const int STR_WORD_MIN_LEN = 2;
@@ -431,7 +447,8 @@ class library
      */
     function trim_html(string $html_string): string
     {
-        $result = $this->trim_lines($html_string);
+        // the json of a data script without the whitespace that format_html has added
+        $result = $this->trim_lines($this->compact_json_scripts($html_string));
 
         // special case: replace system test winter time with daylight saving time
         $result = str_replace('2023-01-03T20:59:59+00:00', '2023-01-03T20:59:59+01:00', $result);
@@ -462,7 +479,9 @@ class library
     /**
      * @param string $html_string raw or compact HTML
      * @return string HTML with each tag on its own line and child content indented by four spaces;
-     *                opening and closing tags of the same element share the same indentation level
+     *                opening and closing tags of the same element share the same indentation level;
+     *                the content of a style or script tag is text and never split at a "<",
+     *                e.g. the css syntax '<integer>', and a style is written one css rule part per line
      */
     function format_html(string $html_string): string
     {
@@ -477,10 +496,24 @@ class library
         $one_line_depth = 0;
         $one_line_buf = '';
 
-        $tokens = preg_split('/(<[^>]+>)/', trim($html_string), -1,
-            PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
-
-        foreach ($tokens as $token) {
+        foreach ($this->html_tokens(trim($html_string)) as $token) {
+            if (is_array($token)) {
+                // a style or script: the opening tag, the tag name, the content and the closing tag
+                [$open, $tag, $content, $close] = $token;
+                $result .= str_repeat($tab, $indent) . $open . "\n";
+                $raw_txt = trim($content);
+                if ($raw_txt != '') {
+                    if ($tag == 'style') {
+                        $result .= $this->format_css($raw_txt, str_repeat($tab, $indent + 1), $tab);
+                    } elseif (preg_match(self::JSON_SCRIPT_TAG, $open)) {
+                        $result .= $this->format_json_text($raw_txt, str_repeat($tab, $indent + 1), $tab);
+                    } else {
+                        $result .= str_repeat($tab, $indent + 1) . $raw_txt . "\n";
+                    }
+                }
+                $result .= str_repeat($tab, $indent) . $close . "\n";
+                continue;
+            }
             if ($one_line_depth > 0) {
                 // keep the original spacing of the subtree by collecting the untrimmed tokens
                 $one_line_buf .= $token;
@@ -523,6 +556,213 @@ class library
         }
 
         return rtrim($result);
+    }
+
+    /**
+     * the html split into tags and texts, with each style and script as one array token, because
+     * its content is text that may contain a "<"; the end of a style or script is found by a string
+     * search, so that a large seed does not exceed the backtrack limit of a regex
+     *
+     * @param string $html the trimmed html
+     * @return array the tag and text strings and for a style or script
+     *               an array of the opening tag, the lower case tag name, the content and the closing tag
+     */
+    private function html_tokens(string $html): array
+    {
+        $result = [];
+        $pos = 0;
+        while (preg_match('/<(style|script)\b[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE, $pos)) {
+            $tag = strtolower($m[1][0]);
+            $start = $m[0][1] + strlen($m[0][0]);
+            $end = stripos($html, '</' . $tag, $start);
+            $close_end = $end === false ? false : strpos($html, '>', $end);
+            if ($close_end === false) {
+                break;
+            }
+            $before = substr($html, $pos, $m[0][1] - $pos);
+            $result = array_merge($result, $this->html_tag_tokens($before));
+            $result[] = [$m[0][0], $tag, substr($html, $start, $end - $start),
+                substr($html, $end, $close_end + 1 - $end)];
+            $pos = $close_end + 1;
+        }
+        return array_merge($result, $this->html_tag_tokens(substr($html, $pos)));
+    }
+
+    /**
+     * @param string $html a part of a html without a style or script
+     * @return array the tag and text strings in their order
+     */
+    private function html_tag_tokens(string $html): array
+    {
+        $result = preg_split('/(<[^>]+>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        return $result === false ? [$html] : $result;
+    }
+
+    /**
+     * the css of a style tag with each rule and declaration on its own line, indented by the depth
+     * of its braces; a line ends only at a space after a "{", ";" or "}" outside a quote, so that
+     * trim_html of the formatted css is the same as of the compact css
+     * e.g. ".a {x: 1; y: 2;} .b {z: 3;}" is written as ".a {x: 1;", "y: 2;}" and ".b {z: 3;}"
+     *
+     * @param string $css the trimmed content of a style tag
+     * @param string $start the indentation of the style tag content
+     * @param string $tab the indentation of one brace level
+     * @return string the css lines each ended by a new line
+     */
+    private function format_css(string $css, string $start, string $tab): string
+    {
+        $lines = [];
+        $line = '';
+        $depth = 0;
+        // the brace depth at the start of the current line
+        $line_depth = 0;
+        $quote = '';
+        $last = '';
+        $len = strlen($css);
+        for ($i = 0; $i < $len; $i++) {
+            $char = $css[$i];
+            if ($quote != '') {
+                if ($char == $quote) {
+                    $quote = '';
+                }
+            } elseif (ctype_space($char) and in_array($last, ['{', ';', '}'])) {
+                // the space ends the line and is replaced by the new line
+                $lines[] = [$line_depth, $line];
+                $line = '';
+                $line_depth = $depth;
+                while ($i + 1 < $len and ctype_space($css[$i + 1])) {
+                    $i++;
+                }
+                $last = '';
+                continue;
+            } elseif ($char == '"' or $char == "'") {
+                $quote = $char;
+            } elseif ($char == '{') {
+                $depth++;
+            } elseif ($char == '}') {
+                $depth = max(0, $depth - 1);
+            }
+            $line .= $char;
+            if (!ctype_space($char)) {
+                $last = $quote == '' ? $char : '';
+            }
+        }
+        $lines[] = [$line_depth, $line];
+        $result = '';
+        foreach ($lines as [$level, $txt]) {
+            // a line that closes a block aligns with the line that has opened it
+            if (str_starts_with($txt, '}')) {
+                $level = max(0, $level - 1);
+            }
+            $result .= $start . str_repeat($tab, $level) . trim($txt) . "\n";
+        }
+        return $result;
+    }
+
+    /**
+     * the json of a data script e.g. the seed of an editor with one key or value per line, indented
+     * by the depth of its brackets; only whitespace outside a string is added, so that each number
+     * e.g. a long id and each escape e.g. "<\/" stays as it is, and compact_json_text removes it again
+     *
+     * @param string $json the trimmed content of a script of type application/json
+     * @param string $start the indentation of the script content
+     * @param string $tab the indentation of one bracket level
+     * @return string the json lines each ended by a new line
+     */
+    private function format_json_text(string $json, string $start, string $tab): string
+    {
+        $json = $this->compact_json_text($json);
+        $result = $start;
+        $depth = 0;
+        $in_string = false;
+        $len = strlen($json);
+        for ($i = 0; $i < $len; $i++) {
+            $char = $json[$i];
+            if ($in_string) {
+                $result .= $char;
+                if ($char == '\\' and $i + 1 < $len) {
+                    $i++;
+                    $result .= $json[$i];
+                } elseif ($char == '"') {
+                    $in_string = false;
+                }
+            } elseif ($char == '"') {
+                $in_string = true;
+                $result .= $char;
+            } elseif ($char == '{' or $char == '[') {
+                $next = $json[$i + 1] ?? '';
+                if (($char == '{' and $next == '}') or ($char == '[' and $next == ']')) {
+                    // an empty object or list stays on one line
+                    $result .= $char . $next;
+                    $i++;
+                } else {
+                    $depth++;
+                    $result .= $char . "\n" . $start . str_repeat($tab, $depth);
+                }
+            } elseif ($char == '}' or $char == ']') {
+                $depth = max(0, $depth - 1);
+                $result .= "\n" . $start . str_repeat($tab, $depth) . $char;
+            } elseif ($char == ',') {
+                $result .= $char . "\n" . $start . str_repeat($tab, $depth);
+            } elseif ($char == ':') {
+                $result .= ': ';
+            } else {
+                $result .= $char;
+            }
+        }
+        return $result . "\n";
+    }
+
+    /**
+     * the html with the json of each data script compacted by compact_json_text; found by a
+     * string search and not by a regex over the content, which a large seed would exceed
+     *
+     * @param string $html a html page e.g. a snapshot formatted by format_html
+     * @return string the html with each data script json without whitespace outside a string
+     */
+    private function compact_json_scripts(string $html): string
+    {
+        $result = '';
+        $pos = 0;
+        while (preg_match(self::JSON_SCRIPT_OPEN, $html, $m, PREG_OFFSET_CAPTURE, $pos)) {
+            $start = $m[0][1] + strlen($m[0][0]);
+            $end = stripos($html, '</script', $start);
+            if ($end === false) {
+                break;
+            }
+            $result .= substr($html, $pos, $start - $pos) . $this->compact_json_text(substr($html, $start, $end - $start));
+            $pos = $end;
+        }
+        return $result . substr($html, $pos);
+    }
+
+    /**
+     * @param string $json a json text e.g. formatted by format_json_text
+     * @return string the json without any whitespace outside a string
+     */
+    function compact_json_text(string $json): string
+    {
+        $result = '';
+        $in_string = false;
+        $len = strlen($json);
+        for ($i = 0; $i < $len; $i++) {
+            $char = $json[$i];
+            if ($in_string) {
+                $result .= $char;
+                if ($char == '\\' and $i + 1 < $len) {
+                    $i++;
+                    $result .= $json[$i];
+                } elseif ($char == '"') {
+                    $in_string = false;
+                }
+            } elseif ($char == '"') {
+                $in_string = true;
+                $result .= $char;
+            } elseif (!ctype_space($char)) {
+                $result .= $char;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -668,8 +908,11 @@ class library
                 . 'ALTER TABLE ' . $m[2] . "\n    " . trim($m[3]);
         }
         // the general '-- -- <header> -- <body>' block e.g. 'table structure ...',
-        // 'indexes for table ...' or 'constraints for table ...'
-        if (preg_match('/^-- -- (.+?) -- (.*)$/s', $st, $m)) {
+        // 'indexes for table ...' or 'constraints for table ...';
+        // a table without a statement leaves its header directly before the next one
+        // e.g. 'indexes for table results_standard' before 'indexes for table results',
+        // so each header gets its own block and the statement is not folded into a comment
+        while (preg_match('/^-- -- (.+?) -- (.*)$/s', $st, $m)) {
             $prefix .= "--\n-- " . trim($m[1]) . "\n--\n\n";
             $st = trim($m[2]);
         }
@@ -1702,8 +1945,12 @@ class library
     function html_to_markdown(string $html_string): string
     {
         // collapse the whitespace between tags so the source layout (e.g. the line breaks
-        // and indentation between table rows) cannot add blank lines that break a markdown table
-        $result = preg_replace('/>\s+</', '><', $html_string);
+        // and indentation between table rows) cannot add blank lines that break a markdown table,
+        // but keep one space between two inline elements, which the browser shows e.g. between
+        // the links of the unit "CO2-eq kg"
+        $result = preg_replace('/>\s+</', '> <', $html_string);
+        $result = preg_replace('/(<\/?(?:' . self::MD_BLOCK_TAGS . ')\b[^>]*>) (?=<)/i', '$1', $result);
+        $result = preg_replace('/> (?=<\/?(?:' . self::MD_BLOCK_TAGS . ')\b)/i', '>', $result);
         // keep an icon as an inline-code placeholder of its css class so the next tag
         // removal does not drop it and the result stays valid markdown (an angle-bracket
         // placeholder would be hidden as an unknown html tag) e.g.
@@ -1995,9 +2242,10 @@ class library
      *
      * @param array $msg_var_lst list with the variable names and the matching values
      * @param object|null $mtr the translator object of the back or frontend
+     * @param string $lan the code id of the language of the text e.g. of the page, empty for the language of the translator
      * @return string the translated text for all messages with vars
      */
-    function msg_var_text(array $msg_var_lst, object|null $mtr = null): string
+    function msg_var_text(array $msg_var_lst, object|null $mtr = null, string $lan = ''): string
     {
         $part = '';
         foreach ($msg_var_lst as $msg_var) {
@@ -2005,7 +2253,7 @@ class library
                 $part .= ', ';
             }
             if ($mtr != null) {
-                $msg_txt = $mtr->txt($msg_var[0]);
+                $msg_txt = $mtr->txt($msg_var[0], $lan);
             } else {
                 // use ->value for backed enums (e.g. messages::PASSWORD_WRONG) because PHP 8.1+ does not implicitly cast them to string
                 $msg_txt = $msg_var[0] instanceof \BackedEnum ? $msg_var[0]->value : (string)$msg_var[0];
@@ -2475,6 +2723,51 @@ class library
     }
 
     /**
+     * explains the difference between two csv texts line by line, because a char diff of a large csv takes hours
+     * a changed order or a repeated line is only shown if no other line differs
+     *
+     * @param string $result the actual csv text that should be checked
+     * @param string $target the expected csv text to compare
+     * @param int $max_lines the number of different lines to show; all lines are compared and counted anyway
+     * @return string an empty string if the actual text matches the expected
+     */
+    function csv_diff_msg(string $result, string $target, int $max_lines = self::CSV_DIFF_MAX_LINES): string
+    {
+        if ($result === $target) {
+            return '';
+        }
+        $result_lines = explode("\n", $result);
+        $target_lines = explode("\n", $target);
+        $added = array_diff($result_lines, $target_lines);
+        $removed = array_diff($target_lines, $result_lines);
+        if ($added == [] and $removed == []) {
+            $added = array_diff_assoc($result_lines, $target_lines);
+            $removed = array_diff_assoc($target_lines, $result_lines);
+        }
+
+        // the removed and the added text of the same line number are one difference
+        $diffs = [];
+        foreach ($removed as $pos => $line) {
+            $diffs[$pos] = self::STR_DIFF_DEL_START . $line . self::STR_DIFF_DEL_END;
+        }
+        foreach ($added as $pos => $line) {
+            $diffs[$pos] = ($diffs[$pos] ?? '') . self::STR_DIFF_ADD_START . $line . self::STR_DIFF_ADD_END;
+        }
+        ksort($diffs);
+
+        // the total is shown first, because the test log may cut the end of a long message
+        $msg = count($diffs) . ' lines differ';
+        if (count($diffs) > $max_lines) {
+            $msg .= ', the first ' . $max_lines;
+        }
+        $shown = [];
+        foreach (array_slice($diffs, 0, $max_lines, true) as $pos => $diff) {
+            $shown[] = 'line ' . ($pos + 1) . ' ' . $diff;
+        }
+        return $msg . ': ' . implode(', ', $shown);
+    }
+
+    /**
      * explains the difference between two strings
      * in a useful human-readable format
      *
@@ -2574,7 +2867,7 @@ class library
     {
         if (is_array($target) and is_array($result)) {
             if ($result !== $target) {
-                $msg = $this->array_explain_missing($result, $target);
+                $msg = $this->array_explain_missing($result, $target, with_values: true);
             } else {
                 $msg = '';
             }
@@ -2594,13 +2887,16 @@ class library
      * @param array $target the part that must at least be part of the result
      * @param string $start_maker to mark the start of the missing part
      * @param string $end_maker to mark the end of the missing part
+     * @param bool $with_values true if a target entry whose key the result has with another value is reported as well;
+     *                          false for diff_msg, which leaves the values to array_diff_msg, because that ignores the order
      * @return string an empty string if all target entries are part of the result
      */
     private function array_explain_missing(
         array  $result,
         array  $target,
         string $start_maker = self::STR_DIFF_ADD_START,
-        string $end_maker = self::STR_DIFF_ADD_END): string
+        string $end_maker = self::STR_DIFF_ADD_END,
+        bool   $with_values = false): string
     {
         $msg = '';
         $more = 0;
@@ -2619,15 +2915,18 @@ class library
                 } else {
                     $more++;
                 }
-            } else {
-                if (!$result[$key] == $value) {
-                    if (is_array($result[$key]) and is_array($value)) {
-                        $msg .= $this->array_explain_missing($result[$key], $value);
+            } elseif ($with_values and $result[$key] != $value) {
+                if (is_array($result[$key]) and is_array($value)) {
+                    $sub_msg = $this->array_explain_missing($result[$key], $value, $start_maker, $end_maker, true);
+                } else {
+                    $sub_msg = $this->str_diff_part_text($value) . ' is not ' . $this->str_diff_part_text($result[$key]);
+                }
+                if ($sub_msg != '') {
+                    if (strlen($msg) < self::STR_DIFF_MSG_LEN) {
+                        $msg .= $this->str_sep($msg);
+                        $msg .= $key . ': ' . $sub_msg;
                     } else {
-                        if ($msg != '') {
-                            $msg .= ', ';
-                        }
-                        $msg .= $value . ' is not ' . $result[$key];
+                        $more++;
                     }
                 }
             }
@@ -2840,6 +3139,28 @@ class library
         return mb_substr($fnc, 0, sql_field_type::NAME_MAX_LEN);
     }
 
+    /**
+     * the functions that have called the current one, for the text of an internal error that the caller has caused,
+     * because the trace of the log entry points only to the log function
+     *
+     * @param string $skip_class the class whose own calls are not named e.g. sql_db for its internal calls, or empty
+     * @return string e.g. "word->load_by_name@expression.php:1155 < ..." with the file and line from which each
+     *                function has been called, so that the caller is found without a debugger
+     */
+    static function caller_chain(string $skip_class = ''): string
+    {
+        $callers = [];
+        foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $frame) {
+            $cls = $frame['class'] ?? '';
+            $is_skipped = ($cls == self::class or ($skip_class != '' and $cls == $skip_class));
+            if (!$is_skipped and count($callers) < self::CALLER_DEPTH) {
+                $call_place = basename($frame['file'] ?? '') . ':' . ($frame['line'] ?? 0);
+                $callers[] = self::class_to_name($cls) . '->' . $frame['function'] . '@' . $call_place;
+            }
+        }
+        return implode(self::CALLER_SEPARATOR, $callers);
+    }
+
     function php_code_use(array $lines): array
     {
         $result = [];
@@ -2929,6 +3250,35 @@ class library
     }
 
     /**
+     * remove the rows of a csv list whose value of the given column is one of the given values
+     * e.g. the guest users, which a call from localhost creates on demand with the next free id
+     *
+     * @param array $csv the csv lines starting with the header line
+     * @param string $col the name of the column to check
+     * @param array $values the values of the rows to remove
+     * @return array the csv lines without the removed rows, unchanged if the column is unknown
+     */
+    function csv_remove_rows(array $csv, string $col, array $values): array
+    {
+        if (count($csv) < 2) {
+            return $csv;
+        }
+        $header_cols = $this->csv_line_to_array($csv[0]);
+        $idx = array_search($col, $header_cols);
+        if ($idx === false) {
+            return $csv;
+        }
+        $result = [$csv[0]];
+        for ($i = 1; $i < count($csv); $i++) {
+            $fields = $this->csv_line_to_array($csv[$i]);
+            if (!in_array($fields[$idx] ?? '', $values, true)) {
+                $result[] = $csv[$i];
+            }
+        }
+        return $result;
+    }
+
+    /**
      * combine the values of one database row to a csv line
      *
      * @param array $fields the values of one row in the order of the csv header
@@ -2959,6 +3309,35 @@ class library
             $result = $quote . str_replace($quote, $quote . $quote, $result) . $quote;
         }
         return $result;
+    }
+
+    /**
+     * the csv of a download e.g. of the value tables of a page or of the results of a formula
+     *
+     * @param array $rows per row the texts of the cells
+     * @return string the csv text, where a text that a spreadsheet would run as a formula is marked as text
+     */
+    function csv_text(array $rows): string
+    {
+        $stream = fopen('php://memory', 'r+');
+        foreach ($rows as $row) {
+            fputcsv($stream, array_map(fn($txt) => $this->csv_safe_text($txt), $row),
+                self::CSV_DELIMITER, self::CSV_ENCLOSURE, '');
+        }
+        rewind($stream);
+        $result = stream_get_contents($stream);
+        fclose($stream);
+        return $result;
+    }
+
+    /**
+     * @param string $txt the text of a cell e.g. a user given phrase name
+     * @return string the text, with a leading apostrophe if it is no number and a spreadsheet would run it as a formula
+     */
+    private function csv_safe_text(string $txt): string
+    {
+        $is_formula = (!is_numeric($txt) and preg_match(self::CSV_FORMULA_START, $txt) === 1);
+        return $is_formula ? "'" . $txt : $txt;
     }
 
     /**
@@ -3334,6 +3713,7 @@ class library
             'Zukunft\ZukunftCom\main\php\web\component\sheet' => 'html_paths::SHEET',
             'Zukunft\ZukunftCom\main\php\service' => 'paths::SERVICE',
             'Zukunft\ZukunftCom\main\php\service\math' => 'paths::SERVICE_MATH',
+            'Zukunft\ZukunftCom\main\php\service\export' => 'paths::SERVICE_EXPORT',
             'Zukunft\ZukunftCom\main\php\shared' => 'paths::SHARED',
             'Zukunft\ZukunftCom\main\php\shared\calc' => 'paths::SHARED_CALC',
             'Zukunft\ZukunftCom\main\php\shared\const' => 'paths::SHARED_CONST',
@@ -3823,57 +4203,55 @@ class library
      * @param array $needle the smaller array that is expected to be part of the haystack array
      * @param string $key_name the key name to find the matching item in the haystack
      * @return array an empty array if all item and sub items from the needle are in the haystack
+     *               or else the items of the needle that differ by their key in the needle
+     *               e.g. ["body" => [1 => ["id" => 1, "text" => "setup"]]] for a list entry with the id 1
+     *               that the haystack does not have
      */
     function array_recursive_diff(array $haystack, array $needle, string $key_name = sql_db::FLD_ID): array
     {
         $result = array();
 
-        //
+        // an entry of a list is matched by its id, because the order of a list may differ,
+        // and each entry by its own id, so that one entry found does not hide another one that is missing
+        $by_id = ($key_name != '' and array_is_list($needle));
         foreach ($needle as $key => $value) {
-            if (array_key_exists($key, $haystack)) {
-                if (is_array($value)) {
-                    // find the matching haystack entry if a key name is set
-                    $key_value = '';
-                    $haystack_key = -1;
-                    // loop over the inner needle items
-                    foreach ($value as $inner_key => $inner_value) {
-                        if (is_array($inner_value)) {
-                            if ($key_name != '') {
-                                $key_value = $inner_value[$key_name];
-                            }
-                        } else {
-                            if ($inner_value != $haystack[$key][$inner_key]) {
-                                $result[$inner_key] = $inner_value;
-                            }
-                        }
-                        // find the entry in the haystack that matches the key value
-                        if ($key_value != '') {
-                            foreach ($haystack[$key] as $search_key => $inner_haystack) {
-                                if ($inner_haystack[$key_name] == $key_value) {
-                                    $haystack_key = $search_key;
-                                }
-                            }
-                        }
-                        if ($haystack_key >= 0) {
-                            $inner_haystack = $this->array_recursive_diff($haystack[$key][$haystack_key], $inner_value);
-                            if (count($inner_haystack)) {
-                                $result[$key] = $inner_haystack;
-                            }
-                        }
-                    }
-                    if ($haystack_key < 0) {
-                        $inner_haystack = $this->array_recursive_diff($haystack[$key], $value);
-                        if (count($inner_haystack)) {
-                            $result[$key] = $inner_haystack;
-                        }
+            $haystack_key = $key;
+            if ($by_id and is_array($value) and array_key_exists($key_name, $value)
+                and (is_int($value[$key_name]) or is_string($value[$key_name]))) {
+                $haystack_key = $this->array_key_by_id($haystack, $value[$key_name], $key_name);
+            }
+            if ($haystack_key === null or !array_key_exists($haystack_key, $haystack)) {
+                $result[$key] = $value;
+            } elseif (is_array($value)) {
+                if (is_array($haystack[$haystack_key])) {
+                    $inner_diff = $this->array_recursive_diff($haystack[$haystack_key], $value, $key_name);
+                    if (count($inner_diff) > 0) {
+                        $result[$key] = $inner_diff;
                     }
                 } else {
-                    if ($value != $haystack[$key]) {
-                        $result[$key] = $value;
-                    }
+                    $result[$key] = $value;
                 }
-            } else {
+            } elseif ($value != $haystack[$haystack_key]) {
                 $result[$key] = $value;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the key of the entry of a list that has the given id
+     *
+     * @param array $lst the list to search e.g. the entries of an api answer
+     * @param int|string $id the id of the entry e.g. 1
+     * @param string $key_name the name of the id field e.g. "id"
+     * @return int|string|null the key of the last entry with the id or null if no entry has the id
+     */
+    private function array_key_by_id(array $lst, int|string $id, string $key_name): int|string|null
+    {
+        $result = null;
+        foreach ($lst as $lst_key => $entry) {
+            if (is_array($entry) and array_key_exists($key_name, $entry) and $entry[$key_name] == $id) {
+                $result = $lst_key;
             }
         }
         return $result;
@@ -3887,6 +4265,18 @@ class library
      */
     function json_contains(?array $json_needle, ?array $json_haystack): bool
     {
+        return count($this->json_missing($json_needle, $json_haystack)) == 0;
+    }
+
+    /**
+     * the parts of a JSON array that another JSON array does not have e.g. to explain a failed json_contains
+     * @param array|null $json_needle a JSON array that is can contain empty field
+     * @param array|null $json_haystack a JSON that can have additional fields than $json_needle and in a different order
+     * @return array the fields of $json_needle that are missing or different in $json_haystack
+     *               e.g. the entry of a list with the id 1 that is not in the list of $json_haystack
+     */
+    function json_missing(?array $json_needle, ?array $json_haystack): array
+    {
         // this is for compare, so a null value is considered to be the same as an empty array
         if ($json_needle == null) {
             $json_needle = [];
@@ -3898,13 +4288,7 @@ class library
         $json_needle_clean = $this->json_clean($json_needle);
         $json_haystack_clean = $this->json_clean($json_haystack);
         // compare the JSON object not the array to ignore the order
-        $diff = $this->array_recursive_diff($json_haystack_clean, $json_needle_clean);
-        if (count($diff) == 0) {
-            return true;
-        } else {
-            return false;
-        }
-
+        return $this->array_recursive_diff($json_haystack_clean, $json_needle_clean);
     }
 
     /**
@@ -3941,48 +4325,6 @@ class library
     /*
      * testing support
      */
-
-    /**
-     * highlight the first difference between two string
-     * @param string|null $from the expected text
-     * @param string|null $to the text to compare
-     * @return string the first char that differs or an empty string
-     */
-    function str_diff_old(?string $from, ?string $to): string
-    {
-        $result = '';
-
-        if ($from != null and $to != null) {
-            if ($from != $to) {
-                $f = str_split($from);
-                $t = str_split($to);
-
-                // add message if just one string is shorter
-                if (count($f) < count($t)) {
-                    $result = '@' . count($t) . ' less: ' . substr($to, count($f), count($t) - count($f));
-                } elseif (count($t) < count($f)) {
-                    $result = '@' . count($t) . ' additional: ' . substr($from, count($t), count($f) - count($t));
-                }
-
-                // find the first diff
-                $i = 0;
-                while ($i < count($f) and $i < count($t) and $result == '') {
-                    if ($f[$i] != $t[$i]) {
-                        $result = '@' . $i . ': ' . $f[$i] . ' (' . ord($f[$i]) . ') != ' . $t[$i] . ' (' . ord($t[$i]) . ')';
-                        $result .= ', near ' . substr($from, $i - 10, 20);
-                    }
-                    $i++;
-                }
-            }
-        } elseif ($from == null and $to != null) {
-            $result = 'less: ' . $to;
-        } elseif ($from != null and $to == null) {
-            $result = 'additional: ' . $from;
-        }
-
-
-        return $result;
-    }
 
     /**
      * highlight the first differences between two string
@@ -4725,6 +5067,17 @@ class library
             $name = url_var::REF_API;
         }
         return $this->camelize_ex_1($name);
+    }
+
+    /**
+     * @param array $phr_json the api json of a word or a triple e.g. of the phrase list of a list answer
+     * @return int the phrase id, which is negative for a triple like the phrase ids of a value or result
+     */
+    static function phrase_id_of_json(array $phr_json): int
+    {
+        $id = (int)($phr_json[json_fields::ID] ?? 0);
+        $is_triple = (($phr_json[json_fields::OBJECT_CLASS] ?? '') == json_fields::CLASS_TRIPLE);
+        return $is_triple ? $id * -1 : $id;
     }
 
     /**

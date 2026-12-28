@@ -37,7 +37,9 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_IMPORT . 'import.php';
+include_once paths::MODEL_IMPORT . 'json_key_scan.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_CONST . 'files.php';
@@ -51,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
@@ -84,21 +87,27 @@ class import_file
 
     /**
      * import a single json file
-     * TODO Prio 0 add user_message as a parameter
      * TODO Prio 2 set $direct by default to false
      *
      * @param string $filename
      * @param user $usr the user who has requested the import (only used for direct import of the system users)
+     * @param user_message $msg gets the problems of the import and the summary of the imported objects
      * @param bool $direct true if each object should be saved separately in the database
      * @param bool $ignore_errors true if the import should continue even if some objects cannot be saved
      * @param bool $no_upd true if an existing not empty object field must not be overwritten and only empty fields are filled up
-     * @return user_message
+     * @return bool true if the file has been imported without error
      */
-    function json_file(string $filename, user $usr, bool $direct = true, bool $ignore_errors = false, bool $no_upd = false): user_message
+    function json_file(
+        string       $filename,
+        user         $usr,
+        user_message $msg,
+        bool         $direct = true,
+        bool         $ignore_errors = false,
+        bool         $no_upd = false
+    ): bool
     {
         global $cfg;
 
-        $msg = new user_message($usr); // the message IS the return value, so the caller merges it
         $imp = new import($filename);
         $imp->set_start_time($this->start_time);
         // TODO Prio 1 use import user instead of $usr_req
@@ -108,7 +117,13 @@ class import_file
         // load the config e.g. after initial setup
         if ($cfg == null) {
             $cfg = new config_numbers($usr);
-            $cfg->load_cfg($msg, null, $usr);
+            $cfg_msg = new user_message($usr); // a buffer, because a missing config e.g. during the setup only means that the fallback values are used
+            if ($cfg->load_cfg($cfg_msg, null, $usr)) {
+                $msg->merge($cfg_msg);
+            } else {
+                // an info, because a warning status is not ok and would stop the import (docs/llm/dependent-errors.md)
+                $msg->add_info_text($cfg_msg->all_message_text());
+            }
         }
 
         // get the relevant config values
@@ -132,12 +147,12 @@ class import_file
         // read the import file
         $imp->step_main_start(msg_id::READ, $imp->est_time_read);
         $imp->step_start(msg_id::READ, self::FILE, $size, $imp->est_time_read);
-        $json_str = file_get_contents($filename);
+        $json_str = $this->json_text($filename, $usr, $msg);
         $imp->step_end($size, $read_bytes_per_sec);
         $imp->step_main_end();
 
         if (!$json_str) {
-            log_err('import file ' . $filename . ' cannot be loaded');
+            log_err_reported('import file ' . $filename . ' cannot be loaded');
             $this->read_error($filename, file_types::JSOM, $msg);
         } else {
             if ($json_str == '') {
@@ -145,7 +160,10 @@ class import_file
             } else {
 
                 // analyse the import file and update the database
-                if ($direct) {
+                if (!$this->has_unique_keys($filename, $json_str, $msg)) {
+                    // the decode would drop the first of two equal keys, so nothing of the file is imported
+                    $msg->add(msg_id::IMPORT_STEP_SKIPPED, [msg_id::VAR_NAME => $filename], true);
+                } elseif ($direct) {
                     $imp->put_json_direct($json_str, $msg);
                 } else {
                     $imp->put_json($json_str, $msg);
@@ -174,17 +192,46 @@ class import_file
                     }
                 } else {
                     // TODO Prio 1 move to calling function and include save
-                    $err_msg = 'import of ' . $filename . ' failed due to ' . $msg->all_message_text();
+                    $max_errors = $cfg->get_by([triples::MAX_ERRORS, words::IMPORT], def::FALLBACK_IMPORT_MAX_ERRORS);
+                    $err_msg = 'import of ' . $filename . ' failed due to ' . $msg->error_text($max_errors);
                     if (!$ignore_errors) {
                         log_err($err_msg);
                     } else {
-                        log_warning($err_msg);
+                        // a finding, because the user is told the errors of the import file by $msg
+                        log_finding($err_msg);
                     }
                 }
             }
         }
 
-        return $msg;
+        return $msg->is_ok();
+    }
+
+    /**
+     * the text of the import file, which a child class can change before the import e.g. import_v002_file
+     *
+     * @param string $filename the import file
+     * @param user $usr the user who has requested the import
+     * @param user_message $msg to report a problem of the child class
+     * @return string|false the json text or false if the file cannot be read
+     */
+    protected function json_text(string $filename, user $usr, user_message $msg): string|false
+    {
+        return file_get_contents($filename);
+    }
+
+    /**
+     * report each key that is used twice in one object of the json text before it is decoded,
+     * because json_decode keeps only the last of the two e.g. a translation of the same language
+     *
+     * @param string $filename the import file that the message names
+     * @param string $json_str the raw text of the import file
+     * @param user_message $msg to report each duplicate key with its object and line
+     * @return bool true if no object of the json uses a key twice
+     */
+    function has_unique_keys(string $filename, string $json_str, user_message $msg): bool
+    {
+        return new json_key_scan()->has_unique_keys($filename, $json_str, $msg);
     }
 
     /**
@@ -249,10 +296,12 @@ class import_file
             if (!$msg->is_ok() or $validate) {
 
                 // load the system configuration from the database
-                $sys->load_cache_type($db_con, $msg);
+                $val_msg = new user_message($usr); // a buffer, because the validation runs also after a failed import, merged into $msg below
+                $sys->load_cache_type($db_con, $val_msg);
                 // TODO Prio 3 base the validation on the export yaml
                 $cfg = new config_numbers($usr);
-                $cfg->load_cfg($msg, null, $usr);
+                $cfg->load_cfg($val_msg, null, $usr);
+                $msg->merge($val_msg);
 
                 // check based on the number of values
                 $cfg_nbr = $cfg->count();
@@ -273,10 +322,12 @@ class import_file
                     $imp->usr = $usr;
                     $yaml_str = file_get_contents(files::SYSTEM_CONFIG);
                     $yaml_array = yaml_parse($yaml_str);
-                    $dto = $imp->get_data_object_yaml($yaml_array, $msg);
-                    // the load reports the issues on $msg itself, so only its result is needed here
-                    $load_ok = $dto->load($db_con, $msg);
-                    $sys->typ_lst->load($db_con, $msg);
+                    $dto_msg = new user_message($usr); // a buffer of the target values, which are loaded also after an error of the config load, merged into $msg below
+                    $dto = $imp->get_data_object_yaml($yaml_array, $dto_msg);
+                    // the load reports the issues on $dto_msg itself, so only its result is needed here
+                    $load_ok = $dto->load($db_con, $dto_msg);
+                    $sys->typ_lst->load($db_con, $dto_msg);
+                    $msg->merge($dto_msg);
                     if (!$load_ok) {
 
                         // the issues on loading the config values are already on $msg
@@ -334,31 +385,38 @@ class import_file
 
     /**
      * the imported values are part of the cached config of every user, which the database cache
-     * renews only after its max age (db_cache::is_outdated), so it is dropped after the import;
-     * the file cache is renewed by the time of config.yaml (config_numbers::is_file_cache_valid)
+     * renews only after its max age (db_cache::is_outdated) and the file cache only after a change
+     * of config.yaml (config_numbers::is_file_cache_valid), so both are dropped after the import
      *
      * @param user $usr who has imported the config
      * @param user_message $msg to report a failed delete
-     * @return bool true if the config cache entries of all users have been dropped
+     * @return bool true if the config cache entries and the config api answers of all users have been dropped
      */
     function drop_config_cache(user $usr, user_message $msg): bool
     {
         $cac = new db_cache($usr);
-        return $cac->del_by_types(config_numbers::CACHE_TYPES, $msg);
+        $result = $cac->del_by_types(config_numbers::CACHE_TYPES, $msg);
+        if (!config_numbers::del_file_cache($msg)) {
+            $result = false;
+        }
+        // the answer of the config api is built from the cached config values (api/config)
+        if (!new db_cache_page()->del_api(config_numbers::class, $msg)) {
+            $result = false;
+        }
+        return $result;
     }
 
     /**
-     * TODO Prio 2 fill a user_message with the warning and error messages and return true if successful
      * TODO Prio 3 add a check bottom for admin to reload the system configuration
      * import zukunft.com system data and data used for unit tests via json file
      * for an import it can be assumed that this type configuration is loaded
      * @param user $usr the owner of the initial system data
+     * @param user_message $msg to collect the warning and error messages of all files
      * @param bool $direct true if the data_object based loading cannot yet be used (to be dismissed)
-     * @return string any error or warning message during import
+     * @return bool true if every file has been imported without error
      */
-    function import_system_data(user $usr, bool $direct = false): string
+    function import_system_data(user $usr, user_message $msg, bool $direct = false): bool
     {
-        $result = '';
         log_info('system data setup',
             sys_log_functions::IMPORT_BASE_CONFIG_NAME,
             'import of the system and test data',
@@ -367,8 +425,13 @@ class import_file
         );
 
         // the system data import only fills up empty fields so that a later user change is never overwritten
+        $result = true;
         foreach (files::SYSTEM_DATA_FILES as $filename) {
-            $result .= $this->json_file(files::MESSAGE_PATH . $filename, $usr, $direct, false, true)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            if (!$this->json_file(files::MESSAGE_PATH . $filename, $usr, $imp_msg, $direct, false, true)) {
+                $result = false;
+            }
+            $msg->merge($imp_msg);
         }
 
         log_debug('load base config ... done');
@@ -380,10 +443,13 @@ class import_file
      * import the default pod base configuration json files
      * for an import it can be assumed that this base configuration is loaded
      * even if a user has overwritten some of these definitions the technical import should be possible
+     * @param user $usr the owner of the pod base configuration
+     * @param user_message $msg to collect the warning and error messages of all files
+     * @param bool $direct true if the data_object based loading cannot yet be used (to be dismissed)
+     * @return bool true if every file has been imported without error
      */
-    function import_pod_config(user $usr, bool $direct = false): string
+    function import_pod_config(user $usr, user_message $msg, bool $direct = false): bool
     {
-        $result = '';
         log_info('pod setup',
             sys_log_functions::IMPORT_POD_CONFIG_NAME,
             'import of the pod base setup',
@@ -391,8 +457,13 @@ class import_file
             $usr, true
         );
 
+        $result = true;
         foreach (files::POD_CONFIG_FILES_DIRECT as $filename) {
-            $result .= $this->json_file(files::MESSAGE_PATH . $filename, $usr, $direct)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            if (!$this->json_file(files::MESSAGE_PATH . $filename, $usr, $imp_msg, $direct)) {
+                $result = false;
+            }
+            $msg->merge($imp_msg);
         }
 
         log_debug('load pod base config ... done');
@@ -405,12 +476,12 @@ class import_file
      * loaded in the db setup right after the system config so that the views can be
      * tested by name without relying on database ids
      * @param user $usr the owner of the sample view data
+     * @param user_message $msg to collect the warning and error messages of all files
      * @param bool $direct true if the data_object based loading cannot yet be used (to be dismissed)
-     * @return string any error or warning message during import
+     * @return bool true if every file has been imported without error
      */
-    function import_sample_view_data(user $usr, bool $direct = false): string
+    function import_sample_view_data(user $usr, user_message $msg, bool $direct = false): bool
     {
-        $result = '';
         log_info('sample view data setup',
             sys_log_functions::IMPORT_SAMPLE_VIEW_DATA_NAME,
             'import of the sample view test data',
@@ -419,8 +490,13 @@ class import_file
         );
 
         // the file names already carry the full path, so no message path is prepended
+        $result = true;
         foreach (files::SAMPLE_VIEW_DATA_FILES as $filename) {
-            $result .= $this->json_file($filename, $usr, $direct)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            if (!$this->json_file($filename, $usr, $imp_msg, $direct)) {
+                $result = false;
+            }
+            $msg->merge($imp_msg);
         }
 
         log_debug('load sample view data ... done');
@@ -433,13 +509,18 @@ class import_file
      * loaded as the last step of the standard db setup, because a use case builds on the
      * phrases of the start page e.g. the column tiers of solution_prio.json
      * @param user $usr the owner of the use case data
+     * @param user_message $msg to collect the warning and error messages of all files
      * @param bool $direct true if the data_object based loading cannot yet be used (to be dismissed)
      * @param array $filenames the use case files with the full path in the order of the import
-     * @return string any error or warning message during import
+     * @return bool true if all files have been imported without error
      */
-    function import_use_case_data(user $usr, bool $direct = false, array $filenames = files::USE_CASE_FILES): string
+    function import_use_case_data(
+        user         $usr,
+        user_message $msg,
+        bool         $direct = false,
+        array        $filenames = files::USE_CASE_FILES
+    ): bool
     {
-        $result = '';
         log_info('use case data setup',
             sys_log_functions::IMPORT_USE_CASE_DATA_NAME,
             'import of the use case data',
@@ -448,8 +529,13 @@ class import_file
         );
 
         // the file names already carry the full path, so no message path is prepended
+        $result = true;
         foreach ($filenames as $filename) {
-            $result .= $this->json_file($filename, $usr, $direct)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            if (!$this->json_file($filename, $usr, $imp_msg, $direct)) {
+                $result = false;
+            }
+            $msg->merge($imp_msg);
         }
 
         log_debug('load use case data ... done');
@@ -462,16 +548,36 @@ class import_file
      * have been pinned, e.g. a new chart type; imported as the last step of the db setup like the
      * system data, which only fills up empty fields, so that no pinned database id moves
      * @param user $usr the owner of the system data
+     * @param user_message $msg to collect the warning and error messages of all files
      * @param bool $direct true if the data_object based loading cannot yet be used (to be dismissed)
-     * @return string any error or warning message during import
+     * @return bool true if all files have been imported without error
      */
-    function import_system_data_appended(user $usr, bool $direct = false): string
+    function import_system_data_appended(user $usr, user_message $msg, bool $direct = false): bool
     {
-        $result = '';
         // the file names already carry the full path, so no message path is prepended
+        $result = true;
         foreach (files::SYSTEM_DATA_APPENDED_FILES as $filename) {
-            $result .= $this->json_file($filename, $usr, $direct, false, true)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            if (!$this->json_file($filename, $usr, $imp_msg, $direct, false, true)) {
+                $result = false;
+            }
+            $msg->merge($imp_msg);
         }
+        return $result;
+    }
+
+    /**
+     * import the converted XBRL fileset of ABB for 2013 as the very last step of the db setup, so
+     * that every pod and every development reset has the same data and no pinned database id moves
+     * @param user $usr the owner of the XBRL data e.g. the system user of the setup
+     * @param user_message $msg to collect the warning and error messages of the import
+     * @return bool true if the file has been imported without error
+     */
+    function import_xbrl_data(user $usr, user_message $msg): bool
+    {
+        $imp_msg = $msg->clone_reset(); // a buffer, because an earlier error of the setup must not stop this import
+        $result = $this->json_file(files::XBRL_ABB_2013_FILE, $usr, $imp_msg, false);
+        $msg->merge($imp_msg);
         return $result;
     }
 
@@ -523,8 +629,9 @@ class import_file
      */
     private function failed(string $err_txt, user_message $msg): void
     {
+        // the summary var, because IMPORT_FAILED shows the reason as the summary
         $msg->add(msg_id::IMPORT_FAILED, [
-            msg_id::VAR_ERROR_TEXT => $err_txt
+            msg_id::VAR_SUMMARY => $err_txt
         ]);
     }
 

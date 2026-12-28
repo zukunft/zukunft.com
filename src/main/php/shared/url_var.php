@@ -90,6 +90,12 @@ class url_var
     const string EXCLUDED = '0';
     const string CONFIG_PART = '1';
     const string MSG = '2';
+    // prefix of the triples that the confirm of a new word adds too, the row number at the end of the key
+    // e.g. 5pt1 for the to phrase of the first triple (see TRIPLE_ROW_VARS)
+    const string TRIPLE_ROW = '5';
+    // prefix of the references that the confirm of a phrase change writes too, the row number at the
+    // end of the key e.g. 6ek1 for the external key of the first reference (see REF_ROW_VARS)
+    const string REF_ROW = '6';
     const string LINK = '7'; // prefix to add the vars of a link that the add view creates together with the new object e.g. 7p for the phrase of a formula added from a word page
     const string PRE = '8'; // prefix to add the database values the fields to an edit view when the view has be called. Used to detect the real user change requests
     const string BACK = '9'; // prefix to list of url targets for the back action
@@ -125,9 +131,12 @@ class url_var
     const string VIEW_TERM_LINK = 'dl'; // to link a view to a term
     const string DISPLAY_LIST_PAGE = 'dlp'; // the page of a list that is longer than the display list size, starting with 0
     const string DISPLAY_LIST_SIZE = 'dls'; // the number of rows of a list shown on a page, which a "... more" link raises to the next level (docs/llm/frontend.md "Short, more and all")
-    const string DISPLAY_LIST_COLUMNS = 'dlc'; // the number of column tiers of a table left out, which the edit menu of the navbar selects from the mayor columns (3, ex main) over ex minor (2) and ex marginal (1) to every column (0)
+    const string DISPLAY_LIST_COLUMNS = 'dlc'; // the number of column tiers of a table left out, which the edit menu of the navbar selects from the major columns (3, ex main) over ex minor (2) and ex marginal (1) to every column (0)
     const string DISPLAY_LIST_VARIANCE = 'dlv'; // 1 to show the variance low and high behind each number of a list or table, 0 for the numbers only
     const string DISPLAY_LIST_AS = 'dla'; // how a value table is shown: as a table, as its default charts or both (table_forms), selected by the "as" entries of the edit menu of the navbar
+    const string DISPLAY_LIST_UNMATCHED = 'dlu'; // 1 to show also the values that fit no own column of a table, which are hidden by default
+    const string DISPLAY_LIST_DESIGN = 'dld'; // the name of the table design of config.yaml that a value table uses instead of the default design
+    const string DISPLAY_LIST_CSV = 'dlx'; // 1 to download the value tables of the page as csv instead of showing the page
     const string TAB = 'tb'; // the number of the selected tab of a page with tabs e.g. of the process catch detail page, starting with 1
     const string PLACE = 'loc'; // the place name or postal code entered in the geolocator e.g. 8000
     const string DISPLAY_LIST_ORDER = 'dlo'; // the prime order of the rows of a table: the phrase id of a column and the condition (table_orders) e.g. 123.numeric_desc; without it the rows follow the impact
@@ -135,6 +144,7 @@ class url_var
     const string DISPLAY_LIST_ORDER_SUB_SUB = 'dlo3'; // the sub sub order, which sorts the rows that the prime and the sub order leave equal
     const string VIEW_CHILD = 'dm'; // the display view that modifies the parent view
     const string DOI = 'do'; // the digital object identifier of a source used to create the url to doi.org
+    const string DOC = 'doc'; // the name of a markdown document of /docs/ shown by http/docs.php e.g. faq
     const string VIEW_TERM_LINK_PRIO = 'dp'; // to define the order of the view components
     const string VIEW_TYPE = 'dt';
     const string VIEW_RELATION_TYPE = 'dr'; // the type of the view to view link
@@ -143,6 +153,13 @@ class url_var
     const string TERM = 'e';
     const string TERM_POS = 'ep'; // used for a list of terms where the list position is added to the name
     const string EXTERNAL_KEY = 'ek'; // the external key of a form field
+    // 1 to download the export of the selected phrases instead of showing the export view
+    const string EXPORT_FILE = 'ed';
+    // the format of an export, one of the EXPORT_FORMAT_* values
+    const string EXPORT_FORMAT = 'ef';
+    const string EXPORT_FORMAT_JSON = 'efj'; // the zukunft.com import json (the default of the api)
+    const string EXPORT_FORMAT_XML = 'efx'; // the import json as xml
+    const string EXPORT_FORMAT_CSV = 'efc'; // the results of the formulas given by name
     const string FORMULA = 'f';
     const string NEED_ALL = 'fa';
     const string USER_EXPRESSION = 'fe';
@@ -156,12 +173,32 @@ class url_var
     const string REFRESH_TERMS = 'frt'; // only resolve the terms of the expression and the latex again
     // the phrase selection asks the backend for the phrases that match the typed chars
     const string REFRESH_PHRASES = 'frp'; // add the phrases that match the typed chars to the selector
+    // the refresh icon of a wikipedia reference takes over the description and the wikidata id of the phrase
+    const string REFRESH_WIKIPEDIA = 'frw';
+    // the refresh icon of a wikidata reference opens the preview of the values that wikidata would add
+    const string REFRESH_WIKIDATA = 'frd';
+    // the add word button of a search fills the add view with the suggestions of wikipedia and conceptnet
+    const string REFRESH_SUGGEST = 'frs';
+    // the frontend asks the backend for the suggestions of each source in its own request, so that the
+    // loading text shows each step while the user waits (see web/word/word::suggestion_url)
+    const string REFRESH_SUGGEST_WIKIPEDIA = 'frsw';
+    const string REFRESH_SUGGEST_CONCEPTNET = 'frsc';
+    const string REFRESH_SUGGEST_WIKIDATA = 'frsd';
+    const array REFRESH_SUGGEST_SOURCES = [
+        self::REFRESH_SUGGEST_WIKIPEDIA,
+        self::REFRESH_SUGGEST_CONCEPTNET,
+        self::REFRESH_SUGGEST_WIKIDATA,
+    ];
+    // the add button of the reference or triple rows shows the form again with the filled rows and a new empty row
+    const string REFRESH_ROWS = 'frr';
     const string FORMULAS = 'fs';  // to select the formulas that should be displayed
     const string FORMULA_LINK_TYPE = 'ft';
     const string LATEX = 'fx'; // the formula in latex format
     const string FORMULA_TYPE = 'fy';
     const string GROUP = 'g';
     const string GROUP_NAME = 'gn'; // TODO Prio 3 maybe it is possible to use NAME
+    // the group ids of the values that the save excludes e.g. the numbers of the page of an instance that the remove button of a calculator has taken
+    const string GROUP_EXCLUDE = 'gx';
     const string SOURCE_GROUP_NAME = 'gs'; // the group of the numbers that a result is calculated from
     const string LOG = 'h'; // h for history of the object
     const string LOG_STATUS = 'ha'; // the stAtus of a system log entry
@@ -176,13 +213,17 @@ class url_var
     const string SYS_LOG = 'hs'; // history of a system event
     const string LOG_TIME = 'ht'; // the time of the creation of the log event
     const string FIGURE = 'i';
+    // the checksum of the import json of a preview, so that the confirm imports only what the user has seen
+    const string IMPORT_CHECKSUM = 'ic';
     const string ID = 'id'; // the internal database id of the main view object
+    const string IMPORT_FILE = 'if'; // the json file that the user uploads on the import view
     const string ID_LST = 'il'; // a comma separated list of internal database ids
     const string IP = 'ip'; // for ip ranges (for admin only)
     const string WITH_PHRASES = 'iw'; // include the phrases in the values or result messages
     const string INCL_RELATED = 'ir'; // include the related phrases (api_types::INCL_RELATED) in a word/triple api response
     const string INCL_USED = 'iu'; // include the values, formulas and results used (api_types::INCL_USED) in a result api response
     const string INCL_RESULTS = 'is'; // 1 to include the results of the phrases in the phrase data api response
+    const string START_PAGE = 'ix'; // 1 for the static start page index.html e.g. as back target 9ix=1 of its login link
     const string PHRASE_DATA_WALK = 'pw'; // how the phrase data api collects the data of a phrase, one of the PHRASE_DATA_WALK_* values
     const string PHRASE_DATA_WALK_VALUE = 'pwv'; // the values of the phrase with their phrases (the default)
     const string PHRASE_DATA_WALK_FROM = 'pwf'; // the triples on the from side of the phrase e.g. the calculator tree
@@ -215,6 +256,8 @@ class url_var
     // const string MASK = 'm'; // just the placeholder to remember that the char m is used for the url type selection
     const string NUMERIC_VALUE = 'n';
     const string NO_CACHE = 'nc'; // to bypass the html page cache read and write of a view-only request
+    const string REPORT = 'rp'; // 1 to answer with the steps of the pdf report of a calculator page, for the frame next to the report button
+    const string REPORT_FILE = 'rf'; // 1 to download the pdf report that the request with self::REPORT has created
     // 0 to show the page of the server instead of the page that the browser builds from its json data,
     // which a calculator page shows by default if config.yaml allows javascript for the calculator
     const string JAVASCRIPT = 'sc';
@@ -226,6 +269,7 @@ class url_var
     const string PHRASE_FROM = 'pf';
     const string PHRASE_LIST = 'pl'; // a list of phrase ids
     const string POSITION = 'po'; // a order number or a position
+    const string SAMPLE_PHRASE = 'ps'; // the id of the phrase for which the component edit view shows the preview
     const string PHRASE_TO = 'pt';
     const string LEVELS = 'px'; // the number of search levels'
     const string PHRASE_TYPE = 'py';
@@ -331,6 +375,8 @@ class url_var
     const string ACTION_JOB_UPGRADE = 'aju'; // an admin increases the priority of a batch job
     const string ACTION_JOB_DOWNGRADE = 'ajd'; // reduce the priority of a batch job
     const string ACTION_JOB_CANCEL = 'ajc'; // cancel a batch job
+    const string ACTION_CLEAR_CACHE = 'acc'; // an admin removes all cached data on the settings page
+    const string ACTION_IMPORT = 'aim'; // the confirm of an import preview writes the import e.g. from wikidata
 
     // the actions of the job list buttons that change a batch job directly without a confirm view
     const array JOB_ACTIONS = [
@@ -349,8 +395,10 @@ class url_var
     const string CONFIG_KEY_HUMAN = 'setting';
     const string DEBUG = 'debug'; // to force the output of debug messages
     const string NO_CACHE_HUMAN = 'nocache'; // the long form of self::NO_CACHE to bypass the html page cache
+    const string REPORT_HUMAN = 'report'; // the long form of self::REPORT
+    const string REPORT_FILE_HUMAN = 'report_file'; // the long form of self::REPORT_FILE
     const string NO_CACHE_ON = '1'; // the value that switches the html page cache off e.g. view.php?m=1&nc=1
-    const string JAVASCRIPT_HUMAN = 'javascript'; // the long form of self::JAVASCRIPT e.g. view.php?m=calculator&id=-2780&sc=0
+    const string JAVASCRIPT_HUMAN = 'javascript'; // the long form of self::JAVASCRIPT e.g. view.php?m=calculator&id=-2757&sc=0
     const int DEBUG_EXE_TIME_REPORT = -1; // show the execution time report in the frontend
     const int DEBUG_LEVEL_SWITCHED = 0; // a debug message switched on by a const in the code e.g. def::DEBUG_API_CACHE, so shown at every level
     const int DEBUG_LEVEL_EXTERNAL_CALLS = 1; // the first debug level is to show only the calls of external systems such as wikipedia
@@ -371,6 +419,8 @@ class url_var
     // repeated in the back part and the url stays short
     const array PAGE_VARS = [
         self::MASK,
+        self::REPORT,
+        self::REPORT_FILE,
         self::ID,
         self::USER_TO_EDIT,
         self::ID_LST,
@@ -381,6 +431,8 @@ class url_var
         self::DISPLAY_LIST_COLUMNS,
         self::DISPLAY_LIST_VARIANCE,
         self::DISPLAY_LIST_AS,
+        self::DISPLAY_LIST_UNMATCHED,
+        self::DISPLAY_LIST_DESIGN,
         self::DISPLAY_LIST_ORDER,
         self::DISPLAY_LIST_ORDER_SUB,
         self::DISPLAY_LIST_ORDER_SUB_SUB,
@@ -401,6 +453,8 @@ class url_var
     // the prefix chars that move a normal url key into another part of the url: the vars of the link
     // created with a new object, the db values of an edit view and the back targets
     const array PREFIXES = [
+        self::TRIPLE_ROW,
+        self::REF_ROW,
         self::LINK,
         self::PRE,
         self::BACK,
@@ -412,10 +466,41 @@ class url_var
         self::PHRASE,
     ];
 
+    // the url vars that a '6'-prefixed reference row may name; the phrase is never a row var, because
+    // the rows always belong to the confirmed phrase, so a typed url cannot change another phrase
+    const array REF_ROW_VARS = [
+        self::ACTION,
+        self::REF,
+        self::REF_TYPE,
+        self::EXTERNAL_KEY,
+        self::URL,
+        self::SOURCE,
+        self::DESCRIPTION,
+    ];
+
+    // the url vars that a '5'-prefixed triple row may name; the from phrase is never a row var, because the
+    // triples always start at the confirmed word, so a typed url cannot add a triple of another phrase
+    const array TRIPLE_ROW_VARS = [
+        self::ACTION,
+        self::VERB,
+        self::PHRASE_TO,
+    ];
+
+    // the crud actions of a reference row; a row without one of them is no change
+    const array REF_ROW_ACTIONS = [
+        self::CRUD_CREATE,
+        self::CRUD_UPDATE,
+        self::CRUD_DELETE,
+    ];
+
+    // the chars of the row number at the end of a reference row key
+    const string ROW_DIGITS = '0123456789';
+
     // the url vars that carry a secret (the unhashed password typed on the login / signup / activate
-    // form and the activation key, which alone confirms the email and sets a new password)
-    // and must never be written to a log or reflected in a page; used to redact the post array
-    // before it is logged in http/view.php (see without_secrets)
+    // form, the activation key, which alone confirms the email and sets a new password, and the session
+    // token of a form, which alone allows to send a form in the name of the user)
+    // and must never be written to a log or reflected in a page; used to redact the url and post array
+    // before it is logged or named in a message (see without_secrets)
     const array SECRET_VARS = [
         self::USER_PASSWORD,
         self::USER_PASSWORD_HUMAN,
@@ -423,6 +508,7 @@ class url_var
         self::USER_PASSWORD_RETYPE_HUMAN,
         self::POST_KEY,
         self::POST_KEY_HUMAN,
+        self::SESSION_TOKEN,
     ];
 
     // the placeholder shown instead of a secret value in a redacted url / post array
@@ -446,6 +532,8 @@ class url_var
         self::NO_CACHE,
         // the page that the browser builds is a render mode of the same page
         self::JAVASCRIPT,
+        self::REPORT,
+        self::REPORT_FILE,
         // how much of a list is shown is a render mode, so e.g. the "... more" link of the start
         // page must not turn the url into a form submit of an object without an id
         self::DISPLAY_LIST_SIZE,
@@ -453,6 +541,9 @@ class url_var
         self::DISPLAY_LIST_COLUMNS,
         self::DISPLAY_LIST_VARIANCE,
         self::DISPLAY_LIST_AS,
+        self::DISPLAY_LIST_UNMATCHED,
+        self::DISPLAY_LIST_DESIGN,
+        self::DISPLAY_LIST_CSV,
         self::DISPLAY_LIST_ORDER,
         self::DISPLAY_LIST_ORDER_SUB,
         self::DISPLAY_LIST_ORDER_SUB_SUB,
@@ -473,6 +564,8 @@ class url_var
     const string STEP_HUMAN = 'step';  // the action status for the long url
     const string BACK_HUMAN = 'back';
     const string LINK_HUMAN = 'link';
+    const string REF_ROW_HUMAN = 'ref_change';
+    const string TRIPLE_ROW_HUMAN = 'triple_add';
     const string ORIGIN_MASK_HUMAN = 'origin_mask_id';
     const string MSG_HUMAN = 'message';
 
@@ -487,6 +580,8 @@ class url_var
     const string ACTION_JOB_UPGRADE_HUMAN = 'job_upgrade'; // an admin increases the priority of a batch job
     const string ACTION_JOB_DOWNGRADE_HUMAN = 'job_downgrade'; // reduce the priority of a batch job
     const string ACTION_JOB_CANCEL_HUMAN = 'job_cancel'; // cancel a batch job
+    const string ACTION_CLEAR_CACHE_HUMAN = 'clear_cache'; // an admin removes all cached data
+    const string ACTION_IMPORT_HUMAN = 'import_confirmed'; // the confirm of an import preview writes the import
 
     // enum for self::STEP and the next step of the action
     const string STEP_BASE_HUMAN = 'no'; // no action process has been started
@@ -560,6 +655,7 @@ class url_var
     const string PHRASE_POS_HUMAN = 'phrase_id_pos_'; // used for a list of phrases where the list position is added to the name
     const string LINK_PHRASE_HUMAN = 'link_phrase';
     const string UNLINK_PHRASE_HUMAN = 'unlink_phrase';
+    const string SAMPLE_PHRASE_HUMAN = 'sample_phrase_id';
 
     // list display
     const string DISPLAY_LIST_SIZE_HUMAN = 'display_list_size'; // the number of list rows shown on a page
@@ -567,6 +663,9 @@ class url_var
     const string DISPLAY_LIST_COLUMNS_HUMAN = 'display_list_columns'; // the number of column tiers of a table shown
     const string DISPLAY_LIST_VARIANCE_HUMAN = 'display_list_variance'; // 1 to show the variance of the numbers of a list or table
     const string DISPLAY_LIST_AS_HUMAN = 'display_list_as'; // the form of a table: table, chart or table_chart
+    const string DISPLAY_LIST_UNMATCHED_HUMAN = 'display_list_unmatched'; // 1 to show also the values that fit no own column of a table
+    const string DISPLAY_LIST_DESIGN_HUMAN = 'display_list_design'; // the name of the table design of a value table
+    const string DISPLAY_LIST_CSV_HUMAN = 'display_list_csv'; // 1 to download the value tables of the page as csv
     const string TAB_HUMAN = 'tab'; // the number of the selected tab of a page
     const string PLACE_HUMAN = 'place'; // the place name or postal code entered in the geolocator
     const string DISPLAY_LIST_ORDER_HUMAN = 'display_list_order'; // the prime order of the rows of a table
@@ -588,10 +687,20 @@ class url_var
     const string REF_HUMAN = 'ref_id';
     const string REF_TYPE_HUMAN = 'ref_type';
     const string EX_KEY_HUMAN = 'external_key';
+    const string IMPORT_CHECKSUM_HUMAN = 'import_checksum';
+
+    // im- and export
+    const string IMPORT_FILE_HUMAN = 'import_file';
+    const string EXPORT_FILE_HUMAN = 'export_file';
+    const string EXPORT_FORMAT_HUMAN = 'export_format';
+    const string EXPORT_FORMAT_JSON_HUMAN = 'json';
+    const string EXPORT_FORMAT_XML_HUMAN = 'xml';
+    const string EXPORT_FORMAT_CSV_HUMAN = 'csv';
 
     // group
     const string GROUP_HUMAN = 'group_ig';
     const string GROUP_NAME_HUMAN = 'group_name';
+    const string GROUP_EXCLUDE_HUMAN = 'group_exclude';
     const string SOURCE_GROUP_NAME_HUMAN = 'source_group_name';
 
     // value
@@ -616,6 +725,13 @@ class url_var
     const string REFRESH_LATEX_HUMAN = 'latex_from_expression';
     const string REFRESH_TERMS_HUMAN = 'terms_only';
     const string REFRESH_PHRASES_HUMAN = 'phrases_from_pattern';
+    const string REFRESH_WIKIPEDIA_HUMAN = 'description_from_wikipedia';
+    const string REFRESH_WIKIDATA_HUMAN = 'values_from_wikidata';
+    const string REFRESH_SUGGEST_HUMAN = 'suggestions_from_wikipedia_and_conceptnet';
+    const string REFRESH_SUGGEST_WIKIPEDIA_HUMAN = 'suggestions_from_wikipedia';
+    const string REFRESH_SUGGEST_CONCEPTNET_HUMAN = 'suggestions_from_conceptnet';
+    const string REFRESH_SUGGEST_WIKIDATA_HUMAN = 'suggestions_from_wikidata';
+    const string REFRESH_ROWS_HUMAN = 'rows_with_empty_row';
     const string FORMULA_LINK_HUMAN = 'formula_link_id'; // to link a formula to a phrase
     const string FORMULA_LINK_PRIO_HUMAN = 'formula_link_prio';
     const string FORMULA_LINK_TYPE_HUMAN = 'formula_link_type';
@@ -712,6 +828,8 @@ class url_var
     const string SESSION_TOKEN = 'token';
     const string SESSION_USER_ID = 'usr_id';
     const string SESSION_REDIRECT_MSG = 'redirect_msg'; // the rendered message of an action, shown on the page after the redirect
+    const string SESSION_REPORT_PDF = 'report_pdf'; // the created pdf report until the request of the file
+    const string SESSION_REPORT_NAME = 'report_name'; // the name of the page of the created pdf report
 
 
     /*
@@ -742,7 +860,6 @@ class url_var
     // third is the default value
     // third is the default value
     // fourth is true if the url key a mandatory
-    // views::START_ID is the database id of the view to display
     // views::START_CODE is the code id of the view to display
     const array HUMAN_TO_STD = [
         // init
@@ -750,15 +867,19 @@ class url_var
         [self::CONFIG_KEY_HUMAN, self::CONFIG_KEY],
 
         // control
-        [self::MASK_HUMAN, self::MASK, views::START_ID, true],
+        [self::MASK_HUMAN, self::MASK, views::START_CODE, true],
         [self::ORIGIN_MASK_HUMAN, self::ORIGIN_MASK],
         [self::ACTION_HUMAN, self::ACTION],
         [self::STEP_HUMAN, self::STEP],
         [self::BACK_HUMAN, self::BACK],
         [self::LINK_HUMAN, self::LINK],
+        [self::REF_ROW_HUMAN, self::REF_ROW],
+        [self::TRIPLE_ROW_HUMAN, self::TRIPLE_ROW],
         [self::MSG_HUMAN, self::MSG],
         [self::NO_CACHE_HUMAN, self::NO_CACHE],
         [self::JAVASCRIPT_HUMAN, self::JAVASCRIPT],
+        [self::REPORT_HUMAN, self::REPORT],
+        [self::REPORT_FILE_HUMAN, self::REPORT_FILE],
 
         // user
         [self::USER_HUMAN, self::USER],
@@ -821,6 +942,7 @@ class url_var
         [self::PHRASE_CLASS_HUMAN, self::PHRASE_CLASS],
         [self::PHRASE_LIST_HUMAN, self::PHRASE_LIST],
         [self::PHRASE_POS_HUMAN, self::PHRASE_POS],
+        [self::SAMPLE_PHRASE_HUMAN, self::SAMPLE_PHRASE],
 
         // list display
         [self::DISPLAY_LIST_SIZE_HUMAN, self::DISPLAY_LIST_SIZE],
@@ -828,6 +950,9 @@ class url_var
         [self::DISPLAY_LIST_COLUMNS_HUMAN, self::DISPLAY_LIST_COLUMNS],
         [self::DISPLAY_LIST_VARIANCE_HUMAN, self::DISPLAY_LIST_VARIANCE],
         [self::DISPLAY_LIST_AS_HUMAN, self::DISPLAY_LIST_AS],
+        [self::DISPLAY_LIST_UNMATCHED_HUMAN, self::DISPLAY_LIST_UNMATCHED],
+        [self::DISPLAY_LIST_DESIGN_HUMAN, self::DISPLAY_LIST_DESIGN],
+        [self::DISPLAY_LIST_CSV_HUMAN, self::DISPLAY_LIST_CSV],
         [self::TAB_HUMAN, self::TAB],
         [self::PLACE_HUMAN, self::PLACE],
         [self::DISPLAY_LIST_ORDER_HUMAN, self::DISPLAY_LIST_ORDER],
@@ -849,10 +974,17 @@ class url_var
         [self::REF_HUMAN, self::REF],
         [self::REF_TYPE_HUMAN, self::REF_TYPE],
         [self::EX_KEY_HUMAN, self::EXTERNAL_KEY],
+        [self::IMPORT_CHECKSUM_HUMAN, self::IMPORT_CHECKSUM],
+
+        // im- and export
+        [self::IMPORT_FILE_HUMAN, self::IMPORT_FILE],
+        [self::EXPORT_FILE_HUMAN, self::EXPORT_FILE],
+        [self::EXPORT_FORMAT_HUMAN, self::EXPORT_FORMAT],
 
         // group
         [self::GROUP_HUMAN, self::GROUP],
         [self::GROUP_NAME_HUMAN, self::GROUP_NAME],
+        [self::GROUP_EXCLUDE_HUMAN, self::GROUP_EXCLUDE],
         [self::SOURCE_GROUP_NAME_HUMAN, self::SOURCE_GROUP_NAME],
 
         // value
@@ -970,6 +1102,8 @@ class url_var
         self::ACTION_JOB_UPGRADE => self::ACTION_JOB_UPGRADE_HUMAN,
         self::ACTION_JOB_DOWNGRADE => self::ACTION_JOB_DOWNGRADE_HUMAN,
         self::ACTION_JOB_CANCEL => self::ACTION_JOB_CANCEL_HUMAN,
+        self::ACTION_CLEAR_CACHE => self::ACTION_CLEAR_CACHE_HUMAN,
+        self::ACTION_IMPORT => self::ACTION_IMPORT_HUMAN,
     ];
 
     // map human-readable url values to standard url values
@@ -978,12 +1112,26 @@ class url_var
         self::REFRESH_LATEX => self::REFRESH_LATEX_HUMAN,
         self::REFRESH_TERMS => self::REFRESH_TERMS_HUMAN,
         self::REFRESH_PHRASES => self::REFRESH_PHRASES_HUMAN,
+        self::REFRESH_WIKIPEDIA => self::REFRESH_WIKIPEDIA_HUMAN,
+        self::REFRESH_WIKIDATA => self::REFRESH_WIKIDATA_HUMAN,
+        self::REFRESH_SUGGEST => self::REFRESH_SUGGEST_HUMAN,
+        self::REFRESH_SUGGEST_WIKIPEDIA => self::REFRESH_SUGGEST_WIKIPEDIA_HUMAN,
+        self::REFRESH_SUGGEST_CONCEPTNET => self::REFRESH_SUGGEST_CONCEPTNET_HUMAN,
+        self::REFRESH_SUGGEST_WIKIDATA => self::REFRESH_SUGGEST_WIKIDATA_HUMAN,
+        self::REFRESH_ROWS => self::REFRESH_ROWS_HUMAN,
     ];
 
     // map human-readable url values to standard url values
     const array HUMAN_TO_STD_PHRASE_DATA_WALK_VAL = [
         self::PHRASE_DATA_WALK_VALUE => self::PHRASE_DATA_WALK_VALUE_HUMAN,
         self::PHRASE_DATA_WALK_FROM => self::PHRASE_DATA_WALK_FROM_HUMAN,
+    ];
+
+    // map human-readable url values to standard url values
+    const array HUMAN_TO_STD_EXPORT_FORMAT_VAL = [
+        self::EXPORT_FORMAT_JSON => self::EXPORT_FORMAT_JSON_HUMAN,
+        self::EXPORT_FORMAT_XML => self::EXPORT_FORMAT_XML_HUMAN,
+        self::EXPORT_FORMAT_CSV => self::EXPORT_FORMAT_CSV_HUMAN,
     ];
 
     // map human-readable url values to standard url values
@@ -1005,7 +1153,7 @@ class url_var
     // first entry is the from array key,
     // second is the default value
     const array STD_DEFAULT = [
-        [self::MASK, views::START_ID, true],
+        [self::MASK, views::START_CODE, true],
         [self::STEP, 0]
     ];
 
@@ -1052,6 +1200,156 @@ class url_var
             }
         }
         return [$prefix, substr($key, strlen($prefix))];
+    }
+
+    /**
+     * split a url key into its prefix, the url var and the row number of a reference row (see REF_ROW) or of a
+     * triple row (see TRIPLE_ROW); the '8' value of a reference row field is the only compound prefix e.g. 86ek2
+     *
+     * @param string $key the url key e.g. '6ek2', '86ek2' or '9m'
+     * @return array the prefix, the url var and the row number e.g. ['86', 'ek', '2'], the row number empty for a key of no row
+     */
+    static function split_ref_row(string $key): array
+    {
+        [$prefix, $var] = self::split_prefix($key);
+        if ($prefix == self::PRE and str_starts_with($var, self::REF_ROW)) {
+            $prefix .= self::REF_ROW;
+            $var = substr($var, strlen(self::REF_ROW));
+        }
+        $row = '';
+        if (str_ends_with($prefix, self::REF_ROW) or $prefix == self::TRIPLE_ROW) {
+            $field = rtrim($var, self::ROW_DIGITS);
+            $row = substr($var, strlen($field));
+            $var = $field;
+        }
+        return [$prefix, $var, $row];
+    }
+
+    /**
+     * the reference rows that add, change or delete a reference; the empty add row and the unchanged rows of an
+     * edit form are dropped, so that only the real changes are confirmed and written
+     *
+     * @param array $url_array the url e.g. of the confirm page of a phrase change
+     * @return array the reference rows that change a reference e.g. [1 => ['a' => 'u', 'l' => 279, 'ek' => 'Q71']]
+     */
+    static function ref_rows(array $url_array): array
+    {
+        $pre_rows = self::ref_row_pre_values($url_array);
+        $result = [];
+        foreach (self::ref_row_fields($url_array, self::REF_ROW) as $row => $fields) {
+            if (self::is_ref_row_change($fields, $pre_rows[$row] ?? [])) {
+                $result[$row] = $fields;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $fields the url vars of one reference row e.g. ['a' => 'u', 'l' => 279, 'ek' => 'Q71']
+     * @param array $pre_fields the stored values of the row e.g. ['ek' => 'Q72'], empty if the url has none
+     * @return bool true if the row adds, changes or deletes a reference, false e.g. for the empty add row of the edit view
+     */
+    private static function is_ref_row_change(array $fields, array $pre_fields): bool
+    {
+        $action = $fields[self::ACTION] ?? '';
+        $result = in_array($action, self::REF_ROW_ACTIONS);
+        if ($action == self::CRUD_CREATE) {
+            // a reference cannot exist without external key, so an add row without one is the untouched add row
+            $result = (($fields[self::EXTERNAL_KEY] ?? '') != '');
+        } elseif ($action == self::CRUD_DELETE) {
+            // only a stored reference can be deleted, so a delete without id is a removed add row e.g. a suggestion
+            $result = (($fields[self::REF] ?? '') != '');
+        } elseif ($action == self::CRUD_UPDATE and $pre_fields != []) {
+            // the action and the id of the reference have no stored value
+            $row_values = array_diff_key($fields, [self::ACTION => '', self::REF => '']);
+            $result = (array_diff_assoc($row_values, $pre_fields) != []);
+        }
+        return $result;
+    }
+
+    /**
+     * the triple rows that add a triple of the confirmed word e.g. "Hamburg" "is a" "city"
+     *
+     * @param array $url_array the url e.g. of the confirm page of a new word
+     * @return array the triple rows that add a triple e.g. [1 => ['a' => 'c', 'b' => 2, 'pt' => 'city']]
+     */
+    static function triple_rows(array $url_array): array
+    {
+        $result = [];
+        foreach (self::ref_row_fields($url_array, self::TRIPLE_ROW, self::TRIPLE_ROW_VARS) as $row => $fields) {
+            // a triple cannot exist without its to phrase, so an add row without one is no change
+            $is_add = (($fields[self::ACTION] ?? '') == self::CRUD_CREATE);
+            if ($is_add and ($fields[self::PHRASE_TO] ?? '') != '') {
+                $result[$row] = $fields;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the url e.g. of the confirm page of a phrase change
+     * @return array the stored values of the changed or deleted references by row e.g. [1 => ['ek' => 'Q72']]
+     */
+    static function ref_row_pre_values(array $url_array): array
+    {
+        return self::ref_row_fields($url_array, self::PRE . self::REF_ROW);
+    }
+
+    /**
+     * @param array $rows the reference rows e.g. [1 => ['a' => 'u', 'l' => 279, 'ek' => 'Q71']]
+     * @param array $pre_rows the stored values of the rows e.g. [1 => ['ek' => 'Q72']]
+     * @param string $row_prefix REF_ROW for reference rows or TRIPLE_ROW for triple rows, which have no stored values
+     * @return array the url vars of the rows e.g. ['6a1' => 'u', '6l1' => 279, '6ek1' => 'Q71', '86ek1' => 'Q72']
+     */
+    static function ref_row_url_array(array $rows, array $pre_rows = [], string $row_prefix = self::REF_ROW): array
+    {
+        $result = [];
+        foreach ($rows as $row => $fields) {
+            foreach ($fields as $var => $val) {
+                $result[$row_prefix . $var . $row] = $val;
+            }
+            foreach ($pre_rows[$row] ?? [] as $var => $val) {
+                $result[self::PRE . $row_prefix . $var . $row] = $val;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the url with the reference rows
+     * @param int $row the number of the row that has been written
+     * @param string $row_prefix REF_ROW for a reference row or TRIPLE_ROW for a triple row
+     * @return array the url without the vars and the stored values of this row
+     */
+    static function without_ref_row(array $url_array, int $row, string $row_prefix = self::REF_ROW): array
+    {
+        $result = [];
+        foreach ($url_array as $key => $val) {
+            [$prefix, , $key_row] = self::split_ref_row((string)$key);
+            if (!str_ends_with($prefix, $row_prefix) or $key_row != (string)$row) {
+                $result[$key] = $val;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the url with the reference rows
+     * @param string $prefix the prefix of the row part e.g. REF_ROW, PRE . REF_ROW or TRIPLE_ROW
+     * @param array $row_vars the url vars that a row of this part may name e.g. REF_ROW_VARS
+     * @return array the fields of each row number that are listed in the row vars
+     */
+    private static function ref_row_fields(array $url_array, string $prefix, array $row_vars = self::REF_ROW_VARS): array
+    {
+        $result = [];
+        foreach ($url_array as $key => $val) {
+            [$key_prefix, $var, $row] = self::split_ref_row((string)$key);
+            $is_row_var = ($key_prefix == $prefix and $row != '' and in_array($var, $row_vars));
+            if ($is_row_var) {
+                $result[(int)$row][$var] = $val;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -1111,23 +1409,81 @@ class url_var
 
     /**
      * the url var that selects the object of a view, which is the user to edit for the user views of
-     * views::USER_TO_EDIT_MASKS_IDS, because the url var USER is always the logged-in user
+     * views::USER_TO_EDIT_MASKS_CODE_IDS, because the url var USER is always the logged-in user
      *
-     * @param mixed $msk the id or the code id of the view e.g. views::USER_ADMIN_EDIT_ID;
+     * @param mixed $msk the id or the code id of the view e.g. views::USER_ADMIN_EDIT;
      *                   mixed, because it is user input that may also be an array e.g. from m[]=1
      * @return string e.g. USER_TO_EDIT for the admin user edit view or ID for all other views
      */
     static function id_var(mixed $msk): string
     {
-        $msk_id = 0;
-        if (is_numeric($msk)) {
-            $msk_id = (int)$msk;
-        } elseif (is_string($msk)) {
-            $msk_id = array_flip(views::TEST_VIEW_IDS)[$msk] ?? 0;
-        }
         $result = self::ID;
-        if (in_array($msk_id, views::USER_TO_EDIT_MASKS_IDS)) {
+        if (in_array(self::view_code_id($msk), views::USER_TO_EDIT_MASKS_CODE_IDS, true)) {
             $result = self::USER_TO_EDIT;
+        }
+        return $result;
+    }
+
+    /**
+     * the view of a url before url_mapper::url_to_standard, which needs the view cache e.g. for the ip block
+     *
+     * @param array $url_array the url of a request in the standard, the human or the pod independent format
+     * @return int|string the id or the code id of the view as the url names it, 0 if it names none or a list of views
+     */
+    static function view_of_url(array $url_array): int|string
+    {
+        $msk = $url_array[self::MASK_HUMAN] ?? $url_array[self::MASK_POD] ?? $url_array[self::MASK] ?? 0;
+        return (is_int($msk) or is_string($msk)) ? $msk : 0;
+    }
+
+    /**
+     * the code id of a view, by which each decision on a view is made, because the database id of a system view can
+     * differ between the pods; only for the comparison with a code id, so an unknown view is never reported
+     *
+     * @param mixed $msk the id or the code id of a view as in id_var
+     * @return string the code id of the view; an empty string for an id that is no system view or a list of views
+     */
+    static function view_code_id(mixed $msk): string
+    {
+        $result = '';
+        if (is_numeric($msk)) {
+            $result = self::view_code_ids()[(int)$msk] ?? '';
+        } elseif (is_string($msk)) {
+            $result = $msk;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $code_id the code id of a system view e.g. views::WORD_EDIT
+     * @return int the database id of the view on this pod, 0 if it is not known (yet)
+     */
+    static function view_id(string $code_id): int
+    {
+        return (int)array_search($code_id, self::view_code_ids(), true);
+    }
+
+    /**
+     * @param mixed $msk the id or the code id of a view as in id_var
+     * @return bool true if the views of this pod are not loaded, so that an id can be any view; false for an id without
+     *              a code id if they are loaded, because it is the view of a user
+     */
+    static function is_view_unknown(mixed $msk): bool
+    {
+        return (is_numeric($msk) and (int)$msk != 0 and self::view_code_ids() == []);
+    }
+
+    /**
+     * @return array the code id of each system view by its database id: from the frontend cache of the request or until
+     *               it is loaded (e.g. for the ip block) from the types that the backend has loaded, else empty
+     */
+    private static function view_code_ids(): array
+    {
+        global $ui_sys;
+        global $sys;
+        $result = $ui_sys?->typ_lst_cache?->view_code_ids() ?? [];
+        if ($result == []) {
+            $result = $sys?->typ_lst?->view_code_ids() ?? [];
         }
         return $result;
     }
@@ -1135,7 +1491,7 @@ class url_var
     /**
      * the object id of a url before url_mapper::url_to_standard has moved e.g. the user to edit to the id
      *
-     * @param array $url_array the url of a request e.g. [MASK => views::USER_ID, USER_TO_EDIT => 6]
+     * @param array $url_array the url of a request e.g. [MASK => views::USER, USER_TO_EDIT => 6]
      * @return int|string the id by the url var of the view (see id_var) or else by the id of an
      *                    old link e.g. 'm=99&id=6', 0 if the url names no object
      */
@@ -1143,6 +1499,33 @@ class url_var
     {
         $id_var = self::id_var($url_array[self::MASK] ?? 0);
         return $url_array[$id_var] ?? $url_array[self::ID] ?? 0;
+    }
+
+    /**
+     * @param array $url_array the url of a request e.g. [DISPLAY_LIST_CSV => TRUE]
+     * @return bool true if the value tables of the page should be downloaded as csv
+     */
+    static function is_csv_export(array $url_array): bool
+    {
+        return ($url_array[self::DISPLAY_LIST_CSV] ?? '') == self::TRUE;
+    }
+
+    /**
+     * @param array $url_array the url of a request e.g. [EXPORT_FILE => TRUE] of the export button
+     * @return bool true if the export of the selected phrases should be downloaded instead of showing the view
+     */
+    static function is_file_export(array $url_array): bool
+    {
+        return ($url_array[self::EXPORT_FILE] ?? '') == self::TRUE;
+    }
+
+    /**
+     * @param array $url_array the url of a request e.g. [DISPLAY_LIST_UNMATCHED => TRUE]
+     * @return bool true if a table with own columns should also show the values that fit none of them
+     */
+    static function show_unmatched(array $url_array): bool
+    {
+        return ($url_array[self::DISPLAY_LIST_UNMATCHED] ?? '') == self::TRUE;
     }
 
     /**
@@ -1162,10 +1545,10 @@ class url_var
     }
 
     /**
-     * a copy of the given url / post array with every secret value (the unhashed password) masked,
-     * so the array can be logged or shown without leaking the plain password (see http/view.php)
+     * a copy of the given url / post array with every secret value (e.g. the unhashed password) masked,
+     * so the array can be logged or shown without leaking a secret (see http/view.php)
      *
-     * @param array $url_array the raw url / post array possibly carrying a plain password
+     * @param array $url_array the raw url / post array possibly carrying a secret
      * @return array a copy with every SECRET_VARS value replaced by SECRET_MASK
      */
     static function without_secrets(array $url_array): array

@@ -27,17 +27,7 @@
       ]
     },
     {
-      "name": "solution",
-      "refs": [
-        {
-          "name": "Problem_solving",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q730920",
-          "type": "wikidata"
-        }
-      ]
+      "name": "solution"
     },
     {
       "name": "priority",
@@ -66,17 +56,7 @@
       ]
     },
     {
-      "name": "gain",
-      "refs": [
-        {
-          "name": "Utility",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q466707",
-          "type": "wikidata"
-        }
-      ]
+      "name": "gain"
     },
     {
       "name": "loss"
@@ -200,7 +180,7 @@
       "name": "DALY",
       "refs": [
         {
-          "name": "Disability-adjusted life year",
+          "name": "Disability-adjusted_life_year",
           "type": "wikipedia"
         },
         {
@@ -213,11 +193,11 @@
       "name": "human",
       "refs": [
         {
-          "name": "Homo",
+          "name": "Human",
           "type": "wikipedia"
         },
         {
-          "name": "Q15978631",
+          "name": "Q5",
           "type": "wikidata"
         }
       ]
@@ -226,17 +206,17 @@
       "name": "population",
       "refs": [
         {
-          "name": "Population",
+          "name": "Human_population",
           "type": "wikipedia"
         },
         {
-          "name": "Q2625603",
+          "name": "Q33829",
           "type": "wikidata"
         }
       ]
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "million"
@@ -269,6 +249,9 @@
     },
     {
       "name": "2024"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
@@ -340,7 +323,7 @@
       "to": "human",
       "refs": [
         {
-          "name": "World population",
+          "name": "World_population",
           "type": "wikipedia"
         },
         {
@@ -364,9 +347,16 @@
       "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\"."
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "is symbol for",
       "to": "happy time points"
+    },
+    {
+      "name": "percent HTP",
+      "from": "percent",
+      "verb": "of",
+      "to": "HTP",
+      "type": "percent"
     },
     {
       "from": "m",
@@ -410,6 +400,14 @@
       "to": "global problem"
     }
   ],
+  "sources": [
+    {
+      "name": "UN World Population Prospects 2024"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024"
+    }
+  ],
   "values": [
     {
       "words": [
@@ -418,7 +416,8 @@
         "population",
         "billion"
       ],
-      "number": "8.5"
+      "number": "8.5",
+      "source": "UN World Population Prospects 2024"
     },
     {
       "words": [
@@ -428,15 +427,16 @@
         "USD",
         "2024"
       ],
-      "number": "110047109"
+      "number": "110047109",
+      "source": "IMF World Economic Outlook 2024"
     },
     {
       "words": [
         "global warming",
         "potential",
         "loss",
-        "percent",
-        "htp"
+        "percent HTP",
+        "assumed"
       ],
       "number": "-0.37"
     },
@@ -446,7 +446,8 @@
         "potential",
         "loss",
         "percent",
-        "GDP"
+        "GDP",
+        "assumed"
       ],
       "number": "-0.32"
     }

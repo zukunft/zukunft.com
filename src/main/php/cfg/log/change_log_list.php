@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::MODEL_SYSTEM . 'list_db_read.php';
 //include_once paths::MODEL_COMPONENT . 'component.php';
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_creator.php';
@@ -54,6 +55,7 @@ include_once paths::DB . 'sql_type.php';
 //include_once paths::MODEL_REF . 'ref.php';
 //include_once paths::MODEL_REF . 'source.php';
 //include_once paths::MODEL_RESULT . 'result.php';
+//include_once paths::MODEL_SYSTEM . 'ip_range.php';
 //include_once paths::MODEL_USER . 'user.php';
 //include_once paths::MODEL_USER . 'user_db.php';
 //include_once paths::MODEL_USER . 'user_message.php';
@@ -67,6 +69,8 @@ include_once paths::DB . 'sql_type.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 include_once paths::MODEL_FORMULA . 'formula_link_list.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
+// language.php includes change.php, which this list includes, so the class is loaded before a list is read
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 // the value change classes of change_value::CHANGE_CLASSES, which load_by_user reads one by one
 include_once paths::MODEL_LOG . 'change_value.php';
 include_once paths::MODEL_LOG . 'change_values_prime.php';
@@ -93,6 +97,7 @@ include_once paths::MODEL_SANDBOX . 'sandbox_related.php';
 include_once paths::MODEL_USER . 'user_list.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -105,6 +110,7 @@ use Zukunft\ZukunftCom\main\php\cfg\system\list_db_read;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
@@ -116,6 +122,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_related;
@@ -124,6 +131,7 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_list;
@@ -142,6 +150,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -156,6 +165,20 @@ class change_log_list extends list_db_read
     // TODO Prio 2 add table view
     // TODO Prio 2 add table view unit test
     // TODO Prio 2 add table view db read test
+
+    // the change log class of a value or result change by the size of its group (see change_class)
+    const array VALUE_CHANGE_CLASSES = [
+        sql_type::PRIME->value => change_values_prime::class,
+        sql_type::NORM->value => change_values_norm::class,
+        sql_type::BIG->value => change_values_big::class,
+    ];
+
+    // the change log class of a group change by the size of the group (see change_class)
+    const array GROUP_CHANGE_CLASSES = [
+        sql_type::PRIME->value => change::class,
+        sql_type::NORM->value => changes_norm::class,
+        sql_type::BIG->value => changes_big::class,
+    ];
 
 
     /*
@@ -528,25 +551,26 @@ class change_log_list extends list_db_read
     }
 
     /**
-     * load the latest changes of one object
+     * load the latest changes of one object in the language of the request,
+     * because a translation is no change of the object (see sandbox::save_translations)
      * @param sandbox|sandbox_multi $sbx e.g. the word with id set or the value with the group id set
      * @param user $usr who has requested to see the changed
-     * @param user_message $msg to collect any problem while loading the changes
+     * @param user_message $msg with the language of the request and to collect any problem while loading the changes
      * @return bool true if at least one change found
      */
     function load_obj_last(sandbox|sandbox_multi $sbx, user $usr, user_message $msg): bool
     {
         global $db_con;
         $sc = $db_con->sql_creator();
-        $qp = $this->load_sql_obj_last($sc, $sbx::class, $sbx->id(), $usr);
+        $qp = $this->load_sql_obj_last($sc, $sbx::class, $sbx->id(), $usr, $msg->lan_id);
         return $this->load($qp, $usr, $msg);
     }
 
     /**
-     * load the latest changes of one object
+     * load the latest changes of one field of one object in the language of the request
      * @param sandbox $sbx e.g. the word with id set
      * @param user $usr who has requested to see the changed
-     * @param user_message $msg to collect any problem while loading the changes
+     * @param user_message $msg with the language of the request and to collect any problem while loading the changes
      * @param string $fld the field name to filter the changes for
      * @return bool true if at least one change found
      */
@@ -554,7 +578,7 @@ class change_log_list extends list_db_read
     {
         global $db_con;
         $sc = $db_con->sql_creator();
-        $qp = $this->load_sql_obj_fld($sc, $sbx::class, $fld, $sbx->id(), $usr);
+        $qp = $this->load_sql_obj_fld($sc, $sbx::class, $fld, $sbx->id(), $usr, $msg->lan_id);
         return $this->load($qp, $usr, $msg);
     }
 
@@ -567,6 +591,8 @@ class change_log_list extends list_db_read
      * @param user $usr the user who views the changes
      * @param string|null $field_name the field that has been change e.g. 'view_id'
      *                                if not set, all changes are returned
+     * @param int|null $lan_id the language of the changes to show e.g. the language of the request
+     *                         or null for the changes of every language e.g. for the cleanup of a test row
      * @return bool true if at least one change found
      */
     function load_by_obj_fld(
@@ -574,7 +600,8 @@ class change_log_list extends list_db_read
         user_message $msg,
         int|string   $id,
         user         $usr,
-        string|null  $field_name = ''
+        string|null  $field_name = '',
+        ?int         $lan_id = null
     ): bool
     {
         global $db_con;
@@ -583,7 +610,8 @@ class change_log_list extends list_db_read
             $class,
             $field_name,
             $id,
-            $usr);
+            $usr,
+            $lan_id);
         return $this->load($qp, $usr, $msg);
     }
 
@@ -762,6 +790,8 @@ class change_log_list extends list_db_read
     function load_sql_by_user(sql_creator $sc, user $usr): sql_par
     {
         $qp = $this->load_sql($sc, 'user_last', self::class);
+        // with the language, because the undo of a translation must change the text of the same language
+        $sc->set_fields(array_merge(change::FLD_NAMES, [language::FLD_ID]));
 
         $sc->add_where(user_db::FLD_ID, $usr->id);
         // TODO Prio 2 replace 'l2' with a var or const (like load_sql_by_obj_fld)
@@ -915,6 +945,13 @@ class change_log_list extends list_db_read
             } else {
                 $result = 'usr';
             }
+        } elseif ($class == ip_range::class) {
+            // e.g. the changes of an imported test ip range that the test cleanup removes (import_write_tests)
+            if ($field_name != '') {
+                $result = $field_name . '_of_ipr';
+            } else {
+                $result = 'ipr';
+            }
         } elseif (is_subclass_of($class, type_object::class)) {
             // a type row e.g. a sys log function logs to the changes table like the named objects
             // (used by the test cleanup to remove the change log of a type test row); type changes
@@ -941,6 +978,7 @@ class change_log_list extends list_db_read
      * @param string $field_name the field that has been change e.g. 'view'
      * @param string|int $id the database id of the user sandbox object that has been changed
      * @param user $usr
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
      * @return sql_par
      */
     function load_sql_obj_fld(
@@ -948,7 +986,8 @@ class change_log_list extends list_db_read
         string      $class,
         string      $field_name,
         string|int  $id,
-        user        $usr): sql_par
+        user        $usr,
+        ?int        $lan_id = null): sql_par
     {
         global $sys;
 
@@ -961,40 +1000,20 @@ class change_log_list extends list_db_read
         } else {
             $table_field_id = $table_id;
         }
-        $log_named = new change($usr);
+        $log_class = $this->change_class($class, $id, $field_name);
+        $log_named = new $log_class($usr);
         $query_ext = $this->table_field_to_query_name($class, $field_name);
         if ($field_name == '' and $usr_table_id > 0) {
             // an own prepared query name, because the table filter parameter is a list here
             // and a shared name with different parameter types is rejected by the database
             $query_ext .= sql::NAME_SEP . 'with_usr';
         }
-        if ($class == value::class) {
-            $grp_id = new group_id();
-            $typ = $grp_id->table_type($id);
-            if ($typ == sql_type::PRIME) {
-                $log_named = new change_values_prime($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::PRIME->value;
-            } elseif ($typ == sql_type::BIG) {
-                $log_named = new change_values_big($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::BIG->value;
-            } else {
-                $log_named = new change_values_norm($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::NORM->value;
-            }
-        } elseif ($class == group::class) {
-            $grp_id = new group_id();
-            $typ = $grp_id->table_type($id);
-            if ($typ == sql_type::PRIME) {
-                $log_named = new change($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::PRIME->value;
-            } elseif ($typ == sql_type::BIG) {
-                $log_named = new changes_big($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::BIG->value;
-            } else {
-                $log_named = new changes_norm($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::NORM->value;
-            }
+        // a result change is logged like a value change (see load_sql_obj_last)
+        $by_group_id = ($class == value::class or $class == result::class);
+        if ($by_group_id or $class == group::class) {
+            $query_ext .= sql::NAME_SEP . $this->group_size($id);
         }
+        $query_ext .= $this->language_ext($log_class, $lan_id);
         $qp = $log_named->load_sql($sc, $query_ext);
         if ($field_name != '') {
             $sc->add_where(change::FLD_FIELD_ID, $table_field_id);
@@ -1006,11 +1025,13 @@ class change_log_list extends list_db_read
                 $sc->add_where(change_field::FLD_TABLE, $table_field_id, null, 'l2');
             }
         }
-        if ($class == value::class) {
+        // only the value change tables have a group id, not the tables of the linked names (see change_class)
+        if ($log_named instanceof change_value) {
             $sc->add_where(group_fields::FLD_ID, $id);
         } else {
             $sc->add_where(change_log::FLD_ROW_ID, $id);
         }
+        $this->add_where_language($sc, $log_class, $lan_id);
         $sc->set_page($this->limit, $this->offset());
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -1024,52 +1045,32 @@ class change_log_list extends list_db_read
      * @param string $class the class name of the user sandbox object to select the table e.g. 'word'
      * @param string|int $id the database id of the user sandbox object that has been changed
      * @param user $usr the user who has requested the change
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
      * @return sql_par the sql statement to get the latest changed
      */
     function load_sql_obj_last(
         sql_creator $sc,
         string      $class,
         string|int  $id,
-        user        $usr): sql_par
+        user        $usr,
+        ?int        $lan_id = null): sql_par
     {
         // prepare sql to get the view changes of a user sandbox object e.g. word
-        $log_named = new change($usr);
+        $log_class = $this->change_class($class, $id);
+        $log_named = new $log_class($usr);
         $query_ext = $this->table_field_to_query_name($class, '');
         // a result change is written to the same change tables as a value change and with the
         // group id instead of the row id (see sandbox_multi::log_prime), so both are read the same
         $by_group_id = ($class == value::class or $class == result::class);
-        if ($by_group_id) {
-            $grp_id = new group_id();
-            $typ = $grp_id->table_type($id);
-            if ($typ == sql_type::PRIME) {
-                $log_named = new change_values_prime($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::PRIME->value;
-            } elseif ($typ == sql_type::BIG) {
-                $log_named = new change_values_big($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::BIG->value;
-            } else {
-                $log_named = new change_values_norm($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::NORM->value;
-            }
-        } elseif ($class == group::class) {
-            $grp_id = new group_id();
-            $typ = $grp_id->table_type($id);
-            if ($typ == sql_type::PRIME) {
-                $log_named = new change($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::PRIME->value;
-            } elseif ($typ == sql_type::BIG) {
-                $log_named = new changes_big($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::BIG->value;
-            } else {
-                $log_named = new changes_norm($usr);
-                $query_ext .= sql::NAME_SEP . sql_type::NORM->value;
-            }
+        if ($by_group_id or $class == group::class) {
+            $query_ext .= sql::NAME_SEP . $this->group_size($id);
         }
         // add 'last' to the query name because this query selects by the row id only (3 parameters),
         // whereas load_sql_obj_fld without a field name shares the base name but filters additionally
         // by the change table (4 parameters); a shared prepared name with different parameters makes
         // the database reject the second bind
         $query_ext .= sql::NAME_SEP . 'last';
+        $query_ext .= $this->language_ext($log_class, $lan_id);
         $qp = $log_named->load_sql($sc, $query_ext);
         if ($by_group_id) {
             $sc->add_where(group_fields::FLD_ID, $id);
@@ -1086,10 +1087,99 @@ class change_log_list extends list_db_read
             $sc->add_where(change_field::FLD_TABLE, $tbl_ids, sql_par_type::INT_LIST, 'l2');
             $sc->add_where(change_log::FLD_ROW_ID, $id);
         }
+        $this->add_where_language($sc, $log_class, $lan_id);
         $sc->set_page($this->limit, $this->offset());
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
         return $qp;
+    }
+
+    /**
+     * @param string $log_class the change log class of the object e.g. change::class
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
+     * @return bool true if only the changes of one language are read, which is possible only for the changes table,
+     *              because the value, group, big and norm change tables have no language
+     */
+    private function is_language_filtered(string $log_class, ?int $lan_id): bool
+    {
+        return $lan_id !== null and $log_class == change::class;
+    }
+
+    /**
+     * @param string $log_class the change log class of the object e.g. change::class
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
+     * @return string the extension of the statement name, because the language is one more parameter
+     */
+    private function language_ext(string $log_class, ?int $lan_id): string
+    {
+        $ext = '';
+        if ($this->is_language_filtered($log_class, $lan_id)) {
+            $ext = sql::NAME_SEP . sql_creator::LAN;
+        }
+        return $ext;
+    }
+
+    /**
+     * read only the changes of one language, because a translation is no change of the object:
+     * a change in the default language is logged without language (see sql_creator::log_language),
+     * so the language is compared null-safe and one statement serves every language
+     *
+     * @param sql_creator $sc the sql creator of the statement with the other where conditions set
+     * @param string $log_class the change log class of the object e.g. change::class
+     * @param int|null $lan_id the language of the changes or null for the changes of every language
+     */
+    private function add_where_language(sql_creator $sc, string $log_class, ?int $lan_id): void
+    {
+        if ($this->is_language_filtered($log_class, $lan_id)) {
+            $log_lan_id = $lan_id;
+            if ($lan_id == languages::DEFAULT_ID) {
+                $log_lan_id = null;
+            }
+            $sc->add_where(language::FLD_ID, $log_lan_id, sql_par_type::INT_NULL_SAFE);
+        }
+    }
+
+    /**
+     * the change log class whose table holds the changes of an object: a value and a result log to
+     * the value change table of their group size, a group to the change table of its size and every
+     * other object to the changes table; the list loads every entry as a change (see load), so a
+     * cleanup that removes the loaded entries by their ids takes the table from here and never from
+     * the class of a loaded entry, which would delete the entries of other objects with the same ids
+     *
+     * @param string $class the class of the changed object e.g. value::class
+     * @param int|string $id the database id or, for a value, a result or a group, the group id
+     * @param string $field_name the changed field, because a linked name e.g. of the owner of a value
+     *                           is logged like a group (see def::NAMED_ID_FIELDS), or empty for the other fields
+     * @return string the change log class e.g. change_values_prime::class
+     */
+    function change_class(string $class, int|string $id, string $field_name = ''): string
+    {
+        $result = change::class;
+        $is_val = ($class == value::class or $class == result::class);
+        $is_named = in_array($field_name, def::NAMED_ID_FIELDS);
+        if ($is_val and !$is_named) {
+            $result = self::VALUE_CHANGE_CLASSES[$this->group_size($id)];
+        } elseif ($is_val or $class == group::class) {
+            $result = self::GROUP_CHANGE_CLASSES[$this->group_size($id)];
+        }
+        return $result;
+    }
+
+    /**
+     * @param int|string $id the group id of a value, a result or a group
+     * @return string the size of the change table of the group e.g. 'prime', also a part of the query name
+     */
+    private function group_size(int|string $id): string
+    {
+        $typ = new group_id()->table_type($id);
+        if ($typ == sql_type::PRIME) {
+            $result = sql_type::PRIME->value;
+        } elseif ($typ == sql_type::BIG) {
+            $result = sql_type::BIG->value;
+        } else {
+            $result = sql_type::NORM->value;
+        }
+        return $result;
     }
 
     /**
@@ -1133,12 +1223,15 @@ class change_log_list extends list_db_read
             if ($db_rows != null) {
                 foreach ($db_rows as $db_row) {
                     $chg = new change($usr);
-                    $chg->row_mapper($db_row, $msg, '', $usr);
-                    // allow duplicates, because the change id is unique per change table only:
-                    // a list that merges the changes of the named objects with the changes of
-                    // the value tables (see load_by_user) always has repeated ids
-                    $this->add_obj($chg, true);
-                    $result = true;
+                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                    if ($chg->row_mapper($db_row, $row_msg, '', $usr)) {
+                        // allow duplicates, because the change id is unique per change table only:
+                        // a list that merges the changes of the named objects with the changes of
+                        // the value tables (see load_by_user) always has repeated ids
+                        $this->add_obj($chg, true);
+                        $result = true;
+                    }
+                    $msg->merge($row_msg);
                 }
             }
         }

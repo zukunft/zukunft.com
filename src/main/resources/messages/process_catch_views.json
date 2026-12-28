@@ -28,212 +28,1148 @@
       "name": "title process catch start",
       "description": "the translated title of the start page of a process catch with the name of the question phrase",
       "type": "system_title_for_phrase",
-      "ui_msg_code_id": "process_catch_title_start"
+      "ui_msg_code_id": "process_catch_title_start",
+      "translations": {
+        "de": {
+          "name": "Titel Startseite geführte Erfassung",
+          "description": "der übersetzte Titel der Startseite einer geführten Erfassung mit dem Namen der Fragephrase"
+        },
+        "it": {
+          "name": "titolo pagina iniziale acquisizione guidata",
+          "description": "il titolo tradotto della pagina iniziale di un'acquisizione guidata con il nome della frase domanda"
+        },
+        "fr": {
+          "name": "titre page de démarrage saisie guidée",
+          "description": "le titre traduit de la page de démarrage d'une saisie guidée avec le nom de la phrase de question"
+        },
+        "es": {
+          "name": "título página de inicio captura guiada",
+          "description": "el título traducido de la página de inicio de una captura guiada con el nombre de la frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入开始页标题",
+          "description": "引导式录入开始页的翻译标题，含问题短语的名称"
+        },
+        "ar": {
+          "name": "عنوان صفحة بداية الإدخال الموجَّه",
+          "description": "العنوان المترجم لصفحة بداية الإدخال الموجَّه مع اسم عبارة السؤال"
+        }
+      }
     },
     {
       "name": "text explain process catch start",
       "description": "the translated text that explains the start page of a process catch",
       "type": "system_text_explain",
-      "ui_msg_code_id": "process_catch_explain_start"
+      "ui_msg_code_id": "process_catch_explain_start",
+      "translations": {
+        "de": {
+          "name": "Erklärungstext Startseite geführte Erfassung",
+          "description": "der übersetzte Text, der die Startseite einer geführten Erfassung erklärt"
+        },
+        "it": {
+          "name": "testo esplicativo pagina iniziale acquisizione guidata",
+          "description": "il testo tradotto che spiega la pagina iniziale di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "texte explicatif page de démarrage saisie guidée",
+          "description": "le texte traduit qui explique la page de démarrage d'une saisie guidée"
+        },
+        "es": {
+          "name": "texto explicativo página de inicio captura guiada",
+          "description": "el texto traducido que explica la página de inicio de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入开始页说明文本",
+          "description": "解释引导式录入开始页的翻译文本"
+        },
+        "ar": {
+          "name": "نص شرح صفحة بداية الإدخال الموجَّه",
+          "description": "النص المترجم الذي يشرح صفحة بداية الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch initial input fields",
       "description": "the one easy to answer question of the start page, defined by the field triples of the question phrase",
-      "type": "process_catch_fields"
+      "type": "process_catch_fields",
+      "translations": {
+        "de": {
+          "name": "Anfangseingabefelder geführte Erfassung",
+          "description": "die eine einfach zu beantwortende Frage der Startseite, definiert durch die Feldtripel der Fragephrase"
+        },
+        "it": {
+          "name": "campi di immissione iniziali acquisizione guidata",
+          "description": "l'unica domanda a cui è facile rispondere della pagina iniziale, definita dalle triple dei campi della frase domanda"
+        },
+        "fr": {
+          "name": "champs initiaux saisie guidée",
+          "description": "la question unique à laquelle il est facile de répondre de la page de démarrage, définie par les triplets de champ de la phrase de question"
+        },
+        "es": {
+          "name": "campos de entrada iniciales captura guiada",
+          "description": "la única pregunta fácil de responder de la página de inicio, definida por los triples de campo de la frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入初始输入字段",
+          "description": "开始页上那个容易回答的问题，由问题短语的字段三元组定义"
+        },
+        "ar": {
+          "name": "الحقول الأولية للإدخال الموجَّه",
+          "description": "السؤال الواحد السهل الإجابة في صفحة البداية، المعرَّف بثلاثيات الحقول الخاصة بعبارة السؤال"
+        }
+      }
     },
     {
       "name": "button next process catch start",
       "description": "opens the main page of the process catch for the same question phrase",
-      "type": "process_catch_button_next"
+      "type": "process_catch_button_next",
+      "translations": {
+        "de": {
+          "name": "Weiter-Schaltfläche Startseite geführte Erfassung",
+          "description": "öffnet die Hauptseite der geführten Erfassung für dieselbe Fragephrase"
+        },
+        "it": {
+          "name": "pulsante avanti pagina iniziale acquisizione guidata",
+          "description": "apre la pagina principale dell'acquisizione guidata per la stessa frase domanda"
+        },
+        "fr": {
+          "name": "bouton suivant page de démarrage saisie guidée",
+          "description": "ouvre la page principale de la saisie guidée pour la même phrase de question"
+        },
+        "es": {
+          "name": "botón siguiente página de inicio captura guiada",
+          "description": "abre la página principal de la captura guiada para la misma frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入开始页下一步按钮",
+          "description": "为同一问题短语打开引导式录入的主页面"
+        },
+        "ar": {
+          "name": "زر التالي لصفحة بداية الإدخال الموجَّه",
+          "description": "يفتح الصفحة الرئيسية للإدخال الموجَّه لعبارة السؤال نفسها"
+        }
+      }
     },
     {
       "name": "title process catch main",
       "description": "the translated title of the main page of a process catch with the name of the question phrase",
       "type": "system_title_for_phrase",
-      "ui_msg_code_id": "process_catch_title_main"
+      "ui_msg_code_id": "process_catch_title_main",
+      "translations": {
+        "de": {
+          "name": "Titel Hauptseite geführte Erfassung",
+          "description": "der übersetzte Titel der Hauptseite einer geführten Erfassung mit dem Namen der Fragephrase"
+        },
+        "it": {
+          "name": "titolo pagina principale acquisizione guidata",
+          "description": "il titolo tradotto della pagina principale di un'acquisizione guidata con il nome della frase domanda"
+        },
+        "fr": {
+          "name": "titre page principale saisie guidée",
+          "description": "le titre traduit de la page principale d'une saisie guidée avec le nom de la phrase de question"
+        },
+        "es": {
+          "name": "título página principal captura guiada",
+          "description": "el título traducido de la página principal de una captura guiada con el nombre de la frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入主页面标题",
+          "description": "引导式录入主页面的翻译标题，含问题短语的名称"
+        },
+        "ar": {
+          "name": "عنوان الصفحة الرئيسية للإدخال الموجَّه",
+          "description": "العنوان المترجم للصفحة الرئيسية للإدخال الموجَّه مع اسم عبارة السؤال"
+        }
+      }
     },
     {
       "name": "text explain process catch main",
       "description": "the translated text that explains the main page of a process catch",
       "type": "system_text_explain",
-      "ui_msg_code_id": "process_catch_explain_main"
+      "ui_msg_code_id": "process_catch_explain_main",
+      "translations": {
+        "de": {
+          "name": "Erklärungstext Hauptseite geführte Erfassung",
+          "description": "der übersetzte Text, der die Hauptseite einer geführten Erfassung erklärt"
+        },
+        "it": {
+          "name": "testo esplicativo pagina principale acquisizione guidata",
+          "description": "il testo tradotto che spiega la pagina principale di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "texte explicatif page principale saisie guidée",
+          "description": "le texte traduit qui explique la page principale d'une saisie guidée"
+        },
+        "es": {
+          "name": "texto explicativo página principal captura guiada",
+          "description": "el texto traducido que explica la página principal de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入主页面说明文本",
+          "description": "解释引导式录入主页面的翻译文本"
+        },
+        "ar": {
+          "name": "نص شرح الصفحة الرئيسية للإدخال الموجَّه",
+          "description": "النص المترجم الذي يشرح الصفحة الرئيسية للإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch main input fields",
       "description": "the about three input fields that are most relevant for the result, defined by the field triples of the question phrase",
-      "type": "process_catch_fields"
+      "type": "process_catch_fields",
+      "translations": {
+        "de": {
+          "name": "Haupteingabefelder geführte Erfassung",
+          "description": "die etwa drei Eingabefelder, die für das Ergebnis am wichtigsten sind, definiert durch die Feldtripel der Fragephrase"
+        },
+        "it": {
+          "name": "campi di immissione principali acquisizione guidata",
+          "description": "i circa tre campi di immissione più rilevanti per il risultato, definiti dalle triple dei campi della frase domanda"
+        },
+        "fr": {
+          "name": "champs principaux saisie guidée",
+          "description": "les trois champs de saisie environ qui sont les plus pertinents pour le résultat, définis par les triplets de champ de la phrase de question"
+        },
+        "es": {
+          "name": "campos de entrada principales captura guiada",
+          "description": "los aproximadamente tres campos de entrada más relevantes para el resultado, definidos por los triples de campo de la frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入主要输入字段",
+          "description": "与结果最相关的约三个输入字段，由问题短语的字段三元组定义"
+        },
+        "ar": {
+          "name": "الحقول الرئيسية للإدخال الموجَّه",
+          "description": "حقول الإدخال الثلاثة تقريبًا الأكثر أهمية للنتيجة، المعرَّفة بثلاثيات الحقول الخاصة بعبارة السؤال"
+        }
+      }
     },
     {
       "name": "button next process catch main",
       "description": "opens the detail page of the process catch for the same question phrase",
-      "type": "process_catch_button_next"
+      "type": "process_catch_button_next",
+      "translations": {
+        "de": {
+          "name": "Weiter-Schaltfläche Hauptseite geführte Erfassung",
+          "description": "öffnet die Detailseite der geführten Erfassung für dieselbe Fragephrase"
+        },
+        "it": {
+          "name": "pulsante avanti pagina principale acquisizione guidata",
+          "description": "apre la pagina di dettaglio dell'acquisizione guidata per la stessa frase domanda"
+        },
+        "fr": {
+          "name": "bouton suivant page principale saisie guidée",
+          "description": "ouvre la page de détail de la saisie guidée pour la même phrase de question"
+        },
+        "es": {
+          "name": "botón siguiente página principal captura guiada",
+          "description": "abre la página de detalle de la captura guiada para la misma frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入主页面下一步按钮",
+          "description": "为同一问题短语打开引导式录入的详情页"
+        },
+        "ar": {
+          "name": "زر التالي للصفحة الرئيسية للإدخال الموجَّه",
+          "description": "يفتح صفحة تفاصيل الإدخال الموجَّه لعبارة السؤال نفسها"
+        }
+      }
     },
     {
       "name": "title process catch detail",
       "description": "the translated title of the detail page of a process catch with the name of the question phrase",
       "type": "system_title_for_phrase",
-      "ui_msg_code_id": "process_catch_title_detail"
+      "ui_msg_code_id": "process_catch_title_detail",
+      "translations": {
+        "de": {
+          "name": "Titel Detailseite geführte Erfassung",
+          "description": "der übersetzte Titel der Detailseite einer geführten Erfassung mit dem Namen der Fragephrase"
+        },
+        "it": {
+          "name": "titolo pagina di dettaglio acquisizione guidata",
+          "description": "il titolo tradotto della pagina di dettaglio di un'acquisizione guidata con il nome della frase domanda"
+        },
+        "fr": {
+          "name": "titre page de détail saisie guidée",
+          "description": "le titre traduit de la page de détail d'une saisie guidée avec le nom de la phrase de question"
+        },
+        "es": {
+          "name": "título página de detalle captura guiada",
+          "description": "el título traducido de la página de detalle de una captura guiada con el nombre de la frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入详情页标题",
+          "description": "引导式录入详情页的翻译标题，含问题短语的名称"
+        },
+        "ar": {
+          "name": "عنوان صفحة تفاصيل الإدخال الموجَّه",
+          "description": "العنوان المترجم لصفحة تفاصيل الإدخال الموجَّه مع اسم عبارة السؤال"
+        }
+      }
     },
     {
       "name": "text explain process catch detail",
       "description": "the translated text that explains the detail page of a process catch",
       "type": "system_text_explain",
-      "ui_msg_code_id": "process_catch_explain_detail"
+      "ui_msg_code_id": "process_catch_explain_detail",
+      "translations": {
+        "de": {
+          "name": "Erklärungstext Detailseite geführte Erfassung",
+          "description": "der übersetzte Text, der die Detailseite einer geführten Erfassung erklärt"
+        },
+        "it": {
+          "name": "testo esplicativo pagina di dettaglio acquisizione guidata",
+          "description": "il testo tradotto che spiega la pagina di dettaglio di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "texte explicatif page de détail saisie guidée",
+          "description": "le texte traduit qui explique la page de détail d'une saisie guidée"
+        },
+        "es": {
+          "name": "texto explicativo página de detalle captura guiada",
+          "description": "el texto traducido que explica la página de detalle de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入详情页说明文本",
+          "description": "解释引导式录入详情页的翻译文本"
+        },
+        "ar": {
+          "name": "نص شرح صفحة تفاصيل الإدخال الموجَّه",
+          "description": "النص المترجم الذي يشرح صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch detail tab one",
       "description": "tab 1 of the detail page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_detail_tab_one"
+      "code_id": "process_catch_detail_tab_one",
+      "translations": {
+        "de": {
+          "name": "Register 1 Detailseite geführte Erfassung",
+          "description": "Register 1 der Detailseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 1 pagina di dettaglio acquisizione guidata",
+          "description": "scheda 1 della pagina di dettaglio di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 1 page de détail saisie guidée",
+          "description": "onglet 1 de la page de détail d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 1 página de detalle captura guiada",
+          "description": "pestaña 1 de la página de detalle de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 1",
+          "description": "引导式录入详情页的选项卡 1"
+        },
+        "ar": {
+          "name": "علامة التبويب 1 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "علامة التبويب 1 في صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch detail tab two",
       "description": "tab 2 of the detail page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_detail_tab_two"
+      "code_id": "process_catch_detail_tab_two",
+      "translations": {
+        "de": {
+          "name": "Register 2 Detailseite geführte Erfassung",
+          "description": "Register 2 der Detailseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 2 pagina di dettaglio acquisizione guidata",
+          "description": "scheda 2 della pagina di dettaglio di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 2 page de détail saisie guidée",
+          "description": "onglet 2 de la page de détail d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 2 página de detalle captura guiada",
+          "description": "pestaña 2 de la página de detalle de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 2",
+          "description": "引导式录入详情页的选项卡 2"
+        },
+        "ar": {
+          "name": "علامة التبويب 2 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "علامة التبويب 2 في صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch detail tab three",
       "description": "tab 3 of the detail page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_detail_tab_three"
+      "code_id": "process_catch_detail_tab_three",
+      "translations": {
+        "de": {
+          "name": "Register 3 Detailseite geführte Erfassung",
+          "description": "Register 3 der Detailseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 3 pagina di dettaglio acquisizione guidata",
+          "description": "scheda 3 della pagina di dettaglio di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 3 page de détail saisie guidée",
+          "description": "onglet 3 de la page de détail d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 3 página de detalle captura guiada",
+          "description": "pestaña 3 de la página de detalle de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 3",
+          "description": "引导式录入详情页的选项卡 3"
+        },
+        "ar": {
+          "name": "علامة التبويب 3 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "علامة التبويب 3 في صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch detail tab four",
       "description": "tab 4 of the detail page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_detail_tab_four"
+      "code_id": "process_catch_detail_tab_four",
+      "translations": {
+        "de": {
+          "name": "Register 4 Detailseite geführte Erfassung",
+          "description": "Register 4 der Detailseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 4 pagina di dettaglio acquisizione guidata",
+          "description": "scheda 4 della pagina di dettaglio di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 4 page de détail saisie guidée",
+          "description": "onglet 4 de la page de détail d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 4 página de detalle captura guiada",
+          "description": "pestaña 4 de la página de detalle de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 4",
+          "description": "引导式录入详情页的选项卡 4"
+        },
+        "ar": {
+          "name": "علامة التبويب 4 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "علامة التبويب 4 في صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch detail tab five",
       "description": "tab 5 of the detail page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_detail_tab_five"
+      "code_id": "process_catch_detail_tab_five",
+      "translations": {
+        "de": {
+          "name": "Register 5 Detailseite geführte Erfassung",
+          "description": "Register 5 der Detailseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 5 pagina di dettaglio acquisizione guidata",
+          "description": "scheda 5 della pagina di dettaglio di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 5 page de détail saisie guidée",
+          "description": "onglet 5 de la page de détail d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 5 página de detalle captura guiada",
+          "description": "pestaña 5 de la página de detalle de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 5",
+          "description": "引导式录入详情页的选项卡 5"
+        },
+        "ar": {
+          "name": "علامة التبويب 5 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "علامة التبويب 5 في صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch detail tab one fields",
       "description": "the input fields of tab 1 of the detail page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_detail_tab_one_fields"
+      "code_id": "process_catch_detail_tab_one_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 1 Detailseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 1 der Detailseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 1 pagina di dettaglio acquisizione guidata",
+          "description": "i campi di immissione della scheda 1 della pagina di dettaglio di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 1 page de détail saisie guidée",
+          "description": "les champs de saisie de l'onglet 1 de la page de détail d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 1 página de detalle captura guiada",
+          "description": "los campos de entrada de la pestaña 1 de la página de detalle de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 1 字段",
+          "description": "引导式录入详情页选项卡 1 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 1 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 1 من صفحة تفاصيل الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch detail tab two fields",
       "description": "the input fields of tab 2 of the detail page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_detail_tab_two_fields"
+      "code_id": "process_catch_detail_tab_two_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 2 Detailseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 2 der Detailseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 2 pagina di dettaglio acquisizione guidata",
+          "description": "i campi di immissione della scheda 2 della pagina di dettaglio di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 2 page de détail saisie guidée",
+          "description": "les champs de saisie de l'onglet 2 de la page de détail d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 2 página de detalle captura guiada",
+          "description": "los campos de entrada de la pestaña 2 de la página de detalle de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 2 字段",
+          "description": "引导式录入详情页选项卡 2 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 2 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 2 من صفحة تفاصيل الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch detail tab three fields",
       "description": "the input fields of tab 3 of the detail page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_detail_tab_three_fields"
+      "code_id": "process_catch_detail_tab_three_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 3 Detailseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 3 der Detailseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 3 pagina di dettaglio acquisizione guidata",
+          "description": "i campi di immissione della scheda 3 della pagina di dettaglio di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 3 page de détail saisie guidée",
+          "description": "les champs de saisie de l'onglet 3 de la page de détail d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 3 página de detalle captura guiada",
+          "description": "los campos de entrada de la pestaña 3 de la página de detalle de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 3 字段",
+          "description": "引导式录入详情页选项卡 3 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 3 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 3 من صفحة تفاصيل الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch detail tab four fields",
       "description": "the input fields of tab 4 of the detail page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_detail_tab_four_fields"
+      "code_id": "process_catch_detail_tab_four_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 4 Detailseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 4 der Detailseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 4 pagina di dettaglio acquisizione guidata",
+          "description": "i campi di immissione della scheda 4 della pagina di dettaglio di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 4 page de détail saisie guidée",
+          "description": "les champs de saisie de l'onglet 4 de la page de détail d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 4 página de detalle captura guiada",
+          "description": "los campos de entrada de la pestaña 4 de la página de detalle de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 4 字段",
+          "description": "引导式录入详情页选项卡 4 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 4 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 4 من صفحة تفاصيل الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch detail tab five fields",
       "description": "the input fields of tab 5 of the detail page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_detail_tab_five_fields"
+      "code_id": "process_catch_detail_tab_five_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 5 Detailseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 5 der Detailseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 5 pagina di dettaglio acquisizione guidata",
+          "description": "i campi di immissione della scheda 5 della pagina di dettaglio di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 5 page de détail saisie guidée",
+          "description": "les champs de saisie de l'onglet 5 de la page de détail d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 5 página de detalle captura guiada",
+          "description": "los campos de entrada de la pestaña 5 de la página de detalle de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入详情页选项卡 5 字段",
+          "description": "引导式录入详情页选项卡 5 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 5 لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 5 من صفحة تفاصيل الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "button next process catch detail",
       "description": "opens the result page of the process catch for the same question phrase",
-      "type": "process_catch_button_next"
+      "type": "process_catch_button_next",
+      "translations": {
+        "de": {
+          "name": "Weiter-Schaltfläche Detailseite geführte Erfassung",
+          "description": "öffnet die Ergebnisseite der geführten Erfassung für dieselbe Fragephrase"
+        },
+        "it": {
+          "name": "pulsante avanti pagina di dettaglio acquisizione guidata",
+          "description": "apre la pagina dei risultati dell'acquisizione guidata per la stessa frase domanda"
+        },
+        "fr": {
+          "name": "bouton suivant page de détail saisie guidée",
+          "description": "ouvre la page de résultat de la saisie guidée pour la même phrase de question"
+        },
+        "es": {
+          "name": "botón siguiente página de detalle captura guiada",
+          "description": "abre la página de resultados de la captura guiada para la misma frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入详情页下一步按钮",
+          "description": "为同一问题短语打开引导式录入的结果页"
+        },
+        "ar": {
+          "name": "زر التالي لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "يفتح صفحة نتيجة الإدخال الموجَّه لعبارة السؤال نفسها"
+        }
+      }
     },
     {
       "name": "title process catch result",
       "description": "the translated title of the result page of a process catch with the name of the question phrase",
       "type": "system_title_for_phrase",
-      "ui_msg_code_id": "process_catch_title_result"
+      "ui_msg_code_id": "process_catch_title_result",
+      "translations": {
+        "de": {
+          "name": "Titel Ergebnisseite geführte Erfassung",
+          "description": "der übersetzte Titel der Ergebnisseite einer geführten Erfassung mit dem Namen der Fragephrase"
+        },
+        "it": {
+          "name": "titolo pagina dei risultati acquisizione guidata",
+          "description": "il titolo tradotto della pagina dei risultati di un'acquisizione guidata con il nome della frase domanda"
+        },
+        "fr": {
+          "name": "titre page de résultat saisie guidée",
+          "description": "le titre traduit de la page de résultat d'une saisie guidée avec le nom de la phrase de question"
+        },
+        "es": {
+          "name": "título página de resultados captura guiada",
+          "description": "el título traducido de la página de resultados de una captura guiada con el nombre de la frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入结果页标题",
+          "description": "引导式录入结果页的翻译标题，含问题短语的名称"
+        },
+        "ar": {
+          "name": "عنوان صفحة نتيجة الإدخال الموجَّه",
+          "description": "العنوان المترجم لصفحة نتيجة الإدخال الموجَّه مع اسم عبارة السؤال"
+        }
+      }
     },
     {
       "name": "text explain process catch result",
       "description": "the translated text that explains the result page of a process catch",
       "type": "system_text_explain",
-      "ui_msg_code_id": "process_catch_explain_result"
+      "ui_msg_code_id": "process_catch_explain_result",
+      "translations": {
+        "de": {
+          "name": "Erklärungstext Ergebnisseite geführte Erfassung",
+          "description": "der übersetzte Text, der die Ergebnisseite einer geführten Erfassung erklärt"
+        },
+        "it": {
+          "name": "testo esplicativo pagina dei risultati acquisizione guidata",
+          "description": "il testo tradotto che spiega la pagina dei risultati di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "texte explicatif page de résultat saisie guidée",
+          "description": "le texte traduit qui explique la page de résultat d'une saisie guidée"
+        },
+        "es": {
+          "name": "texto explicativo página de resultados captura guiada",
+          "description": "el texto traducido que explica la página de resultados de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入结果页说明文本",
+          "description": "解释引导式录入结果页的翻译文本"
+        },
+        "ar": {
+          "name": "نص شرح صفحة نتيجة الإدخال الموجَّه",
+          "description": "النص المترجم الذي يشرح صفحة نتيجة الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch result tab one",
       "description": "tab 1 of the result page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_result_tab_one"
+      "code_id": "process_catch_result_tab_one",
+      "translations": {
+        "de": {
+          "name": "Register 1 Ergebnisseite geführte Erfassung",
+          "description": "Register 1 der Ergebnisseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 1 pagina dei risultati acquisizione guidata",
+          "description": "scheda 1 della pagina dei risultati di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 1 page de résultat saisie guidée",
+          "description": "onglet 1 de la page de résultat d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 1 página de resultados captura guiada",
+          "description": "pestaña 1 de la página de resultados de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 1",
+          "description": "引导式录入结果页的选项卡 1"
+        },
+        "ar": {
+          "name": "علامة التبويب 1 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "علامة التبويب 1 في صفحة نتيجة الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch result tab two",
       "description": "tab 2 of the result page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_result_tab_two"
+      "code_id": "process_catch_result_tab_two",
+      "translations": {
+        "de": {
+          "name": "Register 2 Ergebnisseite geführte Erfassung",
+          "description": "Register 2 der Ergebnisseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 2 pagina dei risultati acquisizione guidata",
+          "description": "scheda 2 della pagina dei risultati di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 2 page de résultat saisie guidée",
+          "description": "onglet 2 de la page de résultat d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 2 página de resultados captura guiada",
+          "description": "pestaña 2 de la página de resultados de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 2",
+          "description": "引导式录入结果页的选项卡 2"
+        },
+        "ar": {
+          "name": "علامة التبويب 2 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "علامة التبويب 2 في صفحة نتيجة الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch result tab three",
       "description": "tab 3 of the result page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_result_tab_three"
+      "code_id": "process_catch_result_tab_three",
+      "translations": {
+        "de": {
+          "name": "Register 3 Ergebnisseite geführte Erfassung",
+          "description": "Register 3 der Ergebnisseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 3 pagina dei risultati acquisizione guidata",
+          "description": "scheda 3 della pagina dei risultati di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 3 page de résultat saisie guidée",
+          "description": "onglet 3 de la page de résultat d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 3 página de resultados captura guiada",
+          "description": "pestaña 3 de la página de resultados de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 3",
+          "description": "引导式录入结果页的选项卡 3"
+        },
+        "ar": {
+          "name": "علامة التبويب 3 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "علامة التبويب 3 في صفحة نتيجة الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch result tab four",
       "description": "tab 4 of the result page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_result_tab_four"
+      "code_id": "process_catch_result_tab_four",
+      "translations": {
+        "de": {
+          "name": "Register 4 Ergebnisseite geführte Erfassung",
+          "description": "Register 4 der Ergebnisseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 4 pagina dei risultati acquisizione guidata",
+          "description": "scheda 4 della pagina dei risultati di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 4 page de résultat saisie guidée",
+          "description": "onglet 4 de la page de résultat d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 4 página de resultados captura guiada",
+          "description": "pestaña 4 de la página de resultados de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 4",
+          "description": "引导式录入结果页的选项卡 4"
+        },
+        "ar": {
+          "name": "علامة التبويب 4 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "علامة التبويب 4 في صفحة نتيجة الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch result tab five",
       "description": "tab 5 of the result page of a process catch",
       "type": "process_catch_tab",
-      "code_id": "process_catch_result_tab_five"
+      "code_id": "process_catch_result_tab_five",
+      "translations": {
+        "de": {
+          "name": "Register 5 Ergebnisseite geführte Erfassung",
+          "description": "Register 5 der Ergebnisseite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "scheda 5 pagina dei risultati acquisizione guidata",
+          "description": "scheda 5 della pagina dei risultati di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "onglet 5 page de résultat saisie guidée",
+          "description": "onglet 5 de la page de résultat d'une saisie guidée"
+        },
+        "es": {
+          "name": "pestaña 5 página de resultados captura guiada",
+          "description": "pestaña 5 de la página de resultados de una captura guiada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 5",
+          "description": "引导式录入结果页的选项卡 5"
+        },
+        "ar": {
+          "name": "علامة التبويب 5 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "علامة التبويب 5 في صفحة نتيجة الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch result tab one fields",
       "description": "the input fields of tab 1 of the result page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_result_tab_one_fields"
+      "code_id": "process_catch_result_tab_one_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 1 Ergebnisseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 1 der Ergebnisseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 1 pagina dei risultati acquisizione guidata",
+          "description": "i campi di immissione della scheda 1 della pagina dei risultati di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 1 page de résultat saisie guidée",
+          "description": "les champs de saisie de l'onglet 1 de la page de résultat d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 1 página de resultados captura guiada",
+          "description": "los campos de entrada de la pestaña 1 de la página de resultados de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 1 字段",
+          "description": "引导式录入结果页选项卡 1 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 1 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 1 من صفحة نتيجة الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch result tab two fields",
       "description": "the input fields of tab 2 of the result page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_result_tab_two_fields"
+      "code_id": "process_catch_result_tab_two_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 2 Ergebnisseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 2 der Ergebnisseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 2 pagina dei risultati acquisizione guidata",
+          "description": "i campi di immissione della scheda 2 della pagina dei risultati di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 2 page de résultat saisie guidée",
+          "description": "les champs de saisie de l'onglet 2 de la page de résultat d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 2 página de resultados captura guiada",
+          "description": "los campos de entrada de la pestaña 2 de la página de resultados de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 2 字段",
+          "description": "引导式录入结果页选项卡 2 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 2 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 2 من صفحة نتيجة الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch result tab three fields",
       "description": "the input fields of tab 3 of the result page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_result_tab_three_fields"
+      "code_id": "process_catch_result_tab_three_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 3 Ergebnisseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 3 der Ergebnisseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 3 pagina dei risultati acquisizione guidata",
+          "description": "i campi di immissione della scheda 3 della pagina dei risultati di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 3 page de résultat saisie guidée",
+          "description": "les champs de saisie de l'onglet 3 de la page de résultat d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 3 página de resultados captura guiada",
+          "description": "los campos de entrada de la pestaña 3 de la página de resultados de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 3 字段",
+          "description": "引导式录入结果页选项卡 3 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 3 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 3 من صفحة نتيجة الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch result tab four fields",
       "description": "the input fields of tab 4 of the result page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_result_tab_four_fields"
+      "code_id": "process_catch_result_tab_four_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 4 Ergebnisseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 4 der Ergebnisseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 4 pagina dei risultati acquisizione guidata",
+          "description": "i campi di immissione della scheda 4 della pagina dei risultati di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 4 page de résultat saisie guidée",
+          "description": "les champs de saisie de l'onglet 4 de la page de résultat d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 4 página de resultados captura guiada",
+          "description": "los campos de entrada de la pestaña 4 de la página de resultados de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 4 字段",
+          "description": "引导式录入结果页选项卡 4 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 4 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 4 من صفحة نتيجة الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "process catch result tab five fields",
       "description": "the input fields of tab 5 of the result page of a process catch, shown if the tab is selected",
       "type": "process_catch_fields",
-      "code_id": "process_catch_result_tab_five_fields"
+      "code_id": "process_catch_result_tab_five_fields",
+      "translations": {
+        "de": {
+          "name": "Felder Register 5 Ergebnisseite geführte Erfassung",
+          "description": "die Eingabefelder von Register 5 der Ergebnisseite einer geführten Erfassung, angezeigt, wenn das Register ausgewählt ist"
+        },
+        "it": {
+          "name": "campi scheda 5 pagina dei risultati acquisizione guidata",
+          "description": "i campi di immissione della scheda 5 della pagina dei risultati di un'acquisizione guidata, mostrati se la scheda è selezionata"
+        },
+        "fr": {
+          "name": "champs onglet 5 page de résultat saisie guidée",
+          "description": "les champs de saisie de l'onglet 5 de la page de résultat d'une saisie guidée, affichés si l'onglet est sélectionné"
+        },
+        "es": {
+          "name": "campos pestaña 5 página de resultados captura guiada",
+          "description": "los campos de entrada de la pestaña 5 de la página de resultados de una captura guiada, mostrados si la pestaña está seleccionada"
+        },
+        "zh": {
+          "name": "引导式录入结果页选项卡 5 字段",
+          "description": "引导式录入结果页选项卡 5 的输入字段，在选中该选项卡时显示"
+        },
+        "ar": {
+          "name": "حقول علامة التبويب 5 لصفحة نتيجة الإدخال الموجَّه",
+          "description": "حقول الإدخال في علامة التبويب 5 من صفحة نتيجة الإدخال الموجَّه، وتظهر عند اختيار علامة التبويب"
+        }
+      }
     },
     {
       "name": "button back process catch result",
       "description": "opens the detail page of the process catch for the same question phrase",
-      "type": "process_catch_button_back"
+      "type": "process_catch_button_back",
+      "translations": {
+        "de": {
+          "name": "Zurück-Schaltfläche Ergebnisseite geführte Erfassung",
+          "description": "öffnet die Detailseite der geführten Erfassung für dieselbe Fragephrase"
+        },
+        "it": {
+          "name": "pulsante indietro pagina dei risultati acquisizione guidata",
+          "description": "apre la pagina di dettaglio dell'acquisizione guidata per la stessa frase domanda"
+        },
+        "fr": {
+          "name": "bouton retour page de résultat saisie guidée",
+          "description": "ouvre la page de détail de la saisie guidée pour la même phrase de question"
+        },
+        "es": {
+          "name": "botón atrás página de resultados captura guiada",
+          "description": "abre la página de detalle de la captura guiada para la misma frase de pregunta"
+        },
+        "zh": {
+          "name": "引导式录入结果页返回按钮",
+          "description": "为同一问题短语打开引导式录入的详情页"
+        },
+        "ar": {
+          "name": "زر الرجوع لصفحة نتيجة الإدخال الموجَّه",
+          "description": "يفتح صفحة تفاصيل الإدخال الموجَّه لعبارة السؤال نفسها"
+        }
+      }
     },
     {
       "name": "button refresh process catch detail",
       "description": "shows the detail page of the process catch again with the changed assumptions",
       "type": "process_catch_button_refresh",
-      "ui_msg_code_id": "process_catch_button_refresh"
+      "ui_msg_code_id": "process_catch_button_refresh",
+      "translations": {
+        "de": {
+          "name": "Aktualisieren-Schaltfläche Detailseite geführte Erfassung",
+          "description": "zeigt die Detailseite der geführten Erfassung mit den geänderten Annahmen erneut an"
+        },
+        "it": {
+          "name": "pulsante aggiorna pagina di dettaglio acquisizione guidata",
+          "description": "mostra di nuovo la pagina di dettaglio dell'acquisizione guidata con le ipotesi modificate"
+        },
+        "fr": {
+          "name": "bouton actualiser page de détail saisie guidée",
+          "description": "affiche à nouveau la page de détail de la saisie guidée avec les hypothèses modifiées"
+        },
+        "es": {
+          "name": "botón actualizar página de detalle captura guiada",
+          "description": "muestra de nuevo la página de detalle de la captura guiada con los supuestos modificados"
+        },
+        "zh": {
+          "name": "引导式录入详情页刷新按钮",
+          "description": "使用更改后的假设重新显示引导式录入的详情页"
+        },
+        "ar": {
+          "name": "زر التحديث لصفحة تفاصيل الإدخال الموجَّه",
+          "description": "يعرض صفحة تفاصيل الإدخال الموجَّه مجددًا بالافتراضات المعدَّلة"
+        }
+      }
     },
     {
       "name": "geolocator place of user",
       "description": "the input of the place of the user by its name or postal code, e.g. for a location selector field of a process catch",
       "type": "geolocator",
       "ui_msg_code_id": "geolocator_label",
-      "row": "place of user"
+      "row": "place of user",
+      "translations": {
+        "de": {
+          "name": "Geolokalisierer Ort des Benutzers",
+          "description": "die Eingabe des Ortes des Benutzers über seinen Namen oder seine Postleitzahl, z. B. für ein Ortsauswahlfeld einer geführten Erfassung"
+        },
+        "it": {
+          "name": "geolocalizzatore luogo dell'utente",
+          "description": "l'inserimento del luogo dell'utente tramite il suo nome o il suo codice postale, ad es. per un campo selettore di località di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "géolocalisateur lieu de l'utilisateur",
+          "description": "la saisie du lieu de l'utilisateur par son nom ou son code postal, p. ex. pour un champ sélecteur de lieu d'une saisie guidée"
+        },
+        "es": {
+          "name": "geolocalizador lugar del usuario",
+          "description": "la introducción del lugar del usuario por su nombre o su código postal, p. ej. para un campo selector de ubicación de una captura guiada"
+        },
+        "zh": {
+          "name": "用户地点地理定位器",
+          "description": "通过名称或邮政编码输入用户的地点，例如用于引导式录入的地点选择器字段"
+        },
+        "ar": {
+          "name": "محدِّد الموقع الجغرافي لمكان المستخدم",
+          "description": "إدخال مكان المستخدم باسمه أو برمزه البريدي، مثل حقل محدِّد الموقع في الإدخال الموجَّه"
+        }
+      }
     }
   ],
   "views": [
@@ -259,7 +1195,33 @@
           "position": "4",
           "name": "button next process catch start"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Startseite der geführten Erfassung",
+          "description": "die erste Seite einer geführten Erfassung mit einer einfach zu beantwortenden Frage und einer Weiter-Schaltfläche zur Hauptseite"
+        },
+        "it": {
+          "name": "pagina iniziale dell'acquisizione guidata",
+          "description": "la prima pagina di un'acquisizione guidata con una domanda a cui è facile rispondere e un pulsante avanti verso la pagina principale"
+        },
+        "fr": {
+          "name": "page de démarrage de la saisie guidée",
+          "description": "la première page d'une saisie guidée avec une question à laquelle il est facile de répondre et un bouton suivant vers la page principale"
+        },
+        "es": {
+          "name": "página de inicio de la captura guiada",
+          "description": "la primera página de una captura guiada con una pregunta fácil de responder y un botón siguiente hacia la página principal"
+        },
+        "zh": {
+          "name": "引导式录入开始页",
+          "description": "引导式录入的第一页，包含一个容易回答的问题和一个通往主页面的下一步按钮"
+        },
+        "ar": {
+          "name": "صفحة بداية الإدخال الموجَّه",
+          "description": "الصفحة الأولى من الإدخال الموجَّه مع سؤال واحد سهل الإجابة وزر التالي للانتقال إلى الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "process catch main page",
@@ -283,7 +1245,33 @@
           "position": "4",
           "name": "button next process catch main"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hauptseite der geführten Erfassung",
+          "description": "die Seite einer geführten Erfassung mit den etwa drei Eingaben, die für das Ergebnis am wichtigsten sind, mit Vorauswahloptionen für komplexe Antworten und einer Weiter-Schaltfläche zur Detailseite"
+        },
+        "it": {
+          "name": "pagina principale dell'acquisizione guidata",
+          "description": "la pagina di un'acquisizione guidata con i circa tre dati più rilevanti per il risultato, con opzioni di preselezione per le risposte complesse e un pulsante avanti verso la pagina di dettaglio"
+        },
+        "fr": {
+          "name": "page principale de la saisie guidée",
+          "description": "la page d'une saisie guidée avec les trois données environ qui sont les plus pertinentes pour le résultat, avec des options de présélection pour les réponses complexes, et un bouton suivant vers la page de détail"
+        },
+        "es": {
+          "name": "página principal de la captura guiada",
+          "description": "la página de una captura guiada con los aproximadamente tres datos más relevantes para el resultado, con opciones de preselección para las respuestas complejas y un botón siguiente hacia la página de detalle"
+        },
+        "zh": {
+          "name": "引导式录入主页面",
+          "description": "引导式录入中包含与结果最相关的约三项输入的页面，为复杂答案提供预选选项，并有一个通往详情页的下一步按钮"
+        },
+        "ar": {
+          "name": "الصفحة الرئيسية للإدخال الموجَّه",
+          "description": "صفحة الإدخال الموجَّه التي تضم المدخلات الثلاثة تقريبًا الأكثر أهمية للنتيجة، مع خيارات اختيار مسبق للإجابات المعقدة، وزر التالي للانتقال إلى صفحة التفاصيل"
+        }
+      }
     },
     {
       "name": "process catch detail page",
@@ -352,7 +1340,33 @@
           "name": "button next process catch detail",
           "position_type": "same_line"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Detailseite der geführten Erfassung",
+          "description": "die Seite einer geführten Erfassung mit der Feinabstimmung der Annahmen in bis zu fünf Registern und einer Weiter-Schaltfläche zur Ergebnisseite"
+        },
+        "it": {
+          "name": "pagina di dettaglio dell'acquisizione guidata",
+          "description": "la pagina di un'acquisizione guidata con la regolazione fine delle ipotesi in un massimo di cinque schede e un pulsante avanti verso la pagina dei risultati"
+        },
+        "fr": {
+          "name": "page de détail de la saisie guidée",
+          "description": "la page d'une saisie guidée avec le réglage fin des hypothèses dans un maximum de cinq onglets et un bouton suivant vers la page de résultat"
+        },
+        "es": {
+          "name": "página de detalle de la captura guiada",
+          "description": "la página de una captura guiada con el ajuste fino de los supuestos en hasta cinco pestañas y un botón siguiente hacia la página de resultados"
+        },
+        "zh": {
+          "name": "引导式录入详情页",
+          "description": "引导式录入中在最多五个选项卡里微调假设的页面，并有一个通往结果页的下一步按钮"
+        },
+        "ar": {
+          "name": "صفحة تفاصيل الإدخال الموجَّه",
+          "description": "صفحة الإدخال الموجَّه التي يتم فيها الضبط الدقيق للافتراضات في ما يصل إلى خمس علامات تبويب، مع زر التالي للانتقال إلى صفحة النتيجة"
+        }
+      }
     },
     {
       "name": "process catch result page",
@@ -416,7 +1430,33 @@
           "position": "13",
           "name": "button back process catch result"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ergebnisseite der geführten Erfassung",
+          "description": "die letzte Seite einer geführten Erfassung mit dem Ergebnis in bis zu fünf Registern und einer Zurück-Schaltfläche zur Detailseite"
+        },
+        "it": {
+          "name": "pagina dei risultati dell'acquisizione guidata",
+          "description": "l'ultima pagina di un'acquisizione guidata con il risultato in un massimo di cinque schede e un pulsante indietro verso la pagina di dettaglio"
+        },
+        "fr": {
+          "name": "page de résultat de la saisie guidée",
+          "description": "la dernière page d'une saisie guidée avec le résultat dans un maximum de cinq onglets et un bouton retour vers la page de détail"
+        },
+        "es": {
+          "name": "página de resultados de la captura guiada",
+          "description": "la última página de una captura guiada con el resultado en hasta cinco pestañas y un botón atrás hacia la página de detalle"
+        },
+        "zh": {
+          "name": "引导式录入结果页",
+          "description": "引导式录入的最后一页，在最多五个选项卡中显示结果，并有一个返回详情页的返回按钮"
+        },
+        "ar": {
+          "name": "صفحة نتيجة الإدخال الموجَّه",
+          "description": "الصفحة الأخيرة من الإدخال الموجَّه مع النتيجة في ما يصل إلى خمس علامات تبويب وزر الرجوع إلى صفحة التفاصيل"
+        }
+      }
     }
   ]
 }

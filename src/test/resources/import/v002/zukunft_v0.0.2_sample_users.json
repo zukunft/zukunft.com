@@ -1,0 +1,28 @@
+{
+    "version": "0.0.3",
+    "data_version": "0.0.1",
+    "time": "2026-12-23T18:10:00+00:00",
+    "description": "the real users of the zukunft.com 0.0.2 database without the password, which each user sets again by the password reset",
+    "users": [
+        {
+            "name": "timon",
+            "email": "timon@zukunft.com",
+            "profile": "admin"
+        },
+        {
+            "name": "heang",
+            "email": "heang@zukunft.com",
+            "profile": "email"
+        },
+        {
+            "name": "linus",
+            "email": "linus@zukunft.com",
+            "profile": "email"
+        },
+        {
+            "name": "justus",
+            "email": "julian@zukunft.com",
+            "profile": "email"
+        }
+    ]
+}

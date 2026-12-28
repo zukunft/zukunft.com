@@ -43,7 +43,9 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\result\result_list as result_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_results;
@@ -137,6 +139,45 @@ class result_list_tests
         $res_lst = $t_res->result_list();
         $added = $res_lst->add($t_res->result_simple_1());
         $t->assert_false($test_name, $added);
+
+        // the results of a missing operand are only sent if the calculation can use them
+        $test_name = 'filter within keeps the results with only phrases of the context';
+        $res_lst = $t_res->result_list();
+        $res_lst->filter_within_phrases([word_names::MATH_ID]);
+        $within_count = $res_lst->count();
+        $t->assert($test_name, $within_count, 1);
+        $test_name = '... and all results if the context has all their phrases';
+        $res_lst = $t_res->result_list();
+        $res_lst->filter_within_phrases([word_names::MATH_ID, words::PCT_ID]);
+        $all_count = $res_lst->count();
+        $t->assert($test_name, $all_count, 2);
+        // negative: a result with a phrase outside the context is not used by the calculation
+        $test_name = '... but none if the context has none of their phrases';
+        $res_lst = $t_res->result_list();
+        $res_lst->filter_within_phrases([word_names::TRILLION_ID]);
+        $none_count = $res_lst->count();
+        $t->assert($test_name, $none_count, 0);
+
+
+        // the results of a value update job by the keys of the results that each uses, e.g. a deviation that uses the
+        // unit value and the split count, which uses the unit value too
+        $t->subheader($ts . 'order of a chain');
+
+        $test_name = 'a result comes after every result that it uses';
+        $uses = ['dev' => ['unit' => 'unit', 'split' => 'split'], 'split' => ['unit' => 'unit'], 'unit' => []];
+        $order = result_list::dependency_order($uses);
+        $t->assert($test_name, $order, ['unit', 'split', 'dev']);
+        // negative: two results that use each other have no order, so they are left out
+        $test_name = '... but results that use each other are left out';
+        $uses = ['lisn' => ['lisp' => 'lisp'], 'lisp' => ['lisn' => 'lisn'], 'unit' => []];
+        $order = result_list::dependency_order($uses);
+        $t->assert($test_name, $order, ['unit']);
+        // a variance bound is found as a user of itself, because its formula reads "assumed", which is one of its own
+        // phrases, and its context has all its phrases, e.g. the low potential loss of poverty
+        $test_name = 'a result that seems to use itself is not left out';
+        $uses = ['low' => ['low' => 'low', 'loss' => 'loss'], 'loss' => []];
+        $order = result_list::dependency_order($uses);
+        $t->assert($test_name, $order, ['loss', 'low']);
 
 
         $t->subheader($ts . 'im- and export');

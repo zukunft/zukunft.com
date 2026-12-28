@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
@@ -53,13 +54,14 @@ use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\unit\lib_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\all_unit_read_tests;
-use Zukunft\ZukunftCom\test\php\unit_workflow\word_url_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
 use const Zukunft\ZukunftCom\test\php\utils\ERROR_LIMIT;
 use const Zukunft\ZukunftCom\test\php\utils\INTEGRATION_TEST;
 
+include_once paths::DB . 'db_check.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
@@ -72,10 +74,13 @@ include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED . 'library.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_db_load.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 //include_once test_paths::UTILS . 'all_tests.php';
 include_once test_paths::UNIT . 'lib_tests.php';
 include_once test_paths::UNIT_READ . 'all_unit_read_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'word_url_tests.php';
+include_once test_paths::UNIT_WRITE . 'horizontal_write_tests.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
 class all_unit_write_tests extends all_unit_read_tests
 {
@@ -150,15 +155,13 @@ class all_unit_write_tests extends all_unit_read_tests
                 new user_log_write_tests()->run($t);
                 new sys_log_write_tests()->run($t);
                 new db_cache_page_write_tests()->run($t);
-                // TODO Prio 0 activate
-                //new horizontal_write_tests()->run($t);
+                new horizontal_write_tests()->run($t);
 
                 // run object specific db write tests
                 $t_db->create_test_db_entries($t);
                 new word_write_tests()->run($t);
                 new word_list_write_tests()->run($t);
-                // TODO Prio 1 activate
-                //new verb_write_tests()->run($t);
+                new verb_write_tests()->run($t);
                 new triple_write_tests()->run($t);
                 new phrase_write_tests()->run($t);
                 new phrase_list_write_tests()->run($t);
@@ -174,8 +177,7 @@ class all_unit_write_tests extends all_unit_read_tests
                 new expression_write_tests()->run($t);
                 new element_write_tests()->run($t);
                 new element_write_tests()->run_list($t);
-                // TODO Prio 1 activate
-                //new element_group_write_tests()->run($t);
+                new element_group_write_tests()->run($t);
                 new formula_write_tests()->run($t);
                 new formula_write_tests()->run_list($t);
                 new formula_link_write_tests()->run($t);
@@ -186,6 +188,8 @@ class all_unit_write_tests extends all_unit_read_tests
                 //new result_write_tests()->run_list($t);
                 new job_write_tests()->run($t);
                 new job_write_tests()->run_list($t);
+                new job_write_tests()->run_value_chain($t);
+                new job_write_tests()->run_status_report($t);
                 new view_write_tests()->run($t);
                 new view_relation_write_tests()->run($this);
                 new view_link_write_tests()->run($this);
@@ -194,14 +198,16 @@ class all_unit_write_tests extends all_unit_read_tests
 
                 new api_write_tests()->run($t);
                 new import_write_tests()->run($t);
+                new xbrl_write_tests()->run($t);
+                new import_upload_write_tests()->run($t);
+                // the translations that are not part of the write test of one object
+                new language_write_tests()->run($t);
+                new export_write_tests()->run($t);
                 // reads the live wikidata and refreshes the captured json of the wikidata cache folder
                 if (INTEGRATION_TEST) {
                     new wikidata_write_tests()->run($t);
                 }
                 new update_put_write_tests()->run($t);
-
-                // url tests
-                new word_url_tests()->run($t);
 
                 // TODO Prio 2 activate
                 // run_export_test($t);
@@ -238,8 +244,7 @@ class all_unit_write_tests extends all_unit_read_tests
     }
 
     /**
-     * recreate the database to test the database setup script
-     * TODO Prio 1 make sure that this can never be called in PROD
+     * recreate the database to test the database setup script or end the script if the database may not be reset
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
      * @return void
@@ -248,6 +253,24 @@ class all_unit_write_tests extends all_unit_read_tests
     {
         global $db_con;
 
+        if (new db_check()->check_reset($db_con, $msg)) {
+            $this->db_recreate($msg);
+        } else {
+            test_app::stop_refused_reset($msg);
+        }
+    }
+
+    /**
+     * recreate the database without a check, so called only by run_db_recreate
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return void
+     */
+    private function db_recreate(user_message $msg): void
+    {
+        global $db_con;
+        global $sys;
+
         // start the test section (ts)
         $ts = 'db write database recreation ';
         $this->header($ts);
@@ -255,14 +278,22 @@ class all_unit_write_tests extends all_unit_read_tests
         // create the testing users (needed for the reset db only run)
         $this->set_users();
 
-        // drop all old database tables (the least dependent tables first)
-        foreach (def::DB_TABLE_LIST as $table_name) {
-            $db_con->drop_table($table_name, $msg);
-        }
+        // drop all old database tables (the least dependent tables first), also of the sys_log, whose entries go to
+        // the text error log until setup_db has filled it again
+        $sys->sys_log_ready = false;
+        $db_con->drop_table_list(def::DB_TABLE_LIST, $msg);
         // recreate the database as the virtual system user,
         // because this is a system call
         $setup_msg = new user_message(user::system());
         $db_con->setup_db($setup_msg);
+
+        // the converted XBRL fileset of ABB 2013 is imported by setup_db itself as its last import
+        // (import_file::import_xbrl_data), so a pod and every development reset have the same data
+        // and the workflow tests do not depend on whether reset_db.php or test.php has run before
+
+        // the 0.0.2 sample is part of every reset, so that the tests before and after the reset of the next run
+        // e.g. the pages with all phrases of the unit tests read the same data
+        new import_write_tests()->run_v002_sample($this);
 
         // the complete database recreation above is a known one-time heavy operation, so reset the
         // section timer to avoid charging its duration to the next test section as a false timeout
@@ -271,7 +302,7 @@ class all_unit_write_tests extends all_unit_read_tests
     }
 
     /**
-     * TODO Prio 2 fill a user_message with the warning and error messages and return true if successful
+     * TODO Prio 1 add $msg parameter and fill the user_message with the warning and error messages and return true if successful
      * import all zukunft.com data via json files for the unit and db read testing
      * @param user $usr the user who should be owner of the data
      * @return string any error or warning message during import
@@ -291,12 +322,18 @@ class all_unit_write_tests extends all_unit_read_tests
         // import initial data used for the main demo pages e.g. the start page
         // the bare file names need the message path prepended (as in import_system_data)
         foreach (files::BASE_DATA_FILES as $filename) {
-            $result .= $imf->json_file(files::MESSAGE_PATH . $filename, $usr, false)->get_last_message();
+            $imp_msg = new user_message($usr); // a buffer per file, because only its last message is returned
+            $imf->json_file(files::MESSAGE_PATH . $filename, $usr, $imp_msg, false);
+            // TODO Prio 1 merge to the $msg parameter
+            $result .= $imp_msg->get_last_message();
         }
 
         // import initial data used for the main demo pages e.g. the start page
         foreach (files::BASE_DATA_PATH_FILES as $filename) {
-            $result .= $imf->json_file($filename, $usr, false)->get_last_message();
+            $imp_msg = new user_message($usr); // a buffer per file, because only its last message is returned
+            $imf->json_file($filename, $usr, $imp_msg, false);
+            // TODO Prio 1 merge to the $msg parameter
+            $result .= $imp_msg->get_last_message();
         }
 
         log_debug('import test data ... done');
@@ -305,15 +342,14 @@ class all_unit_write_tests extends all_unit_read_tests
     }
 
     /**
-     * TODO Prio 2 fill a user_message with the warning and error messages and return true if successful
      * import all zukunft.com initial setup data vie json files
      * should not include data used for system testing to prevent volatile test data
      * @param user $usr the user who should be owner of the data
-     * @return string any error or warning message during import
+     * @param user_message $msg to collect the warning and error messages of all files
+     * @return bool true if all files have been imported without error
      */
-    function import_test_data(user $usr): string
+    function import_test_data(user $usr, user_message $msg): bool
     {
-        $result = '';
         log_info('test import',
             sys_log_functions::IMPORT_TEST_CONFIG_NAME,
             'import of the some test json files',
@@ -325,26 +361,32 @@ class all_unit_write_tests extends all_unit_read_tests
 
         // import json files to test the import and fill the database with initial data
         foreach (test_files::TEST_DATA_FILES as $filename) {
-            $result .= $imf->json_file($filename, $usr, false)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            $imf->json_file($filename, $usr, $imp_msg, false);
+            $msg->merge($imp_msg);
         }
 
         // TODO Prio 2 complete data object base import and move these file to TEST_IMPORT_FILES
         // import JSON files that cannot jet be fully imported via data object
         foreach (test_files::TEST_DATA_FILES_DIRECT as $filename) {
             // TODO Prio 1 fix error reports
-            $result .= $imf->json_file($filename, $usr, true, true)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            $imf->json_file($filename, $usr, $imp_msg, true, true);
+            $msg->merge($imp_msg);
         }
 
         // TODO Prio 3 test the import and if fine move these file to TEST_IMPORT_FILES
         // import JSON files that are not jet reviewed
         foreach (test_files::TEST_DATA_FILES_NOT_REVIEWED as $filename) {
-            $result .= $imf->json_file($filename, $usr, false)->get_last_message();
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            $imf->json_file($filename, $usr, $imp_msg, false);
+            $msg->merge($imp_msg);
         }
 
 
         log_debug('import test ... done');
 
-        return $result;
+        return $msg->is_ok();
     }
 
     /**

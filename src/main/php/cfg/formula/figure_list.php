@@ -137,9 +137,12 @@ class figure_list extends sandbox_list
                         $res = new result($this->get_user());
                         $fig = new figure($res);
                     }
-                    $fig->row_mapper($db_row, $msg, $qp->ext);
-                    $this->add_obj($fig);
-                    $result = true;
+                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                    if ($fig->row_mapper($db_row, $row_msg, $qp->ext)) {
+                        $this->add_obj($fig);
+                        $result = true;
+                    }
+                    $msg->merge($row_msg);
                 }
             }
         }
@@ -218,8 +221,12 @@ class figure_list extends sandbox_list
         // check parameters
         if ($fig_to_add != null) {
             log_debug($fig_to_add->dsp_id());
-            if ($fig_to_add->id() <> 0 or $fig_to_add->name() != '') {
+            if ($fig_to_add->id() <> 0) {
                 parent::add_obj($fig_to_add, false, $msg);
+            } elseif ($fig_to_add->name() != '') {
+                // a number that is not stored has no id e.g. the 0 of the row before the first row of a walk,
+                // which the add of a sandbox list would skip
+                $this->add_direct($fig_to_add);
             }
         }
         return $msg->is_ok();

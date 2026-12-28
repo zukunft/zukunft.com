@@ -68,8 +68,13 @@ class triples
     const string FOR_CALCULATOR = 'for calculator';
     const string FORMULA_LIST = 'formula list';
     const string FUTURE_PERCENT = 'future percent';
-    // the start page lists the children of this triple, so the frontend needs its name
+    // the start page lists the children of this triple; the frontend selects it by its code id,
+    // because the api sends its name in the language of the page e.g. "globales Problem"
     const string GLOBAL_PROBLEM = 'global problem';
+    // TODO Prio 1 this is an absolute one time exception: all other pinned views should use the language specific phrase name
+    const string GLOBAL_PROBLEM_CODE_ID = 'global_problem';
+    // config key: the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const string HIGH_ROUND = 'high round';
     const string INCREASE_LIST = 'increase list';
     const string IP_USER = 'ip user';
     const string LINK_LIST = 'link list';
@@ -77,6 +82,7 @@ class triples
     const string MAX_CHANGES = 'max changes';
     const string MAX_COLUMNS = 'max columns';
     const string MAX_DELAY = 'max delay';
+    const string MAX_ERRORS = 'max errors';
     const string MAX_LEVELS = 'max levels';
     const string MAX_LIFETIME = 'max lifetime';
     const string MAX_LOGIN = 'max login';
@@ -109,28 +115,65 @@ class triples
     const string RESPONSE_TIME = 'response time';
     const string ROW_LIMIT = 'row limit';
     const string SIDE_WIDTH = 'side width';
+    // the two word colour keys of the editors in config.yaml (see def::FALLBACK_EDITOR_COLOURS)
+    const string SHARED_SOFT = 'shared soft';
+    const string DANGER_SOFT = 'danger soft';
+    const string SUCCESS_SOFT = 'success soft';
+    const string PREVIEW_TEXT = 'preview text';
+    const string PREVIEW_LABEL = 'preview label';
+    const string PREVIEW_MUTED = 'preview muted';
+    const string PREVIEW_PANEL = 'preview panel';
+    const string PREVIEW_BORDER = 'preview border';
+    const string PREVIEW_FIELD = 'preview field';
+    const string PREVIEW_RULE = 'preview rule';
+    const string PREVIEW_SECTION = 'preview section';
+    const string PREVIEW_ASSUMED = 'preview assumed';
+    const string PREVIEW_NEGATIVE = 'preview negative';
     // the views linked on the start page (config.yaml system view startup)
     const string PINNED_VIEWS = 'pinned views';
+    // the url name of the pinned view of the start view, whose description the start view shows above its table
+    const string PINNED_START_VIEW = 'problems';
+    // the text below the logo of the start page (config.yaml system view startup)
+    const string WELCOME_TEXT = 'welcome text';
+    // the text above the search field of the start page (config.yaml system view startup)
+    const string SEARCH_TEXT = 'search text';
+    // the text above the signup and the login button of the start page (config.yaml system view startup)
+    const string LOGIN_TEXT = 'login text';
+    // the text of the link to the idea and introduction in the welcome text (config.yaml system view startup)
+    const string INTRO_LINK = 'intro link';
+    // the texts of the start page in the order of the page (html_base::start_page)
+    const array START_TEXTS = [self::WELCOME_TEXT, self::INTRO_LINK, self::SEARCH_TEXT, self::LOGIN_TEXT];
     // the config.yaml keys whose sub keys are names of the data e.g. the url name of a pinned view,
     // which therefore need no word const (see coding_rule_tests::config_yaml_word_triple_tests)
     const array CONFIG_DATA_KEYS = [self::PINNED_VIEWS];
+    // the view and the phrase of a pinned view without url, from which the test run creates the url
+    const string VIEW_NAME = 'view name';
+    const string PHRASE_NAME = 'phrase name';
+    // the light or dark mode of the pages (config.yaml user default frontend layout), whose code id
+    // makes the settings page offer the selection of the light or the dark colours (see base_phrases.json)
+    const string COLOUR_MODE = 'colour mode';
+    const string COLOUR_MODE_CODE_ID = 'colour_mode';
+    // the file name of the image of the firm that presents a report (config.yaml user default frontend layout)
+    const string REPORT_LOGO = 'report logo';
     const string SOURCE_TABLE = 'source table';
     const string START_DELAY = 'start delay';
     const string STORAGE_SIZE = 'storage size';
     const string SYSTEM_CONFIG = 'system configuration';
-    const int SYSTEM_CONFIG_ID = 106;
+    const int SYSTEM_CONFIG_ID = 198;
     // the keys of config.yaml above all settings, which are also phrases of each config value
     const array CONFIG_ROOT = [words::THIS_SYSTEM, self::SYSTEM_CONFIG];
     // the settings of the pod below this path can only be changed by an admin (see value_base::is_pod_setting_denied)
     const array CONFIG_SYSTEM_PATH = [...triples::CONFIG_ROOT, words::SYSTEM];
-    // the column priority of a table, defined in solution_prio.json: a mayor column is shown
+    // the part of the start page with the texts and the pinned views (see startup_config)
+    const array CONFIG_STARTUP_PATH = [...triples::CONFIG_SYSTEM_PATH, words::VIEW, words::STARTUP];
+    // the column priority of a table, defined in solution_prio.json: a major column is shown
     // on every screen, a main column only if the screen is not small, a minor column only if
     // it is wide and a marginal column only on the widest screen; a phrase is assigned to a
     // tier with "<phrase> can be <tier>"
     const string SYSTEM_COLUMN = 'column (system)';
     const string SYSTEM_COLUMN_CODE_ID = 'system_column';
-    const string SYSTEM_COLUMN_MAYOR = 'mayor column (system)';
-    const string SYSTEM_COLUMN_MAYOR_CODE_ID = 'system_column_mayor';
+    const string SYSTEM_COLUMN_MAJOR = 'major column (system)';
+    const string SYSTEM_COLUMN_MAJOR_CODE_ID = 'system_column_major';
     const string SYSTEM_COLUMN_MAIN = 'main column (system)';
     const string SYSTEM_COLUMN_MAIN_CODE_ID = 'system_column_main';
     const string SYSTEM_COLUMN_MINOR = 'minor column (system)';
@@ -138,12 +181,13 @@ class triples
     const string SYSTEM_COLUMN_MARGINAL = 'marginal column (system)';
     const string SYSTEM_COLUMN_MARGINAL_CODE_ID = 'system_column_marginal';
 
-    // the column tiers in the order they are shown, widest priority first
-    const array SYSTEM_COLUMN_TIERS = [
-        self::SYSTEM_COLUMN_MAYOR,
-        self::SYSTEM_COLUMN_MAIN,
-        self::SYSTEM_COLUMN_MINOR,
-        self::SYSTEM_COLUMN_MARGINAL,
+    // the code ids of the column tiers in the order they are shown, widest priority first; by code id,
+    // because the api sends the names in the language of the page e.g. "wichtige Spalte (System)"
+    const array SYSTEM_COLUMN_TIER_CODE_IDS = [
+        self::SYSTEM_COLUMN_MAJOR_CODE_ID,
+        self::SYSTEM_COLUMN_MAIN_CODE_ID,
+        self::SYSTEM_COLUMN_MINOR_CODE_ID,
+        self::SYSTEM_COLUMN_MARGINAL_CODE_ID,
     ];
     // the charts of a table, defined in solution_prio.json like the column tiers: a chart is a
     // triple "<chart type> of <column>" e.g. "range bars of potential loss", or for two columns
@@ -156,10 +200,23 @@ class triples
     const string SYSTEM_CHART_TYPE_DEFAULT_CODE_ID = 'system_chart_type_default';
     const string SYSTEM_CHART_TYPE_ALTERNATIVE = 'alternative chart type (system)';
     const string SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID = 'system_chart_type_alternative';
-    // the charts of a table that shows the mayor columns only, e.g. the initial start page,
+    // the charts of a table that shows the major columns only, e.g. the initial start page,
     // which are shown instead of the default charts
-    const string SYSTEM_CHART_TYPE_MAYOR = 'mayor chart type (system)';
-    const string SYSTEM_CHART_TYPE_MAYOR_CODE_ID = 'system_chart_type_mayor';
+    const string SYSTEM_CHART_TYPE_MAJOR = 'major chart type (system)';
+    const string SYSTEM_CHART_TYPE_MAJOR_CODE_ID = 'system_chart_type_major';
+    // the code ids of the column, chart and sort tiers by their name in the default language, for a
+    // tier without code id e.g. of the phrase data answer, which names the sides of a triple only;
+    // a tier with a name in another language is found by its code id only (see phrase_list::side_code_id)
+    const array SYSTEM_TIER_CODE_IDS = [
+        self::SYSTEM_COLUMN_MAJOR => self::SYSTEM_COLUMN_MAJOR_CODE_ID,
+        self::SYSTEM_COLUMN_MAIN => self::SYSTEM_COLUMN_MAIN_CODE_ID,
+        self::SYSTEM_COLUMN_MINOR => self::SYSTEM_COLUMN_MINOR_CODE_ID,
+        self::SYSTEM_COLUMN_MARGINAL => self::SYSTEM_COLUMN_MARGINAL_CODE_ID,
+        self::SYSTEM_CHART_TYPE_DEFAULT => self::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID,
+        self::SYSTEM_CHART_TYPE_ALTERNATIVE => self::SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID,
+        self::SYSTEM_CHART_TYPE_MAJOR => self::SYSTEM_CHART_TYPE_MAJOR_CODE_ID,
+        self::SYSTEM_SORT_ORDER_DEFAULT => self::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID,
+    ];
     // the default sort orders of a table, defined in solution_prio.json like the charts: an
     // order is a triple "<condition> of <column>" e.g. "numeric descending of potential loss",
     // where the condition word carries the table_orders value as its code id, and is assigned
@@ -169,6 +226,220 @@ class triples
     const string SYSTEM_SORT_ORDER_CODE_ID = 'system_sort_order';
     const string SYSTEM_SORT_ORDER_DEFAULT = 'default sort order (system)';
     const string SYSTEM_SORT_ORDER_DEFAULT_CODE_ID = 'system_sort_order_default';
+    // the own columns and the own default sorting of the table of one phrase, set by the table editor
+    const string TABLE_COLUMN = 'table column';
+    const string TABLE_COLUMN_CODE_ID = 'system_table_column';
+    const string TABLE_SORT = 'table sort';
+    const string TABLE_SORT_CODE_ID = 'system_table_sort';
+    // the keywords of the parameters of a table (editor_views.json), which only the phraseData walk reads (TABLE_KEYWORDS); the column
+    // parameters are not children of column (system), because triples_of_types shows those as column tiers;
+    // each group is on the to side of the parent, because the phraseData walk follows the from side of a domain word e.g. export
+    const string SYSTEM_TABLE_PARAMETER = 'table parameter (system)';
+    const string SYSTEM_TABLE_PARAMETER_CODE_ID = 'system_table_parameter';
+    const string SYSTEM_TABLE_COLUMN_PARAMETER = 'table column (system)';
+    const string SYSTEM_TABLE_COLUMN_PARAMETER_CODE_ID = 'system_table_column_parameter';
+    const string SYSTEM_COLUMNS_ALL = 'all table column (system)';
+    const string SYSTEM_COLUMNS_ALL_CODE_ID = 'system_columns_all';
+    const string SYSTEM_COLUMN_LEVEL = 'level table column (system)';
+    const string SYSTEM_COLUMN_LEVEL_CODE_ID = 'system_column_level';
+    const string SYSTEM_COLUMN_ORDER = 'order table column (system)';
+    const string SYSTEM_COLUMN_ORDER_CODE_ID = 'system_column_order';
+    const string SYSTEM_COLUMN_ORDER_RULE = 'order rule table column (system)';
+    const string SYSTEM_COLUMN_ORDER_RULE_CODE_ID = 'system_column_order_rule';
+    const string SYSTEM_COLUMN_GROUPS = 'groups table column (system)';
+    const string SYSTEM_COLUMN_GROUPS_CODE_ID = 'system_column_groups';
+    const string SYSTEM_COLUMN_FROZEN = 'frozen table column (system)';
+    const string SYSTEM_COLUMN_FROZEN_CODE_ID = 'system_column_frozen';
+    const string SYSTEM_COLUMN_WIDTH = 'width table column (system)';
+    const string SYSTEM_COLUMN_WIDTH_CODE_ID = 'system_column_width';
+    const string SYSTEM_COLUMN_HIDDEN_USER = 'hidden user table column (system)';
+    const string SYSTEM_COLUMN_HIDDEN_USER_CODE_ID = 'system_column_hidden_user';
+    const string SYSTEM_COLUMN_PIVOT_PHRASE = 'pivot phrase table column (system)';
+    const string SYSTEM_COLUMN_PIVOT_PHRASE_CODE_ID = 'system_column_pivot_phrase';
+    const string SYSTEM_ROW = 'row (system)';
+    const string SYSTEM_ROW_CODE_ID = 'system_row';
+    const string SYSTEM_ROW_PHRASE = 'phrase row (system)';
+    const string SYSTEM_ROW_PHRASE_CODE_ID = 'system_row_phrase';
+    const string SYSTEM_ROW_VERB = 'verb row (system)';
+    const string SYSTEM_ROW_VERB_CODE_ID = 'system_row_verb';
+    const string SYSTEM_ROW_DIRECTION = 'direction row (system)';
+    const string SYSTEM_ROW_DIRECTION_CODE_ID = 'system_row_direction';
+    const string SYSTEM_ROW_FILTER = 'filter row (system)';
+    const string SYSTEM_ROW_FILTER_CODE_ID = 'system_row_filter';
+    const string SYSTEM_ROW_ORDER = 'order row (system)';
+    const string SYSTEM_ROW_ORDER_CODE_ID = 'system_row_order';
+    const string SYSTEM_ROW_ORDER_RULE = 'order rule row (system)';
+    const string SYSTEM_ROW_ORDER_RULE_CODE_ID = 'system_row_order_rule';
+    const string SYSTEM_ROW_LIMIT = 'limit row (system)';
+    const string SYSTEM_ROW_LIMIT_CODE_ID = 'system_row_limit';
+    const string SYSTEM_ROW_PAGE_SIZE = 'page size row (system)';
+    const string SYSTEM_ROW_PAGE_SIZE_CODE_ID = 'system_row_page_size';
+    const string SYSTEM_ROW_PAGE = 'page row (system)';
+    const string SYSTEM_ROW_PAGE_CODE_ID = 'system_row_page';
+    const string SYSTEM_ROW_SHOW_ALL = 'show all row (system)';
+    const string SYSTEM_ROW_SHOW_ALL_CODE_ID = 'system_row_show_all';
+    const string SYSTEM_ROW_FROZEN = 'frozen row (system)';
+    const string SYSTEM_ROW_FROZEN_CODE_ID = 'system_row_frozen';
+    const string SYSTEM_ROW_PINNED = 'pinned row (system)';
+    const string SYSTEM_ROW_PINNED_CODE_ID = 'system_row_pinned';
+    const string SYSTEM_ROW_HIDDEN_USER = 'hidden user row (system)';
+    const string SYSTEM_ROW_HIDDEN_USER_CODE_ID = 'system_row_hidden_user';
+    const string SYSTEM_ROW_EMPTY = 'empty row (system)';
+    const string SYSTEM_ROW_EMPTY_CODE_ID = 'system_row_empty';
+    // the button of a table to add a row, a new child of the row phrase in the sandbox of the user, and the button
+    // to delete a row that the user has added, set by "<table phrase> has a <keyword>"
+    const string SYSTEM_ROW_ADD = 'add row (system)';
+    const string SYSTEM_ROW_ADD_CODE_ID = 'system_row_add';
+    const string SYSTEM_ROW_DELETE = 'delete row (system)';
+    const string SYSTEM_ROW_DELETE_CODE_ID = 'system_row_delete';
+    // a phrase that the add view asks for or offers for each new row, set by "<<table phrase> has a <phrase>> can be
+    // <keyword>" e.g. the potential loss of a new global problem
+    const string SYSTEM_ADD_MANDATORY = 'mandatory add (system)';
+    const string SYSTEM_ADD_MANDATORY_CODE_ID = 'system_add_mandatory';
+    const string SYSTEM_ADD_SUGGESTED = 'suggested add (system)';
+    const string SYSTEM_ADD_SUGGESTED_CODE_ID = 'system_add_suggested';
+    const string SYSTEM_HIERARCHY = 'hierarchy (system)';
+    const string SYSTEM_HIERARCHY_CODE_ID = 'system_hierarchy';
+    const string SYSTEM_HIERARCHY_VERB = 'verb hierarchy (system)';
+    const string SYSTEM_HIERARCHY_VERB_CODE_ID = 'system_hierarchy_verb';
+    const string SYSTEM_HIERARCHY_EXPAND = 'expand hierarchy (system)';
+    const string SYSTEM_HIERARCHY_EXPAND_CODE_ID = 'system_hierarchy_expand';
+    const string SYSTEM_HIERARCHY_MAX_DEPTH = 'max depth hierarchy (system)';
+    const string SYSTEM_HIERARCHY_MAX_DEPTH_CODE_ID = 'system_hierarchy_max_depth';
+    const string SYSTEM_HIERARCHY_INDENT = 'indent hierarchy (system)';
+    const string SYSTEM_HIERARCHY_INDENT_CODE_ID = 'system_hierarchy_indent';
+    const string SYSTEM_HIERARCHY_PARENT_VALUE = 'parent value hierarchy (system)';
+    const string SYSTEM_HIERARCHY_PARENT_VALUE_CODE_ID = 'system_hierarchy_parent_value';
+    const string SYSTEM_HIERARCHY_ORPHANS = 'orphans hierarchy (system)';
+    const string SYSTEM_HIERARCHY_ORPHANS_CODE_ID = 'system_hierarchy_orphans';
+    const string SYSTEM_HIERARCHY_MULTI_PARENT = 'multi parent hierarchy (system)';
+    const string SYSTEM_HIERARCHY_MULTI_PARENT_CODE_ID = 'system_hierarchy_multi_parent';
+    const string SYSTEM_HIERARCHY_SORT_SCOPE = 'sort scope hierarchy (system)';
+    const string SYSTEM_HIERARCHY_SORT_SCOPE_CODE_ID = 'system_hierarchy_sort_scope';
+    const string SYSTEM_VALUE = 'value (system)';
+    const string SYSTEM_VALUE_CODE_ID = 'system_value';
+    const string SYSTEM_VALUE_TYPE = 'type value (system)';
+    const string SYSTEM_VALUE_TYPE_CODE_ID = 'system_value_type';
+    const string SYSTEM_VALUE_FORMAT = 'format value (system)';
+    const string SYSTEM_VALUE_FORMAT_CODE_ID = 'system_value_format';
+    const string SYSTEM_VALUE_UNIT = 'unit value (system)';
+    const string SYSTEM_VALUE_UNIT_CODE_ID = 'system_value_unit';
+    const string SYSTEM_VALUE_SCALE = 'scale value (system)';
+    const string SYSTEM_VALUE_SCALE_CODE_ID = 'system_value_scale';
+    const string SYSTEM_VALUE_TIME = 'time value (system)';
+    const string SYSTEM_VALUE_TIME_CODE_ID = 'system_value_time';
+    const string SYSTEM_VALUE_SOURCE_MODE = 'source mode value (system)';
+    const string SYSTEM_VALUE_SOURCE_MODE_CODE_ID = 'system_value_source_mode';
+    const string SYSTEM_VALUE_SHOW_SOURCE = 'show source value (system)';
+    const string SYSTEM_VALUE_SHOW_SOURCE_CODE_ID = 'system_value_show_source';
+    const string SYSTEM_VALUE_SHOW_CONFIDENCE = 'show confidence value (system)';
+    const string SYSTEM_VALUE_SHOW_CONFIDENCE_CODE_ID = 'system_value_show_confidence';
+    const string SYSTEM_VALUE_MISSING = 'missing value (system)';
+    const string SYSTEM_VALUE_MISSING_CODE_ID = 'system_value_missing';
+    const string SYSTEM_VALUE_ALIGN = 'align value (system)';
+    const string SYSTEM_VALUE_ALIGN_CODE_ID = 'system_value_align';
+    const string SYSTEM_VALUE_TRUNCATE = 'truncate value (system)';
+    const string SYSTEM_VALUE_TRUNCATE_CODE_ID = 'system_value_truncate';
+    const string SYSTEM_VALUE_CONDITIONAL_STYLE = 'conditional style value (system)';
+    const string SYSTEM_VALUE_CONDITIONAL_STYLE_CODE_ID = 'system_value_conditional_style';
+    const string SYSTEM_VALUE_DELTA = 'delta value (system)';
+    const string SYSTEM_VALUE_DELTA_CODE_ID = 'system_value_delta';
+    const string SYSTEM_VALUE_EDITABLE = 'editable value (system)';
+    const string SYSTEM_VALUE_EDITABLE_CODE_ID = 'system_value_editable';
+    const string SYSTEM_VALUE_UNMATCHED = 'unmatched values value (system)';
+    const string SYSTEM_VALUE_UNMATCHED_CODE_ID = 'system_value_unmatched';
+    const string SYSTEM_AGGREGATION = 'aggregation (system)';
+    const string SYSTEM_AGGREGATION_CODE_ID = 'system_aggregation';
+    const string SYSTEM_TOTALS_ROW = 'totals row aggregation (system)';
+    const string SYSTEM_TOTALS_ROW_CODE_ID = 'system_totals_row';
+    const string SYSTEM_TOTALS_COLUMN = 'totals column aggregation (system)';
+    const string SYSTEM_TOTALS_COLUMN_CODE_ID = 'system_totals_column';
+    const string SYSTEM_SUBTOTALS = 'subtotals aggregation (system)';
+    const string SYSTEM_SUBTOTALS_CODE_ID = 'system_subtotals';
+    const string SYSTEM_AGGREGATION_FUNCTION = 'function aggregation (system)';
+    const string SYSTEM_AGGREGATION_FUNCTION_CODE_ID = 'system_aggregation_function';
+    const string SYSTEM_AGGREGATION_SCOPE = 'scope aggregation (system)';
+    const string SYSTEM_AGGREGATION_SCOPE_CODE_ID = 'system_aggregation_scope';
+    const string SYSTEM_HEADER = 'header (system)';
+    const string SYSTEM_HEADER_CODE_ID = 'system_header';
+    const string SYSTEM_HEADER_LABEL = 'label header (system)';
+    const string SYSTEM_HEADER_LABEL_CODE_ID = 'system_header_label';
+    const string SYSTEM_HEADER_ROTATE = 'rotate header (system)';
+    const string SYSTEM_HEADER_ROTATE_CODE_ID = 'system_header_rotate';
+    const string SYSTEM_HEADER_SHOW_UNIT = 'show unit header (system)';
+    const string SYSTEM_HEADER_SHOW_UNIT_CODE_ID = 'system_header_show_unit';
+    const string SYSTEM_HEADER_TOOLTIP = 'tooltip header (system)';
+    const string SYSTEM_HEADER_TOOLTIP_CODE_ID = 'system_header_tooltip';
+    const string SYSTEM_ROW_LABEL_MODE = 'row label mode header (system)';
+    const string SYSTEM_ROW_LABEL_MODE_CODE_ID = 'system_row_label_mode';
+    const string SYSTEM_LAYOUT = 'layout (system)';
+    const string SYSTEM_LAYOUT_CODE_ID = 'system_layout';
+    const string SYSTEM_TITLE = 'title layout (system)';
+    const string SYSTEM_TITLE_CODE_ID = 'system_title';
+    const string SYSTEM_CAPTION = 'caption layout (system)';
+    const string SYSTEM_CAPTION_CODE_ID = 'system_caption';
+    const string SYSTEM_DENSITY = 'density layout (system)';
+    const string SYSTEM_DENSITY_CODE_ID = 'system_density';
+    const string SYSTEM_STRIPED = 'striped layout (system)';
+    const string SYSTEM_STRIPED_CODE_ID = 'system_striped';
+    const string SYSTEM_BORDERS = 'borders layout (system)';
+    const string SYSTEM_BORDERS_CODE_ID = 'system_borders';
+    const string SYSTEM_TRANSPOSE = 'transpose layout (system)';
+    const string SYSTEM_TRANSPOSE_CODE_ID = 'system_transpose';
+    const string SYSTEM_MAX_WIDTH = 'max width layout (system)';
+    const string SYSTEM_MAX_WIDTH_CODE_ID = 'system_max_width';
+    const string SYSTEM_RESPONSIVE_MODE = 'responsive mode layout (system)';
+    const string SYSTEM_RESPONSIVE_MODE_CODE_ID = 'system_responsive_mode';
+    const string SYSTEM_BACKGROUND = 'background layout (system)';
+    const string SYSTEM_BACKGROUND_CODE_ID = 'system_background';
+    const string SYSTEM_DESIGN = 'design layout (system)';
+    const string SYSTEM_DESIGN_CODE_ID = 'system_design';
+    const string SYSTEM_INTERACTION = 'interaction (system)';
+    const string SYSTEM_INTERACTION_CODE_ID = 'system_interaction';
+    const string SYSTEM_SORTABLE = 'sortable interaction (system)';
+    const string SYSTEM_SORTABLE_CODE_ID = 'system_sortable';
+    const string SYSTEM_FILTERABLE = 'filterable interaction (system)';
+    const string SYSTEM_FILTERABLE_CODE_ID = 'system_filterable';
+    const string SYSTEM_SEARCHABLE = 'searchable interaction (system)';
+    const string SYSTEM_SEARCHABLE_CODE_ID = 'system_searchable';
+    const string SYSTEM_SELECTABLE = 'selectable interaction (system)';
+    const string SYSTEM_SELECTABLE_CODE_ID = 'system_selectable';
+    const string SYSTEM_DRILLDOWN = 'drilldown interaction (system)';
+    const string SYSTEM_DRILLDOWN_CODE_ID = 'system_drilldown';
+    const string SYSTEM_REORDERABLE = 'reorderable interaction (system)';
+    const string SYSTEM_REORDERABLE_CODE_ID = 'system_reorderable';
+    const string SYSTEM_RESIZABLE = 'resizable interaction (system)';
+    const string SYSTEM_RESIZABLE_CODE_ID = 'system_resizable';
+    const string SYSTEM_REFRESH_MODE = 'refresh mode interaction (system)';
+    const string SYSTEM_REFRESH_MODE_CODE_ID = 'system_refresh_mode';
+    const string SYSTEM_CONTEXT = 'context (system)';
+    const string SYSTEM_CONTEXT_CODE_ID = 'system_context';
+    const string SYSTEM_VIEW_OWNER = 'view owner context (system)';
+    const string SYSTEM_VIEW_OWNER_CODE_ID = 'system_view_owner';
+    const string SYSTEM_VIEW_SHARED = 'view shared context (system)';
+    const string SYSTEM_VIEW_SHARED_CODE_ID = 'system_view_shared';
+    const string SYSTEM_LANGUAGE = 'language context (system)';
+    const string SYSTEM_LANGUAGE_CODE_ID = 'system_language';
+    const string SYSTEM_PROFILE = 'profile context (system)';
+    const string SYSTEM_PROFILE_CODE_ID = 'system_profile';
+    const string SYSTEM_TIME_REFERENCE = 'time reference context (system)';
+    const string SYSTEM_TIME_REFERENCE_CODE_ID = 'system_time_reference';
+    const string SYSTEM_EXPORT = 'export (system)';
+    const string SYSTEM_EXPORT_CODE_ID = 'system_export';
+    const string SYSTEM_EXPORT_FORMATS = 'formats export (system)';
+    const string SYSTEM_EXPORT_FORMATS_CODE_ID = 'system_export_formats';
+    const string SYSTEM_EXPORT_SCOPE = 'scope export (system)';
+    const string SYSTEM_EXPORT_SCOPE_CODE_ID = 'system_export_scope';
+    const string SYSTEM_EXPORT_INCLUDE_SOURCES = 'include sources export (system)';
+    const string SYSTEM_EXPORT_INCLUDE_SOURCES_CODE_ID = 'system_export_include_sources';
+    const string SYSTEM_STATE = 'state (system)';
+    const string SYSTEM_STATE_CODE_ID = 'system_state';
+    const string SYSTEM_PERSIST_USER_CHANGES = 'persist user changes state (system)';
+    const string SYSTEM_PERSIST_USER_CHANGES_CODE_ID = 'system_persist_user_changes';
+    const string SYSTEM_RESET_TO_DEFAULT = 'reset to default state (system)';
+    const string SYSTEM_RESET_TO_DEFAULT_CODE_ID = 'system_reset_to_default';
+    const string SYSTEM_VIEW_VERSION = 'view version state (system)';
+    const string SYSTEM_VIEW_VERSION_CODE_ID = 'system_view_version';
     // the number of digits shown of a number, defined in base_phrases.json like the column tiers:
     // a view, a value or a result is assigned to a precision tier with "<phrase> can be <tier>",
     // the default tier is used if none is assigned; the number of digits of each tier is set in
@@ -273,6 +544,8 @@ class triples
         self::FIELD_LIMIT_UP => self::FIELD_LIMIT_UP_CODE_ID,
         self::FIELD_LIMIT_DOWN => self::FIELD_LIMIT_DOWN_CODE_ID,
         self::FIELD_STEP => self::FIELD_STEP_CODE_ID,
+        self::CALCULATOR_DECIMALS => self::CALCULATOR_DECIMALS_CODE_ID,
+        self::CALCULATOR_RESULT_WIDTH => self::CALCULATOR_RESULT_WIDTH_CODE_ID,
     ];
     // the types of a process catch field by their code id
     const array FIELD_TYPES = [
@@ -368,6 +641,180 @@ class triples
     const string CALCULATOR_HIGHLIGHT_CODE_ID = 'system_calculator_highlight';
     const string CALCULATOR_SIGNED = 'calculator signed';
     const string CALCULATOR_SIGNED_CODE_ID = 'system_calculator_signed';
+    const string CALCULATOR_NUMBER_NOTE = 'calculator number note';
+    const string CALCULATOR_NUMBER_NOTE_CODE_ID = 'system_calculator_number_note';
+    // flag: an added instance of a repeated input gets the source of the first instance
+    const string CALCULATOR_SOURCE = 'calculator source';
+    const string CALCULATOR_SOURCE_CODE_ID = 'system_calculator_source';
+    const string CALCULATOR_SECTION = 'calculator section';
+    const string CALCULATOR_SECTION_CODE_ID = 'system_calculator_section';
+    const string CALCULATOR_ROW_NUMBER = 'calculator row number';
+    const string CALCULATOR_ROW_NUMBER_CODE_ID = 'system_calculator_row_number';
+    const string CALCULATOR_PHRASE_COLUMN = 'calculator phrase column';
+    const string CALCULATOR_PHRASE_COLUMN_CODE_ID = 'system_calculator_phrase_column';
+    const string CALCULATOR_COLUMN_UNIT = 'calculator column unit';
+    const string CALCULATOR_COLUMN_UNIT_CODE_ID = 'system_calculator_column_unit';
+    const string CALCULATOR_PAGE_INDEPENDENT = 'calculator page independent';
+    const string CALCULATOR_PAGE_INDEPENDENT_CODE_ID = 'system_calculator_page_independent';
+    // flag: the cells of a detail table column are number fields of the save form e.g. the price of a holding
+    const string CALCULATOR_EDITABLE = 'calculator editable';
+    const string CALCULATOR_EDITABLE_CODE_ID = 'system_calculator_editable';
+    // the flags of a detail table and of its columns by their code id
+    const array CALCULATOR_DETAIL_FLAGS = [
+        self::CALCULATOR_PAGE_INDEPENDENT => self::CALCULATOR_PAGE_INDEPENDENT_CODE_ID,
+        self::CALCULATOR_EDITABLE => self::CALCULATOR_EDITABLE_CODE_ID,
+        self::CALCULATOR_SECTION => self::CALCULATOR_SECTION_CODE_ID,
+        self::CALCULATOR_ROW_NUMBER => self::CALCULATOR_ROW_NUMBER_CODE_ID,
+        self::CALCULATOR_PHRASE_COLUMN => self::CALCULATOR_PHRASE_COLUMN_CODE_ID,
+        self::CALCULATOR_COLUMN_UNIT => self::CALCULATOR_COLUMN_UNIT_CODE_ID,
+    ];
+    // the place of the unit of the numbers of a row of the result table, set on the row, its row group or the page
+    // phrase; without one the first header names a unit of the whole table, the hint a unit of the row, else each cell
+    // the unit only below the label of the row and never in a cell
+    const string CALCULATOR_UNIT_IN_ROW = 'calculator unit in row';
+    const string CALCULATOR_UNIT_IN_ROW_CODE_ID = 'system_calculator_unit_in_row';
+    // the unit behind each number, even if the header or the hint names it
+    const string CALCULATOR_UNIT_IN_EACH_CELL = 'calculator unit in each cell';
+    const string CALCULATOR_UNIT_IN_EACH_CELL_CODE_ID = 'system_calculator_unit_in_each_cell';
+    // the unit behind each number if all numbers of the row share it, else the units below the label of the row
+    const string CALCULATOR_UNIT_IN_ALL_CELLS = 'calculator unit in all cells';
+    const string CALCULATOR_UNIT_IN_ALL_CELLS_CODE_ID = 'system_calculator_unit_in_all_cells';
+    // the unit only behind the first or the last number of the row
+    const string CALCULATOR_UNIT_IN_FIRST_CELL = 'calculator unit in first cell';
+    const string CALCULATOR_UNIT_IN_FIRST_CELL_CODE_ID = 'system_calculator_unit_in_first_cell';
+    const string CALCULATOR_UNIT_IN_LAST_CELL = 'calculator unit in last cell';
+    const string CALCULATOR_UNIT_IN_LAST_CELL_CODE_ID = 'system_calculator_unit_in_last_cell';
+    // the form of the unit: by the words e.g. "trillion USD per year", the scaling by its symbol e.g. "tn USD per
+    // year" or both by their symbols e.g. "tn USD/a"; without one the scaling by its word and the unit by its symbol
+    const string CALCULATOR_UNIT_LONG = 'calculator unit long';
+    const string CALCULATOR_UNIT_LONG_CODE_ID = 'system_calculator_unit_long';
+    const string CALCULATOR_UNIT_MIDDLE = 'calculator unit middle';
+    const string CALCULATOR_UNIT_MIDDLE_CODE_ID = 'system_calculator_unit_middle';
+    const string CALCULATOR_UNIT_SHORT = 'calculator unit short';
+    const string CALCULATOR_UNIT_SHORT_CODE_ID = 'system_calculator_unit_short';
+    // flag: the unit links to the page of the unit phrase
+    const string CALCULATOR_UNIT_LINK = 'calculator unit link';
+    const string CALCULATOR_UNIT_LINK_CODE_ID = 'system_calculator_unit_link';
+    // flag: the panel with the assumptions of the page is on the right side of the result box instead of the left
+    const string CALCULATOR_PANEL_RIGHT = 'calculator panel right';
+    const string CALCULATOR_PANEL_RIGHT_CODE_ID = 'system_calculator_panel_right';
+    // the places and the forms of a unit in the order in which they win if a row has more than one
+    const array CALCULATOR_UNIT_PLACES = [
+        self::CALCULATOR_UNIT_IN_ROW => self::CALCULATOR_UNIT_IN_ROW_CODE_ID,
+        self::CALCULATOR_UNIT_IN_EACH_CELL => self::CALCULATOR_UNIT_IN_EACH_CELL_CODE_ID,
+        self::CALCULATOR_UNIT_IN_ALL_CELLS => self::CALCULATOR_UNIT_IN_ALL_CELLS_CODE_ID,
+        self::CALCULATOR_UNIT_IN_FIRST_CELL => self::CALCULATOR_UNIT_IN_FIRST_CELL_CODE_ID,
+        self::CALCULATOR_UNIT_IN_LAST_CELL => self::CALCULATOR_UNIT_IN_LAST_CELL_CODE_ID,
+    ];
+    const array CALCULATOR_UNIT_FORMS = [
+        self::CALCULATOR_UNIT_LONG => self::CALCULATOR_UNIT_LONG_CODE_ID,
+        self::CALCULATOR_UNIT_MIDDLE => self::CALCULATOR_UNIT_MIDDLE_CODE_ID,
+        self::CALCULATOR_UNIT_SHORT => self::CALCULATOR_UNIT_SHORT_CODE_ID,
+    ];
+    const array CALCULATOR_UNIT_FLAGS = [
+        ...self::CALCULATOR_UNIT_PLACES,
+        ...self::CALCULATOR_UNIT_FORMS,
+        self::CALCULATOR_UNIT_LINK => self::CALCULATOR_UNIT_LINK_CODE_ID,
+    ];
+    const string CALCULATOR_FILE_IMPORT = 'calculator file import';
+    const string CALCULATOR_FILE_IMPORT_CODE_ID = 'system_calculator_file_import';
+    const string CALCULATOR_DOWNLOAD = 'calculator download';
+    const string CALCULATOR_DOWNLOAD_CODE_ID = 'system_calculator_download';
+    const string CALCULATOR_REPORT = 'calculator printable report';
+    const string CALCULATOR_REPORT_CODE_ID = 'system_calculator_printable_report';
+    const string CALCULATOR_COPY = 'calculator copy';
+    const string CALCULATOR_COPY_CODE_ID = 'system_calculator_copy';
+    // the own save button of a list, whose fields join a form of their own e.g. "Save FX rates"
+    const string CALCULATOR_SAVE = 'calculator save';
+    const string CALCULATOR_SAVE_CODE_ID = 'system_calculator_save';
+    const string CALCULATOR_CASE = 'calculator case';
+    const string CALCULATOR_CASE_CODE_ID = 'system_calculator_case';
+    // a selector option that walks the "is alternative follower of" order e.g. the bank report order of the holdings
+    const string CALCULATOR_ALTERNATIVE_ORDER = 'calculator alternative order';
+    const string CALCULATOR_ALTERNATIVE_ORDER_CODE_ID = 'system_calculator_alternative_order';
+    // an item that is also shown on the simple page (views::SIMPLE_CALCULATOR): the description of the triple is its
+    // short label and the calculator hint of the triple its short text
+    const string CALCULATOR_SIMPLE = 'calculator simple';
+    const string CALCULATOR_SIMPLE_CODE_ID = 'system_calculator_simple';
+    // the buttons of a calculator list or table by their code id
+    const array CALCULATOR_BUTTONS = [
+        self::CALCULATOR_FILE_IMPORT => self::CALCULATOR_FILE_IMPORT_CODE_ID,
+        self::CALCULATOR_DOWNLOAD => self::CALCULATOR_DOWNLOAD_CODE_ID,
+        self::CALCULATOR_REPORT => self::CALCULATOR_REPORT_CODE_ID,
+        self::CALCULATOR_COPY => self::CALCULATOR_COPY_CODE_ID,
+        self::CALCULATOR_SAVE => self::CALCULATOR_SAVE_CODE_ID,
+    ];
+    const string CALCULATOR_NOTE = 'calculator note';
+    const string CALCULATOR_NOTE_CODE_ID = 'system_calculator_note';
+    const string CALCULATOR_CHECK = 'calculator check';
+    const string CALCULATOR_CHECK_CODE_ID = 'system_calculator_check';
+    const string CALCULATOR_DIAGRAM = 'calculator diagram';
+    const string CALCULATOR_DIAGRAM_CODE_ID = 'system_calculator_diagram';
+    // the blocks of a calculator page besides the tables by their code id
+    const array CALCULATOR_BLOCKS = [
+        self::CALCULATOR_NOTE => self::CALCULATOR_NOTE_CODE_ID,
+        self::CALCULATOR_CHECK => self::CALCULATOR_CHECK_CODE_ID,
+        self::CALCULATOR_DIAGRAM => self::CALCULATOR_DIAGRAM_CODE_ID,
+    ];
+    const string CALCULATOR_SLIDER = 'calculator slider';
+    const string CALCULATOR_SLIDER_CODE_ID = 'system_calculator_slider';
+    const string CALCULATOR_PRESET = 'calculator preset';
+    const string CALCULATOR_PRESET_CODE_ID = 'system_calculator_preset';
+    const string CALCULATOR_TAG = 'calculator tag';
+    const string CALCULATOR_TAG_CODE_ID = 'system_calculator_tag';
+    const string CALCULATOR_MORE = 'calculator more';
+    const string CALCULATOR_MORE_CODE_ID = 'system_calculator_more';
+    // the text whose source placeholders give the order of the numbers of the sources of a page
+    const string CALCULATOR_SOURCES = 'calculator sources';
+    const string CALCULATOR_SOURCES_CODE_ID = 'system_calculator_sources';
+    const string CALCULATOR_ARGUMENT = 'calculator argument';
+    const string CALCULATOR_ARGUMENT_CODE_ID = 'system_calculator_argument';
+    const string CALCULATOR_VERDICT = 'calculator verdict';
+    const string CALCULATOR_VERDICT_CODE_ID = 'system_calculator_verdict';
+    const string CALCULATOR_SCALE = 'calculator scale';
+    const string CALCULATOR_SCALE_CODE_ID = 'system_calculator_scale';
+    const string CALCULATOR_DIFFERENCE = 'calculator difference';
+    const string CALCULATOR_DIFFERENCE_CODE_ID = 'system_calculator_difference';
+    const string CALCULATOR_CELL = 'calculator cell';
+    const string CALCULATOR_CELL_CODE_ID = 'system_calculator_cell';
+    const string CALCULATOR_SENSITIVITY = 'calculator sensitivity';
+    const string CALCULATOR_SENSITIVITY_CODE_ID = 'system_calculator_sensitivity';
+    // the number of units of a foreign currency that an exchange rate is stated for, 1 or 100, e.g. 100 for CHF per
+    // 100 DKK (fx_rate_convention.json); the page data adds it for the currencies of its units (phrase_data) and
+    // "Download FX" writes it as the pip of the csv
+    const string QUOTATION_UNIT = 'quotation unit';
+    // the elements of a calculator page for a decision e.g. a vote by their code id
+    const array CALCULATOR_PROPOSED = [
+        self::CALCULATOR_SLIDER => self::CALCULATOR_SLIDER_CODE_ID,
+        self::CALCULATOR_PRESET => self::CALCULATOR_PRESET_CODE_ID,
+        self::CALCULATOR_TAG => self::CALCULATOR_TAG_CODE_ID,
+        self::CALCULATOR_MORE => self::CALCULATOR_MORE_CODE_ID,
+        self::CALCULATOR_ARGUMENT => self::CALCULATOR_ARGUMENT_CODE_ID,
+        self::CALCULATOR_VERDICT => self::CALCULATOR_VERDICT_CODE_ID,
+        self::CALCULATOR_SCALE => self::CALCULATOR_SCALE_CODE_ID,
+        self::CALCULATOR_DIFFERENCE => self::CALCULATOR_DIFFERENCE_CODE_ID,
+        self::CALCULATOR_CELL => self::CALCULATOR_CELL_CODE_ID,
+        self::CALCULATOR_SENSITIVITY => self::CALCULATOR_SENSITIVITY_CODE_ID,
+    ];
+    const string CALCULATOR_COLOUR = 'calculator colour';
+    const string CALCULATOR_DECIMALS = 'calculator decimals';
+    const string CALCULATOR_DECIMALS_CODE_ID = 'system_calculator_decimals';
+    const string CALCULATOR_RESULT_WIDTH = 'calculator result width';
+    const string CALCULATOR_RESULT_WIDTH_CODE_ID = 'system_calculator_result_width';
+    const string CALCULATOR_WARNING = 'calculator warning';
+    const string CALCULATOR_WARNING_CODE_ID = 'system_calculator_warning';
+    const string CALCULATOR_READ_ONLY = 'calculator read only';
+    const string CALCULATOR_READ_ONLY_CODE_ID = 'system_calculator_read_only';
+    const string CALCULATOR_CHECKBOX = 'calculator checkbox';
+    const string CALCULATOR_CHECKBOX_CODE_ID = 'system_calculator_checkbox';
+    const string CALCULATOR_REPEAT = 'calculator repeat';
+    const string CALCULATOR_REPEAT_CODE_ID = 'system_calculator_repeat';
+    // the kinds of an input field of a calculator page by their code id
+    const array CALCULATOR_FIELD_KINDS = [
+        self::CALCULATOR_READ_ONLY => self::CALCULATOR_READ_ONLY_CODE_ID,
+        self::CALCULATOR_CHECKBOX => self::CALCULATOR_CHECKBOX_CODE_ID,
+        self::CALCULATOR_REPEAT => self::CALCULATOR_REPEAT_CODE_ID,
+    ];
     // the lists of a calculator page by their code id
     const array CALCULATOR_LISTS = [
         self::CALCULATOR_INPUT => self::CALCULATOR_INPUT_CODE_ID,
@@ -382,6 +829,9 @@ class triples
         self::CALCULATOR_HINT => self::CALCULATOR_HINT_CODE_ID,
         self::CALCULATOR_HIGHLIGHT => self::CALCULATOR_HIGHLIGHT_CODE_ID,
         self::CALCULATOR_SIGNED => self::CALCULATOR_SIGNED_CODE_ID,
+        self::CALCULATOR_NUMBER_NOTE => self::CALCULATOR_NUMBER_NOTE_CODE_ID,
+        self::CALCULATOR_SOURCE => self::CALCULATOR_SOURCE_CODE_ID,
+        self::CALCULATOR_WARNING => self::CALCULATOR_WARNING_CODE_ID,
     ];
     // the keywords of the calculator and of the input fields by their code id, which the data of a
     // phrase (see phrase_data) never walks through, because every page phrase links to them
@@ -390,6 +840,243 @@ class triples
         ...triples::CALCULATOR_PROPERTIES,
         ...triples::FIELD_PROPERTIES,
         ...triples::FIELD_TYPES,
+        ...triples::CALCULATOR_FIELD_KINDS,
+        ...triples::CALCULATOR_DETAIL_FLAGS,
+        ...triples::CALCULATOR_UNIT_FLAGS,
+        ...triples::CALCULATOR_BLOCKS,
+        ...triples::CALCULATOR_PROPOSED,
+        ...triples::CALCULATOR_BUTTONS,
+        self::CALCULATOR_CASE => self::CALCULATOR_CASE_CODE_ID,
+        // not proposed, because the calculator editor cannot change it yet (docs/llm/pending.md)
+        self::CALCULATOR_SOURCES => self::CALCULATOR_SOURCES_CODE_ID,
+        self::CALCULATOR_ALTERNATIVE_ORDER => self::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID,
+        self::CALCULATOR_SIMPLE => self::CALCULATOR_SIMPLE_CODE_ID,
+        self::CALCULATOR_DECIMALS => self::CALCULATOR_DECIMALS_CODE_ID,
+        self::CALCULATOR_RESULT_WIDTH => self::CALCULATOR_RESULT_WIDTH_CODE_ID,
+        // not proposed, because no renderer reads it yet (docs/llm/pending.md)
+        self::CALCULATOR_PANEL_RIGHT => self::CALCULATOR_PANEL_RIGHT_CODE_ID,
+    ];
+    // the add and the delete button of a table and the phrases that the add view asks for or offers for a new row
+    // (web phrase_list::add_view_phrases); the buttons and the add view wait for its javascript version (docs/llm/pending.md)
+    const array ADD_VIEW_KEYWORDS = [
+        self::SYSTEM_ROW_ADD => self::SYSTEM_ROW_ADD_CODE_ID,
+        self::SYSTEM_ROW_DELETE => self::SYSTEM_ROW_DELETE_CODE_ID,
+        self::SYSTEM_ADD_MANDATORY => self::SYSTEM_ADD_MANDATORY_CODE_ID,
+        self::SYSTEM_ADD_SUGGESTED => self::SYSTEM_ADD_SUGGESTED_CODE_ID,
+    ];
+    // the keywords of the definition of a table by their code id: the own columns, the own sorting and the
+    // parameters of editor_views.json; the phraseData walk stops at them like at the calculator keywords,
+    // because every table definition links to them, and a phrase with own columns adds the rows of its table
+    const array TABLE_KEYWORDS = [
+        self::TABLE_COLUMN => self::TABLE_COLUMN_CODE_ID,
+        self::TABLE_SORT => self::TABLE_SORT_CODE_ID,
+        self::SYSTEM_TABLE_PARAMETER => self::SYSTEM_TABLE_PARAMETER_CODE_ID,
+        self::SYSTEM_TABLE_COLUMN_PARAMETER => self::SYSTEM_TABLE_COLUMN_PARAMETER_CODE_ID,
+        self::SYSTEM_COLUMNS_ALL => self::SYSTEM_COLUMNS_ALL_CODE_ID,
+        self::SYSTEM_COLUMN_LEVEL => self::SYSTEM_COLUMN_LEVEL_CODE_ID,
+        self::SYSTEM_COLUMN_ORDER => self::SYSTEM_COLUMN_ORDER_CODE_ID,
+        self::SYSTEM_COLUMN_ORDER_RULE => self::SYSTEM_COLUMN_ORDER_RULE_CODE_ID,
+        self::SYSTEM_COLUMN_GROUPS => self::SYSTEM_COLUMN_GROUPS_CODE_ID,
+        self::SYSTEM_COLUMN_FROZEN => self::SYSTEM_COLUMN_FROZEN_CODE_ID,
+        self::SYSTEM_COLUMN_WIDTH => self::SYSTEM_COLUMN_WIDTH_CODE_ID,
+        self::SYSTEM_COLUMN_HIDDEN_USER => self::SYSTEM_COLUMN_HIDDEN_USER_CODE_ID,
+        self::SYSTEM_COLUMN_PIVOT_PHRASE => self::SYSTEM_COLUMN_PIVOT_PHRASE_CODE_ID,
+        self::SYSTEM_ROW => self::SYSTEM_ROW_CODE_ID,
+        self::SYSTEM_ROW_PHRASE => self::SYSTEM_ROW_PHRASE_CODE_ID,
+        self::SYSTEM_ROW_VERB => self::SYSTEM_ROW_VERB_CODE_ID,
+        self::SYSTEM_ROW_DIRECTION => self::SYSTEM_ROW_DIRECTION_CODE_ID,
+        self::SYSTEM_ROW_FILTER => self::SYSTEM_ROW_FILTER_CODE_ID,
+        self::SYSTEM_ROW_ORDER => self::SYSTEM_ROW_ORDER_CODE_ID,
+        self::SYSTEM_ROW_ORDER_RULE => self::SYSTEM_ROW_ORDER_RULE_CODE_ID,
+        self::SYSTEM_ROW_LIMIT => self::SYSTEM_ROW_LIMIT_CODE_ID,
+        self::SYSTEM_ROW_PAGE_SIZE => self::SYSTEM_ROW_PAGE_SIZE_CODE_ID,
+        self::SYSTEM_ROW_PAGE => self::SYSTEM_ROW_PAGE_CODE_ID,
+        self::SYSTEM_ROW_SHOW_ALL => self::SYSTEM_ROW_SHOW_ALL_CODE_ID,
+        self::SYSTEM_ROW_FROZEN => self::SYSTEM_ROW_FROZEN_CODE_ID,
+        self::SYSTEM_ROW_PINNED => self::SYSTEM_ROW_PINNED_CODE_ID,
+        self::SYSTEM_ROW_HIDDEN_USER => self::SYSTEM_ROW_HIDDEN_USER_CODE_ID,
+        self::SYSTEM_ROW_EMPTY => self::SYSTEM_ROW_EMPTY_CODE_ID,
+        ...triples::ADD_VIEW_KEYWORDS,
+        self::SYSTEM_HIERARCHY => self::SYSTEM_HIERARCHY_CODE_ID,
+        self::SYSTEM_HIERARCHY_VERB => self::SYSTEM_HIERARCHY_VERB_CODE_ID,
+        self::SYSTEM_HIERARCHY_EXPAND => self::SYSTEM_HIERARCHY_EXPAND_CODE_ID,
+        self::SYSTEM_HIERARCHY_MAX_DEPTH => self::SYSTEM_HIERARCHY_MAX_DEPTH_CODE_ID,
+        self::SYSTEM_HIERARCHY_INDENT => self::SYSTEM_HIERARCHY_INDENT_CODE_ID,
+        self::SYSTEM_HIERARCHY_PARENT_VALUE => self::SYSTEM_HIERARCHY_PARENT_VALUE_CODE_ID,
+        self::SYSTEM_HIERARCHY_ORPHANS => self::SYSTEM_HIERARCHY_ORPHANS_CODE_ID,
+        self::SYSTEM_HIERARCHY_MULTI_PARENT => self::SYSTEM_HIERARCHY_MULTI_PARENT_CODE_ID,
+        self::SYSTEM_HIERARCHY_SORT_SCOPE => self::SYSTEM_HIERARCHY_SORT_SCOPE_CODE_ID,
+        self::SYSTEM_VALUE => self::SYSTEM_VALUE_CODE_ID,
+        self::SYSTEM_VALUE_TYPE => self::SYSTEM_VALUE_TYPE_CODE_ID,
+        self::SYSTEM_VALUE_FORMAT => self::SYSTEM_VALUE_FORMAT_CODE_ID,
+        self::SYSTEM_VALUE_UNIT => self::SYSTEM_VALUE_UNIT_CODE_ID,
+        self::SYSTEM_VALUE_SCALE => self::SYSTEM_VALUE_SCALE_CODE_ID,
+        self::SYSTEM_VALUE_TIME => self::SYSTEM_VALUE_TIME_CODE_ID,
+        self::SYSTEM_VALUE_SOURCE_MODE => self::SYSTEM_VALUE_SOURCE_MODE_CODE_ID,
+        self::SYSTEM_VALUE_SHOW_SOURCE => self::SYSTEM_VALUE_SHOW_SOURCE_CODE_ID,
+        self::SYSTEM_VALUE_SHOW_CONFIDENCE => self::SYSTEM_VALUE_SHOW_CONFIDENCE_CODE_ID,
+        self::SYSTEM_VALUE_MISSING => self::SYSTEM_VALUE_MISSING_CODE_ID,
+        self::SYSTEM_VALUE_ALIGN => self::SYSTEM_VALUE_ALIGN_CODE_ID,
+        self::SYSTEM_VALUE_TRUNCATE => self::SYSTEM_VALUE_TRUNCATE_CODE_ID,
+        self::SYSTEM_VALUE_CONDITIONAL_STYLE => self::SYSTEM_VALUE_CONDITIONAL_STYLE_CODE_ID,
+        self::SYSTEM_VALUE_DELTA => self::SYSTEM_VALUE_DELTA_CODE_ID,
+        self::SYSTEM_VALUE_EDITABLE => self::SYSTEM_VALUE_EDITABLE_CODE_ID,
+        self::SYSTEM_VALUE_UNMATCHED => self::SYSTEM_VALUE_UNMATCHED_CODE_ID,
+        self::SYSTEM_AGGREGATION => self::SYSTEM_AGGREGATION_CODE_ID,
+        self::SYSTEM_TOTALS_ROW => self::SYSTEM_TOTALS_ROW_CODE_ID,
+        self::SYSTEM_TOTALS_COLUMN => self::SYSTEM_TOTALS_COLUMN_CODE_ID,
+        self::SYSTEM_SUBTOTALS => self::SYSTEM_SUBTOTALS_CODE_ID,
+        self::SYSTEM_AGGREGATION_FUNCTION => self::SYSTEM_AGGREGATION_FUNCTION_CODE_ID,
+        self::SYSTEM_AGGREGATION_SCOPE => self::SYSTEM_AGGREGATION_SCOPE_CODE_ID,
+        self::SYSTEM_HEADER => self::SYSTEM_HEADER_CODE_ID,
+        self::SYSTEM_HEADER_LABEL => self::SYSTEM_HEADER_LABEL_CODE_ID,
+        self::SYSTEM_HEADER_ROTATE => self::SYSTEM_HEADER_ROTATE_CODE_ID,
+        self::SYSTEM_HEADER_SHOW_UNIT => self::SYSTEM_HEADER_SHOW_UNIT_CODE_ID,
+        self::SYSTEM_HEADER_TOOLTIP => self::SYSTEM_HEADER_TOOLTIP_CODE_ID,
+        self::SYSTEM_ROW_LABEL_MODE => self::SYSTEM_ROW_LABEL_MODE_CODE_ID,
+        self::SYSTEM_LAYOUT => self::SYSTEM_LAYOUT_CODE_ID,
+        self::SYSTEM_TITLE => self::SYSTEM_TITLE_CODE_ID,
+        self::SYSTEM_CAPTION => self::SYSTEM_CAPTION_CODE_ID,
+        self::SYSTEM_DENSITY => self::SYSTEM_DENSITY_CODE_ID,
+        self::SYSTEM_STRIPED => self::SYSTEM_STRIPED_CODE_ID,
+        self::SYSTEM_BORDERS => self::SYSTEM_BORDERS_CODE_ID,
+        self::SYSTEM_TRANSPOSE => self::SYSTEM_TRANSPOSE_CODE_ID,
+        self::SYSTEM_MAX_WIDTH => self::SYSTEM_MAX_WIDTH_CODE_ID,
+        self::SYSTEM_RESPONSIVE_MODE => self::SYSTEM_RESPONSIVE_MODE_CODE_ID,
+        self::SYSTEM_BACKGROUND => self::SYSTEM_BACKGROUND_CODE_ID,
+        self::SYSTEM_DESIGN => self::SYSTEM_DESIGN_CODE_ID,
+        self::SYSTEM_INTERACTION => self::SYSTEM_INTERACTION_CODE_ID,
+        self::SYSTEM_SORTABLE => self::SYSTEM_SORTABLE_CODE_ID,
+        self::SYSTEM_FILTERABLE => self::SYSTEM_FILTERABLE_CODE_ID,
+        self::SYSTEM_SEARCHABLE => self::SYSTEM_SEARCHABLE_CODE_ID,
+        self::SYSTEM_SELECTABLE => self::SYSTEM_SELECTABLE_CODE_ID,
+        self::SYSTEM_DRILLDOWN => self::SYSTEM_DRILLDOWN_CODE_ID,
+        self::SYSTEM_REORDERABLE => self::SYSTEM_REORDERABLE_CODE_ID,
+        self::SYSTEM_RESIZABLE => self::SYSTEM_RESIZABLE_CODE_ID,
+        self::SYSTEM_REFRESH_MODE => self::SYSTEM_REFRESH_MODE_CODE_ID,
+        self::SYSTEM_CONTEXT => self::SYSTEM_CONTEXT_CODE_ID,
+        self::SYSTEM_VIEW_OWNER => self::SYSTEM_VIEW_OWNER_CODE_ID,
+        self::SYSTEM_VIEW_SHARED => self::SYSTEM_VIEW_SHARED_CODE_ID,
+        self::SYSTEM_LANGUAGE => self::SYSTEM_LANGUAGE_CODE_ID,
+        self::SYSTEM_PROFILE => self::SYSTEM_PROFILE_CODE_ID,
+        self::SYSTEM_TIME_REFERENCE => self::SYSTEM_TIME_REFERENCE_CODE_ID,
+        self::SYSTEM_EXPORT => self::SYSTEM_EXPORT_CODE_ID,
+        self::SYSTEM_EXPORT_FORMATS => self::SYSTEM_EXPORT_FORMATS_CODE_ID,
+        self::SYSTEM_EXPORT_SCOPE => self::SYSTEM_EXPORT_SCOPE_CODE_ID,
+        self::SYSTEM_EXPORT_INCLUDE_SOURCES => self::SYSTEM_EXPORT_INCLUDE_SOURCES_CODE_ID,
+        self::SYSTEM_STATE => self::SYSTEM_STATE_CODE_ID,
+        self::SYSTEM_PERSIST_USER_CHANGES => self::SYSTEM_PERSIST_USER_CHANGES_CODE_ID,
+        self::SYSTEM_RESET_TO_DEFAULT => self::SYSTEM_RESET_TO_DEFAULT_CODE_ID,
+        self::SYSTEM_VIEW_VERSION => self::SYSTEM_VIEW_VERSION_CODE_ID,
+    ];
+    // the keywords of a csv format (csv_keywords.json), so that a new csv format is a definition json and no code
+    const string CSV_SYSTEM = 'csv (system)';
+    const string CSV_SYSTEM_CODE_ID = 'system_csv';
+    const string CSV_HEADER_START = 'csv header start';
+    const string CSV_HEADER_START_CODE_ID = 'system_csv_header_start';
+    const string CSV_COLUMN = 'csv column';
+    const string CSV_COLUMN_CODE_ID = 'system_csv_column';
+    const string CSV_REQUIRED = 'csv required';
+    const string CSV_REQUIRED_CODE_ID = 'system_csv_required';
+    const string CSV_NUMBER = 'csv number';
+    const string CSV_NUMBER_CODE_ID = 'system_csv_number';
+    const string CSV_POSITIVE = 'csv positive';
+    const string CSV_POSITIVE_CODE_ID = 'system_csv_positive';
+    const string CSV_FALLBACK = 'csv fallback';
+    const string CSV_FALLBACK_CODE_ID = 'system_csv_fallback';
+    const string CSV_ROW_NAME = 'csv row name';
+    const string CSV_ROW_NAME_CODE_ID = 'system_csv_row_name';
+    const string CSV_ROW_DESCRIPTION = 'csv row description';
+    const string CSV_ROW_DESCRIPTION_CODE_ID = 'system_csv_row_description';
+    const string CSV_KIND = 'csv kind';
+    const string CSV_KIND_CODE_ID = 'system_csv_kind';
+    const string CSV_CONTEXT = 'csv context';
+    const string CSV_CONTEXT_CODE_ID = 'system_csv_context';
+    const string CSV_OPTIONAL = 'csv optional';
+    const string CSV_OPTIONAL_CODE_ID = 'system_csv_optional';
+    const string CSV_NAME = 'csv name';
+    const string CSV_NAME_CODE_ID = 'system_csv_name';
+    // the keywords of a csv format by their code id, which convert_csv finds the definition of a format by
+    const array CSV_KEYWORDS = [
+        self::CSV_SYSTEM => self::CSV_SYSTEM_CODE_ID,
+        self::CSV_HEADER_START => self::CSV_HEADER_START_CODE_ID,
+        self::CSV_COLUMN => self::CSV_COLUMN_CODE_ID,
+        self::CSV_REQUIRED => self::CSV_REQUIRED_CODE_ID,
+        self::CSV_NUMBER => self::CSV_NUMBER_CODE_ID,
+        self::CSV_POSITIVE => self::CSV_POSITIVE_CODE_ID,
+        self::CSV_FALLBACK => self::CSV_FALLBACK_CODE_ID,
+        self::CSV_ROW_NAME => self::CSV_ROW_NAME_CODE_ID,
+        self::CSV_ROW_DESCRIPTION => self::CSV_ROW_DESCRIPTION_CODE_ID,
+        self::CSV_KIND => self::CSV_KIND_CODE_ID,
+        self::CSV_CONTEXT => self::CSV_CONTEXT_CODE_ID,
+        self::CSV_OPTIONAL => self::CSV_OPTIONAL_CODE_ID,
+        self::CSV_NAME => self::CSV_NAME_CODE_ID,
+    ];
+    // the keyword of each parameter field of the table editor by its field key (SPEC of script/table_editor.js)
+    const array TABLE_EDITOR_KEYWORDS = [
+        'column_level' => self::SYSTEM_COLUMN_LEVEL,
+        'column_order_rule' => self::SYSTEM_COLUMN_ORDER_RULE,
+        'column_frozen' => self::SYSTEM_COLUMN_FROZEN,
+        'header_label' => self::SYSTEM_HEADER_LABEL,
+        'header_show_unit' => self::SYSTEM_HEADER_SHOW_UNIT,
+        'header_rotate' => self::SYSTEM_HEADER_ROTATE,
+        'column_pivot_phrase' => self::SYSTEM_COLUMN_PIVOT_PHRASE,
+        'row_phrase' => self::SYSTEM_ROW_PHRASE,
+        'row_verb' => self::SYSTEM_ROW_VERB,
+        'row_direction' => self::SYSTEM_ROW_DIRECTION,
+        'row_filter' => self::SYSTEM_ROW_FILTER,
+        'row_order' => self::SYSTEM_ROW_ORDER,
+        'row_limit' => self::SYSTEM_ROW_LIMIT,
+        'row_show_all' => self::SYSTEM_ROW_SHOW_ALL,
+        'row_page_size' => self::SYSTEM_ROW_PAGE_SIZE,
+        'row_empty' => self::SYSTEM_ROW_EMPTY,
+        'row_label_mode' => self::SYSTEM_ROW_LABEL_MODE,
+        'row_pinned' => self::SYSTEM_ROW_PINNED,
+        'hierarchy_verb' => self::SYSTEM_HIERARCHY_VERB,
+        'hierarchy_expand' => self::SYSTEM_HIERARCHY_EXPAND,
+        'hierarchy_max_depth' => self::SYSTEM_HIERARCHY_MAX_DEPTH,
+        'hierarchy_indent' => self::SYSTEM_HIERARCHY_INDENT,
+        'hierarchy_parent_value' => self::SYSTEM_HIERARCHY_PARENT_VALUE,
+        'hierarchy_orphans' => self::SYSTEM_HIERARCHY_ORPHANS,
+        'hierarchy_sort_scope' => self::SYSTEM_HIERARCHY_SORT_SCOPE,
+        'value_format' => self::SYSTEM_VALUE_FORMAT,
+        'value_scale' => self::SYSTEM_VALUE_SCALE,
+        'value_unit' => self::SYSTEM_VALUE_UNIT,
+        'value_missing' => self::SYSTEM_VALUE_MISSING,
+        'value_delta' => self::SYSTEM_VALUE_DELTA,
+        'value_show_source' => self::SYSTEM_VALUE_SHOW_SOURCE,
+        'value_show_confidence' => self::SYSTEM_VALUE_SHOW_CONFIDENCE,
+        'value_conditional_style' => self::SYSTEM_VALUE_CONDITIONAL_STYLE,
+        'value_align' => self::SYSTEM_VALUE_ALIGN,
+        'value_time' => self::SYSTEM_VALUE_TIME,
+        'value_source_mode' => self::SYSTEM_VALUE_SOURCE_MODE,
+        'totals_row' => self::SYSTEM_TOTALS_ROW,
+        'totals_column' => self::SYSTEM_TOTALS_COLUMN,
+        'subtotals' => self::SYSTEM_SUBTOTALS,
+        'aggregation_scope' => self::SYSTEM_AGGREGATION_SCOPE,
+        'title' => self::SYSTEM_TITLE,
+        'caption' => self::SYSTEM_CAPTION,
+        'density' => self::SYSTEM_DENSITY,
+        'striped' => self::SYSTEM_STRIPED,
+        'borders' => self::SYSTEM_BORDERS,
+        'max_width' => self::SYSTEM_MAX_WIDTH,
+        'transpose' => self::SYSTEM_TRANSPOSE,
+        'responsive_mode' => self::SYSTEM_RESPONSIVE_MODE,
+        'sortable' => self::SYSTEM_SORTABLE,
+        'searchable' => self::SYSTEM_SEARCHABLE,
+        'selectable' => self::SYSTEM_SELECTABLE,
+        'drilldown' => self::SYSTEM_DRILLDOWN,
+        'refresh_mode' => self::SYSTEM_REFRESH_MODE,
+        'language' => self::SYSTEM_LANGUAGE,
+        'time_reference' => self::SYSTEM_TIME_REFERENCE,
+        'profile' => self::SYSTEM_PROFILE,
+        'view_owner' => self::SYSTEM_VIEW_OWNER,
+        'view_shared' => self::SYSTEM_VIEW_SHARED,
+        'export_formats' => self::SYSTEM_EXPORT_FORMATS,
+        'export_scope' => self::SYSTEM_EXPORT_SCOPE,
+        'export_include_sources' => self::SYSTEM_EXPORT_INCLUDE_SOURCES,
+        'persist_user_changes' => self::SYSTEM_PERSIST_USER_CHANGES,
+        'view_version' => self::SYSTEM_VIEW_VERSION,
     ];
     const string SYSTEM_ERRORS = 'system errors';
     const string TABLE_NAME = 'table name';

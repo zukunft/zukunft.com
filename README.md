@@ -3,6 +3,8 @@
 ## Calculating with words
 
 > **New here?** Start with the plain-language intro: [The idea behind zukunft.com](docs/idea_and_intro.md) · [auf Deutsch](docs/idee_und_einstieg.md)
+>
+> **Questions?** See the [FAQ](docs/faq.md) · [auf Deutsch](docs/faq_de.md)
 
 This program should
 - be a [Giant Global Graph](https://en.wikipedia.org/wiki/Giant_Global_Graph) (GGG) browser
@@ -37,44 +39,90 @@ the logical order of the main objects is
 
 More in the detailed [object description](docs/code_objects.md) and [functions](docs/main_functions.md)
 
-## Development installation
+## Installation
 
-To install this version 0.0.3 on a [debian](https://wiki.debian.org/) system do as root e.g. in /home/your_user/:
+To install this version 0.0.3 on a [debian](https://wiki.debian.org/) 13 system (needed for PHP 8.4) do as root
+e.g. in /home/your_user/:
 
-1. Clone the repository:
-   ```bash
-   git clone -b develop https://github.com/zukunft/zukunft.com.git
-   ```
-   ```bash
-   chmod 777 zukunft.com/script/install.sh
-   ```
+Download only `install.sh` from the branch of the environment (`develop` for dev, `release` for test, `master` for prod),
+read it and start it:
+```bash
+wget https://raw.githubusercontent.com/zukunft/zukunft.com/develop/script/install.sh
+sudo bash install.sh
+```
+It asks for the settings and downloads the program. An empty answer selects the default, which is in brackets:
+- how to install: `[direct]`, `docker` or `ansible`
+- database: `[postgres]` or, only with `ansible`, `MySQL`
+- environment: `[dev]`, `test` or `prod`, which also sets the branch
+- each other setting that the pod needs e.g. `THIS_URL`; an empty answer creates a password
 
-2. Create the `.env` file based on the `.env.example` file and set at least the database
-   password, because for security reasons there is no default password:
-   ```bash
-   cp zukunft.com/.env.example zukunft.com/.env
-   nano zukunft.com/.env
-   ```
+If a pod is installed already, `install.sh` asks whether to `[upgrade]` or to `reinstall` it. The reinstall removes the pod
+with its database and asks all questions again. The default answers are the values of the existing `.env` (samples below),
+e.g. of `/var/www/.env`.
 
-   ```env
-   OS=debian (or "docker")
-   ENV=dev (or "test", "prod")
-   BRANCH=develop (or "release", "master")
-   DB=postgres (or "mysql")
-   PGSQL_USERNAME=zukunft
-   PGSQL_DATABASE=zukunft
-   PGSQL_PASSWORD=your_password_here
-   PGSQL_ADMIN_USERNAME=postgres
-   PGSQL_ADMIN_PASSWORD=admin_password_here
-   PGSQL_HOST=localhost (or "db")
-   ```
-   
-3. Start the application:
-   ```bash
-   sudo ./zukunft.com/script/install.sh
-   ```
+With the [ansible role](deploy/ansible/README.md) from this computer by ssh on another server:
+```bash
+sudo bash install.sh ansible --host=pod.example.org
+```
 
-If fine you should see the frontpage at [localhost/http/view.php](http://localhost/http/view.php)
+At the end the install repeats the settings with the created passwords in clear text. Save them, because the `.env` has
+only the hash of the server admin password and none of the other login passwords.
+The last line is e.g. "zukunft.com installation finished successfully". On a dev pod the start page is at
+[localhost/http/view.php](http://localhost/http/view.php). More in [install](docs/install.md), also for docker.
+
+To remove the pod, but not its database and its `.env` (more in [uninstall](docs/install.md#uninstall)):
+```bash
+sudo /var/www/html/script/uninstall.sh
+```
+
+### Upgrade from 0.0.2
+
+Only once, for the first prod installation of the release 0.0.3: **before the installation is started in `~/`,
+store the production user and data files of zukunft.com 0.0.2 in `~/zukunft_0_0_2_data/`**.
+
+After a successful install, delete the `zukunft_0_0_2_data` folder and the files from the server.
+
+### Samples of the .env
+
+A development pod on the own computer:
+```env
+OS=debian
+ENV=dev
+BRANCH=develop
+DB=postgres
+THIS_URL=http://localhost/
+PGSQL_HOST=localhost
+```
+
+A test pod with the release branch:
+```env
+OS=debian
+ENV=test
+BRANCH=release
+DB=postgres
+POD_NAME=test.example.org
+THIS_URL=https://test.example.org/
+PGSQL_HOST=localhost
+SERVER_ADMIN_IP=203.0.113.10
+```
+
+A production pod with the master branch:
+```env
+OS=debian
+ENV=prod
+BRANCH=master
+DB=postgres
+POD_NAME=example.org
+THIS_URL=https://www.example.org/
+PGSQL_HOST=localhost
+SERVER_ADMIN_IP=203.0.113.10
+SERVER_ADMIN_MAIL=admin@example.org
+```
+
+The passwords e.g. `PGSQL_PASSWORD`, `POD_SECRET` and `ADMIN_PW` come from `install.sh`. The login passwords are used only for
+the setup, so the install removes them from the deployed `.env`; the database admin password stays for a later
+setup of the database.
+`SERVER_ADMIN_IP` is the fixed ip of the admin who may open the server admin page.
 
 ## Planned changes
 

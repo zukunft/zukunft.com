@@ -34,6 +34,7 @@ the object structure is:
 ├── phrase_data - $phd - all data of one phrase in the import format with the database ids
 ├── xml_serializer - turning an array or object into XML using PHP
 ├── fig_ids - helper class for figure id lists
+├── formula_cache - $frm_cac - what a value update job reads of the formulas once for all results of its chain
 ├── formula_db - the database const for formula tables
 ├── group_db - the database const for group tables
 ├── group_id_list - functions for a list of group ids
@@ -48,32 +49,46 @@ the object structure is:
 ├── id_list - a base object for a list of database IDs
 ├── object_mapper - $map - a library class to collect the backend object mappings
 ├── server_guard - enforce the tls, session and file based IP / user whitelist guards
+├── startup_config - $cfg_sta - the configuration of the start page read directly from the database
 ├── system_object - $sys - a header object for the system data cache and execution time tracking
 ├── type_lists - helper class to combine all preloaded types in one class for the API
+├── convert_csv - $fmt_conv - convert a csv to a zukunft.com import by the phrases of its format
 ├── convert_wikipedia_table - convert a wikipedia table to a
 ├── import - $imp - import data - take a object from a json, yaml or XML message and trigger the object saves
 ├── import_convert_xbrl - convert an XBRL fileset to a zukunft.com import
-├── import_file - IMPORT a json in the zukunft.com exchange format
+├── import_file
+│   └── import_v002_file - $ivn - import a data json of zukunft.com 0.0.2 with the names of 0.0.3
+├── import_v002_files - $ivf - the names of the json files of the one-time import of zukunft.com 0.0.2
 ├── import_wikidata - retrieve and capture wikidata entity data
+├── import_wikidata_preview - what the wikidata import of a phrase would add to this pod
+├── json_key_scan - $jks - find the keys that are used twice in one object of a raw json text
+├── known_phrases - $knw - the words and triples of the main data that a converter uses as they are
 ├── update_put - $upd - save the changes of an update put message with the database ids
+├── translation - $trl - the texts of a named object in one other language
+├── translation_list - $trl_lst - the texts of a named object in the other languages
 ├── change_table_field - helper class to create the database view with the log table and field name
 ├── text_log - object to handle standard io logging
 ├── phr_ids - helper class for phrase id lists
 ├── trm_ids - helper class for term id lists
 ├── qlever - import of qlever nt and tsv files
 ├── ref_db - the database const for reference tables
+├── ref_link_conceptnet - read the 'is a' concepts of a name from conceptnet
 ├── ref_link_wikidata - link for the reference type wikidata
+├── ref_link_wikipedia - take over the description of a phrase from wikipedia
 ├── source_db - the database const for source tables
 ├── result_db - the database const for triple tables
 ├── sandbox_related - the related data of a sandbox object for its page tabs
+├── sandbox_translation - the translations of a sandbox object
 ├── user_service
 │   └── xml - to im- and export xml files
+├── access_log - $acc_log - count the requests per hour in the access log of the web server
 ├── ip_range_db - the database const for ip_range tables
 ├── job_cache_refresh implements job_exe - $job_refresh - the proactive cache refresh sweep backend job
 ├── job_db - the database const for job tables
 ├── job_db_cleanup implements job_exe - $job_clean - the database cleanup backend job
 ├── job_runner - $job_run - execute the pending non-interactive backend jobs
 ├── log - the simple log interface object
+├── pod_numbers - $pod_num - the numbers of the pod that the admin should know
 ├── sys_log_db - the database const for the system log table
 ├── system_time_list - $sys_tim_lst - a list of system error objects
 ├── user_list - a list of users
@@ -88,8 +103,10 @@ the object structure is:
 ├── word_db - the database const for word tables
 ├── word_rdf - the mapping to the RDF format
 ├── apiShared - constants used for the backend to frontend api of zukunft.com
-├── arithmeticShared - calculate a text with numbers, the four basic operations and brackets
+├── arithmeticShared - calculate a text with numbers, the four basic operations, the power, brackets and the math functions
 ├── expressionShared - common parts of the formula expressing handling used in front- and backend
+├── phrase_kindsShared - the kinds of the phrases of a number for a list function
+├── prior_operandShared - the operand of a formula that reads the number of the previous row
 ├── charsShared - const symbols used for the formula expressions
 ├── componentsShared - all component code id used in the code and some with name, id and comment used by the system
 ├── defShared - general system definitions used in frontend and backend
@@ -279,7 +296,7 @@ the object structure is:
 │       │           ├── db_cache_type_list - list of predefined system batch database cache types
 │       │           ├── language_form_list - a database based enum list of all languages
 │       │           ├── language_list - a database based enum list of all languages
-│       │           ├── change_action_list - the const for the change log action table
+│       │           ├── change_action_list - $cng_act_lst - the const for the change log action table
 │       │           ├── change_field_list - the const for the change log field table
 │       │           ├── change_table_list - to link coded functionality to a log log table
 │       │           ├── phrase_types - to link coded functionality to a word or a triple, which means to every phrase
@@ -287,9 +304,9 @@ the object structure is:
 │       │           ├── source_type_list - to link coded functionality to a source
 │       │           ├── protection_type_list - $ptc_typ - a database based enum list for the data protection types
 │       │           ├── share_type_list - a database based enum list for the data share types
-│       │           ├── job_status_list - list of predefined system batch jobs
+│       │           ├── job_status_list - $job_sta_lst - list of predefined system batch jobs
 │       │           ├── job_type_list - list of predefined system batch jobs
-│       │           ├── sys_log_function_list - to group the system log entries by function
+│       │           ├── sys_log_function_list - $log_fnc_lst - to group the system log entries by function
 │       │           ├── sys_log_level_list - list of the system log types
 │       │           ├── sys_log_status_list - list of the system log statuum
 │       │           ├── system_time_type_list - $sys_tim_typ_lst - the areas of the execution times e.g. a slow api request or one step of it
@@ -382,6 +399,8 @@ the object structure is:
 │       └── userUi - $usr - functions to create the HTML code to display the user setup and log information
 ├── TranslatorShared - $mtr - translates a message for the user into the user language
 ├── WorkflowShared - $wrk - defines which view to show next
+├── api_statusShared - $sts - the status lines of a slow api call or pdf before its answer
+├── mail_senderShared - send the mails of the pod e.g. the signup confirmation or the daily status report
 ├── json_fieldsShared - list of json field names used for the api and im- and export
 ├── libraryShared - $lib - some useful function e.g. for string handling
 ├── api_type_listShared - a list of parameters to configure the api message
@@ -407,6 +426,8 @@ the object structure is:
 ├── view_typesShared - db based ENUM of the view types
 ├── url_varShared - all names used for the url and the form field names
 ├── calculatorUi - read the calculator triples of a page phrase
+├── calculator_definition_reportUi - the pdf of the definition of a calculator
+├── calculator_reportUi - the pdf report of a calculator page
 ├── ui_baseUi
 │   ├── ui_im_exportUi - html user interface components for im- and export
 │   ├── ui_listUi - create the html for listed related to an object
@@ -425,7 +446,7 @@ the object structure is:
 ├── config_nodeUi - $cfn - one key of the read only tree of the system configuration
 ├── config_treeUi - $cft - the tree of the system configuration in config.yaml
 ├── data_objectUi - frontend cache object
-├── mail_senderUi - send the mails of the pod e.g. the signup confirmation
+├── list_sizeUi - the configured number of entries of the short and the more version of a list
 ├── number_formatUi - the unit and the decimals that a group of numbers is shown with
 ├── url_mapperUi - create human-readable or pod exchangeable urls
 ├── user_requestUi - bundle the context of a frontend user request
@@ -436,6 +457,10 @@ the object structure is:
 ├── html_namesUi - HTML language const used for the html zukunft.com frontend
 ├── html_selectorUi - $sel - to select a word (or formula or verb)
 ├── list_sortUi - deprecated placeholder of the fixed start page spreadsheet
+├── markdownUi - show a markdown document of /docs/ as html
+├── pdf_fontUi - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
+├── pdf_writerUi - a minimal writer for a pdf with text, tables and one jpeg image
+├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of the configuration in the docroot
 ├── rest_callUi - functions used by the frontend to call the backend api of zukunft.com
 ├── scopesUi - scope constants used for html frontend
 ├── sheetUi - create the html code to display a spreadsheet
@@ -447,6 +472,7 @@ the object structure is:
 ├── user_sandbox_displayUi - extends the user sandbox superclass for common display functions
 ├── sys_log_listUi - the display extension of the system error log api object
 ├── system_time_listUi - $sys_tim_lst - a list of measured request times e.g. the slow urls of the admin dashboard
+├── wikidata_importUi - the preview and the confirm of the import of the values of wikidata
 ├── type_listUi
 │   ├── change_action_listUi - the preloaded change log actions used for the html frontend
 │   ├── change_field_listUi - the preloaded change log fields used for the html frontend

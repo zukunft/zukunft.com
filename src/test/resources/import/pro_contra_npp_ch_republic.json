@@ -49,6 +49,10 @@
       "type": "time"
     },
     {
+      "name": "235",
+      "description": "the mass number of an isotope."
+    },
+    {
       "name": "assumed"
     },
     {
@@ -582,18 +586,10 @@
       ]
     },
     {
-      "name": "uranium 235",
-      "description": "the fissile isotope of uranium used in current reactors.",
-      "refs": [
-        {
-          "name": "Uranium-235",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "climate"
     },
     {
-      "name": "warming",
-      "description": "the rise of global average temperature."
+      "name": "warmer"
     },
     {
       "name": "waste",
@@ -823,6 +819,19 @@
       "name": "weapon uranium"
     },
     {
+      "name": "uranium 235",
+      "from": "uranium",
+      "verb": "kind of",
+      "to": "235",
+      "description": "the fissile isotope of uranium used in current reactors.",
+      "refs": [
+        {
+          "name": "Uranium-235",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
       "name": "natural uranium share",
       "from": "share",
       "verb": "of",
@@ -905,9 +914,9 @@
       "name": "radiation exposure"
     },
     {
-      "from": "warming",
-      "verb": "kind of",
-      "to": "global",
+      "from": "climate",
+      "verb": "can get",
+      "to": "warmer",
       "name": "global warming"
     },
     {
@@ -974,13 +983,13 @@
       "from": "tonne",
       "verb": "of",
       "to": "CO2",
-      "name": "CO2 tonne"
+      "name": "tonne CO2"
     },
     {
       "name": "EUR per tonne CO2",
       "from": "EUR",
       "verb": "per",
-      "to": "CO2 tonne",
+      "to": "tonne CO2",
       "description": "euros per tonne of CO2, a carbon price."
     },
     {

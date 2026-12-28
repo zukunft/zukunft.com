@@ -79,6 +79,7 @@ include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -106,6 +107,7 @@ use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -123,10 +125,25 @@ class triple_list extends sandbox_list_named
     public ?verb $vrb = null;     // show the graph elements related to this verb
     public foaf_direction $direction = foaf_direction::DOWN;  // either up, down or both
 
+    // the triples of this list by their link key for get_link_conflict
+    private array $link_lst = [];
+    // the number of triples of this list that are already in $link_lst
+    private int $link_count = 0;
+
 
     /*
      * construct and map
      */
+
+    /**
+     * reset also the link index, e.g. if a triple is removed from this list
+     */
+    protected function set_hash_dirty(): void
+    {
+        parent::set_hash_dirty();
+        $this->link_lst = [];
+        $this->link_count = 0;
+    }
 
     /**
      * fill the triple list based on a database records
@@ -168,9 +185,49 @@ class triple_list extends sandbox_list_named
      */
     function load_by_ids(array $trp_ids, user_message $msg): bool
     {
-        global $db_con;
-        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $trp_ids);
+        $qp = $this->load_sql_by_ids($this->sql_creator_in_language($msg), $trp_ids);
         return $this->load($qp, $msg);
+    }
+
+    /**
+     * set the names and descriptions of the triples of a phrase or term list in the language of the request like
+     * word_list::translate_words, e.g. of a from or to of a triple that is a triple; the triples are loaded with
+     * load_by_ids, which sets the name in the language also of a triple whose from or to is a triple, which ends,
+     * because a triple can only link triples that have been added before it
+     *
+     * @param array $cmb_lst the phrases or terms of a list; only the triples are translated
+     * @param user_message $msg with the language of the request
+     */
+    function translate_triples(array $cmb_lst, user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID) {
+            $cmb_by_trp_id = [];
+            foreach ($cmb_lst as $cmb) {
+                if ($cmb->is_triple() and $cmb->obj_id() > 0) {
+                    $cmb_by_trp_id[$cmb->obj_id()][] = $cmb;
+                }
+            }
+            if ($cmb_by_trp_id != [] and $this->load_by_ids(array_keys($cmb_by_trp_id), $msg)) {
+                foreach ($this->lst() as $trp) {
+                    foreach ($cmb_by_trp_id[$trp->id()] ?? [] as $cmb) {
+                        $cmb->set_name($trp->name());
+                        $cmb->set_description($trp->description);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * @param user_message $msg with the language of the request
+     * @return sql_creator for the statements that read the triples in the language of the request
+     */
+    private function sql_creator_in_language(user_message $msg): sql_creator
+    {
+        global $db_con;
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        return $sc;
     }
 
     /**
@@ -178,14 +235,19 @@ class triple_list extends sandbox_list_named
      * @param phrase $phr the phrase which should be used for selecting the words or triples
      * @param verb|null $vrb if set to filter the selection
      * @param foaf_direction $direction to select either the parents, children or all related words ana triples
+     * @param bool $load_all to include also the triples that the user has excluded e.g. for the usage check of a delete
      * @return bool true if at least one triple found
      */
     function load_by_phr(
-        phrase $phr, user_message $msg, ?verb $vrb = null, foaf_direction $direction = foaf_direction::BOTH): bool
+        phrase         $phr,
+        user_message   $msg,
+        ?verb          $vrb = null,
+        foaf_direction $direction = foaf_direction::BOTH,
+        bool           $load_all = false
+    ): bool
     {
-        global $db_con;
-        $qp = $this->load_sql_by_phr($db_con->sql_creator(), $phr, $vrb, $direction);
-        return $this->load($qp, $msg);
+        $qp = $this->load_sql_by_phr($this->sql_creator_in_language($msg), $phr, $vrb, $direction);
+        return $this->load($qp, $msg, $load_all);
     }
 
     /**
@@ -198,9 +260,13 @@ class triple_list extends sandbox_list_named
     function load_by_phr_lst(
         phrase_list $phr_lst, user_message $msg, ?verb $vrb = null, foaf_direction $direction = foaf_direction::BOTH): bool
     {
-        global $db_con;
-        $qp = $this->load_sql_by_phr_lst($db_con->sql_creator(), $phr_lst, $vrb, $direction);
-        return $this->load($qp, $msg);
+        global $sys;
+        $qp = $this->load_sql_by_phr_lst($this->sql_creator_in_language($msg), $phr_lst, $vrb, $direction);
+        // the status line of a slow read names its phrases e.g. '"PV capacity" ... and 306 more'
+        $sys->times->start_read($phr_lst->names());
+        $result = $this->load($qp, $msg);
+        $sys->times->end_read();
+        return $result;
     }
 
     /**
@@ -219,8 +285,7 @@ class triple_list extends sandbox_list_named
         int          $page = 0
     ): bool
     {
-        global $db_con;
-        $qp = $this->load_sql_by_verb($db_con->sql_creator(), $vrb, $limit, $page);
+        $qp = $this->load_sql_by_verb($this->sql_creator_in_language($msg), $vrb, $limit, $page);
         return $this->load($qp, $msg, $load_all);
     }
 
@@ -245,37 +310,103 @@ class triple_list extends sandbox_list_named
         } else {
             $this->reset();
             $db_rows = $db_con->get($qp, $msg, 'triple list');
-            if ($db_rows != null) {
-                foreach ($db_rows as $db_row) {
-                    $db_trp = new triple($this->get_user());
-                    $db_trp->row_mapper_sandbox($db_row, $msg);
-                    // the simple object row mapper allows mapping excluded objects to remove the exclusion
-                    // but an object list should not have excluded objects
-                    if (!$db_trp->is_excluded() or $load_all) {
-                        $this->add_obj($db_trp);
-                        $result = true;
-                        // fill verb
-                        $db_trp->set_verb_id($db_row[verb_db::FLD_ID]);
-                        // fill from
-                        $db_trp->set_fob(new phrase($this->get_user()));
-                        $db_trp->fob()->row_mapper_sandbox($db_row, $msg, triple_fields::FLD_FROM, '1');
-                        // fill to
-                        $db_trp->set_tob(new phrase($this->get_user()));
-                        $db_trp->tob()->row_mapper_sandbox($db_row, $msg, triple_fields::FLD_TO, '2');
-                        $trp = $this->get($db_trp->id());
-                        if ($trp == null) {
-                            $this->add_obj($db_trp);
-                        } else {
-                            $trp->fill($db_trp, $this->get_user());
-                        }
-                    } else {
-                        log_info($db_trp->dsp_id() . ' is excluded');
-                    }
-                }
-            }
+            $result = $this->add_db_rows($db_rows, $msg, $load_all);
         }
 
         return $result;
+    }
+
+    /**
+     * add the triples of the rows of a triple list query to this list
+     * separate from load(), so that the unit tests can check which rows are kept without database
+     *
+     * @param array|false $db_rows the rows of a triple list query or false if the query has failed
+     * @param user_message $msg with the language of the request
+     * @param bool $load_all to include also the excluded triples e.g. for admins or for the usage check of a delete
+     * @return bool true if at least one triple has been added
+     */
+    function add_db_rows(array|false $db_rows, user_message $msg, bool $load_all = false): bool
+    {
+        $result = false;
+        // the triples of a statement in a language without a given name, whose name is generated in the language
+        // (also if the row of the language translates only the description, see triple::set_name_in_language)
+        $gen_lst = [];
+        $lan_fld = triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED;
+        if ($db_rows != null) {
+            foreach ($db_rows as $db_row) {
+                $db_trp = new triple($this->get_user());
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                // the language of the request for the report of a missing translation of a given name
+                $row_msg->lan_id = $msg->lan_id;
+                $mapped = $db_trp->row_mapper_sandbox($db_row, $row_msg);
+                // the simple object row mapper allows mapping excluded objects to remove the exclusion
+                // but an object list should not have excluded objects
+                $keep = (!$db_trp->is_excluded() or $load_all);
+                if ($mapped and $keep) {
+                    $this->add_obj($db_trp);
+                    $result = true;
+                    if (array_key_exists($lan_fld, $db_row) and $db_trp->name_given() == null) {
+                        $gen_lst[] = $db_trp->id();
+                    }
+                    // fill verb
+                    $db_trp->set_verb_id($db_row[verb_db::FLD_ID]);
+                    // fill from, which is null for a valid triple e.g. if a symbol is assigned to a triple
+                    $db_trp->set_fob(new phrase($this->get_user()));
+                    if ($db_row[triple_fields::FLD_FROM] != 0) {
+                        $db_trp->fob()->row_mapper_sandbox($db_row, $row_msg, triple_fields::FLD_FROM, '1');
+                    }
+                    // fill to
+                    $db_trp->set_tob(new phrase($this->get_user()));
+                    $db_trp->tob()->row_mapper_sandbox($db_row, $row_msg, triple_fields::FLD_TO, '2');
+                    $trp = $this->get($db_trp->id());
+                    if ($trp == null) {
+                        $this->add_obj($db_trp);
+                    } else {
+                        $trp->fill($db_trp, $this->get_user());
+                    }
+                } elseif ($mapped) {
+                    log_info($db_trp->dsp_id() . ' is excluded');
+                }
+                $msg->merge($row_msg);
+            }
+        }
+        $this->set_names_in_language($gen_lst, $msg);
+        return $result;
+    }
+
+    /**
+     * set the generated name in the language of the request of the triples without an own name in the language
+     * and without a given name, like triple::set_name_in_language does for a single triple, but with the words of
+     * all triples translated by one statement (docs/llm/dev-log/2026-12-08_language_L3b.md) and the from or to that is
+     * a triple by one statement of a triple list (docs/llm/dev-log/2026-12-09_language_L4d.md)
+     *
+     * @param array $trp_ids the ids of the triples of this list whose name is generated in the language
+     * @param user_message $msg with the language of the request
+     */
+    private function set_names_in_language(array $trp_ids, user_message $msg): void
+    {
+        if ($trp_ids != [] and $msg->lan_id != languages::DEFAULT_ID) {
+            $trp_lst = [];
+            $phr_lst = [];
+            foreach ($trp_ids as $id) {
+                $trp = $this->get($id);
+                if ($trp != null) {
+                    $trp_lst[] = $trp;
+                    // the from is null e.g. if a symbol is assigned to a triple
+                    $phr_lst = array_merge($phr_lst, array_filter([$trp->get_from(), $trp->get_to()]));
+                }
+            }
+            $wrd_lst = new word_list($this->get_user());
+            $wrd_lst->translate_words($phr_lst, $msg);
+            $lnk_lst = new triple_list($this->get_user());
+            $lnk_lst->translate_triples($phr_lst, $msg);
+            foreach ($trp_lst as $trp) {
+                $name_lan = $trp->generate_name_in_language($msg->lan_id, $msg);
+                if ($name_lan != '') {
+                    $trp->set_name($name_lan);
+                }
+            }
+        }
     }
 
 
@@ -339,13 +470,13 @@ class triple_list extends sandbox_list_named
         array       $trp_ids
     ): sql_par
     {
-        $qp = $this->load_sql($sc);
+        // the complete name before load_sql, which adds the extension of the language at the end
         if (count($trp_ids) > 0) {
-            $qp->name .= 'ids';
-            $sc->set_name($qp->name);
+            $qp = $this->load_sql($sc, 'ids');
             $sc->add_where(triple_fields::FLD_ID, $trp_ids, sql_par_type::INT_LIST);
             $qp->sql = $sc->sql();
         } else {
+            $qp = $this->load_sql($sc);
             $qp->name = '';
         }
         $qp->par = $sc->get_par();
@@ -367,9 +498,19 @@ class triple_list extends sandbox_list_named
         foaf_direction $direction = foaf_direction::BOTH
     ): sql_par
     {
-        $qp = $this->load_sql($sc);
         if ($phr->id() <> 0) {
-            $qp->name .= 'phr';
+            // the complete name before load_sql, which adds the extension of the language at the end
+            $with_vrb = ($vrb != null and $vrb->id() > 0);
+            $query_name = 'phr';
+            if ($with_vrb) {
+                $query_name .= '_and_vrb';
+            }
+            if ($direction == foaf_direction::UP) {
+                $query_name .= '_up';
+            } elseif ($direction == foaf_direction::DOWN) {
+                $query_name .= '_down';
+            }
+            $qp = $this->load_sql($sc, $query_name);
             if ($direction == foaf_direction::UP) {
                 $sc->add_where(triple_fields::FLD_FROM, $phr->id());
             } elseif ($direction == foaf_direction::DOWN) {
@@ -378,20 +519,12 @@ class triple_list extends sandbox_list_named
                 $sc->add_where(triple_fields::FLD_FROM, $phr->id(), sql_par_type::INT_OR);
                 $sc->add_where(triple_fields::FLD_TO, $phr->id(), sql_par_type::INT_OR);
             }
-            if ($vrb != null) {
-                if ($vrb->id() > 0) {
-                    $sc->add_where(verb_db::FLD_ID, $vrb->id());
-                    $qp->name .= '_and_vrb';
-                }
+            if ($with_vrb) {
+                $sc->add_where(verb_db::FLD_ID, $vrb->id());
             }
-            if ($direction == foaf_direction::UP) {
-                $qp->name .= '_up';
-            } elseif ($direction == foaf_direction::DOWN) {
-                $qp->name .= '_down';
-            }
-            $sc->set_name($qp->name);
             $qp->sql = $sc->sql();
         } else {
+            $qp = $this->load_sql($sc);
             $qp->name = '';
             log_err('At least the phrase must be set to load a triple list by phrase');
         }
@@ -414,17 +547,17 @@ class triple_list extends sandbox_list_named
         int         $page = 0
     ): sql_par
     {
-        $qp = $this->load_sql($sc);
         if ($vrb->id() <> 0) {
-            $qp->name .= 'vrb';
+            // the complete name before load_sql, which adds the extension of the language at the end
+            $qp = $this->load_sql($sc, 'vrb');
             $sc->add_where(verb_db::FLD_ID, $vrb->id());
-            $sc->set_name($qp->name);
             // a much used verb has thousands of triples, so the read is limited to the number
             // that the verb page can show (see cfg/verb/verb::load_triples_related) and a caller
             // that needs all of them reads page by page (see data_object::load_system_phrases)
             $sc->set_page($limit, $page);
             $qp->sql = $sc->sql();
         } else {
+            $qp = $this->load_sql($sc);
             $qp->name = '';
             log_err('The verb must be valid to load a triple list');
         }
@@ -446,28 +579,31 @@ class triple_list extends sandbox_list_named
         ?verb          $vrb = null,
         foaf_direction $direction = foaf_direction::BOTH): sql_par
     {
-        $qp = $this->load_sql($sc);
         if (!$phr_lst->empty()) {
-            $qp->name .= 'phr_lst';
+            // the complete name before load_sql, which adds the extension of the language at the end
+            $with_vrb = ($vrb != null and $vrb->id() > 0);
+            $query_name = 'phr_lst';
+            if ($direction == foaf_direction::UP or $direction == foaf_direction::DOWN) {
+                $query_name .= '_' . $direction->value;
+            }
+            if ($with_vrb) {
+                $query_name .= '_and_vrb';
+            }
+            $qp = $this->load_sql($sc, $query_name);
             if ($direction == foaf_direction::UP) {
                 $sc->add_where(triple_fields::FLD_FROM, $phr_lst->ids());
-                $qp->name .= '_' . $direction->value;
             } elseif ($direction == foaf_direction::DOWN) {
                 $sc->add_where(triple_fields::FLD_TO, $phr_lst->ids());
-                $qp->name .= '_' . $direction->value;
             } elseif ($direction == foaf_direction::BOTH) {
                 $sc->add_where(triple_fields::FLD_FROM, $phr_lst->ids(), sql_par_type::INT_LIST_OR);
                 $sc->add_where(triple_fields::FLD_TO, $phr_lst->ids(), sql_par_type::INT_LIST_OR);
             }
-            if ($vrb != null) {
-                if ($vrb->id() > 0) {
-                    $sc->add_where(verb_db::FLD_ID, $vrb->id());
-                    $qp->name .= '_and_vrb';
-                }
+            if ($with_vrb) {
+                $sc->add_where(verb_db::FLD_ID, $vrb->id());
             }
-            $sc->set_name($qp->name);
             $qp->sql = $sc->sql();
         } else {
+            $qp = $this->load_sql($sc);
             $qp->name = '';
             log_err('At least the phrase must be set to load a triple list by phrase');
         }
@@ -489,6 +625,9 @@ class triple_list extends sandbox_list_named
             $qp->name .= $query_name;
         }
         $sc->set_name($qp->name); // assign incomplete name to force the usage of the user as a parameter
+        // the texts in the language of the request; the caller gives the complete name, because this adds "_lan"
+        // at the end, and before the user fields, which create the joins of the language
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(array_merge(triple_db::FLD_NAMES_LINK, triple_db::FLD_NAMES));
         $sc->set_usr_fields(triple_db::FLD_NAMES_USR);
@@ -724,12 +863,19 @@ class triple_list extends sandbox_list_named
      * get the triples that does not yet have a database id, but have a name
      * including the linked triples
      * @param user_message $msg to report a triple name that is in the list twice
+     * @param import|null $imp the import to show the throttled progress of a long import, null for none
+     * @param string $lvl_txt the level of the triple save for the progress e.g. "level 0: "
      * @return triple_list with all triples potentially missing in the database
      */
-    function triples_to_add_to_db(user_message $msg): triple_list
+    function triples_to_add_to_db(user_message $msg, ?import $imp = null, string $lvl_txt = ''): triple_list
     {
         $trp_lst = new triple_list($this->get_user());
+        $nbr = 0;
         foreach ($this->lst() as $trp) {
+            // the throttled progress shows if the selection slows down with the size of the selected list
+            $nbr++;
+            $imp?->step_note($lvl_txt . 'select the triples to add, done ' . $nbr
+                . ' with ' . $trp_lst->count() . ' selected of', triple::class, $this->count());
             if ($trp->no_id_but_name()) {
                 $trp_lst->add_by_name_direct($trp, $msg);
             }
@@ -792,14 +938,18 @@ class triple_list extends sandbox_list_named
      */
     function get_link_conflict(triple $trp): ?triple
     {
+        // only the triples added since the last call, because all keys at each call make a long import slow
+        foreach (array_slice($this->lst(), $this->link_count) as $chk) {
+            $this->link_lst[$chk->link_key()][] = $chk;
+        }
+        $this->link_count = $this->count();
+
         $result = null;
         $key = $trp->link_key();
         if ($key != '') {
-            foreach ($this->lst() as $chk) {
-                if ($result == null) {
-                    if ($chk->link_key() == $key and $chk->name() != $trp->name()) {
-                        $result = $chk;
-                    }
+            foreach ($this->link_lst[$key] ?? [] as $chk) {
+                if ($result == null and $chk->name() != $trp->name()) {
+                    $result = $chk;
                 }
             }
         }
@@ -813,18 +963,45 @@ class triple_list extends sandbox_list_named
      * (see docs/llm/json_structure.md - a from/verb/to key is unique within the graph)
      * the id of a renamed triple is set from the original so it is excluded from the insert step
      * @param user_message $msg to collect the messages of the triggered rename
+     * @param triple_list $db_lst filled with the found database triples, because a triple with an id is not loaded again, but the other fields of the import e.g. the description must still be updated
+     * @param import|null $imp the import to show the throttled progress of a long import, null for none
+     * @param string $lvl_txt the level of the triple save for the progress e.g. "level 0: ", empty before the levels
+     * @param triple_list|null $nam_lst the database triples with the names of this list, which need no read by the link
      * @return void
      */
-    function rename_link_conflicts(user_message $msg): void
+    function rename_link_conflicts(
+        user_message $msg,
+        triple_list  $db_lst,
+        ?import      $imp = null,
+        string       $lvl_txt = '',
+        ?triple_list $nam_lst = null
+    ): void
     {
+        $nbr = 0;
         foreach ($this->lst() as $trp) {
+            // the throttled progress shows if the one load per triple or the add to the found list is slow
+            $nbr++;
+            $imp?->step_note($lvl_txt . 'rename the link conflicts, done ' . $nbr
+                . ' with ' . $db_lst->count() . ' found of', triple::class, $this->count());
             if ($trp->id() == 0 and $trp->from_id() != 0 and $trp->to_id() != 0) {
-                $db_trp = new triple($this->get_user());
-                $db_trp->load_by_link_id( $trp->from_id(), $msg, $trp->predicate_id(), $trp->to_id() );
-                if ($db_trp->id() > 0 and $db_trp->name() != $trp->name()) {
-                    $db_trp->set_name($trp->name());
-                    $db_trp->save($msg);
+                $db_trp = $nam_lst?->get_by_name($trp->name(true), $msg, true);
+                // a row with another name or link is searched by the link e.g. to rename it
+                if ($db_trp == null
+                    or $db_trp->name() != $trp->name()
+                    or $db_trp->from_id() != $trp->from_id()
+                    or $db_trp->predicate_id() != $trp->predicate_id()
+                    or $db_trp->to_id() != $trp->to_id()) {
+                    $db_trp = new triple($this->get_user());
+                    $db_trp->load_by_link_id( $trp->from_id(), $msg, $trp->predicate_id(), $trp->to_id() );
+                }
+                if ($db_trp->id() > 0) {
+                    if ($db_trp->name() != $trp->name()) {
+                        $db_trp->set_name($trp->name());
+                        $db_trp->save($msg);
+                    }
+                    // also with the same name, because then a load by name has missed the row and an insert would fail
                     $trp->id = $db_trp->id();
+                    $db_lst->add($db_trp);
                 }
             }
         }
@@ -853,7 +1030,7 @@ class triple_list extends sandbox_list_named
         $save_per_sec = $cfg->get_by([words::TRIPLES, words::STORE, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_PER_SEC);
         $upd_per_sec = $cfg->get_by([words::TRIPLES, words::UPDATE, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_PER_SEC);
         $del_per_sec = $cfg->get_by([words::TRIPLES, words::DELETE, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_PER_SEC);
-        $max_trp_levels = $cfg->get_by([words::TRIPLES, triples::MAX_LEVELS, words::IMPORT], def::FALLBACK_RECURSIVE_MAX);
+        $max_trp_levels = $cfg->get_by([words::TRIPLES, triples::MAX_LEVELS], def::FALLBACK_RECURSIVE_MAX);
 
         if ($this->is_empty()) {
             log_info('no triples to save');
@@ -862,15 +1039,22 @@ class triple_list extends sandbox_list_named
             // rename any triple that re-declares an existing from/verb/to link under a different
             // name so the original triple is updated instead of dropping a duplicate-link insert
             // (see docs/llm/json_structure.md - a from/verb/to key is unique within the graph)
+            // the notes of the work between the load and save steps are throttled like the
+            // progress, so that a long import shows where it is without filling the log
+            $db_lst_all = new triple_list($this->get_user());
+            $imp->step_note('fill the ids from the cache of', triple::class, $this->count());
             $this->fill_by_name($cache, $msg, true, false);
-            $this->rename_link_conflicts($msg);
+            $imp->step_note('rename the link conflicts of', triple::class, $this->count());
+            // one read by name instead of one read by link per triple, e.g. if a file is imported again
+            $nam_lst = new triple_list($this->get_user());
+            $nam_lst->load_by_names($this->missing_ids($msg)->names(true), $msg, true);
+            $this->rename_link_conflicts($msg, $db_lst_all, $imp, '', $nam_lst);
 
             // repeat filling the database id to the triple list
             // and adding missing triples to the database
             // until it is clear that a triple is missing
             $trp_added = true;
             $level = 0;
-            $db_lst_all = new triple_list($this->get_user());
             $add_lst = new triple_list($this->get_user());
 
             // only for the case that there is no try create the message lists once that are recreated on each try
@@ -893,16 +1077,17 @@ class triple_list extends sandbox_list_named
                 $msg_ins->unset_added_depending();
 
                 // collect all triples with names that does not yet have a database id and needs to be added
-                $chk_lst = $this->triples_to_add_to_db($msg_chk);
+                $lvl_txt = 'level ' . $level . ': ';
+                $imp->step_note($lvl_txt . 'select the triples to add of', triple::class, $this->count());
+                $chk_lst = $this->triples_to_add_to_db($msg_chk, $imp, $lvl_txt);
 
                 // add the database id to the triple list of words and triples used until now
+                $imp->step_note($lvl_txt . 'fill the ids from the cache of', triple::class, $chk_lst->count());
                 $chk_lst->fill_by_name($cache, $msg_chk, true, false);
-
-                // fill missing verbs
-                $chk_lst->fill_missing_verbs();
 
                 // get the triples that needs to be added
                 // TODO Prio 2 check if other list save function are using the cache instead of this here
+                $imp->step_note($lvl_txt . 'find the missing ids of', triple::class, $chk_lst->count());
                 $load_lst = $chk_lst->missing_ids($msg_chk);
 
                 // load the triples by name from the database that does not yet have a database id
@@ -916,22 +1101,39 @@ class triple_list extends sandbox_list_named
 
                 // fill up the cache to prevent loading the same triple again in the next level
                 // TODO Prio 2 increase speed!
+                $imp->step_note($lvl_txt . 'add the loaded to the cache of', triple::class, $cache->count());
                 $cache = $cache->merge($db_lst->phrase_list());
 
                 // fill up the overall db list with db value for later detection of the triples that needs to be updated
                 $db_lst_all->merge($db_lst);
 
                 // fill up the loaded list with db value to select only the triples that really needs to be inserted
+                $imp->step_note($lvl_txt . 'fill the loaded ids of', triple::class, $load_lst->count());
                 $load_lst->fill_by_name($db_lst, $msg_chk, true, false);
+
+                // only a new triple gets the not set verb, because a triple that the import only names
+                // keeps the verb of the database row and another verb would be refused as a link change
+                $chk_lst->fill_missing_verbs();
 
                 // select the triples that are ready to be added to the database
                 // pass the buffer (merged into $msg below) and file name so a triple that cannot be
                 // added surfaces to the user instead of being dropped, like formula_list::save_with_cache
+                $imp->step_note($lvl_txt . 'select the ready of', triple::class, $load_lst->count());
                 $load_lst = $load_lst->get_ready($msg_chk, $imp->file_name);
 
                 // get the triples that still needs to be added
                 // TODO Prio 2 check if other list save function are using the cache instead of this here
-                $add_lst = $load_lst->missing_ids($msg_chk);
+                $new_lst = $load_lst->missing_ids($msg_chk);
+
+                // the from side of a triple can be a triple whose id is known only since this level,
+                // so a link that exists under another name is renamed here instead of a failing insert
+                $imp->step_note($lvl_txt . 'rename the link conflicts of', triple::class, $new_lst->count());
+                $new_lst->rename_link_conflicts($msg_ins, $db_lst_all, $imp, $lvl_txt);
+                $add_lst = $new_lst->missing_ids($msg_chk);
+                if ($add_lst->count() < $new_lst->count()) {
+                    // the triples that use a renamed triple are ready for the next level
+                    $trp_added = true;
+                }
 
                 // create any missing sql insert functions and insert the missing triples
                 if (!$add_lst->is_empty()) {
@@ -949,17 +1151,20 @@ class triple_list extends sandbox_list_named
                 // TODO Prio 2 use the insert message instead to increase speed
                 // use a fresh message here too so the reloaded triples keep their name (see above)
                 $db_lst = new triple_list($this->get_user());
-                if (!$add_lst->is_empty()) {
-                    $db_lst->load_by_names( $add_lst->names(true), $msg_reload, true );
+                if (!$new_lst->is_empty()) {
+                    $imp->step_note($lvl_txt . 'reload the added', triple::class, $new_lst->count());
+                    $db_lst->load_by_names( $new_lst->names(true), $msg_reload, true );
                 }
 
                 // fill up the cache to prevent loading the same triple again in the next level
                 // TODO Prio 2 increase speed!
+                $imp->step_note($lvl_txt . 'add the reloaded to the cache of', triple::class, $cache->count());
                 $cache = $cache->merge($db_lst->phrase_list());
 
                 // fill up the overall db list with db value for later detection of the triples that needs to be updated
                 $db_lst_all->merge($db_lst);
 
+                $imp->step_note($lvl_txt . 'filter the valid cache of', triple::class, $cache->count());
                 $cache->filter_valid();
 
                 $level++;
@@ -972,21 +1177,28 @@ class triple_list extends sandbox_list_named
             $msg->merge($msg_reload);
 
             // create any missing sql update functions and update the triples
+            $imp->step_note('update the changed of', triple::class, $db_lst_all->count());
             $this->update($db_lst_all, $msg, $imp, triple::class, $upd_per_sec);
 
 
             // fill up the main list with the words
+            $imp->step_note('fill the final ids of', triple::class, $this->count());
             $this->fill_by_name($cache, $msg, true, false);
             // fill up the main list with the triples to check if anything is missing
             $this->fill_by_name($db_lst_all, $msg, true, false);
 
             // report missing triples
+            $imp->step_note('report the missing of', triple::class, $this->count());
             $this->report_missing($msg);
+
+            $imp->step_note('delete the unused of', triple::class, $db_lst_all->count());
 
 
             // create any missing sql delete functions and delete unused sandbox objects
             $this->delete($db_lst_all, $msg, $imp, triple::class, $del_per_sec);
 
+            // the translations after the triples themselves, because they need the triple id
+            $this->save_translations($msg);
         }
 
         return $msg->is_ok();
@@ -1069,6 +1281,28 @@ class triple_list extends sandbox_list_named
         }
     }
 
+    /**
+     * take the from, verb and to of the database triple with the same name,
+     * because e.g. a yaml key such as "system configuration" only names the triple
+     * and its link is what the triple is (docs/llm/architecture.md)
+     *
+     * @param user_message $msg with the requesting user to report a load problem
+     * @return void
+     */
+    function set_links_by_db_name(user_message $msg): void
+    {
+        $db_lst = new triple_list($this->get_user());
+        $db_lst->load_by_names($this->names(), $msg, true);
+        foreach ($this->lst() as $trp) {
+            $db_trp = $db_lst->get_by_name($trp->name(), $msg, true);
+            if ($db_trp != null) {
+                $trp->set_fob($db_trp->fob());
+                $trp->set_predicate_id($db_trp->predicate_id());
+                $trp->set_tob($db_trp->tob());
+            }
+        }
+    }
+
     function fill_missing_verbs(): user_message
     {
         global $sys;
@@ -1076,7 +1310,11 @@ class triple_list extends sandbox_list_named
         $msg = new user_message(); // the message built here IS the return value of this function, so the caller merges it
         foreach ($this->lst() as $phr) {
             if ($phr::class == triple::class) {
-                if ($phr->get_verb() == null) {
+                // a verb that the import has created is saved before the triples (see data_object::save)
+                $phr->fill_new_verb();
+                // a triple with a database id has its verb in the database, which the update fill takes,
+                // e.g. if only the name and the id are taken from the phrase cache
+                if ($phr->get_verb() == null and $phr->id() == 0) {
                     $phr->set_verb($sys->verb(verbs::NOT_SET));
                     $msg->add(msg_id::TRIPLE_VERB_SET, [
                         msg_id::VAR_ID => $phr->dsp_id(),

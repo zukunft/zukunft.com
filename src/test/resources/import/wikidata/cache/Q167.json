@@ -4,8 +4,8 @@
             "pageid": 305,
             "ns": 0,
             "title": "Q167",
-            "lastrevid": 2541730920,
-            "modified": "2026-09-07T14:47:58Z",
+            "lastrevid": 2589930968,
+            "modified": "2026-12-28T05:37:40Z",
             "type": "item",
             "id": "Q167",
             "labels": {
@@ -761,7 +761,7 @@
                 },
                 "fr": {
                     "language": "fr",
-                    "value": "constante mathématique définie comme le rapport entre le périmètre d'un cercle et son diamètre"
+                    "value": "constante mathématique correspondant au rapport de la circonférence d’un cercle à son diamètre"
                 },
                 "de": {
                     "language": "de",
@@ -1654,15 +1654,15 @@
                 "mul": [
                     {
                         "language": "mul",
-                        "value": "3.14"
-                    },
-                    {
-                        "language": "mul",
                         "value": "τ/2"
                     },
                     {
                         "language": "mul",
                         "value": "3.1415926535897932384"
+                    },
+                    {
+                        "language": "mul",
+                        "value": "3.14..."
                     }
                 ],
                 "mag": [
@@ -5791,6 +5791,109 @@
                         ],
                         "id": "Q167$d40a9aeb-4cf8-4a55-dea7-1d212a06a708",
                         "rank": "normal"
+                    }
+                ],
+                "P14983": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P14983",
+                            "hash": "e0e265a2480b242784a5dbcf0c2556d00510fc58",
+                            "datavalue": {
+                                "value": "301501",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q167$6C631660-473F-4EC3-B53E-9CF1AE973F46",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "d1b99edcc8372801b791985653a96bbb6de0e5a9",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "65fbf6f41413d0307df7f7c510274078ae50061a",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 10856286,
+                                                    "id": "Q10856286"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "P15156": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15156",
+                            "hash": "2e0751c9ee1a4cc7c013725b0c5441db0df00932",
+                            "datavalue": {
+                                "value": "円周率",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q167$820E03E2-301A-4233-896A-23474A180FCB",
+                        "rank": "normal"
+                    }
+                ],
+                "P15129": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15129",
+                            "hash": "14875fef466453c0bccef2aaf939573e5a0f1a60",
+                            "datavalue": {
+                                "value": "SCI/円周率",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q167$33ECA544-FD33-4F31-9657-44110FCB49F4",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "533bb8505afd58359e47a303a7ad7ffde2a414b5",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "5b538cd988a2a613b74fcac11e161d0940c8d0cc",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 120598802,
+                                                    "id": "Q120598802"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248"
+                                ]
+                            }
+                        ]
                     }
                 ]
             },

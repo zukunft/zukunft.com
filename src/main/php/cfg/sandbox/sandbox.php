@@ -98,6 +98,10 @@ include_once paths::MODEL_HELPER . 'type_object.php';
 //include_once paths::MODEL_FORMULA . 'formula_db.php';
 //include_once paths::MODEL_FORMULA . 'formula_link.php';
 //include_once paths::MODEL_FORMULA . 'formula_link_type.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 //include_once paths::MODEL_LOG . 'change_link.php';
@@ -105,6 +109,7 @@ include_once paths::MODEL_LOG . 'change_log.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_related.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 //include_once paths::MODEL_REF . 'ref.php';
 //include_once paths::MODEL_REF . 'source.php';
 //include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -119,6 +124,7 @@ include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_WORD . 'word.php';
 //include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
@@ -156,6 +162,9 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id_user;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
@@ -168,6 +177,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
@@ -175,6 +185,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
@@ -208,6 +219,12 @@ class sandbox extends db_object_seq_id_user
     const string FLD_USER_NAME = 'user_name';
     const sql_field_type FLD_SHARE_SQL_TYP = sql_field_type::INT_SMALL;
     const sql_field_type FLD_PROTECT_SQL_TYP = sql_field_type::INT_SMALL;
+    // the name extension of the statement that loads the translations of all users e.g. word_by_translations
+    const string QUERY_TRANSLATIONS = 'translations';
+    // ... and of the statement for many objects of one table e.g. group_prime_by_translations_ids
+    const string QUERY_TRANSLATIONS_IDS = 'translations_ids';
+    // ... and of the statement for the objects that have one of the translated names e.g. group_by_translated_names
+    const string QUERY_TRANSLATED_NAMES = 'translated_names';
 
     // field lists for the table creation
     const array FLD_ALL_OWNER = array(
@@ -268,6 +285,17 @@ class sandbox extends db_object_seq_id_user
     // but for calculation, use and display an excluded should not be used
     // when loading the word and saving the excluded field is handled as a normal user sandbox field,
     // but for calculation, use and display an excluded should not be used
+    // the language of the texts; another than the default makes this object the translation written to the user row
+    // of the language (docs/llm/json_structure.md "Translations")
+    public int $lan_id = languages::DEFAULT_ID;
+    // the texts in other languages e.g. from the import; null if not given, so that the save keeps the translations
+    // only used by an object with texts to translate (see translation_fields)
+    public ?translation_list $trl_lst = null;
+    // the translations in the database by the user id and the language id if read in one block for the save of a list
+    // (sandbox_translation::load_for_save), null if the save has to read them
+    public ?array $db_trl_lst = null;
+    // ... with the translated names of all objects of this list, null if the save has to read who has the names
+    public ?sandbox_translation $sbx_trl = null;
 
     /*
      * dummy var because many child objects use a type_id and to enable to add the common code here
@@ -320,11 +348,23 @@ class sandbox extends db_object_seq_id_user
         $this->set_share_id(null);
         $this->set_protection_id(null);
         $this->excluded = null;
+        $this->lan_id = languages::DEFAULT_ID;
+        $this->trl_lst = null;
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
         // TODO Prio 2 move to the objects that actually use the type
         $this->type_id = null;
         if ($keep_user) {
             $this->set_user($usr);
         }
+    }
+
+    /**
+     * @return bool true if this object holds the texts of another language than the default, so it is a translation
+     */
+    function is_translation(): bool
+    {
+        return $this->lan_id != languages::DEFAULT_ID;
     }
 
     /**
@@ -334,11 +374,11 @@ class sandbox extends db_object_seq_id_user
      * this row_mapper_sandbox function should be used for all user sandbox objects
      *
      * @param array|null $db_row with the data directly from the database
-     * @param user_message $msg to enrich with any mapping problem; a missing row is normal-empty and adds no message
+     * @param user_message $msg an earlier error stops the mapping before the id is set (docs/llm/dependent-errors.md)
      * @param bool $load_std true if only the standard user sandbox object is loaded
      * @param bool $allow_usr_protect false for using the standard protection settings for the default object used for all users
      * @param string $id_fld the name of the id field as set in the child class
-     * @return bool true if a row has been loaded and the mapping can continue; problems are reported via $msg
+     * @return bool $msg->is_ok(), so that a child mapper continues with if ($result); a missing row or a row without id is reported
      */
     function row_mapper_sandbox(
         ?array       $db_row,
@@ -351,10 +391,13 @@ class sandbox extends db_object_seq_id_user
         if ($id_fld == '') {
             $id_fld = $this->id_field();
         }
-        parent::row_mapper($db_row, $msg, $id_fld);
-        // map the fields whenever the row has been mapped (id set), not based on $msg->is_ok(),
-        // because an error left on $msg by an earlier operation must not lead to a half mapped object
-        if ($this->id() != 0) {
+        // the user of a sandbox row is its owner, mapped below, never the viewer that the parent compares it with
+        $row_ex_owner = $db_row;
+        if ($db_row != null) {
+            unset($row_ex_owner[user_db::FLD_ID]);
+        }
+        $result = parent::row_mapper($row_ex_owner, $msg, $id_fld);
+        if ($result) {
             // e.g. a row without user sandbox join does not include the user id field
             $usr_id_fld = sql_db::TBL_USER_PREFIX . $id_fld;
             if (!$load_std and array_key_exists($usr_id_fld, $db_row)) {
@@ -475,6 +518,58 @@ class sandbox extends db_object_seq_id_user
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * set the translations of this object from the json of an import
+     * called by the import mapper of an object with texts to translate after its name is set,
+     * because the messages name the object; the mapper itself names the json field,
+     * so that the import check of the json fields finds it (json_validation::mapper_fields)
+     *
+     * @param mixed $trl_json the json of json_fields::TRANSLATIONS with the texts by the language code
+     * @param user_message $msg to report an unknown language or a translation to the default language
+     */
+    protected function import_translations(mixed $trl_json, user_message $msg): void
+    {
+        new sandbox_translation()->import($this, $trl_json, $msg);
+    }
+
+    /**
+     * @return array the json fields of the texts that can be translated; empty for an object without texts
+     *               e.g. a link, so the code of the translations does nothing for it
+     *               overwritten by an object with texts e.g. sandbox_named
+     */
+    function translation_fields(): array
+    {
+        return [];
+    }
+
+    /**
+     * @return bool true if this object has texts to translate and its user table has a row per language
+     *              e.g. false for a component link, whose user table has no language in its key
+     *              (docs/llm/dev-log/2026-12-09_language_L4a.md)
+     */
+    function is_translatable(): bool
+    {
+        return new sandbox_translation()->is_translatable($this);
+    }
+
+    /**
+     * write a name of a statement in a language that has been shown in the default language to the system log
+     * only if the request itself is in another language, because an internal load in a language, e.g. the check
+     * that a translated name is free during an import, shows nothing to the user and must not fill the log
+     * @param array $db_row the row of a statement in a language with the "translated" field of the name
+     * @param string $name_fld the name of the name field e.g. word_name
+     * @param user_message $msg with the language of the request
+     */
+    protected function log_missing_translation(array $db_row, string $name_fld, user_message $msg): void
+    {
+        $found_fld = $name_fld . sql_creator::FLD_EXT_TRANSLATED;
+        if ($msg->lan_id != languages::DEFAULT_ID
+            and array_key_exists($found_fld, $db_row) and $db_row[$found_fld] == 0) {
+            $trl = new translation($msg->lan_id);
+            $trl->log_missing($this::class, $this->name() ?? '', $msg);
+        }
     }
 
 
@@ -605,6 +700,25 @@ class sandbox extends db_object_seq_id_user
         }
 
         return $vars;
+    }
+
+    /**
+     * the translations of the export: from the database per language the row that the user sees, because the
+     * database has every language, while the list in memory e.g. of an import has only the languages of the file
+     * here, so that a named object, a triple and a link export them with the same code
+     *
+     * @param user_message $msg to report a failed read
+     * @param export_type_list|array $exp_typ with export_type::EXCL_TRANSLATIONS for an export without translations
+     * @param bool $do_load false to export the translations in memory e.g. in a unit test without database
+     * @return translation_list the translations to export, empty if the object has none
+     */
+    protected function export_translation_list(
+        user_message           $msg,
+        export_type_list|array $exp_typ,
+        bool                   $do_load
+    ): translation_list
+    {
+        return new sandbox_translation()->export_list($this, $msg, $exp_typ, $do_load);
     }
 
 
@@ -1028,6 +1142,18 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * dummy function for load_by_name_in_language that is overwritten by each object with a name
+     * @param sql_creator $sc with the target db_type set
+     * @param string $name the name of the object
+     * @return sql_par without sql, because an object without a name cannot be selected by a name
+     */
+    function load_sql_by_name(sql_creator $sc, string $name): sql_par
+    {
+        log_err('load_sql_by_name not overwritten by ' . $this::class);
+        return new sql_par($this::class);
+    }
+
+    /**
      * dummy function for the predicate object that should always be overwritten by the child object
      * @return string
      */
@@ -1073,6 +1199,16 @@ class sandbox extends db_object_seq_id_user
         $msg = 'ERROR: to_field not overwritten by ' . $this::class;
         log_err($msg);
         return $msg;
+    }
+
+    /**
+     * only for link objects
+     * @return array the fields that define what the link connects, which a user overlay row never has,
+     *               because a user who changes them means another link e.g. the from, verb and to of a triple
+     */
+    function link_key_fields(): array
+    {
+        return [$this->from_field(), verb_db::FLD_ID, $this->to_field()];
     }
 
     /**
@@ -1163,7 +1299,7 @@ class sandbox extends db_object_seq_id_user
         // reset the id first, so that a missing database row is reported with id 0 as documented
         // and never with the stale id of e.g. a row that another user has deleted in the meantime,
         // because e.g. del() decides between delete and user exclude based on the reloaded id
-        // (a found row sets the id again in the row_mapper independent of the message state)
+        // (a found row sets the id again in the row_mapper, but only if the message carries no earlier error)
         $this->id = 0;
         $db_row = $db_con->get1($qp, $msg);
         // a false db row means that the query itself failed
@@ -1176,9 +1312,62 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * load a user sandbox object by id with its texts in the language of the request
+     * the language only for an object with texts to translate, so that e.g. a reference loads as before
+     * @param int $id the database id of the object
+     * @param user_message $msg with the language of the request and to collect the load problems
+     * @return int the id of the object found and zero if nothing is found
+     */
+    function load_by_id(int $id, user_message $msg): int
+    {
+        global $db_con;
+
+        $sc = $db_con->sql_creator();
+        if ($this->is_translatable()) {
+            $sc->set_language($msg->lan_id);
+        }
+        $qp = $this->load_sql_by_id($sc, $id);
+        return $this->load($qp, $msg);
+    }
+
+    /**
+     * load a named user sandbox object by its name in the given language
+     * e.g. to check that a translated name is unique within its language
+     * @param string $name the name in the language e.g. "Problem"
+     * @param int $lan_id the database id of the language; the default language selects as load_by_name always did
+     * @param user_message|Message $msg to collect the load problems
+     * @return int the id of the object found and zero if nothing is found
+     */
+    function load_by_name_in_language(string $name, int $lan_id, user_message|Message $msg): int
+    {
+        global $db_con;
+
+        log_debug($name);
+        $sc = $db_con->sql_creator();
+        $sc->set_language($lan_id);
+        $qp = $this->load_sql_by_name($sc, $name);
+        return $this->load($qp, $msg);
+    }
+
+    /**
+     * @param user_message|Message $msg the message of the request or a message without a request
+     * @return int the database id of the language of the request or the default language
+     */
+    protected function request_language(user_message|Message $msg): int
+    {
+        $lan_id = languages::DEFAULT_ID;
+        if ($msg instanceof user_message) {
+            $lan_id = $msg->lan_id;
+        }
+        return $lan_id;
+    }
+
+    /**
      * load the object parameters for all users
-     * TODO Prio 0 check to which function call the removed load_owner needs to be added
-     * TODO Prio 0 for component additional reload_phrases needs to be called
+     * the owner is not loaded here, because load_owner calls get_standard and so this function again,
+     * so a caller that needs the owner uses owner() or load_owner() after this load
+     * TODO Prio 2 for component also load the second column phrase, which the row mapper sets only by its id,
+     *      e.g. by a component::load_standard that calls reload_wrd_col2 after this load
      * TODO Prio 1 create load_standard_by_name function if needed
      * @param int $id the database row id to select the standard row
      * @param user_message $msg to collect the error messages and suggested solutions for the calling user
@@ -1350,6 +1539,8 @@ class sandbox extends db_object_seq_id_user
         $sc->set_fields($this->all_sandbox_fields());
         $sc->add_where($this->id_field(), $this->id());
         $sc->add_where(user_db::FLD_ID, $this->get_user()->id);
+        // the user row of a user is the row of the default language, the other rows hold its translations
+        $sc->add_where_default_language();
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
         return $qp;
@@ -1370,6 +1561,7 @@ class sandbox extends db_object_seq_id_user
 
         $sc->set_class($sbx::class);
         $sc->set_name($qp->name);
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields($sbx::FLD_NAMES);
         $sc->set_usr_fields($sbx::FLD_NAMES_USR);
@@ -1387,6 +1579,7 @@ class sandbox extends db_object_seq_id_user
      * @param array $fields list of the fields from the child object
      * @param array $usr_fields list of the user specified fields from the child object
      * @param array $usr_num_fields list of the fields from the child object
+     * @param bool $in_language true for an object whose texts are read in the language of the request (set_language)
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_fields(
@@ -1395,9 +1588,14 @@ class sandbox extends db_object_seq_id_user
         array       $fields,
         array       $usr_fields,
         array       $usr_num_fields,
+        bool        $in_language = false
     ): sql_par
     {
         $qp = parent::load_sql($sc, $query_name);
+        // before the user fields, because the joins of the language are created with them
+        if ($in_language) {
+            $qp->name .= $sc->add_language();
+        }
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields($fields);
         $sc->set_usr_fields($usr_fields);
@@ -1415,9 +1613,16 @@ class sandbox extends db_object_seq_id_user
         return array();
     }
 
+    /**
+     * set the owner of the standard row as the user of this object
+     * or take the ownership for the user of this object if the standard row has no owner,
+     * which is probably due to an error in an older program version
+     * not called by load_standard, because get_standard calls load_standard, so the load would recurse
+     * @param user_message $msg to collect the problems of loading or changing the owner
+     * @return bool true if the owner has been loaded or the ownership has been taken
+     */
     function load_owner(user_message $msg): bool
     {
-        global $db_con;
         $result = false;
 
         if ($this->id() > 0) {
@@ -1430,11 +1635,8 @@ class sandbox extends db_object_seq_id_user
                     $result = true;
                 }
             } else {
-                // TODO Prio 0 move to each calling function after the load_standard call
-                // take the ownership if it is not yet done. The ownership is probably missing due to an error in an older program version.
-                $std_rec = $this->get_standard($msg);
-                $std_rec->owner_id = $this->get_user()->id;
-                $this->update_standard_fields($db_con, $std_rec, $msg);
+                // set_owner writes the owner to the standard row and sets it for this object only if the write has worked
+                $result = $this->set_owner($this->get_user()->id, $msg);
             }
         }
         return $result;
@@ -1467,23 +1669,31 @@ class sandbox extends db_object_seq_id_user
 
     /**
      * get the user who uses the value that most other users use to reduce the number of user overwrites
-     * @param sql_db $db_con
+     * with the sql creator like load_sql_of_users_that_changed, because the user table of an object with texts
+     * has one row per language since wave 1 and a translation alone does not use the object,
+     * so the next owner is chosen by the rows of the default language (docs/llm/dev-log/2026-12-08_language_L3b.md)
+     * TODO Prio 2 exclude the owner as the name says, which the former sql_db statement did not do either
+     *
+     * @param sql_creator $sc with the target db_type set
      * @return sql_par sql parameter to get the user id of the most often used link (position) beside the standard (position)
      */
-    function load_sql_median_user(sql_db $db_con): sql_par
+    function load_sql_median_user(sql_creator $sc): sql_par
     {
         $qp = new sql_par($this::class);
         $qp->name .= sql::NAME_EXT_MEDIAN_USER;
         if ($this->owner_id() > 0) {
             $qp->name .= sql::NAME_SEP . sql::NAME_EXT_EX_OWNER;
         }
-        $db_con->set_class($this::class, true);
-        $db_con->set_name($qp->name);
-        $db_con->set_usr($this->get_user()->id);
-        $db_con->set_fields(array(user_db::FLD_ID));
-        $qp->sql = $db_con->select_by_id_not_owner($this->id());
-
-        $qp->par = $db_con->get_par();
+        // the class name and not the short table name, so that a link table gets no name field
+        $sc->set_class($this::class, new sql_type_list([sql_type::USER]));
+        $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id);
+        $sc->set_fields([user_db::FLD_ID]);
+        $sc->add_where($this->id_field(), $this->id());
+        $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        $sc->add_where_default_language();
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }
@@ -1500,7 +1710,7 @@ class sandbox extends db_object_seq_id_user
         global $db_con;
         $result = 0;
 
-        $qp = $this->load_sql_median_user($db_con);
+        $qp = $this->load_sql_median_user($db_con->sql_creator());
         $db_row = $db_con->get1($qp, $msg);
         // an object without any user sandbox row returns no median user row at all,
         // so fall back to the owner (or the requesting user) like for a zero user id
@@ -1570,7 +1780,7 @@ class sandbox extends db_object_seq_id_user
                         // for a new object fall back to the highest level a normal user may set
                         $this->set_protection_id($sys->typ_lst->ptc_typ->id(protect_type_shared::USER));
                     }
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $this->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $requested_name
@@ -1579,7 +1789,7 @@ class sandbox extends db_object_seq_id_user
 
                 // only an admin or system user may reduce the protection level
                 if ($db_protect_id != null and $this->protection_id < $db_protect_id) {
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $db_obj->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $this->protection_type_name()
@@ -1604,10 +1814,18 @@ class sandbox extends db_object_seq_id_user
         log_debug($this->dsp_id());
 
         if ($this->get_user()->is_admin()) {
+            // the standard translations are the rows of the owner, so the old owner is read before the change
+            $old_owner_id = 0;
+            if ($this->is_translatable()) {
+                $old_owner_id = $this->owner_id_loaded($msg);
+            }
             // create a user db row for the current owner
             // TODO Prio 3 activate $result .= $this->usr_cfg_create_all();
             // take over the ownership by an admin
             $result = $this->set_owner($usr->id, $msg); // TODO Prio 2 remove double getting of the user object
+            if ($result and $old_owner_id != 0 and $old_owner_id != $usr->id) {
+                $result = new sandbox_translation()->move($this, $old_owner_id, $usr, $msg);
+            }
             // set the protection to avoid that the admin is losing the ownership
             // TODO Prio 3 activate $result .= $this->usr_cfg_cleanup();
         }
@@ -1621,10 +1839,15 @@ class sandbox extends db_object_seq_id_user
      * any calling function should make sure that taking setting the owner is allowed
      * and that all user values
      * TODO Prio 2 review sql and object field compare of user and standard
+     * @param int $new_owner_id the id of the user who gets the object
+     * @param user_message $msg with the user who has requested the change and to report a failed write
+     * @param bool $with_content true to write this object as the new owner sees it to the standard row too
+     * @return bool true if the standard row has the new owner
      */
     function set_owner(
         int          $new_owner_id,
-        user_message $msg
+        user_message $msg,
+        bool         $with_content = false
     ): bool
     {
         log_debug($this->dsp_id() . ' to ' . $new_owner_id);
@@ -1635,13 +1858,31 @@ class sandbox extends db_object_seq_id_user
         if ($this->id() > 0 and $new_owner_id > 0) {
             // to recreate the calling object
             $std = $this->clone_reset(true);
-            $std->load_standard($this->id(), $msg);
-            $std->owner_id = $new_owner_id;
-            $std->update_standard_fields($db_con, $std, $msg);
-            $this->set_owner_id($new_owner_id);
+            // without the standard row the owner cannot be changed, and the message of the load says why
+            $result = $std->load_standard($this->id(), $msg);
+            // the standard load sets only the ids of the linked objects, but the update checks that they are valid
+            if ($result and $std->is_link_obj()) {
+                $result = $std->reload_objects($msg);
+            }
             $new_owner = new user;
-            if ($new_owner->load_by_id($new_owner_id, $msg)) {
-                $this->set_user($new_owner);
+            if ($result and $new_owner->load_by_id($new_owner_id, $msg)) {
+                // the owner is the user of the standard row, so the update compares the new with the old owner
+                $old_owner = new user;
+                $old_owner->id = (int)$std->owner_id();
+                $std->set_user($old_owner);
+                $std_owned = $with_content ? clone $this : clone $std;
+                $std_owned->set_user($new_owner);
+                // the verdict of the update only, like sandbox_multi::set_owner, because a message that the
+                // caller has collected before must not turn a written owner change into a failure
+                $upd_msg = new user_message($msg->usr);
+                $result = $std_owned->update_standard_fields($db_con, $std, $upd_msg);
+                $msg->merge($upd_msg);
+                // the object continues as the new owner only if the standard row has it, so that e.g. del
+                // never removes the user row of a user who is no owner
+                if ($result) {
+                    $this->set_owner_id($new_owner_id);
+                    $this->set_user($new_owner);
+                }
             } else {
                 $result = false;
             }
@@ -1738,6 +1979,8 @@ class sandbox extends db_object_seq_id_user
             $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
         }
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::CONST_OR_NULL);
+        // a translation does not change the object, so it never keeps the owner from changing the standard
+        $sc->add_where_default_language();
         $qp->sql = $sc->sql();
 
         $qp->par = $sc->get_par();
@@ -1787,13 +2030,16 @@ class sandbox extends db_object_seq_id_user
         $sc->set_class($this::class, new sql_type_list([sql_type::USER]));
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
+        // not e.g. the email of the user, which the read user of the database cannot read (db_grants_read.sql)
         $sc->set_join_fields(
-            array_merge(array(user_db::FLD_ID, user_db::FLD_NAME), user_db::FLD_NAMES_LIST),
+            array(user_db::FLD_ID, user_db::FLD_NAME),
             user::class,
             user_db::FLD_ID,
             user_db::FLD_ID);
         $sc->add_where($this->id_field(), $this->id());
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        // a translation does not change the object and would list the user once more
+        $sc->add_where_default_language();
 
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -1821,8 +2067,8 @@ class sandbox extends db_object_seq_id_user
         $sc->set_class($this::class, new sql_type_list([sql_type::USER]));
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
-        // only the id and the name of the user are joined and not user_db::FLD_NAMES_LIST like in
-        // load_sql_of_users_that_changed, because the user has a view_id and a source_id of its own
+        // only the id and the name of the user are joined and not user_db::FLD_NAMES_LIST,
+        // because the user has a view_id and a source_id of its own
         // and a joined field of the same name would overwrite the id of the changed object
         $sc->set_join_fields(
             array(user_db::FLD_ID, user_db::FLD_NAME),
@@ -1831,6 +2077,8 @@ class sandbox extends db_object_seq_id_user
             user_db::FLD_ID);
         $sc->add_where($this->id_field(), $ids);
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        // like load_sql_of_users_that_changed a translation does not count as a change
+        $sc->add_where_default_language();
 
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -2178,8 +2426,11 @@ class sandbox extends db_object_seq_id_user
             $val = $db_row[$field_name] ?? '';
             // an empty or zero value is never a user overwrite: the merged load falls back to
             // the standard value for null and '', a type id is never zero and a zero of a system
-            // calculated field (e.g. the impact) is just the technical default of the row insert
-            if ($val != '' and $val != 0) {
+            // calculated field (e.g. the impact) is just the technical default of the row insert;
+            // except an empty description, which clears the standard description for this user
+            // (see sql_creator::sql_usr_field)
+            $cleared = ($field_name == fields::FLD_DESCRIPTION and ($db_row[$field_name] ?? null) === '');
+            if (($val != '' and $val != 0) or $cleared) {
                 // name the blocking field, so an unexpectedly kept user row can be explained
                 log_debug('user overwrite ' . $field_name . '=' . $val
                     . ' keeps the user row of ' . $this->dsp_id());
@@ -2342,163 +2593,148 @@ class sandbox extends db_object_seq_id_user
      */
 
     /**
-     * save all updated fields with one sql function
-     * similar to the sandbox_multi save_fields_func function but for only one table
+     * write the changes to the standard row, which the user may change e.g. because no other user has used it,
+     * and remove the user row that is not needed any more
      *
      * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
-     * @param sandbox $db_obj the database record before saving the changes whereas $this is the record with the changes
-     * @param sandbox $norm_obj the database record defined as standard because it is used by most users
+     * @param sandbox $db_rec the database row before saving the changes whereas $this is the row with the changes
+     * @param sandbox $std_rec the database row defined as standard because it is used by most users
      * @param user_message $msg the user message object that collects any issues during the sql creation
-     * @return bool true if everything has been fine
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation e.g. with log
      */
-    function save_fields_func(
-        sql_db         $db_con,
-        sandbox        $db_obj,
-        sandbox        $norm_obj,
-        user_message   $msg,
-        ?sql_type_list $sc_par_lst = null
-    ): bool
+    private function save_standard_row(
+        sql_db        $db_con,
+        sandbox       $db_rec,
+        sandbox       $std_rec,
+        user_message  $msg,
+        sql_type_list $sc_par_lst
+    ): void
     {
-        // the sql creator is used more than once, so create it upfront
         $sc = $db_con->sql_creator();
-        // the sql function should include the log of the changes
-        if ($sc_par_lst == null) {
-            $sc_par_lst = new sql_type_list([sql_type::LOG]);
+        $usr_par_lst = clone $sc_par_lst;
+        $usr_par_lst->add(sql_type::USER);
+        $no_diff = $this->no_diff($std_rec, $msg, $sc_par_lst);
+        $qp = null;
+        if (!$no_diff) {
+            // TODO Prio 3 maybe check of other user have used the object and if yes keep or inform
+            // null if no field has changed or e.g. if the do not update a link guard has refused the update
+            $qp = $this->sql_update($sc, $db_rec, $msg, $sc_par_lst);
+            if ($qp != null) {
+                $obj_name = new library()->class_to_name($this::class);
+                $db_con->update($qp, 'update ' . $obj_name . $this->dsp_id(), $msg);
+            }
         }
-        // get a list of all fields that could potentially be updated
-        $all_fields = $this->db_fields_all();
-        // get the object name for the log messages
-        $lib = new library();
-        $obj_name = $lib->class_to_name($this::class);
+        // the user row is kept if the update of the standard row has not been written
+        if ($this->has_usr_cfg() and ($no_diff or $qp != null)) {
+            $qp = $this->sql_delete($sc, $msg, $usr_par_lst);
+            $db_con->delete($qp, 'remove user overwrites of ' . $this->dsp_id(), $msg);
+        }
+        if ($msg->is_ok()) {
+            // check if some user overwrites can be removed
+            $this->del_usr_cfg_if_not_needed($msg); // don't care what the result is, because in most cases it is fine to keep the user sandbox row
+        }
+        /*
+        // check if renaming this object breaks any user's sandbox
+        if ($usr_msg->is_ok() and $this->is_key_updated($db_rec)) {
+            $this->fix_user_overwrites_after_rename($db_rec, $usr_msg);
+        }
+        */
+    }
 
-        // if the user is allowed to change the norm row e.g. because no other user has used it, change the norm row directly
-        if ($this->can_change($msg)) {
-            // if there is no difference between the user row and the norm row remove all fields from the user row
-            if ($this->no_diff($norm_obj, $msg, $sc_par_lst)) {
-                if ($this->has_usr_cfg()) {
-                    $sc_par_lst->add(sql_type::USER);
-                    $qp = $this->sql_delete($sc, $msg, $sc_par_lst);
-                    $db_con->delete($qp, 'remove user overwrites of ' . $this->dsp_id(), $msg);
-                }
+    /**
+     * write the changes of a user, who may not change the standard row, to the user row
+     *
+     * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
+     * @param sandbox $db_rec the database row as the user sees it before saving the changes
+     * @param sandbox $std_rec the database row defined as standard because it is used by most users
+     * @param user_message $msg the user message object that collects any issues during the sql creation
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation e.g. with log
+     */
+    private function save_user_row(
+        sql_db        $db_con,
+        sandbox       $db_rec,
+        sandbox       $std_rec,
+        user_message  $msg,
+        sql_type_list $sc_par_lst
+    ): void
+    {
+        $sc = $db_con->sql_creator();
+        $obj_name = new library()->class_to_name($this::class);
+        $usr_par_lst = clone $sc_par_lst;
+        $usr_par_lst->add(sql_type::USER);
+        $this->sync_code_ids($std_rec);
+        // TODO Prio 2 check why $this seems to be here updated but not in the sandbox multi object
+        if ($this->has_usr_cfg()) {
+            if ($this->no_diff($std_rec, $msg, $usr_par_lst)) {
+                $qp = $this->sql_delete($sc, $msg, $usr_par_lst);
+                $db_con->delete($qp, 'remove user overwrites of ' . $this->dsp_id(), $msg);
             } else {
-                // apply the changes directly to the norm db record
-                // TODO Prio 3 maybe check of other user have used the object and if yes keep or inform
-                $fvt_lst = $this->db_fields_changed($db_obj, $msg, $sc_par_lst);
-                if (!$fvt_lst->is_empty_except_internal_fields()) {
-                    $sc_par_lst->add(sql_type::UPDATE);
-                    $qp = $this->sql_update_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
-                    $db_con->update($qp, 'update ' . $obj_name . $this->dsp_id(), $msg);
-                    // delete the user overwrite db row because it is not needed any more
-                    if ($this->has_usr_cfg()) {
-                        $sc_par_lst->add(sql_type::USER);
-                        $qp = $this->sql_delete($sc, $msg, $sc_par_lst);
-                        $db_con->delete($qp, 'del user ' . $obj_name, $msg);
-                    }
-                }
-            }
-            if ($msg->is_ok()) {
-                // check if some user overwrites can be removed
-                $this->del_usr_cfg_if_not_needed($msg); // don't care what the result is, because in most cases it is fine to keep the user sandbox row
-            }
-            /*
-            // check if renaming this object breaks any user's sandbox
-            if ($usr_msg->is_ok() and $this->is_key_updated($db_obj)) {
-                $this->fix_user_overwrites_after_rename($db_obj, $usr_msg);
-            }
-            */
-
-        } else {
-            $sc_par_lst->add(sql_type::USER);
-            // make sure that the code id never differs between the standard row and the user row
-            if (in_array($this::class, def::CODE_ID_CLASSES)) {
-                if ($this->get_code_id() != $norm_obj->get_code_id()) {
-                    // a local buffer for the permission check; this only syncs the two rows internally
-                    $this->set_code_id($norm_obj->get_code_id(), new user_message($this->get_user())); // not reported, see above
-                    log_warning('code id has been changed in ' . $this->dsp_id() . ' with is not expected');
-                }
-            }
-            // make sure that the ui msg code id never differs between the standard row and the user row
-            if (in_array($this::class, def::UI_MSG_CODE_ID_CLASSES)) {
-                // a local buffer for the permission checks; this only syncs the two rows internally
-                $ui_msg = new user_message($this->get_user()); // not reported, see above
-                if ($this->get_ui_msg_code_id() != $norm_obj->get_ui_msg_code_id()) {
-                    $this->set_ui_msg_code_id($norm_obj->get_ui_msg_code_id(), $ui_msg);
-                    log_warning('ui message code id has been changed in ' . $this->dsp_id() . ' with is not expected');
-                }
-                if ($this->get_ui_msg_code_id_vars() != $norm_obj->get_ui_msg_code_id_vars()) {
-                    $this->set_ui_msg_code_id_vars($norm_obj->get_ui_msg_code_id_vars(), $ui_msg);
-                    log_warning('ui variable message code id has been changed in ' . $this->dsp_id() . ' with is not expected');
-                }
-                if ($this->get_ui_msg_code_id_exception() != $norm_obj->get_ui_msg_code_id_exception()) {
-                    $this->set_ui_msg_code_id_exception($norm_obj->get_ui_msg_code_id_exception(), $ui_msg);
-                    log_warning('ui exception message code id has been changed in ' . $this->dsp_id() . ' with is not expected');
-                }
-                if ($this->get_ui_msg_value_exception() !== $norm_obj->get_ui_msg_value_exception()) {
-                    $this->set_ui_msg_value_exception($norm_obj->get_ui_msg_value_exception(), $ui_msg);
-                    log_warning('ui exception value has been changed in ' . $this->dsp_id() . ' with is not expected');
-                }
-            }
-            // TODO Prio 2 check why $this seems to be here updated but not in the sandbox multi object
-            if ($this->has_usr_cfg()) {
-                if ($this->no_diff($norm_obj, $msg, $sc_par_lst)) {
-                    // remove the user sandbox row because it is not needed any more
-                    $qp = $this->sql_delete($sc, $msg, $sc_par_lst);
-                    $db_con->delete($qp, 'remove user overwrites of ' . $this->dsp_id(), $msg);
+                if ($this->is_excluded()) {
+                    // compared with the row of the user, so that only the changed fields are written
+                    $qp = $this->sql_exclude($sc, $db_rec, $msg);
                 } else {
-                    // update the user sandbox row with the changes
-                    $sc_par_lst->add(sql_type::UPDATE);
-                    // force logging the deletion
-                    if ($this->is_excluded()) {
-                        $sc_par_lst->add(sql_type::EXCLUDE);
-                        // to check which fields needs to be updated in the user db_row
-                        $fvt_lst = $this->db_fields_changed($norm_obj, $msg, $sc_par_lst);
-                        // for a new user record compare with the norm db_row
-                        $qp = $this->sql_update_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
-                    } else {
-                        // to update the user sandbox db row
-                        // create the user overwrite object
-                        $usr_chg_obj = $this->clone_reset(true);
-                        // set the target db row by comparing the user sandbox db_row with the norm db_row
-                        $usr_chg_obj = $this->delta($norm_obj, $usr_chg_obj);
-                        // create the user database object
-                        $usr_db = $this->clone_reset(true);
-                        // load the user db_row
-                        $usr_db->load_user_changes($this->id(), $msg);
-                        // to check which fields needs to be updated in the user db_row
-                        $fvt_lst = $usr_chg_obj->db_fields_changed($usr_db, $msg, $sc_par_lst);
-                        // for a new user record compare with the norm db_row
-                        $qp = $usr_db->sql_update_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
-                    }
-                    if ($qp != null) {
-                        $db_con->update($qp, 'update user ' . $obj_name, $msg);
-                    }
-                    // remove the user overlay row if the update has cleared the last user
-                    // overwrite, e.g. after a rename back to the standard name; the same
-                    // janitor call as in the norm branch, and it keeps the row if any real
-                    // overwrite (e.g. an exclusion) is left
-                    if ($msg->is_ok()) {
-                        $this->del_usr_cfg_if_not_needed($msg);
-                    }
+                    // the overwrites of the user compared with the user row as it is in the database
+                    $usr_chg = $this->delta($std_rec, $this->clone_reset(true));
+                    $usr_db = $this->clone_reset(true);
+                    $usr_db->load_user_changes($this->id(), $msg);
+                    $qp = $usr_chg->sql_update_user($sc, $usr_db, $msg, $sc_par_lst);
                 }
-            } else {
-                if (!$this->no_diff($norm_obj, $msg, $sc_par_lst)) {
-                    // create a new user sandbox row with the changes
-                    $sc_par_lst->add(sql_type::INSERT);
-                    $sc_par_lst->add(sql_type::NO_ID_RETURN);
-                    // recreate the field list to include the id for the user table and to create the diff vs the norm db_row
-                    $fvt_lst = $this->db_fields_changed($norm_obj, $msg, $sc_par_lst);
-                    $qp = $this->sql_insert_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
-                    if ($db_con->insert($qp, 'add user ' . $obj_name, $msg, new sql_message(), true)) {
-                        // remember that the user now has sandbox rows, so the pages for this user
-                        // must be created from the user sandbox and not from the standard page cache
-                        $this->get_user()->set_uses_sandbox($msg);
-                    }
+                if ($qp != null) {
+                    $db_con->update($qp, 'update user ' . $obj_name, $msg);
+                }
+                // remove the user overlay row if the update has cleared the last user
+                // overwrite, e.g. after a rename back to the standard name; the same
+                // janitor call as in the norm branch, and it keeps the row if any real
+                // overwrite (e.g. an exclusion) is left
+                if ($msg->is_ok()) {
+                    $this->del_usr_cfg_if_not_needed($msg);
                 }
             }
+        } elseif (!$this->no_diff($std_rec, $msg, $usr_par_lst)) {
+            $qp = $this->sql_insert_user($sc, $std_rec, $msg, $sc_par_lst);
+            if ($db_con->insert($qp, 'add user ' . $obj_name, $msg, new sql_message(), true)) {
+                // remember that the user now has sandbox rows, so the pages for this user
+                // must be created from the user sandbox and not from the standard page cache
+                $this->get_user()->set_uses_sandbox($msg);
+            }
         }
+    }
 
-        log_debug('all fields for ' . $this->dsp_id() . ' has been saved');
-        return $msg->is_ok();
+    /**
+     * make sure that the code ids never differ between the standard row and the user row
+     *
+     * @param sandbox $std_rec the database row defined as standard because it is used by most users
+     */
+    private function sync_code_ids(sandbox $std_rec): void
+    {
+        if (in_array($this::class, def::CODE_ID_CLASSES)) {
+            if ($this->get_code_id() != $std_rec->get_code_id()) {
+                // a local buffer for the permission check; this only syncs the two rows internally
+                $this->set_code_id($std_rec->get_code_id(), new user_message($this->get_user())); // not reported, see above
+                log_warning('code id has been changed in ' . $this->dsp_id() . ' with is not expected');
+            }
+        }
+        // make sure that the ui msg code id never differs between the standard row and the user row
+        if (in_array($this::class, def::UI_MSG_CODE_ID_CLASSES)) {
+            // a local buffer for the permission checks; this only syncs the two rows internally
+            $ui_msg = new user_message($this->get_user()); // not reported, see above
+            if ($this->get_ui_msg_code_id() != $std_rec->get_ui_msg_code_id()) {
+                $this->set_ui_msg_code_id($std_rec->get_ui_msg_code_id(), $ui_msg);
+                log_warning('ui message code id has been changed in ' . $this->dsp_id() . ' with is not expected');
+            }
+            if ($this->get_ui_msg_code_id_vars() != $std_rec->get_ui_msg_code_id_vars()) {
+                $this->set_ui_msg_code_id_vars($std_rec->get_ui_msg_code_id_vars(), $ui_msg);
+                log_warning('ui variable message code id has been changed in ' . $this->dsp_id() . ' with is not expected');
+            }
+            if ($this->get_ui_msg_code_id_exception() != $std_rec->get_ui_msg_code_id_exception()) {
+                $this->set_ui_msg_code_id_exception($std_rec->get_ui_msg_code_id_exception(), $ui_msg);
+                log_warning('ui exception message code id has been changed in ' . $this->dsp_id() . ' with is not expected');
+            }
+            if ($this->get_ui_msg_value_exception() !== $std_rec->get_ui_msg_value_exception()) {
+                $this->set_ui_msg_value_exception($std_rec->get_ui_msg_value_exception(), $ui_msg);
+                log_warning('ui exception value has been changed in ' . $this->dsp_id() . ' with is not expected');
+            }
+        }
     }
 
     /*
@@ -2522,8 +2758,6 @@ class sandbox extends db_object_seq_id_user
 
     /**
      * save all updated fields on the standard db row with one sql function
-     * similar to save_fields_func function but for only for the norm not the user sandbox table
-     * TODO Prio 0 create unit test
      *
      * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
      * @param sandbox $norm_obj the database record defined as standard because it is used by most users
@@ -2536,26 +2770,65 @@ class sandbox extends db_object_seq_id_user
         user_message $msg
     ): bool
     {
-        // the sql creator is used more than once, so create it upfront
-        $sc = $db_con->sql_creator();
-        // the sql function should include the log of the changes
-        $sc_par_lst = new sql_type_list([sql_type::LOG]);
-        // get a list of all fields that could potentially be updated
-        $all_fields = $this->db_fields_all();
         // get the object name for the log messages
         $lib = new library();
         $obj_name = $lib->class_to_name($this::class);
 
         // apply the changes directly to the norm db record
         // TODO Prio 3 maybe check of other user have used the object and if yes keep or inform
-        $fvt_lst = $this->db_fields_changed($norm_obj, $msg, $sc_par_lst);
-        if (!$fvt_lst->is_empty_except_internal_fields()) {
-            $sc_par_lst->add(sql_type::UPDATE);
-            $qp = $this->sql_update_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
+        $qp = $this->sql_update_standard($db_con->sql_creator(), $norm_obj, $msg);
+        // null if no field has changed or e.g. if the do not update a link guard has refused the update
+        if ($qp != null) {
             $db_con->update($qp, 'update ' . $obj_name . $this->dsp_id(), $msg);
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * create the sql function that writes the changed fields of this object to the standard db row including the log
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sandbox $norm_obj the standard db row before the change, whose user is the owner
+     * @param user_message $msg the user message object that collects any issues during the sql creation
+     * @return sql_par|null the sql function and its call or null if no field has changed
+     */
+    function sql_update_standard(sql_creator $sc, sandbox $norm_obj, user_message $msg): ?sql_par
+    {
+        $sc_par_lst = new sql_type_list([sql_type::LOG]);
+        $fvt_lst = $this->db_fields_changed($norm_obj, $msg, $sc_par_lst);
+        $sc_par_lst->add(sql_type::UPDATE);
+        $qp = $this->sql_update_switch($sc, $fvt_lst, $this->db_fields_all(), $msg, $sc_par_lst, true);
+        return $qp;
+    }
+
+    /**
+     * the rule for saving a code id of any object: an object without a code id keeps the code id of
+     * the database, e.g. a triple of an import file that repeats the triple of its home file, and
+     * an existing code id is only replaced by a user that can_overwrite_code_id; that a user may
+     * set a code id at all is checked by set_code_id
+     *
+     * @param string|null $db_code_id the code id in the database
+     * @param string|null $code_id the code id of this object
+     * @param user_message $msg with the requesting user to report a refused overwrite
+     * @return bool true if the code id of this object should be saved
+     */
+    protected function save_code_id(?string $db_code_id, ?string $code_id, user_message $msg): bool
+    {
+        $result = false;
+        if ($code_id != '' and $code_id !== $db_code_id) {
+            if ($db_code_id == '' or $msg->usr?->can_overwrite_code_id()) {
+                $result = true;
+            } else {
+                $msg->add(msg_id::NOT_ALLOWED_TO, [
+                    msg_id::VAR_USER_NAME => $msg->usr?->name() ?? '',
+                    msg_id::VAR_USER_PROFILE => $msg->usr?->profile_code_id() ?? '',
+                    msg_id::VAR_NAME => fields::FLD_CODE_ID,
+                    msg_id::VAR_CLASS_NAME => new library()->class_to_name($this::class)
+                ]);
+            }
+        }
+        return $result;
     }
 
     /**
@@ -3099,6 +3372,7 @@ class sandbox extends db_object_seq_id_user
                 if (!$this->has_usr_cfg() and $db_rec->has_usr_cfg()) {
                     $this->usr_cfg_id = $db_rec->usr_cfg_id;
                 }
+                $this->refuse_link_change($db_rec, $msg);
             }
         }
 
@@ -3217,6 +3491,9 @@ class sandbox extends db_object_seq_id_user
                     // load the common object
                     $std_rec = $this->get_standard($msg);
 
+                    // also if the database row has been found by the name e.g. of an import
+                    $this->refuse_link_change($db_rec, $msg);
+
                     // check if the id parameters are supposed to be changed
                     if ($msg->is_ok()) {
                         if ($this->is_key_updated($db_rec)) {
@@ -3234,7 +3511,7 @@ class sandbox extends db_object_seq_id_user
                             // the name of a named object and of a named link object (e.g. a triple)
                             // is a normal sandbox field: a user that cannot change the standard row
                             // renames only for himself via the name in the user overlay row written
-                            // by save_fields_func below, so the database id and with it the related
+                            // by save_user_row below, so the database id and with it the related
                             // values, formulas and links stay; the delete and recreate of the row
                             // (delete_old_key_row) is only needed if the changed fields identify the
                             // database row (see is_id_key_updated), e.g. the from, verb and to of a
@@ -3249,8 +3526,19 @@ class sandbox extends db_object_seq_id_user
                     // the problem is shown to the user by the calling interactive script
                     if ($msg->is_ok()) {
                         // make sure that only an admin user reduces the protection level
+                        $req_protect_id = $this->protection_id();
                         $this->check_protection_change($db_rec, $msg);
-                        $this->save_fields_func($db_con, $db_rec, $std_rec, $msg, $sc_par_lst);
+                        // a refused protection change without any other change writes nothing, e.g. no user row
+                        $is_refused_only = ($this->protection_id() != $req_protect_id and $this->no_diff($db_rec, $msg));
+                        // e.g. rename the formula word together with the formula
+                        if (!$is_refused_only and $this->save_related($msg, $db_rec)) {
+                            // if the user may change the standard row e.g. because no other user has used it
+                            if ($this->can_change($msg)) {
+                                $this->save_standard_row($db_con, $db_rec, $std_rec, $msg, $sc_par_lst);
+                            } else {
+                                $this->save_user_row($db_con, $db_rec, $std_rec, $msg, $sc_par_lst);
+                            }
+                        }
                     }
                 }
             }
@@ -3259,19 +3547,237 @@ class sandbox extends db_object_seq_id_user
             }
         }
 
+        // the texts in other languages after the object itself, because a new object needs its id first
+        if ($msg->is_ok()) {
+            $this->save_translations($msg);
+        }
+
         return $msg->is_ok();
+    }
+
+
+    /*
+     * translation
+     */
+
+    /**
+     * create the sql statement to load the translations of this object of all users,
+     * which are the rows of the user table in another language than the default
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param array $ids the ids of many objects of the same class to load them with one query, empty for this object only
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_translations(sql_creator $sc, array $ids = []): sql_par
+    {
+        return new sandbox_translation()->load_sql($this, $sc, new sql_type_list(), $ids);
+    }
+
+    /**
+     * @return bool true if this object has texts in another language to save e.g. of an import
+     */
+    function has_translations(): bool
+    {
+        return ($this->trl_lst != null and !$this->trl_lst->is_empty());
+    }
+
+    /**
+     * save the translations of this object e.g. of the import: the owner writes the standard translation,
+     * another user an own row only if it differs from the standard, and an empty translation removes the
+     * row of the user; a language that the list does not name is kept
+     * nothing for an object without texts to translate or without translations in the list
+     * and an object without id has not been saved, which its save has already reported
+     *
+     * @param user_message $msg to report a failed write or a translated name that is already used
+     * @return bool true if all translations have been saved
+     */
+    function save_translations(user_message $msg): bool
+    {
+        // used only once, because the save changes the rows
+        $db_trl_lst = $this->db_trl_lst;
+        $sbx_trl = $this->sbx_trl ?? new sandbox_translation();
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
+        return $sbx_trl->save($this, $msg, $db_trl_lst);
+    }
+
+    /**
+     * public only so that a unit test can check it without database
+     * @param sandbox $chk the object that has been loaded by the translated name, without id if none has it
+     * @param string $name the translated name
+     * @return bool true if the loaded object is another object that shows the name in the language,
+     *              so the translated name is already used
+     */
+    function is_other_object_with_name(sandbox $chk, string $name): bool
+    {
+        // the load finds an object also by its default name, but an object with an own translation does not show it
+        // e.g. the French "compensation" of "offset" is free, because the word "compensation" is "indemnisation"
+        $has_name = ($chk->name_or_null() === $name);
+        $is_this = ($chk::class == $this::class and $chk->id() == $this->id());
+        // the word of a formula is the formula itself and any other formula with the name is found as a formula
+        $is_frm_wrd = ($chk instanceof word and $chk->is_type(phrase_type_shared::FORMULA_LINK));
+        return ($chk->id() != 0 and $has_name and !$is_this and !$is_frm_wrd);
+    }
+
+    /**
+     * public only so that a unit test can check the classes without database
+     * @return array the empty objects whose class is checked for a translated name: this class and,
+     *               for a term, the other classes of the terms with user rows e.g. a formula for a word
+     */
+    function translated_name_check_objects(): array
+    {
+        $chk_lst = [$this->clone_reset(true)];
+        if (in_array($this::class, def::TERM_CLASSES)) {
+            foreach (def::TERM_CLASSES as $class) {
+                // the verb names are checked in the translation file by verb_of_translated_name
+                if ($class != $this::class and $class != verb::class) {
+                    $chk_lst[] = new $class($this->get_user());
+                }
+            }
+        }
+        return $chk_lst;
+    }
+
+    /**
+     * public only so that a unit test can check it with the translation file and without database
+     * @param translation $trl the texts in the language
+     * @return verb|null the verb whose name in the translation file of the language is the translated name,
+     *                   null if no verb has it; a verb without own text in the language is not checked,
+     *                   because its English fallback name is not part of the check
+     */
+    function verb_of_translated_name(translation $trl): ?verb
+    {
+        global $sys;
+        $result = null;
+        $vrb_lst = $sys->typ_lst->vrb;
+        $mtr_lan = $vrb_lst->translator($trl->lan_id);
+        foreach ($vrb_lst->lst() as $vrb) {
+            if ($result == null and $vrb->name_translated($mtr_lan) === $trl->name) {
+                $result = $vrb;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param translation $trl the texts of one language
+     * @return sandbox a copy of this object with only the id, the user, the language and the texts set,
+     *                 which writes the user row of the language (sandbox::is_translation)
+     */
+    function translation_object(translation $trl): sandbox
+    {
+        return new sandbox_translation()->translation_object($this, $trl);
+    }
+
+    /**
+     * set the texts of this object from a translation
+     * overwritten by an object with texts e.g. sandbox_named; nothing for an object without texts
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row; only the language for an object without texts
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        return new translation($db_row[language::FLD_ID]);
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated, which a child object sets
+     */
+    function translation_db_fields(): array
+    {
+        return [];
+    }
+
+    /**
+     * @return string the field whose change log entry names a removed translation e.g. the name of a word,
+     *                but the description of a translation without name e.g. of a triple with a generated name;
+     *                overwritten by a link without name, which logs always its description
+     */
+    function translation_log_field(): string
+    {
+        $fld = $this->name_field();
+        if ($this->is_translation() and ($this->name() ?? '') == '' and ($this->description ?? '') != '') {
+            $fld = fields::FLD_DESCRIPTION;
+        }
+        return $fld;
+    }
+
+    /**
+     * @return string|null the text that the change log entry of a removed translation shows
+     */
+    function translation_log_text(): ?string
+    {
+        $txt = $this->name();
+        if ($this->translation_log_field() == fields::FLD_DESCRIPTION) {
+            $txt = $this->description;
+        }
+        return $txt;
+    }
+
+    /**
+     * the translations of all users of this object as they are in the database
+     * protected, because the export reads them as well
+     * @param user_message $msg to report a failed read
+     * @return array the translations by the user id and the language id
+     */
+    protected function load_translation_rows(user_message $msg): array
+    {
+        return new sandbox_translation()->load_rows($this, $msg);
+    }
+
+    /**
+     * protected, because the export of sandbox_named reads the owner as well
+     * @param user_message $msg to report a failed read of the standard row
+     * @return int the user id of the owner, read from the standard row if this object does not have it yet
+     */
+    protected function owner_id_loaded(user_message $msg): int
+    {
+        return new sandbox_translation()->owner_id_loaded($this, $msg);
+    }
+
+    /**
+     * the translation of the user of this loaded object in a language as the user sees it: the own row of the user,
+     * else the standard row of the owner, else no text; the start of a change of the texts in a language e.g. by the
+     * calculator editor on a page in German (update_put::texts_in_language)
+     * @param int $lan_id the database id of the language e.g. languages::TRANSLATE_ID
+     * @param user_message $msg to report a failed read
+     * @return translation a new translation, so that a change by the caller changes no loaded translation
+     */
+    function seen_translation(int $lan_id, user_message $msg): translation
+    {
+        $seen_lst = new translation_list();
+        $seen_lst->add_seen_by_user($this->load_translation_rows($msg), $this->get_user()->id, $this->owner_id_loaded($msg));
+        $seen = $seen_lst->get($lan_id);
+        $result = new translation($lan_id);
+        if ($seen != null) {
+            $result->name = $seen->name;
+            $result->plural = $seen->plural;
+            $result->description = $seen->description;
+        }
+        return $result;
     }
 
     /**
      * store the related objects to the database
      * or fill missing data based on the database entry
      * e.g. for triples that have only the to and from name get the db id
-     * TODO Prio 0 use it for import
+     * a single import calls it via save, and the list import has its own e.g. triple_list::fill_by_name
+     * and formula_list::save_formulas_words
+     * TODO Prio 2 if a list import needs the related saves of each changed object,
+     *      call save_related from sandbox_list_named::update and also after the add of a new object
      *
      * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param sandbox|null $db_rec the object as it is in the database before the change e.g. to see the old name
      * @return bool true if everything has been successful
      */
-    function save_related(user_message $msg): bool
+    function save_related(user_message $msg, ?sandbox $db_rec = null): bool
     {
         return true;
     }
@@ -3280,6 +3786,22 @@ class sandbox extends db_object_seq_id_user
     /*
      * save parts
      */
+
+    /**
+     * the do not update a link guard of the save: refuse another from, predicate or to for an existing link,
+     * because the link is what the object is (docs/llm/architecture.md), so the client removes the old link
+     * and adds the one with the other link instead
+     *
+     * @param sandbox $db_rec the database row of the link as the requesting user sees it
+     * @param user_message $msg to tell the user why nothing is saved and what to do instead
+     * @return void
+     */
+    private function refuse_link_change(sandbox $db_rec, user_message $msg): void
+    {
+        if ($this->is_link_obj() and $db_rec->has_id() and $this->is_link_changed($db_rec)) {
+            $this->add_link_change_refused($msg);
+        }
+    }
 
     /**
      * read the database values to be able to check if something has been changed;
@@ -3360,8 +3882,104 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * @param user_message $msg to enrich with problems and suggested solutions
+     * @return bool true if the user row of this object itself already excludes the object, so the
+     *              object is already deleted for the user and an exclude has nothing to write; read from
+     *              the user row, because the excluded of a loaded object falls back to the standard row
+     */
+    private function usr_row_excluded(user_message $msg): bool
+    {
+        global $db_con;
+        $db_con->usr_id = $this->get_user()->id;
+        $usr_row = $db_con->get1($this->load_sql_user_changes($db_con->sql_creator()), $msg);
+        return ($usr_row[fields::FLD_EXCLUDED] ?? null) == 1;
+    }
+
+    /**
+     * exclude the object only for the user, so that the standard row and the other users keep it
+     *
+     * @param user_message $msg to enrich with problems and suggested solutions
+     * @return bool true if the exclusion has been written including its change log entry
+     */
+    private function exclude_exe(user_message $msg): bool
+    {
+        global $db_con;
+
+        // reloaded, because an owner change before may have changed the standard row
+        $db_rec = $this->clone_reset(true);
+        $db_rec->load_by_id($this->id(), $msg);
+        // already excluded as the user sees it, so there is no change to write
+        if ($db_rec->is_excluded() or ($db_rec->has_usr_cfg() and $this->usr_row_excluded($msg))) {
+            return $msg->is_ok();
+        }
+        $this->exclude();
+        $qp = $this->sql_exclude($db_con->sql_creator(), $db_rec, $msg);
+        if ($qp == null) {
+            log_err_msg('the exclude of ' . $this->dsp_id() . ' could not be created', $msg);
+        } elseif ($db_rec->has_usr_cfg()) {
+            $db_con->update($qp, 'exclude ' . $this->dsp_id(), $msg);
+        } elseif ($db_con->insert($qp, 'exclude ' . $this->dsp_id(), $msg, new sql_message(), true)) {
+            // the pages for this user must be created from the user sandbox and not from the standard page cache
+            $this->get_user()->set_uses_sandbox($msg);
+        }
+        return $msg->is_ok();
+    }
+
+    /**
+     * the owner removes an object that another user has changed, so the other user gets it: the object as this user
+     * sees it becomes the standard and the user row with the changes is removed
+     * TODO Prio 3 rename also the word of a formula that the new owner has renamed
+     *
+     * @param user_message $msg with the old owner as the requesting user and to report a failed write
+     * @return bool true if the new owner is written or if no other user has changed the object e.g. if only data use it
+     */
+    private function hand_over(user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = true;
+        $new_owner_id = $this->changer($msg);
+        if ($new_owner_id > 0) {
+            $class_name = new library()->class_to_name($this::class);
+            $old_owner_id = $this->owner_id();
+            $new_owner = new user;
+            $obj = $this->clone_reset();
+            $result = ($new_owner->load_by_id($new_owner_id, $msg) != 0);
+            $obj->set_user($new_owner);
+            $result = ($result and $obj->load_by_id($this->id(), $msg) != 0);
+            if ($result and $obj->is_link_obj()) {
+                $result = $obj->reload_objects($msg);
+            }
+            $result = ($result and $obj->set_owner($new_owner_id, $msg, true));
+            if ($result and $obj->is_translatable()) {
+                $result = new sandbox_translation()->move($obj, $old_owner_id, $new_owner, $msg);
+            }
+            if (!$result) {
+                $msg_txt = 'Setting of owner while deleting ' . $class_name . ' failed';
+                $msg->add_message_text($msg_txt);
+                log_err_reported($msg_txt, $class_name . '->del');
+            } else {
+                // with the change log entry of the removed user row
+                $row_msg = new user_message($msg->usr); // the verdict of this delete only, because del_usr_cfg_exe fails with any message
+                $result = $obj->del_usr_cfg_exe($db_con, $row_msg);
+                $msg->merge($row_msg);
+                if (!$result) {
+                    $msg->add_message_text('Deleting of ' . $class_name . ' failed');
+                }
+            }
+            // the standard row has changed, so that the caller compares with the new one
+            if ($result) {
+                $this->load_by_id($this->id(), $msg);
+                if ($this->is_link_obj()) {
+                    $this->reload_objects($msg);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
      * exclude or delete an object
-     * TODO Prio 2 if the owner deletes it, change the owner to the new median user
      * TODO Prio 2 check if all have deleted the object
      *      does not remove the user excluding if no one else is using it
      *
@@ -3377,8 +3995,6 @@ class sandbox extends db_object_seq_id_user
         log_debug($this->dsp_id());
         $lib = new library();
         $class_name = $lib->class_to_name($this::class);
-
-        global $db_con;
         $msg_txt = '';
 
         // del is the single entry point for all user data deletions (frontend, api and import)
@@ -3414,67 +4030,20 @@ class sandbox extends db_object_seq_id_user
                 if (!$this->used_by_someone_else($msg)) {
                     $this->del_exe($msg);
                 } else {
-                    // if the owner deletes the object, find a new owner or delete the object completely
+                    // the name as the user knows it, because the hand over may change it
+                    $name = $this->name();
+                    // the object of an owner goes to the user who has changed it
+                    $is_free = true;
                     if ($this->owner_id() == $this->get_user()->id) {
-                        log_debug('owner has requested the deletion');
-                        // get median user
-                        $new_owner_id = $this->median_user($msg);
-                        if ($new_owner_id == 0) {
-                            log_err('Delete failed', $class_name . '->del', 'Delete failed, because no median user found for ' . $class_name . ' ' . $this->dsp_id() . ' but change is nevertheless not allowed.', (new Exception)->getTraceAsString(), $this->get_user());
-                        } else {
-                            log_debug('set owner for ' . $this->dsp_id() . ' to user id "' . $new_owner_id . '"');
-
-                            // TODO Prio 2 change the original object, so that it uses the configuration of the new owner
-
-                            // set owner
-                            if (!$this->set_owner($new_owner_id, $msg)) {
-                                $msg_txt .= 'Setting of owner while deleting ' . $class_name . ' failed';
-                                log_err($msg_txt, $class_name . '->del');
-
-                            }
-
-                            // delete all user records of the new owner
-                            // with the change log entry of the removed user row (del_usr_cfg_exe)
-                            if ($msg_txt == '') {
-                                if (!$this->del_usr_cfg_exe($db_con, $msg)) {
-                                    $msg_txt .= 'Deleting of ' . $class_name . ' failed';
-                                }
-                            }
-
-                        }
+                        $is_free = $this->hand_over($msg);
                     }
-                    // check again after the owner change if the object simply can be deleted, because it has never been used
-                    // TODO Prio 2 check if "if ($this->can_change() AND $this->not_used()) {" would be correct
-                    if (!$this->used_by_someone_else($msg)) {
-                        log_debug('can delete ' . $this->dsp_id() . ' after owner change');
-                        $this->del_exe($msg);
-                    } else {
-                        log_debug('exclude ' . $this->dsp_id());
-                        $this->exclude();
-
-                        // simple version TODO Prio 2 combine with save function
-
-                        $db_rec = clone $this;
-                        $db_rec->reset();
-                        $db_rec->set_user($this->get_user());
-                        if ($db_rec->load_by_id($this->id(), $msg)) {
-                            log_debug('reloaded ' . $db_rec->dsp_id() . ' from database');
-                            if ($this->is_link_obj()) {
-                                if (!$db_rec->reload_objects($msg)) {
-                                    $msg_txt .= 'Reloading of linked objects ' . $class_name . ' ' . $this->dsp_id() . ' failed.';
-                                }
-                            }
-                        }
-                        if ($msg_txt == '') {
-                            $std_rec = $this->clone_reset(true);
-                            if (!$std_rec->load_standard($this->id(), $msg)) {
-                                $msg_txt .= 'Reloading of standard ' . $class_name . ' ' . $this->dsp_id() . ' failed.';
-                            }
-                        }
-                        if ($msg_txt == '') {
-                            log_debug('loaded standard ' . $std_rec->dsp_id());
-                            $this->save_fields_func($db_con, $db_rec, $std_rec, $msg);
-                        }
+                    // the other users keep the object, so it is excluded only for the user who deletes it
+                    if ($is_free and $this->exclude_exe($msg)) {
+                        // ok = true, because the exclusion is the normal answer to the delete of a used object
+                        $msg->add(msg_id::DELETE_EXCLUDED_IN_USE, [
+                            msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
+                            msg_id::VAR_NAME => $name
+                        ], true);
                     }
                 }
             }
@@ -3622,6 +4191,30 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * the common part of a write statement and its language: a translation has an own statement name
+     * and writes only the user row of its language (sql_creator::and_language) with the language in the change log
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
+     * @param string $ext the name extension e.g. of the changed fields
+     * @return sql_par with the name of the statement set
+     */
+    protected function sql_common(
+        sql_creator   $sc,
+        sql_type_list $sc_par_lst = new sql_type_list(),
+        string        $ext = ''): sql_par
+    {
+        if ($this->is_translation()) {
+            // the own log user is one more parameter, so it needs another function than a normal save
+            $lan_ext = $sc_par_lst->has_requesting_user() ? sql_creator::LAN_REQ : sql_creator::LAN;
+            $ext .= sql_creator::SEP . $lan_ext;
+        }
+        $qp = parent::sql_common($sc, $sc_par_lst, $ext);
+        $sc->set_language($this->lan_id);
+        return $qp;
+    }
+
+    /**
      * create the sql statement to insert a sandbox object in the database
      * always all fields are included in the query to be able to remove overwrites with a null value
      * overwritten by link objects
@@ -3705,18 +4298,23 @@ class sandbox extends db_object_seq_id_user
     {
         // clone the sql parameter list to avoid changing the given list
         $sc_par_lst_used = clone $sc_par_lst;
+        // the standard row of an object with translations is deleted only with log, because only the logged delete
+        // removes the translation rows of every user, each with its change log entry, which the foreign key
+        // to the standard row requires (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        if (!$sc_par_lst_used->is_usr_tbl() and !$sc_par_lst_used->exclude_sql() and $this->is_translatable()) {
+            $sc_par_lst_used->add(sql_type::LOG);
+        }
         // set the sql query type
         $sc_par_lst_used->add(sql_type::DELETE);
         // set the query name
         $qp = $this->sql_common($sc, $sc_par_lst_used);
+        // the removal of a translation without name is logged with the description, which is another function
+        if ($sc_par_lst_used->incl_log() and $this->is_named_obj()
+            and $this->translation_log_field() != $this->name_field()) {
+            $qp->name .= sql::NAME_SEP . $this->translation_log_field();
+        }
         $sc->set_name($qp->name);
-        // fields and values that the word has additional to the standard named user sandbox object
-        $sbx_empty = $this->clone_reset();
-        // for a new sandbox object the owner should be set, so remove the user id to force writing the user
-        $sbx_empty->set_user($this->get_user()->clone_reset());
-        // to get the list of the changed fields,
-        // the list of all fields is not needed because only the id fields are written to the log in case of a delete
-        $fvt_lst = $sbx_empty->db_fields_changed($this, $msg, $sc_par_lst_used);
+        $fvt_lst = $this->db_fields_removed($msg, $sc_par_lst_used);
         // delete the user overwrite,
         // but if the excluded user overwrites should be deleted, the overwrites for all users should be deleted
         if ($sc_par_lst_used->incl_log()) {
@@ -3729,6 +4327,10 @@ class sandbox extends db_object_seq_id_user
                 $qp->sql = $sc->create_sql_delete(
                     [$this->id_field(), user_db::FLD_ID], [$this->id(), $this->get_user_id()], $sc_par_lst_used);
                 $par_lst[] = $this->get_user_id();
+                // the language of a translation is the last parameter (sql_creator::and_language)
+                if ($this->is_translation()) {
+                    $par_lst[] = $this->lan_id;
+                }
             } else {
                 $qp->sql = $sc->create_sql_delete($this->id_field(), $this->id(), $sc_par_lst_used);
             }
@@ -3736,6 +4338,107 @@ class sandbox extends db_object_seq_id_user
         }
 
         return $qp;
+    }
+
+    /**
+     * the fields of this object as removed, so with the values of this object as the old values,
+     * e.g. for the change log entry of a delete or of an exclusion of a link
+     *
+     * @param user_message $msg the user message object that collects any issues during the sql creation
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation including the delete type
+     * @return sql_par_field_list the fields of this object with the values as old values
+     */
+    private function db_fields_removed(user_message $msg, sql_type_list $sc_par_lst): sql_par_field_list
+    {
+        // fields and values that the word has additional to the standard named user sandbox object
+        $sbx_empty = $this->clone_reset();
+        // for a new sandbox object the owner should be set, so remove the user id to force writing the user
+        $sbx_empty->set_user($this->get_user()->clone_reset());
+        // to get the list of the changed fields,
+        // the list of all fields is not needed because only the id fields are written to the log in case of a delete
+        $fvt_lst = $sbx_empty->db_fields_changed($this, $msg, $sc_par_lst);
+        return $fvt_lst;
+    }
+
+    /**
+     * create the sql function that excludes this object only for the user and logs the change,
+     * as an update of the user row if the user has one and else as an insert of the user row
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sandbox $db_rec the object as the user sees it in the database before the exclusion
+     * @param user_message $msg the user message object that collects any issues during the sql creation
+     * @return sql_par|null the SQL function and its call, or null if the update has been refused
+     */
+    function sql_exclude(sql_creator $sc, sandbox $db_rec, user_message $msg): sql_par|null
+    {
+        $sc_par_lst = new sql_type_list([sql_type::LOG, sql_type::USER]);
+        if ($db_rec->has_usr_cfg()) {
+            $sc_par_lst->add(sql_type::UPDATE);
+            $sc_par_lst->add(sql_type::EXCLUDE);
+        } else {
+            $sc_par_lst->add(sql_type::INSERT);
+            $sc_par_lst->add(sql_type::NO_ID_RETURN);
+            // the new user row has no old excluded value, also if the standard row has e.g. excluded 0,
+            // so the function has the same parameters as the prepared one of the same name
+            $db_rec = clone $db_rec;
+            $db_rec->excluded = null;
+        }
+        // compared with the row of the user, so that only the excluded field is written
+        $fvt_lst = $this->db_fields_changed($db_rec, $msg, $sc_par_lst);
+        $all_fields = $this->db_fields_all();
+        if ($db_rec->has_usr_cfg()) {
+            $qp = $this->sql_update_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
+        } else {
+            $qp = $this->sql_insert_switch($sc, $fvt_lst, $all_fields, $msg, $sc_par_lst);
+        }
+        return $qp;
+    }
+
+    /**
+     * create the sql statement to update the user row with the delta of this user overwrites to the user row
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sandbox $usr_db the user row as it is in the database
+     * @param user_message $msg the user message object that collects any issues during the sql creation
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation e.g. with log
+     * @return sql_par|null the sql statement or null if no field of the user row has changed
+     */
+    function sql_update_user(
+        sql_creator   $sc,
+        sandbox       $usr_db,
+        user_message  $msg,
+        sql_type_list $sc_par_lst = new sql_type_list([sql_type::LOG])
+    ): sql_par|null
+    {
+        $par_lst = clone $sc_par_lst;
+        $par_lst->add(sql_type::USER);
+        $par_lst->add(sql_type::UPDATE);
+        $fvt_lst = $this->db_fields_changed($usr_db, $msg, $par_lst);
+        return $usr_db->sql_update_switch($sc, $fvt_lst, $this->db_fields_all(), $msg, $par_lst);
+    }
+
+    /**
+     * create the sql statement to insert the user row with the fields that differ from the standard row
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sandbox $norm the standard row
+     * @param user_message $msg the user message object that collects any issues during the sql creation
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation e.g. with log
+     * @return sql_par the sql statement to insert the user row
+     */
+    function sql_insert_user(
+        sql_creator   $sc,
+        sandbox       $norm,
+        user_message  $msg,
+        sql_type_list $sc_par_lst = new sql_type_list([sql_type::LOG])
+    ): sql_par
+    {
+        $par_lst = clone $sc_par_lst;
+        $par_lst->add(sql_type::USER);
+        $par_lst->add(sql_type::INSERT);
+        $par_lst->add(sql_type::NO_ID_RETURN);
+        $fvt_lst = $this->db_fields_changed($norm, $msg, $par_lst);
+        return $this->sql_insert_switch($sc, $fvt_lst, $this->db_fields_all(), $msg, $par_lst);
     }
 
     /**
@@ -3761,7 +4464,10 @@ class sandbox extends db_object_seq_id_user
         $ext = sql::NAME_SEP . sql_creator::FILE_DELETE;
         $id_fld = $sc->id_field_name();
         $id_val = '_' . $id_fld;
-        $name_fld = $this->name_field();
+        // the removal of a translation is the removal of its text in the language, also for a link, whose link
+        // stays, so it is logged like the name of a named object, for a link without name with its description
+        $txt_log = ($this->is_named_obj() or $this->is_translation());
+        $name_fld = $this->translation_log_field();
 
         // list of parameters actually used in order of the function usage
         $fvt_lst_out = new sql_par_field_list();
@@ -3780,6 +4486,12 @@ class sandbox extends db_object_seq_id_user
         // create the queries for the log entries
         $func_body_change = '';
 
+        // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
+        $log_usr = $msg->log_user($sc_par_lst, $this->get_user());
+        if ($sc_par_lst->has_requesting_user()) {
+            $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
+        }
+
         // add the user_id if needed
         $fvt_lst_out->add_field(
             user_db::FLD_ID,
@@ -3792,7 +4504,7 @@ class sandbox extends db_object_seq_id_user
             $sys->typ_lst->cng_act->id(change_actions::DELETE),
             sql_par_type::INT_SMALL);
 
-        if ($this->is_named_obj()) {
+        if ($txt_log) {
             // add the field_id of the field actually changed if needed
             $fvt_lst_out->add_field(
                 sql::FLD_LOG_FIELD_PREFIX . $name_fld,
@@ -3802,7 +4514,7 @@ class sandbox extends db_object_seq_id_user
             // add the db field value of the field actually changed if needed
             $fvt_lst_out->add_field(
                 $name_fld,
-                $this->name(),
+                $this->translation_log_text(),
                 sql_par_type::TEXT);
         } elseif ($this->is_link_obj()) {
             // add the table_id of the deleted link
@@ -3812,13 +4524,19 @@ class sandbox extends db_object_seq_id_user
                 sql_par_type::INT_SMALL);
         }
 
+        // the language of a translation selects the user row to delete and is part of the change log entry
+        if ($this->is_translation()) {
+            $fvt_lst_out->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
+
         // create the insert log statement
         $sc_log = clone $sc;
-        if ($this->is_named_obj()) {
-            $log = new change($this->get_user());
+        if ($txt_log) {
+            $log = new change($log_usr);
+            $log->language_id = $sc->log_language();
             $log->set_class($this::class, $msg);
             $log->set_field($name_fld, $msg);
-            $log->old_value = $this->name();
+            $log->old_value = $this->translation_log_text();
             $log->new_value = null;
             $qp_log = $log->sql_insert_log(
                 $sc_log, $msg, $sc_par_lst_log, $ext . '_' . $name_fld, '', $name_fld, $id_val);
@@ -3857,6 +4575,18 @@ class sandbox extends db_object_seq_id_user
                 $id_fld, $id_val, $sc_par_lst_usr);
             // add the deleting of the user overwrites to the function body
             $sql .= ' ' . $qp_del_usr->sql . ' ';
+            // the translations of every user keep the foreign key to the standard row, so they go with it, each logged
+            // with the name or for a link without name with the description (docs/llm/dev-log/2026-12-08_language_L3b.md);
+            // only for an object with texts to translate, because e.g. a component link has no language in its key
+            if ($this->is_translatable()) {
+                $fld_id_fld = sql::FLD_LOG_FIELD_PREFIX . $name_fld . sql::NAME_EXT_USER;
+                $usr_table_id = $sc->table_id($this::class, new sql_type_list([sql_type::USER]));
+                $fvt_lst_out->add_field(
+                    $fld_id_fld,
+                    $sys->typ_lst->cng_fld->id($usr_table_id . $name_fld),
+                    sql_par_type::INT_SMALL);
+                $sql .= ' ' . $sc_user->sql_delete_translations($name_fld, $fld_id_fld) . ' ';
+            }
         }
 
         // create the actual delete or exclude statement
@@ -3889,14 +4619,10 @@ class sandbox extends db_object_seq_id_user
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call with the name of the function, which can have the field of the log as suffix
+        // e.g. for the removal of a translation without name (sql_delete)
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $fvt_lst_out);
     }
 
     /**
@@ -4083,9 +4809,9 @@ class sandbox extends db_object_seq_id_user
             // TODO Prio 2 remove this exception e.g. by adding the $sc_par_lst to the call
             if ($this->is_link_obj()) {
                 if ($sc_par_lst->is_usr_tbl()) {
-                    $fvt_lst->del($this->from_field());
-                    $fvt_lst->del(verb_db::FLD_ID);
-                    $fvt_lst->del($this->to_field());
+                    foreach ($this->link_key_fields() as $fld) {
+                        $fvt_lst->del($fld);
+                    }
                 }
             }
             // add the child object specific fields and values
@@ -4132,6 +4858,10 @@ class sandbox extends db_object_seq_id_user
             $sys->typ_lst->cng_act->id(change_actions::ADD),
             type_object::FLD_ID_SQL_TYP
         );
+        // the language of a translation is a key field of its user row and part of every change log entry
+        if ($this->is_translation()) {
+            $fvt_lst->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
         if ($this->is_link_obj()) {
             // TODO Prio 2 add the linked objects with names to the log entry
             $lib = new library();
@@ -4228,21 +4958,36 @@ class sandbox extends db_object_seq_id_user
 
         // create the query parameters for the log entries for the single fields
         if ($msg->is_ok()) {
-            $qp_log = $sc->sql_func_log($this::class, $this->get_user(), $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
+            $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
+            $qp_log = $sc->sql_func_log($this::class, $log_usr, $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
             $sql .= ' ' . $qp_log->sql;
             $par_lst_out->add_list($qp_log->par_fld_lst);
+            // the log has the requesting user, so the user of the new row is an own parameter
+            if ($sc_par_lst_log->has_requesting_user()) {
+                $par_lst_out->add_field(user_db::FLD_ID, $this->get_user_id(), sql_par_type::INT);
+            }
+            if ($this->is_translation()) {
+                $par_lst_out->add($fvt_lst->get(language::FLD_ID, $msg));
+            }
         }
 
         if ($msg->is_ok()) {
             if (!$sc_par_lst->is_call_only()) {
                 if ($usr_tbl) {
-                    // insert a new row in the user table
-                    $fld_lst_ex_log_and_key = array_merge([$this->id_field(), user_db::FLD_ID], $fld_lst_ex_log);
-                    // TODO Prio 2 remove this exception e.g. by adding the $sc_par_lst to the call
-                    if ($this::class == triple::class) {
-                        $fld_lst_ex_log_and_key = array_diff($fld_lst_ex_log_and_key, [$this->from_field(), verb_db::FLD_ID, $this->to_field()]);
-                    } elseif ($this->is_link_obj()) {
-                        $fld_lst_ex_log_and_key = array_diff($fld_lst_ex_log_and_key, [$this->from_field(), $this->to_field()]);
+                    // insert a new row in the user table, for a translation with its language
+                    $key_fld_lst = [$this->id_field(), user_db::FLD_ID];
+                    if ($this->is_translation()) {
+                        $key_fld_lst[] = language::FLD_ID;
+                    }
+                    $fld_lst_ex_log_and_key = array_merge($key_fld_lst, $fld_lst_ex_log);
+                    // without the fields that define the link, but e.g. with the external key of a reference
+                    if ($this->is_link_obj()) {
+                        $fld_lst_ex_log_and_key = array_diff($fld_lst_ex_log_and_key, $this->link_key_fields());
+                        // the to of a link has an own parameter only if it is logged as an own field, e.g. the
+                        // changed external key of a reference, but not as the text of the link log of an exclusion
+                        if (!in_array($this->to_field(), $fld_lst_log)) {
+                            $fld_lst_ex_log_and_key = array_diff($fld_lst_ex_log_and_key, [$this->to_field()]);
+                        }
                     }
                     $fvt_lst_ex_log_and_key = $fvt_lst->get_intersect($fld_lst_ex_log_and_key);
                     $sc_insert = clone $sc;
@@ -4338,6 +5083,22 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * the change log of a new owner names the requesting user of the message, e.g. the admin, and not the new owner
+     *
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation, which get the requesting user
+     * @param user_message $msg with the requesting user and to report that this user is missing
+     * @return bool false if the requesting user is missing, so that the owner must not be changed
+     */
+    private function add_requesting_user(sql_type_list $sc_par_lst, user_message $msg): bool
+    {
+        $result = $msg->has_user_for($this->dsp_id());
+        if ($result) {
+            $sc_par_lst->add(sql_type::REQUESTING_USER);
+        }
+        return $result;
+    }
+
+    /**
      * create the sql statement to change or exclude a sandbox object e.g. word to the database
      * either via a prepared SQL statement or via a function that includes the logging
      * similar to sandbox_multi->sql_write but for objects that are stored in one tables like words
@@ -4347,6 +5108,7 @@ class sandbox extends db_object_seq_id_user
      * @param sql_par_field_list $fvt_lst list of field names, values and sql types additional to the standard id and name fields
      * @param array $fld_lst_all list of field names of the given object
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
+     * @param bool $owner_change true if the user id is the owner of the standard row, so that a new owner alone is a change
      * @return sql_par|null the SQL update statement, the name of the SQL statement, and the parameter list
      *                      or null if no field has changed and no database update is needed
      */
@@ -4355,12 +5117,26 @@ class sandbox extends db_object_seq_id_user
         sql_par_field_list $fvt_lst,
         array              $fld_lst_all,
         user_message       $msg,
-        sql_type_list      $sc_par_lst = new sql_type_list()
+        sql_type_list      $sc_par_lst = new sql_type_list(),
+        bool               $owner_change = false
     ): sql_par|null
     {
+        // the do not update a link guard of the sql layer, so that no path writes another link into an existing row;
+        // checked first, because the empty check below takes the verb of a triple as an internal field
+        if ($this->is_link_obj() and $this->is_link_field_changed($fvt_lst)) {
+            $this->add_link_change_refused($msg);
+            return null;
+        }
+
         // if no field has changed, no database update is needed
-        // and an update statement without any fields to set would be invalid
-        if ($fvt_lst->is_empty_except_internal_fields()) {
+        // and an update statement without any fields to set would be invalid;
+        // the user id counts as internal, except if it is the new owner of the standard row
+        $is_new_owner = ($owner_change and $fvt_lst->has_name(user_db::FLD_ID));
+        if ($fvt_lst->is_empty_except_internal_fields() and !$is_new_owner) {
+            return null;
+        }
+
+        if ($is_new_owner and !$this->add_requesting_user($sc_par_lst, $msg)) {
             return null;
         }
 
@@ -4466,12 +5242,20 @@ class sandbox extends db_object_seq_id_user
             db_object_seq_id::FLD_ID_SQL_TYP);
 
         // create the query parameters for the log entries for the single fields
-        $qp_log = $sc->sql_func_log_update($this::class, $this->get_user(), $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
+        $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
+        $qp_log = $sc->sql_func_log_update($this::class, $log_usr, $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
         $sql .= ' ' . $qp_log->sql;
         $par_lst_out->add_list($qp_log->par_fld_lst);
+        // the language of a translation selects the user row to update and is part of every change log entry
+        if ($this->is_translation()) {
+            $par_lst_out->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
+
+        // the removal is logged only by the update that excludes the row, not e.g. by the reorder of an excluded link
+        $is_excluded_now = ($this->is_excluded() and $fvt_lst->has_name(fields::FLD_EXCLUDED));
 
         // add the name field if it is missing and the object should be excluded
-        if ($this->is_excluded() and $sc_par_lst->is_update()) {
+        if ($is_excluded_now and $sc_par_lst->is_update()) {
             if ($this->is_named_obj()) {
                 if (!$par_lst_out->has_name($this->name_field())) {
                     $table_id = $sc->table_id($this::class, $sc_par_lst);
@@ -4490,7 +5274,7 @@ class sandbox extends db_object_seq_id_user
         }
 
         // add additional log entry if the row has been excluded
-        if ($this->is_excluded()) {
+        if ($is_excluded_now) {
             // TODO Prio 2 use a common function for this part with in sql_delete_and_log
             $sc_par_lst_log = clone $sc_par_lst_sub;
             $sc_par_lst_log->add(sql_type::EXCL_NAME_ONLY);
@@ -4507,15 +5291,22 @@ class sandbox extends db_object_seq_id_user
                     $sc_log, $msg, $sc_par_lst_log, $ext . '_' . $this->name_field(), '', $this->name_field(), $id_val);
                 $sql .= ' ' . $qp_log->sql . ';';
             } elseif ($this->is_link_obj()) {
-                // TODO Prio 0 activate or remove
-                //$qp_log = $sc->sql_func_log_link($this, $this, $this->get_user(), $par_lst_out, $sc_par_lst_log);
-                //$par_lst_out->add_list($qp_log->par_fld_lst);
-                // TODO Prio 1 use these functions more often
-                /*
-                $par_lst_out->add_list($this->sql_key_fields_text_old($fvt_lst));
-                $par_lst_out->add_list($this->sql_key_fields_id_old($fvt_lst));
-                $sql .= ' ' . $qp_log->sql;
-                */
+                // logged like the delete of the link, so only with the old link fields
+                $sc_par_lst_del = $sc_par_lst_sub->remove(sql_type::UPDATE);
+                $sc_par_lst_del->add(sql_type::DELETE);
+                $sc_par_lst_del->add(sql_type::DELETE_PART);
+                $sc_par_lst_del->add(sql_type::SELECT_FOR_INSERT);
+                $par_lst_out->add_field(
+                    change_table::FLD_ID,
+                    $sc->table_id($this::class, $sc_par_lst),
+                    sql_par_type::INT_SMALL);
+                $qp_log = $sc->sql_func_log_link($this, $this, $this->get_user(), $par_lst_out, $sc_par_lst_del, $msg);
+                $sc_par_lst_rmv = $sc_par_lst->remove(sql_type::UPDATE);
+                $sc_par_lst_rmv->add(sql_type::DELETE);
+                $fvt_lst_del = $this->db_fields_removed($msg, $sc_par_lst_rmv);
+                $par_lst_out->add_list($this->sql_key_fields_text_old($fvt_lst_del));
+                $par_lst_out->add_list($this->sql_key_fields_id_old($fvt_lst_del));
+                $sql .= ' ' . $qp_log->sql . ';';
             } else {
                 log_err_msg('Only named and link objects are supported in sandbox::sql_delete_and_log', $msg);
             }
@@ -4583,7 +5374,6 @@ class sandbox extends db_object_seq_id_user
         return new sql_par_field_list();
     }
 
-    // TODO Prio 2 deprecate
     function sql_key_fields_id_old(sql_par_field_list $fvt_lst): sql_par_field_list
     {
         log_missing_overwrite_warning('sql_key_fields_id_old', $this::class);
@@ -4710,7 +5500,7 @@ class sandbox extends db_object_seq_id_user
     function set_code_id(?string $code_id, user_message $msg): bool
     {
         $txt = 'code id change has been requested to be set but ' . $this->dsp_id() . ' is not expected to have a code id';
-        log_err($txt);
+        log_err_reported($txt);
         $msg->add_warning_text($txt);
         return false;
     }
@@ -4724,7 +5514,7 @@ class sandbox extends db_object_seq_id_user
     function set_ui_msg_code_id(?msg_id $ui_msg_id, user_message $msg): bool
     {
         $txt = 'frontend message code id has been requested to be set but ' . $this->dsp_id() . ' is not expected to have a code id';
-        log_err($txt);
+        log_err_reported($txt);
         $msg->add_warning_text($txt);
         return false;
     }
@@ -4738,7 +5528,7 @@ class sandbox extends db_object_seq_id_user
     function set_ui_msg_code_id_vars(?msg_id $ui_msg_id, user_message $msg): bool
     {
         $txt = 'frontend after message code id has been requested to be set but ' . $this->dsp_id() . ' is not expected to have a code id';
-        log_err($txt);
+        log_err_reported($txt);
         $msg->add_warning_text($txt);
         return false;
     }
@@ -4752,7 +5542,7 @@ class sandbox extends db_object_seq_id_user
     function set_ui_msg_code_id_exception(?msg_id $ui_msg_id, user_message $msg): bool
     {
         $txt = 'frontend exception message code id has been requested to be set but ' . $this->dsp_id() . ' is not expected to have a code id';
-        log_err($txt);
+        log_err_reported($txt);
         $msg->add_warning_text($txt);
         return false;
     }
@@ -4766,7 +5556,7 @@ class sandbox extends db_object_seq_id_user
     function set_ui_msg_value_exception(?float $ui_msg_value_exception, user_message $msg): bool
     {
         $txt = 'frontend exception message value has been requested to be set but ' . $this->dsp_id() . ' is not expected to have a code id';
-        log_err($txt);
+        log_err_reported($txt);
         $msg->add_warning_text($txt);
         return false;
     }

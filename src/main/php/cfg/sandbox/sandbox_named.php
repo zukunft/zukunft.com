@@ -63,6 +63,7 @@ include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_type.php';
+include_once paths::DB . 'sql_message.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_par_type.php';
@@ -73,6 +74,10 @@ include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 //include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
@@ -85,6 +90,7 @@ include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
@@ -100,6 +106,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_message;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
@@ -111,6 +118,9 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
@@ -121,6 +131,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
@@ -172,6 +183,7 @@ class sandbox_named extends sandbox
             $this->usage = $usage;
         }
     }
+    // the texts in other languages are in sandbox::$trl_lst, because a named link e.g. a triple has them as well
 
 
     /*
@@ -213,13 +225,10 @@ class sandbox_named extends sandbox
     ): bool
     {
         $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld);
-        // map the loaded fields whenever the row has been mapped (id set), independent of a prior
-        // error left on $msg by an earlier operation; gating this on $msg->is_ok() (via $result)
-        // would silently drop the name and make the object unreachable by a later name based
-        // lookup, e.g. the import cache that matches triples by name
-        if ($this->id() != 0) {
+        if ($result) {
             if (array_key_exists($name_fld, $db_row)) {
                 $this->set_name($db_row[$name_fld]);
+                $this->log_missing_translation($db_row, $name_fld, $msg);
             }
             if (array_key_exists(fields::FLD_DESCRIPTION, $db_row)) {
                 $this->description = $db_row[fields::FLD_DESCRIPTION];
@@ -246,8 +255,10 @@ class sandbox_named extends sandbox
         if (array_key_exists(json_fields::NAME, $api_json)) {
             $this->set_name($api_json[json_fields::NAME]);
         }
+        // also an empty description, which a user sends to clear the description; a missing key or null means
+        // "not changed" (see sandbox_named::delta for when '' counts as a change)
         if (array_key_exists(json_fields::DESCRIPTION, $api_json)) {
-            if ($api_json[json_fields::DESCRIPTION] <> '') {
+            if ($api_json[json_fields::DESCRIPTION] !== null) {
                 $this->description = $api_json[json_fields::DESCRIPTION];
             }
         }
@@ -294,7 +305,20 @@ class sandbox_named extends sandbox
             }
         }
 
+        // the shared code of sandbox; the json field is named here, so that the import check finds it
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
+        }
+
         return $msg->is_ok();
+    }
+
+    /**
+     * @return array the json fields of the texts that can be translated, which a child object may extend
+     */
+    function translation_fields(): array
+    {
+        return translation::JSON_FIELDS;
     }
 
 
@@ -353,6 +377,11 @@ class sandbox_named extends sandbox
         // the usage is only included in the export as an indication to validate the consistency
         if ($this->usage != null) {
             $vars[json_fields::USAGE] = $this->usage;
+        }
+        // with the fields of the import mapper, so that an import of the export gives the same object
+        $trl_lst = $this->export_translation_list($msg, $exp_typ, $do_load);
+        if (!$trl_lst->is_empty()) {
+            $vars[json_fields::TRANSLATIONS] = $trl_lst->export_json($msg, $this->translation_fields());
         }
         return $vars;
     }
@@ -505,7 +534,9 @@ class sandbox_named extends sandbox
         if ($std_obj->name() !== $this->name()) {
             $result->set_name($this->name());
         }
-        if ($std_obj->get_description() !== $this->get_description()) {
+        // null and '' both mean no description, so an empty field never differs from a standard without
+        // description, but an empty description differs from a standard description and clears it for the user
+        if (($std_obj->get_description() ?? '') !== ($this->get_description() ?? '')) {
             $result->set_description($this->get_description());
         }
         if ($std_obj->get_usage() != $this->get_usage()) {
@@ -534,7 +565,8 @@ class sandbox_named extends sandbox
         if ($this->name_or_null() === null and $obj->name_or_null() != null) {
             $this->set_name($obj->name());
         }
-        if ($this->get_description() === null and $obj->get_description() != null) {
+        // also an empty description, because it can be the overwrite of a user that clears the standard description
+        if ($this->get_description() === null and $obj->get_description() !== null) {
             $this->set_description($obj->get_description());
         }
         if ($this->get_usage() === null and $obj->get_usage() != null) {
@@ -564,12 +596,21 @@ class sandbox_named extends sandbox
     /**
      * get the term corresponding to this word or formula name
      * so in this case, if a formula or verb with the same name already exists, get it
+     * @param user_message $msg to collect any term retriving issues for the user
      * @return term
      */
     function get_term(user_message $msg): term
     {
         $trm = new term($this->get_user());
-        $trm->load_by_name($this->name(), $msg);
+        $name = $this->name();
+        // a term is found by its name only, so an object without name is reported instead of a fatal
+        if ($name === null or $name === '') {
+            $msg->add(msg_id::NAME_EMPTY, [
+                msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
+            ]);
+        } else {
+            $trm->load_by_name($name, $msg);
+        }
         return $trm;
     }
 
@@ -596,11 +637,8 @@ class sandbox_named extends sandbox
      */
     function load_by_name(string $name, user_message|Message $msg): int
     {
-        global $db_con;
-
-        log_debug($name);
-        $qp = $this->load_sql_by_name($db_con->sql_creator(), $name);
-        return parent::load($qp, $msg);
+        // load_by_name_in_language and load_by_id with the language of the request are in sandbox
+        return $this->load_by_name_in_language($name, $this->request_language($msg), $msg);
     }
 
     /**
@@ -683,6 +721,44 @@ class sandbox_named extends sandbox
         $qp->par = $sc->get_par();
 
         return $qp;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox,
+    // which uses the texts of a named object given here
+
+    /**
+     * set the texts of this object from a translation; overwritten by an object with more texts e.g. the plural
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        $this->set_name($trl->name);
+        $this->set_description($trl->description);
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = new translation($db_row[language::FLD_ID]);
+        $trl->name = $db_row[$this->name_field()];
+        $trl->description = $db_row[fields::FLD_DESCRIPTION];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated, which a child object may extend
+     */
+    function translation_db_fields(): array
+    {
+        return [$this->name_field(), fields::FLD_DESCRIPTION];
     }
 
 
@@ -922,7 +998,14 @@ class sandbox_named extends sandbox
      */
     protected function check_save(user_message $msg): bool
     {
-        return $this->check_preserved($msg);
+        // a named object is found and shown by its name, so it is never saved without one
+        $name = $this->name();
+        if ($name === null or $name === '') {
+            $msg->add(msg_id::NAME_EMPTY, [
+                msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
+            ]);
+        }
+        return ($this->check_preserved($msg) and $msg->is_ok());
     }
 
     /**
@@ -938,7 +1021,7 @@ class sandbox_named extends sandbox
     protected function check_preserved(user_message $msg): bool
     {
         if ($msg->usr === null) {
-            log_err('user not set in user_message', 'check_preserved');
+            log_err_reported('user not set in user_message', 'check_preserved');
             $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
         } else {
             global $mtr;
@@ -1159,22 +1242,25 @@ class sandbox_named extends sandbox
                     $sim = $db_chk;
                 }
             }
-            // check with the user namespace
-            $db_chk->set_user($this->get_user());
+            // check with the user namespace in an own object, because a load without result resets the id,
+            // which would turn the row found in the standard namespace into a similar object without id,
+            // e.g. if the user renames a source back to its standard name
+            $usr_chk = $this->clone_reset(true);
+            $usr_chk->set_user($this->get_user());
             if ($this::class == change::class) {
                 // TODO Prio 2 check if it is working with build in tests
-                if ($db_chk->load_by_id($this->id(), $msg)) {
-                    if ($db_chk->id() > 0) {
-                        log_debug($this->dsp_id() . ' has the same name is the already existing "' . $db_chk->dsp_id() . '" of the user namespace');
-                        $sim = $db_chk;
+                if ($usr_chk->load_by_id($this->id(), $msg)) {
+                    if ($usr_chk->id() > 0) {
+                        log_debug($this->dsp_id() . ' has the same name is the already existing "' . $usr_chk->dsp_id() . '" of the user namespace');
+                        $sim = $usr_chk;
                     }
                 }
             } else {
                 if ($this->name() != '') {
-                    if ($db_chk->load_by_name($this->name(), $msg)) {
-                        if ($db_chk->id() > 0) {
-                            log_debug($this->dsp_id() . ' has the same name is the already existing "' . $db_chk->dsp_id() . '" of the user namespace');
-                            $sim = $db_chk;
+                    if ($usr_chk->load_by_name($this->name(), $msg)) {
+                        if ($usr_chk->id() > 0) {
+                            log_debug($this->dsp_id() . ' has the same name is the already existing "' . $usr_chk->dsp_id() . '" of the user namespace');
+                            $sim = $usr_chk;
                         }
                     }
                 } else {
@@ -1432,7 +1518,7 @@ class sandbox_named extends sandbox
         } else {
             $lst->add_user($this, $obj, $do_log, $table_id);
         }
-        $lst->add_name_and_description($this, $obj, $do_log, $table_id);
+        $lst->add_name_and_description($this, $obj, $do_log, $table_id, $usr_tbl and $sc_par_lst->is_update());
         if ($obj->usage !== $this->usage) {
             if ($do_log) {
                 $lst->add_field(

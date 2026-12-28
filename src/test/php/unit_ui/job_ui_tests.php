@@ -38,6 +38,8 @@ include_once html_paths::EXECUTE . 'system_page.php';
 include_once html_paths::SYSTEM . 'job_list.php';
 
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\job_statuum;
@@ -139,6 +141,34 @@ class job_ui_tests
         $no_open_first = $no_job_lst->pending_first();
         $t->assert($test_name, $no_open_first, []);
 
+        // the job dashboard of a user shows the active jobs in the order of their start and the last ended jobs
+        $t->subheader($ts . 'job dashboard');
+        $dash_lst = new job_list($t_job->job_list_dashboard()->api_json());
+        $test_name = 'the dashboard shows the running jobs by their start, the waiting job and the last ended job';
+        $dash_ids = array_map(fn(job $job) => $job->id(), $dash_lst->dashboard(1));
+        $t->assert($test_name, implode(',', $dash_ids), '41,42,43,45');
+        $test_name = '... and more ended jobs, the last ended first, if the limit is higher';
+        $dash_ids = array_map(fn(job $job) => $job->id(), $dash_lst->dashboard(2));
+        $t->assert($test_name, implode(',', $dash_ids), '41,42,43,45,44');
+        // negative: without ended jobs the dashboard shows the active jobs only
+        $test_name = 'the dashboard without ended jobs shows only the active jobs';
+        $dash_ids = array_map(fn(job $job) => $job->id(), $dash_lst->dashboard(0));
+        $t->assert($test_name, implode(',', $dash_ids), '41,42,43');
+        // negative: a user without a job has an empty dashboard
+        $test_name = 'an empty job list has an empty dashboard';
+        $no_dash = $no_job_lst->dashboard(1);
+        $t->assert($test_name, $no_dash, []);
+        $test_name = 'the dashboard page has the buttons of the active jobs in the order of their start';
+        $dash_html = $page->user_jobs($msg_usr, 0, true, $dash_lst);
+        $t->assert_text_order($test_name, $dash_html, $cancel_prefix . '41', $cancel_prefix . '42');
+        $test_name = 'the user menu of a logged-in user links to the job dashboard';
+        $usr_menu = $html->navbar(views::WORD_ID, [], users::SYSTEM_TEST_NAME);
+        $t->assert_text_contains($test_name, $usr_menu, url_var::MASK . '=' . views::USER_JOBS_ID);
+        // negative: an ip user cannot request a job, so the user menu has no job dashboard
+        $test_name = 'the user menu of a user without login has no job dashboard';
+        $ip_menu = $html->navbar(views::WORD_ID);
+        $t->assert_text_not_contains($test_name, $ip_menu, $mtr->txt(msg_id::NAVBAR_JOBS));
+
         $t->subheader($ts . 'api mapper');
 
         $test_name = 'the job mapper sets the priority';
@@ -176,6 +206,18 @@ class job_ui_tests
         unset($api_json[0][json_fields::ID]);
         $job_lst = new job_list();
         $t->assert_false($test_name, $job_lst->api_mapper($api_json)->is_ok());
+
+        // the user name is a user text, so a tag in it is shown as text on the admin job page (stored xss)
+        $test_name = 'the job row shows a tag of the user name as text';
+        $job = new job();
+        $job->api_mapper(json_decode($t_job->job()->api_json(), true), $msg);
+        $job->user_name = '<svg onload=x>';
+        $job_row = $job->display();
+        $t->assert_text_contains($test_name, $job_row, '&lt;svg onload=x&gt;');
+        // negative: the tag never reaches the browser as html
+        $test_name = '... and never as a tag';
+        $t->assert_text_not_contains($test_name, $job_row, '<svg');
+        $msg->reset();
     }
 
 }

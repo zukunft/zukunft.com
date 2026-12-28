@@ -14,7 +14,8 @@ BEGIN
     UPDATE user_term_views
        SET description = _description
      WHERE term_view_id = _term_view_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 

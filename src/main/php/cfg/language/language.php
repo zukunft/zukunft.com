@@ -86,6 +86,8 @@ class language extends type_object
     // database and JSON object field names
     const string TBL_COMMENT = 'for table languages';
     const string FLD_ID = 'language_id';
+    // the comment of the language column of every user table, which holds one row per user and language
+    const string FLD_ID_USR_COM = 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
     const string FLD_NAME = 'language_name';
     const string FLD_NAME_COM = 'the name of the language in the system language, which is English';
     const string FLD_CODE_ID_COM = 'the ISO 639-1 language code plus BCP 47 plus additional language codes requested by zukunft.com users';
@@ -204,7 +206,7 @@ class language extends type_object
         parent::import_mapper($in_ex_json, $msg, $dto);
 
         if ($msg->usr === null) {
-            log_err('user not set in user_message', 'import_mapper');
+            log_err_reported('user not set in user_message', 'import_mapper');
             $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
         } elseif ($msg->usr->is_admin() or $msg->usr->is_system()) {
             if (key_exists(json_fields::WIKI_CODE, $in_ex_json)) {

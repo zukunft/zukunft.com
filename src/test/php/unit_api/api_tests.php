@@ -48,6 +48,7 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
@@ -61,7 +62,6 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\job;
-use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
@@ -83,18 +83,25 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\config;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase as phrase_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_mappers;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -112,6 +119,7 @@ include_once paths::SHARED_CONST . 'words.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::EXPORT . 'phrase_data.php';
+include_once paths::MODEL_FORMULA . 'formula_link_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -125,6 +133,25 @@ class api_tests
     const string PHP_DEFAULT_FILENAME = 'index.php';
     // a walk value of the phrase data api that names no walk, built from the field name like the real values
     const string UNKNOWN_PHRASE_DATA_WALK = 'pwx';
+    // an export format value that names no format, built from the field name like the real values
+    const string UNKNOWN_EXPORT_FORMAT = 'efo';
+    // the answer of the pdf of the calculator editor: the http status codes, the start of a pdf file,
+    // a token that is not the token of the session and a body that is no json
+    const string HTTP_OK = '200';
+    const string HTTP_BAD_REQUEST = '400';
+    const string HTTP_FORBIDDEN = '403';
+    // the status of a change that is not part of the session (controller::not_permitted)
+    const string HTTP_UNAUTHORIZED = '401';
+    // the status of the web server of the developer pod for a delete with the headers of the own frontend, which it
+    // sends before php (see docs/llm/pending_prio_2.md "the 405 of a delete with the pod headers")
+    const string HTTP_METHOD_NOT_ALLOWED = '405';
+    // the id of a delete that passes the session check and then ends without a change, because no word has the id 0
+    const int NO_ID = 0;
+    const string PDF_START = '%PDF-';
+    const string WRONG_TOKEN = 'system_test_wrong_token';
+    // a dummy pod secret that is not the pod secret of the .env (see server_guard::from_own_frontend)
+    const string WRONG_POD_SECRET = 'system_test_wrong_pod_secret';
+    const string NO_JSON = 'system test no json';
 
 
     /*
@@ -160,7 +187,8 @@ class api_tests
         $t->assert_api_get_not_permitted(url_var::NAME, users::SYSTEM_TEST_NAME, users::SYSTEM_TEST_NAME, users::SYSTEM_TEST_EMAIL);
         $t->assert_api_get_not_permitted(url_var::EMAIL, users::SYSTEM_TEST_EMAIL, users::SYSTEM_TEST_NAME, users::SYSTEM_TEST_EMAIL);
         $t->assert_api_get(word::class);
-        $t->assert_api_get_json(word::class, url_var::WORD);
+        $this->run_export($t, $ts);
+        $this->run_export_views($t, $ts);
         $t->assert_api_get_by_text(word::class, word_names::MATH);
         $t->assert_api_get(verb::class);
         $t->assert_api_get_by_text(verb::class, verbs::NOT_SET_NAME);
@@ -214,22 +242,38 @@ class api_tests
         // the phrases used as the to side of the "is a" triples, each once, e.g. to define a word as one of them
         $up_par = [url_var::DIRECTION => foaf_direction::UP->value];
         $t->assert_api_get_list(phrase_list::class, verbs::IS_ID, url_var::VERB, '', false, $up_par);
+        // the start view selects the related phrases of a system phrase by its code id, because the api sends the
+        // names in the language of the page; compared by the names, because the related phrases change with the data
+        $test_name = 'the phrase list api selects the related phrases of a code id';
+        $both_par = [url_var::DIRECTION => foaf_direction::BOTH->value];
+        $by_code_id = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER_CODE_ID, url_var::CODE_ID, $both_par);
+        $t->assert_contains($test_name, array_column($by_code_id ?? [], json_fields::NAME),
+            [triples::SYSTEM_SORT_ORDER_DEFAULT]);
+        // sorted, because the two answers are two database reads
+        $test_name = '... the same as of the name';
+        $by_name = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::NAME, $both_par);
+        $code_id_names = array_column($by_code_id ?? [], json_fields::NAME);
+        sort($code_id_names);
+        $name_names = array_column($by_name ?? [], json_fields::NAME);
+        sort($name_names);
+        $t->assert($test_name, $code_id_names, $name_names);
+        // negative: the name is no code id
+        $test_name = '... but none of the name as code id';
+        $by_name_as_code_id = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::CODE_ID, $both_par);
+        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), []);
         $t->assert_api_get_list(term_list::class, [word_names::MATH_ID, triple_names::MATH_CONST_ID * -1, verbs::NOT_SET_ID * 2, formula_names::SCALE_TO_SEC_ID * -2]);
         $t->assert_api_get_list(formula_list::class, [formula_names::SCALE_TO_SEC_ID]);
+        // the phrases assigned to a formula e.g. "minute" of "scale minute to sec" for the formula page
+        $t->assert_api_get_list(formula_link_list::class, [formula_names::SCALE_TO_SEC_ID], url_var::FORMULA);
         $t->assert_api_get_list(view_list::class, views::START_NAME, url_var::PATTERN);
         $t->assert_api_get_list(component_list::class, views::WORD_ADD_DETAIL_ID, url_var::VIEW);
 
         $t->assert_api_chg_list(word::class,word_names::MATH_ID);
         $t->assert_api_chg_list(word::class,word_names::MATH_ID, change_fields::FLD_WORD_NAME);
 
-        // TODO Prio 0 fix or check and activate
-        /*
-        $t->assert_api_get_list(
-            sys_log_list::class,
-            [1, 2], url_var::ID_LST,
-            'sys_log_list_api',
-            true);
-        */
         // the admin dashboard of the own frontend gets the system log only for an admin
         $t->assert_api_sys_log_list_admin_only();
 
@@ -254,6 +298,9 @@ class api_tests
         $err_txt = $phd_json[json_fields::MSG] ?? '';
         $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_PHRASE_DATA_WALK);
         $msg->reset();
+        $this->run_calculator_pdf($t, $ts);
+        $this->run_session_check($t, $ts);
+        $this->run_own_frontend($t, $ts);
         // $t->assert_rest(new word($usr, words::TN_READ));
         // TODO Prio 2 add value_list tests for prime, normal and big value tables
         // TODO Prio 2 add a test case for empty list, no key found, and more  values than the page size
@@ -328,6 +375,274 @@ class api_tests
         $phr_zh->load_by_id($phr_zh->id(), $msg_ui);
         $t->assert($test_name, $phr_zh->name(), word_names::ZH, $t::TIMEOUT_LIMIT_REST);
 
+    }
+
+    /**
+     * the export api of the phrases given by name with all related phrases as json and xml, and the csv of the
+     * results of a formula, each compared with its fixture; the time and the requesting user of the export header
+     * depend on the run (and on the admin login), so both are replaced by fixed values before the compare
+     *
+     * @param test_cleanup $t the test environment with the admin session of api_login
+     * @param string $ts the name of the test section
+     */
+    private function run_export(test_cleanup $t, string $ts): void
+    {
+        $url = new html_base()->url_api(rest_ctrl::JSON);
+        $t->subheader($ts . 'export');
+
+        $test_name = 'the json export of a word with its related phrases';
+        $par = [url_var::WORDS => word_names::PI];
+        $json = json_decode($t->api_call_timed(rest_ctrl::GET, $url, $par), true) ?? [];
+        $json[json_fields::TIME] = test_const::DUMMY_DATETIME;
+        $json[json_fields::USER] = users::SYSTEM_TEST_NAME;
+        // the export reads the related phrases, values, formulas and views like an import, so the import timeout is used
+        $json_txt = library::json_for_humans($json);
+        $t->assert_file($test_name, $json_txt, test_files::EXPORT_JSON_PI, test_files::JSON, '', $t::TIMEOUT_LIMIT_IMPORT);
+
+        $test_name = 'the xml export of the same word';
+        $par = [url_var::WORDS => word_names::PI, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_XML];
+        $xml = $t->api_call_timed(rest_ctrl::GET, $url, $par);
+        $xml = $this->with_fixed_xml_field($xml, json_fields::TIME, test_const::DUMMY_DATETIME);
+        $xml = $this->with_fixed_xml_field($xml, json_fields::USER, users::SYSTEM_TEST_NAME);
+        $t->assert_file($test_name, $xml, test_files::EXPORT_XML_PI, '', '', $t::TIMEOUT_LIMIT_IMPORT);
+
+        $test_name = '... but without a phrase the message says that nothing is selected';
+        $json = json_decode($t->api_call_timed(rest_ctrl::GET, $url, []), true) ?? [];
+        $err_txt = $json[json_fields::MSG] ?? '';
+        $t->assert_text_contains($test_name, $err_txt, msg_id::EXPORT_PHRASE_MISSING->text());
+
+        $test_name = '... and an unknown format is named';
+        $par = [url_var::WORDS => word_names::PI, url_var::EXPORT_FORMAT => self::UNKNOWN_EXPORT_FORMAT];
+        $json = json_decode($t->api_call_timed(rest_ctrl::GET, $url, $par), true) ?? [];
+        $err_txt = $json[json_fields::MSG] ?? '';
+        $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_EXPORT_FORMAT);
+
+        $test_name = 'the csv of the results of a formula';
+        $par = [url_var::WORDS => formula_names::SCALE_TO_SEC, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV];
+        $csv = $t->api_call_timed(rest_ctrl::GET, $url, $par);
+        $t->assert_file($test_name, $csv, test_files::EXPORT_CSV_SCALE_TO_SEC, test_files::CSV, '', $t::TIMEOUT_LIMIT_REST);
+
+        $test_name = '... but a word is no formula';
+        $par = [url_var::WORDS => word_names::PI, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV];
+        $json = json_decode($t->api_call_timed(rest_ctrl::GET, $url, $par), true) ?? [];
+        $err_txt = $json[json_fields::MSG] ?? '';
+        $t->assert_text_contains($test_name, $err_txt, word_names::PI);
+    }
+
+    /**
+     * the export button of an export view gives the file of the selected phrase with its name and its format,
+     * which selects the mime type of the download, via the export api
+     *
+     * @param test_cleanup $t the test environment with the admin session of api_login
+     * @param string $ts the name of the test section
+     */
+    private function run_export_views(test_cleanup $t, string $ts): void
+    {
+        global $mtr;
+        $lib = new library();
+        $ui = new frontend('');
+        $msg_ui = new user_message_ui();
+        $t->subheader($ts . 'export views');
+
+        $test_name = 'the json export view gives the file named by the phrase';
+        $dto = new data_object_ui();
+        $url = [url_var::MASK => views::EXPORT_JSON_ID, url_var::PHRASE => word_names::PI,
+            url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_JSON, url_var::EXPORT_FILE => url_var::TRUE];
+        $ui->export_file($url, $msg_ui, $dto);
+        $t->assert($test_name, $dto->download_name, word_names::PI, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... with the json mime type';
+        $mime = rest_ctrl::EXPORT_MIME_TYPES[$dto->download_format] ?? '';
+        $t->assert($test_name, $mime, rest_ctrl::EXPORT_MIME_TYPES[url_var::EXPORT_FORMAT_JSON]);
+        $test_name = '... and the json of the phrase';
+        $t->assert_text_contains($test_name, $dto->download, word_names::PI);
+        $msg_ui->reset();
+
+        $test_name = 'the xml export view gives the file named by the selection name';
+        $dto = new data_object_ui();
+        $url = [url_var::MASK => views::EXPORT_XML_ID, url_var::PHRASE => word_names::PI,
+            url_var::NAME => word_names::MATH, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_XML,
+            url_var::EXPORT_FILE => url_var::TRUE];
+        $ui->export_file($url, $msg_ui, $dto);
+        $t->assert($test_name, $dto->download_name, word_names::MATH, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... with the xml mime type';
+        $mime = rest_ctrl::EXPORT_MIME_TYPES[$dto->download_format] ?? '';
+        $t->assert($test_name, $mime, rest_ctrl::EXPORT_MIME_TYPES[url_var::EXPORT_FORMAT_XML]);
+        $msg_ui->reset();
+
+        $test_name = 'the csv export view gives the results of the formula';
+        $dto = new data_object_ui();
+        $url = [url_var::MASK => views::EXPORT_CSV_ID, url_var::PHRASE => formula_names::SCALE_TO_SEC,
+            url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV, url_var::EXPORT_FILE => url_var::TRUE];
+        $ui->export_file($url, $msg_ui, $dto);
+        $t->assert_text_contains($test_name, $dto->download, formula_names::SCALE_TO_SEC, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... with the csv mime type';
+        $mime = rest_ctrl::EXPORT_MIME_TYPES[$dto->download_format] ?? '';
+        $t->assert($test_name, $mime, rest_ctrl::EXPORT_MIME_TYPES[url_var::EXPORT_FORMAT_CSV]);
+        $msg_ui->reset();
+
+        $test_name = 'the export view without a phrase gives no file';
+        $dto = new data_object_ui();
+        $url = [url_var::MASK => views::EXPORT_JSON_ID, url_var::PHRASE => '',
+            url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_JSON, url_var::EXPORT_FILE => url_var::TRUE];
+        $ui->export_file($url, $msg_ui, $dto);
+        $t->assert($test_name, $dto->download, '', $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... but the message that nothing is selected';
+        $t->assert_text_contains($test_name, $msg_ui->text(), msg_id::EXPORT_PHRASE_MISSING->text());
+        $msg_ui->reset();
+
+        $test_name = 'the ods export view has no format, so it gives no file';
+        $dto = new data_object_ui();
+        $url = [url_var::MASK => views::EXPORT_ODS_ID, url_var::PHRASE => word_names::PI,
+            url_var::EXPORT_FILE => url_var::TRUE];
+        $ui->export_file($url, $msg_ui, $dto);
+        $t->assert($test_name, $dto->download, '');
+        $test_name = '... but the message that the format is not available';
+        $unknown_txt = $lib->msg_var_text([[msg_id::EXPORT_FORMAT_UNKNOWN, [msg_id::VAR_VALUE => '']]], $mtr);
+        $t->assert($test_name, $msg_ui->text(), $unknown_txt);
+        $msg_ui->reset();
+    }
+
+    /**
+     * @param string $xml the xml of an export
+     * @param string $field the json field of the export header e.g. the time of the export
+     * @param string $value the fixed test value that replaces the value of the field
+     * @return string the xml with the fixed value of the field
+     */
+    private function with_fixed_xml_field(string $xml, string $field, string $value): string
+    {
+        $pattern = '/<' . $field . '>[^<]*<\/' . $field . '>/';
+        return preg_replace($pattern, '<' . $field . '>' . $value . '</' . $field . '>', $xml, 1);
+    }
+
+    /**
+     * the pdf of the calculator editor is created only for a logged-in user with the token of the session
+     * and only from json, because the entry point creates a pdf for any posted page data
+     *
+     * @param test_cleanup $t the test environment with the admin session of api_login
+     * @param string $ts the name of the test section
+     */
+    private function run_calculator_pdf(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'calculator pdf');
+        $token = $t->api_session_token();
+        if ($token == '') {
+            // the admin login may time out during a full run (see test_base::login_admin_cookie)
+            $t->dsp_warning('the calculator pdf tests are skipped, because the admin login has not been possible');
+        } else {
+            $url = THIS_URL . api::CALCULATOR_PDF_SCRIPT;
+            $pv_json = file_get_contents(test_files::PHRASE_DATA_PV_INSTALL);
+            $test_name = 'the pdf of the calculator editor is created from the posted data of the page';
+            [$status, $answer] = $t->post_with_session($url, $pv_json, $token);
+            $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_IMPORT);
+            $t->assert_text_starts($test_name, $answer, self::PDF_START);
+            // negative: a request without the token of the session could come from another site
+            $test_name = '... but not without the token of the session';
+            [$status, $answer] = $t->post_with_session($url, $pv_json, '');
+            $t->assert($test_name, $status, self::HTTP_FORBIDDEN);
+            $t->assert($test_name, $answer, msg_id::CALCULATOR_DEFINITION_NO_LOGIN->text());
+            $test_name = '... and not with another token';
+            [$status] = $t->post_with_session($url, $pv_json, self::WRONG_TOKEN);
+            $t->assert($test_name, $status, self::HTTP_FORBIDDEN);
+            $test_name = '... and not from a body that is no json';
+            [$status, $answer] = $t->post_with_session($url, self::NO_JSON, $token);
+            $t->assert($test_name, $status, self::HTTP_BAD_REQUEST);
+            $t->assert($test_name, $answer, msg_id::CALCULATOR_DEFINITION_NO_JSON->text());
+        }
+    }
+
+    /**
+     * a change of the api is done only within a session that the pod has created before, e.g. by the login of a gui:
+     * every api request starts a session, so a request without the cookie of a session gets a new one, whose token
+     * the request cannot know (server_guard::csrf_token_valid); a read stays possible without a session, because the
+     * data of a pod is public
+     *
+     * @param test_cleanup $t the test environment with the admin session of api_login
+     * @param string $ts the name of the test section
+     */
+    private function run_session_check(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'session check');
+        $token = $t->api_session_token();
+        if ($token == '') {
+            // the admin login may time out during a full run (see test_base::login_admin_cookie)
+            $t->dsp_warning('the session check tests are skipped, because the admin login has not been possible');
+        } else {
+            // the delete of the id 0 changes nothing also if it passes the session check
+            $url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
+            $refused_txt = msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text();
+            $test_name = 'an api change without a session is refused';
+            [$status] = $t->delete_with_session($url, '', false);
+            $t->assert($test_name, $status, self::HTTP_UNAUTHORIZED);
+            $test_name = '... also with a token of another session';
+            [$status] = $t->delete_with_session($url, $token, false);
+            $t->assert($test_name, $status, self::HTTP_UNAUTHORIZED);
+            $test_name = '... and within the session but without its token';
+            [$status, $answer] = $t->delete_with_session($url, '');
+            $t->assert($test_name, $status, self::HTTP_UNAUTHORIZED);
+            $t->assert_text_contains($test_name, $answer, $refused_txt);
+            $test_name = '... and within the session with another token';
+            [$status, $answer] = $t->delete_with_session($url, self::WRONG_TOKEN);
+            $t->assert_text_contains($test_name, $answer, $refused_txt);
+            // positive: within the session and with its token the change passes the session check
+            $test_name = 'an api change within the session and with its token passes the session check';
+            [$status, $answer] = $t->delete_with_session($url, $token);
+            $t->assert_text_not_contains($test_name, $answer, $refused_txt);
+            $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing');
+        }
+    }
+
+    /**
+     * the own frontend calls the api from the ip of the pod without the session of the visitor: such a call reads the
+     * configuration and the types as the anonymous user of the ip, also if the pod does not allow the changes of an ip
+     * user, and only with the pod secret of the .env it acts for the visitor that it names
+     * (docs/llm/dev-log/2026-12-10_pod_secret.md)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     */
+    private function run_own_frontend(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'own frontend');
+        $lib = new library();
+        $html = new html_base();
+
+        $test_name = 'the frontend configuration answers a call of the own pod without session';
+        $cfg_url = $html->url_api($lib->class_to_api_route(config::class))
+            . url_var::PAR . url_var::CONFIG_PART . url_var::EQ . api::CONFIG_FRONTEND;
+        [$status] = $t->get_without_session($cfg_url);
+        $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... and so do the types';
+        [$status] = $t->get_without_session($html->url_api($lib->class_to_api_route(type_lists::class)));
+        $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_REST);
+
+        // the user api sends the email only to the user himself, so the answer shows for whom the api acts
+        $usr_url = $html->url_api($lib->class_to_api_route(user::class))
+            . url_var::PAR . url_var::ID . url_var::EQ . users::SYSTEM_TEST_ID;
+        // the delete of the id 0 changes nothing also if it passes the session check (see run_session_check)
+        $del_url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
+        // negative: without the pod secret of the .env a call cannot name the visitor
+        $test_name = 'a call with another pod secret does not act for the visitor that it names';
+        // the headers for the user url are also those of the delete url, because both are on this pod
+        $headers = rest_call::frontend_headers($usr_url, self::WRONG_POD_SECRET, users::SYSTEM_TEST_ID);
+        [, $answer] = $t->get_without_session($usr_url, $headers);
+        $t->assert_text_not_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... and its change is refused without session';
+        [$status] = $t->delete_with_session($del_url, '', false, $headers);
+        // the refusal of the api or, until reviewed, of the web server of the developer pod
+        $refused_lst = [self::HTTP_UNAUTHORIZED, self::HTTP_METHOD_NOT_ALLOWED];
+        $t->assert_contains($test_name, $refused_lst, $status, $t::TIMEOUT_LIMIT_REST);
+        if (POD_SECRET == '') {
+            $t->dsp_warning('the api calls of the own frontend as the visitor are not tested, because the .env of this pod has no ' . ENV_POD_SECRET);
+        } else {
+            $test_name = 'a call with the pod secret acts for the visitor that the own frontend names';
+            $headers = rest_call::frontend_headers($usr_url, POD_SECRET, users::SYSTEM_TEST_ID);
+            [, $answer] = $t->get_without_session($usr_url, $headers);
+            $t->assert_text_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
+            $test_name = '... and its change passes the session check, which the frontend has done for the visitor';
+            [, $answer] = $t->delete_with_session($del_url, '', false, $headers);
+            $refused_txt = msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text();
+            $t->assert_text_not_contains($test_name, $answer, $refused_txt, $t::TIMEOUT_LIMIT_REST);
+        }
     }
 
     /**

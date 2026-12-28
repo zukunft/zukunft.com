@@ -18,10 +18,16 @@ BEGIN
     DELETE
       FROM user_view_relations
      WHERE view_relation_id = _view_relation_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE view_relation_delete_log_user_call
+        (bigint, smallint, smallint, text, text, text, bigint, smallint, bigint, bigint) AS
+SELECT view_relation_delete_log_user
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10);
 
 SELECT view_relation_delete_log_user
        (3::bigint,

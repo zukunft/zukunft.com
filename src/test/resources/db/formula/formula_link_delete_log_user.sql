@@ -18,10 +18,16 @@ BEGIN
     DELETE
       FROM user_formula_links
      WHERE formula_link_id = _formula_link_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
+
+PREPARE formula_link_delete_log_user_call
+        (bigint, smallint, smallint, text, text, text, bigint, smallint, bigint, bigint) AS
+SELECT formula_link_delete_log_user
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10);
 
 SELECT formula_link_delete_log_user
        (3::bigint,
@@ -32,5 +38,5 @@ SELECT formula_link_delete_log_user
         'minute'::text,
         1::bigint,
         2::smallint,
-        100::bigint,
+        101::bigint,
         1::bigint);

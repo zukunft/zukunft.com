@@ -43,6 +43,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once html_paths::TYPES . 'language_list.php';
 include_once html_paths::CONST . 'icons.php';
 include_once html_paths::HTML . 'view_menu.php';
+include_once html_paths::HTML . 'markdown.php';
 include_once html_paths::SHARED . 'group_id_url.php';
 //include_once html_paths::USER . 'user_message.php';
 //include_once html_paths::SHARED_CONST . 'def.php';
@@ -54,6 +55,7 @@ include_once html_paths::SHARED . 'group_id_url.php';
 //include_once html_paths::SHARED_ENUM . 'languages.php';
 //include_once html_paths::SHARED_ENUM . 'messages.php';
 //include_once html_paths::SHARED_HELPER . 'Message.php';
+//include_once html_paths::SHARED_HELPER . 'Translator.php';
 //include_once html_paths::SHARED_TYPES . 'position_types.php';
 //include_once html_paths::SHARED_TYPES . 'view_styles.php';
 //include_once html_paths::SHARED . 'api.php';
@@ -71,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\position_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
@@ -96,6 +99,8 @@ class html_base
     const string INPUT_SUBMIT = 'submit';
     const string INPUT_SEARCH = 'search';
     const string INPUT_CHECKBOX = 'checkbox';
+    const string INPUT_NUMERIC = 'number'; // with the limits and the step that the browser enforces
+    const string INPUT_RANGE = 'range'; // a slider
     const string INPUT_FILE = 'file';
     const string INPUT_HIDDEN = 'hidden';
     const string INPUT_PASSWORD = 'password';
@@ -153,11 +158,27 @@ class html_base
     const string STYLESHEET = 'stylesheet';
     const string A = 'a';
     const string HREF = 'href';
+    const string IFRAME = 'iframe';
+    const string TARGET = 'target';
+    const string CLASS_FRAME_STEP = 'frame-step';
     const string NAV = 'nav';
     const string IMG = 'img';
     const string SRC = 'src';
     const string ALT = 'alt';
     const string STYLE = 'style';
+    // the config.yaml keys of the layout settings font, mode and colours (see theme_style), top down
+    // as the confirmation of the mode switch names them
+    const array LAYOUT_PATH = [words::USER, words::DEFAULT, words::FRONTEND, words::LAYOUT];
+    // the config.yaml keys of the dark or light mode of the user (see theme_mode and theme_switch)
+    const array MODE_PATH = [...html_base::LAYOUT_PATH, triples::COLOUR_MODE];
+    // the config.yaml keys above the colour groups page, editor and chart (see theme_style)
+    const array COLOUR_PATH = [...html_base::LAYOUT_PATH, words::COLOURS];
+    // the config.yaml keys of the page that the logo links to (see logo_url)
+    const array LOGO_URL_PATH = [...html_base::LAYOUT_PATH, words::LOGO, words::URL];
+    // the config.yaml keys of the table designs (see tbl_design)
+    const array TABLE_PATH = [...html_base::LAYOUT_PATH, words::TABLE];
+    // a design setting must name a colour of the page or def::TABLE_DESIGN_NONE, so that it cannot end the style attribute
+    const string TABLE_DESIGN_VALUE_PATTERN = '/^[a-z]+$/';
     const string CLASS_HTML = 'class';
     const string TITLE_HTML = 'title'; // title attribute e.g. for tooltips
     const string TITLE = 'title';      // <title> element in <head>
@@ -182,9 +203,27 @@ class html_base
     const string ENCTYPE = 'enctype';
     const string INPUT = 'input';
     const string LABEL = 'label';
+    const string OUTPUT = 'output'; // the number of a slider
+    // the size of a line diagram (line_diagram), the same in calculator_json.js
+    // TODO Prio 1 size the diagram relative to the column size and make the column width a parameter
+    const int DIAGRAM_WIDTH = 760;
+    const int DIAGRAM_HEIGHT = 200;
+    const int DIAGRAM_PAD_LEFT = 70;
+    const int DIAGRAM_PAD_RIGHT = 12;
+    const int DIAGRAM_PAD_TOP = 12;
+    const int DIAGRAM_PAD_BOTTOM = 24;
+    const string DIAGRAM_POINT_RADIUS = '2.4';
+    const string SVG = 'svg';
+    const string SVG_GROUP = 'g';
     const string FOR = 'for';
     const string VALUE = 'value';
     const string ID = 'id';
+    const string STEP = 'step';
+    const string STEP_ANY = 'any'; // a number field without a fixed step e.g. a price with decimals
+    const string READONLY = 'readonly'; // a field that the user sees but cannot change
+    // a group of fields that the browser shows greyed out and never posts e.g. the component preview
+    const string FIELDSET = 'fieldset';
+    const string DISABLED = 'disabled';
     const string ARIA_LABEL = 'aria-label'; // the accessible name of a control that shows only an icon
     const string PLACEHOLDER = 'placeholder';
     const string BR = 'br';
@@ -197,6 +236,10 @@ class html_base
     const string SMALL = 'small';
     const string SCOPE = 'scope';
     const string DETAILS = 'details';
+    const string TEXTAREA = 'textarea';
+    // the text lines that a text area shows without scrolling
+    const int TEXTAREA_ROWS = 8;
+    const string ROWS = 'rows';
     // only for the calculator pages if config.yaml allows javascript for them (docs/llm/frontend.md)
     const string SCRIPT = 'script';
     const string JSON_TYPE = 'application/json';
@@ -207,6 +250,16 @@ class html_base
     const string MARK = 'mark';
     const string DATALIST = 'datalist';
     const string OPTION = 'option';
+    // the elements whose text shows no tag, so that a tag added to it would be shown as text, be lost or change
+    // the text that the user edits (see chemical_formula_subscript)
+    const array PLAIN_TEXT_ELEMENTS = [self::SCRIPT, self::STYLE, self::TITLE, self::TEXTAREA, self::OPTION, self::SVG];
+    // a tag of a page, also with a ">" inside a quoted attribute value, captured to split a page into tags and texts
+    const string TAG_PATTERN = '/(<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/';
+    // the name of the element of a tag e.g. "svg" of <svg> or </svg>, which a comment or a doctype has none of
+    const string TAG_NAME_PATTERN = '/^<\/?([a-zA-Z][a-zA-Z0-9-]*)/';
+    // one of the chemical formulas given for %s, but not as a part of a longer name e.g. CO2eq or of an entity e.g. &lt;
+    const string CHEMICAL_FORMULA_PATTERN = '/(?<![\p{L}\p{N}&])(?:%s)(?![\p{L}\p{N}])/u';
+    const string DIGITS_PATTERN = '/\d+/';
     const string LIST = 'list';
     const string POPOVER = 'popover';
     const string POPOVER_TARGET = 'popovertarget';
@@ -222,6 +275,10 @@ class html_base
 
     // to sort
     const string CLASS_MAIN = 'main-container';
+    // a markdown document of /docs/ (see docs_page)
+    const string CLASS_DOC = 'doc-page';
+    // the browser takes the writing direction from the first letter of the text
+    const string DIRECTION_AUTO = 'dir="auto"';
     const string CLASS_FOOTER = 'site-footer';
     // the start of a page shown while the page is created (see loading_start)
     const string CLASS_LOADING = 'page-loading';
@@ -229,6 +286,8 @@ class html_base
     const string CLASS_LOADING_SECONDS = 'page-loading-seconds';
     const string LOADING_COUNTER = 'page-loading-sec';
     const string LOADING_COUNT_ANIMATION = 'page-loading-count';
+    // the step that a slow page is doing now, below the loading text (see loading_step)
+    const string CLASS_LOADING_STEP = 'page-loading-step';
     // the seconds up to which the loading text counts; not the php max_execution_time, because php
     // counts only its own cpu time, so a request that waits for the database runs much longer
     const int LOADING_COUNT_LIMIT = 3600;
@@ -254,6 +313,12 @@ class html_base
     const string CLASS_LOGO_SECTION = 'logo-section';
     // the links to the pinned views below the search field of the start page
     const string CLASS_PINNED_SECTION = 'pinned-section';
+    // the welcome text below the logo of the start page
+    const string CLASS_WELCOME_SECTION = 'welcome-section';
+    // the text above the search field of the start page
+    const string CLASS_SEARCH_TEXT_SECTION = 'search-text-section';
+    // the rest of the search text below the search field of the start page in a smaller font
+    const string CLASS_SEARCH_HINT_SECTION = 'search-hint-section';
     const string CLASS_CONTAINER = 'container';
     // the css-only tab box classes (see tab_box and the matching :target rules in style_html.css)
     const string CLASS_TABS = 'css-tabs';
@@ -278,6 +343,94 @@ class html_base
     // between which the test run writes the links of config.yaml (see start_page)
     const string PINNED_VIEWS_BEGIN = '<!-- pinned views: written by the test run from config.yaml -->';
     const string PINNED_VIEWS_END = '<!-- pinned views end -->';
+    // the html comments below the search field of the static start page index.html, between which the test run
+    // writes the links of config.yaml in one row, if the start page has none of the START_PINNED_LINE_TEXTS
+    const string PINNED_LINKS_BEGIN = '<!-- pinned links: written by the test run from config.yaml -->';
+    const string PINNED_LINKS_END = '<!-- pinned links end -->';
+    // the links to the pinned views in one row below the search field of a start page without texts
+    const string CLASS_PINNED_LINKS = 'pinned-links';
+    // the texts of config.yaml that explain the pinned views; without any of them the pinned views are linked in one
+    // row below the search field with the tooltip only as the title of the link
+    const array START_PINNED_LINE_TEXTS = [triples::WELCOME_TEXT, triples::INTRO_LINK, triples::SEARCH_TEXT];
+    // the html comments below the logo of the static start page index.html, between which the test run
+    // writes the welcome text of config.yaml (see start_page)
+    const string WELCOME_BEGIN = '<!-- welcome text: written by the test run from config.yaml -->';
+    const string WELCOME_END = '<!-- welcome text end -->';
+    // the html comments above the search field of the static start page index.html, between which the test run
+    // writes the search text of config.yaml (see start_page)
+    const string SEARCH_TEXT_BEGIN = '<!-- search text: written by the test run from config.yaml -->';
+    const string SEARCH_TEXT_END = '<!-- search text end -->';
+    // the html comments below the search field of the static start page index.html, between which the test run
+    // writes the part of the search text of config.yaml after SEARCH_PLACEHOLDER (see start_page)
+    const string SEARCH_HINT_BEGIN = '<!-- search hint: written by the test run from config.yaml -->';
+    const string SEARCH_HINT_END = '<!-- search hint end -->';
+    // the placeholder in the search text of config.yaml for the place of the search field: the text before it is
+    // shown above the field and the text after it below the field, so that a translation keeps both parts together
+    const string SEARCH_PLACEHOLDER = '{search}';
+    // the text above and the text below the search field, so a second placeholder stays in the text below
+    const int SEARCH_TEXT_PARTS = 2;
+    // the html comments above the signup and the login button of the static start page index.html, between which
+    // the test run writes the login text of config.yaml (see start_page)
+    const string LOGIN_TEXT_BEGIN = '<!-- login text: written by the test run from config.yaml -->';
+    const string LOGIN_TEXT_END = '<!-- login text end -->';
+    // the placeholder in a text of the start page of config.yaml for the version of version.txt e.g. 0.0.3
+    const string VERSION_PLACEHOLDER = '{version}';
+    // the html comments in the footer of the static start page index.html above About and Privacy Policy, between
+    // which the test run writes the links to the major languages of the database (see start_page)
+    const string LANGUAGES_BEGIN = '<!-- languages: written by the test run from the database -->';
+    const string LANGUAGES_END = '<!-- languages end -->';
+    // the line of the links to the major languages in the footer of the start page
+    const string CLASS_LANGUAGE_LINKS = 'language-links';
+    // a list of links in up to seven columns without dots e.g. the list of all languages
+    const string CLASS_LIST_COLUMNS = 'list-columns';
+    // the placeholder in a text of the start page of config.yaml for the link to the idea and introduction of
+    // zukunft.com (docs/idea_and_intro.md), whose text is the intro link of config.yaml
+    const string INTRO_PLACEHOLDER = '{intro}';
+    // per text of the start page of config.yaml its markers in index.html and the class of its block, '' for none
+    const array START_TEXT_BLOCKS = [
+        triples::WELCOME_TEXT => [self::WELCOME_BEGIN, self::WELCOME_END, self::CLASS_WELCOME_SECTION],
+        triples::SEARCH_TEXT => [self::SEARCH_TEXT_BEGIN, self::SEARCH_TEXT_END, self::CLASS_SEARCH_TEXT_SECTION],
+        // inside the signup and login section, so without a block of its own
+        triples::LOGIN_TEXT => [self::LOGIN_TEXT_BEGIN, self::LOGIN_TEXT_END, ''],
+    ];
+    // the html comments in the head of index.html and the optional pages, between which the test run
+    // writes the font and the colours of config.yaml, because a static page has no php head (see static_page)
+    const string THEME_BEGIN = '<!-- font and colours: written by the test run from config.yaml -->';
+    const string THEME_END = '<!-- font and colours end -->';
+    // the html comments around the html tag of the static start page index.html, between which the test run writes
+    // the tag with the language of the page, because a comment cannot be inside the tag (see start_labels)
+    const string PAGE_LANGUAGE_BEGIN = '<!-- page language: written by the test run -->';
+    const string PAGE_LANGUAGE_END = '<!-- page language end -->';
+    // the html comments in the head of the static start page index.html around its title (see start_labels)
+    const string TITLE_BEGIN = '<!-- title: written by the test run from the translations -->';
+    const string TITLE_END = '<!-- title end -->';
+    // the html comments around the logo of the static start page index.html, whose link opens the start view in the
+    // language of the page (see start_labels)
+    const string LOGO_BEGIN = '<!-- logo: written by the test run -->';
+    const string LOGO_END = '<!-- logo end -->';
+    // the html comments in the search form of the static start page index.html around the search field and its
+    // button (see start_search)
+    const string SEARCH_FIELD_BEGIN = '<!-- search field: written by the test run from the translations -->';
+    const string SEARCH_FIELD_END = '<!-- search field end -->';
+    // the html comments around the signup and the login button of the static start page index.html (see start_signup_login)
+    const string SIGNUP_LOGIN_BEGIN = '<!-- signup and login: written by the test run from the translations -->';
+    const string SIGNUP_LOGIN_END = '<!-- signup and login end -->';
+    // the html comments in the footer of the static start page index.html below the languages around the links to
+    // About and the privacy policy and the licence text (see footer_links)
+    const string FOOTER_LINKS_BEGIN = '<!-- footer links: written by the test run from the translations -->';
+    const string FOOTER_LINKS_END = '<!-- footer links end -->';
+    // the search field of the static start page, which its label and its suggestions in index.html name
+    const string START_SEARCH_ID = 'search-input';
+    const string START_SEARCH_LIST_ID = 'search-suggestions';
+    const string CLASS_SEARCH_BUTTON = 'btn-search';
+    // the file name of the static start page in the docroot e.g. index.html for the default language and
+    // index_de.html for German (see start_page_file_name)
+    const string START_PAGE_FILE = 'index';
+    const string START_PAGE_LANGUAGE_SEPARATOR = '_';
+    const string START_PAGE_EXTENSION = '.html';
+    // marks the language of the page in the language links of the start page, which has no link to itself
+    const string ARIA_CURRENT = 'aria-current';
+    const string ARIA_CURRENT_PAGE = 'page';
 
 
     /*
@@ -298,12 +451,13 @@ class html_base
     }
 
     /**
-     * @param int $msk_id the id of the view that the forward page opens e.g. views::SYSTEM_CONFIG_ID
+     * @param string $msk_code_id the code id of the view that the forward page opens e.g. views::SYSTEM_CONFIG, because
+     *                            the static page is the same on every pod, but the id of the view can differ
      * @return string the html code of the static forward page in the docroot e.g. of /settings
      */
-    function forward_page(int $msk_id): string
+    function forward_page(string $msk_code_id): string
     {
-        return sprintf(self::FORWARD_PAGE, api::MAIN_SCRIPT . url_var::PAR, url_var::MASK, $msk_id);
+        return sprintf(self::FORWARD_PAGE, api::MAIN_SCRIPT . url_var::PAR, url_var::MASK, $msk_code_id);
     }
 
     /**
@@ -316,28 +470,302 @@ class html_base
     }
 
     /**
-     * write the links to the pinned views between the markers of the static start page, so that
-     * a changed config.yaml is shown after the next test run (see docs/llm/frontend.md)
+     * write the font and the colours, the texts of the start page and the links to the pinned views between
+     * the markers of the static start page, so that a changed config.yaml is shown after the next test run
+     * (see docs/llm/frontend.md); the description of a pinned view is shown by its view and not here
      *
      * @param string $page the html code of the start page e.g. of index.html
      * @param array $pin_lst the pinned views by url name, each with the url, name and tooltip of config.yaml
-     * @return string the start page with the links or the unchanged page if the markers are missing
+     * @param array $texts the texts of config.yaml by their key of triples::START_TEXTS e.g. the welcome text
+     *                     below the logo, a missing or empty text without a block; the search text up to
+     *                     SEARCH_PLACEHOLDER above the search field and the rest below it
+     * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE for index_de.html, which
+     *                    the texts and the pinned views already have and whose labels and links are written here
+     * @param user_message|Message $msg to report a configured font or colour that css could misread
+     * @return string the start page with the style, the texts and the links or the unchanged part if its
+     *                markers are missing; without any of the START_PINNED_LINE_TEXTS the links are in one row below
+     *                the search field
      */
-    function start_page(string $page, array $pin_lst): string
+    function start_page(string $page, array $pin_lst, array $texts, array $lan_lst, string $lan, user_message|Message $msg): string
     {
-        $begin = strpos($page, self::PINNED_VIEWS_BEGIN);
-        $end = strpos($page, self::PINNED_VIEWS_END);
+        $lines = '';
+        $links = '';
+        foreach ($pin_lst as $pin) {
+            // one paragraph per pinned view: the link e.g. "Global problems" and in the line below its tooltip
+            $tooltip = $pin[words::TOOLTIP] ?? '';
+            $url = $this->start_link_url($pin[words::URL] ?? '', $lan);
+            $link = $this->ref($url, $pin[words::NAME] ?? '', $tooltip, with_user: false);
+            $links .= $link;
+            $lines .= $this->p($tooltip == '' ? $link : $link . $this->br() . $this->esc($tooltip));
+        }
+        $explained = array_filter(self::START_PINNED_LINE_TEXTS, fn(string $key) => ($texts[$key] ?? '') != '') != [];
+        $pinned = $explained ? $this->div($lines, self::CLASS_PINNED_SECTION) : '';
+        $pinned_links = $explained ? '' : $this->div($links, self::CLASS_PINNED_LINKS);
+        $result = $this->static_page($page, $msg);
+        $result = $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
+        $result = $this->static_block($result, self::PINNED_LINKS_BEGIN, self::PINNED_LINKS_END, $pinned_links);
+        $intro = $texts[triples::INTRO_LINK] ?? '';
+        [$search, $hint] = $this->search_text_parts($texts[triples::SEARCH_TEXT] ?? '');
+        $block_texts = [triples::SEARCH_TEXT => $search] + $texts;
+        foreach (self::START_TEXT_BLOCKS as $key => [$begin, $end, $class]) {
+            $result = $this->static_block($result, $begin, $end,
+                $this->start_text($block_texts[$key] ?? '', $class, $intro, $lan));
+        }
+        $hint_block = $this->start_text($hint, self::CLASS_SEARCH_HINT_SECTION, $intro, $lan);
+        $result = $this->static_block($result, self::SEARCH_HINT_BEGIN, self::SEARCH_HINT_END, $hint_block);
+        $languages = $this->start_languages($lan_lst, $lan);
+        $result = $this->static_block($result, self::LANGUAGES_BEGIN, self::LANGUAGES_END, $languages);
+        return $this->start_labels($result, $lan);
+    }
+
+    /**
+     * @param string $text the search text of config.yaml e.g. "Use the field below … {search} Do not yet expect …"
+     * @return array the text above the search field and the text below it, '' without SEARCH_PLACEHOLDER, so that a
+     *               search text without it is shown above the field as before
+     */
+    private function search_text_parts(string $text): array
+    {
+        $parts = explode(self::SEARCH_PLACEHOLDER, $text, self::SEARCH_TEXT_PARTS);
+        // without the spaces around the placeholder, which would else end the text above and start the one below
+        $result = [trim($parts[0]), trim($parts[1] ?? '')];
+        return $result;
+    }
+
+    /**
+     * write the parts of the static start page that are not in config.yaml between their markers in the language
+     * of the page, so that e.g. index_de.html is written completely from the template index.html
+     *
+     * @param string $page the html code of the start page with the markers e.g. of index.html
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the start page with the language, the title, the logo, the search field, the signup and the
+     *                login and the footer links of the language
+     */
+    private function start_labels(string $page, string $lan): string
+    {
+        global $mtr;
+        $title = '<' . self::TITLE . '>' . $this->esc($mtr->txt(msg_id::START_PAGE_TITLE, $lan)) . '</' . self::TITLE . '>';
+        $img = $this->img(files::LOGO, words::MASTER_POD_NAME, self::CLASS_LOGO_FLEX);
+        $logo = $this->ref($this->start_link_url(api::MAIN_SCRIPT, $lan), $img, name_is_html: true, with_user: false);
+        $result = $this->static_block($page, self::PAGE_LANGUAGE_BEGIN, self::PAGE_LANGUAGE_END, $this->lang($lan));
+        $result = $this->static_block($result, self::TITLE_BEGIN, self::TITLE_END, $title);
+        $result = $this->static_block($result, self::LOGO_BEGIN, self::LOGO_END, $logo);
+        $result = $this->static_block($result, self::SEARCH_FIELD_BEGIN, self::SEARCH_FIELD_END, $this->start_search($lan));
+        $signup_login = $this->start_signup_login($lan);
+        $result = $this->static_block($result, self::SIGNUP_LOGIN_BEGIN, self::SIGNUP_LOGIN_END, $signup_login);
+        return $this->static_block($result, self::FOOTER_LINKS_BEGIN, self::FOOTER_LINKS_END, $this->footer_links($lan));
+    }
+
+    /**
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the search field of the static start page and its button, which open the find
+     *                view with the pattern like the search of the page header in the language of the page
+     */
+    private function start_search(string $lan): string
+    {
+        global $mtr;
+        $placeholder = htmlspecialchars($mtr->txt(msg_id::START_PAGE_SEARCH_PLACEHOLDER, $lan), ENT_QUOTES);
+        // a get form drops the parameters of its action url, so the view and the language are hidden fields
+        // and the view is named by its code id, because the static page is the same on every pod
+        $result = $this->form_hidden(url_var::MASK, views::WORD_FIND);
+        if ($lan != languages::DEFAULT) {
+            $result .= $this->form_hidden(url_var::LANGUAGE, $lan);
+        }
+        $result .= '<' . self::INPUT . ' ' . self::TYPE . '="' . self::INPUT_TEXT . '"'
+            . ' ' . self::ID . '="' . self::START_SEARCH_ID . '"'
+            . ' ' . self::NAME . '="' . url_var::PATTERN_HUMAN . '"'
+            . ' ' . self::LIST . '="' . self::START_SEARCH_LIST_ID . '"'
+            . ' ' . self::PLACEHOLDER . '="' . $placeholder . '"'
+            . ' ' . self::CLASS_HTML . '="' . self::CLASS_INPUT . '">';
+        $button = $this->esc($mtr->txt(msg_id::NAVBAR_SEARCH, $lan));
+        return $result . $this->button($button, self::INPUT_SUBMIT, self::CLASS_SEARCH_BUTTON);
+    }
+
+    /**
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the signup and the login button of the static start page
+     */
+    private function start_signup_login(string $lan): string
+    {
+        global $mtr;
+        $signup = $this->start_view_button(views::SIGNUP, $mtr->txt(msg_id::SIGNUP, $lan), $lan);
+        $login = $this->start_view_button(views::LOGIN, $mtr->txt(msg_id::LOGIN, $lan), $lan);
+        // with the spaces of the hand-written page, because the buttons are inline
+        return $signup . ' ' . $this->span($this->esc($mtr->txt(msg_id::OR, $lan))) . ' ' . $login;
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views are
+     *                            re-pinned, but the static start page is written only by the next test run
+     * @param string $name the text of the button in the language of the page e.g. "login"
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the link to the view as a button, which returns to the static start page
+     */
+    private function start_view_button(string $msk_code_id, string $name, string $lan): string
+    {
+        $url = $this->start_view_url($msk_code_id, $lan);
+        $result = $this->ref($url, $name, css_class: self::CLASS_BUTTON, with_user: false);
+        return $result;
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views
+     *                            are re-pinned, but the static start page is written only by the next test run
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the url of the view in the language of the page with the static start page as its back target
+     */
+    private function start_view_url(string $msk_code_id, string $lan): string
+    {
+        $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $msk_code_id
+            . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
+        $result = $this->start_link_url($url, $lan);
+        return $result;
+    }
+
+    /**
+     * @param string $url the target of a link of the static start page e.g. api::MAIN_SCRIPT or of a link to a script
+     *                    that is no view e.g. api::ABOUT_SCRIPT, to which url_with_language adds no language
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the url with the language of the page e.g. '/http/view.php?q=de', unchanged for the default
+     *                language, because the views show it without a language in the url
+     */
+    private function start_link_url(string $url, string $lan): string
+    {
+        $result = $url;
+        if ($lan != languages::DEFAULT) {
+            $result = self::url_set_par($url, url_var::LANGUAGE, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * the one place of the naming rule of the static start pages in the docroot
+     *
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the file name of the static start page e.g. index.html for the default language and
+     *                index_de.html for German
+     */
+    static function start_page_file_name(string $lan): string
+    {
+        $result = self::START_PAGE_FILE . self::START_PAGE_EXTENSION;
+        if ($lan != languages::DEFAULT) {
+            $result = self::START_PAGE_FILE . self::START_PAGE_LANGUAGE_SEPARATOR . $lan . self::START_PAGE_EXTENSION;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $lan the code id of a language e.g. languages::TRANSLATE
+     * @return string the url of the start page in the language: the static start page of the docroot for the default
+     *                language, the static start page of a language with a translation file e.g. /index_de.html and
+     *                else the start view in the language, because only a translation file has all texts of a page
+     */
+    static function start_page_url(string $lan): string
+    {
+        if ($lan == languages::DEFAULT) {
+            $result = api::START_PAGE;
+        } elseif (Translator::has_language_file($lan)) {
+            $result = api::HOST_SAME . self::start_page_file_name($lan);
+        } else {
+            $result = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . $lan;
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the line with the icon of the language menu, linked to the view of all
+     *                languages, and per language its local name, linked to the start page of the language and for the
+     *                language of the page marked as the current one without a link, '' without a language
+     */
+    private function start_languages(array $lan_lst, string $lan): string
+    {
+        global $mtr;
+        $links = [];
+        foreach ($lan_lst as $code_id => $local_name) {
+            if ($code_id == $lan) {
+                $links[] = '<' . html_names::SPAN . ' ' . self::ARIA_CURRENT . '="' . self::ARIA_CURRENT_PAGE . '">'
+                    . $this->esc($local_name) . '</' . html_names::SPAN . '>';
+            } else {
+                $links[] = $this->ref(self::start_page_url($code_id), $local_name, with_user: false);
+            }
+        }
+        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '>';
+        // e.g. for a language that the line does not show; the title, because the icon has no text
+        $url = $this->start_view_url(views::LANGUAGE_SELECT, $lan);
+        $title = $mtr->txt(msg_id::TITLE_LANGUAGE_SELECT, $lan);
+        $icon_link = $this->ref($url, $icon, $title, name_is_html: true, with_user: false);
+        $result = '';
+        if ($links != []) {
+            // the space outside the link, so that it is not underlined
+            $line = $icon_link . ' ' . implode(' &middot; ', $links);
+            $result = $this->div($line, self::CLASS_LANGUAGE_LINKS);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text a text of the start page of config.yaml e.g. the welcome text
+     * @param string $class the class of its block e.g. self::CLASS_WELCOME_SECTION, '' for the paragraph only
+     * @param string $intro the text of the link to the idea and introduction instead of INTRO_PLACEHOLDER, '' for
+     *                      no link and no line break
+     * @param string $lan the code id of the language of the page, in which the link opens the idea and introduction
+     * @return string the html code of the text as a paragraph with the version of version.txt instead of
+     *                VERSION_PLACEHOLDER and the link to the idea on a line of its own instead of INTRO_PLACEHOLDER,
+     *                '' without a text, so no empty block
+     */
+    private function start_text(string $text, string $class, string $intro, string $lan): string
+    {
+        $md = new markdown();
+        $link = '';
+        if ($intro != '') {
+            $url = $md->doc_url(markdown::DOC_INTRO, $lan);
+            $ref = $this->ref($url, $intro, with_user: false);
+            // on a line of its own, so that the link stands out of the text around it
+            $link = $this->br() . $ref . $this->br();
+        }
+        // the link after the escape, because it is html
+        $par = $this->p(str_replace(self::INTRO_PLACEHOLDER, $link,
+            $this->esc(str_replace(self::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $text))));
+        $result = '';
+        if ($text != '') {
+            $result = $class == '' ? $par : $this->div($par, $class);
+        }
+        return $result;
+    }
+
+    /**
+     * write the font and the colours of config.yaml between the markers in the head of a static
+     * page e.g. of optional/ip_reject.html, because a static page has no php head
+     *
+     * @param string $page the html code of the static page
+     * @param user_message|Message $msg to report a configured font or colour that css could misread
+     * @return string the page with the style or the unchanged page if the markers are missing
+     */
+    function static_page(string $page, user_message|Message $msg): string
+    {
+        return $this->static_block($page, self::THEME_BEGIN, self::THEME_END, $this->theme_style($msg));
+    }
+
+    /**
+     * replace the html code between two markers of a static page e.g. of index.html
+     *
+     * @param string $page the html code of the static page
+     * @param string $begin_marker the html comment before the replaced code e.g. self::THEME_BEGIN
+     * @param string $end_marker the html comment after the replaced code e.g. self::THEME_END
+     * @param string $block the new html code between the markers
+     * @return string the page with the new code or the unchanged page if the markers are missing
+     */
+    private function static_block(string $page, string $begin_marker, string $end_marker, string $block): string
+    {
+        $begin = strpos($page, $begin_marker);
+        $end = strpos($page, $end_marker);
         $result = $page;
         if ($begin === false or $end === false or $end < $begin) {
-            log_err('the start page has no markers for the pinned views');
+            log_err('the static page has no markers ' . $begin_marker . ' and ' . $end_marker);
         } else {
-            $links = '';
-            foreach ($pin_lst as $pin) {
-                $links .= $this->ref($pin[words::URL] ?? '', $pin[words::NAME] ?? '',
-                    $pin[words::TOOLTIP] ?? '', with_user: false);
-            }
-            $block = self::PINNED_VIEWS_BEGIN . $this->div($links, self::CLASS_PINNED_SECTION);
-            $result = substr($page, 0, $begin) . $block . substr($page, $end);
+            $result = substr($page, 0, $begin) . $begin_marker . $block . substr($page, $end);
         }
         return $result;
     }
@@ -360,6 +788,7 @@ class html_base
         $txt .= $this->viewport();
         $txt .= $this->title($title, $pod_name, $msg);
         $txt .= $this->stylesheet();
+        $txt .= $this->theme_style($msg);
         return $this->head($txt);
     }
 
@@ -379,10 +808,18 @@ class html_base
      */
     function footer_html(): string
     {
-        $txt = $this->nav($this->about() . ' &middot; ' . $this->privacy());
-        $txt .= $this->p($this->foot_text());
         // the same invisible user message placeholder as in the standard footer
-        return api::USER_MSG_PLACEHOLDER . $this->foot($txt);
+        return api::USER_MSG_PLACEHOLDER . $this->foot($this->footer_links());
+    }
+
+    /**
+     * @param string $lan the code id of the language of the texts e.g. languages::TRANSLATE, '' for the language of the user
+     * @return string the html code of the links to About and the privacy policy and the licence text below them
+     */
+    private function footer_links(string $lan = ''): string
+    {
+        $txt = $this->nav($this->about($lan) . self::MIDDLE_DOT . $this->privacy($lan));
+        return $txt . $this->p($this->foot_text($lan));
     }
 
     /**
@@ -428,7 +865,128 @@ class html_base
         $txt .= $this->make_flood() . "\n";
         $txt .= $this->title($title, POD_NAME, $msg) . "\n";
         $txt .= $this->head_style($base_url) . "\n";
+        $txt .= $this->theme_style($msg);
         return $txt;
+    }
+
+    /**
+     * the font and the colours of config.yaml (frontend.layout) as the css variables of style_html.css
+     * and the editor styles, so that config.yaml is the only place of the font and the colours: the
+     * page colours and the light editor colours for every page, the dark editor colours if the browser
+     * asks for the dark mode; a setting that css could misread is reported and the fallback is used
+     *
+     * @param user_message|Message $msg to report a configured font or colour that css could misread
+     * @return string the html style element with the css variables
+     */
+    function theme_style(user_message|Message $msg): string
+    {
+        // only the chars of a font family list, so that a setting can end neither the css rule nor the style element
+        $font = $this->theme_value([...html_base::LAYOUT_PATH, words::FONT], def::FALLBACK_FONT,
+            '/^[A-Za-z0-9 ,"\'_-]+$/', msg_id::CONFIG_FONT_INVALID, $msg);
+        [$page_light, $page_dark] = $this->theme_colours(def::FALLBACK_PAGE_COLOURS, [words::PAGE, ...html_base::COLOUR_PATH], $msg);
+        [$edit_light, $edit_dark] = $this->theme_colours(def::FALLBACK_EDITOR_COLOURS, [words::EDITOR, ...html_base::COLOUR_PATH], $msg);
+        return '<' . self::STYLE . '>' . "\n"
+            . ':root { --font-page: ' . $font . '; }' . "\n"
+            . $this->theme_css($page_light . ' ' . $edit_light, $page_dark . ' ' . $edit_dark)
+            . '</' . self::STYLE . '>' . "\n";
+    }
+
+    /**
+     * the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colour mode):
+     * the light colours and if the browser asks for it the dark colours, always the light colours or
+     * always the dark colours; with the colour scheme, so that the browser shows its form elements
+     * and scroll bars in the same mode
+     *
+     * @param string $light the css variable definitions of the light mode e.g. "--bg: #eef2f8; ..."
+     * @param string $dark the css variable definitions of the dark mode e.g. "--bg: #0e1524; ..."
+     * @return string the css rules with the colours of the mode of the user
+     */
+    function theme_css(string $light, string $dark): string
+    {
+        $light_css = ':root { ' . $light . ' color-scheme: light; }' . "\n";
+        $dark_css = ':root { ' . $dark . ' color-scheme: dark; }' . "\n";
+        return match ($this->theme_mode()) {
+            def::MODE_LIGHT => $light_css,
+            def::MODE_DARK => $dark_css,
+            default => $light_css . '@media (prefers-color-scheme: dark) { ' . $dark_css . '}' . "\n",
+        };
+    }
+
+    /**
+     * @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
+     */
+    function theme_mode(): int
+    {
+        global $ui_sys;
+
+        $mode = (int)($ui_sys?->cfg?->value_by(html_base::MODE_PATH)?->number()
+            ?? def::FALLBACK_MODE);
+        if (!in_array($mode, [def::MODE_BROWSER, def::MODE_LIGHT, def::MODE_DARK])) {
+            $mode = def::FALLBACK_MODE;
+        }
+        return $mode;
+    }
+
+    /**
+     * the css variables of a colour group of config.yaml with a light and a dark colour per variable
+     *
+     * @param array $colours the css variable => the config key, the light and the dark fallback e.g. def::FALLBACK_EDITOR_COLOURS
+     * @param array $names the config.yaml keys of the colour group e.g. [words::EDITOR, ...html_base::COLOUR_PATH]
+     * @param user_message|Message $msg to report a configured colour that css could misread
+     * @return array the css variable definitions of the light and of the dark mode e.g. ['--bg: #eef2f8; ...', '--bg: #0e1524; ...']
+     */
+    function theme_colours(array $colours, array $names, user_message|Message $msg): array
+    {
+        $light = [];
+        $dark = [];
+        foreach ($colours as $css_var => [$key, $colour, $dark_colour]) {
+            // the dark colour has all names of the light colour, so it must not be taken for the light mode
+            $light[] = $css_var . ': ' . $this->theme_colour([$key, ...$names], $colour, $msg, [words::DARK]) . ';';
+            $dark[] = $css_var . ': ' . $this->theme_colour([$key, words::DARK, ...$names], $dark_colour, $msg) . ';';
+        }
+        return [implode(' ', $light), implode(' ', $dark)];
+    }
+
+    /**
+     * @param array $names the config.yaml keys of the colour e.g. [words::LINK, words::PAGE, words::COLOURS, ...]
+     * @param string $fallback the colour if the config has none or one that css could misread
+     * @param user_message|Message $msg to report a configured colour that css could misread
+     * @param array $without the config.yaml keys that the colour must not have e.g. [words::DARK] for a light colour
+     * @return string the css colour e.g. #385eb7, rgba(0, 0, 0, 0.1) or white
+     */
+    private function theme_colour(array $names, string $fallback, user_message|Message $msg, array $without = []): string
+    {
+        // a hex colour, a rgb or rgba function or a colour name, so that a setting can end neither the css rule nor the style element
+        return $this->theme_value($names, $fallback,
+            '/^(#[0-9A-Fa-f]{3,8}|rgba?\([0-9., ]+\)|[A-Za-z]+)$/', msg_id::CONFIG_COLOUR_INVALID, $msg, $without);
+    }
+
+    /**
+     * @param array $names the config.yaml keys of the setting
+     * @param string $fallback the value if the config has none or one that does not match the pattern
+     * @param string $pattern the regular expression of a value that css reads as intended
+     * @param msg_id $msg_id the message that names a value that does not match the pattern
+     * @param user_message|Message $msg to report a value that does not match the pattern
+     * @param array $without the config.yaml keys that the setting must not have
+     * @return string the configured value or the fallback
+     */
+    private function theme_value(
+        array                $names,
+        string               $fallback,
+        string               $pattern,
+        msg_id               $msg_id,
+        user_message|Message $msg,
+        array                $without = []
+    ): string
+    {
+        global $ui_sys;
+
+        $result = $ui_sys?->cfg?->text_by($names, $without) ?? $fallback;
+        if (preg_match($pattern, $result) !== 1) {
+            $msg->add($msg_id, [msg_id::VAR_VALUE => $result]);
+            $result = $fallback;
+        }
+        return $result;
     }
 
     /**
@@ -468,6 +1026,9 @@ class html_base
      * @param string|null $usr_role the profile/role name to display next to the username; null if not set
      * @param bool $is_admin true to offer the admin dashboard in the user menu
      * @param view_menu $mnu what the page knows for the edit menu e.g. the editor and the views of the shown word
+     * @param string $edit_lock_tip if not empty the edit icon is grey, opens no menu and shows this tooltip
+     *                              e.g. for the documents of /docs/, which only an admin can change
+     * @param string $page_url the url that the language menu opens for a page that is no view e.g. /http/docs.php?doc=faq
      */
     function navbar(
         int       $msk_id = 0,
@@ -475,14 +1036,16 @@ class html_base
         ?string   $usr_name = null,
         ?string   $usr_role = null,
         bool      $is_admin = false,
-        view_menu $mnu = new view_menu()
+        view_menu $mnu = new view_menu(),
+        string    $edit_lock_tip = '',
+        string    $page_url = ''
     ): string
     {
         global $ui_sys;
 
         $lan_lst = $ui_sys?->typ_lst_cache?->lan ?? new language_list();
         $html = new html_base();
-        $url = $html->url_back($msk_id);
+        $url = $page_url == '' ? $html->url_back($msk_id) : $page_url;
         $lan_txt = $lan_lst->select_list_item($url);
 
         global $mtr;
@@ -490,7 +1053,7 @@ class html_base
         $result .= '<' . self::FORM . ' ' . self::ACTION . '="' . api::MAIN_SCRIPT . '" ' . self::CLASS_HTML . '="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">' . "\n";
         // submit the search to the find view as a hidden field so the GET call is e.g. /http/view.php?m=67&pattern=ABB
         // (a query string in the form action would be dropped by the browser on a GET submit)
-        $result .= $this->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID) . "\n";
+        $result .= $this->form_view_hidden(views::WORD_FIND) . "\n";
         $result .= $this->form_user();
         $result .= '<' . self::LABEL . ' ' . self::FOR . '="kp" ' . self::CLASS_HTML . '="visually-hidden">' . $mtr->txt(msg_id::NAVBAR_SEARCH) . '</' . self::LABEL . '>' . "\n";
         $result .= '<' . self::INPUT . ' ' . self::CLASS_HTML . '="form-control me-2" ' . self::TYPE . '="search" ' . self::NAME . '="pattern" ' . self::ID . '="kp" ' . self::PLACEHOLDER . '="' . $mtr->txt(msg_id::NAVBAR_SEARCH_PLACEHOLDER) . '" ' . self::STYLE . '="min-width: 40vw; max-width: 800px;">' . "\n";
@@ -499,10 +1062,17 @@ class html_base
         $result .= '<' . self::DIV . ' ' . self::CLASS_HTML . '="col-md-2">' . "\n";
         $result .= '<' . self::UL . ' ' . self::CLASS_HTML . '="nav navbar-nav">' . "\n";
         $result .= '<' . self::LI . ' ' . self::CLASS_HTML . '="active">' . "\n";
-        $result .= '<' . self::DETAILS . ' ' . self::CLASS_HTML . '="view-menu">' . "\n";
-        $result .= '<' . self::SUMMARY . '><' . self::I . ' ' . self::CLASS_HTML . '="fas fa-edit"></' . self::I . '></' . self::SUMMARY . '>' . "\n";
-        $result .= $this->view_change_list($msk_id, $url_array, $is_admin, $mnu) . "\n";
-        $result .= '</' . self::DETAILS . '>' . "\n";
+        if ($edit_lock_tip != '') {
+            // the same place as the edit menu, but without a menu that could be opened
+            $result .= '<' . html_names::SPAN . ' ' . self::CLASS_HTML . '="view-menu">'
+                . $this->icon_with_title(icons::EDIT, styles::STYLE_GREY, $edit_lock_tip)
+                . '</' . html_names::SPAN . '>' . "\n";
+        } else {
+            $result .= '<' . self::DETAILS . ' ' . self::CLASS_HTML . '="view-menu">' . "\n";
+            $result .= '<' . self::SUMMARY . '><' . self::I . ' ' . self::CLASS_HTML . '="fas fa-edit"></' . self::I . '></' . self::SUMMARY . '>' . "\n";
+            $result .= $this->view_change_list($msk_id, $url_array, $is_admin, $mnu) . "\n";
+            $result .= '</' . self::DETAILS . '>' . "\n";
+        }
         $result .= '<' . self::DETAILS . ' ' . self::CLASS_HTML . '="lang-menu">' . "\n";
         $result .= '<' . self::SUMMARY . '><' . self::I . ' ' . self::CLASS_HTML . '="fas fa-globe"></' . self::I . '></' . self::SUMMARY . '>' . "\n";
         $result .= $lan_txt . "\n";
@@ -561,20 +1131,46 @@ class html_base
         $result .= $this->list_item($this->ref('?view=more', msg_id::AND_MORE->text(), $more_tip)) . "\n";
         // changing or adding a view below one sub header like the entries of the page
         $result .= $this->list_item(msg_id::NAVBAR_CUSTOMIZE->text(), styles::MENU_HEADER) . "\n";
-        $url_msk_edit = $this->url_with_back(api::MAIN_SCRIPT
-            . '?' . url_var::MASK . '=' . views::VIEW_EDIT_ID
+        $url_msk_edit = $this->url_with_back($this->view_url(views::VIEW_EDIT)
             . '&' . url_var::ID . '=' . $msk_id, $url_array);
         $result .= $this->list_item($this->ref($url_msk_edit, msg_id::NAVBAR_CHANGE_VIEW->text(),
                 msg_id::NAVBAR_CHANGE_VIEW_TIP->text())) . "\n";
-        $url_msk_add = $this->url_with_back(api::MAIN_SCRIPT
-            . '?' . url_var::MASK . '=' . views::VIEW_ADD_ID, $url_array);
+        $url_msk_add = $this->url_with_back($this->view_url(views::VIEW_ADD), $url_array);
         $add_tip = $this->tip_with_names(msg_id::NAVBAR_ADD_VIEW_TIP, msg_id::NAVBAR_ADD_VIEW_FOR_TIP, $mnu->obj_name);
         $result .= $this->list_item($this->ref($url_msk_add, msg_id::NAVBAR_ADD_VIEW->text(), $add_tip)) . "\n";
+        $result .= $this->import_items($url_array, $is_admin);
+        // the im- and export of the page e.g. the csv download of its table below its own sub header
+        if ($mnu->export_items != '') {
+            $result .= $this->list_item(msg_id::NAVBAR_IM_EXPORT->text(), styles::MENU_HEADER) . "\n";
+            $result .= $mnu->export_items . "\n";
+        }
         // the server admin page checks the access itself, the link is just not offered to the others
         if ($is_admin) {
             $result .= $this->list_item($this->ref(api::SERVER_ADMIN_SCRIPT, msg_id::NAVBAR_SERVER_ADMIN->text())) . "\n";
         }
         return $this->list_unsorted($result);
+    }
+
+    /**
+     * the import of a json file as the own data for every user and of the users for an admin below one sub header;
+     * both open the file selector of the import view
+     * @param array $url_array the current request parameters used to build back-navigation links
+     * @param bool $is_admin true to offer the import of users
+     * @return string the html of the sub header and the menu entries
+     */
+    private function import_items(array $url_array, bool $is_admin): string
+    {
+        $result = $this->list_item(msg_id::NAVBAR_IMPORT->text(), styles::MENU_HEADER) . "\n";
+        $url_imp = $this->url_with_back($this->view_url(views::IMPORT), $url_array);
+        // like the editor grey with the request to log in if the user cannot save a change (import::put_permitted)
+        $imp_name = msg_id::NAVBAR_IMPORT_JSON->text();
+        [$imp_style, $imp_tip] = $this->change_style_and_tip('', $imp_name);
+        $result .= $this->list_item($this->ref($url_imp, $imp_name, $imp_tip, $imp_style)) . "\n";
+        // the save refuses the users of a user who is no admin (user::import_permitted), so only an admin gets it
+        if ($is_admin) {
+            $result .= $this->list_item($this->ref($url_imp, msg_id::NAVBAR_IMPORT_USERS->text())) . "\n";
+        }
+        return $result;
     }
 
     /**
@@ -617,7 +1213,8 @@ class html_base
         if ($usr_name !== null) {
             // logout acts on a plain get, so the link carries the anti-csrf token (see request_token_valid);
             // the back target is the last normal page, so the back button of the logout page never repeats a change
-            $url_logout = $this->url_with_token($this->url_with_back(api::LOGOUT_SCRIPT, self::normal_page_array($url_array)));
+            $url_logout = $this->url_with_back($this->view_url(views::LOGOUT), self::normal_page_array($url_array));
+            $url_logout = $this->url_with_token($url_logout);
             $result .= $this->list_item($this->ref($url_logout, $mtr->txt(msg_id::NAVBAR_LOGOUT))) . "\n";
         } else {
             // a page that itself carries a '9'-prefixed back target (e.g. the logout page, see
@@ -627,21 +1224,99 @@ class html_base
             if ($login_back == []) {
                 $login_back = $url_array;
             }
-            $url_login = $this->url_with_back(api::LOGIN_SCRIPT, $login_back);
+            $url_login = $this->url_with_back($this->view_url(views::LOGIN), $login_back);
             $result .= $this->list_item($this->ref($url_login, $mtr->txt(msg_id::NAVBAR_LOGIN))) . "\n";
-            $url_signup = $this->url_with_back(api::SIGNUP_SCRIPT, $url_array);
+            $url_signup = $this->url_with_back($this->view_url(views::SIGNUP), $url_array);
             $result .= $this->list_item($this->ref($url_signup, $mtr->txt(msg_id::NAVBAR_SIGNUP))) . "\n";
+        }
+        // only a logged-in user can keep the mode as an own setting, an ip user follows the browser
+        if ($usr_name !== null) {
+            $result .= $this->theme_switch($url_array);
         }
         // also an ip user without login sees the settings, so the link opens the read only system configuration
         // by its forward page, which keeps the back target (see api::FORWARD_VIEWS)
         $url_settings = $this->url_with_back(api::SETTINGS_REL, $url_array);
         $result .= $this->list_item($this->ref($url_settings, $mtr->txt(msg_id::NAVBAR_SETTINGS))) . "\n";
-        // the view itself is admin only (views::ADMIN_MASK_IDS), the link is just not offered to the others
+        // only a logged-in user can request a job, so an ip user has no job dashboard
+        if ($usr_name !== null) {
+            $url_jobs = $this->url_with_back($this->view_url(views::USER_JOBS), $url_array);
+            $result .= $this->list_item($this->ref($url_jobs, $mtr->txt(msg_id::NAVBAR_JOBS))) . "\n";
+        }
+        // the view itself is admin only (views::ADMIN_MASK_CODE_IDS), the link is just not offered to the others
         if ($is_admin) {
-            $url_dashboard = $this->url_with_back(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::ADMIN_MAIN_ID, $url_array);
+            $url_dashboard = $this->url_with_back($this->view_url(views::ADMIN_MAIN), $url_array);
             $result .= $this->list_item($this->ref($url_dashboard, $mtr->txt(msg_id::NAVBAR_DASHBOARD))) . "\n";
         }
         return $this->list_unsorted($result);
+    }
+
+    /**
+     * the entry of the user menu that switches to the other mode, saved as the overwrite of the user of the
+     * config value frontend.layout.colour mode through the value edit mask like a setting (see config_tree::edit_form),
+     * so that the next visits keep it; if the user follows the browser, both entries are in the menu and
+     * the css shows only the one to the other mode than the browser (theme-to-dark and theme-to-light)
+     *
+     * @param array $url_array the calling url, which is shown again after the switch
+     * @return string the html list items of the switch or '' if the config has no mode value to overwrite
+     */
+    private function theme_switch(array $url_array): string
+    {
+        global $ui_sys;
+
+        $result = '';
+        $val = $ui_sys?->cfg?->value_by(html_base::MODE_PATH);
+        if ($val !== null and $val->id() != 0) {
+            $mode = $this->theme_mode();
+            if ($mode != def::MODE_DARK) {
+                $result .= $this->theme_switch_item($val->id(), $mode, def::MODE_DARK,
+                    msg_id::NAVBAR_DARK_MODE, msg_id::NAVBAR_DARK_MODE_TIP, styles::THEME_TO_DARK, $url_array);
+            }
+            if ($mode != def::MODE_LIGHT) {
+                $result .= $this->theme_switch_item($val->id(), $mode, def::MODE_LIGHT,
+                    msg_id::NAVBAR_LIGHT_MODE, msg_id::NAVBAR_LIGHT_MODE_TIP, styles::THEME_TO_LIGHT, $url_array);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param int|string $val_id the id of the config value of the mode
+     * @param int $mode the mode of the shown page e.g. def::MODE_BROWSER
+     * @param int $to_mode the mode that the entry switches to e.g. def::MODE_DARK
+     * @param msg_id $name the text of the entry e.g. msg_id::NAVBAR_DARK_MODE
+     * @param msg_id $tip the tooltip of the entry
+     * @param string $style the class that hides the entry if the browser has already this mode
+     * @param array $url_array the calling url, which is shown again after the switch
+     * @return string the html list item with the post form that saves the mode
+     */
+    private function theme_switch_item(
+        int|string $val_id,
+        int        $mode,
+        int        $to_mode,
+        msg_id     $name,
+        msg_id     $tip,
+        string     $style,
+        array      $url_array
+    ): string
+    {
+        $txt = $this->form_session_token();
+        $txt .= $this->form_hidden(url_var::NUMERIC_VALUE, (string)$to_mode);
+        // the shown mode and the yaml keys of the mode, so that the confirmation can say what has changed from what
+        $txt .= $this->form_hidden(url_var::PRE . url_var::NUMERIC_VALUE, (string)$mode);
+        $txt .= $this->form_hidden(url_var::CONFIG_KEY, implode(' ', html_base::MODE_PATH));
+        $txt .= $this->form_view_hidden(views::VALUE_EDIT);
+        $txt .= $this->form_hidden(url_var::ID, group_id_url::to_url($val_id));
+        $txt .= $this->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
+        // a submit that reads like the links of the menu, named so that the entry point runs the save
+        $txt .= '<' . self::BUTTON . ' ' . self::TYPE . '="' . self::INPUT_SUBMIT . '" '
+            . self::CLASS_HTML . '="' . styles::TEXT_BUTTON . '" ' . self::NAME . '="' . url_var::POST_SUBMIT . '" '
+            . self::TITLE_HTML . '="' . htmlspecialchars($tip->text(), ENT_QUOTES) . '">' . $this->esc($name->text())
+            . '</' . self::BUTTON . '>';
+        // the page is shown again after the save, so the post carries it as the back target
+        $url = $this->url_with_back(api::MAIN_SCRIPT, self::normal_page_array($url_array));
+        $form = $this->form_simple($url, self::METHOD_POST, $txt);
+        // a fixed mode shows only the entry to the other mode, so it is never hidden by the browser setting
+        return $this->list_item($form, $mode == def::MODE_BROWSER ? $style : '') . "\n";
     }
 
     /**
@@ -699,9 +1374,10 @@ class html_base
      *
      * @param float $delay the seconds after which the loading text is shown
      * @param int $since the seconds since the request start shown when the text appears; counted up each second
-     * @return string the html code from the doctype to the loading text and the footer
+     * @param user_message|Message $msg to report a configured font or colour that css could misread
+     * @return string the html code from the doctype to the loading text, below which the steps follow
      */
-    function loading_start(float $delay, int $since): string
+    function loading_start(float $delay, int $since, user_message|Message $msg): string
     {
         global $mtr;
         $show = self::LOADING_ANIMATION . ' 0s ' . $delay . 's forwards';
@@ -714,12 +1390,17 @@ class html_base
             $loading .= ' ' . $this->span('', self::CLASS_LOADING_SECONDS);
             $loading .= ' ' . $mtr->txt(msg_id::PAGE_LOADING_SECONDS);
         }
-        $head = $this->charset() . $this->head_style() . $this->style($css);
-        $txt = $this->nav($this->logo(), self::CLASS_NAV);
-        $txt .= $this->main($this->p($loading));
-        $txt .= $this->site_footer();
-        $result = $this->doctype() . '<' . self::HTML . '>' . $this->head($head);
-        return $result . '<' . self::BODY . '>' . $this->div($txt, self::CLASS_LOADING);
+        // only the last step sent by loading_step is shown
+        $step = '.' . self::CLASS_LOADING_STEP;
+        $css .= ' ' . $step . ':has(~ ' . $step . ') {display: none;}';
+        // with the font and the colours like every page
+        $head = $this->charset() . $this->head_style() . $this->theme_style($msg) . $this->style($css);
+        $result = $this->doctype() . '<' . self::HTML . '>' . $this->head($head) . '<' . self::BODY . '>';
+        $result .= '<' . self::DIV . ' ' . self::CLASS_HTML . '="' . self::CLASS_LOADING . '">';
+        $result .= $this->nav($this->logo(), self::CLASS_NAV);
+        // the main element stays open for the steps; loading_end closes it with the footer
+        $result .= '<' . self::MAIN . ' ' . self::CLASS_HTML . '="' . self::CLASS_MAIN . '">';
+        return $result . $this->p($loading);
     }
 
     /**
@@ -744,11 +1425,89 @@ class html_base
     }
 
     /**
-     * @return string the html code that hides the start of the page sent by loading_start
+     * @param user_message|Message $msg to report a configured font or colour that css could misread
+     * @return string the html start of the small frame next to a button, in which only the last step of a long running job is shown
+     */
+    function frame_start(user_message|Message $msg): string
+    {
+        // not by the last child, because a user message can follow the last step
+        $css = '.' . self::CLASS_FRAME_STEP . ':has(~ .' . self::CLASS_FRAME_STEP . ') {display: none;}';
+        $css .= ' ' . self::BODY . ' {min-height: 0;}';
+        $head = $this->charset() . $this->head_style() . $this->theme_style($msg) . $this->style($css);
+        return $this->doctype() . '<' . self::HTML . '>' . $this->head($head) . '<' . self::BODY . '>';
+    }
+
+    /**
+     * @param string $text the step that a long running job is doing now
+     * @return string the html code of the step, which hides the step before
+     */
+    function frame_step(string $text): string
+    {
+        return $this->div($this->esc($text), self::CLASS_FRAME_STEP);
+    }
+
+    /**
+     * @param string $name the name of the frame, which a link selects as its target, and its style
+     * @param string $title the text that a screen reader tells for the frame
+     * @return string the html code of the frame
+     */
+    function frame(string $name, string $title): string
+    {
+        return '<' . self::IFRAME . ' ' . self::NAME . '="' . $name . '" ' . self::CLASS_HTML . '="' . $name . '" '
+            . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"></' . self::IFRAME . '>';
+    }
+
+    /**
+     * @param string $url the url that the frame loads
+     * @param string $name the text of the link
+     * @param string $frame the name of the frame, so that the page with the link stays
+     * @param string $css_class the style of the link
+     * @param string $icon the icon css class in front of the text from web/const/icons.php e.g. icons::CALC_REPORT
+     * @param string $title the tooltip of the link, '' for none
+     * @return string the html code of the link
+     */
+    function ref_to_frame(string $url, string $name, string $frame, string $css_class, string $icon, string $title): string
+    {
+        return '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '" ' . self::TARGET . '="' . $frame . '" '
+            . self::CLASS_HTML . '="' . $css_class . '"' . $this->title_attr($title) . '>' . $this->icon_and_text($icon, $name) . '</' . self::A . '>';
+    }
+
+    /**
+     * @param string $icon the icon css class from web/const/icons.php e.g. icons::CALC_ADD
+     * @param string $text the text behind the icon, which is escaped here
+     * @return string the html code of the icon and the text of a button or a link, like the sample pages
+     */
+    function icon_and_text(string $icon, string $text): string
+    {
+        return $this->icon($icon) . ' ' . $this->esc($text);
+    }
+
+    /**
+     * @param string $url the url that the browser loads next, which starts a download without a script if it is a file
+     * @return string the html code that loads the url at once
+     */
+    function refresh(string $url): string
+    {
+        return '<' . self::META . ' http-equiv="refresh" content="0; url=' . htmlspecialchars($url, ENT_QUOTES) . '">';
+    }
+
+    /**
+     * @param string $text the step that the slow page is doing now
+     * @return string the html code of the step below the loading text, which hides the step before
+     */
+    function loading_step(string $text): string
+    {
+        return $this->block(self::P, $this->esc($text), self::CLASS_LOADING_STEP);
+    }
+
+    /**
+     * @return string the html code that closes the start of the page sent by loading_start
+     *                with the footer below the steps and hides it
      */
     function loading_end(): string
     {
-        return $this->style('.' . self::CLASS_LOADING . ' {display: none;}');
+        $result = '</' . self::MAIN . '>' . $this->site_footer() . '</' . self::DIV . '>';
+        return $result . $this->style('.' . self::CLASS_LOADING . ' {display: none;}');
     }
 
     /**
@@ -763,9 +1522,10 @@ class html_base
         // for the about page this does not make sense
         $result .= '<' . self::P . '> ' . "\n";
         if (!$no_about) {
-            $url = $this->url_old(rest_ctrl::URL_ABOUT);
+            $url = rest_ctrl::PATH_FIXED . rest_ctrl::URL_ABOUT . rest_ctrl::EXT;
+            $url = $this->start_link_url($url, self::page_language());
             $result .= $this->ref($url, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT)) . ' &middot; ' . "\n";
-            $result .= $this->ref(api::PRIVACY_SCRIPT, $mtr->txt(msg_id::PRIVACY_POLICY)) . ' &middot; ' . "\n";
+            $result .= $this->privacy() . ' &middot; ' . "\n";
         }
         $result .= $mtr->txt(msg_id::FOOTER_DATA_LICENCE) . ' ';
         $result .= $this->ref(def::LINK_CC0, $mtr->txt(msg_id::CC0), $mtr->txt(msg_id::CC0_LICENSE)) . ' ' . "\n";
@@ -788,13 +1548,13 @@ class html_base
     // TODO Prio 1 use this everywhere if possible
 
     // the url schemes that are linked; any other scheme e.g. javascript: is never linked
-    const array LINK_SCHEMES = ['http', 'https'];
+    const array LINK_SCHEMES = ['http', 'https', 'mailto'];
 
     /**
      * create the html code for a link
      * the url and the link text are escaped here at the output sink, so that a user supplied
      * url e.g. of a source or reference can neither break the href attribute nor add a script,
-     * and only a http, https or relative url is linked (e.g. a javascript: url is never linked)
+     * and only a http, https, mailto or relative url is linked (e.g. a javascript: url is never linked)
      *
      * @param string $url the target url
      * @param string $name the text shown to the user for the link e.g. 'global warming' to show the triple global warming
@@ -818,7 +1578,7 @@ class html_base
         }
         if (!$this->url_scheme_allowed($url)) {
             // show the text without the link and report the unexpected scheme
-            log_warning('link to "' . $url . '" is blocked due to the unexpected url scheme');
+            log_warning($this->blocked_link_text($url));
             $result = $name;
         } else {
             $url = $this->url_with_id_var($url);
@@ -840,13 +1600,27 @@ class html_base
     }
 
     /**
+     * @param string $url the target url of a link with a scheme that is not allowed e.g. javascript:
+     * @return string the warning for the admin that the link is shown as text only
+     */
+    function blocked_link_text(string $url): string
+    {
+        // json encoded, so that e.g. a tab or a line break of the url shows up as \t or \n in the system log
+        $url_txt = json_encode($url, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        $result = 'link to ' . $url_txt . ' is blocked due to the unexpected url scheme';
+        return $result;
+    }
+
+    /**
      * @param string $url the target url of a link
      * @return bool true if the url is relative or uses one of the allowed schemes
      */
     private function url_scheme_allowed(string $url): bool
     {
         $result = true;
-        if (preg_match('/^\s*([a-z][a-z0-9+.\-]*):/i', $url, $matches)) {
+        // a browser ignores the control chars and spaces e.g. of 'java\tscript:', so the check does too
+        $url_chk = preg_replace('/[\x00-\x20\x7f]/', '', $url);
+        if (preg_match('/^([a-z][a-z0-9+.\-]*):/i', $url_chk, $matches)) {
             $result = in_array(strtolower($matches[1]), self::LINK_SCHEMES);
         }
         return $result;
@@ -855,14 +1629,16 @@ class html_base
     /**
      * create the html code to show an object
      *
-     * @param int $msk_id the view id related to the object that should be shown e.g. views::FORMULA_ID
+     * @param int|string $msk the code id of the view related to the object that should be shown e.g. views::FORMULA
+     *                        or the id e.g. of the view of a user
      * @param int $id the object id that should be shown
      * @param string $name the text shown to the user for the link e.g. 'global warming' to show the triple global warming
      * @param string $par additional parameter that could be added to the target url
      * @return string the html
      */
-    function ref_view(int $msk_id, int $id, string $name, string $par = ''): string
+    function ref_view(int|string $msk, int $id, string $name, string $par = ''): string
     {
+        $msk_id = self::view_for_url($msk);
         // $name is always the plain object name shown as the link text, so
         // escape it here to stop a name like '<img src=x onerror=...>' from
         // running when another user browses or searches for the object
@@ -949,16 +1725,16 @@ class html_base
      * an icon that links to a view of an object, e.g. the edit and the delete icon of a component
      * link shown in the component list of a view
      *
-     * @param int $msk_id the database id of the view to open e.g. views::COMPONENT_LINK_EDIT_ID
+     * @param int|string $msk the code id of the view to open e.g. views::COMPONENT_LINK_EDIT or its database id
      * @param int|string $id the database id of the object to show in that view
      * @param string $icon the icon css class from web/const/icons.php e.g. icons::EDIT
      * @param string $title the hover tooltip of the icon
      * @param array $url_arr the url vars of the calling page for the back link
      * @return string the html code of the icon link
      */
-    function icon_link(int $msk_id, int|string $id, string $icon, string $title, array $url_arr = []): string
+    function icon_link(int|string $msk, int|string $id, string $icon, string $title, array $url_arr = []): string
     {
-        $url = $this->url_back($msk_id, $id, $url_arr);
+        $url = $this->url_back($msk, $id, $url_arr);
         return $this->ref($url, $this->icon($icon), $title, styles::HEADING_ICON_INLINE, true);
     }
 
@@ -1044,61 +1820,116 @@ class html_base
         return '<' . html_names::SUB . '>' . $text . '</' . html_names::SUB . '>';
     }
 
+    /**
+     * lower the digits of each chemical formula in the texts of a page e.g. CO2-eq to CO<sub>2</sub>-eq, because a
+     * name stays plain text that a user can type and search; the tags and the text of the elements of
+     * html_base::PLAIN_TEXT_ELEMENTS stay unchanged
+     *
+     * @param string $page the html code of a page or of a part of it
+     * @param array $chm_names the names of the words of the type chemical formula e.g. "CO2"
+     * @return string the html code with the digits of each chemical formula as subscript
+     */
+    function chemical_formula_subscript(string $page, array $chm_names): string
+    {
+        $result = $page;
+        $parts = [];
+        if ($chm_names != []) {
+            $parts = preg_split(self::TAG_PATTERN, $page, -1, PREG_SPLIT_DELIM_CAPTURE);
+        }
+        if ($parts === false) {
+            log_warning('the page cannot be split into tags and texts, so its chemical formulas are shown without subscript');
+        } elseif ($parts != []) {
+            $result = $this->chemical_formula_parts_lowered($parts, $chm_names);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $parts the texts and tags of a page, each tag between two texts
+     * @param array $chm_names the names of the words of the type chemical formula e.g. "CO2"
+     * @return string the html code with the digits of each chemical formula as subscript
+     */
+    private function chemical_formula_parts_lowered(array $parts, array $chm_names): string
+    {
+        $result = '';
+        $escaped = array_map(fn(string $name) => preg_quote($this->esc($name), '/'), $chm_names);
+        $pattern = sprintf(self::CHEMICAL_FORMULA_PATTERN, implode('|', $escaped));
+        $open = [];
+        foreach ($parts as $pos => $part) {
+            // the split captures the tags, so every second part is a tag
+            $is_tag = ($pos % 2 == 1);
+            if ($is_tag) {
+                $open = $this->plain_text_open($part, $open);
+            }
+            if ($is_tag or $open != []) {
+                $result .= $part;
+            } else {
+                $result .= $this->chemical_formula_digits_lowered($part, $pattern);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $tag an html tag e.g. <svg> or </svg>
+     * @param array $open the names of the open elements of html_base::PLAIN_TEXT_ELEMENTS, empty if the text shows tags
+     * @return array the names of the open plain text elements after the tag
+     */
+    private function plain_text_open(string $tag, array $open): array
+    {
+        $name = $this->tag_name($tag);
+        $opens_plain = ($open == [] and in_array($name, self::PLAIN_TEXT_ELEMENTS));
+        // inside a plain text element only its own tag counts e.g. an svg inside an svg
+        $is_own = ($open != [] and $name == $open[0]);
+        if (($opens_plain or $is_own) and str_starts_with($tag, '</')) {
+            array_pop($open);
+        } elseif (($opens_plain or $is_own) and !str_ends_with($tag, '/>')) {
+            $open[] = $name;
+        }
+        return $open;
+    }
+
+    /**
+     * @param string $tag an html tag e.g. <svg width="10"> or a comment
+     * @return string the name of the element in lower case e.g. "svg" or an empty string for a comment
+     */
+    private function tag_name(string $tag): string
+    {
+        $result = '';
+        if (preg_match(self::TAG_NAME_PATTERN, $tag, $match) == 1) {
+            $result = strtolower($match[1]);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the escaped text between two tags
+     * @param string $pattern the regular expression of the chemical formulas (see CHEMICAL_FORMULA_PATTERN)
+     * @return string the text with the digits of each chemical formula as subscript
+     */
+    private function chemical_formula_digits_lowered(string $text, string $pattern): string
+    {
+        $result = preg_replace_callback($pattern, fn(array $chm) => $this->digits_as_subscript($chm[0]), $text);
+        if ($result === null) {
+            log_warning('the text "' . $text . '" is no valid utf-8, so its chemical formulas are shown without subscript');
+            $result = $text;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $chm_name the escaped name of a chemical formula e.g. "CO2"
+     * @return string the html code of the name with its digits as subscript e.g. CO<sub>2</sub>
+     */
+    private function digits_as_subscript(string $chm_name): string
+    {
+        return preg_replace_callback(self::DIGITS_PATTERN, fn(array $num) => $this->sub($num[0]), $chm_name);
+    }
+
     /*
      * wrapper for internal references used in the html code
      */
 
-    /**
-     * build a url for link a zukunft.com element
-     * TODO Prio 0 deprecate and use url_new for all url creations if possible
-     *
-     * @param string $obj_name the object that is requested e.g. a view
-     * @param int|string $id the id of the parameter e.g. 1 for math const
-     * @param array $url_arr the url vars of the calling page for the back link
-     * @param string|array $par either the array with the parameters or the parameter objects e.g. a phrase
-     * @param string $id_ext an additional id parameter e.g. used to link and unlink two objects
-     * @return string the created url
-     */
-    function url_old(
-        string       $obj_name,
-        int|string   $id = 0,
-        array        $url_arr = [],
-        string|array $par = '',
-        string       $id_ext = ''
-    ): string
-    {
-        $result = rest_ctrl::PATH_FIXED . $obj_name . rest_ctrl::EXT;
-        if ($id <> 0) {
-            if ($par != '') {
-                $result .= '?' . $par . '=' . $id;
-            } else {
-                $result .= '?id=' . $id;
-            }
-            if ($id_ext != '') {
-                $result .= '&' . $id_ext;
-            }
-        }
-        return $this->url_with_back($result, $url_arr);
-    }
-
-    /**
-     * TODO Prio 1 deprecate and replace if the the url_arr based back var
-     * build a zukunft.com internal url based on the html one-page setup
-     * o for the main object that should be shown to the user
-     * v for view which contains the main object type
-     * i for the database id of the main object
-     * r for the related phrase (the phrases used for all components)
-     * c for the related terms (the term used for all components)
-     * other related phrases or term are set in the components
-     *
-     * @param int|string $view the code_id or the database id of the view
-     * @param int|string $id the database id or name of the object e.g. 1 for the word Mathematics
-     * @param string $obj_name the object that should be shown e.g. a value
-     * @param array $url_arr the url vars of the calling page for the back link
-     * @param string|array $par either the array with the parameters or the parameter objects e.g. a phrase
-     * @param string $id_ext an additional id parameter e.g. used to link and unlink two objects
-     * @return string the created url
-     */
     /**
      * remove the trailing slash of a base url, because the script path already starts with one
      * @param string $base_url the absolut html path for urls or an empty string for a relative url
@@ -1114,7 +1945,71 @@ class html_base
     }
 
     /**
+     * the single place that decides how a url, a hidden field or a link names a view: a system view is named in the
+     * code by its code id, because its database id can differ between the pods, and in a url by its id on this pod
+     *
+     * @param int|string $msk the code id of a system view e.g. views::WORD_EDIT or the id e.g. of the view of a user
+     * @return int|string the id of the view on this pod or the unchanged code id if the view cache is not loaded or
+     *                    does not know the view, because a url with the code id works too (url_mapper::url_to_standard)
+     */
+    static function view_for_url(int|string $msk): int|string
+    {
+        $result = $msk;
+        if (is_string($msk)) {
+            $msk_id = url_var::view_id($msk);
+            if ($msk_id != 0) {
+                $result = $msk_id;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view to call e.g. views::LOGIN
+     * @return string the url of the view without an object e.g. '/http/view.php?m=11'
+     */
+    function view_url(string $msk_code_id): string
+    {
+        return api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . self::view_for_url($msk_code_id);
+    }
+
+    /**
+     * the hidden field with the view that a submitted form opens or to which it returns
+     *
+     * @param string $msk_code_id the code id of the view e.g. views::WORD_FIND
+     * @param string $form the id of the form if the field is outside of it
+     * @param string $prefix url_var::BACK for the view to which the form returns
+     * @return string the html code of the hidden field
+     */
+    function form_view_hidden(string $msk_code_id, string $form = '', string $prefix = ''): string
+    {
+        return $this->form_hidden($prefix . url_var::MASK, (string)self::view_for_url($msk_code_id), $form);
+    }
+
+    /**
      * the url of a view for an object with the calling page as the back part
+     *
+     * @param int|string $view the code id of the view to call or its id e.g. of the view of a user
+     * @param int|string $id the id of the object to show, 0 for a view without an object
+     * @param array $url_arr the url parameters of the calling page, which become the
+     *                       '9'-prefixed back part so that the called page can return to it
+     * @param string $id_ext an additional url parameter e.g. to link two objects
+     * @param string $base_url the base url of the pod, empty for a relative url
+     * @return string the url of the view with the id of the view on this pod (see view_for_url)
+     */
+    function url_back(
+        int|string $view,
+        int|string $id = 0,
+        array      $url_arr = [],
+        string     $id_ext = '',
+        string     $base_url = ''
+    ): string
+    {
+        return $this->url_back_as_named(self::view_for_url($view), $id, $url_arr, $id_ext, $base_url);
+    }
+
+    /**
+     * like url_back, but the url names the view as given e.g. m=language_select, so that the url is the same on every pod
      *
      * @param int|string $view the id or the code id of the view to call
      * @param int|string $id the id of the object to show, 0 for a view without an object
@@ -1124,7 +2019,7 @@ class html_base
      * @param string $base_url the base url of the pod, empty for a relative url
      * @return string the url of the view
      */
-    function url_back(
+    function url_back_as_named(
         int|string $view,
         int|string $id = 0,
         array      $url_arr = [],
@@ -1167,7 +2062,7 @@ class html_base
     {
         $url = self::base_url_clean($base_url);
         $url .= rest_ctrl::PATH_FIXED . rest_ctrl::URL_MAIN_SCRIPT . rest_ctrl::EXT . url_var::PAR;
-        $url .= url_var::MASK . url_var::EQ . $view;
+        $url .= url_var::MASK . url_var::EQ . self::view_for_url($view);
         // a string id e.g. the group id of a value is written in its short url form
         if (is_string($id)) {
             $url .= url_var::ADD . url_var::ID . url_var::EQ . rawurlencode(group_id_url::to_url($id));
@@ -1259,45 +2154,45 @@ class html_base
     static function normal_page_array(array $url_arr): array
     {
         $page_arr = self::page_url_array($url_arr);
-        $msk_id = (int)($page_arr[url_var::MASK] ?? 0);
-        if (!self::is_change_mask($msk_id)) {
+        $msk_code_id = url_var::view_code_id($page_arr[url_var::MASK] ?? 0);
+        if (!self::is_change_mask($msk_code_id)) {
             return $page_arr;
         }
         $back_arr = self::page_url_array(self::url_par_from_back_part($url_arr));
-        $back_msk_id = (int)($back_arr[url_var::MASK] ?? 0);
-        if ($back_arr != [] and !self::is_change_mask($back_msk_id)) {
+        $back_code_id = url_var::view_code_id($back_arr[url_var::MASK] ?? 0);
+        if ($back_arr != [] and !self::is_change_mask($back_code_id)) {
             $result = $back_arr;
         } else {
-            $result = self::object_page_array($url_arr, $msk_id);
+            $result = self::object_page_array($url_arr, $msk_code_id);
         }
         return $result;
     }
 
     /**
-     * @param int $msk_id the id of the view mask
+     * @param string $msk_code_id the code id of the view mask
      * @return bool true if the mask adds, changes or deletes an object or confirms such a change
      */
-    private static function is_change_mask(int $msk_id): bool
+    private static function is_change_mask(string $msk_code_id): bool
     {
-        return (in_array($msk_id, views::CHANGE_MASKS_IDS) or in_array($msk_id, views::CONFIRM_MASKS_IDS));
+        return (in_array($msk_code_id, views::CHANGE_MASKS_CODE_IDS, true)
+            or in_array($msk_code_id, views::CONFIRM_MASKS_CODE_IDS, true));
     }
 
     /**
      * @param array $url_arr the url params of an add, edit, del or confirm page
-     * @param int $msk_id the id of the change mask, which a confirm page replaces by its origin mask
+     * @param string $msk_code_id the code id of the change mask, which a confirm page replaces by its origin mask
      * @return array the page params of the default view of the changed object, empty if it is unknown
      */
-    private static function object_page_array(array $url_arr, int $msk_id): array
+    private static function object_page_array(array $url_arr, string $msk_code_id): array
     {
-        $msk = new views();
-        $chg_msk_id = (int)($url_arr[url_var::ORIGIN_MASK] ?? $msk_id);
+        $chg_code_id = url_var::view_code_id($url_arr[url_var::ORIGIN_MASK] ?? $msk_code_id);
         $id = $url_arr[url_var::ID] ?? '';
         $result = [];
         // the origin mask is url input, so only a known change mask is resolved
-        if (in_array($chg_msk_id, views::CHANGE_MASKS_IDS) and $id != '' and $id != '0') {
-            $base_code_id = $msk->system_to_base($msk->id_to_code_id($chg_msk_id));
+        if (in_array($chg_code_id, views::CHANGE_MASKS_CODE_IDS, true) and $id != '' and $id != '0') {
+            $base_code_id = new views()->system_to_base($chg_code_id);
             if ($base_code_id != '') {
-                $result = [url_var::MASK => $msk->code_id_to_id($base_code_id), url_var::ID => $id];
+                $result = [url_var::MASK => self::view_for_url($base_code_id), url_var::ID => $id];
             }
         }
         return $result;
@@ -1429,7 +2324,8 @@ class html_base
 
     /**
      * add the id of the logged-in user to the url of a page of this pod, so that the address bar
-     * shows for whom the page is created; a user id that the url already carries is replaced
+     * shows for whom the page is created; a user id that the url already carries is replaced;
+     * the language of the page is added too (see url_with_language)
      * @param string $url the target of a link or a redirect e.g. '/http/view.php?m=3&id=272'
      * @return string e.g. '/http/view.php?m=3&id=272&u=12', unchanged if nobody is logged in
      *                or if the url is an in-page anchor or points to another site or pod
@@ -1441,22 +2337,74 @@ class html_base
         if ($usr_id > 0 and $this->is_page_url($url)) {
             $result = self::url_set_par($url, url_var::USER, (string)$usr_id);
         }
+        return $this->url_with_language($result);
+    }
+
+    /**
+     * add the language of the page to the url of a page of this pod, so that the next page is in
+     * the same language; a url that names its language e.g. a link of the language menu keeps it
+     * @param string $url the target of a link e.g. '/http/view.php?m=3&id=272'
+     * @return string e.g. '/http/view.php?m=3&id=272&q=de', unchanged for a page in the default
+     *                language or without language or if the url points to another site or pod
+     */
+    function url_with_language(string $url): string
+    {
+        $lan = $this->url_language();
+        $result = $url;
+        $has_lan = preg_match(self::par_pattern(url_var::LANGUAGE), $url) == 1;
+        if ($lan != '' and !$has_lan and $this->is_page_url($url)) {
+            $result = self::url_set_par($url, url_var::LANGUAGE, $lan);
+        }
         return $result;
     }
 
     /**
-     * the hidden field with the id of the logged-in user, because a get form drops the
-     * parameters of its action url, so that the page after the submit also carries the user
-     * @return string the html code of the hidden field or an empty string if nobody is logged in
+     * the hidden field with the id of the logged-in user and the one with the language of the page,
+     * because a get form drops the parameters of its action url, so that the page after the submit
+     * also carries the user and the language
+     * @return string the html code of the hidden fields or an empty string if nobody is logged in
+     *                and the page is in the default language
      */
     function form_user(): string
     {
         $usr_id = $this->url_user_id();
+        $lan = $this->url_language();
         $result = '';
         if ($usr_id > 0) {
             $result = $this->form_hidden(url_var::USER, (string)$usr_id);
         }
+        if ($lan != '') {
+            $result .= $this->form_hidden(url_var::LANGUAGE, $lan);
+        }
         return $result;
+    }
+
+    /**
+     * read from the request cache, because the url builders are called without the message
+     * @return string the code id of the language of the page for the urls e.g. "de" or an empty
+     *                string if the page is in the default language or the url names no known language
+     */
+    private function url_language(): string
+    {
+        global $ui_sys;
+        // ?? and not ?->, like the user of the cache
+        $lan = $ui_sys->lan ?? '';
+        $result = '';
+        if ($lan != languages::DEFAULT) {
+            $result = $lan;
+        }
+        return $result;
+    }
+
+    /**
+     * read from the request cache, because the static url builders are called without the message
+     * @return string the code id of the known language of the page e.g. "de", the default language without one
+     */
+    static function page_language(): string
+    {
+        global $ui_sys;
+        // ?? and not ?->, like the user of the cache
+        return $ui_sys->lan ?? languages::DEFAULT;
     }
 
     /**
@@ -1580,12 +2528,19 @@ class html_base
      *                         '9script' (BACK . 'script'): the calling script for non-default pages e.g. /http/about.php
      *                          other BACK-prefixed params: the original query params with prefix stripped on return
      * @param string $script script to be called which should be api::MAIN_SCRIPT
-     * @return string the URL to redirect to after the action e.g. '/http/view.php?m=3&id=123'
+     * @return string the URL to redirect to after the action e.g. '/http/view.php?m=3&id=123' or the static start page
+     *                of the language of the page e.g. '/' or '/index_de.html'
      */
     static function url_from_back(array $url_array, string $script = api::MAIN_SCRIPT): string
     {
         $back_array = html_base::url_par_from_back_part($url_array);
-        return empty($back_array) ? '' : $script . '?' . http_build_query($back_array);
+        $result = '';
+        if (array_key_exists(url_var::START_PAGE, $back_array)) {
+            $result = self::start_page_url(self::page_language());
+        } elseif (!empty($back_array)) {
+            $result = $script . '?' . http_build_query($back_array);
+        }
+        return $result;
     }
 
     /**
@@ -1649,6 +2604,19 @@ class html_base
         return $this->text_h($title, self::H6, self::H3, $style);
     }
 
+    /**
+     * the title of a group of rows within a form e.g. "References" of the add word view, bigger than a field
+     * label, bold and with space before it; it is no label, because it names no single field
+     *
+     * @param string $title the translated title
+     * @return string the html code of the title
+     */
+    function form_section_title(string $title): string
+    {
+        $class = ' ' . self::CLASS_HTML . '="' . styles::FORM_SECTION_TITLE . '"';
+        return '<' . self::H5 . $class . '>' . $title . '</' . self::H5 . '>';
+    }
+
     private function text_h(string $title, string $bs_tag, string $tag, string $style = ''): string
     {
         if (self::UI_USE_BOOTSTRAP) {
@@ -1675,7 +2643,7 @@ class html_base
         } else {
             $img = $this->img(files::LOGO, POD_NAME, self::CLASS_LOGO_HTML);
         }
-        return $this->ref(api::MAIN_SCRIPT, $img, POD_NAME, self::CLASS_LOGO, true);
+        return $this->ref($this->logo_url(), $img, POD_NAME, self::CLASS_LOGO, true);
     }
 
     /**
@@ -1684,7 +2652,7 @@ class html_base
     function logo_big(): string
     {
         $img = $this->img(files::LOGO, POD_NAME, self::CLASS_LOGO_BIG);
-        return $this->ref(api::MAIN_SCRIPT, $img, POD_NAME, self::CLASS_LOGO, true);
+        return $this->ref($this->logo_url(), $img, POD_NAME, self::CLASS_LOGO, true);
     }
 
     /**
@@ -1693,8 +2661,24 @@ class html_base
     function logo_flex(): string
     {
         $img = $this->img(files::LOGO, POD_NAME, self::CLASS_LOGO_FLEX);
-        $ref = $this->ref(api::MAIN_SCRIPT, $img, POD_NAME, self::CLASS_LOGO, true);
+        $ref = $this->ref($this->logo_url(), $img, POD_NAME, self::CLASS_LOGO, true);
         return $this->div($ref, self::CLASS_LOGO_SECTION);
+    }
+
+    /**
+     * @return string the home page that the logo links to, set in config.yaml (LOGO_URL_PATH) so that it can be
+     *                changed without a code change e.g. /index.html, or the static start page of the language of the
+     *                page if none is set
+     */
+    function logo_url(): string
+    {
+        global $ui_sys;
+        $result = self::start_page_url(self::page_language());
+        $url = $ui_sys?->cfg?->text_by(self::LOGO_URL_PATH);
+        if ($url != '') {
+            $result = $url;
+        }
+        return $result;
     }
 
     /*
@@ -1862,6 +2846,83 @@ class html_base
         return $result;
     }
 
+    /**
+     * a value table in the design that the url names, else the default design of config.yaml
+     *
+     * @param string $tbl_rows the html code of the rows
+     * @param array $url_array the url parameters of the page that shows the table
+     * @param user_message $msg to report a design or a setting that is not known
+     * @return string the html code of the table
+     */
+    function tbl_design(string $tbl_rows, array $url_array, user_message $msg): string
+    {
+        $name = $this->table_design_name($url_array, $msg);
+        [$colour, $border, $background] = def::TABLE_DESIGNS[$name];
+        $colour = $this->table_design_value($name, words::COLOUR, $colour, $msg);
+        $border = $this->table_design_value($name, words::BORDER, $border, $msg);
+        $background = $this->table_design_value($name, words::BACKGROUND, $background, $msg);
+        $classes = ['table', $border == def::TABLE_DESIGN_NONE ? 'table-borderless' : 'table-bordered'];
+        $vars = '';
+        if ($colour != def::TABLE_DESIGN_NONE) {
+            $vars .= '--bs-table-color: var(--page-' . $colour . '); ';
+        }
+        if ($border != def::TABLE_DESIGN_NONE) {
+            $vars .= '--bs-table-border-color: var(--page-' . $border . '); ';
+        }
+        if ($background != def::TABLE_DESIGN_NONE) {
+            $classes[] = 'table-striped';
+            $vars .= '--bs-table-striped-bg: var(--page-' . $background . '); ';
+            // bootstrap gives a striped row an own text colour
+            if ($colour != def::TABLE_DESIGN_NONE) {
+                $vars .= '--bs-table-striped-color: var(--page-' . $colour . '); ';
+            }
+        }
+        return '<' . self::TABLE . ' ' . self::CLASS_HTML . '="' . implode(' ', $classes) . '" '
+            . self::STYLE . '="' . trim($vars) . '">' . $tbl_rows . $this->tbl_end();
+    }
+
+    /**
+     * @param array $url_array the url parameters of the page that shows the table
+     * @param user_message $msg to report a name that is no design
+     * @return string the name of a design of def::TABLE_DESIGNS
+     */
+    private function table_design_name(array $url_array, user_message $msg): string
+    {
+        $wanted = $url_array[url_var::DISPLAY_LIST_DESIGN] ?? $this->table_design_configured();
+        // user input, which may also be an array e.g. from dld[]=plain
+        $name = is_scalar($wanted) ? (string)$wanted : '';
+        if (array_key_exists($name, def::TABLE_DESIGNS)) {
+            $result = $name;
+        } else {
+            $msg->add_finding_with_vars(msg_id::TABLE_DESIGN_UNKNOWN, [msg_id::VAR_VALUE => $name]);
+            $result = def::TABLE_DESIGN_DEFAULT;
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the name of the default table design of config.yaml, which is not yet checked
+     */
+    function table_design_configured(): string
+    {
+        global $ui_sys;
+
+        return $ui_sys?->cfg?->text_by([...html_base::TABLE_PATH, words::DESIGN]) ?? def::TABLE_DESIGN_DEFAULT;
+    }
+
+    /**
+     * @param string $design the name of the design
+     * @param string $key the config.yaml key of the setting e.g. words::BORDER
+     * @param string $fallback the setting of def::TABLE_DESIGNS
+     * @param user_message|Message $msg to report a setting that is no colour name
+     * @return string the name of a colour of the page or def::TABLE_DESIGN_NONE
+     */
+    private function table_design_value(string $design, string $key, string $fallback, user_message|Message $msg): string
+    {
+        $names = [...html_base::TABLE_PATH, words::DESIGNS, $design, $key];
+        return $this->theme_value($names, $fallback, self::TABLE_DESIGN_VALUE_PATTERN, msg_id::CONFIG_COLOUR_INVALID, $msg);
+    }
+
     function tbl_start_pur(): string
     {
         return '<' . self::TABLE . ' ' . self::CLASS_HTML . '="table">';
@@ -2022,7 +3083,8 @@ class html_base
 
     /**
      * a plain input field of the simple html forms e.g. the login, with its label linked to the field
-     * TODO Prio 0 use this function for all html input fields
+     * TODO Prio 2 use this function for all html input fields, which are the 22 raw input tags of
+     *      html_base, html_selector, system_form and ui_list, each with its html snapshot test
      * @param string $type the input type e.g. self::INPUT_TEXT
      * @param string $name the submitted field name, which is the url var e.g. url_var::USERNAME
      * @param string $value the pre-filled value e.g. the username after a failed signup
@@ -2124,13 +3186,22 @@ class html_base
     }
 
     /**
-     * @param user_message|Message $msg to colle
+     * @param user_message|Message $msg to collect the problems of the page
+     * @param string|null $usr_name the name of the logged-in user for the user menu; null if not logged in
+     * @param string|null $usr_role the profile name shown next to the user name; null for a regular user
+     * @param bool $is_admin true if the user is an admin, who gets the edit menu; for the others the edit icon is grey
      * @return string the HTML code of the about page
      */
-    function about_page(user_message|Message $msg): string
+    function about_page(
+        user_message|Message $msg,
+        ?string              $usr_name = null,
+        ?string              $usr_role = null,
+        bool                 $is_admin = false
+    ): string
     {
         global $mtr;
-        $result = $this->header($mtr->txt(msg_id::SYSTEM_TITLE_ABOUT), $msg, "center_form");
+        $result = $this->header($mtr->txt(msg_id::SYSTEM_TITLE_ABOUT), $msg, "center_form", self::page_language());
+        $result .= $this->fixed_navbar(api::ABOUT_SCRIPT, $usr_name, $usr_role, $is_admin);
         $result .= $this->about_body();
         // the about page needs no link to itself in the footer
         $result .= $this->footer(true);
@@ -2154,15 +3225,88 @@ class html_base
         $result .= 'Switzerland<' . self::BR . '><' . self::BR . '>';
         $result .= $this->ref('mailto:timon@zukunft.com', 'timon@zukunft.com') . '<' . self::BR . '><' . self::BR . '>';
         $result .= $mtr->txt(msg_id::ABOUT_MAIN_IDEA) . ' ';
-        $result .= $this->ref(def::LINK_PAPER_DELPHI, $mtr->txt(msg_id::ABOUT_PAPER_DELPHI)) . '. ';
+        $result .= $this->ref(def::LINK_PAPER_DELPHI, $mtr->txt(msg_id::ABOUT_PAPER_DELPHI)) . '.<' . self::BR . '>';
         $result .= $mtr->txt(msg_id::ABOUT_ONCE_IMPLEMENTED) . ' ';
         $result .= $this->ref(def::LINK_PAPER_IMPERATIVE, $mtr->txt(msg_id::ABOUT_PAPER_IMPERATIVE)) . '.<br><br>';
+        // the entry documents of /docs/ shown by http/docs.php
+        $md = new markdown();
+        $result .= $mtr->txt(msg_id::ABOUT_DOCS) . ' ';
+        $doc_links = [];
+        foreach (markdown::ABOUT_DOCS as $doc => $txt_id) {
+            $doc_url = $md->doc_url($doc, self::page_language());
+            $doc_links[] = $this->ref($doc_url, $mtr->txt($txt_id), '', '', false, false);
+        }
+        $result .= implode(' &middot; ', $doc_links);
+        $result .= '<' . self::BR . '><' . self::BR . '>';
+        // the bank account for a donation to the project
+        $result .= $mtr->txt(msg_id::ABOUT_DONATION) . ' ' . def::DONATION_RECEIVER . ', IBAN ' . def::DONATION_IBAN;
+        $result .= '<' . self::BR . '><' . self::BR . '>';
         $result .= $mtr->txt(msg_id::ABOUT_SUPPORTS) . ' ';
         $result .= $this->ref(def::LINK_GITHUB_TREAM, $mtr->txt(msg_id::OPEN_SOURCE), $mtr->txt(msg_id::ABOUT_GITHUB_LINK)) . ' ' . $mtr->txt(msg_id::ABOUT_PORTFOLIO_MGMT) . '<br><br>';
         $tream_img = $this->img('/src/main/resources/images/TREAM_logo.jpg', 'TREAM', 'logo-tream');
         $result .= $this->ref(def::LINK_TREAM_DEMO, $tream_img, $mtr->txt(msg_id::ABOUT_TREAM_DEMO), '', true) . '<' . self::BR . '><' . self::BR . '>';
         $result .= '</' . self::DIV . '>   ';
         return $result;
+    }
+
+    /**
+     * a markdown document of /docs/ as a html page with the css of zukunft.com, in the language of the page if it is
+     * translated
+     *
+     * @param string $doc the name of the document without the extension e.g. "faq"
+     * @param user_message|Message $msg to report a configured font or colour that css could misread
+     * @param string|null $usr_name the name of the logged-in user for the user menu; null if not logged in
+     * @param string|null $usr_role the profile name shown next to the user name; null for a regular user
+     * @param bool $is_admin true if the user is an admin, who gets the edit menu; for the others the edit icon is grey
+     * @return string the html page of the document or a page that says that the document does not exist
+     */
+    function docs_page(
+        string               $doc,
+        user_message|Message $msg,
+        ?string              $usr_name = null,
+        ?string              $usr_role = null,
+        bool                 $is_admin = false
+    ): string
+    {
+        global $mtr;
+        $md = new markdown();
+        $lan = self::page_language();
+        $path = $md->doc_path($md->doc_in_language($doc, $lan));
+        $text = $path == '' ? false : file_get_contents($path);
+        if ($text === false) {
+            $title = $mtr->txt(msg_id::DOC_NOT_FOUND);
+            $body = $this->p($title);
+            $page_url = '';
+        } else {
+            // e.g. "Strasse" of the German document on a Swiss German page
+            $text = Translator::variant_text($text, $lan);
+            $title = $md->title($text);
+            $body = $md->to_html($text, $lan);
+            $page_url = $md->doc_url($md->doc_of_translation($doc));
+        }
+        $result = $this->header($title, $msg, '', $lan);
+        $result .= $this->fixed_navbar($page_url, $usr_name, $usr_role, $is_admin);
+        // the text sets the writing direction, because e.g. Arabic is written from right to left
+        $result .= $this->main('<' . self::DIV . ' ' . self::CLASS_HTML . '="' . self::CLASS_DOC . '" '
+            . self::DIRECTION_AUTO . '>' . $body . '</' . self::DIV . '>');
+        $result .= $this->footer();
+        return $result;
+    }
+
+    /**
+     * the standard navbar of a page that is no view; its text is changed only by an admin
+     *
+     * @param string $page_url the url that the language menu opens e.g. /http/about.php, '' for the start view
+     * @param string|null $usr_name the name of the logged-in user for the user menu; null if not logged in
+     * @param string|null $usr_role the profile name shown next to the user name; null for a regular user
+     * @param bool $is_admin true if the user is an admin, who gets the edit menu; for the others the edit icon is grey
+     * @return string the navigation bar HTML code
+     */
+    private function fixed_navbar(string $page_url, ?string $usr_name, ?string $usr_role, bool $is_admin): string
+    {
+        global $mtr;
+        $lock_tip = $is_admin ? '' : $mtr->txt(msg_id::DOC_CHANGE_ADMIN_ONLY);
+        return $this->navbar(0, [], $usr_name, $usr_role, $is_admin, new view_menu(), $lock_tip, $page_url);
     }
 
 
@@ -2192,59 +3336,6 @@ class html_base
     }
 
     /**
-     * converts object class name to an edit php script name
-     *
-     */
-    function edit_url(string $class): string
-    {
-        return $class . rest_ctrl::UPDATE . rest_ctrl::EXT;
-    }
-
-    /**
-     * display a list that can be sorted using the fixed field "order_nbr"
-     * $sql_result - list of the query results
-     *
-     * @param array $item_lst a list of objects that have at least an id and a name
-     */
-    function list_sort(
-        array  $item_lst,
-        string $class,
-        string $script_parameter,
-        array  $url_arr = []): string
-    {
-        global $mtr;
-        $btn = new button();
-        $result = '';
-
-        $row_nbr = 0;
-        $num_rows = count($item_lst);
-        foreach ($item_lst as $key => $item) {
-            // list of all possible view entries
-            $row_nbr = $row_nbr + 1;
-            $edit_script = $this->edit_url($class);
-            $url = $this->url_old($edit_script, $key, $url_arr);
-            $result .= $this->ref($url, $item);
-            if ($row_nbr > 1) {
-                $url = $this->url_old($edit_script, $key, $url_arr, '&move_up=' . $key);
-                $result .= $this->ref($url, $mtr->txt(msg_id::UP));
-            }
-            if ($row_nbr > 1 and $row_nbr < $num_rows) {
-                $result .= '/';
-            }
-            if ($row_nbr < $num_rows) {
-                $url = $this->url_old($edit_script, $key, $url_arr, '&move_down=' . $key);
-                $result .= $this->ref($url, $mtr->txt(msg_id::DOWN));
-            }
-            $result .= ' ';
-            // TODO Prio 1 review
-            //$result .= $but->del('Delete ' . $class, $class . '?id=' . $script_parameter . '&del=' . $key);
-            $result .= '<' . self::BR . '>';
-        }
-
-        return $result;
-    }
-
-    /**
      * display a paged, editable list of elements e.g. verbs
      *
      * @param array $item_lst a list of objects that have at least an id and a name
@@ -2261,12 +3352,12 @@ class html_base
 
         foreach ($item_lst as $item) {
             if ($item->id() != null) {
-                $url = $this->url_back($class_name . rest_ctrl::UPDATE, $item->id(), $url_arr);
-                $result .= $this->ref($url, $this->esc($item->name()));
+                $url = $this->url_back_as_named($class_name . rest_ctrl::UPDATE, $item->id(), $url_arr);
+                $result .= $this->ref($url, $item->name());
                 $result .= '<' . self::BR . '>';
             }
         }
-        $url_add = $this->url_back($class_name . rest_ctrl::CREATE, 0, $url_arr);
+        $url_add = $this->url_back_as_named($class_name . rest_ctrl::CREATE, 0, $url_arr);
         $msg_id = $lib->class_to_add_msg_id($class);
         $result .= (new button($url_add, $url_arr))->add($msg_id);
         $result .= '<' . self::BR . '>';
@@ -2638,37 +3729,6 @@ class html_base
             '" ' . self::VALUE . '="' . $id . '">';
     }
 
-    // TODO Prio 0 easy deprecate and use
-// add the text field to a form
-    function dsp_form_text($field, $txt_value, msg_id $label, $class = view_styles::COL_SM_4, $attribute = ''): string
-    {
-        $result = '';
-        if (self::UI_USE_BOOTSTRAP) {
-            $result .= $this->form_field($field, $label, $txt_value, $class, $attribute);
-        } else {
-            $result .= '' . $field .
-                ': <' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_TEXT .
-                '" ' . self::NAME . '="' . $field .
-                '" ' . self::VALUE . '="' . $txt_value . '">';
-        }
-        return $result;
-    }
-
-// add the text big field to a form
-    function dsp_form_text_big($field, $txt_value, msg_id $label, $class = view_styles::COL_SM_4, $attribute = ''): string
-    {
-        $result = '';
-        if (self::UI_USE_BOOTSTRAP) {
-            $result .= $this->form_field($field, $label, $txt_value, $class, $attribute);
-        } else {
-            $result .= '' . $field .
-                ': <' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_TEXT .
-                '" ' . self::NAME . '="' . $field .
-                '" ' . self::CLASS_HTML . '="resizedTextbox" ' . self::VALUE . '="' . $txt_value . '">';
-        }
-        return $result;
-    }
-
     /**
      * add the field to a form
      */
@@ -2741,6 +3801,86 @@ class html_base
     /*
      * base elements - functions for all html elements used in zukunft.com
      */
+
+    /**
+     * a line diagram of numbers per row without javascript, with a line at zero and at the biggest number
+     *
+     * @param array $lines per line its numbers in the order of the rows, its colour style ('' for none) and per number the text of the tooltip of its point
+     * @param string $first the text below the first number
+     * @param string $last the text below the last number
+     * @param string $max_text the biggest absolute number as a text
+     * @return string the html code of the svg image
+     */
+    function line_diagram(array $lines, string $first, string $last, string $max_text): string
+    {
+        $max = max(1, ...array_map('abs', array_merge(...array_column($lines, 0))));
+        $right = self::DIAGRAM_WIDTH - self::DIAGRAM_PAD_RIGHT;
+        $half = (self::DIAGRAM_HEIGHT - self::DIAGRAM_PAD_TOP - self::DIAGRAM_PAD_BOTTOM) / 2;
+        $y_of = fn(float $num) => self::DIAGRAM_PAD_TOP + $half * (1 - $num / $max);
+        $body = '';
+        foreach ([$max, 0, -$max] as $num) {
+            $y = number_format($y_of($num), 1, '.', '');
+            $body .= '<line x1="' . self::DIAGRAM_PAD_LEFT . '" x2="' . $right . '" y1="' . $y . '" y2="' . $y . '"/>';
+        }
+        $texts = ['+' . $max_text, '0', '-' . $max_text];
+        foreach ([$max, 0, -$max] as $k => $num) {
+            $body .= '<text x="' . (self::DIAGRAM_PAD_LEFT - 6) . '" y="' . number_format($y_of($num) + 4, 1, '.', '') . '" text-anchor="end">' . $this->esc($texts[$k]) . '</text>';
+        }
+        foreach ($lines as [$nums, $style, $titles]) {
+            $body .= $this->block(self::SVG_GROUP, $this->diagram_line($nums, $titles, $y_of), $style);
+        }
+        $body .= '<text x="' . self::DIAGRAM_PAD_LEFT . '" y="' . (self::DIAGRAM_HEIGHT - 6) . '">' . $this->esc($first) . '</text>'
+            . '<text x="' . $right . '" y="' . (self::DIAGRAM_HEIGHT - 6) . '" text-anchor="end">' . $this->esc($last) . '</text>';
+        return '<svg viewBox="0 0 ' . self::DIAGRAM_WIDTH . ' ' . self::DIAGRAM_HEIGHT . '" role="img">' . $body . '</svg>';
+    }
+
+    /**
+     * @param array $nums the numbers of the line in the order of the rows
+     * @param array $titles per number the text of the tooltip of its point
+     * @param callable $y_of the height in the diagram of a number
+     * @return string the svg code of the line with a point per number
+     */
+    private function diagram_line(array $nums, array $titles, callable $y_of): string
+    {
+        $wid = self::DIAGRAM_WIDTH - self::DIAGRAM_PAD_LEFT - self::DIAGRAM_PAD_RIGHT;
+        $points = [];
+        $circles = '';
+        foreach (array_values($nums) as $k => $num) {
+            $x = number_format(self::DIAGRAM_PAD_LEFT + $k * $wid / max(1, count($nums) - 1), 1, '.', '');
+            $y = number_format($y_of($num), 1, '.', '');
+            $points[] = $x . ',' . $y;
+            $circles .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . self::DIAGRAM_POINT_RADIUS . '"><title>' . $this->esc($titles[$k]) . '</title></circle>';
+        }
+        return '<polyline points="' . implode(' ', $points) . '"/>' . $circles;
+    }
+
+    /**
+     * @param string $text the html code of the label: a text that has no form field e.g. of a read only number, or the text with the input that it wraps
+     * @param string $style the html class of the label, '' for none
+     * @return string the html code of a label without a for attribute
+     */
+    function label_no_for(string $text, string $style = ''): string
+    {
+        $class = $style == '' ? '' : ' ' . self::CLASS_HTML . '="' . $style . '"';
+        return '<' . self::LABEL . $class . '>' . $text . '</' . self::LABEL . '>';
+    }
+
+    /**
+     * a checkbox that sends its value if it is checked; the id equals the name, so a label can point to it
+     *
+     * @param string $name the url var of the number e.g. url_var::NUMERIC_VALUE with the phrase id
+     * @param bool $checked true to show the checkbox checked
+     * @param string $form_name the form that the input joins by its form attribute
+     * @param string $value the value that is sent if the checkbox is checked e.g. url_var::CRUD_DELETE for a delete box
+     * @return string the html code of the checkbox
+     */
+    function input_checkbox(string $name, bool $checked, string $form_name, string $value = '1'): string
+    {
+        $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $form = ' ' . html_names::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
+        $state = $checked ? ' checked' : '';
+        return '<' . self::INPUT . $attr . $form . $state . '>';
+    }
 
     /**
      * create the html code for a label
@@ -2880,6 +4020,7 @@ class html_base
      * @param string $class_add the formatting code to adjust the formatting e.g. extend the description to the full screen width
      * @param string $placeholder
      * @param string $form_name the form that the field is posted with if it is placed outside of it, '' for the surrounding form
+     * @param string $id_ext added to the html id to keep it unique if the same field is shown in several rows e.g. '_1'
      * @return string the HTML code for the field
      */
     function input(
@@ -2889,13 +4030,14 @@ class html_base
         string      $type = '',
         string      $class_add = '',
         string      $placeholder = '',
-        string      $form_name = ''): string
+        string      $form_name = '',
+        string      $id_ext = ''): string
     {
         $name = '';
         if ($url_id != '') {
             $name = ' name="' . $url_id . '"';
         }
-        $id = $this->form_field_id($url_id, $msg_id);
+        $id = $this->form_field_id($url_id, $msg_id) . $id_ext;
         if ($value != '') {
             // escape the value so a name/description with " < > & cannot break out of the
             // attribute; the browser decodes it back so the resubmitted value is unchanged
@@ -2930,6 +4072,7 @@ class html_base
      * @param float|null $step the increment of the number, null for any number
      * @param string $form_name the form that the input joins by its form attribute, '' for the surrounding form
      * @param int|null $decimals the minimum decimals of the shown number e.g. 2 for a share, null for the number as it is
+     * @param string $type the type of the input e.g. self::INPUT_RANGE for a slider (input_range)
      * @return string the html code of the number input
      */
     function input_number(
@@ -2939,10 +4082,11 @@ class html_base
         ?float $max,
         ?float $step,
         string $form_name = '',
-        ?int   $decimals = null
+        ?int   $decimals = null,
+        string $type = self::INPUT_NUMERIC
     ): string
     {
-        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $attr = ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
         foreach (['value' => $value, 'min' => $min, 'max' => $max, 'step' => $step] as $key => $num) {
             if ($num !== null) {
                 // only the shown number gets the decimals e.g. 0.90 for a share
@@ -2952,6 +4096,45 @@ class html_base
         if ($form_name != '') {
             $attr .= ' ' . self::FORM . '="' . $form_name . '"';
         }
+        return '<' . self::INPUT . $attr . '>';
+    }
+
+    /**
+     * a slider that sends its number with the surrounding form without a script
+     * the browser moves a number between two steps to the next step, so the lowest number moves up by less than a step
+     * to have the shown number on a step, e.g. 3026 to 20000 in steps of 100 for 8826, which a not moved slider sends
+     *
+     * @param string $name the url var of the number e.g. url_var::NUMERIC_VALUE with the phrase id
+     * @param float $value the number shown
+     * @param float $min the lowest number of the slider
+     * @param float $max the highest number of the slider
+     * @param float|null $step the increment of the number, null for the 1 that the browser uses
+     * @return string the html code of the slider
+     */
+    function input_range(string $name, float $value, float $min, float $max, ?float $step): string
+    {
+        $step = $step ?: 1;
+        // rounded, because e.g. 1.13 / 0.01 is a bit less than 113; a number below the slider keeps the lowest number
+        $from = $value < $min ? $min : $value - floor(round(($value - $min) / $step, 6)) * $step;
+        return $this->input_number($name, $value, $from, $max, $step, '', null, self::INPUT_RANGE);
+    }
+
+    /**
+     * a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
+     *
+     * @param string $name the url var of the number e.g. "n-2757"
+     * @param string $value the number as the field shows it e.g. "350000.00" (number_value)
+     * @param string $label the accessible name of the field e.g. "LISP Price"
+     * @param string $form_name the save form that the field joins
+     * @return string the html code of the number input without a fixed step, so that e.g. a price with decimals is valid
+     */
+    function input_number_cell(string $name, string $value, string $label, string $form_name): string
+    {
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
+        $attr .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::STEP . '="' . self::STEP_ANY . '"';
+        $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
+        $attr .= ' ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         return '<' . self::INPUT . $attr . '>';
     }
 
@@ -3002,12 +4185,13 @@ class html_base
      * because the columns of a row wrap if the screen is smaller than the sum of the column widths
      *
      * @param string $text the html code to show within the column
-     * @param int $min_width the minimal column width in pixel before the column is wrapped to a new line
+     * @param int $min_width the minimal column width in pixel before the column is wrapped to a new line; a smaller
+     *                       screen e.g. of a phone shows one column that fills the screen
      * @return string the html code of the wrapping column
      */
     function div_col_min_width(string $text, int $min_width): string
     {
-        return '<div class="col" style="min-width: ' . $min_width . 'px">' . $text . '</div>';
+        return '<div class="col" style="min-width: min(' . $min_width . 'px, 100%)">' . $text . '</div>';
     }
 
     /**
@@ -3149,6 +4333,7 @@ class html_base
      * @param string $input_class the formatting code to change the input type
      * @param string $style the formatting code to adjust the formatting e.g. extend the description to the full screen width
      * @param string $form_name the form that the field is posted with if it is placed outside of it, '' for the surrounding form
+     * @param string $id_ext added to the html id to keep it unique if the same field is shown in several rows e.g. '_1'
      * @return string the HTML code for the field with the label
      */
     function form_field(
@@ -3158,7 +4343,8 @@ class html_base
         string                $type = html_base::INPUT_TEXT,
         string                $input_class = '',
         string                $style = view_styles::COL_SM_12,
-        string                $form_name = ''
+        string                $form_name = '',
+        string                $id_ext = ''
     ): string
     {
         // TODO Prio 2 move mtr to label
@@ -3166,11 +4352,11 @@ class html_base
         $name = $mtr->txt($msg_id);
         if (self::UI_USE_BOOTSTRAP) {
             // the label for must equal the input id (field_id) so the pair stays linked
-            $text = $this->label($name, $this->field_id($url_id, $name));
-            $text .= $this->input($url_id, $msg_id, $value, $type, $input_class, '', $form_name);
+            $text = $this->label($name, $this->field_id($url_id, $name) . $id_ext);
+            $text .= $this->input($url_id, $msg_id, $value, $type, $input_class, '', $form_name, $id_ext);
             return $this->div_form($text, $style);
         } else {
-            return $this->input($url_id, $msg_id, $value, $type, '', '', $form_name);
+            return $this->input($url_id, $msg_id, $value, $type, '', '', $form_name, $id_ext);
         }
     }
 
@@ -3375,6 +4561,29 @@ class html_base
     }
 
     /**
+     * wrap a disabled fieldset around html code within a form, so that its fields are shown but neither
+     * changed nor posted e.g. the fields of the component preview, which would otherwise overwrite the
+     * fields of the same name of the edit form, because the last posted value of a var wins
+     *
+     * @param string $txt the html code with the fields
+     * @return string the html code with the fields that the form does not post
+     */
+    function fieldset_disabled(string $txt): string
+    {
+        return '<' . self::FIELDSET . ' ' . self::DISABLED . '>' . $txt . '</' . self::FIELDSET . '>';
+    }
+
+    /**
+     * @param string $style the html class name of an absolute positioned block e.g. a needle
+     * @param float $percent the position from the left of the parent in percent
+     * @return string the html code of the empty block at the position
+     */
+    function div_at(string $style, float $percent): string
+    {
+        return '<' . self::DIV . ' ' . self::CLASS_HTML . '="' . $style . '" style="left: ' . $percent . '%"></' . self::DIV . '>';
+    }
+
+    /**
      * wrap a block tag e.g. the header, aside or section of a use case page around html code
      * @param string $tag the html block tag e.g. self::SECTION
      * @param string $txt the html code
@@ -3564,14 +4773,29 @@ class html_base
     }
 
     /**
+     * @param string $icon the html code of the icon
+     * @param string $title the text that names what the button does, as its tooltip and for a screen reader
+     * @param string $class additional CSS classes for the button
+     * @return string the html code of a button that shows only an icon
+     */
+    function button_icon(string $icon, string $title, string $class): string
+    {
+        // the title goes into two attributes, so the quotes are escaped too
+        $esc_title = htmlspecialchars($title, ENT_QUOTES);
+        return '<' . self::BUTTON . ' ' . self::TYPE . '="' . self::BUTTON . '" ' . self::CLASS_HTML . '="' . self::CLASS_BUTTON . ' ' . $class . '"'
+            . ' title="' . $esc_title . '" aria-label="' . $esc_title . '">' . $icon . '</' . self::BUTTON . '>';
+    }
+
+    /**
      * wrap the button tag around html code
      * @param string $txt the button label html code
      * @param string $typ the button type e.g. submit
      * @param string $class additional CSS classes for the button
      * @param string $name the url key that the button posts e.g. url_var::POST_SUBMIT for a data-changing submit, '' for none
+     * @param string $title the tooltip of the button e.g. the hint of a calculator button, '' for none
      * @return string the wrapped button code
      */
-    function button(string $txt, string $typ, string $class = '', string $name = ''): string
+    function button(string $txt, string $typ, string $class = '', string $name = '', string $title = ''): string
     {
         if ($class != '') {
             $class = self::CLASS_BUTTON . ' ' . $class;
@@ -3583,7 +4807,7 @@ class html_base
             $name_attr = ' ' . self::NAME . '="' . $name . '"';
         }
         return '<' . self::BUTTON . ' ' . self::TYPE . '="' . $typ . '" ' . self::CLASS_HTML . '="' . $class . '"'
-            . $name_attr . '>' . $txt . '</' . self::BUTTON . '>';
+            . $name_attr . $this->title_attr($title) . '>' . $txt . '</' . self::BUTTON . '>';
     }
 
     /**
@@ -3592,9 +4816,17 @@ class html_base
      * @param string $type the button type, '' for a submit button
      * @param string $name the url key that the button posts, '' for none
      * @param string $label the accessible name and mouseover text of a button that shows only an icon, '' for none
+     * @param string $value the value that the button posts with its name e.g. url_var::TRUE for a flag, '' for none
      * @return string the html code of the button
      */
-    function button_bs(string $text, string $style = '', string $type = '', string $name = '', string $label = ''): string
+    function button_bs(
+        string $text,
+        string $style = '',
+        string $type = '',
+        string $name = '',
+        string $label = '',
+        string $value = ''
+    ): string
     {
         if ($style == '') {
             $style = self::BS_BTN_SUCCESS;
@@ -3607,6 +4839,9 @@ class html_base
         // a named submit button posts its name as a url key (e.g. POST_SUBMIT) so the entry point can
         // tell a data-changing submit apart from a plain navigation and run url_to_action
         $name = $name == '' ? '' : ' ' . self::NAME . '="' . $name . '"';
+        if ($value != '') {
+            $name .= ' ' . self::VALUE . '="' . $value . '"';
+        }
         // a screen reader has no text to read on an icon, so the label names the action
         $label_attr = '';
         if ($label != '') {
@@ -3618,37 +4853,43 @@ class html_base
     }
 
     /**
-     * @return string the link to the about page in the frontend language
+     * @param string $lan the code id of the language of the text e.g. languages::TRANSLATE, '' for the frontend language
+     * @return string the link to the about page in the language
      */
-    private function about(): string
+    private function about(string $lan = ''): string
     {
         global $mtr;
-        return $this->ref(api::ABOUT_SCRIPT, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT));
+        $url = $this->start_link_url(api::ABOUT_SCRIPT, $lan == '' ? self::page_language() : $lan);
+        return $this->ref($url, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT, $lan));
     }
 
     /**
-     * @return string the link to the privacy policy page in the frontend language
+     * @param string $lan the code id of the language of the text e.g. languages::TRANSLATE, '' for the frontend language
+     * @return string the link to the privacy policy page in the language
      */
-    private function privacy(): string
+    private function privacy(string $lan = ''): string
     {
         global $mtr;
-        return $this->ref(api::PRIVACY_SCRIPT, $mtr->txt(msg_id::PRIVACY_POLICY));
+        $url = new markdown()->doc_url(markdown::DOC_PRIVACY, $lan == '' ? self::page_language() : $lan);
+        return $this->ref($url, $mtr->txt(msg_id::PRIVACY_POLICY, $lan));
     }
 
     /**
-     * @return string the footer for the about page in the frontend language
+     * @param string $lan the code id of the language of the text e.g. languages::TRANSLATE, '' for the frontend language
+     * @return string the licence text of the footer in the language
      */
-    private function foot_text(): string
+    private function foot_text(string $lan = ''): string
     {
         global $mtr;
-        $txt = $mtr->txt(msg_id::FOOTER_DATA_LICENCE) . ' ';
+        $txt = $mtr->txt(msg_id::FOOTER_DATA_LICENCE, $lan) . ' ';
         $txt .= $this->ref(def::LINK_CC0,
-                $mtr->txt(msg_id::CC0), $mtr->txt(msg_id::CC0_LICENSE)) . ' ';
+                $mtr->txt(msg_id::CC0, $lan), $mtr->txt(msg_id::CC0_LICENSE, $lan)) . ' ';
+        $txt .= $mtr->txt(msg_id::FOOTER_LICENCE_UNLESS, $lan) . ' ';
         $txt .= $this->ref(def::LINK_GITHUB,
-                $mtr->txt(msg_id::PROGRAM_CODE)) . ' ';
-        $txt .= $mtr->txt(msg_id::FOOTER_UNDER_THE) . ' ';
+                $mtr->txt(msg_id::PROGRAM_CODE, $lan)) . ' ';
+        $txt .= $mtr->txt(msg_id::FOOTER_UNDER_THE, $lan) . ' ';
         $txt .= $this->ref(def::LINK_AGPL,
-                $mtr->txt(msg_id::AGPL3)) . ' ' . $mtr->txt(msg_id::FOOTER_LICENCE);
+                $mtr->txt(msg_id::AGPL3, $lan)) . ' ' . $mtr->txt(msg_id::FOOTER_LICENCE, $lan) . '.';
         return $txt;
     }
 
@@ -3674,9 +4915,17 @@ class html_base
      * @param string $style the css class of the part
      * @param string $id the html id e.g. the anchor of a tree node
      * @param string $title the mouseover text of the summary line
+     * @param string $summary_style the css class of the summary line e.g. the button style of a box to copy
      * @return string the html code of the details element
      */
-    function details(string $summary, string $body, string $style = '', string $id = '', string $title = ''): string
+    function details(
+        string $summary,
+        string $body,
+        string $style = '',
+        string $id = '',
+        string $title = '',
+        string $summary_style = ''
+    ): string
     {
         $attr = '';
         if ($style != '') {
@@ -3685,13 +4934,31 @@ class html_base
         if ($id != '') {
             $attr .= ' ' . self::ID . '="' . htmlspecialchars($id, ENT_QUOTES) . '"';
         }
-        $title_attr = '';
-        if ($title != '') {
-            $title_attr = ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
+        $summary_attr = $this->title_attr($title);
+        if ($summary_style != '') {
+            $summary_attr .= ' ' . self::CLASS_HTML . '="' . $summary_style . '"';
         }
         $result = '<' . self::DETAILS . $attr . '>';
-        $result .= '<' . self::SUMMARY . $title_attr . '>' . $summary . '</' . self::SUMMARY . '>';
+        $result .= '<' . self::SUMMARY . $summary_attr . '>' . $summary . '</' . self::SUMMARY . '>';
         return $result . $body . '</' . self::DETAILS . '>';
+    }
+
+    /**
+     * a text that the user can select and copy but not change, e.g. a table as csv
+     *
+     * @param string $txt the raw text, which is escaped here
+     * @param string $label the accessible name of the text area e.g. "Copy as CSV"
+     * @param string $style the css class of the text area e.g. w-100 for the full width
+     * @return string the html code of the text area
+     */
+    function text_area_read_only(string $txt, string $label, string $style = ''): string
+    {
+        $attr = ' ' . self::READONLY . ' ' . self::ROWS . '="' . self::TEXTAREA_ROWS . '"';
+        $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
+        if ($style != '') {
+            $attr .= ' ' . self::CLASS_HTML . '="' . $style . '"';
+        }
+        return '<' . self::TEXTAREA . $attr . '>' . $this->esc($txt) . '</' . self::TEXTAREA . '>';
     }
 
     /**
@@ -3704,12 +4971,8 @@ class html_base
      */
     function definition(string $term, string $definition, string $title = ''): string
     {
-        $title_attr = '';
-        if ($title != '') {
-            $title_attr = ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
-        }
         $result = '<' . self::DL . '>';
-        $result .= '<' . self::DT . $title_attr . '>' . $term . '</' . self::DT . '>';
+        $result .= '<' . self::DT . $this->title_attr($title) . '>' . $term . '</' . self::DT . '>';
         $result .= '<' . self::DD . '>' . $definition . '</' . self::DD . '>';
         return $result . '</' . self::DL . '>';
     }
@@ -3779,6 +5042,19 @@ class html_base
     }
 
     /**
+     * @param string $title the tooltip, which is escaped here with its quotes, because it is an attribute value
+     * @return string the title attribute with its leading space, '' for no tooltip
+     */
+    private function title_attr(string $title): string
+    {
+        $result = '';
+        if ($title != '') {
+            $result = ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
+        }
+        return $result;
+    }
+
+    /**
      * @return string to use the flex option on pages
      */
     private function viewport(): string
@@ -3804,7 +5080,13 @@ class html_base
      */
     private function lang(string $lan): string
     {
-        return '<' . self::HTML . ' ' . self::LANG . '="' . $lan . '">';
+        // the bootstrap components e.g. a table or an input follow the dark mode only if the user has
+        // chosen it, because without javascript the setting of the browser is known only to the css
+        $theme = '';
+        if ($this->theme_mode() == def::MODE_DARK) {
+            $theme = ' data-bs-theme="dark"';
+        }
+        return '<' . self::HTML . ' ' . self::LANG . '="' . $lan . '"' . $theme . '>';
     }
 
     /**

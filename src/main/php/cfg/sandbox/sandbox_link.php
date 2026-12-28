@@ -80,6 +80,7 @@ include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 include_once paths::MODEL_LOG . 'change_link.php';
 include_once paths::MODEL_LOG . 'change.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 //include_once paths::MODEL_REF . 'ref.php';
 //include_once paths::MODEL_VIEW . 'term_view.php';
 //include_once paths::MODEL_VIEW . 'view_relation.php';
@@ -100,6 +101,7 @@ include_once paths::SHARED_TYPES . 'view_link_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_type;
@@ -117,6 +119,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
@@ -134,6 +137,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\formula_link_types;
 use Zukunft\ZukunftCom\main\php\shared\types\position_types;
@@ -176,6 +180,10 @@ class sandbox_link extends sandbox
     // repeating _sandbox_typed, because php 8.1 does not yet allow multi extends
     public ?int $predicate_id = null;
 
+    // the text that explains the link to the user, which the translation of a link sets in another language
+    // (docs/llm/dev-log/2026-12-09_language_L4a.md); not used by a component link, which has no language in its key
+    public ?string $description = null;
+
     // database fields only used for objects that link two objects
     // TODO Prio 2 create a more specific object that covers all the objects that could be linked e.g. linkable_object
     public ?string $from_name = null;  // the name of the from object type e.g. view for component_links
@@ -198,6 +206,57 @@ class sandbox_link extends sandbox
         $this->fob = null;
         $this->tob = null;
         $this->predicate_id = null;
+        $this->description = null;
+    }
+
+    /**
+     * clone this link with a clone of the linked objects, so that e.g. a fill of the clone never
+     * changes the from or to phrase that the original shares with other objects of the import
+     * (see sandbox_list_named::update); a linked triple is cloned with its own links
+     *
+     * @return $this a clone of this link including clones of the linked objects
+     */
+    function clone_all(): sandbox_link
+    {
+        $lnk = parent::clone_all();
+        if ($lnk->fob != null) {
+            $lnk->fob = $this->clone_linked($lnk->fob);
+        }
+        // an external key of a reference is a string and needs no clone
+        if ($lnk->tob != null and !is_string($lnk->tob)) {
+            $lnk->tob = $this->clone_linked($lnk->tob);
+        }
+        return $lnk;
+    }
+
+    /**
+     * without the clone of the linked objects, because the reset removes them anyway
+     *
+     * @param bool $keep_user set to true to keep the original user
+     * @return $this an almost empty clone of this link
+     */
+    function clone_reset(bool $keep_user = false): sandbox_link
+    {
+        $lnk = parent::clone_all();
+        $lnk->reset($keep_user);
+        return $lnk;
+    }
+
+    /**
+     * @param sandbox_named|combine_named $obj the from or to object of this link e.g. a phrase
+     * @return sandbox_named|combine_named a clone of the object, for a phrase also of its word or triple
+     */
+    private function clone_linked(sandbox_named|combine_named $obj): sandbox_named|combine_named
+    {
+        if ($obj instanceof combine_named) {
+            // a phrase has no clone_all, so its word or triple is cloned here
+            $cpy = clone $obj;
+            if ($cpy->obj != null) {
+                $cpy->obj = $cpy->obj->clone_all();
+            }
+            return $cpy;
+        }
+        return $obj->clone_all();
     }
 
     // the row_mapper_sandbox function is not added here
@@ -894,7 +953,7 @@ class sandbox_link extends sandbox
                 $result = false;
             } else {
                 if ($this->fob == null or $obj_to_check->fob == null
-                    or $this->tob == null or $obj_to_check->tob == null) {
+                    or ($this->is_to_link_key() and ($this->tob == null or $obj_to_check->tob == null))) {
                     // TODO Prio 3 add error message that an object is missing
                     $result = false;
                 } else {
@@ -1025,9 +1084,11 @@ class sandbox_link extends sandbox
                 $result = true;
             }
         }
-        if ($this->tob->id() != 0) {
-            if ($this->tob->id() != $db_rec->tob->id()) {
-                $result = true;
+        if ($this->is_to_link_key()) {
+            if ($this->tob->id() != 0) {
+                if ($this->tob->id() != $db_rec->tob->id()) {
+                    $result = true;
+                }
             }
         }
         if (in_array($this::class, def::LINK_TYPE_CLASSES)) {
@@ -1039,6 +1100,15 @@ class sandbox_link extends sandbox
         }
 
         return $result;
+    }
+
+    /**
+     * @return bool true if the to of the link is an object that is part of what the link connects,
+     *              false e.g. for the external key of a ref, which is a value that a user can overwrite
+     */
+    function is_to_link_key(): bool
+    {
+        return in_array($this->to_field(), $this->link_key_fields());
     }
 
     /**
@@ -1205,7 +1275,7 @@ class sandbox_link extends sandbox
 
     /**
      * add the link-specific values to the export array
-     * which is actually only the predicate code id
+     * which is the predicate code id and the translations
      * @param user_message $msg to collect the export errors
      * @param export_type_list|array $exp_typ define the export format
      * @param bool $do_load true if any missing data should be loaded while creating the array
@@ -1217,7 +1287,93 @@ class sandbox_link extends sandbox
         if ($this->predicate_id != null) {
             $vars[json_fields::PREDICATE] = $this->get_predicate_code_id();
         }
+        // with the same code as a named object, so that e.g. a triple and a reference export their translations
+        $trl_lst = $this->export_translation_list($msg, $exp_typ, $do_load);
+        if (!$trl_lst->is_empty()) {
+            $vars[json_fields::TRANSLATIONS] = $trl_lst->export_json($msg, $this->translation_fields());
+        }
         return $vars;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
+    // which uses the description of a link given here (docs/llm/dev-log/2026-12-09_language_L4a.md)
+
+    /**
+     * @return array the json fields of the texts of a link that can be translated, which a named link extends
+     */
+    function translation_fields(): array
+    {
+        return [json_fields::DESCRIPTION];
+    }
+
+    /**
+     * set the texts of this link from a translation
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        $this->description = $trl->description;
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->description = $db_row[fields::FLD_DESCRIPTION];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated
+     */
+    function translation_db_fields(): array
+    {
+        return [fields::FLD_DESCRIPTION];
+    }
+
+    /**
+     * the copy of a translation keeps the linked objects, because the sql of the user row of a link reads them
+     * @param translation $trl the texts of one language
+     * @return sandbox_link a copy of this link with the id, the user, the links, the language and the texts
+     */
+    function translation_object(translation $trl): sandbox_link
+    {
+        $obj = parent::translation_object($trl);
+        $this->set_link_objects($obj);
+        return $obj;
+    }
+
+    /**
+     * @return string the field whose change log entry names a removed translation of this link:
+     *                the description, because a link without name has no other text, else the name
+     */
+    function translation_log_field(): string
+    {
+        $fld = fields::FLD_DESCRIPTION;
+        if ($this->is_named_obj()) {
+            $fld = parent::translation_log_field();
+        }
+        return $fld;
+    }
+
+    /**
+     * @return string|null the text that the change log entry of a removed translation of this link shows
+     */
+    function translation_log_text(): ?string
+    {
+        $txt = $this->description;
+        if ($this->is_named_obj()) {
+            $txt = parent::translation_log_text();
+        }
+        return $txt;
     }
 
 
@@ -1344,7 +1500,13 @@ class sandbox_link extends sandbox
     {
         $lib = new library();
         $class_name = $lib->class_to_name($this::class);
-        return 'A ' . $class_name . ' from ' . $this->fob->dsp_id() . ' to ' . $this->tob->dsp_id() . ' already exists.';
+        if ($this->is_to_link_key()) {
+            $to_txt = $this->tob->dsp_id();
+        } else {
+            // e.g. the external key of a ref, which is a value and not an object
+            $to_txt = $this->to_value();
+        }
+        return 'A ' . $class_name . ' from ' . $this->fob->dsp_id() . ' to ' . $to_txt . ' already exists.';
     }
 
     /**
@@ -1356,7 +1518,14 @@ class sandbox_link extends sandbox
     {
         $result = false;
         if (parent::is_same_std($obj_to_check)) {
-            if (isset($this->fob)
+            if (!$this->is_to_link_key()) {
+                // e.g. a ref, whose to is a value, links the same if the from is the same (the type is compared by is_same)
+                if (isset($this->fob) and isset($obj_to_check->fob)) {
+                    if ($this->fob->id() == $obj_to_check->fob->id()) {
+                        $result = true;
+                    }
+                }
+            } elseif (isset($this->fob)
                 and isset($this->tob)
                 and isset($obj_to_check->fob)
                 and isset($obj_to_check->tob)) {
@@ -1457,18 +1626,19 @@ class sandbox_link extends sandbox
                     }
                 }
             }
-            // check with the user link space
+            // check with the user link space by the same key as the standard link space, so for a triple
+            // with the verb, because a triple with another verb between the same phrases is no duplicate
             if ($db_chk->id() == 0) {
                 $db_chk->set_user($this->get_user());
                 if (in_array($this::class, def::LINK_TYPE_CLASSES)) {
-                    if ($db_chk->load_by_link_id($this->fob->id(), $msg, 0, $this->tob->id(), $this::class)) {
+                    if ($db_chk->load_by_link_id($this->fob->id(), $msg, $this->predicate_id(), $this->tob->id(), $this::class)) {
                         if ($db_chk->id() != 0) {
                             log_debug('the ' . $this->fob->name() . ' "' . $this->fob->name() . '" is already linked to "' . $this->tob->name() . '" of the user link space with type ' . $this->predicate_name());
                             $sim = $db_chk;
                         }
                     }
                 } else {
-                    if ($db_chk->load_by_link_id($this->fob->id(), $msg, $this->predicate_id(), $this->tob->id(), $this::class)) {
+                    if ($db_chk->load_by_link_id($this->fob->id(), $msg, 0, $this->tob->id(), $this::class)) {
                         if ($db_chk->id() != 0) {
                             log_debug('the ' . $this->fob->name() . ' "' . $this->fob->name() . '" is already linked to "' . $this->tob->name() . '" of the user link space');
                             $sim = $db_chk;
@@ -1495,7 +1665,7 @@ class sandbox_link extends sandbox
         $db_chk = $this->clone_reset();
         $chk_msg = $msg->clone_reset(); // it is in this case ok if no db row a found so an error should not influence the later process steps
         if (in_array($this::class, def::LINK_TYPE_CLASSES)) {
-            $db_chk->load_standard_by_type_link($this->fob()->id(), $this->predicate_id(), $this->tob()->id(), $msg);
+            $db_chk->load_standard_by_type_link($this->fob()->id(), $this->predicate_id(), $this->tob()->id(), $chk_msg);
         } else {
             $db_chk->load_standard_by_link($this->fob()->id(), $this->tob()->id(), $chk_msg);
         }
@@ -1701,7 +1871,10 @@ class sandbox_link extends sandbox
             $type_id,
             sql_field_type::INT_SMALL
         );
-        if ($to_id != null) {
+        // by the same rule as the log insert (sql_creator::sql_func_log_user_link), which has the column
+        // whenever the to of the link is an id and not an external key, also if the old value is empty,
+        // e.g. if the user includes again a link that has been excluded
+        if (is_int($this->to_id())) {
             $fvt_lst_out->add_field(
                 change_link::FLD_OLD_TO_ID,
                 $to_id,
@@ -1905,7 +2078,9 @@ class sandbox_link extends sandbox
                 }
                 // TODO Prio 2 check how to handle if the standard
                 if (($this->is_excluded() and !$obj->is_excluded()) or $is_delete) {
-                    if ($do_log) {
+                    // a delete logs the link by its table and its key fields (sql_delete_and_log), so it needs no
+                    // change field of the link, which e.g. the user table of a term view does not have
+                    if ($do_log and !$is_delete) {
                         $lst->add_field(
                             sql::FLD_LOG_FIELD_PREFIX . $this->from_field(),
                             $sys->typ_lst->cng_fld->id($table_id . $this->from_field()),
@@ -1918,7 +2093,7 @@ class sandbox_link extends sandbox
                         null,
                         $obj->fob()
                     );
-                    if ($do_log) {
+                    if ($do_log and !$is_delete) {
                         $lst->add_field(
                             sql::FLD_LOG_FIELD_PREFIX . $this->to_field(),
                             $sys->typ_lst->cng_fld->id($table_id . $this->to_field()),
@@ -2121,6 +2296,112 @@ class sandbox_link extends sandbox
         } else {
             return null;
         }
+    }
+
+
+    /*
+     * do not update a link guard
+     */
+
+    /**
+     * the do not update a link guard: the from, the to and, for a class whose type is part of the link,
+     * the predicate identify a link (docs/llm/architecture.md), so a link with a database id never gets
+     * another one; a from, predicate or to that the request does not name is taken as unchanged;
+     * the external key of a ref is a normal field, because the phrase and the type identify a ref
+     *
+     * @param sandbox_link $db_rec the link as it is in the database
+     * @return bool true if this link has another from, predicate or to than the database row with the same id
+     */
+    function is_link_changed(sandbox_link $db_rec): bool
+    {
+        $result = false;
+        if ($db_rec->id() != 0) {
+            if ($this->from_id() != 0 and $this->from_id() != $db_rec->from_id()) {
+                $result = true;
+            }
+            $predicate_id = $this->predicate_id();
+            if ($this->is_predicate_key() and $predicate_id != 0 and $predicate_id != $db_rec->predicate_id()) {
+                $result = true;
+            }
+            $to_id = $this->to_id();
+            if ($this->is_to_link() and $to_id != 0 and $to_id != $db_rec->to_id()) {
+                $result = true;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the do not update a link guard of the sql layer, so that no path writes another link into an existing row
+     *
+     * @param sql_par_field_list $fvt_lst the fields of a database update with their values before the update
+     * @return bool true if the update would write another from, predicate or to into the row
+     */
+    function is_link_field_changed(sql_par_field_list $fvt_lst): bool
+    {
+        $result = false;
+        $link_fields = [$this->from_field()];
+        if ($this->is_to_link()) {
+            $link_fields[] = $this->to_field();
+        }
+        if ($this->is_predicate_key()) {
+            $link_fields[] = $this->type_field();
+        }
+        foreach ($link_fields as $fld) {
+            if ($fvt_lst->has_name($fld) and $this->field_value_changed($fvt_lst, $fld)) {
+                $result = true;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to tell the user why nothing is saved and what to do instead
+     * @return void
+     */
+    function add_link_change_refused(user_message $msg): void
+    {
+        $lib = new library();
+        $msg->add(msg_id::LINK_CHANGE_REFUSED, [
+            msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
+            msg_id::VAR_ID => (string)$this->id(),
+            msg_id::VAR_NAME_FROM => $this->from_name() ?? '',
+            msg_id::VAR_NAME_TO => $this->to_name() ?? ''
+        ]);
+    }
+
+    /**
+     * @return bool true if the type of this link class is part of the link e.g. the verb of a triple
+     */
+    private function is_predicate_key(): bool
+    {
+        return in_array($this::class, def::LINK_TYPE_CLASSES);
+    }
+
+    /**
+     * @return bool true if the to is a linked object with an id, false for the external key of a ref,
+     *              which the ref save updates like a normal field e.g. if an import names another wikipedia page
+     */
+    private function is_to_link(): bool
+    {
+        return is_int($this->to_id());
+    }
+
+    /**
+     * @param sql_par_field_list $fvt_lst the fields of a database update with their values before the update
+     * @param string $fld the name of a link field of the update
+     * @return bool true if the update writes another id, or if the field list has no id another value, into the field
+     */
+    private function field_value_changed(sql_par_field_list $fvt_lst, string $fld): bool
+    {
+        $id = $fvt_lst->get_id($fld);
+        $old_id = $fvt_lst->get_old_id($fld);
+        if ($id !== null or $old_id !== null) {
+            $result = $id != $old_id;
+        } else {
+            $result = $fvt_lst->get_value($fld) != $fvt_lst->get_old($fld);
+        }
+        return $result;
     }
 
 

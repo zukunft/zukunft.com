@@ -40,6 +40,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once paths::MODEL_COMPONENT . 'component_link_type_list.php';
 include_once paths::MODEL_COMPONENT . 'component_type_list.php';
 include_once paths::MODEL_COMPONENT . 'position_type_list.php';
+include_once paths::MODEL_COMPONENT . 'view_style_list.php';
 include_once paths::MODEL_ELEMENT . 'element_type_list.php';
 include_once paths::MODEL_FORMULA . 'formula_link_type_list.php';
 include_once paths::MODEL_FORMULA . 'formula_type_list.php';
@@ -62,11 +63,13 @@ include_once paths::MODEL_VIEW . 'view_link_type_list.php';
 include_once paths::MODEL_VIEW . 'view_relation_type_list.php';
 include_once paths::MODEL_VIEW . 'view_sys_list.php';
 include_once paths::MODEL_VIEW . 'view_type_list.php';
+include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\position_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\component\view_style_list;
 use Zukunft\ZukunftCom\main\php\cfg\element\element_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type_list;
@@ -86,6 +89,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_link_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_sys_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_type_list;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 
 class unit_env
@@ -112,6 +116,7 @@ class unit_env
         $this->init_component_types();
         $this->init_component_link_types();
         $this->init_component_pos_types();
+        $this->init_view_styles();
         $this->init_ref_types();
         $this->init_source_types();
         $this->init_share_types();
@@ -343,6 +348,18 @@ class unit_env
     }
 
     /**
+     * create the view styles for the unit tests, so that a new style is known before the database is recreated
+     */
+    private function init_view_styles(): void
+    {
+        global $sys;
+
+        $sys->typ_lst->msk_sty = new view_style_list();
+        $sys->typ_lst->msk_sty->load_dummy();
+
+    }
+
+    /**
      * create ref type array for the unit tests without database connection
      */
     private function init_ref_types(): void
@@ -363,6 +380,8 @@ class unit_env
 
         $sys->typ_lst->src_typ = new source_type_list();
         $sys->typ_lst->src_typ->load_dummy();
+        // without database the source "my estimates" cannot be read by its code id
+        $sys->set_no_source_id(sources::TRUST_ME_BRO_ID);
 
     }
 

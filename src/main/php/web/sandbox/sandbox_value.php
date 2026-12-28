@@ -90,11 +90,15 @@ class sandbox_value extends sandbox
     const string JSON_DATETIME_DATE = 'date';
     // between a number and its unit symbol e.g. "49 %"
     const string UNIT_SEPARATOR = ' ';
+    // the unit of a number field that shows a stored ratio in percent e.g. 35 for 0.35
+    const string UNIT_PERCENT = '%';
     // the grey superscript behind a number that shows how the number has been found
     // TODO Prio 3 move the config.yaml
     const string QUALITY_MARK_ASSUMED = 'a';
     const string QUALITY_MARK_NO_SOURCE = '-';
     const string QUALITY_MARK_PEER_REVIEWED = '+';
+    // the note behind a converted number, whose description names the conversion (see note_mark)
+    const string QUALITY_MARK_CONVERTED = 'n';
 
     /*
      * object vars
@@ -162,7 +166,7 @@ class sandbox_value extends sandbox
      */
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // even if the value is added set already the id if possible because if might contain the phrase list
@@ -317,6 +321,18 @@ class sandbox_value extends sandbox
 
 
     /**
+     * set the phrases of this value that a list answer names only once (see ListBase::api_mapper_with_phrases)
+     * @param array $phr_of_fld the phrase objects by json field e.g. json_fields::PHRASES, which are shared with other values
+     * @return void
+     */
+    function set_phrases_of_fields(array $phr_of_fld): void
+    {
+        if (array_key_exists(json_fields::PHRASES, $phr_of_fld)) {
+            $this->grp->set_lst($phr_of_fld[json_fields::PHRASES]);
+        }
+    }
+
+    /**
      * set the vars of this base object on the api json array
      * @param array $json_array an api json message
      * @param user_message $msg OK or a warning e.g. if the server version does not match
@@ -360,6 +376,40 @@ class sandbox_value extends sandbox
                 $json_array[json_fields::LAST_UPDATE], $this->dsp_id(), 'value api mapping');
         }
         return $msg->is_ok();
+    }
+
+
+    /*
+     * load
+     */
+
+    /**
+     * load the names of the phrases that the url gives only by their id e.g. the preset phrase of the add value view,
+     * so that the title and the tooltips of the page name the value like its form (see ui_select::phrases_by_ids)
+     *
+     * @param user_message $msg with the requesting user and to report an id that names no phrase
+     * @return void
+     */
+    function load_missing_phrase_names(user_message $msg): void
+    {
+        $phr_lst = $this->phr_lst();
+        if (!$phr_lst->is_empty() and !$this->has_named_phrases()) {
+            $found = new phrase_list();
+            $found->load_by_ids($phr_lst->id_lst(), $msg);
+            $lst = [];
+            foreach ($phr_lst->lst() as $phr) {
+                $named = $found->cached_phrase($phr);
+                // like the load of a single object, e.g. for a phrase that has been deleted since the url was created
+                if ($named->name() == '') {
+                    $msg->add_finding_with_vars(msg_id::OBJECT_NOT_FOUND, [
+                        msg_id::VAR_CLASS_NAME => library::class_to_name_translated(phrase::class),
+                        msg_id::VAR_ID => $phr->id(),
+                    ]);
+                }
+                $lst[] = $named;
+            }
+            $this->grp->set_lst($lst);
+        }
     }
 
 
@@ -520,34 +570,58 @@ class sandbox_value extends sandbox
     /**
      * the number as a link to the page of the value or of the result followed by its quality
      * mark, so that a table cell leads to the number itself and a result to the formula that
-     * has calculated it
+     * has calculated it, unless a calculator explains the number
      *
      * @param user_message $msg to report a problem while formatting the number
      * @param array $url_arr with the url vars of the calling page for the back link
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines (phrase_list::calculator_refines), [] for the page of the number
      * @return string the html code of the linked number with its quality mark
      */
-    function value_edit(user_message $msg, array $url_arr = []): string
+    function value_edit(user_message $msg, array $url_arr = [], array $calc_refines = []): string
     {
-        return $this->value_edit_link($msg, $url_arr) . $this->quality_mark();
+        return $this->value_edit_link($msg, $url_arr, $calc_refines, $this->quality_mark());
     }
 
     /**
-     * the number as a link without the quality mark, e.g. for a variance bound,
+     * the number as a link to the calculator that explains it or else to its page, without the
+     * quality mark e.g. for a variance bound,
      * which has the quality of its centre value, so that the mark is shown only once behind
      * the centre value (see value_list::cell); not named value_link, because value::value_link
      * links the class name page and would overwrite it
      *
      * @param user_message $msg to report a problem while formatting the number
      * @param array $url_arr with the url vars of the calling page for the back link
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines (phrase_list::calculator_refines), so that the number opens the calculator that explains it best, [] for the page of the number
+     * @param string $mark_html the quality mark behind the number, '' for none
      * @return string the html code of the linked number
      */
-    function value_edit_link(user_message $msg, array $url_arr = []): string
+    function value_edit_link(user_message $msg, array $url_arr = [], array $calc_refines = [], string $mark_html = ''): string
     {
         $html = new html_base();
-        $url = $html->url_back($this->default_view_id(), $this->id(), $url_arr);
         $txt = $this->value($msg);
-        // value() already returns escaped/safe html, so ref() must not escape it again
-        return $html->ref($url, $txt, '', '', true);
+        $behind = $mark_html;
+        $url = $this->phr_lst()->calculator_url($calc_refines, $url_arr);
+        if ($url == '') {
+            $url = $html->url_back($this->default_view_code_id(), $this->id(), $url_arr);
+        } else {
+            // the mark is inside the link, so that a click on any part of the number opens the calculator
+            $txt .= $mark_html;
+            $behind = '';
+        }
+        // value() already returns escaped/safe html and the mark is html, so ref() must not escape it again
+        return $html->ref($url, $txt, $this->link_title(), '', true) . $behind;
+    }
+
+    /**
+     * the tooltip of the link to the number, so that each number of a table cell explains itself:
+     * the value overwrites it with its source and the result with the formula that has calculated it;
+     * a number without one shows the title of the table cell e.g. "assumed, confidence 20 %"
+     *
+     * @return string the tooltip of the link to the number, empty for no tooltip
+     */
+    protected function link_title(): string
+    {
+        return '';
     }
 
     /**
@@ -571,6 +645,39 @@ class sandbox_value extends sandbox
             $result = $this->quality_sup(self::QUALITY_MARK_NO_SOURCE, msg_id::QUALITY_MARK_NO_SOURCE);
         } elseif (in_array(triples::PEER_REVIEWED, $names)) {
             $result = $this->quality_sup(self::QUALITY_MARK_PEER_REVIEWED, msg_id::QUALITY_MARK_PEER_REVIEWED);
+        }
+        // the note is added to the quality, because e.g. an assumed number can also be converted
+        return $result . $this->note_mark();
+    }
+
+    /**
+     * a number in another unit, currency or price base than the other numbers of the page e.g. the value of a
+     * statistical life in USD of 2022 at purchasing power parities, has the word "converted" and its description
+     * names the conversion
+     *
+     * @return string the html code of the note "n" as a grey superscript with the description as the tooltip or an
+     *                empty text if the number is not converted
+     */
+    function note_mark(): string
+    {
+        $html = new html_base();
+        $result = '';
+        if (in_array(words::CONVERTED, $this->grp->phr_lst()->names())) {
+            $result = $html->sup($html->span(self::QUALITY_MARK_CONVERTED, styles::STYLE_GREY, $this->note_tooltip()));
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the description of the number, which names the conversion, or the general explanation of the
+     *                note if the number has no description
+     */
+    private function note_tooltip(): string
+    {
+        // the description of a value is the description of its group, also for a result
+        $result = $this->grp->get_description();
+        if ($result == '') {
+            $result = msg_id::QUALITY_MARK_CONVERTED->text();
         }
         return $result;
     }
@@ -601,11 +708,11 @@ class sandbox_value extends sandbox
      * page; the class to view map of view_list::default_id cannot be used here, because
      * including the view list would close the circle value -> sandbox_value -> view_list -> value
      *
-     * @return int the view id of the default page of a value
+     * @return string the code id of the default page of a value
      */
-    protected function default_view_id(): int
+    protected function default_view_code_id(): string
     {
-        return views::VALUE_DEFAULT_ID;
+        return views::VALUE;
     }
 
     /**

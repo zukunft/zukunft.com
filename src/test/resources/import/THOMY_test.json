@@ -9,12 +9,18 @@
   ],
   "words": [
     {
-      "name": "100ml",
-      "type": "scaled_measure"
+      "name": "100"
+    },
+    {
+      "name": "ml",
+      "type": "measure_unit"
     },
     {
       "name": "gram",
       "type": "measure_unit"
+    },
+    {
+      "name": "assumed"
     },
     {
       "name": "THOMY"
@@ -62,6 +68,13 @@
   ],
   "triples": [
     {
+      "name": "100ml",
+      "from": "100",
+      "verb": "times",
+      "to": "ml",
+      "type": "scaled_measure"
+    },
+    {
       "name": "sauce hollandaise",
       "from": "sauce",
       "verb": "kind of",
@@ -105,7 +118,6 @@
       "to": "Nestlé"
     },
     {
-      "name": "THOMY (Brand)",
       "from": "THOMY",
       "verb": "is a",
       "to": "brand"
@@ -127,7 +139,8 @@
         "fat",
         "100ml",
         "gram",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "22"
     }

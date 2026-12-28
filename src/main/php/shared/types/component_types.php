@@ -52,12 +52,12 @@ class component_types
     // the components used for the default start page
     const string PHRASE_NAME = "phrase_name";
     const int PHRASE_NAME_ID = 32;
-    const string PHRASE_NAME_COM = "show the name of a phrase fixed when designing the view";
+    const string PHRASE_NAME_COM = "show the word name and give the user the possibility to change the word name";
 
     const string CALC_SHEET = "calc_sheet";
     const string CALC_SHEET_NAME = "spreadsheet";
     const int CALC_SHEET_ID = 68;
-    const string CALC_SHEET_COM = "changeable spreadsheet with words, number and formulas that allow changes";
+    const string CALC_SHEET_COM = "spreadsheet that allows calculations by adding formulas to cells";
 
 
     /*
@@ -76,22 +76,22 @@ class component_types
     const int TITLE_NAMED_EDIT_ID = 6;
     const string TITLE_TRIPLE_EDIT = "title_of_triple_with_edit_link";
     const int TITLE_TRIPLE_EDIT_ID = 8;
-    const string TITLE_TRIPLE_EDIT_COM = "show the triple name as the page title and the from, verb and to with links in the subtitle, plus the edit link";
+    const string TITLE_TRIPLE_EDIT_COM = "show the from, verb and to of a triple with links as the page title plus the edit link and subtitle";
     const string TITLE_FORMULA_EDIT = "title_of_formula_with_edit_link";
     const int TITLE_FORMULA_EDIT_ID = 9;
-    const string TITLE_FORMULA_EDIT_COM = "show the formula name as the page title and the assigned phrases with links in the subtitle, plus the edit link";
+    const string TITLE_FORMULA_EDIT_COM = "show the formula name as the page title and the assigned phrases with links in the subtitle plus the edit link";
     const string TITLE_VALUE_EDIT = "title_of_value_with_edit_link";
     const int TITLE_VALUE_EDIT_ID = 10;
-    const string TITLE_VALUE_EDIT_COM = "show the related phrases of a value with links as the page title and the value itself, plus the edit link and the share and protection subtitle";
+    const string TITLE_VALUE_EDIT_COM = "show the related phrases of a value with links as the page title and the value itself plus the edit link and the share and protection subtitle";
     const string TITLE_LINK_EDIT = "title_of_link_with_edit_link";
     const int TITLE_LINK_EDIT_ID = 11;
-    const string TITLE_LINK_EDIT_COM = "show the generated name of a link object as the page title and the two linked objects with links in the subtitle, plus the edit link";
+    const string TITLE_LINK_EDIT_COM = "show the generated name of a link object as the page title and the two linked objects with links in the subtitle";
     // the page title of a phrase: the same title as TITLE_NAMED_EDIT for a word and the same
     // title as TITLE_TRIPLE_EDIT for a triple, each including its subheader, so that one view
     // can be used for a word and for a triple without a title component per phrase type
     const string PHRASE_TITLE = "phrase_title";
     const int PHRASE_TITLE_ID = 7;
-    const string PHRASE_TITLE_COM = "show the phrase name as the page title with the subheader of a word or of a triple, plus the edit link";
+    const string PHRASE_TITLE_COM = "show the phrase name as the page title with the subheader of a word (the related phrases) or of a triple (the from, verb and to with links), plus the edit link";
     const string FORM_FIELD_NAME = "system_form_field_name";
     const int FORM_FIELD_NAME_ID = 121;
     const string FORM_FIELD_DESCRIPTION = "system_form_field_description";
@@ -122,6 +122,12 @@ class component_types
     const int FORM_SELECT_REF_ID = 159;
     const string FORM_SELECT_REFS = "form_select_multi_refs";
     const int FORM_SELECT_REFS_ID = 160;
+    // the references of a phrase as '6'-prefixed rows of its edit form (see url_var::REF_ROW)
+    const string FORM_REF_ROWS = "system_form_ref_rows";
+    const int FORM_REF_ROWS_ID = 295;
+    // the triples of a new word as '5'-prefixed rows of its add form (see url_var::TRIPLE_ROW)
+    const string FORM_TRIPLE_ROWS = "system_form_triple_rows";
+    const int FORM_TRIPLE_ROWS_ID = 298;
     const string FORM_FIELD_VALUE = "system_form_field_value";
     const int FORM_FIELD_VALUE_ID = 133;
     const string FORM_SELECT_VALUE = "form_select_value";
@@ -359,7 +365,7 @@ class component_types
     const string SYSTEM_SHOW_RESULT_DIFF = "system_show_result_diff";
     const int SYSTEM_SHOW_RESULT_DIFF_ID = 80;
 
-    // TODO Prio 0 group and move the lines below
+    // TODO Prio 2 group the lines below by their component group (paste table, title, form) and move them there
     const string SYSTEM_PASTE_TABLE_CONTEXT = "system_paste_table_context";
     const int SYSTEM_PASTE_TABLE_CONTEXT_ID = 225;
     const string SYSTEM_PASTE_TABLE_BODY = "system_paste_table_body";
@@ -474,22 +480,22 @@ class component_types
     const int LIST_CHILD_TRIPLES_ID = 294;
     const string PHRASE_ALIASES = "phrase_aliases";
     const int PHRASE_ALIASES_ID = 42;
-    const string PHRASE_ALIASES_COM = "show the phrases that are an alias of the given phrase e.g. 'has aliases: $, U.S. dollar' for 'US dollar'";
+    const string PHRASE_ALIASES_COM = "show the phrases that are an alias of the given phrase e.g. has aliases: $ and U.S. dollar for US dollar";
     const string PHRASE_SYMBOLS = "phrase_symbols";
     const int PHRASE_SYMBOLS_ID = 43;
-    const string PHRASE_SYMBOLS_COM = "show the symbols of the given phrase e.g. 'has symbol: USD' for 'US dollar'";
+    const string PHRASE_SYMBOLS_COM = "show the symbols of the given phrase e.g. has symbol: USD for US dollar";
     const string LIST_PHRASES_RELATED_EX_SYMBOLS = "list_phrases_related_ex_symbols";
     const int LIST_PHRASES_RELATED_EX_SYMBOLS_ID = 48;
     const string LIST_PHRASES_RELATED_EX_SYMBOLS_COM = "list of phrases related to the given phrase excluding the alias and symbol entries";
     const string LIST_PHRASES_RELATED_EX_SUBTITLE = "list_phrases_related_ex_subtitle";
     const int LIST_PHRASES_RELATED_EX_SUBTITLE_ID = 49;
-    const string LIST_PHRASES_RELATED_EX_SUBTITLE_COM = "list of phrases related to the given phrase excluding the alias, symbol and 'is a' entries that are already shown by the alias, symbol and subtitle components";
+    const string LIST_PHRASES_RELATED_EX_SUBTITLE_COM = "list of phrases related to the given phrase excluding the alias, symbol and is a entries that are already shown by the alias, symbol and subtitle components";
     const string VALUE_CHART = "value_chart";
     const int VALUE_CHART_ID = 58;
     const string VALUE_CHART_COM = "show a chart of the most relevant values by impact on top of the value list";
     const string VIEW_TAB_BOX = "view_tab_box";
     const int VIEW_TAB_BOX_ID = 25;
-    const string VIEW_TAB_BOX_COM = "a tab box with the related views (preview plus open and switch buttons) and the change log of the word";
+    const string VIEW_TAB_BOX_COM = "a tab box with the related views (preview plus open and switch buttons) and the change log of the shown object";
     const string LIST_TRIPLES_OF_VERB = "triples_by_verb";
     const int LIST_TRIPLES_OF_VERB_ID = 52;
     const string LIST_VALUES_BY_TRIPLE = "values_by_triple";
@@ -536,8 +542,6 @@ class component_types
     const int GROUP_NAME_ID = 66;
     const string VALUE_NUMERIC = "value_numeric";
     const int VALUE_NUMERIC_ID = 65;
-    const string MAIN_VALUE = "main_value";
-    const int MAIN_VALUE_ID = 59;
 
     // show the user-specific name of a word or triple with the description on mouseover without allowing to change it
     const string PHRASE = "phrase";
@@ -572,13 +576,13 @@ class component_types
     // each column headed by one of the phrases used most often within these values
     const string VALUES_IN_COLUMNS = "values_in_columns";
     const int VALUES_IN_COLUMNS_ID = 56;
-    const string VALUES_IN_COLUMNS_COM = "show the values related to a phrase in up to four columns headed by the phrases used most often within the values";
+    const string VALUES_IN_COLUMNS_COM = "show the values related to a phrase in up to four columns that wrap on narrow screens, each column headed by one of the phrases used most often within these values";
     // the values related to a phrase as a table: one column per phrase used most often within the
     // values (e.g. inhabitants and area for a city) and one row per remaining phrase combination
     // (e.g. per year), so that the values of one row can be compared column by column
     const string TABLE_WITH_RELATED_COLUMNS = "table_with_related_columns";
     const int TABLE_WITH_RELATED_COLUMNS_ID = 55;
-    const string TABLE_WITH_RELATED_COLUMNS_COM = "show the values related to a phrase as a table with one column per phrase used most often within the values";
+    const string TABLE_WITH_RELATED_COLUMNS_COM = "show the values related to a phrase as a table with one column per phrase used most often within the values and one row per remaining phrase combination";
     // the triples that point to the column phrase of the component and that are related to the
     // phrase of the page, e.g. the columns of the table editor (see ui_list::triples_of_types)
     const string TRIPLE_LIST = "triple_list";
@@ -660,6 +664,13 @@ class component_types
     const int FORMULA_SELECTOR_ID = 292;
     const string FORMULA_RESULT_COMPARE = "formula_result_compare";
     const int FORMULA_RESULT_COMPARE_ID = 293;
+    // the three components of the simple calculator view with the items that have a triples::CALCULATOR_SIMPLE triple
+    const string SIMPLE_CALCULATOR_TITLE = "simple_calculator_title";
+    const int SIMPLE_CALCULATOR_TITLE_ID = 299;
+    const string SIMPLE_CALCULATOR_INPUT = "simple_calculator_input";
+    const int SIMPLE_CALCULATOR_INPUT_ID = 300;
+    const string SIMPLE_CALCULATION_RESULT = "simple_calculation_result";
+    const int SIMPLE_CALCULATION_RESULT_ID = 301;
     const string FORM_TABLE_LINKED_VIEWS = "system_form_link_table";
     const int FORM_TABLE_LINKED_VIEWS_ID = 189;
 
@@ -725,6 +736,13 @@ class component_types
     // the read only tree of the system configuration with search and scope (see system_page::config_tree)
     const string SYSTEM_BODY_CONFIG_TREE = "system_body_config_tree";
     const int SYSTEM_BODY_CONFIG_TREE_ID = 265;
+    // the words, triples and values that an import e.g. from wikidata would add with the confirm of the import
+    // (see system_page::import_preview)
+    const string SYSTEM_BODY_IMPORT_PREVIEW = "system_body_import_preview";
+    const int SYSTEM_BODY_IMPORT_PREVIEW_ID = 296;
+    // the wikidata id of the entity whose values the admin imports (see system_form::form_wikidata_id)
+    const string FORM_WIKIDATA_ID = "system_form_wikidata_id";
+    const int FORM_WIKIDATA_ID_ID = 297;
     const string SHOW_PHRASE_ROW = "system_show_field_phrase_row";
     const int SHOW_PHRASE_ROW_ID = 109;
     const string SHOW_PHRASE_COL = "system_show_field_phrase_col";
@@ -798,7 +816,7 @@ class component_types
     // a borderless change log table with the three columns when, who and what
     const string CHANGE_LOG_TABLE_PURE = "invisible_change_log_table";
     const int CHANGE_LOG_TABLE_PURE_ID = 27;
-    const string CHANGE_LOG_TABLE_PURE_COM = "a change log table without borders with the three columns when, who and what limited to a config char count";
+    const string CHANGE_LOG_TABLE_PURE_COM = "a borderless change log table with the three columns when, who and what limited to a config char count";
 
     const string USER_SYSTEM_ERRORS = "user_system_errors";
     const int USER_SYSTEM_ERRORS_ID = 254;
@@ -877,6 +895,8 @@ class component_types
         self::FORM_SELECT_SOURCES,
         self::FORM_SELECT_REF,
         self::FORM_SELECT_REFS,
+        self::FORM_REF_ROWS,
+        self::FORM_TRIPLE_ROWS,
         self::FORM_SELECT_FORMULA,
         self::FORM_SELECT_FORMULAS,
         self::FORM_SELECT_TERM,
@@ -983,7 +1003,9 @@ class component_types
         self::SYSTEM_BODY_NOT_YET_AVAILABLE,
         self::SYSTEM_BODY_USER_JOBS,
         self::SYSTEM_BODY_ALL_JOBS,
-        self::SYSTEM_BODY_CONFIG_TREE
+        self::SYSTEM_BODY_CONFIG_TREE,
+        self::SYSTEM_BODY_IMPORT_PREVIEW,
+        self::FORM_WIKIDATA_ID
     );
 
     // list of component types that are a button
@@ -1118,6 +1140,8 @@ class component_types
         [self::FORM_SELECT_SOURCES, self::FORM_SELECT_SOURCES_ID],
         [self::FORM_SELECT_REF, self::FORM_SELECT_REF_ID],
         [self::FORM_SELECT_REFS, self::FORM_SELECT_REFS_ID],
+        [self::FORM_REF_ROWS, self::FORM_REF_ROWS_ID],
+        [self::FORM_TRIPLE_ROWS, self::FORM_TRIPLE_ROWS_ID],
         [self::FORM_SELECT_FORMULA, self::FORM_SELECT_FORMULA_ID],
         [self::FORM_SELECT_FORMULAS, self::FORM_SELECT_FORMULAS_ID],
         [self::FORM_SELECT_TERM, self::FORM_SELECT_TERM_ID],
@@ -1247,7 +1271,6 @@ class component_types
         [self::VALUE_NAME, self::VALUE_NAME_ID],
         [self::GROUP_NAME, self::GROUP_NAME_ID],
         [self::VALUE_NUMERIC, self::VALUE_NUMERIC_ID],
-        [self::MAIN_VALUE, self::MAIN_VALUE_ID],
         [self::PHRASE, self::PHRASE_ID],
         [self::VERB_NAME, self::VERB_NAME_ID],
         [self::VALUES_RELATED, self::VALUES_RELATED_ID],
@@ -1279,6 +1302,9 @@ class component_types
         [self::FORMULA_EDITOR, self::FORMULA_EDITOR_ID],
         [self::FORMULA_SELECTOR, self::FORMULA_SELECTOR_ID],
         [self::FORMULA_RESULT_COMPARE, self::FORMULA_RESULT_COMPARE_ID],
+        [self::SIMPLE_CALCULATOR_TITLE, self::SIMPLE_CALCULATOR_TITLE_ID],
+        [self::SIMPLE_CALCULATOR_INPUT, self::SIMPLE_CALCULATOR_INPUT_ID],
+        [self::SIMPLE_CALCULATION_RESULT, self::SIMPLE_CALCULATION_RESULT_ID],
         [self::SHOW_NAME, self::SHOW_NAME_ID],
         [self::SHOW_NAME_BIG, self::SHOW_NAME_BIG_ID],
         [self::SHOW_DESCRIPTION, self::SHOW_DESCRIPTION_ID],
@@ -1345,7 +1371,9 @@ class component_types
         [self::SYSTEM_BODY_NOT_YET_AVAILABLE, self::SYSTEM_BODY_NOT_YET_AVAILABLE_ID],
         [self::SYSTEM_BODY_USER_JOBS, self::SYSTEM_BODY_USER_JOBS_ID],
         [self::SYSTEM_BODY_ALL_JOBS, self::SYSTEM_BODY_ALL_JOBS_ID],
-        [self::SYSTEM_BODY_CONFIG_TREE, self::SYSTEM_BODY_CONFIG_TREE_ID]
+        [self::SYSTEM_BODY_CONFIG_TREE, self::SYSTEM_BODY_CONFIG_TREE_ID],
+        [self::SYSTEM_BODY_IMPORT_PREVIEW, self::SYSTEM_BODY_IMPORT_PREVIEW_ID],
+        [self::FORM_WIKIDATA_ID, self::FORM_WIKIDATA_ID_ID]
     );
 
 }

@@ -23,10 +23,56 @@
       "type": "measure_unit"
     },
     {
-      "name": "disease"
+      "name": "disease",
+      "translations": {
+        "de": {
+          "name": "Krankheit",
+          "description": "ein bestimmter abnormer Zustand, der die Struktur oder die Funktion eines Organismus ganz oder teilweise beeinträchtigt."
+        },
+        "it": {
+          "name": "malattia",
+          "description": "una particolare condizione anomala che influisce negativamente sulla struttura o sulla funzione di tutto o di parte di un organismo."
+        },
+        "fr": {
+          "name": "maladie",
+          "description": "un état anormal particulier qui affecte négativement la structure ou la fonction de tout ou partie d'un organisme."
+        },
+        "es": {
+          "name": "enfermedad",
+          "description": "una condición anormal particular que afecta negativamente a la estructura o la función de todo o parte de un organismo."
+        },
+        "zh": {
+          "name": "疾病",
+          "description": "一种特定的异常状态，对生物体全部或部分的结构或功能产生负面影响。"
+        },
+        "ar": {
+          "name": "مرض",
+          "description": "حالة غير طبيعية معينة تؤثر سلبًا في بنية الكائن الحي كله أو جزء منه أو في وظيفته."
+        }
+      }
     },
     {
-      "name": "burden"
+      "name": "burden",
+      "translations": {
+        "de": {
+          "name": "Last"
+        },
+        "it": {
+          "name": "carico"
+        },
+        "fr": {
+          "name": "fardeau"
+        },
+        "es": {
+          "name": "lastre"
+        },
+        "zh": {
+          "name": "负担"
+        },
+        "ar": {
+          "name": "عبء"
+        }
+      }
     },
     {
       "name": "YLL",
@@ -36,7 +82,33 @@
           "name": "Years_of_potential_life_lost",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "YLL",
+          "description": "die durch vorzeitigen Tod verlorenen potenziellen Lebensjahre, die Mortalitätskomponente der Krankheitslast."
+        },
+        "it": {
+          "name": "YLL",
+          "description": "gli anni di vita potenziale persi a causa di morte prematura, la componente di mortalità del carico di malattia."
+        },
+        "fr": {
+          "name": "AVP",
+          "description": "les années potentielles de vie perdues en raison d'un décès prématuré, la composante de mortalité de la charge de morbidité."
+        },
+        "es": {
+          "name": "AVP",
+          "description": "los años potenciales de vida perdidos por muerte prematura, el componente de mortalidad de la carga de enfermedad."
+        },
+        "zh": {
+          "name": "YLL",
+          "description": "因过早死亡而损失的潜在寿命年数，即疾病负担中的死亡部分。"
+        },
+        "ar": {
+          "name": "YLL",
+          "description": "سنوات العمر المحتملة المفقودة بسبب الوفاة المبكرة، وهي مكوّن الوفيات في عبء المرض."
+        }
+      }
     },
     {
       "name": "YLD",
@@ -46,7 +118,33 @@
           "name": "Disability-adjusted_life_year",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "YLD",
+          "description": "die mit Behinderung gelebten Jahre, die Morbiditätskomponente der Krankheitslast; gesunde Lebenszeit, die durch ein Leben in eingeschränkter Gesundheit verloren geht."
+        },
+        "it": {
+          "name": "YLD",
+          "description": "gli anni vissuti con disabilità, la componente di morbilità del carico di malattia; vita in salute persa vivendo in condizioni di salute non piena."
+        },
+        "fr": {
+          "name": "AVI",
+          "description": "les années vécues avec une incapacité, la composante de morbidité de la charge de morbidité ; la vie en bonne santé perdue du fait de vivre en moins bonne santé."
+        },
+        "es": {
+          "name": "AVD",
+          "description": "los años vividos con discapacidad, el componente de morbilidad de la carga de enfermedad; vida sana perdida por vivir con una salud no plena."
+        },
+        "zh": {
+          "name": "YLD",
+          "description": "伤残生存年数，即疾病负担中的患病部分；因在非完全健康状态下生活而损失的健康生命。"
+        },
+        "ar": {
+          "name": "YLD",
+          "description": "السنوات التي تُعاش مع الإعاقة، وهي مكوّن المراضة في عبء المرض؛ أي الحياة الصحية المفقودة بسبب العيش بصحة غير كاملة."
+        }
+      }
     },
     {
       "name": "child",
@@ -69,11 +167,63 @@
     },
     {
       "name": "replacement",
-      "description": "the fertility level, about 2.1 children per woman, at which a population exactly replaces itself from one generation to the next"
+      "description": "the fertility level, about 2.1 children per woman, at which a population exactly replaces itself from one generation to the next",
+      "translations": {
+        "de": {
+          "name": "Bestandserhaltung",
+          "description": "das Fertilitätsniveau von etwa 2,1 Kindern pro Frau, bei dem sich eine Bevölkerung von einer Generation zur nächsten genau ersetzt"
+        },
+        "it": {
+          "name": "sostituzione",
+          "description": "il livello di fecondità, circa 2,1 figli per donna, al quale una popolazione si sostituisce esattamente da una generazione alla successiva"
+        },
+        "fr": {
+          "name": "renouvellement",
+          "description": "le niveau de fécondité, environ 2,1 enfants par femme, auquel une population se renouvelle exactement d'une génération à la suivante"
+        },
+        "es": {
+          "name": "reemplazo",
+          "description": "el nivel de fecundidad, unos 2,1 hijos por mujer, con el que una población se reemplaza exactamente de una generación a la siguiente"
+        },
+        "zh": {
+          "name": "更替",
+          "description": "一个人口从一代到下一代恰好实现自我更替的生育水平，约为每名妇女生育2.1个孩子"
+        },
+        "ar": {
+          "name": "إحلال",
+          "description": "مستوى الخصوبة، نحو 2.1 طفل لكل امرأة، الذي يحل عنده السكان محل أنفسهم تمامًا من جيل إلى الجيل التالي"
+        }
+      }
     },
     {
       "name": "surplus",
-      "description": "the amount by which a quantity exceeds a reference level"
+      "description": "the amount by which a quantity exceeds a reference level",
+      "translations": {
+        "de": {
+          "name": "Überschuss",
+          "description": "der Betrag, um den eine Größe einen Referenzwert übersteigt"
+        },
+        "it": {
+          "name": "eccedenza",
+          "description": "la quantità di cui una grandezza supera un livello di riferimento"
+        },
+        "fr": {
+          "name": "excédent",
+          "description": "la quantité dont une grandeur dépasse un niveau de référence"
+        },
+        "es": {
+          "name": "excedente",
+          "description": "la cantidad en que una magnitud supera un nivel de referencia"
+        },
+        "zh": {
+          "name": "盈余",
+          "description": "某一数量超出参考水平的量"
+        },
+        "ar": {
+          "name": "فائض",
+          "description": "المقدار الذي تتجاوز به كمية ما مستوًى مرجعيًا"
+        }
+      }
     },
     {
       "name": "world"
@@ -118,7 +268,33 @@
           "name": "Disease_burden",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Krankheitslast",
+          "description": "die Auswirkung eines Gesundheitsproblems in einer Bevölkerung, oft in DALYs nach Mortalität und Morbidität quantifiziert."
+        },
+        "it": {
+          "name": "carico di malattia",
+          "description": "l'impatto di un problema di salute in una popolazione, spesso quantificato in DALY in base a mortalità e morbilità."
+        },
+        "fr": {
+          "name": "charge de morbidité",
+          "description": "l'impact d'un problème de santé dans une population, souvent quantifié en AVCI selon la mortalité et la morbidité."
+        },
+        "es": {
+          "name": "carga de enfermedad",
+          "description": "el impacto de un problema de salud en una población, a menudo cuantificado en AVAD según la mortalidad y la morbilidad."
+        },
+        "zh": {
+          "name": "疾病负担",
+          "description": "某一健康问题在人群中的影响，通常按死亡和患病情况以DALY量化。"
+        },
+        "ar": {
+          "name": "عبء المرض",
+          "description": "أثر مشكلة صحية في مجتمع سكاني، وغالبًا ما يُقاس بوحدات DALY من حيث الوفيات والمراضة."
+        }
+      }
     },
     {
       "name": "children per woman",
@@ -131,21 +307,99 @@
           "name": "Total_fertility_rate",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kinder pro Frau",
+          "description": "die zusammengefasste Fruchtbarkeitsziffer: die durchschnittliche Zahl der Kinder, die eine Frau im Laufe ihres Lebens bei den aktuellen altersspezifischen Raten zur Welt bringen würde."
+        },
+        "it": {
+          "name": "figli per donna",
+          "description": "il tasso di fecondità totale: il numero medio di figli che una donna metterebbe al mondo nel corso della vita ai tassi attuali specifici per età."
+        },
+        "fr": {
+          "name": "enfants par femme",
+          "description": "l'indice synthétique de fécondité : le nombre moyen d'enfants qu'une femme mettrait au monde au cours de sa vie aux taux actuels par âge."
+        },
+        "es": {
+          "name": "hijos por mujer",
+          "description": "la tasa global de fecundidad: el número medio de hijos que una mujer tendría a lo largo de su vida con las tasas actuales específicas por edad."
+        },
+        "zh": {
+          "name": "每名妇女生育子女数",
+          "description": "总和生育率：按当前分年龄生育率计算，一名妇女一生中平均生育的子女数。"
+        },
+        "ar": {
+          "name": "عدد الأطفال لكل امرأة",
+          "description": "معدل الخصوبة الكلي: متوسط عدد الأطفال الذين ستنجبهم المرأة طوال حياتها وفق المعدلات الحالية الخاصة بالعمر."
+        }
+      }
     },
     {
       "name": "replacement fertility",
       "from": "children per woman",
       "verb": "kind of",
       "to": "replacement",
-      "description": "the children per woman at which a population exactly replaces itself, about 2.1"
+      "description": "the children per woman at which a population exactly replaces itself, about 2.1",
+      "translations": {
+        "de": {
+          "name": "bestandserhaltende Fertilität",
+          "description": "die Kinderzahl pro Frau, bei der sich eine Bevölkerung genau ersetzt, etwa 2,1"
+        },
+        "it": {
+          "name": "fecondità di sostituzione",
+          "description": "il numero di figli per donna al quale una popolazione si sostituisce esattamente, circa 2,1"
+        },
+        "fr": {
+          "name": "seuil de renouvellement",
+          "description": "le nombre d'enfants par femme auquel une population se renouvelle exactement, environ 2,1"
+        },
+        "es": {
+          "name": "fecundidad de reemplazo",
+          "description": "el número de hijos por mujer con el que una población se reemplaza exactamente, unos 2,1"
+        },
+        "zh": {
+          "name": "更替水平生育率",
+          "description": "使人口恰好实现自我更替的每名妇女生育子女数，约为2.1"
+        },
+        "ar": {
+          "name": "خصوبة الإحلال",
+          "description": "عدد الأطفال لكل امرأة الذي يحل عنده السكان محل أنفسهم تمامًا، نحو 2.1"
+        }
+      }
     },
     {
       "name": "fertility surplus",
       "from": "children per woman",
       "verb": "kind of",
       "to": "surplus",
-      "description": "the children per woman above the replacement level"
+      "description": "the children per woman above the replacement level",
+      "translations": {
+        "de": {
+          "name": "Fertilitätsüberschuss",
+          "description": "die Kinderzahl pro Frau über dem Bestandserhaltungsniveau"
+        },
+        "it": {
+          "name": "eccedenza di fecondità",
+          "description": "il numero di figli per donna al di sopra del livello di sostituzione"
+        },
+        "fr": {
+          "name": "excédent de fécondité",
+          "description": "le nombre d'enfants par femme au-dessus du seuil de renouvellement"
+        },
+        "es": {
+          "name": "excedente de fecundidad",
+          "description": "el número de hijos por mujer por encima del nivel de reemplazo"
+        },
+        "zh": {
+          "name": "生育率盈余",
+          "description": "高于更替水平的每名妇女生育子女数"
+        },
+        "ar": {
+          "name": "فائض الخصوبة",
+          "description": "عدد الأطفال لكل امرأة فوق مستوى الإحلال"
+        }
+      }
     },
     {
       "from": "YLL",
@@ -181,12 +435,64 @@
     {
       "name": "GBD 2021 Lancet",
       "description": "Global Burden of Disease Study 2021 (GBD 2021 Collaborators, The Lancet 2024): global disease burden about 2.85 billion DALYs, comprising about 1.70 billion YLLs and 1.15 billion YLDs.",
-      "url": "https://www.thelancet.com/gbd"
+      "url": "https://www.thelancet.com/gbd",
+      "translations": {
+        "de": {
+          "name": "GBD 2021 Lancet",
+          "description": "Global Burden of Disease Study 2021 (GBD 2021 Collaborators, The Lancet 2024): weltweite Krankheitslast etwa 2,85 Milliarden DALYs, davon etwa 1,70 Milliarden YLLs und 1,15 Milliarden YLDs."
+        },
+        "it": {
+          "name": "GBD 2021 Lancet",
+          "description": "Global Burden of Disease Study 2021 (GBD 2021 Collaborators, The Lancet 2024): carico di malattia mondiale circa 2,85 miliardi di DALY, di cui circa 1,70 miliardi di YLL e 1,15 miliardi di YLD."
+        },
+        "fr": {
+          "name": "GBD 2021 Lancet",
+          "description": "Global Burden of Disease Study 2021 (GBD 2021 Collaborators, The Lancet 2024) : charge de morbidité mondiale d'environ 2,85 milliards d'AVCI, dont environ 1,70 milliard d'AVP et 1,15 milliard d'AVI."
+        },
+        "es": {
+          "name": "GBD 2021 Lancet",
+          "description": "Global Burden of Disease Study 2021 (GBD 2021 Collaborators, The Lancet 2024): carga de enfermedad mundial de unos 2,85 mil millones de AVAD, que comprenden unos 1,70 mil millones de AVP y 1,15 mil millones de AVD."
+        },
+        "zh": {
+          "name": "GBD 2021 Lancet",
+          "description": "全球疾病负担研究2021（GBD 2021 Collaborators，The Lancet 2024）：全球疾病负担约28.5亿DALY，其中约17.0亿YLL和11.5亿YLD。"
+        },
+        "ar": {
+          "name": "GBD 2021 Lancet",
+          "description": "دراسة العبء العالمي للأمراض 2021 (GBD 2021 Collaborators، The Lancet 2024): العبء العالمي للأمراض نحو 2.85 مليار DALY، منها نحو 1.70 مليار YLL و1.15 مليار YLD."
+        }
+      }
     },
     {
       "name": "Espenshade Guzman Westoff 2003",
       "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583. Replacement-level fertility averages about 2.1 children per woman.",
-      "doi": "10.1023/B:POPU.0000020882.29684.8e"
+      "doi": "10.1023/B:POPU.0000020882.29684.8e",
+      "translations": {
+        "de": {
+          "name": "Espenshade Guzman Westoff 2003",
+          "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583. Die Fertilität auf Bestandserhaltungsniveau liegt im Durchschnitt bei etwa 2,1 Kindern pro Frau."
+        },
+        "it": {
+          "name": "Espenshade Guzman Westoff 2003",
+          "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583. La fecondità al livello di sostituzione è in media di circa 2,1 figli per donna."
+        },
+        "fr": {
+          "name": "Espenshade Guzman Westoff 2003",
+          "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583. La fécondité au seuil de renouvellement est en moyenne d'environ 2,1 enfants par femme."
+        },
+        "es": {
+          "name": "Espenshade Guzman Westoff 2003",
+          "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583. La fecundidad de reemplazo es en promedio de unos 2,1 hijos por mujer."
+        },
+        "zh": {
+          "name": "Espenshade Guzman Westoff 2003",
+          "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583。更替水平生育率平均约为每名妇女生育2.1个孩子。"
+        },
+        "ar": {
+          "name": "Espenshade Guzman Westoff 2003",
+          "description": "Espenshade TJ, Guzman JC, Westoff CF (2003). The surprising global variation in replacement fertility. Population Research and Policy Review 22:575-583. ويبلغ متوسط الخصوبة عند مستوى الإحلال نحو 2.1 طفل لكل امرأة."
+        }
+      }
     }
   ],
   "values": [
@@ -264,7 +570,33 @@
       "expression": "\"disease burden\" = \"YLL\" + \"YLD\"",
       "assigned": [
         "world"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Krankheitslast (Formel)",
+          "description": "die durch eine Krankheit verlorenen behinderungsbereinigten Lebensjahre, die durch frühen Tod verlorenen Jahre (YLL) plus die mit Behinderung gelebten Jahre (YLD)"
+        },
+        "it": {
+          "name": "carico di malattia (formula)",
+          "description": "gli anni di vita corretti per disabilità persi a causa di una malattia, gli anni persi per morte precoce (YLL) più gli anni vissuti con disabilità (YLD)"
+        },
+        "fr": {
+          "name": "charge de morbidité (formule)",
+          "description": "les années de vie corrigées de l'incapacité perdues à cause d'une maladie, les années perdues par décès précoce (AVP) plus les années vécues avec une incapacité (AVI)"
+        },
+        "es": {
+          "name": "carga de enfermedad (fórmula)",
+          "description": "los años de vida ajustados por discapacidad perdidos por una enfermedad, los años perdidos por muerte prematura (AVP) más los años vividos con discapacidad (AVD)"
+        },
+        "zh": {
+          "name": "疾病负担（公式）",
+          "description": "因某种疾病而损失的伤残调整生命年，即因过早死亡损失的年数（YLL）加上伤残生存的年数（YLD）"
+        },
+        "ar": {
+          "name": "عبء المرض (صيغة)",
+          "description": "سنوات العمر المعدَّلة حسب الإعاقة المفقودة بسبب مرض ما، أي السنوات المفقودة بسبب الوفاة المبكرة (YLL) مضافًا إليها السنوات التي تُعاش مع الإعاقة (YLD)"
+        }
+      }
     },
     {
       "name": "fertility above replacement (formula)",
@@ -272,7 +604,33 @@
       "expression": "\"fertility surplus\" = \"children per woman\" - \"replacement fertility\"",
       "assigned": [
         "world"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fertilität über Bestandserhaltung (Formel)",
+          "description": "wie weit die Zahl der Kinder pro Frau über dem Niveau von etwa 2,1 liegt, das eine Bevölkerung stabil hält; ein negativer Wert bedeutet, dass die Bevölkerung ohne Zuwanderung schrumpft"
+        },
+        "it": {
+          "name": "fecondità sopra la sostituzione (formula)",
+          "description": "di quanto il numero di figli per donna supera il livello di circa 2,1 che mantiene stabile una popolazione; un valore negativo significa che la popolazione si riduce senza immigrazione"
+        },
+        "fr": {
+          "name": "fécondité au-dessus du renouvellement (formule)",
+          "description": "de combien le nombre d'enfants par femme dépasse le niveau d'environ 2,1 qui maintient une population stable ; une valeur négative signifie que la population diminue sans immigration"
+        },
+        "es": {
+          "name": "fecundidad por encima del reemplazo (fórmula)",
+          "description": "cuánto supera el número de hijos por mujer el nivel de unos 2,1 que mantiene estable una población; un valor negativo significa que la población disminuye sin inmigración"
+        },
+        "zh": {
+          "name": "高于更替水平的生育率（公式）",
+          "description": "每名妇女生育子女数高出维持人口稳定的约2.1水平的程度；负值表示在没有移民迁入的情况下人口会减少"
+        },
+        "ar": {
+          "name": "الخصوبة فوق مستوى الإحلال (صيغة)",
+          "description": "مقدار تجاوز عدد الأطفال لكل امرأة للمستوى البالغ نحو 2.1 الذي يحافظ على استقرار السكان؛ وتعني القيمة السالبة أن السكان يتناقصون في غياب الهجرة الوافدة"
+        }
+      }
     },
     {
       "name": "this",

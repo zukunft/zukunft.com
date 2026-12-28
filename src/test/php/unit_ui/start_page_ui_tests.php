@@ -43,11 +43,14 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'table_forms.php';
 include_once paths::SHARED_HELPER . 'Config.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
@@ -61,6 +64,7 @@ include_once test_paths::CREATE . 'test_values.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -83,6 +87,12 @@ class start_page_ui_tests
 
     // the snapshot name of the default start page, followed by the url vars of a selection
     const string FILE_NAME = 'start_page';
+    // an explanation of the start view like the description of the pinned view of config.yaml
+    const string INTRO_TEXT = 'This is a priority list of the biggest global issues to solve.';
+    // the explanation in German like the description below the code id of German of the pinned view of config.yaml
+    const string INTRO_TEXT_DE = 'Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten.';
+    // the code ids of the languages of the frontend type list, whose descriptions are never the one of the view itself
+    const array INTRO_LANGUAGES = [languages::DEFAULT, languages::TRANSLATE];
 
     function run(test_cleanup $t): void
     {
@@ -134,6 +144,53 @@ class start_page_ui_tests
             }
         }
         $this->delete_unused_snapshots($t, $files);
+
+        // the explanation of the start view from the config is below the title of the table and above the table
+        $test_name = 'the explanation of the start view is below the title of the table';
+        $intro_html = $list->start_intro(self::INTRO_TEXT);
+        $table_url = $this->selection_url(null, null, null, null);
+        $intro_page = $list->start_list($dto_ui, $msg, $table_url, $intro_html);
+        $title_class = 'class="' . html_base::CLASS_CONTAINER . ' ' . styles::TEXT_CENTER . '"';
+        $positions = [strpos($intro_page, $title_class), strpos($intro_page, $intro_html), strpos($intro_page, '<table')];
+        $t->assert($test_name, $this->in_order($positions), true);
+        // the charts without the table have the explanation below the title and above the charts too
+        $test_name = '... and above the charts without the table';
+        $chart_url = $this->selection_url(null, null, null, table_forms::CHART);
+        $chart_page = $list->start_list($dto_ui, $msg, $chart_url, $intro_html);
+        $chart_pos = [strpos($chart_page, $title_class), strpos($chart_page, $intro_html), strpos($chart_page, '<svg')];
+        $t->assert($test_name, $this->in_order($chart_pos), true);
+        // negative: without an explanation the page has none, so the snapshots of the selections stay without it
+        $test_name = '... but without an explanation none';
+        $t->assert_text_not_contains($test_name, $list->start_list($dto_ui, $msg, $table_url), self::INTRO_TEXT);
+
+        // the explanation in the language of the page is the description below the code id of the language
+        $test_name = 'the explanation is in the language of the page';
+        $cfg = $t_val->config_start_intro_de_ui(self::INTRO_TEXT, self::INTRO_TEXT_DE);
+        $intro_de = $list->start_intro_text($cfg, languages::TRANSLATE, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_de, self::INTRO_TEXT_DE);
+        $test_name = '... and in the default language if the page names no language';
+        $intro_en = $list->start_intro_text($cfg, null, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_en, self::INTRO_TEXT);
+        // negative: e.g. a language whose texts are not yet translated shows the text of the view itself
+        $test_name = '... and in the default language if the language has no description';
+        $intro_emo = $list->start_intro_text($cfg, languages::EMOTIONAL, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_emo, self::INTRO_TEXT);
+        // negative: the description of a language is never the text of the view itself, e.g. if a user has excluded it
+        $test_name = '... but without the text of the view itself a page in the default language has none';
+        $cfg = $t_val->config_start_intro_de_ui('', self::INTRO_TEXT_DE);
+        $intro_none = $list->start_intro_text($cfg, null, self::INTRO_LANGUAGES);
+        $t->assert_null($test_name, $intro_none);
+    }
+
+    /**
+     * @param array $positions the positions of the parts of a page in the expected order, false for a missing part
+     * @return bool true if every part is found and each after the one before
+     */
+    private function in_order(array $positions): bool
+    {
+        $sorted = $positions;
+        sort($sorted);
+        return !in_array(false, $positions, true) and $positions === $sorted;
     }
 
     /**
@@ -221,20 +278,20 @@ class start_page_ui_tests
             $test_name = $file_name . ' shows the short list only';
             $t->assert_false($test_name, str_contains($page_html, triple_names::PROPRIETARY_SOFTWARE));
         }
-        // the chart of the mayor columns only is the leverage plot of the gain against the loss,
+        // the chart of the major columns only is the leverage plot of the gain against the loss,
         // every other column selection keeps the default charts; the chart found and the chart
         // expected are compared as text, so that a failure names both
         if ($form != null) {
-            $test_name = $file_name . ' shows the leverage plot only with the mayor columns';
-            $mayor_only = (($tiers ?? value_list_ui::COLUMN_TIERS_EX_MAIN) == value_list_ui::COLUMN_TIERS_EX_MAIN);
+            $test_name = $file_name . ' shows the leverage plot only with the major columns';
+            $major_only = (($tiers ?? value_list_ui::COLUMN_TIERS_EX_MAIN) == value_list_ui::COLUMN_TIERS_EX_MAIN);
             $found = str_contains($page_html, 'class="ratio"') ? 'leverage plot' : 'default charts';
-            $t->assert($test_name, $found, $mayor_only ? 'leverage plot' : 'default charts');
+            $t->assert($test_name, $found, $major_only ? 'leverage plot' : 'default charts');
         }
         // the ranges are shown in the table only, the range bars of a chart show them always
         if ($form == null) {
             $test_name = $file_name . ' shows the variance only if selected';
             $t->assert($test_name, str_contains($page_html, value_list_ui::VARIANCE_SEP), $variance == url_var::TRUE);
-            // the reason columns are the main columns, which only the mayor table leaves out
+            // the reason columns are the main columns, which only the major table leaves out
             $test_name = $file_name . ' shows the main columns only if selected';
             $t->assert($test_name, str_contains($page_html, styles::COL_MAIN),
                 $tiers !== null and $tiers <= value_list_ui::COLUMN_TIERS_EX_MINOR);

@@ -36,6 +36,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_type_list.php';
+include_once paths::EXPORT . 'export_type.php';
 include_once paths::MODEL_GROUP . 'group_id.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
@@ -43,6 +44,7 @@ include_once paths::MODEL_VALUE . 'value_time_series.php';
 include_once paths::MODEL_VALUE . 'value_obj.php';
 include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
@@ -52,6 +54,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
@@ -76,8 +79,12 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value as sandbox_value_ui;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
@@ -86,6 +93,7 @@ use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
+use Zukunft\ZukunftCom\test\php\create\test_sources;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_values;
@@ -96,9 +104,16 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\words as shared_words;
 use DateTime;
+use DateTimeInterface;
 
 class value_tests
 {
+    // the id of the word converted in the api json of a value, above the ids of the other phrases of the value
+    const int CONVERTED_PHRASE_ID = 9001;
+    // the description of a converted value, which names the conversion
+    const string CONVERTED_DESCRIPTION = 'in USD of 2022 at purchasing power parities';
+    // a language code that languages.csv does not have
+    const string LANGUAGE_UNKNOWN = 'xx_unknown';
 
     function run(test_cleanup $t): void
     {
@@ -194,6 +209,45 @@ class value_tests
         // negative: a value without a description exports no empty description field
         $test_name = 'the export json of a value without a description has no description';
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $unnamed_ex_json);
+
+        // the description of a value in another language is the translation of its group
+        $test_name = 'the import takes the translated description of a value as a translation of its group';
+        $desc_de = groups::TN_READ_COM . ' ' . languages::TRANSLATE;
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $desc_de]];
+        $translated_json = $described_ex_json + [json_fields::TRANSLATIONS => $trl_json];
+        $val_imported = new value($t->usr1);
+        $val_imported->import_mapper($translated_json, $msg);
+        $trl_in = $val_imported->grp()->trl_lst?->get(languages::TRANSLATE_ID);
+        $t->assert($test_name, $trl_in?->description, $desc_de);
+        $test_name = '... which the export of the value writes';
+        $exp = $val_imported->export_json($msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        // negative: the phrase data of a page has the description only in the language of the page
+        $test_name = '... but not if the export excludes the translations';
+        $exp = $val_imported->export_json($msg, [export_type::EXCL_TRANSLATIONS], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $test_name = 'a value with a translation but without a description saves the texts of its group';
+        unset($translated_json[json_fields::NAME], $translated_json[json_fields::DESCRIPTION]);
+        $val_imported = new value($t->usr1);
+        $val_imported->import_mapper($translated_json, $msg);
+        $t->assert_true($test_name, $val_imported->grp()->has_texts());
+        // negative: a value without texts writes no group row and no translation
+        $test_name = '... but a value without name, description and translation does not';
+        $val_imported = new value($t->usr1);
+        $val_imported->import_mapper($unnamed_ex_json, $msg);
+        $t->assert_false($test_name, $val_imported->grp()->has_texts());
+        $test_name = '... and it exports no translations';
+        $exp = $val_imported->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+        // negative: an unknown language is reported with its code
+        $test_name = 'an unknown language of a translated value description is reported';
+        $unknown_json = $described_ex_json;
+        $unknown_json[json_fields::TRANSLATIONS] = [self::LANGUAGE_UNKNOWN => [json_fields::DESCRIPTION => $desc_de]];
+        $val_imported = new value($t->usr1);
+        $val_imported->import_mapper($unknown_json, $msg);
+        $t->assert_msg_false($test_name, $msg, self::LANGUAGE_UNKNOWN);
+
         $test_name = 'fill takes over the given group name';
         $val_filled = $t_val->value($msg)->clone_reset();
         $val_filled->fill($t_val->value($msg), $t->usr1);
@@ -202,6 +256,32 @@ class value_tests
         $val_filled = $val->clone_reset();
         $val_filled->fill($val, $t->usr1);
         $t->assert($test_name, $val_filled->grp()->name_given(), '');
+
+        // a table shows the source of a value as the tooltip of the number, so the api message that
+        // brings the values brings their sources too and the frontend needs no extra call
+        $t->subheader($ts . 'source');
+        $test_name = 'the api json of a value nests its source if the sources are asked';
+        $val_src = $t_val->value_pi_math();
+        $val_src->set_source(new test_sources($t)->source_reserved());
+        $src_json = $val_src->api_json_array([api_types::INCL_SOURCES, api_types::TEST_MODE], $msg);
+        $t->assert($test_name, $src_json[json_fields::SOURCE][json_fields::URL] ?? '', sources::SIB_URL);
+        $test_name = '... so the frontend has the source name without a load';
+        $src_ui = new value_ui();
+        $src_ui->api_mapper($src_json, new user_message_ui());
+        $t->assert($test_name, $src_ui->src?->name() ?? '', sources::SIB);
+        // negative: the plain api message stays small
+        $test_name = '... but not if the sources are not asked';
+        $t->assert_key_not_exists($test_name, json_fields::SOURCE, $val_src->api_json_array([api_types::TEST_MODE], $msg));
+        $test_name = 'the values related to a word ask for the sources and keep the test mode';
+        $rel_typ = new api_type_list([api_types::TEST_MODE])->values_related();
+        $t->assert_true($test_name, $rel_typ->include_sources() and $rel_typ->test_mode());
+        $test_name = 'the values of each phrase are loaded with a call of their own if asked';
+        $per_phr_typ = new api_type_list([api_types::LOAD_PER_PHRASE]);
+        $t->assert_true($test_name, $per_phr_typ->load_per_phrase());
+        // negative: without the flag the phrases are loaded with one call
+        $test_name = '... but not without the flag';
+        $one_call_typ = new api_type_list([api_types::TEST_MODE]);
+        $t->assert_false($test_name, $one_call_typ->load_per_phrase());
 
         // the description that the user types in the change value view is the description of the group
         $t->subheader($ts . 'description');
@@ -290,6 +370,17 @@ class value_tests
         $val->api_mapper($time_json, $msg);
         $t->assert($test_name, $val->get_value()?->getTimestamp(), strtotime(values::TIME));
         $msg->reset();
+        // the database row carries the time as a text too
+        $test_name = 'the time of a database row is the time of the value';
+        $val = new value_time($t->usr1);
+        $val->set_value(values::TIME);
+        $t->assert($test_name, $val->get_value()?->getTimestamp(), strtotime(values::TIME));
+        $test_name = '... which is shown by the debug id';
+        $t->assert_text_contains($test_name, $val->dsp(), $val->get_value()->format(DateTimeInterface::ATOM));
+        // negative: an empty time is no time and not now
+        $test_name = '... but an empty time stays empty';
+        $val->set_value(null);
+        $t->assert_null($test_name, $val->get_value());
         $test_name = 'a text that is not a time is refused as the time of a value';
         $val = new value_time($t->usr1);
         $api_json = [json_fields::ID => values::PI_SYMBOL_ID, json_fields::TIME_VALUE => values::TEXT];
@@ -427,7 +518,7 @@ class value_tests
         // the single steps of the delete of a value: the delete either removes the row or, if another
         // user has used the value, excludes it with a user row, so each step of this decision is
         // checked here, because a wrong step writes a row that no user can select again
-        // (see sandbox_multi::del and save_fields_func)
+        // (see sandbox_multi::del and save_changes)
         $t->subheader($ts . 'delete steps');
 
         // step 1: the delete is skipped if the value has no key, so the key check must never
@@ -477,7 +568,7 @@ class value_tests
         $fvt_lst = $val_ex->db_fields_changed($val_db, $msg, new sql_type_list([sql_type::USER]));
         $t->assert_true($test_name, $fvt_lst->has_name(source_fields::FLD_ID));
         // a user row of a value without source is stored with the placeholder source, so the
-        // update of a repeated import must use the placeholder too (sandbox_multi::save_fields_func)
+        // update of a repeated import must use the placeholder too (sandbox_multi::sql_update_user)
         $val_stored = $t_val->value_16();
         $val_stored->set_source_id(sources::TRUST_ME_BRO_ID);
         $val_no_src = $t_val->value_16();
@@ -506,6 +597,13 @@ class value_tests
         $val_src = $t_val->value_16();
         $val_src->set_source_id(sources::BFS_ID);
         $t->assert_false($test_name, $val_src->no_diff($val_std, $msg));
+        // the names of the changed fields explain the warning of a user row that is not saved (report_empty_write)
+        $test_name = 'the compare of a value with a real source with the standard row without source names the source';
+        $diff_names = $val_src->diff_fields($val_std, $msg)->names();
+        $t->assert_contains($test_name, $diff_names, source_fields::FLD_ID);
+        $test_name = '... but the compare of a value with the placeholder source names no source';
+        $diff_names = $val_stored->diff_fields($val_std, $msg)->names();
+        $t->assert_contains_not($test_name, $diff_names, source_fields::FLD_ID);
         $test_name = 'the user row of a value without source carries the placeholder source';
         $is_placeholder = $val_stored->has_placeholder_source();
         $t->assert_true($test_name, $is_placeholder);
@@ -574,6 +672,17 @@ class value_tests
         $val->row_mapper_sandbox_multi($db_row, $msg, '');
         $t->assert_false($test_name, $val->has_usr_cfg());
 
+        // a value without external source has the user as source, which the user row is stored and shown with
+        $test_name = 'a loaded user value without external source shows "my estimates"';
+        $val = new value($t->usr1);
+        $db_row[sandbox::FLD_CHANGE_USER] = $t->usr1->id();
+        $db_row[source_fields::FLD_ID] = sources::TRUST_ME_BRO_ID;
+        $val->row_mapper_sandbox_multi($db_row, $msg, '');
+        $t->assert($test_name, $val->source_id(), sources::TRUST_ME_BRO_ID);
+        $test_name = '... because the load never replaces it by the source of the standard row';
+        $qp_load = $t_val->value_16()->load_sql_by_grp($sc, $t_val->value_16()->grp());
+        $t->assert_text_not_contains($test_name, $qp_load->sql, fields::FLD_CODE_ID);
+
         // step 6: each reload of the delete must keep the key of the value, but the group id of a
         // main or big row is a text, which a cast to int would turn into 0
         $test_name = 'the text group id of a row is kept even if the table type says prime';
@@ -606,7 +715,7 @@ class value_tests
         $t->assert($test_name, $fvt_lst->get_value(group_fields::FLD_ID), $grp_key);
         // a prime value is not selected by the group id but by the phrase ids of the group
         $test_name = '... and the key fields of a prime value write are the phrases of the group';
-        $val_prime = $t_val->value_ch();
+        $val_prime = $t_val->value_prime_4();
         $val_prime->id = 0;
         $fvt_lst = $val_prime->id_fvt_lst(new sql_type_list([sql_type::INSERT]));
         $t->assert($test_name, $fvt_lst->get_value($val_prime->id_fields_prime()[0]),
@@ -650,6 +759,12 @@ class value_tests
         $t->assert($test_name, $result, values::CH_INHABITANTS_2019_IN_MIO * 1000000);
         $test_name = '... and the scaling reports no problem';
         $t->assert_true($test_name, $msg->is_ok());
+        // negative: the scaling uses only the preloaded data object, so a database read would keep its error here
+        $test_name = '... and reads nothing from the database';
+        $read_msg = new user_message();
+        $read_msg->log_test_only = true;
+        $val->scale_calc($t_trm->dto_scale_mio(), $read_msg);
+        $t->assert($test_name, $read_msg->log_test_txt, '');
 
         $test_name = 'if "one" of the formula result is not a scaling word report the problem';
         $msg = new user_message();
@@ -755,7 +870,6 @@ class value_tests
         $t->assert_sql_changing_users_by_ids($sc, $val_3);
         $t->assert_sql_changing_users_by_ids($sc, $val_17);
 
-        // TODO Prio 0 activate db write
         $t->subheader($ts . 'sql write insert');
         $val = $t_val->value($msg);
         $db_val = $val->cloned(values::SAMPLE_FLOAT);
@@ -764,7 +878,12 @@ class value_tests
         $val_3 = $t_val->value_prime_3();
         $db_val_3 = $val_3->cloned(values::SAMPLE_FLOAT);
         $db_val_3_share = $t_val->value_shared($val_3);
-        $val_4 = $t_val->value_prime_max();
+        $val_4 = $t_val->value_prime_4();
+        $db_val_4 = $val_4->cloned(values::SAMPLE_FLOAT);
+        $test_name = 'a value of four phrases with an id of at most 31 is saved in the prime table';
+        $t->assert_true($test_name, $val_4->is_prime());
+        $test_name = '... but not without such an id, e.g. Zurich, inhabitants, 2019 and million';
+        $t->assert_false($test_name, $t_val->value_prime_max()->is_prime());
         $val_main = $t_val->value_main();
         $db_val_main_share = $t_val->value_shared($val_3);
         $val_16 = $t_val->value_16();
@@ -809,6 +928,8 @@ class value_tests
         $t->assert_sql_update($sc, $val_3, $db_val_3);
         $t->assert_sql_update($sc, $val_3, $db_val_3, [sql_type::USER]);
         $t->assert_sql_update($sc, $val_3, $db_val_3_share, [sql_type::LOG]);
+        // the number change of a prime value with four phrases is logged with the field of the standard table
+        $t->assert_sql_update($sc, $val_4, $db_val_4, [sql_type::LOG]);
         $t->assert_sql_update($sc, $val_main, $db_val_main_share, [sql_type::LOG]);
         $t->assert_sql_update($sc, $val_16, $db_val_16);
         $t->assert_sql_update($sc, $val_16, $db_val_16, [sql_type::LOG]);
@@ -818,9 +939,108 @@ class value_tests
         $t->assert_sql_update($sc, $val_17, $db_val_17);
         $t->assert_sql_update($sc, $val_txt, $db_val_txt);
         $t->assert_sql_update($sc, $val_txt, $db_val_txt, [sql_type::LOG]);
-        $t->assert_sql_update_owner($sc, $t->usr2, $val_3, [sql_type::LOG]);
-        $t->assert_sql_update_owner($sc, $t->usr2, $val_16, [sql_type::LOG]);
-        $t->assert_sql_update_owner($sc, $t->usr2, $val_17, [sql_type::LOG]);
+        $t->assert_sql_update_owner($sc, $t->usr2, $val_3);
+        $t->assert_sql_update_owner($sc, $t->usr2, $val_16);
+        $t->assert_sql_update_owner($sc, $t->usr2, $val_17);
+        // the owner removes a value that another user has changed, so the number of the new owner is written too
+        $t->assert_sql_update_owner($sc, $t->usr2, $val_3, values::SAMPLE_FLOAT);
+        $t->assert_sql_update_owner($sc, $t->usr2, $val_16, values::SAMPLE_FLOAT);
+        $t->assert_sql_update_owner($sc, $t->usr2, $t_val->time_value(), new DateTime(values::TIME . ' +1 day'));
+        // a row of the database has a last update, so these are the statements of sandbox_multi::set_owner
+        $own_lst = [$t_val->value_prime_3(), $t_val->value_16(), $t_val->value_17_plus(),
+            $t_val->time_value(), $t_val->text_value(), $t_val->geo_value()];
+        foreach ($own_lst as $val_own) {
+            $val_own->set_last_update(new DateTime(values::TIME));
+            $t->assert_sql_update_owner($sc, $t->usr2, $val_own);
+            // negative: no statement if the owner stays the same
+            $test_name = 'no statement for the same owner of ' . $val_own->dsp_id();
+            $msg_adm = new user_message($t->usr_admin);
+            $qp_name = $val_own->clone_all()->sql_update_owner($sc, $val_own, $msg_adm)?->name;
+            $t->assert_null($test_name, $qp_name);
+            // negative: the owner name is a text, so it is never written to a value change table e.g. of numbers
+            $test_name = '... and the new owner is not logged in a value change table';
+            $val_new = $val_own->clone_all();
+            $val_new->set_user($t->usr2);
+            $sc->reset(sql_db::POSTGRES);
+            $sql = $val_new->sql_update_owner($sc, $val_own, $msg_adm)?->sql ?? '';
+            $t->assert_text_not_contains($test_name, $sql, 'change_values');
+            // e.g. the changer gets the value with the own user row, which must not hide the owner change
+            $test_name = '... and the owner is also written if the new owner has a user row';
+            $val_new->usr_cfg_id = $t->usr2->id();
+            $qp_usr = $val_new->sql_update_owner($sc, $val_own, $msg_adm);
+            $t->assert_text_contains($test_name, $qp_usr?->sql ?? '', user_db::FLD_ID . ' = _' . user_db::FLD_ID);
+            // negative: the user row only changes the source, not the statement
+            $test_name = '... with the same statement as without a user row';
+            $qp_std = $val_own->clone_all();
+            $qp_std->set_user($t->usr2);
+            $t->assert($test_name, $qp_usr?->name, $qp_std->sql_update_owner($sc, $val_own, $msg_adm)?->name);
+            // negative: no right, so the owner is not changed without any read or write
+            $test_name = '... and a user who is no admin cannot take it over';
+            $t->assert_false($test_name, $val_own->take_ownership(new user_message($t->usr1)));
+        }
+        $test_name = 'the log of a new value owner names the admin who has requested the change';
+        $msg_adm = new user_message($t->usr_admin);
+        $val_owned = $val_16->clone_all();
+        $val_owned->set_user($t->usr2);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $val_owned->sql_update_owner($sc, $val_16, $msg_adm);
+        $log_usr_id = $qp?->par[0] ?? null;
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        $test_name = '... also if the number of the new owner is written too';
+        $val_changed = $val_owned->clone_all();
+        $val_changed->set_number(values::SAMPLE_FLOAT);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $val_changed->sql_update_owner($sc, $val_16, $msg_adm);
+        $log_usr_id = $qp?->par[0] ?? null;
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // negative: the owner is no changer, so the query excludes the own row of an owner
+        $test_name = 'the owner of a value is never returned as the user who has changed it';
+        $val_owned->set_owner_id($t->usr2->id());
+        $sc->reset(sql_db::POSTGRES);
+        $qp_par = $val_owned->load_sql_changer($sc)->par;
+        $t->assert_true($test_name, in_array($t->usr2->id(), $qp_par));
+        // negative: the audit trail is never written without the requesting user
+        $test_name = '... and without a requesting user the owner of a value is not changed';
+        $msg_no_usr = new user_message(); // without user to check the refusal
+        $qp = $val_owned->sql_update_owner($sc, $val_16, $msg_no_usr);
+        $qp_sql = $qp?->sql;
+        $t->assert_null($test_name, $qp_sql);
+        $test_name = '... which is reported to the user';
+        $is_ok = $msg_no_usr->is_ok();
+        $t->assert_false($test_name, $is_ok);
+
+        $t->subheader($ts . 'sql write of the user row');
+        // fresh objects, because the builders set the source of the user row (set_user_table_source)
+        $usr_val_3 = $t_val->value_prime_3();
+        $usr_db_val_3 = $usr_val_3->cloned(values::SAMPLE_FLOAT);
+        $usr_val_17 = $t_val->value_17_plus();
+        $usr_db_val_17 = $usr_val_17->cloned(values::SAMPLE_FLOAT);
+        // the exclusion of a value that another user uses, because the number change of value_16 is tested above
+        $usr_val_16_ex = $t_val->value_16();
+        $usr_val_16_ex->exclude();
+        $usr_db_val_16 = $t_val->value_16();
+        // the user row of a prime, a most and a big value table
+        $t->assert_sql_update_user($sc, $usr_val_3, $usr_db_val_3);
+        $t->assert_sql_update_user($sc, $usr_val_16_ex, $usr_db_val_16);
+        $t->assert_sql_update_user($sc, $usr_val_17, $usr_db_val_17);
+        $test_name = 'no user row update if the user row has already all overwrites';
+        $qp = $usr_db_val_16->sql_update_user($sc, $usr_db_val_16, $msg);
+        $qp_name = $qp?->name;
+        $t->assert_null($test_name, $qp_name);
+        // the insert of the user row with the fields that differ from the standard row; the prime table
+        // is covered by the insert with log of the user row above, which is the same prepared statement
+        $ins_val_16 = $t_val->value_16();
+        $std_val_16 = $ins_val_16->cloned(values::SAMPLE_FLOAT);
+        $ins_val_17 = $t_val->value_17_plus();
+        $std_val_17 = $ins_val_17->cloned(values::SAMPLE_FLOAT);
+        $t->assert_sql_save_fields($sc, $ins_val_16, $std_val_16, [sql_type::LOG]);
+        $t->assert_sql_save_fields($sc, $ins_val_17, $std_val_17, [sql_type::LOG]);
+        // the insert itself always writes the source key of the user row (value_base::db_fields_changed),
+        // so the decision of save_user_row is what prevents a user row without change
+        $test_name = 'a value that does not differ from the standard row is no difference, so no user row is inserted';
+        $same_val_16 = $t_val->value_16();
+        $std_same_val_16 = $t_val->value_16();
+        $t->assert_true($test_name, $same_val_16->no_diff($std_same_val_16, $msg));
         // the owner is the user of the standard row, so an owner change is only detected against
         // a db row of the old owner and never against a db row of the same user as save uses it,
         // which has left the owner unchanged when a value was deleted (see sandbox_multi::set_owner)
@@ -912,6 +1132,41 @@ class value_tests
         $val_ui->url_mapper([url_var::ID => $val_def->id(), url_var::SET_DEFAULT => url_var::TRUE], $msg_ui);
         $t->assert_true($test_name, $val_ui->api_array([], $msg_ui)[json_fields::SET_DEFAULT] ?? false);
 
+        $t->subheader($ts . 'recalc job');
+        $test_name = 'a changed number requests the recalc job of the depending results';
+        $val_rec = $t_val->value($msg);
+        $db_rec = $val_rec->clone_all();
+        $val_rec->set_number(values::SAMPLE_INT);
+        $t->assert_true($test_name, $val_rec->is_recalc_needed($db_rec));
+        $test_name = '... and a new value too';
+        $t->assert_true($test_name, $val_rec->is_recalc_needed(null));
+        // negative: the results of an unchanged number are still right
+        $test_name = 'an unchanged number requests no recalc job';
+        $t->assert_false($test_name, $val_rec->is_recalc_needed($val_rec->clone_all()));
+        // negative: the import brings its results with the file
+        $test_name = '... and an import neither';
+        $val_rec->recalc_on_save = false;
+        $t->assert_false($test_name, $val_rec->is_recalc_needed($db_rec));
+        $test_name = 'the default of an admin is calculated by the job of the owner of the standard row';
+        $val_rec->set_user($t->usr_admin);
+        $db_rec->set_owner_id($t->usr_system->id());
+        $job_usr = $val_rec->standard_job_user($db_rec);
+        $t->assert($test_name, (string)$job_usr->id(), (string)$t->usr_system->id());
+        // negative: a standard row without owner can be changed by the admin, so the job of the admin is enough
+        $test_name = '... but by the job of the admin for a standard row without owner';
+        $db_rec->set_owner_id(null);
+        $job_usr = $val_rec->standard_job_user($db_rec);
+        $t->assert($test_name, (string)$job_usr->id(), (string)$t->usr_admin->id());
+        $test_name = 'a done delete requests the recalc job of the results that have used the value';
+        $t->assert_true($test_name, $val_rec->is_recalc_needed_after_del(true, new sql_type_list()));
+        // negative: a refused delete has changed no result
+        $test_name = '... but a refused delete not';
+        $t->assert_false($test_name, $val_rec->is_recalc_needed_after_del(false, new sql_type_list()));
+        // negative: the results are removed together with the phrase of the group
+        $test_name = '... and neither the delete together with a phrase';
+        $no_sbx = new sql_type_list([sql_type::NO_USER_SANDBOX]);
+        $t->assert_false($test_name, $val_rec->is_recalc_needed_after_del(true, $no_sbx));
+
         $t->subheader($ts . 'pod settings');
         // the settings below "system configuration > system" are the decision of an admin, the user and select settings not
         $pod_names = config_numbers::CACHE_ALLOWED_NAMES[db_cache_types::TYPES];
@@ -931,6 +1186,19 @@ class value_tests
         $val_usr = $t_val->config_switch_value($usr_names, false);
         $val_usr->set_user($t->usr_normal);
         $t->assert_false($test_name, $val_usr->is_pod_setting_denied($msg));
+        // an empty text would be sent without a text field, so e.g. the config could not be read at all
+        $test_name = 'an empty text value is not saved';
+        // an own var, because $val_txt is the text value of the sql delete tests below
+        $val_empty = $t_val->text_value();
+        $val_empty->set_value('');
+        $t->assert_true($test_name, $val_empty->is_empty_text());
+        // negative: a text is saved
+        $test_name = '... but a text is saved';
+        $val_empty->set_value(views::CALCULATOR_NAME);
+        $t->assert_false($test_name, $val_empty->is_empty_text());
+        // negative: a number is never an empty text
+        $test_name = '... and a number too';
+        $t->assert_false($test_name, $val_usr->is_empty_text());
 
         $t->subheader($ts . 'read access (share)');
         // a non-public value must not be disclosed to another user loaded by id (idor);
@@ -967,6 +1235,22 @@ class value_tests
         // is covered already by the horizontal tests
         //$t->assert_sql_delete($sc, $val, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $val, [sql_type::LOG, sql_type::USER]);
+        // a logged delete of a value without a number logs no old value, so its function has a parameter less and
+        // needs a name of its own, because a connection creates a function only once by its name (sql_db::has_query)
+        $test_name = 'the logged delete of a value without a number has a function name of its own';
+        $del_msg = new user_message($t->usr_system);
+        $del_par_lst = [sql_type::LOG, sql_type::USER];
+        $sc->reset(sql_db::POSTGRES);
+        $qp_num = $val->sql_delete($sc, $del_msg, new sql_type_list($del_par_lst));
+        $val_no_num = clone $val;
+        $val_no_num->set_number(null);
+        $sc->reset(sql_db::POSTGRES);
+        $qp_no_num = $val_no_num->sql_delete($sc, $del_msg, new sql_type_list($del_par_lst));
+        $t->assert_text_contains($test_name, $qp_no_num->name, sql::NAME_EXT_NO_VALUE);
+        // negative: the delete of a value with a number keeps the name of the existing sql test file
+        $test_name = '... but the delete of a value with a number keeps its name';
+        $t->assert_text_not_contains($test_name, $qp_num->name, sql::NAME_EXT_NO_VALUE);
+        $t->assert_msg($test_name, $del_msg);
         $t->assert_sql_delete($sc, $val, [sql_type::USER, sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $val_16);
         $t->assert_sql_delete($sc, $val_16, [sql_type::USER]);
@@ -1122,6 +1406,29 @@ class value_tests
         $t->assert($test_name, $val_ui->value_edit($msg_ui), '<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_DEFAULT_ID . '&amp;id=5">3.14</a>' . $val_ui->quality_mark());
         $test_name = '... with the mark of the missing source';
         $t->assert_text_contains($test_name, $val_ui->quality_mark(), msg_id::QUALITY_MARK_NO_SOURCE->text());
+        // negative: a value that is not converted has no note
+        $test_name = '... but without the note of a converted number';
+        $t->assert($test_name, $val_ui->note_mark(), '');
+        // a number in another unit, currency or price base than the page has the note with its description
+        $test_name = 'a converted value has the note';
+        $cnv_json = json_decode($val->api_json([api_types::INCL_PHRASES]), true);
+        $cnv_json[json_fields::PHRASES][] = [
+            json_fields::ID => self::CONVERTED_PHRASE_ID,
+            json_fields::NAME => words::CONVERTED,
+            json_fields::OBJECT_CLASS => json_fields::CLASS_WORD
+        ];
+        $cnv_json[json_fields::DESCRIPTION] = self::CONVERTED_DESCRIPTION;
+        $cnv_ui = new value_ui(json_encode($cnv_json));
+        $t->assert_text_contains($test_name, $cnv_ui->note_mark(), sandbox_value_ui::QUALITY_MARK_CONVERTED . '</span>');
+        $test_name = '... with the description that names the conversion as the tooltip';
+        $t->assert_text_contains($test_name, $cnv_ui->note_mark(), self::CONVERTED_DESCRIPTION);
+        $test_name = '... also behind the quality mark';
+        $t->assert_text_contains($test_name, $cnv_ui->quality_mark(), self::CONVERTED_DESCRIPTION);
+        // negative: without a description the tooltip explains the note in general
+        $test_name = 'a converted value without a description explains the note in general';
+        unset($cnv_json[json_fields::DESCRIPTION]);
+        $cnv_plain = new value_ui(json_encode($cnv_json));
+        $t->assert_text_contains($test_name, $cnv_plain->note_mark(), msg_id::QUALITY_MARK_CONVERTED->text());
 
         $t->subheader($ts . 'convert and api');
 
@@ -1165,6 +1472,16 @@ class value_tests
         $vts->reset(true);
         $vts->grp()->set_id(2);
         $this->assert_sql_by_grp($t, $db_con, $vts, $vts->grp());
+
+        $t->subheader($ts . 'sql write');
+        // the update of the standard row and the insert of the user row of an excluded time series
+        $vts_db = new value_time_series($t->usr1);
+        $vts_db->set_grp($t_grp->group_16());
+        $vts_excl = new value_time_series($t->usr1);
+        $vts_excl->set_grp($t_grp->group_16());
+        $vts_excl->exclude();
+        $t->assert_sql_update($sc, $vts_excl, $vts_db, [sql_type::LOG]);
+        $t->assert_sql_save_fields($sc, $vts_excl, $vts_db, [sql_type::LOG]);
 
         $t->subheader($ts . 'data sql setup');
         $tsn = $t_val->value_ts_data();

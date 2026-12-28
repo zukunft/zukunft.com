@@ -40,34 +40,49 @@ include_once paths::API_OBJECT . 'ui_config.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'type_lists.php';
+include_once paths::MODEL_SYSTEM . 'job_status_report.php';
+include_once paths::MODEL_SYSTEM . 'pod_numbers.php';
 include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_SYSTEM . 'system_time_slow_list.php';
 include_once paths::MODEL_SYSTEM . 'system_time_type_list.php';
 include_once paths::DB . 'db_check.php';
+include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_FORMULA . 'formula_list.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
+include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
+include_once test_paths::UNIT . 'status_mail_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
 
 use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_status_report;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\pod_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_slow_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_type_list;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\job_types;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\unit\status_mail_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -130,6 +145,27 @@ class system_read_tests
         $slw_lst->load($msg);
         $t->assert_true($test_name, $msg->is_ok());
 
+        // the numbers of the daily status report and of the mail at critical events
+        $now = time();
+        foreach ([pod_numbers::REPORT, pod_numbers::CRITICAL] as $selection) {
+            $test_name = 'the pod numbers of ' . $selection . ' load from the database';
+            $pod_num = new pod_numbers($now - job_status_report::FIRST_PERIOD_SEC, $now);
+            $t->assert_true($test_name, $pod_num->load($selection, $msg), $t::TIMEOUT_LIMIT_DB);
+            $test_name = '... without a problem';
+            $t->assert_msg($test_name, $msg);
+            $msg->reset();
+        }
+        $test_name = '... but not without a query';
+        $pod_num = new pod_numbers($now - job_status_report::FIRST_PERIOD_SEC, $now);
+        $t->assert($test_name, $pod_num->text(true) . $pod_num->text(false), '');
+        // the import saves the plural of a word e.g. "days" as the word "day", so that the setting is not found
+        foreach (status_mail_tests::SETTINGS as [$names, $fallback]) {
+            $test_name = 'the setting ' . implode(' ', $names) . ' is found in the database';
+            $t->assert_true($test_name, pod_numbers::setting($names, 0) > 0);
+        }
+        $test_name = '... but not a name that is no setting';
+        $t->assert_false($test_name, pod_numbers::setting([words::SYS_CONF_VALUE], 0) > 0);
+
         // a config load within a request ends its sections, so that the rest of the request is
         // not counted as reading the config cache in the report of a slow request
         $test_name = 'a config load returns to the time section around it';
@@ -171,6 +207,22 @@ class system_read_tests
         $test_name = '... and without the name of the requesting user';
         $t->assert_key_not_exists($test_name, json_fields::USER_NAME, $typ_header);
 
+        // every language reads the same cached types message, so a German request writes the formulas with the
+        // English unit names, which the frontend finds in the system phrases to convert e.g. kWh to MWh
+        $de_msg = new user_message($t->usr1);
+        $de_msg->lan_id = languages::TRANSLATE_ID;
+        $ui_cfg->reload($de_msg);
+        $de_frm = array_column(json_decode($ui_cfg->api_json([], $de_msg), true)[json_fields::LIST_SYSTEM_FORMULAS] ?? [],
+            json_fields::USR_TEXT, json_fields::NAME)[formula_names::SCALE_MWH] ?? '';
+        $test_name = 'the cached types message of a German request has the formula of the units in English';
+        // the formula names the unit by the triple e.g. "megawatt hour" and not by its symbol MWh
+        $t->assert_text_contains($test_name, $de_frm, '"' . formula_names::MEGAWATT_HOUR . '"');
+        // negative: the same formula for a German page has the German unit names
+        $test_name = '... which differs from the formula text for a German page';
+        global $cac;
+        $de_txt = $cac->sys_frm->get_by_name(formula_names::SCALE_MWH, $de_msg)?->usr_text_in_language($de_msg) ?? '';
+        $t->assert_true($test_name, $de_txt != '' and !str_contains($de_txt, '"' . formula_names::MEGAWATT_HOUR . '"'));
+
         $t->subheader($ts . 'system phrases');
 
         // the words of the preload types are loaded also if no symbol triple links them
@@ -196,6 +248,23 @@ class system_read_tests
         $t->assert_contains($test_name, $frm_names, formula_names::SCALE_MIO_TO_ONE);
         $test_name = '... and with the formula of a measure unit';
         $t->assert_contains($test_name, $frm_names, formula_names::SCALE_TONNE);
+        // the unit of the conversion of kWh to MWh is a triple, so both the triple and its formula must be preloaded
+        $test_name = '... and the measure unit that is a triple e.g. ' . formula_names::MEGAWATT_HOUR;
+        $t->assert_contains($test_name, $sys_names, formula_names::MEGAWATT_HOUR);
+        // the formulas are loaded for the measure units of the system phrases, so the triple must keep its type
+        $test_name = '... typed as a measure unit';
+        $unit_names = $cac_sys->sys_phr->get_by_type(phrase_types::MEASURE)->names();
+        $t->assert_contains($test_name, $unit_names, formula_names::MEGAWATT_HOUR);
+        // the formula link of a triple has the negative phrase id of the triple
+        $test_name = '... whose formula loads by the phrase of the triple';
+        $mwh_lst = new phrase_list($t->usr1);
+        $mwh_lst->add($cac_sys->sys_phr->get_by_name(formula_names::MEGAWATT_HOUR, $msg));
+        $mwh_frm_lst = new formula_list($t->usr1);
+        $mwh_frm_lst->load_by_phr_lst($mwh_lst, $msg);
+        $msg->reset();
+        $t->assert_contains($test_name, $mwh_frm_lst->names(), formula_names::SCALE_MWH);
+        $test_name = '... with its formula';
+        $t->assert_contains($test_name, $frm_names, formula_names::SCALE_MWH);
         // negative: a formula that is not linked to a unit or a scaling word is not preloaded
         $test_name = '... but without a formula of another phrase';
         $t->assert_contains_not($test_name, $frm_names, formula_names::PRIOR);

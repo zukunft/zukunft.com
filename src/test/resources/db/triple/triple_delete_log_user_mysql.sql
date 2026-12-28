@@ -5,7 +5,6 @@ CREATE PROCEDURE triple_delete_log_user
      _field_id_triple_name smallint,
      _triple_name          text,
      _triple_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      old_value,   row_id)
@@ -14,9 +13,13 @@ BEGIN
     DELETE
       FROM user_triples
      WHERE triple_id = _triple_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
+
+PREPARE triple_delete_log_user_call FROM
+    'SELECT triple_delete_log_user (?,?,?,?,?)';
 
 SELECT triple_delete_log_user
        (3,

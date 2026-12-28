@@ -48,6 +48,7 @@ include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'styles.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
@@ -59,6 +60,7 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\web\group\group;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
@@ -81,12 +83,12 @@ class result extends sandbox_value
 
     // put before the group id in the html id of a result (see sandbox_value::html_id)
     const string HTML_ID_PREFIX = 'res-';
+    // the grey superscript behind the number of a result whose input has been deleted (outdated_mark)
+    const string OUTDATED_MARK = '!';
 
     // curl views
     const string VIEW_EDIT = views::RESULT_EDIT;
     const string VIEW_DEL = views::RESULT_DEL;
-    const int VIEW_EDIT_ID = views::RESULT_EDIT_ID;
-    const int VIEW_DEL_ID = views::RESULT_DEL_ID;
 
     // curl message id
     const msg_id MSG_EDIT = msg_id::RESULT_EDIT;
@@ -110,6 +112,10 @@ class result extends sandbox_value
     public ?result_list $results_used = null;
     // the right side of the formula as operator texts and the figures used, only for the result page
     public ?array $expression_parts = null;
+    // the formula expression with the numbers used and with the term names, set by the table that has repeated the calculation (see ui_list::check_results)
+    public string $expression_numbers = '';
+    // true if the number is from before an input has been deleted, so it cannot be calculated again
+    public bool $outdated = false;
 
 
     /*
@@ -126,6 +132,8 @@ class result extends sandbox_value
     function api_mapper(array $json_array, user_message $msg): bool
     {
         parent::api_mapper($json_array, $msg);
+        // the backend sends the flag only for an outdated result
+        $this->outdated = (bool)($json_array[json_fields::OUTDATED] ?? false);
 
         if (array_key_exists(json_fields::FORMULA, $json_array)) {
             // the nested formula with the name is sent for a page request,
@@ -183,6 +191,19 @@ class result extends sandbox_value
         }
         */
         return $msg->is_ok();
+    }
+
+    /**
+     * set the phrases and the context of this result that a list answer names only once
+     * @param array $phr_of_fld the phrase objects by json field e.g. json_fields::CONTEXT, which are shared with other results
+     * @return void
+     */
+    function set_phrases_of_fields(array $phr_of_fld): void
+    {
+        parent::set_phrases_of_fields($phr_of_fld);
+        if (array_key_exists(json_fields::CONTEXT, $phr_of_fld) and $this->src_grp != null) {
+            $this->src_grp->set_lst($phr_of_fld[json_fields::CONTEXT]);
+        }
     }
 
     /**
@@ -271,11 +292,50 @@ class result extends sandbox_value
 
     /**
      * a result is shown by its own page, which names the formula that has calculated it
-     * @return int the view id of the default page of a result
+     * @return string the code id of the default page of a result
      */
-    protected function default_view_id(): int
+    protected function default_view_code_id(): string
     {
-        return views::RESULT_ID;
+        return views::RESULT;
+    }
+
+    /**
+     * the formula expression with the numbers used, below it with the term names (see
+     * formula_calc::expression_with_numbers) and the hint that the link shows the details on the page of the result
+     *
+     * @return string the tooltip of the link to the result, empty if the calculation is not known
+     */
+    protected function link_title(): string
+    {
+        $result = '';
+        if ($this->expression_numbers != '') {
+            $result = $this->expression_numbers . "\n" . msg_id::RESULT_TOOLTIP_DETAILS->text();
+        }
+        return $result;
+    }
+
+    /**
+     * the quality marks of the number and behind them the outdated mark, so that a table cell shows that the number
+     * cannot be calculated again
+     *
+     * @return string the html code of the marks, empty if the result has none
+     */
+    function quality_mark(): string
+    {
+        return parent::quality_mark() . $this->outdated_mark();
+    }
+
+    /**
+     * @return string the html code of the grey "!" with the explanation as the tooltip, empty for a current result
+     */
+    function outdated_mark(): string
+    {
+        $result = '';
+        if ($this->outdated) {
+            $html = new html_base();
+            $result = $html->sup($html->span(self::OUTDATED_MARK, styles::STYLE_GREY, msg_id::RESULT_OUTDATED->text()));
+        }
+        return $result;
     }
 
     /**
@@ -396,114 +456,6 @@ class result extends sandbox_value
     function btn_add(array $url_arr = [], string $base_url = ''): string
     {
         return '';
-    }
-
-
-    /*
-     * review
-     */
-
-    /**
-     * explain a formula result to the user
-     * create an HTML page that shows different levels of detail information for one formula result to explain to the user how the value is calculated
-     * @param array $url_arr the url vars of the calling page for the back link
-     */
-    function explain(int $lead_phr_id, user_message $msg, array $url_arr = []): string
-    {
-        $lib = new library();
-        $html = new html_base();
-
-        $result = '';
-
-        // display the leading word
-        // $lead_wrd =
-        // $lead_wrd->id()  = $lead_phr_id;
-        // $lead_wrd->usr = $this->get_user();
-        // $lead_wrd->load();
-        //$result .= $lead_phr_id->name();
-
-        // build the title
-        $title = '';
-        // add the words that specify the calculated value to the title
-        $val_phr_lst = clone $this->grp->phrase_list($msg);
-        $val_wrd_lst = $val_phr_lst->wrd_lst_all($msg);
-        $title .= $lib->dsp_array($val_wrd_lst->api_obj()->ex_measure_and_time_lst()->dsp_obj()->names_linked());
-        $time_phr = $lib->dsp_array($val_wrd_lst->dsp_obj()->time_lst()->names_linked());
-        if ($time_phr <> '') {
-            $title .= ' (' . $time_phr . ')';
-        }
-        $title .= ': ';
-        // add the value  to the title
-        $title .= $this->display();
-        $result .= $html->dsp_text_h1($title);
-        log_debug('explain the value for ' . $val_phr_lst->dsp_name() . ' based on ' . $this->src_grp->phrase_list()->dsp_name());
-
-        // display the measure and scaling of the value
-        if ($val_wrd_lst->has_percent()) {
-            $result .= 'from ' . $val_wrd_lst->api_obj()->measure_scale_lst()->dsp_obj()->display();
-        } else {
-            $result .= 'in ' . $val_wrd_lst->api_obj()->measure_scale_lst()->dsp_obj()->display();
-        }
-        $result .= '</br></br>' . "\n";
-
-        // display the formula with links
-        $frm = new formula();
-        $frm->load_by_id($this->frm->id(), $msg);
-        $frm_html = $frm;
-        $result .= ' based on</br>' . $frm_html->name_link($url_arr);
-        $result .= ' ' . $frm_html->dsp_text($msg, $url_arr) . "\n";
-        $result .= ' ' . $frm_html->btn_edit() . "\n";
-        $result .= '</br></br>' . "\n";
-
-        // load the formula element groups
-        // each element group can contain several elements
-        // e.g. for <journey time premium offset = "journey time average" / "journey time max premium" "percent">
-        // <"journey time max premium" "percent"> is one element group with two elements
-        // and these two elements together are used to select the value
-        $exp = $frm->expression($msg);
-        $elm_grp_lst = $exp->element_grp_lst($msg);
-        log_debug("elements loaded (" . $lib->dsp_count($elm_grp_lst->lst()) . " for " . $frm->ref_text() . ")");
-
-        $result .= ' where</br>';
-
-        // check the element consistency and if it fails, create a warning
-        if (!$this->src_grp->phrase_list()->is_empty()) {
-            log_warning("Missing source words for the calculated value " . $this->dsp_id(), "result->explain");
-        } else {
-
-            $elm_nbr = 0;
-            foreach ($elm_grp_lst->lst() as $elm_grp) {
-
-                // display the formula element names and create the element group object
-                $result .= $elm_grp->dsp_names($url_arr) . ' ';
-                log_debug('elm grp name "' . $elm_grp->dsp_names($url_arr) . '"');
-
-
-                // exclude the formula word from the words used to select the formula element values
-                // so reverse what has been done when saving the result
-                $this->src_grp->set_phrase_list(clone $this->src_grp->phrase_list());
-                $frm_wrd_id = $frm->name_wrd->id();
-                $this->src_grp->phrase_list()->diff_by_ids(array($frm_wrd_id));
-                log_debug('formula word "' . $frm->name_wrd->name() . '" excluded from ' . $this->src_grp->phrase_list()->dsp_name());
-
-                // select or guess the element time word if needed
-                log_debug('guess the time ... ');
-                $elm_time_phr = $this->src_grp->phrase_list()->assume_time($msg);
-
-                $elm_grp->set_phrase_list($this->src_grp->phrase_list());
-                $elm_grp->time_phr = $elm_time_phr;
-                $elm_grp->usr = $this->user();
-                log_debug('words set ' . $elm_grp->phrase_list()->dsp_name() . ' taken from the source and user "' . $elm_grp->usr->name . '"');
-
-                // finally, display the value used in the formula
-                $result .= ' = ' . $elm_grp->dsp_values_old($msg, $url_arr);
-                $result .= '</br>';
-                log_debug('next element');
-                $elm_nbr++;
-            }
-        }
-
-        return $result;
     }
 
 }

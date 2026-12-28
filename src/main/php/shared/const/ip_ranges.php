@@ -39,5 +39,7 @@ class ip_ranges
     const string TEST_START = '66.249.64.95';
     const string TEST_END = '66.249.64.95';
     const string TEST_REASON = 'too much damage from this IP';
+    // an address of the documentation range (RFC 5737), which the seed blacklist never has, for the import test
+    const string TEST_IMPORT = '192.0.2.1';
 
 }

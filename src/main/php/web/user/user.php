@@ -45,6 +45,7 @@ include_once html_paths::LOG . 'user_log_display.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SYSTEM . 'sys_log_list.php';
 //include_once html_paths::PHRASE . 'term.php';
+//include_once html_paths::VERB . 'verb.php';
 include_once html_paths::VIEW . 'view.php';
 include_once html_paths::SHARED_ENUM . 'user_profiles.php';
 include_once html_paths::SHARED_CONST . 'def.php';
@@ -66,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\web\phrase\term;
 use Zukunft\ZukunftCom\main\php\web\ref\source;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\system\sys_log_list;
+use Zukunft\ZukunftCom\main\php\web\verb\verb;
 use Zukunft\ZukunftCom\main\php\web\view\view;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
@@ -90,12 +92,9 @@ class user extends db_object
 
     // TODO Prio 1 allow only admin users to add or change other users
     // curl views
-    const string VIEW_ADD = views::USER_ADD;
-    const string VIEW_EDIT = views::USER_EDIT;
-    const string VIEW_DEL = views::USER_DEL;
-    const int VIEW_ADD_ID = views::USER_ADMIN_ADD_ID;
-    const int VIEW_EDIT_ID = views::USER_ADMIN_EDIT_ID;
-    const int VIEW_DEL_ID = views::USER_ADMIN_DEL_ID;
+    const string VIEW_ADD = views::USER_ADMIN_ADD;
+    const string VIEW_EDIT = views::USER_ADMIN_EDIT;
+    const string VIEW_DEL = views::USER_ADMIN_DEL;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::USER_ADD;
@@ -139,14 +138,12 @@ class user extends db_object
     public ?term $trm = null;       // the last term that the user has been looking at
     public ?view $msk = null;             // the last view that the user has been looking at
     public ?source $src = null;           // the last source that the user has been looking at
+    public ?verb $vrb = null;             // the last verb that the user has saved, the default of the next triple
 
     // the changes done by this user as loaded with the user for its page, so that the
     // all user overwrites column can be filled without a second backend call
     // (like the chg_log of a word, see ui_log::all_user_overwrites)
     public ?change_log_list $chg_log = null;
-
-    // TODO Prio 0 deprecate
-    public ?string $profile;
 
     /*
      * construct and map
@@ -192,8 +189,7 @@ class user extends db_object
         $this->trm = null;
         $this->msk = null;
         $this->src = null;
-
-        $this->profile = null;
+        $this->vrb = null;
     }
 
     /**
@@ -210,7 +206,7 @@ class user extends db_object
         if (array_key_exists(url_var::USER_TO_EDIT, $url_array)) {
             $url_array[url_var::ID] = $url_array[url_var::USER_TO_EDIT];
         }
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
@@ -245,7 +241,7 @@ class user extends db_object
             // an unchecked checkbox is not part of the form post,
             // so the flag is false if it is missing in a post of the admin user edit form
             // and it stays unchanged for all other posts e.g. the user settings
-            if (($url_array[url_var::MASK] ?? 0) == views::USER_ADMIN_EDIT_ID) {
+            if (url_var::view_code_id($url_array[url_var::MASK] ?? 0) === views::USER_ADMIN_EDIT) {
                 $this->uses_sandbox = array_key_exists(url_var::USER_USES_SANDBOX, $url_array);
             }
         }
@@ -391,6 +387,13 @@ class user extends db_object
             $this->src = $src;
         } else {
             $this->src = null;
+        }
+        if (array_key_exists(json_fields::VERB, $json_array)) {
+            $vrb = new verb();
+            $vrb->set_id($json_array[json_fields::VERB]);
+            $this->vrb = $vrb;
+        } else {
+            $this->vrb = null;
         }
 
         return $msg->is_ok();
@@ -614,6 +617,14 @@ class user extends db_object
     }
 
     /**
+     * @return bool true if the user may open the admin masks (views::ADMIN_MASK_CODE_IDS), e.g. to change a verb
+     */
+    function can_use_admin_masks(): bool
+    {
+        return ($this->is_admin() or $this->is_system() or $this->is_system_test());
+    }
+
+    /**
      * @returns bool true if the user is allowed to see the admin-only fields (the cached usage and
      *               impact numbers, see fields::LOG_ADMIN_ONLY) in the change log and the confirm
      *               change preview, because the cached numbers are system internals that would
@@ -774,6 +785,7 @@ class user extends db_object
         $vars[json_fields::TERM_ID] = $this->trm?->id();
         $vars[json_fields::VIEW_ID] = $this->msk?->id();
         $vars[json_fields::SOURCE_ID] = $this->src?->id();
+        $vars[json_fields::VERB] = $this->vrb?->id();
 
         // TODO Prio 1 use vars filter for all api array creation functions
         // TODO Prio 1 check if password should be included and in which form
@@ -788,7 +800,7 @@ class user extends db_object
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::USER_ID,
+        int|string $msk_id = views::USER,
         string $base_url = ''
     ): string
     {
@@ -802,9 +814,10 @@ class user extends db_object
      *
      * @param string $extra_hidden additional hidden fields to inject before the submit button e.g. the mask id and 9-prefixed back params
      * @param string $back_url when non-empty an "or go back" link is appended after "or signup"
+     * @param string $signup_url the url of the "or signup" link e.g. with the back params of the login
      * @return string the complete login form HTML followed by an "or signup" link
      */
-    function form_login(string $extra_hidden = '', string $back_url = ''): string
+    function form_login(string $extra_hidden = '', string $back_url = '', string $signup_url = api::SIGNUP_SCRIPT): string
     {
         global $mtr;
 
@@ -818,7 +831,7 @@ class user extends db_object
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
         $form_str .= $html->form_submit($mtr->txt(msg_id::FORM_NAME_LOGIN)) . $html->br2();
-        $or_signup = $mtr->txt(msg_id::OR) . ' ' . $html->ref(api::SIGNUP_SCRIPT, $mtr->txt(msg_id::SIGNUP));
+        $or_signup = $mtr->txt(msg_id::OR) . ' ' . $html->ref($signup_url, $mtr->txt(msg_id::SIGNUP));
         $or_back = '';
         if ($back_url !== '') {
             $or_back = ' ' . $mtr->txt(msg_id::OR) . ' ' . $mtr->txt(msg_id::GO) . ' ' . $html->ref($back_url, $mtr->txt(msg_id::BACK_LINK));
@@ -853,7 +866,7 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_PASSWORD_RE)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::SIGN_UP));
+        $form_str .= $html->button($mtr->txt(msg_id::SIGN_UP), html_base::INPUT_SUBMIT, name: url_var::POST_SUBMIT);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str);
     }
 
@@ -891,7 +904,8 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_PASSWORD_RE)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::ACTIVATE_SUBMIT));
+        $form_str .= $html->button($mtr->txt(msg_id::ACTIVATE_SUBMIT), html_base::INPUT_SUBMIT,
+            name: url_var::POST_SUBMIT);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str);
     }
 
@@ -914,7 +928,8 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_USER_EMAIL)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::RESET_SUBMIT));
+        $form_str .= $html->button($mtr->txt(msg_id::RESET_SUBMIT), html_base::INPUT_SUBMIT,
+            name: url_var::POST_SUBMIT);
         $cancel_url = $back_url !== '' ? $back_url : api::MAIN_SCRIPT;
         $or_cancel = ' ' . $mtr->txt(msg_id::OR) . ' ' . $mtr->txt(msg_id::CANCEL_AND_GO) . ' ' . $html->ref($cancel_url, $mtr->txt(msg_id::BACK_LINK));
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str) . $or_cancel;
@@ -997,7 +1012,7 @@ class user extends db_object
     function display(): string
     {
         $html = new html_base();
-        return $html->ref_view(views::USER_ID, $this->id, $this->name ?? '');
+        return $html->ref_view(views::USER, $this->id, $this->name ?? '');
     }
 
 

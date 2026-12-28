@@ -36,14 +36,19 @@ namespace Zukunft\ZukunftCom\main\php\web\user;
 
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
+include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
@@ -54,12 +59,17 @@ class user_message extends Message
     private array $txt;
     // array of informational messages shown even when is_ok() is true
     private array $info;
-    // array of informational messages as safe html e.g. with a link to the saved value
+    // array of informational messages as safe html e.g. the missing suggestions of the add word view
     private array $info_html;
+    // array of the confirmations of the writes that have succeeded as safe html e.g. with a link to the saved value,
+    // which are shown also below an issue of the same request, because the writes are done
+    private array $done_html;
     // the prime database row that has caused the user message
     private int|string $db_row_id;
 
     public ?user $usr;
+    // the code id of the language of the page url (url_var::LANGUAGE) for the api calls; null if the url names none
+    public ?string $lan = null;
 
     // a list of solutions suggested by the program
     //private user_actions $actions;
@@ -75,6 +85,7 @@ class user_message extends Message
         $this->txt = [];
         $this->info = [];
         $this->info_html = [];
+        $this->done_html = [];
         if ($txt !== '') {
             $this->txt[] = $txt;
             $this->set_not_ok();
@@ -97,7 +108,34 @@ class user_message extends Message
         $this->txt = [];
         $this->info = [];
         $this->info_html = [];
+        $this->done_html = [];
         $this->db_row_id = 0;
+    }
+
+    /**
+     * an empty message of the same request e.g. for a buffer that is merged back, like the backend clone_reset
+     * @return user_message without messages, but with the same user and the same language of the page,
+     *                      so that an api call with the buffer is in the language of the page
+     */
+    function clone_reset(): user_message
+    {
+        $msg = new user_message($this->usr);
+        $msg->lan = $this->lan;
+        return $msg;
+    }
+
+    /**
+     * so that a page offers no link to an admin mask that the requesting user cannot open (see frontend::admin_mask_denied)
+     * @param string $msk_code_id the code id of the view that a link opens
+     * @return bool true if the view is no admin mask or the requesting user may open the admin masks
+     */
+    function can_open_mask(string $msk_code_id): bool
+    {
+        $can_open = true;
+        if (in_array($msk_code_id, views::ADMIN_MASK_CODE_IDS, true)) {
+            $can_open = ($this->usr !== null and $this->usr->can_use_admin_masks());
+        }
+        return $can_open;
     }
 
 
@@ -207,14 +245,16 @@ class user_message extends Message
      */
     function add_err_with_vars(?msg_id $msg_id, array $var_lst): void
     {
-        $this->add($msg_id, $var_lst, true);
-        $msg = $this->get_last_message_translated();
-        log_err($msg);
+        $this->add_with_severity($msg_id, $var_lst, msg_id::ERROR);
+        $msg_txt = $this->get_last_message_translated();
+        // on the message, so that a test that expects the error keeps it instead of counting it (test_base::assert_log_err)
+        log_err_on_msg($msg_txt, $this);
     }
 
     /**
      * add a warning message with variables
      * and add the translated message to the log so that the admin can also see it
+     * a finding in the data or the refusal of a change of the user, which the admin cannot act on, uses add_finding_with_vars
      *
      * @param msg_id|null $msg_id the message text to add
      * @param array $var_lst the vars that should be added to the message text
@@ -222,9 +262,9 @@ class user_message extends Message
      */
     function add_warning_with_vars(?msg_id $msg_id, array $var_lst): void
     {
-        $this->add($msg_id, $var_lst, true);
+        $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
         $msg = $this->get_last_message_translated();
-        log_warning($msg);
+        log_warning_on_msg($msg, $this);
     }
 
     /**
@@ -286,6 +326,20 @@ class user_message extends Message
         }
     }
 
+    /**
+     * @return string the translated messages with vars in the language of the page, if it has a translation file,
+     *                else in the language of the translator
+     */
+    function var_message_text(): string
+    {
+        global $mtr;
+        $lan = $this->lan ?? '';
+        if ($lan != '' and !Translator::has_language_file($lan)) {
+            $lan = '';
+        }
+        return new library()->msg_var_text($this->get_all_var_messages(), $mtr, $lan);
+    }
+
     function get_last_info(): string
     {
         return !empty($this->info) ? end($this->info) : '';
@@ -307,6 +361,25 @@ class user_message extends Message
     function get_last_info_html(): string
     {
         return !empty($this->info_html) ? end($this->info_html) : '';
+    }
+
+    /**
+     * the confirmation of the writes that have succeeded e.g. the saved numbers of a calculator save, which is shown
+     * also below an issue of the same request, e.g. the error of another write; so only a caller that has written adds it
+     *
+     * @param string $html the confirmation as html that the caller guarantees to be safe: every text in it escaped
+     * @return void
+     */
+    function add_done_html(string $html): void
+    {
+        if ($html !== '' and !in_array($html, $this->done_html)) {
+            $this->done_html[] = $html;
+        }
+    }
+
+    function get_last_done_html(): string
+    {
+        return !empty($this->done_html) ? end($this->done_html) : '';
     }
 
     /**
@@ -337,7 +410,7 @@ class user_message extends Message
     {
         $has_error = !$this->is_ok();
         $has_var_msg = !empty($this->msg_var_lst);
-        $has_info_txt = (!empty($this->info) or !empty($this->info_html));
+        $has_info_txt = (!empty($this->info) or !empty($this->info_html) or !empty($this->done_html));
         return $has_error || $has_var_msg || $has_info_txt;
     }
 
@@ -353,7 +426,7 @@ class user_message extends Message
             $this->add_message_text($msg_text);
         }
         foreach ($msg_to_add->get_all_var_messages() as $msg_var) {
-            $this->add($msg_var[0], $msg_var[1], $msg_to_add->is_ok());
+            $this->add_with_severity($msg_var[0], $msg_var[1], $this->severity($msg_var));
         }
         // e.g. the refused save of a setting of the pod, which the backend reports without vars;
         // only appended, because combine_status below keeps the status and an info id is no error

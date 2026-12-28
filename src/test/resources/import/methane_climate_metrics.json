@@ -25,21 +25,26 @@
     { "name": "year", "type": "measure_unit" },
     { "name": "degree", "type": "measure_unit" },
     { "name": "temperature" },
-    { "name": "warming" },
-    { "name": "global" },
+    { "name": "climate" },
+    { "name": "warmer" },
     { "name": "lifetime" },
-    {
-      "name": "CO2-eq",
-      "description": "Kohlendioxid-Äquivalent zur Vergleichbarkeit verschiedener Treibhausgase."
-    },
+    { "name": "CO2" },
+    { "name": "equivalent" },
     { "name": "total" }
   ],
   "triples": [
     {
+      "name": "CO2-eq",
+      "description": "Kohlendioxid-Äquivalent zur Vergleichbarkeit verschiedener Treibhausgase.",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
       "name": "global warming",
-      "from": "warming",
-      "verb": "kind of",
-      "to": "global"
+      "from": "climate",
+      "verb": "can get",
+      "to": "warmer"
     },
     {
       "name": "methane emission",

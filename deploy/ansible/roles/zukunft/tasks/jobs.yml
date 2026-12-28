@@ -1,0 +1,27 @@
+---
+- name: Read the systemd units of the backend job scheduler
+  ansible.builtin.slurp:
+    src: "{{ zukunft_www_root }}/deploy/systemd/{{ item }}"
+  register: zukunft_job_units
+  loop:
+    - zukunft-jobs.service
+    - zukunft-jobs.timer
+
+- name: Install the units with the web root and the web user of this pod
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/{{ item.item }}
+    content: "{{ item.content | b64decode | replace('/var/www/html', zukunft_www_root) | replace('User=www-data', 'User=' ~ zukunft_web_user) | replace('Group=www-data', 'Group=' ~ zukunft_web_user) | replace('postgresql.service', 'mariadb.service' if zukunft_db == 'mariadb' else 'postgresql.service') }}"
+    mode: "0644"
+  loop: "{{ zukunft_job_units.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  notify: Reload systemd
+
+- name: Activate the new units
+  ansible.builtin.meta: flush_handlers
+
+- name: Enable and start the backend job timer
+  ansible.builtin.systemd:
+    name: zukunft-jobs.timer
+    enabled: true
+    state: started

@@ -2,10 +2,10 @@
 
 /*
 
-    reset_db.php - drop and recreate the database.
+    reset_db.php - set up an empty database and, only in dev, drop and recreate an existing one.
     ------------
 
-    TODO Prio 1 FOR DEVELOPMENT ONLY! Remove completely before production.
+    In prod and test a database with any table is never changed (sql_db::setup_db, db_check::reset_allowed).
 
 
     This file is part of zukunft.com - calc with words
@@ -59,9 +59,17 @@ include_once test_paths::UTILS . 'all_tests.php';
 
 include_once test_paths::CREATE . 'test_db_load.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::DB . 'db_check.php';
+include_once paths::MODEL_SYSTEM . 'job_runner.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 global $db_con;
@@ -69,9 +77,13 @@ global $db_con;
 // init main objects
 $msg = new user_message();
 
+// this script is the setup of a new prod or test pod, so it may fill an empty database; only this process and not the
+// .env allows it, so that no page call and no job sets up the database at the same time (db_check::setup_allowed)
+putenv(ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON);
+
 // open database and display header
 $app = new test_app();
-$db_con = $app->start("db reset", $msg, true);
+$db_con = $app->start(test_app::DB_RESET, $msg, true);
 
 if ($db_con->is_open()) {
 
@@ -95,7 +107,10 @@ if ($db_con->is_open()) {
             $msg_ui = new user_message_ui($usr_ui);
             $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
 
-            if (getenv(ENVIRONMENT) == ENV_DEV) {
+            if (getenv(ENVIRONMENT) == ENV_DEV and !new db_check()->check_reset($db_con, $msg)) {
+                // e.g. a wrong ENV in the .env of a prod pod
+                test_app::stop_refused_reset($msg);
+            } elseif (getenv(ENVIRONMENT) == ENV_DEV) {
 
                 // run the unit tests and reset the database
                 $t = new all_tests();
@@ -107,10 +122,7 @@ if ($db_con->is_open()) {
                 // without login; a login before the recreate would point to a dropped session user
                 $t->api_login();
 
-                // create the test dataset to check the basic write functions
-                // TODO Prio 3 make sure that all are created by import instead
                 $t_db = new test_db_load($t);
-                $t_db->create_unit_test_db_entries($t);
 
                 // check and update the fixed csv files
                 // e.g. to have an indication which words might be missing due to the code changes
@@ -121,13 +133,19 @@ if ($db_con->is_open()) {
                 // e.g. if some words are missing due to different error handling
                 $t_db->csv_recreate($msg);
 
+                // create the test dataset to check the basic write functions
+                // after the csv check like in test.php, because e.g. the term view of the test user
+                // is no row of the reset and the fixed csv files would differ by the reset script
+                // TODO Prio 3 make sure that all are created by import instead
+                $t_db->create_unit_test_db_entries($t);
+
                 // check and update the api test files that still contain database ids which are
                 // not yet fixed e.g. the component ids that shift as soon as a component is added
                 // to a seed view, so that these files match the freshly reset database
                 $msg->usr = $t->usr1;
                 $t_db->update_files_with_not_yet_fixed_db_id($t, $msg);
 
-                // as the last step verify the type list api message against the fully reset database
+                // as the last check verify the type list api message against the fully reset database
                 // because src/test/resources/api/type_lists/type_lists.json is used by the unit tests
                 // if the type_list created by this reset_db script differs
                 // from the type_list created by test.php
@@ -135,6 +153,9 @@ if ($db_con->is_open()) {
                 // src/main/resources/db_code_links/change_fields.csv of the predefined fields
                 $msg->usr = $t->usr1;
                 $t_db->type_list_check($t, $msg);
+
+                // the passwords of the 0.0.2 sample users like at the end of test.php
+                new import_write_tests()->run_v002_user_hash($t);
 
                // end the admin session used for the api calls of the test scripts
                 $t->api_logout();
@@ -146,9 +167,12 @@ if ($db_con->is_open()) {
                     $t->dsp_result();
                 }
             } elseif (getenv(ENVIRONMENT) == ENV_UA) {
-                echo 'planned is an automatic copy from the corresponding production database to this user acceptance test database, but it is not yet implemented' . "\n";
+                echo 'a user acceptance test database is not reset, but replaced by a copy of the related production database with script/copy_prod_db.sh' . "\n";
+                // the errors of the setup by the db check, which the install counts
+                $t->dsp_internal_errors();
             } else {
                 echo 'Only admin users are allowed to reset the database' . "\n";
+                $t->dsp_internal_errors();
             }
 
         } else {
@@ -158,4 +182,8 @@ if ($db_con->is_open()) {
 
     // Closing connection
     $app->end($db_con, false);
+} else {
+    // never end silently, because the install would else go on with an empty database
+    echo 'The database has not been set up, because it could not be opened or its check has failed' . "\n";
+    exit(job_runner::EXIT_ERROR);
 }

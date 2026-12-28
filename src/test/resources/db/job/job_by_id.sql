@@ -9,6 +9,7 @@ PREPARE job_by_id (bigint) AS
                parameter,
                change_field_id,
                row_id,
+               row_ids,
                source_id,
                ref_id,
                priority

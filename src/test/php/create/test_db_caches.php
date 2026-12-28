@@ -125,12 +125,13 @@ class test_db_caches
     }
 
     /**
-     * @return db_cache_page a cached html page entry with all fields set
+     * @return db_cache_page a cached html page entry of a request without login with all fields set
      */
     function db_cache_page_filled(): db_cache_page
     {
         $db_cache_page = $this->db_cache_page();
         $db_cache_page->html_page = '<html><body>zukunft.com</body></html>';
+        $db_cache_page->usr_id = db_cache_page::NO_LOGIN;
         $db_cache_page->last_update = new DateTime(sys_log_tests::TV_TIME);
         return $db_cache_page;
     }

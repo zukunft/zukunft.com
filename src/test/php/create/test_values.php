@@ -37,8 +37,11 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_HELPER . 'config_numbers.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VALUE . 'value_geo.php';
@@ -48,25 +51,36 @@ include_once paths::MODEL_VALUE . 'value_time.php';
 include_once paths::MODEL_VALUE . 'value_time_series.php';
 include_once paths::MODEL_VALUE . 'value_ts_data.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::SHARED_CONST . 'groups.php';
 include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_HELPER . 'Config.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::SHARED_TYPES . 'share_types.php';
 include_once paths::SHARED . 'url_var.php';
+include_once html_paths::HELPER . 'config.php';
+include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VALUE . 'value.php';
 include_once html_paths::VALUE . 'value_list.php';
+include_once paths::MODEL_WORD . 'triple.php';
+include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 include_once test_paths::UTILS . 'test_lib.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_geo;
@@ -75,15 +89,19 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time_series;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_ts_data;
+use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
@@ -92,6 +110,10 @@ use DateTime;
 
 class test_values extends test_objects
 {
+
+    // a potential loss of poverty in trillion EUR that usr1 enters via the calculator, bigger than every loss of the
+    // ranking, so that poverty moves to the first row of the table of usr1
+    const float POVERTY_LOSS_CHANGED = 40;
 
     /*
      * cleanup
@@ -128,6 +150,19 @@ class test_values extends test_objects
         $t_grp = new test_groups($this->env);
         $grp = $t_grp->group_filled();
         return new value($this->env->usr1, round(values::PI_LONG, 13), $grp);
+    }
+
+    /**
+     * @return value the test value whose description also has a German translation e.g. as imported
+     */
+    function value_translated(): value
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->description = groups::TN_READ_COM . ' ' . languages::TRANSLATE;
+        $val = $this->value_with_description();
+        $val->grp()->trl_lst = new translation_list();
+        $val->grp()->trl_lst->add($trl);
+        return $val;
     }
 
     /**
@@ -185,6 +220,20 @@ class test_values extends test_objects
         $similar->remove($val);
         $val->values_similar = $similar;
         $val->results_related = $t_res->result_list();
+        return new value_ui($val->api_json([api_types::INCL_RELATED, api_types::TEST_MODE], $msg));
+    }
+
+    /**
+     * @return value_ui the standard test value as sent for its page with one result whose formula is known,
+     *                  so that the value detail page can name the formulas that use the value
+     */
+    function value_page_formula_ui(user_message $msg): value_ui
+    {
+        $t_res = new test_results($this->env);
+        $val = $this->value_pi();
+        $res_lst = new result_list($this->env->usr1);
+        $res_lst->add($t_res->result_main_max());
+        $val->results_related = $res_lst;
         return new value_ui($val->api_json([api_types::INCL_RELATED, api_types::TEST_MODE], $msg));
     }
 
@@ -249,7 +298,7 @@ class test_values extends test_objects
     function text_value_prime(): value_text
     {
         $t_grp = new test_groups($this->env);
-        $grp = $t_grp->group_prime_max();
+        $grp = $t_grp->group_prime_4();
         return new value_text($this->env->usr1, values::TEXT, $grp);
     }
 
@@ -281,12 +330,23 @@ class test_values extends test_objects
     }
 
     /**
-     * @return value with the maximal number of prime phrase
+     * @return value of the four phrases of Zurich, inhabitants, 2019 and million, which is no prime value,
+     *         because none of its phrase ids is at most group_id::FIRST_SLOT_MAX
      */
     function value_prime_max(): value
     {
         $t_grp = new test_groups($this->env);
         $grp = $t_grp->group_prime_max();
+        return new value($this->env->usr1, round(values::PI_LONG, 13), $grp);
+    }
+
+    /**
+     * @return value with the maximal number of prime phrases, saved in the prime table of four phrases
+     */
+    function value_prime_4(): value
+    {
+        $t_grp = new test_groups($this->env);
+        $grp = $t_grp->group_prime_4();
         return new value($this->env->usr1, round(values::PI_LONG, 13), $grp);
     }
 
@@ -303,9 +363,10 @@ class test_values extends test_objects
 
     function value_add(phrase $phr): value
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $lst = new phrase_list($this->env->usr1);
         $lst->add($phr);
-        $grp = $lst->get_grp_id(false);
+        $grp = $lst->get_grp_id($msg, false);
         return new value($this->env->usr1, values::SAMPLE_FLOAT, $grp);
     }
 
@@ -356,11 +417,12 @@ class test_values extends test_objects
      */
     function value_for_phrases(array $phrases, float $number = values::SAMPLE_FLOAT): value
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $lst = new phrase_list($this->env->usr1);
         foreach ($phrases as $phr) {
             $lst->add($phr);
         }
-        $grp = $lst->get_grp_id(false);
+        $grp = $lst->get_grp_id($msg, false);
         return new value($this->env->usr1, $number, $grp);
     }
 
@@ -385,8 +447,9 @@ class test_values extends test_objects
      */
     function config_ip_user_change(bool $permitted): config_numbers
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $t_phr = new test_phrases($this->env);
-        $grp = $t_phr->phrase_list_ip_user_change()->get_grp_id(false);
+        $grp = $t_phr->phrase_list_ip_user_change()->get_grp_id($msg, false);
         $val = new value($this->env->usr1, (float)$permitted, $grp);
         $cfg = new config_numbers($this->env->usr1);
         // the config phrases have no database id, so the group id of the value is empty
@@ -416,9 +479,58 @@ class test_values extends test_objects
      */
     function config_switch_value(array $names, bool $allowed): value
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $t_phr = new test_phrases($this->env);
-        $grp = $t_phr->list_cache_switch($names)->get_grp_id(false);
+        $grp = $t_phr->list_cache_switch($names)->get_grp_id($msg, false);
         return new value($this->env->usr1, (float)$allowed, $grp);
+    }
+
+    /**
+     * the values that the import of the part of the start page of config.yaml creates, the last one first, because the
+     * database gives them in any order
+     *
+     * @param array $startup the part "startup" of config.yaml
+     * @return array the text values with their phrases, where each phrase name has the same id in every value
+     */
+    function startup_values(array $startup): array
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_wrd = new test_words($this->env);
+        $entries = $this->startup_entries($startup, triples::CONFIG_STARTUP_PATH);
+        $key_names = array_unique(array_merge(...array_column($entries, 0)));
+        $key_ids = array_flip(array_values($key_names));
+        $result = [];
+        foreach (array_reverse($entries) as [$names, $text]) {
+            $phr_lst = new phrase_list($this->env->usr1);
+            foreach ($names as $name) {
+                $id = test_words::CONFIG_KEY_ID_OFFSET + $key_ids[$name];
+                $phr_lst->add_by_name_direct($t_wrd->word_config_key($name, $id)->phrase(), $msg);
+            }
+            $grp = $phr_lst->get_grp_id($msg, false);
+            $result[] = new value_text($this->env->usr1, $text, $grp);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $part a part of config.yaml
+     * @param array $path the config.yaml keys above the part
+     * @return array the key path and the text of each value of the part, without the empty texts, which are not imported
+     */
+    private function startup_entries(array $part, array $path): array
+    {
+        $result = [];
+        unset($part[words::TOOLTIP_COMMENT]);
+        foreach ($part as $key => $entry) {
+            if ($key == words::SYS_CONF_VALUE) {
+                $result[] = [$path, $entry];
+            } elseif (is_array($entry)) {
+                $result = array_merge($result, $this->startup_entries($entry, [...$path, $key]));
+            } elseif ($entry != '') {
+                $result[] = [[...$path, $key], $entry];
+            }
+        }
+        return $result;
     }
 
     /**
@@ -430,10 +542,11 @@ class test_values extends test_objects
      */
     function config_switches_off(array $names_lst): config_numbers
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $t_phr = new test_phrases($this->env);
         $val_lst = [];
         foreach ($names_lst as $names) {
-            $grp = $t_phr->list_cache_switch($names)->get_grp_id(false);
+            $grp = $t_phr->list_cache_switch($names)->get_grp_id($msg, false);
             $val_lst[] = new value($this->env->usr1, (float)false, $grp);
         }
         $cfg = new config_numbers($this->env->usr1);
@@ -718,8 +831,9 @@ class test_values extends test_objects
      */
     function value_ch_unscaled(): value
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $t_phr = new test_phrases($this->env);
-        $grp = $t_phr->ch_inhabitants_in_mio_2019_unscaled()->get_grp_id(false);
+        $grp = $t_phr->ch_inhabitants_in_mio_2019_unscaled()->get_grp_id($msg, false);
         return new value($this->env->usr1, values::CH_INHABITANTS_2019_IN_MIO, $grp);
     }
 
@@ -807,10 +921,29 @@ class test_values extends test_objects
     }
 
     /**
+     * the inhabitants of the city of Zurich as a measured value with the phrases of the result of
+     * test_results::result_list_zh_city_ui, so that both have the same phrase group and id
+     *
+     * @param float $number the measured number, which may differ from the result on purpose
+     * @return value_list_ui the frontend list with the one value
+     */
+    function value_list_zh_city_ui(float $number): value_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([
+            $t_trp->zh_city()->phrase(),
+            $t_wrd->word_inhabitant()->phrase()
+        ], $number));
+        return new test_lib()->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * the potential loss and the potential gain of every global problem of solution_prio.json,
      * so that the start page table of the global issues can be tested with the data that the
      * import creates: per problem the loss in trillion EUR and the gain of its solution in
-     * billion htp, the eight problems whose numbers are an estimate marked with "assumed"
+     * billion HTP, the eight problems whose numbers are an estimate marked with "assumed"
      *
      * @return value_list the cost and gain values of the global problems as defined in
      *         solution_prio.json, e.g. to test the start page table of the global issues
@@ -829,6 +962,35 @@ class test_values extends test_objects
     function value_list_solution_prio_other_rows(): value_list
     {
         return $this->value_list_of_rows(array_slice($this->solution_prio_rows(), 1));
+    }
+
+    /**
+     * the values of the start page whose first problem is shown from its results like in the
+     * database (see test_results::result_list_solution_prio_first_row_calc_ui): the other ranking
+     * rows and the two inputs of the formula "annual damage in money" of the first problem, the
+     * world GDP and the annual share of it that global warming costs: 105 * 30 % = 31.5
+     *
+     * @return value_list_ui the frontend values of the start page with the inputs of the first loss
+     */
+    function value_list_solution_prio_page_ui(): value_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->value_list_solution_prio_other_rows();
+        $lst->add($this->value_for_phrases([
+            $t_wrd->word_world()->phrase(),
+            $t_wrd->word_gdp()->phrase(),
+            $t_wrd->word_trillion()->phrase(),
+            $t_wrd->word_eur()->phrase()
+        ], 105));
+        $lst->add($this->value_for_phrases([
+            $t_trp->global_warming()->phrase(),
+            $t_wrd->word_percent()->phrase(),
+            $t_wrd->word_gdp()->phrase(),
+            $t_wrd->word_annual()->phrase()
+        ], 0.3));
+        $tl = new test_lib();
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
     }
 
     /**
@@ -916,7 +1078,7 @@ class test_values extends test_objects
      * @param phrase $problem the problem of the row
      * @param phrase $solution the solution of the row
      * @param bool $is_assumed true if the number is an estimate and not taken from a source
-     * @return array the phrases of the potential gain in billion htp
+     * @return array the phrases of the potential gain in billion HTP
      */
     function solution_prio_gain_phrases(phrase $problem, phrase $solution, bool $is_assumed): array
     {
@@ -942,6 +1104,64 @@ class test_values extends test_objects
     {
         $tl = new test_lib();
         return $tl->list_to_ui($this->value_list_solution_prio(), [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * the ranking values as the api sends them to usr1 after usr1 has changed the potential loss of poverty via the
+     * calculator; every other user still gets value_list_solution_prio_ui
+     *
+     * @return value_list_ui the frontend ranking values with the loss of poverty of usr1
+     */
+    function value_list_solution_prio_changed_loss_ui(): value_list_ui
+    {
+        $poverty_id = new test_words($this->env)->word_poverty()->phrase()->id();
+        $rows = [];
+        foreach ($this->solution_prio_rows() as [$problem, $loss_nbr, $solution, $gain_nbr, $is_assumed]) {
+            if ($problem->id() == $poverty_id) {
+                $loss_nbr = self::POVERTY_LOSS_CHANGED;
+            }
+            $rows[] = [$problem, $loss_nbr, $solution, $gain_nbr, $is_assumed];
+        }
+        return new test_lib()->list_to_ui($this->value_list_of_rows($rows), [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return phrase_list_ui the phrases of the ranking values and the sides of their triples as api/phraseList sends
+     *         them by their ids for a page in another language (value_list::load_lan_phrases): each with
+     *         test_phrases::RENAMED_SUFFIX behind its name, but with the same id
+     */
+    function phrase_list_solution_prio_renamed_ui(): phrase_list_ui
+    {
+        // the phrases of a value list of their own, so that no other test object gets the renamed names
+        $lst = $this->value_list_solution_prio_ui()->phrase_list_with_sides();
+        foreach ($lst->lst() as $phr) {
+            $phr->set_name($phr->name() . test_phrases::RENAMED_SUFFIX);
+        }
+        return $lst;
+    }
+
+    /**
+     * the ranking values with the loss of the last problem in billion EUR instead of 1.8 trillion EUR, so that the
+     * loss column mixes two scalings of one measure
+     *
+     * @return value_list_ui the frontend ranking values with one loss of another scaling
+     */
+    function value_list_solution_prio_mixed_scaling_ui(): value_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $tl = new test_lib();
+        $lst = $this->value_list_of_rows(array_slice($this->solution_prio_rows(), 0, -1));
+        $lst->add($this->value_for_phrases([
+            $t_trp->proprietary_software()->phrase(),
+            $t_trp->potential_loss()->phrase(),
+            $t_wrd->word_billion()->phrase(),
+            $t_wrd->word_eur()->phrase(),
+            $t_wrd->word_assumed()->phrase()
+        ], 1800));
+        $lst->add($this->value_for_phrases($this->solution_prio_gain_phrases(
+            $t_trp->proprietary_software()->phrase(), $t_trp->free_software()->phrase(), true), 3));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
     }
 
     /**
@@ -1131,7 +1351,7 @@ class test_values extends test_objects
      * the ranking values with the loss of the reason, the variance of the loss of the first problem
      * and per problem a number in each minor and marginal column, so that every selection of the
      * start page sub menus shows its own columns: the main tier the reason columns, the minor
-     * tier the loss in percent of the GDP and of the htp, the initial effort and the loss
+     * tier the loss in percent of the GDP and of the HTP, the initial effort and the loss
      * reduction, the full table the reward ratio, and the variance selection the bounds
      *
      * @return value_list the ranking values plus the numbers of every column tier and the variance bounds
@@ -1153,7 +1373,7 @@ class test_values extends test_objects
             $effort = round($gain_nbr * 10);
             $rows = [
                 [[$problem, $loss, $pct, $t_wrd->word_gdp()->phrase()], round($loss_nbr / 105, 3)],
-                [[$problem, $loss, $pct, $t_wrd->word_htp()->phrase()], round($loss_nbr / 210, 3)],
+                [[$problem, $loss, $t_trp->percent_htp()->phrase()], round($loss_nbr / 210, 3)],
                 [[$problem, $t_trp->loss_reduction()->phrase(), $pct], $reduction],
                 [[$problem, $t_trp->initial_effort()->phrase(), $t_trp->person_year()->phrase()], $effort],
                 [[$problem, $t_trp->reward_ratio()->phrase(), $t_wrd->word_trillion()->phrase(),
@@ -1231,7 +1451,7 @@ class test_values extends test_objects
 
     /**
      * the ranking values of the start page plus a number of a problem whose only column is the
-     * "cost" column, which is a main column, so that the simple table of the mayor columns
+     * "cost" column, which is a main column, so that the simple table of the major columns
      * would show the row of that number without any number
      *
      * @return value_list the ranking values plus one number in a main column
@@ -1369,11 +1589,11 @@ class test_values extends test_objects
     }
 
     /**
-     * the potential loss of global warming in two units, with the numbers of solution_prio.json:
+     * the potential loss of global warming in two units, with the numbers of solution_prio.json and values.json:
      * the absolute loss in trillion EUR and the loss as a share of the global happy time points,
      * so that a table with one column per unit can be tested
      *
-     * @return value_list the potential loss in trillion EUR and in percent htp
+     * @return value_list the potential loss in trillion EUR and in percent HTP
      */
     function value_list_two_units(): value_list
     {
@@ -1384,8 +1604,7 @@ class test_values extends test_objects
         $loss = $t_wrd->word_loss()->phrase();
         $eur_phr = [$problem, $potential, $loss, $t_wrd->word_trillion()->phrase(),
             $t_wrd->word_eur()->phrase(), $t_wrd->word_assumed()->phrase()];
-        $htp_phr = [$problem, $potential, $loss, $t_wrd->word_percent()->phrase(),
-            $t_wrd->word_htp()->phrase()];
+        $htp_phr = [$problem, $potential, $loss, $t_trp->percent_htp()->phrase()];
         $lst = new value_list($this->env->usr1);
         $lst->add($this->value_for_phrases($eur_phr, 2.2));
         $lst->add($this->value_for_phrases($htp_phr, -0.37));
@@ -1402,10 +1621,10 @@ class test_values extends test_objects
     }
 
     /**
-     * the potential loss like on the start page: in trillion EUR for two problems and in htp only
+     * the potential loss like on the start page: in trillion EUR for two problems and in HTP only
      * for global warming but with the biggest number, so that the unit of most values must lead
      *
-     * @return value_list the potential loss in trillion EUR of two problems and in htp of one
+     * @return value_list the potential loss in trillion EUR of two problems and in HTP of one
      */
     function value_list_unit_majority(): value_list
     {
@@ -1434,10 +1653,10 @@ class test_values extends test_objects
     }
 
     /**
-     * the potential gain like on the start page: in billion htp for two problems and in trillion
+     * the potential gain like on the start page: in billion HTP for two problems and in trillion
      * EUR only for global warming, so that only a unit definition can let the EUR column lead
      *
-     * @return value_list the potential gain in billion htp of two problems and in trillion EUR of one
+     * @return value_list the potential gain in billion HTP of two problems and in trillion EUR of one
      */
     function value_list_gain_units(): value_list
     {
@@ -1457,7 +1676,7 @@ class test_values extends test_objects
     }
 
     /**
-     * @return value_list_ui the potential gain mostly in billion htp for frontend unit testing
+     * @return value_list_ui the potential gain mostly in billion HTP for frontend unit testing
      */
     function value_list_gain_units_ui(): value_list_ui
     {
@@ -1559,6 +1778,29 @@ class test_values extends test_objects
     }
 
     /**
+     * the potential loss of the solution of global warming and two confidence values of the loss
+     * that qualify no value, because each names a place that the loss does not name
+     *
+     * @return value_list_ui the loss and two confidence values without a qualified value
+     */
+    function value_list_confidence_unmatched_ui(): value_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $problem = $t_trp->global_warming()->phrase();
+        $potential = $t_wrd->word_potential()->phrase();
+        $loss = $t_wrd->word_loss()->phrase();
+        $conf = $t_wrd->word_confidence()->phrase();
+        $percent = $t_wrd->word_percent()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$problem, $t_trp->reduce_emissions()->phrase(), $potential, $loss,
+            $t_wrd->word_trillion()->phrase(), $t_wrd->word_eur()->phrase()], 2.2));
+        $lst->add($this->value_for_phrases([$problem, $t_wrd->word_zh()->phrase(), $potential, $loss, $conf, $percent], 0.2));
+        $lst->add($this->value_for_phrases([$problem, $t_wrd->word_ch()->phrase(), $potential, $loss, $conf, $percent], 0.3));
+        return new test_lib()->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * two values related to the word Zurich but assigned to phrases of a different impact
      * so that the sort by impact and the display on the default word page can be tested
      * @return value_list with values related to Zurich of a low and a high impact
@@ -1581,6 +1823,19 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the result panel width that the page Zurich (city) sets
+     */
+    function value_list_result_width_ui(): value_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $kw = new triple($this->env->usr1);
+        $kw->set(triple_names::CALC_RESULT_WIDTH_ID, triples::CALCULATOR_RESULT_WIDTH);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_trp->zh_city()->phrase(), $kw->phrase()], triple_names::CALC_RESULT_WIDTH));
+        return new test_lib()->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * the values of the assumption test (test_results::result_zh_scaled_ui): the value of the page
      * Zurich and the two values that the result uses without Zurich, the inhabitants without a
      * source, so assumed, and Bern with a source, so measured
@@ -1599,6 +1854,99 @@ class test_values extends test_objects
         $bern = $this->value_for_phrases([$t_wrd->word_bern()->phrase()], values::SAMPLE_FLOAT);
         $bern->set_source($t_src->source_reserved());
         $lst->add($bern);
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * the values of the list function test (formula_calc::list_values): two values of the inhabitants of
+     * the context of result_zh_sum_ui, which differ by a phrase each, the same fact with a confidence and another value
+     * without the context
+     *
+     * @param bool $with_qualified true to add the second value with one more phrase, like the expected count of a split agreement
+     * @return value_list_ui the frontend values for unit testing
+     */
+    function value_list_list_function_ui(bool $with_qualified = false): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $ctx = [
+            $t_wrd->word_zh()->phrase(),
+            $t_trp->zh_city_low_impact()->phrase(),
+            $t_trp->company_zurich_high_impact()->phrase()
+        ];
+        $inh = $t_wrd->word_inhabitant()->phrase();
+        $kwh = $t_wrd->word_kwh()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([...$ctx, $inh, $t_wrd->word_2019()->phrase()], 10));
+        $lst->add($this->value_for_phrases([...$ctx, $inh, $kwh], 20));
+        $lst->add($this->value_for_phrases([...$ctx, $inh, $t_wrd->word_confidence()->phrase()], 30));
+        $lst->add($this->value_for_phrases([$inh], 40));
+        if ($with_qualified) {
+            $lst->add($this->value_for_phrases([...$ctx, $inh, $kwh, $t_wrd->word_2020()->phrase()], 50));
+        }
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * the values of the operand choice test (formula_calc::value_of): two values of the operand city of Zurich
+     * within the context of result_zh_sum_ui, of which only the second has the phrase Zurich of the result, like
+     * the target share of a child and the one of the whole portfolio, and a value with the phrase inhabitants of
+     * the result, which is outside the context
+     *
+     * @param bool $incl_result_phrase true to add the value in the context with the phrase Zurich of the result
+     * @return value_list_ui the frontend values for unit testing
+     */
+    function value_list_operand_choice_ui(bool $incl_result_phrase): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $zh = $t_wrd->word_zh()->phrase();
+        $city = $t_trp->zh_city_low_impact()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_trp->company_zurich_high_impact()->phrase(), $city], 10));
+        if ($incl_result_phrase) {
+            $lst->add($this->value_for_phrases([$zh, $city], 20));
+        }
+        $lst->add($this->value_for_phrases([$zh, $t_wrd->word_inhabitant()->phrase(), $city], 30));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * the values of the confidence test (ui_list::assumption_tag): an assumedvalue in kWh with its
+     * confidence in percent, and an assumed value of another phrase without a confidence
+     *
+     * @return value_list_ui the frontend values for unit testing
+     */
+    function value_list_unit_confidence_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $inh = $t_wrd->word_inhabitant()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$inh, $t_wrd->word_kwh()->phrase()], values::SAMPLE_INT));
+        $lst->add($this->value_for_phrases([$inh, $t_wrd->word_confidence()->phrase(), $t_wrd->word_percent()->phrase()]));
+        $lst->add($this->value_for_phrases([$t_wrd->word_bern()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * the values of the detail table test: the inhabitants of the canton of Bern, which do not name the page Zurich
+     *
+     * @param bool $with_year true to add a second value that also has the phrases of the cell
+     * @return value_list_ui the frontend values for unit testing
+     */
+    function value_list_bern_canton_ui(bool $with_year): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $phr_lst = [$t_wrd->word_bern()->phrase(), $t_wrd->word_inhabitant()->phrase(), $t_wrd->word_canton()->phrase()];
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases($phr_lst, values::SAMPLE_INT));
+        if ($with_year) {
+            $lst->add($this->value_for_phrases([...$phr_lst, $t_wrd->word_2019()->phrase()], values::SAMPLE_FLOAT));
+        }
         return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
     }
 
@@ -1640,6 +1988,219 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the values of the calculator input test with the highest number of the inhabitants field, so
+     *                       that the simple page shows it as a slider
+     */
+    function value_list_calculator_slider_ui(): value_list_ui
+    {
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([new test_words($this->env)->word_inhabitant()->phrase(),
+            new test_triples($this->env)->field_limit_up()->phrase()], values::CITY_ZH_INHABITANTS_2019 * 2));
+        return new test_lib()->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui two different numbers of the option 2020 that rank the same, which are numbers of other phrases
+     */
+    function value_list_calculator_option_tie_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $opt = $t_wrd->word_2020()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$opt, $t_wrd->word_bern()->phrase()], values::SAMPLE_INT));
+        $lst->add($this->value_for_phrases([$opt, $t_wrd->word_ge()->phrase()], values::SAMPLE_FLOAT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param float|null $calculated the number with the same phrases as the expected number, null for none
+     * @param bool $has_expected false for an expected value without a number
+     * @return value_list_ui the expected number and the calculated number of the check table test
+     */
+    function value_list_calculator_check_ui(?float $calculated, bool $has_expected = true): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $inh = $t_wrd->word_inhabitant()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $exp = $this->value_for_phrases([$inh, $t_wrd->word_expected()->phrase()]);
+        if (!$has_expected) {
+            $exp->set_number(null);
+        }
+        $lst->add($exp);
+        if ($calculated !== null) {
+            $lst->add($this->value_for_phrases([$inh], $calculated));
+        }
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param float $num the number of the warning phrase, above zero to show the warning
+     * @return value_list_ui the number of the page and the phrase of the warning test (test_triples::calculator_zh_warning)
+     */
+    function value_list_calculator_warning_ui(float $num): value_list_ui
+    {
+        $tl = new test_lib();
+        $inh = new test_words($this->env)->word_inhabitant()->phrase();
+        $page = new test_triples($this->env)->zh_city()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$page, $inh], $num));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui the values of the calculator input test and a number of the page, Bern and 2020, the
+     *         value phrase of the canton (canton side result), which makes Bern an instance of the repeated canton of
+     *         the page (calculator::is_instance)
+     */
+    function value_list_calculator_instance_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $page = new test_triples($this->env)->zh_city()->phrase();
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_bern()->phrase(), $t_wrd->word_2020()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param float $num the number of the verdict, below minus 10 for the first state, above 10 for the second and else the third
+     * @return value_list_ui the number and the threshold of the verdict and the ends of its meter from -100 to 100 (test_triples::calculator_zh_decision)
+     */
+    function value_list_calculator_verdict_ui(float $num): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $page = $t_trp->zh_city()->phrase();
+        $trp_by_name = [];
+        foreach ($t_trp->calculator_zh_decision() as $trp) {
+            $trp_by_name[$trp->name()] = $trp;
+        }
+        $scale = $trp_by_name[triple_names::CALC_VERDICT_SCALE]->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_inhabitant()->phrase()], $num));
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_2019()->phrase()], 10));
+        $lst->add($this->value_for_phrases([$scale, $t_trp->field_limit_down()->phrase()], -100));
+        $lst->add($this->value_for_phrases([$scale, $trp_by_name[triples::FIELD_LIMIT_UP]->phrase()], 100));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param bool $with_row true to add the decimals of the row of the inhabitants
+     * @return value_list_ui the decimals of the cell item of Bern, of the column 2019 and with $with_row of the row of the
+     *                       inhabitants of the decision page, like the vs. price column of the ABB share decision
+     */
+    function value_list_calculator_cell_decimals_ui(bool $with_row): value_list_ui
+    {
+        $tl = new test_lib();
+        $trp_by_name = [];
+        foreach ([...new test_triples($this->env)->calculator_zh_result(), ...new test_triples($this->env)->calculator_zh_decision()] as $trp) {
+            $trp_by_name[$trp->name()] = $trp;
+        }
+        $dec = $trp_by_name[triples::CALCULATOR_DECIMALS]->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$trp_by_name['Zurich row Bern cell inhabitants']->phrase(), $dec], 3));
+        $lst->add($this->value_for_phrases([$trp_by_name['Zurich column 2019']->phrase(), $dec], 2));
+        if ($with_row) {
+            $lst->add($this->value_for_phrases([new test_words($this->env)->word_inhabitant()->phrase(), $dec], 1));
+        }
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui the inhabitants of the preset 2019 of the decision page, which the preset link of the
+     *                       server page sends in the url, like [bull case, EPS 2027 estimate] of the ABB share decision
+     */
+    function value_list_calculator_preset_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_wrd->word_2019()->phrase(), $t_wrd->word_inhabitant()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui the values of the calculator tests with the inhabitants of the preset 2019, so that a scenario
+     *                       shows the page with the number of the preset, like each preset of the NPP vote in the editor pdf,
+     *                       and the own number of the field with its field value phrase 2019 and the page phrase Zurich,
+     *                       which differs from the number of the preset
+     */
+    function value_list_calculator_scenario_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $y2019 = $t_wrd->word_2019()->phrase();
+        $inhab = $t_wrd->word_inhabitant()->phrase();
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([$t_wrd->word_zh()->phrase(), $inhab, $y2019], values::CITY_ZH_INHABITANTS_2019));
+        $lst->add($this->value_for_phrases([$y2019, $inhab], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param bool $tie true if both values have one phrase more than the preset and the field, so that none has the fewest
+     * @return value_list_ui the inhabitants of the preset 2019 and another number of them for the canton, like the
+     *                       construction cost of the ETH low scenario of the NPP vote next to the value of its source
+     */
+    function value_list_calculator_preset_two_ui(bool $tie = false): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $preset = [$t_wrd->word_2019()->phrase(), $t_wrd->word_inhabitant()->phrase()];
+        $first = $preset;
+        if ($tie) {
+            $first[] = $t_wrd->word_percent()->phrase();
+        }
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases($first, values::SAMPLE_INT));
+        $lst->add($this->value_for_phrases([...$preset, $t_wrd->word_canton()->phrase()], 70));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param float $share the share e.g. 0.004 for a change that rounds to zero percent
+     * @return value_list_ui the share of the inhabitants of the page in percent, which a text and a sensitivity cell
+     *                       show in percent, like the upside of the ABB share decision
+     */
+    function value_list_calculator_percent_ui(float $share = values::SAMPLE_PCT): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $page = new test_triples($this->env)->zh_city()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_inhabitant()->phrase(), $t_wrd->word_percent()->phrase()], $share));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui a number of the inhabitants without the page phrase, like the value of a study that a field
+     *                       would show, e.g. the capital cost of the BAK base case next to the result of the NPP vote page
+     */
+    function value_list_calculator_study_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_wrd->word_canton()->phrase(), $t_wrd->word_inhabitant()->phrase()], 70));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui the number of the option 2020 of the phrase selector canton (test_triples::calculator_zh_input)
+     */
+    function value_list_calculator_option_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_wrd->word_canton()->phrase(), $t_wrd->word_2020()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * the config of a pod that switches the javascript of the calculator pages off, which config.yaml allows by default
      *
      * @return value_list the config values, which the frontend config reads from their api message
@@ -1654,6 +2215,26 @@ class test_values extends test_objects
     }
 
     /**
+     * the config of a user with the view that a link opens for a phrase with a simple calculator
+     * (config.yaml user > default > frontend > for calculator > view name)
+     *
+     * @param string $msk_name the name of the view e.g. views::CALCULATOR_NAME for the full page
+     * @return value_list the config values, which the frontend config reads from their api message
+     */
+    function value_list_config_calculator_view(string $msk_name): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::USER, words::DEFAULT, words::FRONTEND, triples::FOR_CALCULATOR, triples::VIEW_NAME];
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_digits, because add() skips a value without a group name
+        $lst->set_lst([
+            new value_text($this->env->usr1, $msk_name, $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
      * the config of a pod that overwrites the digits of the default and of the precise tier
      * (config.yaml number format > digits) by one more digit than the fallback; both have the
      * path of a user default value, so the path of the precise tier contains the default key too
@@ -1662,6 +2243,7 @@ class test_values extends test_objects
      */
     function value_list_config_digits(): value_list
     {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
         $t_phr = new test_phrases($this->env);
         $path = [words::DEFAULT, triples::NUMBER_FORMAT, words::DIGITS];
         $lst = new value_list($this->env->usr1);
@@ -1669,9 +2251,127 @@ class test_values extends test_objects
         // set directly like config_cache_switch, because add() skips a value without a group name
         $lst->set_lst([
             new value($this->env->usr1, shared_config::PRECISE_DIGITS + 1,
-                $t_phr->list_cache_switch([...$path, words::PRECISE])->get_grp_id(false)),
+                $t_phr->list_cache_switch([...$path, words::PRECISE])->get_grp_id($msg, false)),
             new value($this->env->usr1, shared_config::DEFAULT_DIGITS + 1,
-                $t_phr->list_cache_switch($path)->get_grp_id(false)),
+                $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
+     * @return value_list the config of a pod that rounds a split of shares to one decimal more than the shared config
+     *                    const (config.yaml number format > high round)
+     */
+    function value_list_config_high_round(): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::DEFAULT, triples::NUMBER_FORMAT, triples::HIGH_ROUND];
+        $lst = new value_list($this->env->usr1);
+        // set directly like config_cache_switch, because add() skips a value without a group name
+        $lst->set_lst([
+            new value($this->env->usr1, shared_config::DEFAULT_HIGH_ROUND + 1,
+                $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
+     * the config of a pod that sets one text e.g. the font or a colour of the pages
+     * (config.yaml user > default > frontend > layout > font)
+     *
+     * @param array $keys the config.yaml keys below user > default > frontend > layout e.g. [words::FONT]
+     * @param string $text the text of the config value e.g. "Segoe UI", sans-serif
+     * @return value_list the config values, which the frontend config reads from their api message
+     */
+    function value_list_config_text(array $keys, string $text): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::USER, words::DEFAULT, words::FRONTEND, words::LAYOUT, ...$keys];
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_digits, because add() skips a value without a group name
+        $lst->set_lst([
+            new value_text($this->env->usr1, $text, $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
+     * the config of a pod with the explanation of the start view below its title
+     * (config.yaml startup > pinned views > problems > description, see ui_list::START_INTRO_NAMES)
+     *
+     * @param string $text the description of the pinned start view e.g. "This is a priority list ..."
+     * @return value_list the config value, which the frontend config reads from its api message
+     */
+    function value_list_config_start_intro(string $text): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::STARTUP, triples::PINNED_VIEWS, triples::PINNED_START_VIEW, words::DESCRIPTION];
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_text, because add() skips a value without a group name
+        $lst->set_lst([
+            new value_text($this->env->usr1, $text, $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
+     * the config of a pod with the explanation of the start view in German below the code id of the language and in
+     * the default language (config.yaml startup > pinned views > problems > de > description, see
+     * ui_list::start_intro_text); the German text comes first, so that the text of the view itself is not found by
+     * the order
+     *
+     * @param string $text the description of the pinned start view itself, '' for a config without it
+     * @param string $text_de the description of the pinned start view below the code id of German
+     * @return value_list the config values, which the frontend config reads from their api message
+     */
+    function value_list_config_start_intro_de(string $text, string $text_de): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::STARTUP, triples::PINNED_VIEWS, triples::PINNED_START_VIEW, words::DESCRIPTION];
+        // the code id of the language last, because the config keys get their ids by their position in the path
+        $path_de = [...$path, languages::TRANSLATE];
+        $val_lst = [new value_text($this->env->usr1, $text_de, $t_phr->list_cache_switch($path_de)->get_grp_id($msg, false))];
+        if ($text != '') {
+            $val_lst[] = new value_text($this->env->usr1, $text, $t_phr->list_cache_switch($path)->get_grp_id($msg, false));
+        }
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_start_intro, because add() skips a value without a group name
+        $lst->set_lst($val_lst);
+        return $lst;
+    }
+
+    /**
+     * @param string $text the description of the pinned start view itself, '' for a config without it
+     * @param string $text_de the description of the pinned start view below the code id of German
+     * @return config_ui the frontend config with the explanation of the start view (see value_list_config_start_intro_de)
+     */
+    function config_start_intro_de_ui(string $text, string $text_de): config_ui
+    {
+        $lst = $this->value_list_config_start_intro_de($text, $text_de);
+        return new config_ui($lst->api_json([api_types::INCL_PHRASES]));
+    }
+
+    /**
+     * the config of a pod that sets one number e.g. the dark or light mode of the pages
+     * (config.yaml user > default > frontend > layout > colour mode)
+     *
+     * @param array $keys the config.yaml keys below user > default > frontend > layout e.g. [triples::COLOUR_MODE]
+     * @param float $number the number of the config value e.g. def::MODE_DARK
+     * @return value_list the config values, which the frontend config reads from their api message
+     */
+    function value_list_config_number(array $keys, float $number): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::USER, words::DEFAULT, words::FRONTEND, words::LAYOUT, ...$keys];
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_digits, because add() skips a value without a group name
+        $lst->set_lst([
+            new value($this->env->usr1, $number, $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
         ]);
         return $lst;
     }

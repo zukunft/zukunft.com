@@ -47,6 +47,8 @@ include_once paths::SHARED_CONST . 'impacts.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'chart_types.php';
+include_once paths::SHARED_ENUM . 'table_orders.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
@@ -57,6 +59,7 @@ include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'triple_list.php';
 include_once test_paths::CREATE . 'test_const.php';
+include_once test_paths::CREATE . 'test_verbs.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
@@ -72,6 +75,8 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
+use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
@@ -103,21 +108,11 @@ class test_triples extends test_objects
         parent::cleanup_objects($ts, triple_names::TEST_TRIPLES, new triple($this->env->usr1));
 
         // cleanup all triples that use a test verb
-        $vrb = new verb();
-        $trp_lst = new triple_list($this->env->usr1);
-        $msg = new user_message();
-        foreach (verbs::TEST_VERBS as $name) {
-            $vrb->reset();
-            $vrb->load_by_name($name, $msg);
-            if ($vrb->has_id()) {
-                $trp_lst->load_by_verb( $vrb, $msg, true );
-                $trp_lst->del($msg);
-            }
-        }
+        new test_verbs($this->env)->cleanup_triples();
 
         // also clean up the words and verbs used for the triples
         $t_wrd = new test_words($this->env);
-        $t_wrd->cleanup($ts);
+        $t_wrd->cleanup_without_created($ts);
         parent::cleanup_objects($ts, [triple_names::SYSTEM_TEST_ADD_AUTO], new verb());
     }
 
@@ -142,6 +137,23 @@ class test_triples extends test_objects
         $trp->set_type(phrase_types::MATH_CONST, new user_message($this->env->usr1));
         global $sys;
         $trp->set_protection_id($sys->typ_lst->ptc_typ->id(protection_types::ADMIN));
+        return $trp;
+    }
+
+    /**
+     * @param int $depth the number of triple levels e.g. 8
+     * @return triple a triple whose from and to phrase is the triple one level below, down to the
+     *                main test triple, like the nested concepts of an XBRL import
+     */
+    function triple_nested(int $depth): triple
+    {
+        $trp = $this->triple();
+        for ($lvl = 1; $lvl < $depth; $lvl++) {
+            $upper = $this->triple();
+            $upper->set_from($trp->phrase());
+            $upper->set_to($trp->phrase());
+            $trp = $upper;
+        }
         return $trp;
     }
 
@@ -204,6 +216,7 @@ class test_triples extends test_objects
         global $sys;
         $trp = $this->triple();
         $trp->name_given = triple_names::MATH_CONST_GIVEN;
+        $trp->plural = triple_names::MATH_CONST_PLURAL;
         $trp->weight = 0.5;
         // the view with its name, because the export names the view
         $t_msk = new test_views($this->env);
@@ -248,6 +261,7 @@ class test_triples extends test_objects
         // overwrite the 'math const' given name of the filled base triple with the reserved test
         // given name so the workflow urls never carry seeded data
         $trp->name_given = triple_names::SYSTEM_TEST_ADD_GIVEN;
+        $trp->plural = triple_names::SYSTEM_TEST_ADD_PLURAL;
         $trp->set_code_id(triple_names::SYSTEM_TEST_ADD_CODE_ID, new user_message($this->env->usr1));
         $trp->set_from($t_wrd->word_filled_add()->phrase());
         $trp->set_to($t_wrd->word_filled_add_to()->phrase());
@@ -285,7 +299,8 @@ class test_triples extends test_objects
 
 
     /**
-     * TODO Prio 0 use $t_trp->filled() and a to_url function
+     * TODO Prio 2 use $t_trp->filled() as base object and a to_url function to create the array,
+     *      which needs a change of the rule "A test url array is built from the url_var keys" of docs/llm/coding.md
      * the filled triple url posted by the edit form in the second change_triple round, mirroring
      * test_words::fill_url_array: the first round did not touch the weight or the phrase type, so the
      * fill round adds them; the '8'-prefixed opening db values are taken from the change url so the
@@ -307,7 +322,8 @@ class test_triples extends test_objects
     }
 
     /**
-     * TODO Prio 0 use to_url function
+     * TODO Prio 2 use to_url function of the triple object (or create the to_url function if it does not yet exist),
+     *      which needs a change of the rule "A test url array is built from the url_var keys" of docs/llm/coding.md
      * the new triple fields posted by the add form on save and shown again in the confirm add view,
      * mirroring test_words::add_url_array; a triple is defined by its from phrase, verb and to phrase,
      * so those are posted instead of just a name (the reserved 'System Test Triple' name lets the
@@ -1011,6 +1027,14 @@ class test_triples extends test_objects
     }
 
     /**
+     * @return triple_ui the "Geneva (city)" triple for frontend unit testing e.g. of the wikipedia refresh
+     */
+    function triple_ge_ui(): triple_ui
+    {
+        return $this->page_ui($this->triple_ge());
+    }
+
+    /**
      * @return triple_ui the "US dollar" triple for frontend unit testing
      */
     function us_dollar_ui(): triple_ui
@@ -1072,6 +1096,23 @@ class test_triples extends test_objects
         $trp->set_from($t_wrd->word_percent_symbol()->phrase());
         $trp->set_verb($t_vrb->verb_is_symbol());
         $trp->set_to($t_wrd->word_percent()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "percent HTP" (percent of HTP) of the start page problem files, the one
+     *                percent phrase of a loss share of the happy time points
+     */
+    function percent_htp(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::PERCENT_HTP_ID, triple_names::PERCENT_HTP);
+        $trp->set_from($t_wrd->word_percent()->phrase());
+        $trp->set_verb($t_vrb->verb_of());
+        $trp->set_to($t_wrd->word_htp()->phrase());
+        $trp->set_type(phrase_types::PERCENT, new user_message($this->env->usr1));
         return $trp;
     }
 
@@ -1369,6 +1410,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::GLOBAL_PROBLEM_ID, triple_names::GLOBAL_PROBLEM);
+        $trp->set_code_id_db(triples::GLOBAL_PROBLEM_CODE_ID);
         $trp->set_from($t_wrd->word_problem()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_global()->phrase());
@@ -1384,6 +1426,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::GLOBAL_WARMING_ID, triple_names::GLOBAL_WARMING);
+        $trp->description = triple_names::GLOBAL_WARMING_COM;
         $trp->set_from($t_wrd->word_climate()->phrase());
         $trp->set_verb($t_vrb->verb_can_get());
         $trp->set_to($t_wrd->word_warmer()->phrase());
@@ -1483,12 +1526,13 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "mayor column (system)" - the tier of the columns shown on every screen
+     * @return triple "major column (system)" - the tier of the columns shown on every screen
      */
-    function column_mayor(): triple
+    function column_major(): triple
     {
         $trp = new triple($this->env->usr1);
-        $trp->set(triple_names::SYSTEM_COLUMN_MAYOR_ID, triple_names::SYSTEM_COLUMN_MAYOR);
+        $trp->set(triple_names::SYSTEM_COLUMN_MAJOR_ID, triple_names::SYSTEM_COLUMN_MAJOR);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         return $trp;
     }
 
@@ -1683,9 +1727,408 @@ class test_triples extends test_objects
         $assumptions = $this->calc_triple($id, 'Zurich assumptions', $zh, $has, $trp_kw);
         return [
             $trp_kw, $assumptions,
-            $this->calc_triple($id, 'Zurich assumption inhabitants', $assumptions->phrase(), $has, $t_wrd->word_inhabitant()->phrase()),
+            $this->calc_triple($id, triple_names::CALC_ZH_ASSUMPTION_INHABITANTS, $assumptions->phrase(), $has, $t_wrd->word_inhabitant()->phrase()),
             $this->calc_triple($id, 'field canton', $t_wrd->word_canton()->phrase(), $t_vrb->verb_can_be(), $this->field_phrase_selector_type()),
             $this->calc_triple($id, 'Zurich (city) uses 2020', $this->zh_city()->phrase(), $t_vrb->verb_uses(), $t_wrd->word_2020()->phrase()),
+        ];
+    }
+
+    /**
+     * @return triple[] the keyword, the download button of the inputs with its label and its hint that the button test adds to the calculator input test
+     */
+    function calculator_zh_button(): array
+    {
+        $has = new test_verbs($this->env)->verb_has();
+        $id = triple_names::CALC_BUTTON_FIRST_ID;
+        $kw = new triple($this->env->usr1);
+        $kw->set($id--, triples::CALCULATOR_DOWNLOAD);
+        $lbl = new triple($this->env->usr1);
+        $lbl->set($id--, triples::CALCULATOR_LABEL);
+        $grp = null;
+        $hint = null;
+        foreach ($this->calculator_zh() as $trp) {
+            if ($trp->get_to()?->name() == triples::CALCULATOR_INPUT) {
+                $grp = $trp;
+            }
+            if ($trp->name() == triples::CALCULATOR_HINT) {
+                $hint = $trp;
+            }
+        }
+        $btn = $this->calc_triple($id, 'Zurich inputs download', $grp->phrase(), $has, $kw);
+        $result = [$kw, $btn, $this->calc_triple($id, 'Zurich inputs download label', $btn->phrase(), $has, $lbl, triple_names::CALC_BUTTON_COM)];
+        $hint_id = triple_names::CALC_BUTTON_HINT_ID;
+        $result[] = $this->calc_triple($hint_id, 'Zurich inputs download hint', $btn->phrase(), $has, $hint, triple_names::CALC_BUTTON_HINT_COM);
+        $case_id = triple_names::CALC_CASE_FIRST_ID;
+        $kw = new triple($this->env->usr1);
+        $kw->set($case_id--, triples::CALCULATOR_CASE);
+        return [...$result, $kw, $this->calc_triple($case_id, 'Zurich inputs case', $grp->phrase(), $has, $kw)];
+    }
+
+    /**
+     * the unit settings of the unit place test: the page shows the units short, the input group in the first
+     * cell, and a row of the group in the row, in long form and as a link, which win over the group and the page
+     *
+     * @return array the unit keywords, the row and the triples to the keywords
+     */
+    function calculator_zh_unit(): array
+    {
+        $has = new test_verbs($this->env)->verb_has();
+        $id = triple_names::CALC_UNIT_FIRST_ID;
+        $kw = [];
+        foreach ([triples::CALCULATOR_UNIT_SHORT, triples::CALCULATOR_UNIT_IN_FIRST_CELL, triples::CALCULATOR_UNIT_IN_ROW,
+                     triples::CALCULATOR_UNIT_LONG, triples::CALCULATOR_UNIT_LINK] as $name) {
+            $kw[$name] = new triple($this->env->usr1);
+            $kw[$name]->set($id--, $name);
+        }
+        $grp = null;
+        foreach ($this->calculator_zh() as $trp) {
+            if ($trp->get_to()?->name() == triples::CALCULATOR_INPUT) {
+                $grp = $trp;
+            }
+        }
+        $row = new triple($this->env->usr1);
+        $row->set($id--, triple_names::CALC_UNIT_ROW);
+        $page = $this->zh_city()->phrase();
+        return [...array_values($kw), $row,
+            $this->calc_triple($id, 'Zurich unit short', $page, $has, $kw[triples::CALCULATOR_UNIT_SHORT]),
+            $this->calc_triple($id, 'Zurich inputs unit in first cell', $grp->phrase(), $has, $kw[triples::CALCULATOR_UNIT_IN_FIRST_CELL]),
+            $this->calc_triple($id, 'Zurich unit row in row', $row->phrase(), $has, $kw[triples::CALCULATOR_UNIT_IN_ROW]),
+            $this->calc_triple($id, 'Zurich unit row long', $row->phrase(), $has, $kw[triples::CALCULATOR_UNIT_LONG]),
+            $this->calc_triple($id, 'Zurich unit row link', $row->phrase(), $has, $kw[triples::CALCULATOR_UNIT_LINK])];
+    }
+
+    /**
+     * the page for a decision that the test adds to the calculation result test: a lead text, two
+     * supporting and one limiting argument, a preset, a slider of the inhabitants, the verdict of the
+     * inhabitants with the year 2019 as threshold and its meter, a cell and a difference column and a
+     * sensitivity table, and a page that is the case Bern of Zurich
+     *
+     * @return triple[] the keywords and the triples
+     */
+    function calculator_zh_decision(): array
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $has = $t_vrb->verb_has();
+        $with = $t_vrb->verb_with();
+        $follow = $t_vrb->verb_follow();
+        $zh = $t_wrd->word_zh()->phrase();
+        $be = $t_wrd->word_bern()->phrase();
+        $ge = $t_wrd->word_ge()->phrase();
+        $inhab = $t_wrd->word_inhabitant()->phrase();
+        $y2019 = $t_wrd->word_2019()->phrase();
+        $y2020 = $t_wrd->word_2020()->phrase();
+        $calc = [];
+        foreach ([...$this->calculator_zh(), ...$this->calculator_zh_result()] as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        $lbl = $calc[triples::CALCULATOR_LABEL];
+        $hint = $calc[triples::CALCULATOR_HINT];
+        $id = triple_names::CALC_DECISION_FIRST_ID;
+        $kw = [];
+        foreach ([triples::CALCULATOR_MORE, triples::CALCULATOR_ARGUMENT, triples::CALCULATOR_PRESET, triples::CALCULATOR_SLIDER,
+                     triples::CALCULATOR_VERDICT, triples::CALCULATOR_SCALE, triples::CALCULATOR_NOTE, triples::CALCULATOR_CELL,
+                     triples::CALCULATOR_DIFFERENCE, triples::CALCULATOR_SENSITIVITY, triples::FIELD_LIMIT_UP] as $name) {
+            $kw[$name] = new triple($this->env->usr1);
+            $kw[$name]->set($id--, $name);
+        }
+        // by a short key, so that one named list holds the triples of this large fixture
+        $add = function (string $key, string $name, phrase $from, verb $vrb, triple|phrase $to, string $com = '') use (&$id, &$kw) {
+            $kw[$key] = $this->calc_triple($id, $name, $from, $vrb, $to, $com);
+        };
+        $add('args', 'Zurich arguments', $zh, $has, $kw[triples::CALCULATOR_ARGUMENT]);
+        $add('pro 1', triple_names::CALC_PRO_FIRST, $be, $t_vrb->verb_supports(), $zh, triple_names::CALC_PRO_FIRST_COM);
+        $add('pro 2', triple_names::CALC_PRO_SECOND, $ge, $t_vrb->verb_supports(), $zh, triple_names::CALC_PRO_SECOND_COM);
+        $add('contra', triple_names::CALC_CONTRA, $be, $t_vrb->verb_limits(), $zh, triple_names::CALC_CONTRA_COM);
+        $add('arg 1', 'Zurich argument first', $kw['args']->phrase(), $has, $kw['pro 1']);
+        $add('arg 2', 'Zurich argument second', $kw['args']->phrase(), $has, $kw['pro 2']);
+        $add('arg 3', 'Zurich argument third', $kw['args']->phrase(), $has, $kw['contra']);
+        $add('more', 'Zurich more', $zh, $has, $kw[triples::CALCULATOR_MORE], triple_names::CALC_MORE_COM);
+        $add('args label', 'Zurich arguments label', $kw['args']->phrase(), $has, $lbl, triple_names::CALC_ARGUMENTS_LABEL);
+        $add('arg order', 'Zurich argument second order', $kw['arg 2']->phrase(), $follow, $kw['arg 1']->phrase());
+        $add('presets', 'Zurich presets', $zh, $has, $kw[triples::CALCULATOR_PRESET]);
+        $add('preset', 'Zurich preset 2019', $kw['presets']->phrase(), $has, $y2019);
+        $add('preset label', 'Zurich preset 2019 label', $kw['preset']->phrase(), $has, $lbl, triple_names::CALC_PRESET_LABEL);
+        $add('slider', 'Zurich input inhabitants slider', $calc[triple_names::CALC_ZH_INPUT_INHABITANTS]->phrase(), $has, $kw[triples::CALCULATOR_SLIDER]);
+        $add('verdict', 'Zurich verdict', $zh, $has, $kw[triples::CALCULATOR_VERDICT]);
+        $vd = $kw['verdict']->phrase();
+        $add('number', 'Zurich verdict number', $vd, $with, $inhab);
+        $add('limit', 'Zurich verdict limit', $vd, $with, $y2019);
+        $add('limit order', 'Zurich verdict limit order', $kw['limit']->phrase(), $follow, $kw['number']->phrase());
+        $add('yes', 'Zurich verdict yes', $vd, $has, $be);
+        $add('no', 'Zurich verdict no', $vd, $has, $ge);
+        $add('open', 'Zurich verdict open', $vd, $has, $y2020);
+        $add('no order', 'Zurich verdict no order', $kw['no']->phrase(), $follow, $kw['yes']->phrase());
+        $add('open order', 'Zurich verdict open order', $kw['open']->phrase(), $follow, $kw['no']->phrase());
+        $add('yes label', 'Zurich verdict yes label', $kw['yes']->phrase(), $has, $lbl, triple_names::CALC_VERDICT_YES);
+        $add('yes hint', 'Zurich verdict yes hint', $kw['yes']->phrase(), $has, $hint, triple_names::CALC_ZH_HINT_COM);
+        $add('note', 'Zurich verdict note', $vd, $has, $kw[triples::CALCULATOR_NOTE], triple_names::CALC_VERDICT_NOTE);
+        $add('scale', triple_names::CALC_VERDICT_SCALE, $vd, $has, $kw[triples::CALCULATOR_SCALE], triple_names::CALC_SCALE_COM);
+        $add('row cell', 'Zurich row Bern cell', $calc[triple_names::CALC_ZH_ROW_BE]->phrase(), $has, $kw[triples::CALCULATOR_CELL]);
+        $add('cell', 'Zurich row Bern cell inhabitants', $kw['row cell']->phrase(), $has, $inhab);
+        $add('cell column', 'Zurich row Bern cell column', $kw['cell']->phrase(), $with, $y2019);
+        $add('col diff', 'Zurich column difference', $calc['Zurich result columns']->phrase(), $has, $y2020);
+        $add('diff flag', 'Zurich column difference flag', $kw['col diff']->phrase(), $has, $kw[triples::CALCULATOR_DIFFERENCE]);
+        $add('sens', 'Zurich sensitivity', $zh, $has, $kw[triples::CALCULATOR_SENSITIVITY]);
+        $add('sens label', 'Zurich sensitivity label', $kw['sens']->phrase(), $has, $lbl, triple_names::CALC_SENSITIVITY_LABEL);
+        $add('rows', 'Zurich sensitivity rows', $kw['sens']->phrase(), $has, $inhab);
+        $add('cols', 'Zurich sensitivity columns', $kw['sens']->phrase(), $has, $y2019);
+        $add('cols order', 'Zurich sensitivity columns order', $kw['cols']->phrase(), $follow, $kw['rows']->phrase());
+        $add('row level', 'Zurich sensitivity row level', $kw['rows']->phrase(), $has, $be);
+        $add('col level', 'Zurich sensitivity column level', $kw['cols']->phrase(), $has, $ge);
+        $add('row label', 'Zurich sensitivity row level label', $kw['row level']->phrase(), $has, $lbl, triple_names::CALC_LEVEL_ROW_LABEL);
+        $add('col label', 'Zurich sensitivity column level label', $kw['col level']->phrase(), $has, $lbl, triple_names::CALC_LEVEL_COLUMN_LABEL);
+        $add('case', triple_names::CALC_CASE_PAGE, $zh, $t_vrb->verb_of(), $be);
+        // the keyword of the source order and its text at the end, so that no id above moves
+        $kw[triples::CALCULATOR_SOURCES] = new triple($this->env->usr1);
+        $kw[triples::CALCULATOR_SOURCES]->set($id--, triples::CALCULATOR_SOURCES);
+        $add('sources', 'Zurich sources', $zh, $has, $kw[triples::CALCULATOR_SOURCES], triple_names::CALC_SOURCES_COM);
+        // the label of the second state with a placeholder at the end, so that no id above moves
+        $add('no label', 'Zurich verdict no label', $kw['no']->phrase(), $has, $lbl, triple_names::CALC_VERDICT_NO);
+        // the flag and the label of the cell of Bern and the keyword of the decimals at the end, so that no id above moves
+        $kw[triples::CALCULATOR_DECIMALS] = new triple($this->env->usr1);
+        $kw[triples::CALCULATOR_DECIMALS]->set($id--, triples::CALCULATOR_DECIMALS);
+        $add('cell signed', 'Zurich row Bern cell inhabitants signed', $kw['cell']->phrase(), $has, $calc[triples::CALCULATOR_SIGNED]);
+        $add('cell label', 'Zurich row Bern cell inhabitants label', $kw['cell']->phrase(), $has, $lbl, triple_names::CALC_CELL_NOTE);
+        return array_values($kw);
+    }
+
+    /**
+     * the own table of Zurich (city): the columns 2020 and 2019 in this order and the sorting by the inhabitants
+     *
+     * @return triple[] the keywords and the triples
+     */
+    function table_definition_zh(): array
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $has = $t_vrb->verb_has();
+        $page = $this->zh_city()->phrase();
+        $id = triple_names::TABLE_DEFINITION_FIRST_ID;
+        $kw = [];
+        foreach ([triples::TABLE_COLUMN, triples::TABLE_SORT] as $name) {
+            $kw[$name] = new triple($this->env->usr1);
+            $kw[$name]->set($id--, $name);
+        }
+        $add = function (string $key, string $name, phrase $from, verb $vrb, triple|phrase $to) use (&$id, &$kw) {
+            $kw[$key] = $this->calc_triple($id, $name, $from, $vrb, $to);
+        };
+        $add('columns', 'Zurich city columns', $page, $has, $kw[triples::TABLE_COLUMN]);
+        $add('2019', 'Zurich city column 2019', $kw['columns']->phrase(), $has, $t_wrd->word_2019()->phrase());
+        $add('2020', 'Zurich city column 2020', $kw['columns']->phrase(), $has, $t_wrd->word_2020()->phrase());
+        $add('order', 'Zurich city column 2019 order', $kw['2019']->phrase(), $t_vrb->verb_follow(), $kw['2020']->phrase());
+        $add('sort', 'Zurich city sort', $page, $has, $kw[triples::TABLE_SORT]);
+        $add('by', triple_names::TABLE_SORT_ORDER, $t_wrd->word_bern()->phrase(), $t_vrb->verb_of(), $t_wrd->word_inhabitant()->phrase());
+        $add('sort item', 'Zurich city sort inhabitants', $kw['sort']->phrase(), $has, $kw['by']);
+        return array_values($kw);
+    }
+
+    /**
+     * @return triple "range bars" with the code id that selects the chart type (see chart_types)
+     */
+    function range_bars(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::RANGE_BARS_ID, triple_names::RANGE_BARS);
+        $trp->set_code_id_db(chart_types::RANGE_BARS->value);
+        return $trp;
+    }
+
+    /**
+     * @return triple "scatter plot" with the code id that selects the chart type (see chart_types)
+     */
+    function scatter_plot(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SCATTER_PLOT_ID, triple_names::SCATTER_PLOT);
+        $trp->set_code_id_db(chart_types::SCATTER->value);
+        return $trp;
+    }
+
+    /**
+     * @return triple "leverage plot" with the code id that selects the chart type (see chart_types)
+     */
+    function leverage_plot(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::LEVERAGE_PLOT_ID, triple_names::LEVERAGE_PLOT);
+        $trp->set_code_id_db(chart_types::LEVERAGE->value);
+        return $trp;
+    }
+
+    /**
+     * @return triple "numeric descending" with the code id that selects the sort condition (see table_orders)
+     */
+    function numeric_descending(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::NUMERIC_DESCENDING_ID, triple_names::NUMERIC_DESCENDING);
+        $trp->set_code_id_db(table_orders::NUMERIC_DESC->value);
+        return $trp;
+    }
+
+    /**
+     * the own table of Zurich (city) with columns that name their unit
+     *
+     * @param array $columns the own columns as triples or words in their order e.g. potential gain in HTP
+     * @return array the page phrase, the keyword, the group, the columns, the items and their follower triples
+     */
+    function table_definition_units(array $columns): array
+    {
+        $t_vrb = new test_verbs($this->env);
+        $has = $t_vrb->verb_has();
+        $page = $this->zh_city();
+        $id = triple_names::TABLE_OWN_COLUMNS_FIRST_ID;
+        $trp = new triple($this->env->usr1);
+        $trp->set($id--, triples::TABLE_COLUMN);
+        $group = $this->calc_triple($id, 'Zurich city unit columns', $page->phrase(), $has, $trp);
+        $result = [$page, $trp, $group];
+        $prev = null;
+        foreach ($columns as $col) {
+            $item = $this->calc_triple($id, 'Zurich city unit column ' . $col->name(), $group->phrase(), $has, $col->phrase());
+            $result = [...$result, $col, $item];
+            if ($prev != null) {
+                $result[] = $this->calc_triple($id, $item->name() . ' order', $item->phrase(), $t_vrb->verb_follow(), $prev);
+            }
+            $prev = $item;
+        }
+        return $result;
+    }
+
+    /**
+     * @return triple[] the keyword and the group of the check table that the check test adds to the calculator input test
+     */
+    function calculator_zh_check(): array
+    {
+        $id = triple_names::CALC_CHECK_FIRST_ID;
+        $kw = new triple($this->env->usr1);
+        $kw->set($id--, triples::CALCULATOR_CHECK);
+        $has = new test_verbs($this->env)->verb_has();
+        $grp = $this->calc_triple($id, 'Zurich check', $this->zh_city()->phrase(), $has, $kw);
+        $hint_id = triple_names::CALC_CHECK_HINT_FIRST_ID;
+        $kw_hint = new triple($this->env->usr1);
+        $kw_hint->set($hint_id--, triples::CALCULATOR_HINT);
+        return [$kw, $grp, $kw_hint, $this->calc_triple($hint_id, 'Zurich check hint', $grp->phrase(), $has, $kw_hint, triple_names::CALC_CHECK_HINT)];
+    }
+
+    /**
+     * @return triple[] the keyword and the warning of the inhabitants that the warning test adds to the calculator input test
+     */
+    function calculator_zh_warning(): array
+    {
+        $id = triple_names::CALC_WARNING_FIRST_ID;
+        $kw = new triple($this->env->usr1);
+        $kw->set($id--, triples::CALCULATOR_WARNING);
+        $wrn = $this->calc_triple($id, 'inhabitants warning', new test_words($this->env)->word_inhabitant()->phrase(),
+            new test_verbs($this->env)->verb_has(), $kw, triple_names::CALC_WARNING_COM);
+        return [$kw, $wrn];
+    }
+
+    /**
+     * the triples that the field type test adds to the calculator input test: the inhabitants are
+     * read only, 2019 is a checkbox and the canton is repeated with the instance Bern
+     *
+     * @return triple[] the keywords and the triples of the field types
+     */
+    function calculator_zh_fields(): array
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $has = $t_vrb->verb_has();
+        $id = triple_names::CALC_FIELDS_FIRST_ID;
+        $kw = [];
+        foreach ([triples::CALCULATOR_READ_ONLY, triples::CALCULATOR_CHECKBOX, triples::CALCULATOR_REPEAT, triples::CALCULATOR_COLOUR] as $name) {
+            $kw[$name] = new triple($this->env->usr1);
+            $kw[$name]->set($id--, $name);
+        }
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        return [
+            ...array_values($kw),
+            $this->calc_triple($id, 'Zurich input inhabitants read only', $calc[triple_names::CALC_ZH_INPUT_INHABITANTS]->phrase(),
+                $has, $kw[triples::CALCULATOR_READ_ONLY]),
+            $this->calc_triple($id, 'Zurich input inhabitants colour', $calc[triple_names::CALC_ZH_INPUT_INHABITANTS]->phrase(),
+                $has, $kw[triples::CALCULATOR_COLOUR]),
+            $this->calc_triple($id, 'Zurich input canton repeat', $calc[triple_names::CALC_ZH_INPUT_CANTON]->phrase(),
+                $has, $kw[triples::CALCULATOR_REPEAT], triple_names::CALC_ADD_LABEL),
+            $this->calc_triple($id, 'Bern canton instance', $t_wrd->word_bern()->phrase(), $t_vrb->verb_is(), $t_wrd->word_canton()->phrase()),
+            $this->calc_triple($id, 'Zurich below Bern', $t_wrd->word_zh()->phrase(), $t_vrb->verb_is(), $t_wrd->word_bern()->phrase()),
+            $this->calc_triple($id, 'field 2019', $t_wrd->word_2019()->phrase(), $t_vrb->verb_can_be(), $kw[triples::CALCULATOR_CHECKBOX]),
+        ];
+    }
+
+    /**
+     * the field type test with an own tag of the read only inhabitants, like measured of the trailing EPS of the ABB
+     * share decision; with ids of its own, so that no id of the field type test moves
+     *
+     * @return triple[] the triples of the field types, the keyword of the tag and the tag of the inhabitants
+     */
+    function calculator_zh_read_only_tag(): array
+    {
+        $id = triple_names::CALC_READ_ONLY_TAG_FIRST_ID;
+        $kw = new triple($this->env->usr1);
+        $kw->set($id--, triples::CALCULATOR_TAG);
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        return [
+            ...$this->calculator_zh_fields(),
+            $kw,
+            $this->calc_triple($id, 'Zurich input inhabitants tag', $calc[triple_names::CALC_ZH_INPUT_INHABITANTS]->phrase(),
+                new test_verbs($this->env)->verb_has(), $kw, triple_names::CALC_READ_ONLY_TAG),
+        ];
+    }
+
+    /**
+     * the field type test with Zurich as a second instance of the canton, a shorter name of Bern
+     * by the repeated item and the list of the imports
+     *
+     * @return triple[] the triples of the field types and the added keywords and triples
+     */
+    function calculator_zh_instances(): array
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $has = $t_vrb->verb_has();
+        $id = triple_names::CALC_INSTANCES_FIRST_ID;
+        $lbl = new triple($this->env->usr1);
+        $lbl->set($id--, triples::CALCULATOR_LABEL);
+        $kw = new triple($this->env->usr1);
+        $kw->set($id--, triples::CALCULATOR_FILE_IMPORT);
+        $kw_flags = [];
+        foreach ([triples::CALCULATOR_SIGNED, triples::CALCULATOR_COLUMN_UNIT, triples::CALCULATOR_HINT, triples::CALCULATOR_COLOUR] as $name) {
+            $kw_flags[$name] = new triple($this->env->usr1);
+            $kw_flags[$name]->set($id--, $name);
+        }
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        $short = $this->calc_triple($id, 'Zurich input canton Bern', $calc[triple_names::CALC_ZH_INPUT_CANTON]->phrase(), $has, $t_wrd->word_bern()->phrase());
+        $imports = $this->calc_triple($id, 'Zurich imports', $this->zh_city()->phrase(), $has, $kw);
+        $import = $this->calc_triple($id, 'Zurich import inhabitants', $imports->phrase(), $has, $t_wrd->word_inhabitant()->phrase());
+        $dia_col = $this->calc_triple($id, triple_names::CALC_DIAGRAM_COLUMN, $this->zh_city()->phrase(), $has, $t_wrd->word_inhabitant()->phrase());
+        return [
+            ...$this->calculator_zh_fields(),
+            $lbl,
+            $kw,
+            ...array_values($kw_flags),
+            $short,
+            $imports,
+            $import,
+            $this->calc_triple($id, 'Zurich input canton signed', $calc[triple_names::CALC_ZH_INPUT_CANTON]->phrase(), $has, $kw_flags[triples::CALCULATOR_SIGNED]),
+            $this->calc_triple($id, 'Zurich input canton unit', $calc[triple_names::CALC_ZH_INPUT_CANTON]->phrase(), $has, $kw_flags[triples::CALCULATOR_COLUMN_UNIT]),
+            $this->calc_triple($id, 'Zurich input canton colour', $calc[triple_names::CALC_ZH_INPUT_CANTON]->phrase(), $has, $kw_flags[triples::CALCULATOR_COLOUR]),
+            $dia_col,
+            $this->calc_triple($id, 'Zurich canton diagram column filter', $dia_col->phrase(), $t_vrb->verb_with(), $t_wrd->word_bern()->phrase()),
+            $this->calc_triple($id, 'Bern hint', $t_wrd->word_bern()->phrase(), $has, $kw_flags[triples::CALCULATOR_HINT], triple_names::CALC_ROW_HINT),
+            $this->calc_triple($id, 'Zurich canton instance', $t_wrd->word_zh()->phrase(), $t_vrb->verb_is(), $t_wrd->word_canton()->phrase()),
+            $this->calc_triple($id, 'Zurich input canton Bern label', $short->phrase(), $has, $lbl, triple_names::CALC_SHORT_LABEL),
+            $this->calc_triple($id, 'Zurich imports label', $imports->phrase(), $has, $lbl, triple_names::CALC_IMPORTS_LABEL),
+            $this->calc_triple($id, 'Zurich import inhabitants label', $import->phrase(), $has, $lbl, triple_names::CALC_IMPORT_LABEL),
         ];
     }
 
@@ -1726,6 +2169,132 @@ class test_triples extends test_objects
             // the column shows only the inhabitants of the canton, like a row of the main table with a filter
             $this->calc_triple($id, 'Zurich detail column inhabitants canton', $col->phrase(), $t_vrb->verb_with(), $t_wrd->word_canton()->phrase()),
         ];
+    }
+
+    /**
+     * @return triple[] the triples of the calculation result test with a colour on the detail column and a hint on the detail table
+     */
+    function calculator_zh_detail_style(): array
+    {
+        $has = new test_verbs($this->env)->verb_has();
+        $res = [];
+        foreach ($this->calculator_zh_result() as $trp) {
+            $res[$trp->name()] = $trp;
+        }
+        $id = triple_names::CALC_DETAIL_STYLE_FIRST_ID;
+        $colour = new triple($this->env->usr1);
+        $colour->set($id--, triples::CALCULATOR_COLOUR);
+        $hint = new triple($this->env->usr1);
+        $hint->set($id--, triples::CALCULATOR_HINT);
+        return [
+            ...array_values($res),
+            $colour,
+            $hint,
+            $this->calc_triple($id, 'Zurich detail column inhabitants colour', $res['Zurich detail column inhabitants']->phrase(), $has, $colour),
+            $this->calc_triple($id, 'Zurich detail city hint', $res['Zurich detail city']->phrase(), $has, $hint, triple_names::CALC_DETAIL_HINT),
+        ];
+    }
+
+    /**
+     * @return triple[] the triples of the calculation result test with the sign flag on the row inhabitants instead of on its group
+     */
+    function calculator_zh_signed_row(): array
+    {
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        $result = $this->calculator_zh_result();
+        foreach ($result as $trp) {
+            if ($trp->name() == 'Zurich rows city signed') {
+                $trp->set_from($calc[triple_names::CALC_ZH_ROW_INHABITANTS]->phrase());
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the triples that the proposed keyword test adds to the reader test (calculator_zh): the
+     * calculator keyword root, the proposed keyword calculator download from it, which the page does
+     * not show yet, and the triple from the inputs of Zurich to it, which is no input item
+     *
+     * @return triple[] the root, the proposed keyword and the triple to it
+     */
+    function calculator_zh_proposed(): array
+    {
+        $t_vrb = new test_verbs($this->env);
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        $id = triple_names::CALC_PROPOSED_FIRST_ID;
+        $trp = new triple($this->env->usr1);
+        $trp->set($id--, triple_names::CALC_PROPOSED_KEYWORD);
+        $trp->set_from($this->calculator_root()->phrase());
+        return [
+            $this->calculator_root(), $trp,
+            $this->calc_triple($id, triple_names::CALC_ZH_INPUTS_DOWNLOAD, $calc[triple_names::CALC_ZH_INPUTS]->phrase(),
+                $t_vrb->verb_has(), $trp),
+        ];
+    }
+
+    /**
+     * @return triple[] the keyword and the short label of the inhabitants that the simple page test adds to the decision test
+     */
+    function calculator_zh_simple(): array
+    {
+        $item = array_find($this->calculator_zh(), fn(triple $trp) => $trp->name() == triple_names::CALC_ZH_INPUT_INHABITANTS);
+        $id = triple_names::CALC_SIMPLE_FIRST_ID;
+        $trp_kw = new triple($this->env->usr1);
+        $trp_kw->set($id--, triples::CALCULATOR_SIMPLE);
+        return [
+            $trp_kw,
+            $this->calc_triple($id, 'Zurich input inhabitants simple', $item->phrase(),
+                new test_verbs($this->env)->verb_has(), $trp_kw, triple_names::CALC_SIMPLE_LABEL),
+        ];
+    }
+
+    /**
+     * @return triple "field limit up" - the property phrase of the highest number of a field
+     */
+    function field_limit_up(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CALC_SIMPLE_LIMIT_UP_ID, triples::FIELD_LIMIT_UP);
+        return $trp;
+    }
+
+    /**
+     * the triples that the number note test adds to the result test (calculator_zh_result): the
+     * keyword calculator number note and the note of the row inhabitants, which the label of the
+     * row shows behind the unit of its number
+     *
+     * @return triple[] the keyword and the note of the row
+     */
+    function calculator_zh_number_note(): array
+    {
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        $id = triple_names::CALC_NOTE_FIRST_ID;
+        $trp_kw = new triple($this->env->usr1);
+        $trp_kw->set($id--, triples::CALCULATOR_NUMBER_NOTE);
+        return [
+            $trp_kw,
+            $this->calc_triple($id, 'Zurich row inhabitants number note', $calc[triple_names::CALC_ZH_ROW_INHABITANTS]->phrase(),
+                new test_verbs($this->env)->verb_has(), $trp_kw, triple_names::CALC_INHABITANTS_NOTE_COM),
+        ];
+    }
+
+    /**
+     * @return triple "calculator (system)" - the calculator keyword root, from which every keyword is a triple
+     */
+    private function calculator_root(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CALC_ROOT_ID, triples::SYSTEM_CALCULATOR);
+        return $trp;
     }
 
     /**
@@ -1771,6 +2340,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MAIN_ID, triple_names::SYSTEM_COLUMN_MAIN);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MAIN_CODE_ID);
         return $trp;
     }
 
@@ -1781,6 +2351,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MINOR_ID, triple_names::SYSTEM_COLUMN_MINOR);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MINOR_CODE_ID);
         return $trp;
     }
 
@@ -1791,20 +2362,21 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_ID, triple_names::SYSTEM_COLUMN);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_CODE_ID);
         return $trp;
     }
 
     /**
-     * @return triple "mayor column (system)" with the "column (system)" it is a sub type of
+     * @return triple "major column (system)" with the "column (system)" it is a sub type of
      */
-    function column_tier_mayor(): triple
+    function column_tier_major(): triple
     {
         $t_wrd = new test_words($this->env);
         $t_vrb = new test_verbs($this->env);
-        $trp = $this->column_mayor();
+        $trp = $this->column_major();
         $trp->set_from($this->column_system()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($t_wrd->word_mayor()->phrase());
+        $trp->set_to($t_wrd->word_major()->phrase());
         return $trp;
     }
 
@@ -2011,6 +2583,93 @@ class test_triples extends test_objects
     }
 
     /**
+     * @param int $msk_id the id of the default view e.g. of the simple calculator, 0 for the same phrase without one
+     * @return triple "global climate change cost 2026", the page phrase of the cost calculator of climate_change_costs.json
+     */
+    function global_climate_change_cost(int $msk_id = views::CALCULATOR_ID): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID, triple_names::GLOBAL_CLIMATE_CHANGE_COST);
+        if ($msk_id != 0) {
+            $trp->set_view_id($msk_id);
+        }
+        return $trp;
+    }
+
+    /**
+     * @param int $msk_id the id of the default view of the refining phrase, 0 if it has none
+     * @return triple "global warming cost calculator": "global climate change cost 2026" "refines"
+     *         "global warming", so that the cost calculator explains the numbers of global warming
+     */
+    function global_warming_cost_calculator(int $msk_id = views::CALCULATOR_ID): triple
+    {
+        return $this->calculator_refines($this->global_climate_change_cost($msk_id),
+            $this->global_warming(), triple_names::GLOBAL_WARMING_COST_CALCULATOR_ID,
+            triple_names::GLOBAL_WARMING_COST_CALCULATOR);
+    }
+
+    /**
+     * @return triple "global warming cost calculator loss": "global climate change cost 2026"
+     *         "refines" "potential loss", so that the cost calculator explains only the loss of global warming
+     */
+    function global_warming_cost_calculator_loss(): triple
+    {
+        return $this->calculator_refines($this->global_climate_change_cost(),
+            $this->potential_loss(), triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS_ID,
+            triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS);
+    }
+
+    /**
+     * @return triple "public CBAM calculation gain for global warming 2026", the page phrase of a
+     *         calculator of the gain of a solution of global warming
+     */
+    function cbam_gain_calculator(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CBAM_GAIN_CALCULATOR_ID, triple_names::CBAM_GAIN_CALCULATOR);
+        $trp->set_view_id(views::CALCULATOR_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple that the gain calculator "refines" "global warming"
+     */
+    function cbam_gain_calculator_problem(): triple
+    {
+        return $this->calculator_refines($this->cbam_gain_calculator(),
+            $this->global_warming(), triple_names::CBAM_GAIN_CALCULATOR_PROBLEM_ID,
+            triple_names::CBAM_GAIN_CALCULATOR_PROBLEM);
+    }
+
+    /**
+     * @return triple that the gain calculator "refines" "potential gain", so that it explains only the gain of global warming
+     */
+    function cbam_gain_calculator_gain(): triple
+    {
+        return $this->calculator_refines($this->cbam_gain_calculator(),
+            $this->potential_gain(), triple_names::CBAM_GAIN_CALCULATOR_GAIN_ID,
+            triple_names::CBAM_GAIN_CALCULATOR_GAIN);
+    }
+
+    /**
+     * @param triple $calc the page phrase with the calculator view e.g. "global climate change cost 2026"
+     * @param triple $refined the phrase whose numbers the calculator explains e.g. "global warming" or "potential loss"
+     * @param int $id the unit test id of the link
+     * @param string $name the name of the link
+     * @return triple that the calculator "refines" the given phrase
+     */
+    private function calculator_refines(triple $calc, triple $refined, int $id, string $name): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set($id, $name);
+        $trp->set_from($calc->phrase());
+        $trp->set_verb($t_vrb->verb_refines());
+        $trp->set_to($refined->phrase());
+        return $trp;
+    }
+
+    /**
      * @return triple "column reason" that defines "reason" as a main table column
      */
     function column_reason(): triple
@@ -2089,6 +2748,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_ID, triple_names::SYSTEM_CHART_TYPE);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_CODE_ID);
         return $trp;
     }
 
@@ -2101,6 +2761,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_DEFAULT_ID, triple_names::SYSTEM_CHART_TYPE_DEFAULT);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_default()->phrase());
@@ -2116,6 +2777,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_ALTERNATIVE_ID, triple_names::SYSTEM_CHART_TYPE_ALTERNATIVE);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_alternative()->phrase());
@@ -2170,6 +2832,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MARGINAL_ID, triple_names::SYSTEM_COLUMN_MARGINAL);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MARGINAL_CODE_ID);
         return $trp;
     }
 
@@ -2209,7 +2872,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::RANGE_BARS_OF_LOSS_ID, triple_names::RANGE_BARS_OF_LOSS);
-        $trp->set_from($t_wrd->word_range_bars()->phrase());
+        $trp->set_from($this->range_bars()->phrase());
         $trp->set_verb($t_vrb->verb_of());
         $trp->set_to($this->potential_loss()->phrase());
         return $trp;
@@ -2238,7 +2901,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SCATTER_OF_GAIN_AND_EFFORT_ID, triple_names::SCATTER_OF_GAIN_AND_EFFORT);
-        $trp->set_from($t_wrd->word_scatter_plot()->phrase());
+        $trp->set_from($this->scatter_plot()->phrase());
         $trp->set_verb($t_vrb->verb_of());
         $trp->set_to($this->gain_and_effort()->phrase());
         return $trp;
@@ -2273,17 +2936,18 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "mayor chart type (system)" - the tier of the charts of a table with the mayor columns only
+     * @return triple "major chart type (system)" - the tier of the charts of a table with the major columns only
      */
-    function chart_type_mayor(): triple
+    function chart_type_major(): triple
     {
         $t_wrd = new test_words($this->env);
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
-        $trp->set(triple_names::SYSTEM_CHART_TYPE_MAYOR_ID, triple_names::SYSTEM_CHART_TYPE_MAYOR);
+        $trp->set(triple_names::SYSTEM_CHART_TYPE_MAJOR_ID, triple_names::SYSTEM_CHART_TYPE_MAJOR);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_MAJOR_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($t_wrd->word_mayor()->phrase());
+        $trp->set_to($t_wrd->word_major()->phrase());
         return $trp;
     }
 
@@ -2310,14 +2974,14 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::LEVERAGE_OF_GAIN_AND_LOSS_ID, triple_names::LEVERAGE_OF_GAIN_AND_LOSS);
-        $trp->set_from($t_wrd->word_leverage_plot()->phrase());
+        $trp->set_from($this->leverage_plot()->phrase());
         $trp->set_verb($t_vrb->verb_of());
         $trp->set_to($this->gain_and_loss()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple that the leverage plot is the chart of the ranking with the mayor columns only
+     * @return triple that the leverage plot is the chart of the ranking with the major columns only
      */
     function chart_leverage_of_gain_and_loss(): triple
     {
@@ -2326,7 +2990,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID, triple_names::CHART_LEVERAGE_OF_GAIN_AND_LOSS);
         $trp->set_from($this->leverage_of_gain_and_loss()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->chart_type_mayor()->phrase());
+        $trp->set_to($this->chart_type_major()->phrase());
         return $trp;
     }
 
@@ -2337,6 +3001,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_SORT_ORDER_ID, triple_names::SYSTEM_SORT_ORDER);
+        $trp->set_code_id_db(triples::SYSTEM_SORT_ORDER_CODE_ID);
         return $trp;
     }
 
@@ -2349,6 +3014,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_SORT_ORDER_DEFAULT_ID, triple_names::SYSTEM_SORT_ORDER_DEFAULT);
+        $trp->set_code_id_db(triples::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID);
         $trp->set_from($this->sort_order()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_default()->phrase());
@@ -2384,7 +3050,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::NUMERIC_DESC_OF_LOSS_ID, triple_names::NUMERIC_DESC_OF_LOSS);
-        $trp->set_from($t_wrd->word_numeric_descending()->phrase());
+        $trp->set_from($this->numeric_descending()->phrase());
         $trp->set_verb($t_vrb->verb_of());
         $trp->set_to($this->potential_loss()->phrase());
         return $trp;
@@ -2405,7 +3071,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column problem (high prio)" that defines "problem" as a mayor table column
+     * @return triple "column problem (high prio)" that defines "problem" as a major table column
      */
     function column_problem(): triple
     {
@@ -2415,7 +3081,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_PROBLEM_ID, triple_names::COLUMN_PROBLEM);
         $trp->set_from($t_wrd->word_problem()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -2508,7 +3174,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column solution (high prio)" that defines "solution" as a mayor table column
+     * @return triple "column solution (high prio)" that defines "solution" as a major table column
      */
     function column_solution(): triple
     {
@@ -2518,7 +3184,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_SOLUTION_ID, triple_names::COLUMN_SOLUTION);
         $trp->set_from($t_wrd->solution()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -2540,7 +3206,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column gain" that defines "gain" as a mayor table column
+     * @return triple "column gain" that defines "gain" as a major table column
      */
     function column_gain(): triple
     {
@@ -2550,12 +3216,12 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_GAIN_ID, triple_names::COLUMN_GAIN);
         $trp->set_from($t_wrd->word_gain()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple "column loss" that defines "loss" as a mayor table column
+     * @return triple "column loss" that defines "loss" as a major table column
      */
     function column_loss(): triple
     {
@@ -2565,7 +3231,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_LOSS_ID, triple_names::COLUMN_LOSS);
         $trp->set_from($t_wrd->word_loss()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -2602,6 +3268,84 @@ class test_triples extends test_objects
     }
 
     /**
+     * @return triple "potential loss of a global problem" - the measure that each global problem has (editor_views.json)
+     */
+    function global_problem_loss(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_LOSS_ID, triple_names::GLOBAL_PROBLEM_LOSS);
+        $trp->set_from($this->global_problem()->phrase());
+        $trp->set_verb($t_vrb->verb_has());
+        $trp->set_to($this->potential_loss()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "potential gain of a global problem" - the measure that each global problem can have (editor_views.json)
+     */
+    function global_problem_gain(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_GAIN_ID, triple_names::GLOBAL_PROBLEM_GAIN);
+        $trp->set_from($this->global_problem()->phrase());
+        $trp->set_verb($t_vrb->verb_has());
+        $trp->set_to($this->potential_gain()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "mandatory add (system)" - the keyword of a phrase that the add view asks for
+     */
+    function add_mandatory(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SYSTEM_ADD_MANDATORY_ID, triple_names::SYSTEM_ADD_MANDATORY);
+        $trp->set_code_id_db(triples::SYSTEM_ADD_MANDATORY_CODE_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple "suggested add (system)" - the keyword of a phrase that the add view offers
+     */
+    function add_suggested(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SYSTEM_ADD_SUGGESTED_ID, triple_names::SYSTEM_ADD_SUGGESTED);
+        $trp->set_code_id_db(triples::SYSTEM_ADD_SUGGESTED_CODE_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple "mandatory potential loss of a global problem" - the add view asks for the potential loss
+     */
+    function global_problem_loss_mandatory(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_LOSS_MANDATORY_ID, triple_names::GLOBAL_PROBLEM_LOSS_MANDATORY);
+        $trp->set_from($this->global_problem_loss()->phrase());
+        $trp->set_verb($t_vrb->verb_can_be());
+        $trp->set_to($this->add_mandatory()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "suggested potential gain of a global problem" - the add view offers the potential gain
+     */
+    function global_problem_gain_suggested(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_GAIN_SUGGESTED_ID, triple_names::GLOBAL_PROBLEM_GAIN_SUGGESTED);
+        $trp->set_from($this->global_problem_gain()->phrase());
+        $trp->set_verb($t_vrb->verb_can_be());
+        $trp->set_to($this->add_suggested()->phrase());
+        return $trp;
+    }
+
+    /**
      * @return triple "gram per kWh", a unit triple typed "measure unit" like its two words, so that
      *                a table header shows it behind the "in" (see pv_switzerland_co2.json)
      */
@@ -2619,7 +3363,172 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column potential loss" that defines "potential loss" as a mayor table column,
+     * @return triple "kWh per kWp", the from of the unit "kilowatthours per kilowatt peak and year"
+     */
+    function kwh_per_kwp(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_PER_KWP_ID, triple_names::KWH_PER_KWP);
+        $trp->set_from($t_wrd->word_kwh()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($t_wrd->word_kwp()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple {{kWh per kWp} per year}, the unit of the specific yield of a PV system shown as kWh/kWp·a
+     */
+    function kwh_per_kwp_year(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_PER_KWP_YEAR_ID, triple_names::KWH_PER_KWP_YEAR);
+        $trp->set_from($this->kwh_per_kwp()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($t_wrd->word_year()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "kWh/kWp·a is symbol for kilowatthours per kilowatt peak and year", an own symbol of a quotient
+     */
+    function kwh_per_kwp_year_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_PER_KWP_YEAR_SYMBOL_ID, triple_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $trp->set_from($t_wrd->word_kwh_per_kwp_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($this->kwh_per_kwp_year()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "a is symbol for year", the symbol of the second divisor of kWh/kWp·a
+     */
+    function year_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::YEAR_SYMBOL_ID, triple_names::YEAR_SYMBOL);
+        $trp->set_from($t_wrd->word_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($t_wrd->word_year()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "year (duration unit)", the year as the unit of a duration, a qualifier of year
+     */
+    function year_duration_unit(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::YEAR_DURATION_UNIT_ID, triple_names::YEAR_DURATION_UNIT);
+        $trp->set_from($t_wrd->word_year()->phrase());
+        $trp->set_verb($t_vrb->verb_must_be_one_of());
+        $trp->set_to($t_wrd->word_duration_unit()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "a is symbol for year (duration unit)", the second meaning of the symbol a
+     */
+    function year_duration_unit_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::YEAR_DURATION_UNIT_SYMBOL_ID, triple_names::YEAR_DURATION_UNIT_SYMBOL);
+        $trp->set_from($t_wrd->word_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($this->year_duration_unit()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "a is symbol for kilowatt", an unrelated second meaning of the symbol a with a longer name
+     */
+    function kilowatt_a_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KILOWATT_A_SYMBOL_ID, triple_names::KILOWATT_A_SYMBOL);
+        $trp->set_from($t_wrd->word_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($t_wrd->word_kilowatt()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "CHF per MWh", a quotient of two words without a symbol shown as CHF/MWh
+     */
+    function chf_per_mwh(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CHF_PER_MWH_ID, triple_names::CHF_PER_MWH);
+        $trp->set_from($t_wrd->word_chf()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($t_wrd->word_mwh()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "kilowatt hour" = {kilowatt times hour}, a product unit
+     */
+    function kilowatt_hour(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KILOWATT_HOUR_ID, triple_names::KILOWATT_HOUR);
+        $trp->set_from($t_wrd->word_kilowatt()->phrase());
+        $trp->set_verb($t_vrb->verb_times());
+        $trp->set_to($t_wrd->word_hour()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "kWh (unit symbol)" = {kWh is symbol for kilowatt hour}, an own symbol of a product
+     */
+    function kwh_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_SYMBOL_ID, triple_names::KWH_SYMBOL);
+        $trp->set_from($t_wrd->word_kwh()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($this->kilowatt_hour()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "CHF per kilowatt hour", a quotient whose divisor is a product
+     */
+    function chf_per_kilowatt_hour(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CHF_PER_KILOWATT_HOUR_ID, triple_names::CHF_PER_KILOWATT_HOUR);
+        $trp->set_from($t_wrd->word_chf()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($this->kilowatt_hour()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "column potential loss" that defines "potential loss" as a major table column,
      *                so that the simple start page shows it (see solution_prio.json)
      */
     function column_potential_loss(): triple
@@ -2629,12 +3538,12 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_POTENTIAL_LOSS_ID, triple_names::COLUMN_POTENTIAL_LOSS);
         $trp->set_from($this->potential_loss()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple "column potential gain" that defines "potential gain" as a mayor table column
+     * @return triple "column potential gain" that defines "potential gain" as a major table column
      */
     function column_potential_gain(): triple
     {
@@ -2643,7 +3552,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_POTENTIAL_GAIN_ID, triple_names::COLUMN_POTENTIAL_GAIN);
         $trp->set_from($this->potential_gain()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -2663,7 +3572,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "potential gain in htp" - the potential gain stated in happy time points
+     * @return triple "potential gain in HTP" - the potential gain stated in happy time points
      */
     function potential_gain_in_htp(): triple
     {
@@ -2678,7 +3587,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column potential gain in EUR" that defines the potential gain in EUR as a mayor column
+     * @return triple "column potential gain in EUR" that defines the potential gain in EUR as a major column
      */
     function column_potential_gain_in_eur(): triple
     {
@@ -2687,12 +3596,12 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_POTENTIAL_GAIN_IN_EUR_ID, triple_names::COLUMN_POTENTIAL_GAIN_IN_EUR);
         $trp->set_from($this->potential_gain_in_eur()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple "column potential gain in htp" that defines the potential gain in htp as a minor column
+     * @return triple "column potential gain in HTP" that defines the potential gain in HTP as a minor column
      */
     function column_potential_gain_in_htp(): triple
     {
@@ -2740,6 +3649,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::REDUCE_EMISSIONS_ID, triple_names::REDUCE_EMISSIONS);
+        $trp->description = triple_names::REDUCE_EMISSIONS_COM;
         return $trp;
     }
 
@@ -2750,6 +3660,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::AVOID_WRONG_DECISIONS_ID, triple_names::AVOID_WRONG_DECISIONS);
+        $trp->description = triple_names::AVOID_WRONG_DECISIONS_COM;
         return $trp;
     }
 
@@ -2927,6 +3838,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::WEALTH_CONCENTRATION_ID, triple_names::WEALTH_CONCENTRATION);
+        $trp->description = triple_names::WEALTH_CONCENTRATION_COM;
         return $trp;
     }
 
@@ -2934,6 +3846,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::BASIC_INCOME_ID, triple_names::BASIC_INCOME);
+        $trp->description = triple_names::BASIC_INCOME_COM;
         return $trp;
     }
 
@@ -2941,6 +3854,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::PLATFORM_REGULATION_ID, triple_names::PLATFORM_REGULATION);
+        $trp->description = triple_names::PLATFORM_REGULATION_COM;
         return $trp;
     }
 
@@ -2948,6 +3862,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::MARKET_POWER_ID, triple_names::MARKET_POWER);
+        $trp->description = triple_names::MARKET_POWER_COM;
         return $trp;
     }
 
@@ -2955,6 +3870,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::MARKET_SHARE_TAX_ID, triple_names::MARKET_SHARE_TAX);
+        $trp->description = triple_names::MARKET_SHARE_TAX_COM;
         return $trp;
     }
 
@@ -2962,6 +3878,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::BIASED_INFORMATION_ID, triple_names::BIASED_INFORMATION);
+        $trp->description = triple_names::BIASED_INFORMATION_COM;
         return $trp;
     }
 
@@ -2969,6 +3886,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::DELPHI_METHOD_ID, triple_names::DELPHI_METHOD);
+        $trp->description = triple_names::DELPHI_METHOD_COM;
         return $trp;
     }
 
@@ -2976,6 +3894,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::BLACK_BOX_AI_ID, triple_names::BLACK_BOX_AI);
+        $trp->description = triple_names::BLACK_BOX_AI_COM;
         return $trp;
     }
 
@@ -2983,6 +3902,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::PUBLIC_AI_ID, triple_names::PUBLIC_AI);
+        $trp->description = triple_names::PUBLIC_AI_COM;
         return $trp;
     }
 
@@ -2990,6 +3910,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::CITIZEN_PARTICIPATION_ID, triple_names::CITIZEN_PARTICIPATION);
+        $trp->description = triple_names::CITIZEN_PARTICIPATION_COM;
         return $trp;
     }
 
@@ -2997,6 +3918,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::FLUID_DEMOCRACY_ID, triple_names::FLUID_DEMOCRACY);
+        $trp->description = triple_names::FLUID_DEMOCRACY_COM;
         return $trp;
     }
 
@@ -3004,6 +3926,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::GDP_MISMEASUREMENT_ID, triple_names::GDP_MISMEASUREMENT);
+        $trp->description = triple_names::GDP_MISMEASUREMENT_COM;
         return $trp;
     }
 
@@ -3011,6 +3934,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::GROSS_DOMESTIC_USAGE_ID, triple_names::GROSS_DOMESTIC_USAGE);
+        $trp->description = triple_names::GROSS_DOMESTIC_USAGE_COM;
         return $trp;
     }
 
@@ -3018,6 +3942,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::PROPRIETARY_SOFTWARE_ID, triple_names::PROPRIETARY_SOFTWARE);
+        $trp->description = triple_names::PROPRIETARY_SOFTWARE_COM;
         return $trp;
     }
 
@@ -3025,6 +3950,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::FREE_SOFTWARE_ID, triple_names::FREE_SOFTWARE);
+        $trp->description = triple_names::FREE_SOFTWARE_COM;
         return $trp;
     }
 

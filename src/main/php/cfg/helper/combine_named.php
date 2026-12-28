@@ -42,18 +42,24 @@ include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_where_type.php';
 include_once paths::MODEL_HELPER . 'combine_object.php';
+// loaded by word_db.php, triple_db.php and view_db.php before a view is created; language.php extends type_object,
+// which may still be in the include chain here, like in sql_creator.php
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 //include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\library;
 
 class combine_named extends combine_object
@@ -288,6 +294,7 @@ class combine_named extends combine_object
                 $usr_prefix = '';
             }
             $tbl_chr = $tbl_name[0];
+            $sub_start = strlen($sql_tbl);
             $sql_tbl .= sql::SELECT . ' ';
             $sql_fld = '';
             foreach ($fld_lst as $fld) {
@@ -384,6 +391,15 @@ class combine_named extends combine_object
                 if ($tbl_where != '') {
                     $sql_tbl .= ' ' . sql::WHERE . ' ' . $tbl_chr . '.' . $sc->name_sql_esc($fld_where) . ' ';
                     $sql_tbl .= $tbl_where;
+                }
+            }
+            // a user row of another language is a translation, so a user view shows the default language only
+            if ($usr_prefix != '' and $sc->has_language_key($sub_class)) {
+                $lan_cond = $tbl_chr . '.' . $sc->name_sql_esc(language::FLD_ID) . ' = ' . languages::DEFAULT_ID;
+                if (str_contains(substr($sql_tbl, $sub_start), ' ' . sql::WHERE . ' ')) {
+                    $sql_tbl .= ' ' . sql::AND . ' ' . $lan_cond;
+                } else {
+                    $sql_tbl .= ' ' . sql::WHERE . ' ' . $lan_cond;
                 }
             }
         }

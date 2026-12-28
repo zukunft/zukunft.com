@@ -39,6 +39,8 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::SANDBOX . 'sandbox_list_named.php';
 include_once html_paths::GROUP . 'group.php';
 include_once html_paths::HELPER . 'data_object.php';
+// only a const of the frontend config is used, so not included, because config extends value_list (like sandbox_list_named)
+//include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'html_selector.php';
@@ -48,9 +50,13 @@ include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::SANDBOX . 'ListBase.php';
+// only named in the return type of get_by_code_id like in ListBase, which php compares by the name, so not included
+//include_once html_paths::SANDBOX . 'sandbox.php';
 include_once html_paths::USER . 'user_message.php';
 //include_once html_paths::VERB . 'verb.php';
 include_once html_paths::VERB . 'verb_list.php';
+// only named in the return type of get_by_code_id like in ListBase, which php compares by the name, so not included
+//include_once html_paths::VIEW . 'view.php';
 include_once html_paths::VIEW . 'view_list.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'triple_list.php';
@@ -64,7 +70,11 @@ include_once html_paths::SHARED_ENUM . 'table_orders.php';
 include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'CombineObject.php';
+include_once html_paths::SHARED_HELPER . 'IdObject.php';
+include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'phrase_types.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED . 'api.php';
@@ -77,10 +87,12 @@ use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\html_selector;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_list_named;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\verb\verb;
 use Zukunft\ZukunftCom\main\php\web\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\web\view\view;
 use Zukunft\ZukunftCom\main\php\web\view\view_list;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\triple_list;
@@ -93,6 +105,11 @@ use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
@@ -111,10 +128,19 @@ class phrase_list extends sandbox_list_named
     // the relation levels from "sort order (system)" to the default orders of a table, which
     // are defined like the charts: the tier and the assignment of the order
     const int SORT_LEVELS = 2;
+    // the internal error of a caller that asks for the group of an empty list, followed by the callers
+    const string MSG_EMPTY_GROUP = 'Cannot create phrase group for an empty list called by ';
+    // the keys of a calculator of calculator_refines(): the view that shows it and the phrases that it refines
+    const string CALC_VIEW = 'view';
+    const string CALC_REFINED = 'refined';
 
-    // the names of the linked phrases by direction and phrase name of a copy for the build of
+    // the linked phrases keyed by their id by direction and phrase id of a copy for the build of
     // one table (see with_link_index) or null if each request scans the list
     private ?array $link_index = null;
+    // the number of changes of this list (ListOf::changes) and the triples by the id of their from phrase at that time
+    private ?array $from_index = null;
+    // the number of changes of this list with the id of the symbol verb and the symbol triples at that time
+    private ?array $symbol_index = null;
 
     /*
      * set and get
@@ -207,7 +233,7 @@ class phrase_list extends sandbox_list_named
         $data[url_var::PHRASE] = $phr->id();
         $data[url_var::DIRECTION] = $direction->value;
         $data[url_var::LEVELS] = 1;
-        $json_body = $api->api_get(self::class, $data, $msg);
+        $json_body = $api->api_get(self::class, $data, $msg, $phr->name());
         $this->api_mapper($json_body);
         if (!$this->is_empty()) {
             $result = true;
@@ -219,7 +245,8 @@ class phrase_list extends sandbox_list_named
      * add the phrases related to the phrase with the given name to the list
      *
      * by name and not by id, because the frontend knows a system phrase from a shared const with
-     * its name, but never its database id (see docs/llm/constants.md)
+     * its name, but never its database id (see docs/llm/constants.md); a system phrase with a code
+     * id is loaded with load_related_by_code_id, because its name depends on the language
      *
      * @param string $name the name of the phrase whose related phrases should be added
      * @param foaf_direction $direction up for the parents, down for the children
@@ -238,7 +265,34 @@ class phrase_list extends sandbox_list_named
         $data[url_var::NAME] = $name;
         $data[url_var::DIRECTION] = $direction->value;
         $data[url_var::LEVELS] = $levels;
-        return $this->add_by_api($data, $msg);
+        return $this->add_by_api($data, $msg, $name);
+    }
+
+    /**
+     * add the phrases related to the system phrase with the given code id to the list
+     *
+     * by code id and not by name like load_related_by_name, because the frontend knows a system phrase from a shared
+     * const and the code id is the same in every language, while the api names the phrases in the language of the page
+     * e.g. "globales Problem" for "global problem"
+     *
+     * @param string $code_id the code id of the phrase whose related phrases should be added e.g. "global_problem"
+     * @param foaf_direction $direction up for the parents, down for the children
+     * @param user_message $msg to report a problem of the api message to the user
+     * @param int $levels the number of link levels to follow, one for the direct links only
+     * @return bool true if at least one phrase has been added to this list
+     */
+    function load_related_by_code_id(
+        string         $code_id,
+        foaf_direction $direction,
+        user_message   $msg,
+        int            $levels = 1
+    ): bool
+    {
+        $data = array();
+        $data[url_var::CODE_ID] = $code_id;
+        $data[url_var::DIRECTION] = $direction->value;
+        $data[url_var::LEVELS] = $levels;
+        return $this->add_by_api($data, $msg, $code_id);
     }
 
     /**
@@ -261,7 +315,7 @@ class phrase_list extends sandbox_list_named
         $data = array();
         $data[url_var::ID_LST] = implode(',', $phr_lst->ids());
         $data[url_var::DIRECTION] = $direction->value;
-        return $this->add_by_api($data, $msg);
+        return $this->add_by_api($data, $msg, $phr_lst->short_names());
     }
 
     /**
@@ -278,7 +332,7 @@ class phrase_list extends sandbox_list_named
         $data = array();
         $data[url_var::VERB] = $vrb->id();
         $data[url_var::DIRECTION] = $direction->value;
-        return $this->add_by_api($data, $msg);
+        return $this->add_by_api($data, $msg, $vrb->name());
     }
 
     /**
@@ -320,13 +374,14 @@ class phrase_list extends sandbox_list_named
      *
      * @param array $data the url vars of the api request e.g. the verb and the direction
      * @param user_message $msg to report a problem of the api message to the user
+     * @param string $step_name what the phrases are loaded for e.g. the name of the phrase, shown below the loading text of a slow page
      * @return bool true if at least one phrase has been added to this list
      */
-    private function add_by_api(array $data, user_message $msg): bool
+    private function add_by_api(array $data, user_message $msg, string $step_name = ''): bool
     {
         $count = $this->count();
         $api = new rest_call();
-        $json_body = $api->api_get(self::class, $data, $msg);
+        $json_body = $api->api_get(self::class, $data, $msg, $step_name);
         $msg->merge($this->api_mapper($json_body));
         return $this->count() > $count;
     }
@@ -335,7 +390,7 @@ class phrase_list extends sandbox_list_named
      * add the triples that define the table columns to this list
      *
      * a column is defined by a triple that links a phrase to a system column tier, e.g. the
-     * triple "column loss" links "loss" to "mayor column (system)", so the definitions of one
+     * triple "column loss" links "loss" to "major column (system)", so the definitions of one
      * tier are the triples that point to the tier phrase; without them a value table falls back
      * to the impact ranking instead of the column order the tiers and the order triples give
      *
@@ -350,8 +405,8 @@ class phrase_list extends sandbox_list_named
      */
     function load_column_definitions(user_message $msg): bool
     {
-        return $this->load_related_by_name(
-            triples::SYSTEM_COLUMN, foaf_direction::BOTH, $msg, self::COLUMN_LEVELS);
+        return $this->load_related_by_code_id(
+            triples::SYSTEM_COLUMN_CODE_ID, foaf_direction::BOTH, $msg, self::COLUMN_LEVELS);
     }
 
     /**
@@ -363,8 +418,8 @@ class phrase_list extends sandbox_list_named
      */
     function load_chart_definitions(user_message $msg): bool
     {
-        return $this->load_related_by_name(
-            triples::SYSTEM_CHART_TYPE, foaf_direction::BOTH, $msg, self::CHART_LEVELS);
+        return $this->load_related_by_code_id(
+            triples::SYSTEM_CHART_TYPE_CODE_ID, foaf_direction::BOTH, $msg, self::CHART_LEVELS);
     }
 
     /**
@@ -373,22 +428,23 @@ class phrase_list extends sandbox_list_named
      * and <column>" assigned to the default chart type tier, e.g. "range bars of potential
      * loss" and "scatter plot of potential gain and initial effort" for the start page ranking
      *
-     * a table that shows the mayor columns only, e.g. the initial start page, shows the charts
-     * of the mayor chart type tier instead, e.g. the leverage plot of the gain against the loss,
-     * because a default chart may plot a column that this table does not show; without a mayor
+     * a table that shows the major columns only, e.g. the initial start page, shows the charts
+     * of the major chart type tier instead, e.g. the leverage plot of the gain against the loss,
+     * because a default chart may plot a column that this table does not show; without a major
      * chart the default charts are shown
      *
      * @param user_message $msg to report a chart type word without the code id of a chart type
-     * @param bool $mayor_only true if the table shows the mayor columns only
-     * @return array per chart the chart type and the names of the plotted columns, the y axis first
+     * @param bool $major_only true if the table shows the major columns only
+     * @return array per chart the chart type and the phrases of the plotted columns, the y axis first, which select
+     *               a column of the table by their id, because the api sends them in the language of the page
      */
-    function chart_definitions(user_message $msg, bool $mayor_only = false): array
+    function chart_definitions(user_message $msg, bool $major_only = false): array
     {
         $result = [];
-        $charts = $this->tier_members(triples::SYSTEM_CHART_TYPE_DEFAULT, $msg);
-        $mayor_charts = $mayor_only ? $this->tier_members(triples::SYSTEM_CHART_TYPE_MAYOR, $msg) : [];
-        if ($mayor_charts != []) {
-            $charts = $mayor_charts;
+        $charts = $this->tier_members(triples::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID, $msg);
+        $major_charts = $major_only ? $this->tier_members(triples::SYSTEM_CHART_TYPE_MAJOR_CODE_ID, $msg) : [];
+        if ($major_charts != []) {
+            $charts = $major_charts;
         }
         foreach ($charts as $chart) {
             // the chart type word nested in the chart triple carries the chart type as its code
@@ -397,7 +453,7 @@ class phrase_list extends sandbox_list_named
             $type_name = $type_wrd?->name() ?? '';
             $type = chart_types::tryFrom($type_wrd?->obj()?->code_id ?? '');
             if ($type == null) {
-                $msg->add_warning_with_vars(msg_id::CHART_TYPE_UNKNOWN, [msg_id::VAR_NAME => $type_name]);
+                $msg->add_finding_with_vars(msg_id::CHART_TYPE_UNKNOWN, [msg_id::VAR_NAME => $type_name]);
             } else {
                 $result[] = [$type, $this->chart_columns($chart->get_to(), $msg)];
             }
@@ -414,8 +470,8 @@ class phrase_list extends sandbox_list_named
      */
     function load_sort_definitions(user_message $msg): bool
     {
-        return $this->load_related_by_name(
-            triples::SYSTEM_SORT_ORDER, foaf_direction::BOTH, $msg, self::SORT_LEVELS);
+        return $this->load_related_by_code_id(
+            triples::SYSTEM_SORT_ORDER_CODE_ID, foaf_direction::BOTH, $msg, self::SORT_LEVELS);
     }
 
     /**
@@ -425,36 +481,49 @@ class phrase_list extends sandbox_list_named
      * page ranking; the first order is the prime order and the next ones the sub orders
      *
      * @param user_message $msg to report a condition word without the code id of a condition
-     * @return array per order the condition (table_orders) and the name of the column
+     * @return array per order the condition (table_orders) and the phrase of the column, null if the order names none
      */
     function sort_definitions(user_message $msg): array
     {
+        return $this->sort_definitions_of($this->tier_members(triples::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID, $msg), $msg);
+    }
+
+    /**
+     * @param phrase[] $orders the order triples "<condition> of <column>" e.g. of one table
+     * @param user_message $msg to report a condition word without the code id of a condition
+     * @return array per order the condition (table_orders) and the phrase of the column, null if the order names none,
+     *               which selects the column of the table by its id, because the api sends it in the language of the page
+     */
+    function sort_definitions_of(array $orders, user_message $msg): array
+    {
         $result = [];
-        foreach ($this->tier_members(triples::SYSTEM_SORT_ORDER_DEFAULT, $msg) as $order) {
+        foreach ($orders as $order) {
             // the condition word nested in the order triple carries the condition as its code id
             $cond_wrd = $order->get_from();
             $cond = table_orders::tryFrom($cond_wrd?->obj()?->code_id ?? '');
             if ($cond == null) {
-                $msg->add_warning_with_vars(msg_id::SORT_CONDITION_UNKNOWN, [msg_id::VAR_NAME => $cond_wrd?->name() ?? '']);
+                $msg->add_finding_with_vars(msg_id::SORT_CONDITION_UNKNOWN, [msg_id::VAR_NAME => $cond_wrd?->name() ?? '']);
             } else {
-                $result[] = [$cond, $order->get_to()?->name() ?? ''];
+                $result[] = [$cond, $order->get_to()];
             }
         }
         return $result;
     }
 
     /**
-     * the chart triples assigned to a chart type tier with "<chart> can be <tier>"
+     * the chart or order triples assigned to a chart type or sort order tier with "<chart> can be <tier>"
      *
-     * @param string $tier the name of a chart type tier e.g. "default chart type (system)"
+     * @param string $tier_code_id the code id of the tier e.g. triples::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID, because
+     *                             the api sends the name of the tier in the language of the page
      * @param user_message $msg to report a problem of reading a phrase of the list
      * @return array the chart triples as the list has them, in the order of the list
      */
-    private function tier_members(string $tier, user_message $msg): array
+    private function tier_members(string $tier_code_id, user_message $msg): array
     {
         $result = [];
+        $code_ids = $this->code_id_map();
         foreach ($this->lst() as $phr) {
-            if ($phr->is_triple() and $phr->obj()->get_to()?->name() == $tier) {
+            if ($phr->is_triple() and $this->side_code_id($phr->obj()->get_to(), $code_ids) == $tier_code_id) {
                 $chart = $this->list_triple($phr->obj()->get_from(), $msg);
                 if ($chart != null) {
                     $result[] = $chart;
@@ -468,7 +537,7 @@ class phrase_list extends sandbox_list_named
      * @param phrase|null $phr the "to" side of a chart triple: the plotted column or the pair
      *                         "<column> and <column>" with the y axis column first
      * @param user_message $msg to report a problem of reading a phrase of the list
-     * @return array the names of the plotted columns
+     * @return array the phrases of the plotted columns, null for a side of the pair that the api has not sent
      */
     private function chart_columns(?phrase $phr, user_message $msg): array
     {
@@ -476,9 +545,9 @@ class phrase_list extends sandbox_list_named
         if ($phr != null) {
             $pair = $this->list_triple($phr, $msg);
             if ($pair != null and $pair->get_verb()->get_code_id() == verbs::AND) {
-                $result = [$pair->get_from()?->name(), $pair->get_to()?->name()];
+                $result = [$pair->get_from(), $pair->get_to()];
             } else {
-                $result = [$phr->name()];
+                $result = [$phr];
             }
         }
         return $result;
@@ -521,7 +590,7 @@ class phrase_list extends sandbox_list_named
         $api = new rest_call();
         $data = array();
         $data[url_var::FORMULAS] = $frm->id();
-        $json_body = $api->api_get(self::class, $data, $msg);
+        $json_body = $api->api_get(self::class, $data, $msg, $frm->name());
         $this->api_mapper($json_body);
         if (!$this->is_empty()) {
             $result = true;
@@ -578,43 +647,48 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * get the names of the phrases that this list links to the given phrase by a triple
-     * e.g. for "global problem" the names "global warming" and "populism", because the list
+     * get the ids of the phrases that this list links to the given phrase by a triple
+     * e.g. for "global problem" the ids of "global warming" and "populism", because the list
      * contains the triples "global warming (global problem)" and "populism (global problem)"
      * the verb does not matter, because e.g. "is a" and "can be" both classify the from side,
      * except "of", which attributes the from side to the to side instead of classifying it:
      * "potential loss of reason" makes "potential loss" no reason
      *
+     * the given phrase is found by its id, because the api sends the phrases of a number in the
+     * default language, but the related phrases in the language of the page
+     *
      * @param phrase $phr the phrase whose children should be returned
-     * @return array the names of the phrases that link to the given phrase
+     * @return array the phrase ids of the phrases that link to the given phrase
      */
-    function child_names(phrase $phr): array
+    function child_ids(phrase $phr): array
     {
-        return $this->linked_names($phr, foaf_direction::DOWN);
+        return array_keys($this->linked_phrases($phr, foaf_direction::DOWN));
     }
 
     /**
      * get the names of the phrases that this list links the given phrase to by a triple, the
-     * mirror of child_names: e.g. for "global warming" the name "global problem", because the
-     * list contains the triple "global warming (global problem)"
+     * mirror of child_ids: e.g. for "global warming" the name "global problem", because the
+     * list contains the triple "global warming (global problem)"; the given phrase is found by
+     * its id, but the names are the ones of this list, because they are the text that a row is
+     * sorted by
      *
      * @param phrase $phr the phrase whose parents should be returned
      * @return array the names of the phrases that the given phrase links to
      */
     function parent_names(phrase $phr): array
     {
-        return $this->linked_names($phr, foaf_direction::UP);
+        return array_values(array_map(fn(phrase $par) => $par->name(), $this->linked_phrases($phr, foaf_direction::UP)));
     }
 
     /**
      * @param phrase $phr the phrase whose linked phrases should be returned
      * @param foaf_direction $direction UP for the phrases the given phrase links to, DOWN for the phrases that link to it
-     * @return array the names of the linked phrases, each once
+     * @return array the linked phrases keyed by their phrase id, each once
      */
-    private function linked_names(phrase $phr, foaf_direction $direction): array
+    private function linked_phrases(phrase $phr, foaf_direction $direction): array
     {
         if ($this->link_index !== null) {
-            $result = $this->link_index[$direction->value][$phr->name() ?? ''] ?? [];
+            $result = $this->link_index[$direction->value][$phr->id()] ?? [];
         } else {
             $result = [];
             foreach ($this->lst() as $lst_phr) {
@@ -625,11 +699,10 @@ class phrase_list extends sandbox_list_named
                     if ($direction == foaf_direction::DOWN) {
                         [$own, $linked] = [$trp->get_to(), $trp->get_from()];
                     }
-                    if ($own?->name() == $phr->name()) {
-                        $name = $linked?->name();
-                        if ($name != null and !in_array($name, $result)) {
-                            $result[] = $name;
-                        }
+                    // a phrase without id is no phrase of a number and a side without id links to nothing
+                    $linked_id = $linked?->id() ?? 0;
+                    if ($phr->id() != 0 and $own?->id() == $phr->id() and $linked_id != 0) {
+                        $result[$linked_id] ??= $linked;
                     }
                 }
             }
@@ -638,8 +711,8 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * a copy of this list that answers child_names and parent_names from an index of the
-     * triple links created in one pass by the rules of linked_names, e.g. for the build of
+     * a copy of this list that answers child_ids and parent_names from an index of the
+     * triple links created in one pass by the rules of linked_phrases, e.g. for the build of
      * one table, which asks for the children of the same phrases many times; the copy must not
      * be changed, because the index would not follow a change of the list or of its triples
      *
@@ -651,12 +724,14 @@ class phrase_list extends sandbox_list_named
         foreach ($this->lst() as $lst_phr) {
             if ($lst_phr->is_triple() and $lst_phr->obj()->get_verb()?->name() != verbs::OF_NAME) {
                 $trp = $lst_phr->obj();
-                $from = $trp->get_from()?->name();
-                $to = $trp->get_to()?->name();
+                $from = $trp->get_from();
+                $to = $trp->get_to();
                 // the parents of the from side are on the to side, the children of the to side on the from side
-                foreach ([foaf_direction::UP->value => [$from, $to], foaf_direction::DOWN->value => [$to, $from]] as $dir => [$own, $name]) {
-                    if ($name != null and !in_array($name, $index[$dir][$own ?? ''] ?? [])) {
-                        $index[$dir][$own ?? ''][] = $name;
+                foreach ([foaf_direction::UP->value => [$from, $to], foaf_direction::DOWN->value => [$to, $from]] as $dir => [$own, $linked]) {
+                    $own_id = $own?->id() ?? 0;
+                    $linked_id = $linked?->id() ?? 0;
+                    if ($own_id != 0 and $linked_id != 0) {
+                        $index[$dir][$own_id][$linked_id] ??= $linked;
                     }
                 }
             }
@@ -669,7 +744,7 @@ class phrase_list extends sandbox_list_named
     /**
      * the phrases that this list links to the given phrase by a triple
      *
-     * the phrase counterpart of child_names, used where the id is needed and not only the name,
+     * the phrase counterpart of child_ids, used where the phrase is needed and not only the id,
      * e.g. to load the values of the global problems from the api; unlike children() this
      * matches the "to" side and returns the linked phrases instead of the linking triples
      *
@@ -688,6 +763,242 @@ class phrase_list extends sandbox_list_named
                         $result->add_phrase($from);
                     }
                 }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the phrases with the calculator view that refine a phrase by a triple of this list, e.g.
+     * "global climate change cost 2026" that refines "global warming", so that the links of the
+     * calculators can be loaded with the other phrases that they refine e.g. "potential loss"
+     *
+     * @return phrase_list the calculators, each once
+     */
+    function calculators(): phrase_list
+    {
+        $result = new phrase_list();
+        foreach ($this->lst() as $lnk) {
+            $calc = $lnk->get_from();
+            if ($lnk->is_calculator_refinement() and !$result->has_id($calc->id())) {
+                $result->add_phrase($calc);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the phrases that each calculator of this list refines, e.g. "global climate change cost 2026"
+     * refines "global warming" and "potential loss", read once for a table, so that each number
+     * opens the calculator that explains it best (calculator_url)
+     *
+     * @return array per phrase id of a phrase with a calculator view the id of its view (CALC_VIEW)
+     *               and the ids of the phrases that it refines (CALC_REFINED), sorted by the calculator
+     *               id, so that the pick never depends on the order of the api answer
+     */
+    function calculator_refines(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $lnk) {
+            if ($lnk->is_calculator_refinement()) {
+                $calc_id = $lnk->get_from()->id();
+                $refined_id = $lnk->get_to()->id();
+                $result[$calc_id][self::CALC_VIEW] = $lnk->get_from()->own_view_id();
+                // a list may hold a triple twice, e.g. once from each of two api calls
+                if (!in_array($refined_id, $result[$calc_id][self::CALC_REFINED] ?? [])) {
+                    $result[$calc_id][self::CALC_REFINED][] = $refined_id;
+                }
+            }
+        }
+        ksort($result);
+        return $result;
+    }
+
+    /**
+     * the calculator that explains a number with the phrases of this list best: of the calculators
+     * whose refined phrases are all phrases of the number the one that refines the most, e.g. the
+     * loss calculator of global warming for the potential loss of global warming; so a calculator
+     * that refines only the phrase of a table row explains every number of the row that no other
+     * calculator explains better
+     *
+     * @param array $calc_refines the view and the refined phrases of each calculator (calculator_refines)
+     * @param array $url_arr the url parameters of the calling page for the back link
+     * @return string the url of the calculator page, '' if no calculator explains the number
+     */
+    function calculator_url(array $calc_refines, array $url_arr = []): string
+    {
+        $calc_id = 0;
+        $most = 0;
+        foreach ($calc_refines as $id => $calc) {
+            $refined_ids = $calc[self::CALC_REFINED];
+            if (count($refined_ids) > $most and $this->has_all_ids($refined_ids)) {
+                $calc_id = $id;
+                $most = count($refined_ids);
+            }
+        }
+        $result = '';
+        if ($calc_id != 0) {
+            $html = new html_base();
+            // the calculator is a phrase view, so it is called with the phrase id, which is negative for a triple
+            $result = $html->url_back($calc_refines[$calc_id][self::CALC_VIEW], $calc_id, $url_arr);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $ids the phrase ids to check e.g. the phrases that a calculator refines
+     * @return bool true if every given id is the id of a phrase of this list
+     */
+    private function has_all_ids(array $ids): bool
+    {
+        return array_diff($ids, $this->ids()) == [];
+    }
+
+    /**
+     * the triples of this list that link a phrase to the given phrase, because a number of a row
+     * can name the link instead of the linked phrase, e.g. "civic education (populism solution)"
+     * of "populism solution" names the numbers that the solution has only for populism; like
+     * child_ids without the verb "of", because "potential loss of reason" is no reason
+     *
+     * @param phrase $phr the phrase whose links should be returned
+     * @return phrase_list the triples whose "to" side is the given phrase
+     */
+    function child_links(phrase $phr): phrase_list
+    {
+        $result = new phrase_list();
+        foreach ($this->lst() as $lst_phr) {
+            $is_link = ($lst_phr->is_triple() and $lst_phr->obj()->get_to()?->name() == $phr->name());
+            $is_child = ($is_link and $lst_phr->obj()->get_verb()?->name() != verbs::OF_NAME);
+            if ($is_child and !$result->has_id($lst_phr->id())) {
+                $result->add_phrase($lst_phr);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase $phr the phrase of a table e.g. "populism solution"
+     * @return array the phrase ids that a number of a row of the table names, the linked phrases and
+     *               the linking triples, e.g. of "civic education" and "civic education (populism solution)";
+     *               ids, because the api sends the phrases of a number in the default language
+     */
+    function row_ids(phrase $phr): array
+    {
+        $link_ids = $this->child_links($phr)->ids();
+        return array_values(array_unique(array_merge($this->child_ids($phr), $link_ids)));
+    }
+
+    /**
+     * the phrases that the add view asks for or offers for a new child of the given phrase, set by
+     * "<<parent> has a <phrase>> can be <keyword>" e.g. the potential loss of a new global problem
+     *
+     * @param phrase $par the parent of the new phrase e.g. "global problem"
+     * @param string $kwd_code_id triples::SYSTEM_ADD_MANDATORY_CODE_ID for the phrases that the add view asks for,
+     *                            triples::SYSTEM_ADD_SUGGESTED_CODE_ID for the ones that the user can skip
+     * @return phrase_list the to side of each such "has a" triple e.g. "potential loss", empty if the parent has none
+     */
+    function add_view_phrases(phrase $par, string $kwd_code_id): phrase_list
+    {
+        $result = new phrase_list();
+        foreach ($this->lst() as $lst_phr) {
+            $has_lnk = $this->add_view_link($lst_phr, $kwd_code_id);
+            $is_of_par = ($has_lnk != null and $has_lnk->get_from()?->name() === $par->name());
+            if ($is_of_par and !$result->has_id($has_lnk->get_to()->id())) {
+                $result->add_phrase($has_lnk->get_to());
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase $phr a phrase of this list e.g. "mandatory potential loss of a global problem"
+     * @param string $kwd_code_id the code id of the add view keyword e.g. triples::SYSTEM_ADD_MANDATORY_CODE_ID
+     * @return phrase|null the "has a" triple that the phrase marks with the keyword e.g. "potential loss of a global
+     *                     problem", null if the phrase is no such mark
+     */
+    private function add_view_link(phrase $phr, string $kwd_code_id): ?phrase
+    {
+        $result = null;
+        $from = $phr->get_from();
+        $to = $phr->get_to();
+        $is_mark = ($phr->get_verb()?->get_code_id() == verbs::CAN_BE and $from != null and $to != null);
+        // the cached phrases, because a side of a triple may carry only its id and name
+        if ($is_mark and $this->cached_code_id($to) == $kwd_code_id) {
+            $lnk = $this->cached_phrase($from);
+            if ($lnk->get_verb()?->get_code_id() == verbs::HAS and $lnk->get_to() != null) {
+                $result = $lnk;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase $phr a side of a triple that may carry only its id and name e.g. "mandatory"
+     * @return string|null the code id of the phrase of this list e.g. triples::SYSTEM_ADD_MANDATORY_CODE_ID, null if
+     *                     the phrase has none
+     */
+    private function cached_code_id(phrase $phr): ?string
+    {
+        $cac_phr = $this->cached_phrase($phr);
+        return $cac_phr->obj()?->code_id;
+    }
+
+    /**
+     * the code ids of this list, to read the code id of a side of a triple with one walk over the list for all
+     * triples, while cached_code_id walks the list for each side
+     *
+     * @return array the code id of each phrase of this list that has one, keyed by the phrase id
+     */
+    private function code_id_map(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $phr) {
+            $code_id = $phr->obj()?->code_id;
+            if ($code_id != null) {
+                $result[$phr->id()] = $code_id;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the code id of a side of a triple: its own, else the one of the phrase of this list, because a side of a triple
+     * may carry only its id and name, else the one of a tier by its name in the default language, because the phrase
+     * data answer names the sides only; so a tier with a name in another language is found by its code id only
+     * TODO Prio 2 remove the fallback by the name once the phrase data answer sends the code id of a side
+     *      (docs/llm/pending_prio_2.md "the tier of a phrase data answer by its code id")
+     *
+     * @param phrase|null $phr a side of a triple e.g. the tier "major column (system)" of a column definition
+     * @param array $code_ids the code ids of this list keyed by the phrase id (see code_id_map)
+     * @return string the code id of the side e.g. triples::SYSTEM_COLUMN_MAJOR_CODE_ID or '' if it has none
+     */
+    private function side_code_id(?phrase $phr, array $code_ids): string
+    {
+        $result = '';
+        if ($phr != null) {
+            $own = $phr->obj()?->code_id ?? $code_ids[$phr->id()] ?? null;
+            $result = $own ?? triples::SYSTEM_TIER_CODE_IDS[$phr->name()] ?? '';
+        }
+        return $result;
+    }
+
+    /**
+     * find a phrase of this list by its code id, because the code id index of the list base is filled for the types
+     * only; e.g. the start view finds "global problem" by its code id, because the api sends the name in the language
+     * of the page
+     *
+     * the return type of the parent, because a narrower type e.g. ?phrase needs the class phrase to check the
+     * override, which is not yet loaded, because phrase.php includes this file
+     *
+     * @param string $code_id the code id of the word or triple e.g. triples::GLOBAL_PROBLEM_CODE_ID
+     * @return phrase|null the first phrase of this list with the code id or null if no phrase has it
+     */
+    function get_by_code_id(string $code_id): view|sandbox|IdObject|TextIdObject|CombineObject|null
+    {
+        $result = null;
+        foreach ($this->lst() as $phr) {
+            if ($result == null and $code_id != '' and $phr->obj()?->code_id == $code_id) {
+                $result = $phr;
             }
         }
         return $result;
@@ -720,12 +1031,12 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * the sub types of the given type, e.g. the column tiers "mayor column (system)" to
+     * the sub types of the given type, e.g. the column tiers "major column (system)" to
      * "marginal column (system)" that "column (system)" can be, or the type itself if it has none
      *
      * @param phrase $typ the type phrase e.g. "column (system)"
      * @param user_message $msg to report a problem of reading a triple of this list
-     * @return array the sub type phrases in the order of their definition, e.g. from mayor to marginal
+     * @return array the sub type phrases in the order of their definition, e.g. from major to marginal
      */
     function sub_types(phrase $typ, user_message $msg): array
     {
@@ -739,10 +1050,10 @@ class phrase_list extends sandbox_list_named
 
     /**
      * the triples of this list that link a phrase related to the given parents to the given type,
-     * e.g. "column problem (high prio)" for "mayor column (system)", because "problem" is a parent
+     * e.g. "column problem (high prio)" for "major column (system)", because "problem" is a parent
      * of "populism solution"; a triple is related if it is built from one of the parents
      *
-     * @param phrase $typ the type phrase that the triples point to e.g. "mayor column (system)"
+     * @param phrase $typ the type phrase that the triples point to e.g. "major column (system)"
      * @param phrase_list $par_lst the phrases that relate a triple e.g. all parents of "populism solution"
      * @param user_message $msg to report a problem of reading a triple of this list
      * @return phrase_list the related triples sorted by name
@@ -799,10 +1110,10 @@ class phrase_list extends sandbox_list_named
      * a list triple is often only loaded as the side of a link, e.g. as the "to" side of
      * "GDP per capita change (populism reason)", so the sides of each triple are checked too
      *
-     * @param array $col_names the names of the column phrases e.g. ["reason", "solution"]
+     * @param array $col_ids the phrase ids of the column phrases e.g. of "reason" and "solution"
      * @return phrase_list the list triples, each once, whose "from" side is one of the columns
      */
-    function column_list_phrases(array $col_names): phrase_list
+    function column_list_phrases(array $col_ids): phrase_list
     {
         $result = new phrase_list();
         foreach ($this->lst() as $phr) {
@@ -814,7 +1125,7 @@ class phrase_list extends sandbox_list_named
             foreach ($candidates as $candidate) {
                 if ($candidate != null and $candidate->is_triple()
                     and $candidate->obj()->get_verb()?->name() == verbs::OF_NAME
-                    and in_array($candidate->obj()->get_from()?->name(), $col_names)
+                    and in_array($candidate->obj()->get_from()?->id(), $col_ids)
                     and !$result->has_id($candidate->id())) {
                     $result->add_phrase($candidate);
                 }
@@ -824,7 +1135,7 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * the names of the phrases that this list defines as table columns, in the order that the
+     * the ids of the phrases that this list defines as table columns, in the order that the
      * column order triples of solution_prio.json give: the "is next main column after" triples
      * chain the main columns and the "is explaining column for" triples place a column behind
      * the main column it explains, e.g. "column loss" explains "column problem (high prio)",
@@ -836,9 +1147,12 @@ class phrase_list extends sandbox_list_named
      * not place is appended, ordered by its tier: a prime column first (shown on every screen),
      * then a second column (hidden on a small screen), then a third column (only on a wide one)
      *
-     * @return array the column phrase names, the leftmost column first
+     * the columns are named by the id, because the api sends the definitions in the language of
+     * the page, but the phrases of the numbers in the default language
+     *
+     * @return array the column phrase ids, the leftmost column first
      */
-    function column_names(): array
+    function column_ids(): array
     {
         $col_by_def = $this->column_definitions();
         $result = [];
@@ -852,28 +1166,32 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * the tier of the table column of the given phrase name
+     * the tier of the table column of the given phrase id
      *
-     * the tier says on which screens the column is shown: a mayor column on every screen, a main
+     * the tier says on which screens the column is shown: a major column on every screen, a main
      * column not on a small one and a minor column on a wide one only; a definition of the
      * column in one unit e.g. "potential gain in EUR" wins over the definition for any unit
      *
-     * @param string $name the name of the column phrase e.g. "loss"
-     * @param array $unit_names the names of the unit phrases of the column e.g. "trillion" and "EUR"; empty for any unit
-     * @return string the tier name e.g. "mayor column (system)" or '' if the column is not defined
+     * @param int $phr_id the phrase id of the column phrase e.g. of "loss"
+     * @param array $unit_ids the phrase ids of the unit phrases of the column e.g. of "trillion" and "EUR"; empty for
+     *                        any unit
+     * @return string the code id of the tier e.g. "system_column_major", because the api sends the name of the tier in
+     *                the language of the page, or '' if the column is not defined
      */
-    function column_tier(string $name, array $unit_names = []): string
+    function column_tier(int $phr_id, array $unit_ids = []): string
     {
         $result = '';
         $any_unit = '';
+        $code_ids = $this->code_id_map();
         foreach ($this->lst() as $phr) {
             $trp = $phr->is_triple() ? $phr->obj() : null;
-            $tier = $trp?->get_to()?->name() ?? '';
-            if (in_array($tier, triples::SYSTEM_COLUMN_TIERS)) {
+            $tier = $this->side_code_id($trp?->get_to(), $code_ids);
+            if (in_array($tier, triples::SYSTEM_COLUMN_TIER_CODE_IDS)) {
                 [$col, $unit] = $this->column_and_unit($trp->get_from());
-                if ($col?->name() == $name and $unit == null and $any_unit == '') {
+                $is_col = ($phr_id != 0 and $col?->id() == $phr_id);
+                if ($is_col and $unit == null and $any_unit == '') {
                     $any_unit = $tier;
-                } elseif ($col?->name() == $name and in_array($unit?->name(), $unit_names) and $result == '') {
+                } elseif ($is_col and in_array($unit?->id(), $unit_ids) and $result == '') {
                     $result = $tier;
                 }
             }
@@ -889,7 +1207,7 @@ class phrase_list extends sandbox_list_named
      * @param phrase|null $phr the from side of a column definition e.g. "potential gain in EUR"
      * @return array the column phrase e.g. "potential gain" and the unit phrase or null for any unit
      */
-    private function column_and_unit(?phrase $phr): array
+    function column_and_unit(?phrase $phr): array
     {
         $result = [$phr, null];
         if ($phr != null and $phr->is_triple()) {
@@ -904,22 +1222,23 @@ class phrase_list extends sandbox_list_named
     /**
      * the column definitions of this list, keyed by the name of the defining triple
      *
-     * @return array per definition triple name e.g. "column loss" the column phrase name "loss",
+     * @return array per definition triple name e.g. "column loss" the phrase id of the column phrase "loss",
      *               ordered by the tier, which orders the definitions the chain does not place
      */
     private function column_definitions(): array
     {
         $result = [];
-        foreach (triples::SYSTEM_COLUMN_TIERS as $tier) {
+        $code_ids = $this->code_id_map();
+        foreach (triples::SYSTEM_COLUMN_TIER_CODE_IDS as $tier) {
             foreach ($this->lst() as $phr) {
                 if ($phr->is_triple()) {
                     $trp = $phr->obj();
                     // the tier is the "to" side, so the column phrase is the "from" side
-                    if ($trp->get_to()?->name() == $tier) {
-                        $name = $this->column_and_unit($trp->get_from())[0]?->name();
+                    if ($this->side_code_id($trp->get_to(), $code_ids) == $tier) {
+                        $col_id = $this->column_and_unit($trp->get_from())[0]?->id() ?? 0;
                         // a phrase assigned to two tiers keeps the more important one
-                        if ($name != null and !in_array($name, $result)) {
-                            $result[$phr->name()] = $name;
+                        if ($col_id != 0 and !in_array($col_id, $result)) {
+                            $result[$phr->name()] = $col_id;
                         }
                     }
                 }
@@ -1031,28 +1350,27 @@ class phrase_list extends sandbox_list_named
     /**
      * the phrases that this list defines as table columns, found with one walk over the list
      *
-     * the caller has the column names from column_names() and needs the phrases themselves to
-     * head the columns with a link and to ask child_names() which phrases belong into a column;
+     * the caller has the column ids from column_ids() and needs the phrases themselves to
+     * head the columns with a link and to ask child_ids() which phrases belong into a column;
      * a table asks for them in several steps, so each step gets all column phrases at once
-     * instead of walking the list for each name
+     * instead of walking the list for each id
      *
-     * @return array the column phrases keyed by their name e.g. "solution", the first definition
-     *               of a name wins
+     * @return array the column phrases keyed by their phrase id e.g. of "solution", the first
+     *               definition of a phrase wins
      */
     function column_phrases(): array
     {
         $result = [];
+        $code_ids = $this->code_id_map();
         foreach ($this->lst() as $phr) {
             if ($phr->is_triple()) {
                 $trp = $phr->obj();
                 // the tier is the "to" side, so the column phrase is the "from" side
-                if (in_array($trp->get_to()?->name(), triples::SYSTEM_COLUMN_TIERS)) {
+                if (in_array($this->side_code_id($trp->get_to(), $code_ids), triples::SYSTEM_COLUMN_TIER_CODE_IDS)) {
                     $col = $this->column_and_unit($trp->get_from())[0];
-                    if ($col != null) {
-                        // the first definition of a column name wins
-                        if (!array_key_exists($col->name(), $result)) {
-                            $result[$col->name()] = $col;
-                        }
+                    // the first definition of a column phrase wins, and a side without id names no column
+                    if ($col != null and $col->id() != 0) {
+                        $result[$col->id()] ??= $col;
                     }
                 }
             }
@@ -1159,7 +1477,7 @@ class phrase_list extends sandbox_list_named
     ): ?string
     {
         $html = new html_base();
-        $url = $html->url_back(views::WORD_RELATED_ID, $parent_id);
+        $url = $html->url_back(views::WORD_RELATED, $parent_id);
         return $html->ref($url, '...');
     }
 
@@ -1178,17 +1496,32 @@ class phrase_list extends sandbox_list_named
     function children(phrase $phr, user_message $msg, verb|null $vrb = null): phrase_list
     {
         $result = new phrase_list;
-        foreach ($this->lst() as $trp) {
-            if ($trp->is_triple()) {
-                // null-safe, because a triple that a link names only by its id has no verb and no sides
-                if ($trp->get_verb()?->id() == $vrb?->id() or $vrb == null) {
-                    if ($trp->get_from()?->id() == $phr->id()) {
-                        $result->add($trp, $msg);
-                    }
-                }
+        foreach ($this->from_index()[$phr->id()] ?? [] as $trp) {
+            // null-safe, because a triple that a link names only by its id has no verb
+            if ($trp->get_verb()?->id() == $vrb?->id() or $vrb == null) {
+                $result->add($trp, $msg);
             }
         }
         return $result;
+    }
+
+    /**
+     * @return array the triples of this list by the id of their from phrase, 0 for a triple without a from phrase; built
+     *               again if the list has changed since (ListOf::changes)
+     */
+    private function from_index(): array
+    {
+        if ($this->from_index === null or $this->from_index[0] != $this->changes()) {
+            $index = [];
+            foreach ($this->lst() as $phr) {
+                if ($phr->is_triple()) {
+                    $from_id = $phr->get_from()?->id() ?? 0;
+                    $index[$from_id][] = $phr;
+                }
+            }
+            $this->from_index = [$this->changes(), $index];
+        }
+        return $this->from_index[1];
     }
 
     /**
@@ -1202,10 +1535,8 @@ class phrase_list extends sandbox_list_named
     function cached_phrase(phrase $phr): phrase
     {
         $result = $phr;
-        foreach ($this->lst() as $cac_phr) {
-            if ($cac_phr->id() == $phr->id() and $result === $phr) {
-                $result = $cac_phr;
-            }
+        if ($this->has_id($phr->id())) {
+            $result = $this->get($phr->id());
         }
         return $result;
     }
@@ -1312,12 +1643,32 @@ class phrase_list extends sandbox_list_named
         $result = false;
         foreach ($this->symbol_triples() as $trp) {
             $other = $trp->get_to();
-            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id());
+            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id()
+                and !$this->is_qualifier_of($other, $phr, $page_lst) and !$this->is_qualifier_of($phr, $other, $page_lst));
             if ($is_other and $page_lst?->has_id((string)$other->id()) and $this->shortens_more($other, $phr)) {
                 $result = true;
             }
         }
         return $result;
+    }
+
+    /**
+     * a symbol of a phrase and of its qualifier is no ambiguous symbol, because both name the same unit e.g. "a" of year
+     * and of year (duration unit), so that a page with a lifetime in years still shows "CHF/a"
+     *
+     * @param phrase $qualified a phrase that might qualify the other e.g. year (duration unit)
+     * @param phrase $phr the phrase that might be qualified e.g. year
+     * @param phrase_list|null $page_lst the phrases of the page, which know the parts of a triple that the preload of
+     *                                   the symbols knows by its id and name only
+     * @return bool true if the qualified phrase is a triple whose from is the phrase
+     */
+    private function is_qualifier_of(phrase $qualified, phrase $phr, ?phrase_list $page_lst): bool
+    {
+        $cac_phr = $page_lst?->cached_phrase($qualified) ?? $qualified;
+        if ($cac_phr === $qualified) {
+            $cac_phr = $this->cached_phrase($qualified);
+        }
+        return ($cac_phr->is_triple() and $cac_phr->get_from()?->id() == $phr->id());
     }
 
     /**
@@ -1377,7 +1728,7 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * @return array the triples of this list with the verb "is symbol for"
+     * @return array the triples of this list with the verb "is symbol for"; searched again if the list has changed since
      */
     private function symbol_triples(): array
     {
@@ -1386,11 +1737,17 @@ class phrase_list extends sandbox_list_named
         $result = [];
         $vrb = $ui_sys?->typ_lst_cache?->vrb?->get_by_code_id(verbs::SYMBOL);
         if ($vrb != null) {
-            foreach ($this->lst() as $cac_phr) {
-                if ($cac_phr->is_triple() and $cac_phr->obj()->get_verb()?->id() == $vrb->id()) {
-                    $result[] = $cac_phr->obj();
+            $state = [$this->changes(), $vrb->id()];
+            if ($this->symbol_index === null or $this->symbol_index[0] != $state) {
+                $triples = [];
+                foreach ($this->lst() as $cac_phr) {
+                    if ($cac_phr->is_triple() and $cac_phr->obj()->get_verb()?->id() == $vrb->id()) {
+                        $triples[] = $cac_phr->obj();
+                    }
                 }
+                $this->symbol_index = [$state, $triples];
             }
+            $result = $this->symbol_index[1];
         }
         return $result;
     }
@@ -1534,7 +1891,7 @@ class phrase_list extends sandbox_list_named
     ): string
     {
         $msk_lst = $msk_lst->ex_system($msg);
-        return $msk_lst->selector($form, views::PHRASE_ID, $name, $msg_id);
+        return $msk_lst->selector($form, url_var::view_id(views::PHRASE), $name, $msg_id);
     }
 
     /**
@@ -1766,7 +2123,12 @@ class phrase_list extends sandbox_list_named
         return $result;
     }
 
-    function name_link_list(?phrase_list $phr_lst_header = null): string
+    /**
+     * @param phrase_list|null $phr_lst_header the phrases already shown e.g. in the table header, which are left out
+     * @param string $url the page that every name opens e.g. the calculator of a table row, '' for the page of each phrase
+     * @return string the html code of the phrase names as links sorted by impact
+     */
+    function name_link_list(?phrase_list $phr_lst_header = null, string $url = ''): string
     {
         $result = '';
         $this->sort_by_impact();
@@ -1779,7 +2141,11 @@ class phrase_list extends sandbox_list_named
             if ($result <> '') {
                 $result .= ', ';
             }
-            $result .= $phr->name_link();
+            if ($url == '') {
+                $result .= $phr->name_link();
+            } else {
+                $result .= $phr->name_link_to($url);
+            }
         }
         return $result;
     }
@@ -1887,6 +2253,20 @@ class phrase_list extends sandbox_list_named
         foreach ($this->lst() as $phr) {
             if (!$phr->is_scaling($msg)) {
                 $result->add($phr, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the names of the chemical formulas of this list e.g. "CO2", whose digits every page lowers
+     */
+    function chemical_formula_names(user_message $msg): array
+    {
+        $result = [];
+        foreach ($this->lst() as $phr) {
+            if ($phr->obj()->is_type(phrase_types::CHEMICAL_FORMULA, $msg)) {
+                $result[] = $phr->name();
             }
         }
         return $result;
@@ -2144,6 +2524,24 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
+     * the names of the first phrases as plain text in the order of the list, e.g. for the loading
+     * step of a slow page; the list itself is neither sorted nor changed
+     *
+     * @return string e.g. "world, GDP, EUR, 2023... and 18 more"
+     */
+    function short_names(): string
+    {
+        $names = $this->names();
+        $shown = array_slice($names, 0, config::LIMIT_NAME_LIST);
+        $result = implode(', ', $shown);
+        $rest = count($names) - count($shown);
+        if ($rest > 0) {
+            $result .= $this->more_text($rest);
+        }
+        return $result;
+    }
+
+    /**
      * @return string one string with all names of the list and reduced in size mainly for debugging
      * this function is called from dsp_id, so no other call is allowed
      */
@@ -2195,14 +2593,16 @@ class phrase_list extends sandbox_list_named
 
     /**
      * TODO Prio 1 review
+     * @param user_message $msg to tell the user and the admin that a caller has asked for the group of an empty list
+     * @param bool $do_save not used, because the frontend group is only created in memory
      * @return group|null the group with only the id set based to this list or null if no group matches
      */
-    function get_grp_id(bool $do_save = true): ?group
+    function get_grp_id(user_message $msg, bool $do_save = true): ?group
     {
         $grp = null;
         if ($this->is_empty()) {
-            // TODO Prio 0 switch back to error
-            log_warning('Cannot create phrase group for an empty list.', 'phrase_list->get_grp');
+            // an error of the caller, so the text names the callers, which the trace of the log entry does not
+            log_err_msg_ui(self::MSG_EMPTY_GROUP . library::caller_chain(), $msg);
         } else {
             $grp = new group();
             /*

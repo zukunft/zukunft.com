@@ -31,6 +31,8 @@ request, so it is always an explicit parameter — the session user comes from
 takes it from the test environment (`$t->usr1`, `$t->usr2`, …), see
 [testing.md](testing.md#the-user-of-a-test-comes-from-the-test-environment--never-global-usr).
 
+The known language of the page (`q`) is `$ui_sys->lan` next to the session user `$ui_sys->usr`, because the link builders get no message (`html_base::url_with_language`); for the api calls it is `$msg->lan`, which a buffer keeps with `$msg->clone_reset()`.
+
 ## Unit-testability
 
 Every function must be fully unit-testable:
@@ -61,11 +63,11 @@ independently testable.
 Any object a function may update is declared as an explicit parameter; the caller
 owns it and observes the change after the call. Use pass-by-reference (`&`) only
 when the function must replace the variable itself (reassigning
-`$usr_backend = $db_usr`); update-in-place via method calls
+`$usr_ui = new user_ui()` on logout); update-in-place via method calls
 (`$usr_ui->set_from_json(...)`) does not need `&` because objects are passed by
 handle.
 
-- **Right**: `function action_login(..., user_backend &$usr_backend, user_ui &$usr_ui, ...)`
+- **Right**: `function action_logout(user_ui &$usr_ui, user_message_ui $msg_ui, ...)`
 - **Wrong**: reading or writing a global to propagate the change
 
 ### Don't pass a stateless helper — instantiate it locally
@@ -660,10 +662,16 @@ frontend calls the api of its own pod without the session, so a call without
 (`user::data_user` with `server_guard::from_own_pod`) answers for the same user
 whose objects the page shows. The url never
 decides who the user is: the session does, and a url with another `u` only gets
-the `URL_USER_NOT_SESSION_USER` notice (`frontend::url_user_matches`). A user
+the `URL_USER_NOT_SESSION_USER` notice (`frontend::url_user_matches`).
+`http/view.php` then removes that `u` from the url of the request
+(`frontend::url_without_foreign_user`) before the page is built, so no link,
+form or back target of the page repeats it and the notice is shown only once,
+e.g. after an expired session the next click shows the page without the notice.
+Keep this removal: a page that passes the foreign `u` on shows the notice again
+on every following page. A user
 that is shown or changed is therefore never named by `u`, but by `ue`
 (`url_var::USER_TO_EDIT`, human `user_to_edit`). The views of
-`views::USER_TO_EDIT_MASKS_IDS` (the user page, the admin user add, edit
+`views::USER_TO_EDIT_MASKS_CODE_IDS` (the user page, the admin user add, edit
 and delete and the activation page of the mail link) select their user by `ue`; the other views of a user (config, jobs,
 quarantine, own changes) show the logged-in user and select no user
 (`url_var::id_var`). The url builders keep writing `url_var::ID`,
@@ -684,6 +692,22 @@ that names another user by `u` gets its own data, so a foreign id never shows th
 data of another user. Every api call that reads user specific data e.g.
 `phraseData` resolves the data user this way and keys its cache by the data user.
 
+The requesting user of an api call of the own frontend is the visitor of the page
+and not the ip of the pod, from which the call comes without the session of the
+visitor: `rest_call::frontend_headers` sends the `POD_SECRET` of the `.env` and the
+id of the visitor, and `user::get` takes this visitor only if
+`server_guard::from_own_frontend` finds the call from the own pod with the same
+secret; such a call needs no anti csrf token, because the frontend has checked the
+token of the form of the visitor before. Without the secret, e.g. on a pod whose
+`.env` has none, a call of the pod is answered for the fixed user `localhost` of
+`users.json`, which has only the rights of an anonymous user
+(`user::load_pod_visitor`), or on a pod without this user for the anonymous user of
+the ip of the pod, which over the web is never the local admin of the same ip
+(`user::reset_to_anonymous`). The secret is sent only to the server of `THIS_URL`,
+the same scheme, host and port (`rest_call::frontend_headers`), which must
+therefore be the pod itself and never a proxy of another host
+(docs/llm/dev-log/2026-12-10_pod_secret.md).
+
 The back part (`9`-prefixed params) only names the page to return to, so it is
 no part of the page cache key (`url_var::without_back`): a page called e.g. from
 the start page with the main columns (`…&9m=1&9dlc=2`) is cached once under its
@@ -701,6 +725,12 @@ never from the url, like everywhere else. A render without a php session (a
 workflow test or a page refresh job) has no key of its own, so a page that shows
 a user is rendered live there instead of becoming the standard page of everybody
 (`frontend::shows_personal_page`).
+
+On a pod with a cache user (docs/install.md) a visitor gets a cached standard page
+from a connection that can read only these pages (`frontend::public_page_or_null`).
+A new url or session var that changes the page of a visitor without being part of
+the page cache key must be added to `frontend::URL_VARS_NOT_PUBLIC` or
+`frontend::SESSION_VARS_NOT_PUBLIC`.
 
 ## Back-navigation parameter convention
 

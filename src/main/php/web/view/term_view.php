@@ -75,9 +75,6 @@ class term_view extends sandbox_link
     const string VIEW_ADD = views::VIEW_LINK_ADD;
     const string VIEW_EDIT = views::VIEW_LINK_EDIT;
     const string VIEW_DEL = views::VIEW_LINK_DEL;
-    const int VIEW_ADD_ID = views::VIEW_LINK_ADD_ID;
-    const int VIEW_EDIT_ID = views::VIEW_LINK_EDIT_ID;
-    const int VIEW_DEL_ID = views::VIEW_LINK_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::VIEW_LINK_ADD;
@@ -110,7 +107,7 @@ class term_view extends sandbox_link
      */
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $map_msg = new user_message($msg->usr); // the problems of the parent mapping, merged into $msg right away
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
         parent::url_mapper($url_array, $map_msg, $dto);
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error

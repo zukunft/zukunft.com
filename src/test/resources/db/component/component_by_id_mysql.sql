@@ -25,4 +25,5 @@ PREPARE component_by_id FROM
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
                                 AND u.user_id = ?
+                                AND u.language_id = 1
          WHERE s.component_id = ?';

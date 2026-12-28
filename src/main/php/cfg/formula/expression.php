@@ -151,6 +151,7 @@ include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -174,6 +175,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\calc\expression as shared_expression;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -201,6 +203,8 @@ class expression extends shared_expression
 
     public ?formula $frm = null; // the repeated formula object for database saving of the elements
     public user $usr; // to get the user settings for the conversion
+    // the language of the term names of the user text e.g. German for a formula typed in German
+    private int $lan_id = languages::DEFAULT_ID;
 
 
     /*
@@ -214,6 +218,34 @@ class expression extends shared_expression
         $this->usr = $frm->get_user();
         // empty for a formula given only by its id e.g. by an update put message, whose name the fill adds later
         $this->frm_name = $frm->name() ?? '';
+    }
+
+    /**
+     * the local message of a conversion in the language of the conversion,
+     * so that a term that the conversion reads by its name or id is read in this language
+     * @return user_message an empty message to collect the problems of one conversion
+     */
+    protected function conversion_msg(): user_message
+    {
+        $conv_msg = new user_message(); // a buffer of one conversion, merged by ref_text and user_text of the parent
+        $conv_msg->lan_id = $this->lan_id;
+        return $conv_msg;
+    }
+
+
+    /*
+     * set and get
+     */
+
+    /**
+     * set the language of the term names of the user text before the conversion
+     * e.g. German for a formula that a user has typed in German or that is shown in German;
+     * the reference text is the same in all languages, because it uses the term ids
+     * @param int $lan_id the database id of the language e.g. $msg->lan_id
+     */
+    function set_language(int $lan_id): void
+    {
+        $this->lan_id = $lan_id;
     }
 
 
@@ -692,10 +724,16 @@ class expression extends shared_expression
                 ]);
                 $id = null;
             } else {
-                if ($id == 0) {
+                // an id that is no int (e.g. above PHP_INT_MAX) or above the max would overflow the term id to
+                // a float, so it is no valid object id; filter_var compares exactly, a float cast would round
+                $int_id = filter_var($id, FILTER_VALIDATE_INT);
+                if ($int_id === false or $int_id == 0 or abs($int_id) > term::OBJ_ID_MAX) {
                     $msg->add(msg_id::EXPRESSION_ID_NOT_VALID, [
                         msg_id::VAR_NAME => $obj_sym
                     ]);
+                    $id = null;
+                } else {
+                    $id = $int_id;
                 }
             }
         }
@@ -721,11 +759,8 @@ class expression extends shared_expression
         if ($trm_lst == null) {
             $phr_lst->load_names_by_ids($phr_ids, $msg);
         } else {
-            $cac_lst = $trm_lst->get_by_ids($phr_ids->trm_ids());
-            $ids_to_load = array_diff($phr_ids->lst, $cac_lst->id_lst());
-            if (count($ids_to_load) > 0) {
-                $phr_lst->load_by_ids($phr_ids, $msg, $trm_lst->phrase_list());
-            }
+            // takes the phrases of the cache and loads only the others
+            $phr_lst->load_by_ids($phr_ids, $msg, $trm_lst->phrase_list());
         }
 
         return $phr_lst;
@@ -757,9 +792,9 @@ class expression extends shared_expression
             foreach ($elm_lst->lst() as $elm) {
                 if ($elm->type() == formula::class) {
                     if ($elm->obj != null) {
-                        if ($elm->obj->type_cl == formula_type::THIS
-                            or $elm->obj->type_cl == formula_type::NEXT
-                            or $elm->obj->type_cl == formula_type::PREV) {
+                        if ($elm->obj->type_code_id() == formula_type::THIS
+                            or $elm->obj->type_code_id() == formula_type::NEXT
+                            or $elm->obj->type_code_id() == formula_type::PREV) {
                             $frm_lst->add($elm->obj);
                         }
                     }
@@ -863,31 +898,6 @@ class expression extends shared_expression
             }
         }
         return $result;
-    }
-
-
-    /*
-     * extract helper
-     */
-
-    private
-    function element_part_list_old(
-        string       $exp_part,
-        element_list $elm_lst,
-        user_message $msg,
-        ?term_list   $trm_lst = null
-    ): bool
-    {
-        $lib = new library();
-        $obj_sym = $lib->str_between($exp_part, chars::TERM_START, chars::TERM_END);
-        while ($obj_sym != '') {
-            $elm = $this->element_from_symbol($obj_sym, $msg, $trm_lst);
-            $elm->frm = $this->frm;
-            $elm_lst->add($elm);
-            $exp_part = $lib->str_right_of($exp_part, chars::TERM_END);
-            $obj_sym = $lib->str_between($exp_part, chars::TERM_START, chars::TERM_END);
-        }
-        return true;
     }
 
 
@@ -1038,11 +1048,11 @@ class expression extends shared_expression
 
                     // update work text
                     $work = $lib->str_right_of($work, chars::TERM_END);
+                    // a filtered element is skipped, but the loop continues with the next symbol
+                    $found = true;
 
                     // add reference to result
                     if ($elm?->obj != null) {
-
-                        $found = true;
 
                         // group the references if needed
                         if ($group_it) {
@@ -1051,11 +1061,12 @@ class expression extends shared_expression
 
                             // find the next term reference
                             $txt_between_elm = $lib->str_left_of($work, chars::TERM_START);
-                            $txt_between_elm = trim($txt_between_elm);
 
-                            // check if the references does not have any math symbol in between
-                            // and therefore are used to retrieve one value
-                            if (strlen($txt_between_elm) > 0) {
+                            // the references without a math symbol in between are used to retrieve one value
+                            // e.g. "cumulative deviation","prior", so the group keeps the text for its symbol
+                            if ($this->joins_operand($txt_between_elm)) {
+                                $elm_grp->set_join($txt_between_elm);
+                            } else {
                                 $lst[] = $elm_grp;
                                 log_debug('group finished with ' . $elm->name());
                                 $elm_grp = new element_group;
@@ -1080,6 +1091,17 @@ class expression extends shared_expression
 
         log_debug($lib->dsp_count($result->lst()) . ' elements');
         return $result;
+    }
+
+    /**
+     * @param string $txt_between the text between two symbols of the expression e.g. "," of "{t1},{f45}"
+     * @return bool true if the two symbols select one value together,
+     *              because nothing or only the separator of an operand is between them
+     */
+    private function joins_operand(string $txt_between): bool
+    {
+        $txt = trim($txt_between);
+        return ($txt == '' or $txt == chars::SEPARATOR);
     }
 
 
@@ -1197,16 +1219,74 @@ class expression extends shared_expression
 
     protected function get_verb_symbol(string $name, user_message|Message $msg): string
     {
-        $vrb = new verb;
-        $vrb->set_user($this->usr);
-        $vrb->load_by_name($name, $msg);
-        if ($vrb->id > 0) {
-            $db_sym = chars::VERB_START . $vrb->id . chars::VERB_END;
+        if ($this->message_language($msg) != languages::DEFAULT_ID) {
+            $vrb_id = $this->verb_id_by_name($name, $msg);
+        } else {
+            $vrb = new verb;
+            $vrb->set_user($this->usr);
+            $vrb->load_by_name($name, $msg);
+            $vrb_id = $vrb->id;
+        }
+        if ($vrb_id > 0) {
+            $db_sym = chars::VERB_START . $vrb_id . chars::VERB_END;
             log_debug('found verb "' . $db_sym . '" for "' . $name . '"');
         } else {
             $db_sym = '';
         }
         return $db_sym;
+    }
+
+    /**
+     * the verb with the given name in the language of the message, because a verb has no user rows, so its name
+     * in a language is the text of the translation file; like the load of a word by name in a language the names
+     * in the language are matched first and only then the default names, so "von" and "of" both find the verb "of"
+     * in German and a name in the language wins over the same default name of another verb
+     * (docs/llm/dev-log/2026-12-09_language_L4e.md, follow-up)
+     * public just for testing
+     *
+     * @param string $name the name of the verb in the language or in the default language e.g. "von" or "of"
+     * @param user_message|Message $msg with the language of the conversion
+     * @return int the id of the verb or zero if no verb has the name in the language or in the default language
+     */
+    function verb_id_by_name(string $name, user_message|Message $msg): int
+    {
+        global $sys;
+
+        $result = 0;
+        if ($this->has_verb_list()) {
+            foreach ([$this->message_language($msg), languages::DEFAULT_ID] as $lan_id) {
+                if ($result == 0) {
+                    $vrb_id = array_search($name, $sys->typ_lst->vrb->names_in_language($lan_id), true);
+                    if ($vrb_id !== false) {
+                        $result = $vrb_id;
+                    }
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message|Message $msg the message of the conversion or a message without language
+     * @return int the database id of the language of the message or the default language
+     */
+    private function message_language(user_message|Message $msg): int
+    {
+        $lan_id = languages::DEFAULT_ID;
+        if ($msg instanceof user_message) {
+            $lan_id = $msg->lan_id;
+        }
+        return $lan_id;
+    }
+
+    /**
+     * @return bool true if the verbs of the pod with their translation files are loaded, which the names of the
+     *              verbs in a language need
+     */
+    private function has_verb_list(): bool
+    {
+        global $sys;
+        return $sys?->typ_lst?->vrb != null;
     }
 
     protected function load_word(int $id, user_message|Message $msg): ?word
@@ -1242,11 +1322,19 @@ class expression extends shared_expression
     protected
     function load_verb(int $id, user_message|Message $msg): ?verb
     {
+        global $sys;
+
         $vrb = new verb();
         $vrb->set_user($this->usr);
         $vrb->load_by_id($id, $msg);
         if ($vrb->id == 0) {
             $vrb = null;
+        } elseif ($this->message_language($msg) != languages::DEFAULT_ID and $this->has_verb_list()) {
+            // a verb has no user rows, so its name in the language is the text of the translation file
+            $name_lan = $sys->typ_lst->vrb->name_in_language($id, $msg->lan_id, $msg);
+            if ($name_lan != '') {
+                $vrb->set_name($name_lan);
+            }
         }
         return $vrb;
     }

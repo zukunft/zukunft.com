@@ -178,14 +178,14 @@ class type_object
      * display a word with a link to the main page for the word
      * @param array $url_arr the url parameters of the calling page, which become the back part of the link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id the view that shows the object, overwritten by the child class
+     * @param int|string $msk_id the database id or the code id of the view that shows the object, overwritten by the child class
      * @param string $base_url to set an absolut html path for urls
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::GROUP_EDIT_ID,
+        int|string $msk_id = views::GROUP_EDIT,
         string $base_url = ''
     ): string
     {
@@ -210,7 +210,7 @@ class type_object
     function select_list_item(string $url, string $field, ?string $name = null, ?string $tip = null): string
     {
         $html = new html_base();
-        $url = $url . url_var::ADD . $field . url_var::EQ . $this->code_id;
+        $url = html_base::url_set_par($url, $field, (string)$this->code_id);
         $txt = $html->ref($url, $name ?? $this->name(), $tip ?? $this->description);
         return $html->list_item($txt);
     }
@@ -240,7 +240,8 @@ class type_object
             $this->set_name('');
             if (!array_key_exists(url_var::NAME_GIVEN, $url_array)
                 and !array_key_exists(url_var::ID, $url_array)) {
-                log_warning('Mandatory field name missing in form url array ' . json_encode($url_array));
+                $url_txt = json_encode(url_var::without_secrets($url_array));
+                log_warning('Mandatory field name missing in form url array ' . $url_txt);
             }
         }
         if (array_key_exists(url_var::CODE_ID, $url_array)) {

@@ -1,4 +1,4 @@
-PREPARE value_list_by_phr_lst_p3 (bigint, bigint, bigint, text, text, text, bigint) AS
+PREPARE value_list_by_phr_lst_p3 (bigint, bigint, bigint, text, text, text, bigint, bigint, bigint) AS
     SELECT     '' AS group_id,
                '' AS user_group_id,
                phrase_id_1,
@@ -119,4 +119,11 @@ PREPARE value_list_by_phr_lst_p3 (bigint, bigint, bigint, text, text, text, bigi
                                 AND u.user_id = $7
          WHERE s.group_id ~ $4
            AND s.group_id ~ $5
-           AND s.group_id ~ $6;
+           AND s.group_id ~ $6
+      ORDER BY group_id,
+               phrase_id_1,
+               phrase_id_2,
+               phrase_id_3,
+               phrase_id_4
+         LIMIT $8
+        OFFSET $9;

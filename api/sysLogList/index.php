@@ -77,7 +77,7 @@ if ($db_con->is_open()) {
     // the own html frontend calls this api server-to-server without the browser session, so like
     // api/jobList the browsing user it has validated is the data user in url_var::USER, which is
     // only trusted for a call of this pod itself (see user::data_user and server_guard::from_own_pod)
-    $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+    $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
     if ($load_usr->is_admin() or $load_usr->is_system()) {
 
         $lst = new sys_log_list();

@@ -132,8 +132,7 @@ class ip_range extends db_object_seq_id
     function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
     {
         $result = parent::row_mapper($db_row, $msg, ip_range_db::FLD_ID);
-        // map the fields if the id has been set from a found row, independent of the message state
-        if ($this->id() != 0) {
+        if ($result) {
             $this->from = $db_row[ip_range_db::FLD_FROM];
             $this->to = $db_row[ip_range_db::FLD_TO];
             $this->reason = $db_row[ip_range_db::FLD_REASON];
@@ -317,24 +316,9 @@ class ip_range extends db_object_seq_id
     {
         global $db_con;
 
+        // the mapper reads each field with key_exists and turns the active flag into a bool, so that e.g. "false"
+        // of a json file is no active range; reset of object not needed, because the caller has just created it
         $this->import_mapper($in_ex_json, $msg);
-
-        // reset of object not needed, because the calling function has just created the object
-        // TODO Prio 0 switch to a key_exists
-        foreach ($in_ex_json as $key => $value) {
-            if ($key == ip_range_db::FLD_FROM) {
-                $this->from = $value;
-            }
-            if ($key == ip_range_db::FLD_TO) {
-                $this->to = $value;
-            }
-            if ($key == ip_range_db::FLD_REASON) {
-                $this->reason = $value;
-            }
-            if ($key == ip_range_db::FLD_ACTIVE) {
-                $this->active = $value;
-            }
-        }
 
         // save the ip range in the database
         if ($db_con->is_open()) {
@@ -390,20 +374,40 @@ class ip_range extends db_object_seq_id
         return $result;
     }
 
+    /**
+     * @param user_message $msg with the requesting user and to report why the delete is refused
+     * @return bool true if the requesting user may delete the ip range, which is the same right as for a change
+     */
     protected function can_delete(user_message $msg): bool
     {
-        $can_del = false;
+        return $this->can_save($msg);
+    }
 
+
+    /**
+     * public, because it decides who may block requests, so it is unit tested
+     * @param user_message $msg with the requesting user and to report why the ip range is refused
+     * @return bool true if the requesting user may add or change an ip range, which only an admin or the system may,
+     *              because e.g. the range 0.0.0.0-255.255.255.255 blocks every request including the admins
+     */
+    function can_save(user_message $msg): bool
+    {
+        $can_save = false;
         if ($msg->usr === null) {
-            log_err('user not set in user_message', 'can_delete');
+            log_err_reported('user not set in user_message', 'can_save');
             $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+        } elseif ($msg->usr->is_admin() or $msg->usr->is_system()) {
+            $can_save = true;
         } else {
-            if ($msg->usr->is_admin() or $msg->usr->is_system()) {
-                $can_del = true;
-            }
+            $lib = new library();
+            $msg->add(msg_id::NOT_ALLOWED_TO, [
+                msg_id::VAR_USER_NAME => $msg->usr->name(),
+                msg_id::VAR_USER_PROFILE => $msg->usr->profile_code_id(),
+                msg_id::VAR_NAME => $this->dsp_id(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class)
+            ]);
         }
-
-        return $can_del;
+        return $can_save;
     }
 
 
@@ -501,8 +505,10 @@ class ip_range extends db_object_seq_id
             }
         }
 
-        // create a new object or update an existing
-        if ($this->id() <= 0) {
+        // create a new object or update an existing, but only by an admin or the system
+        if (!$this->can_save($msg)) {
+            log_debug('->save refused for ' . $this->dsp_id());
+        } elseif ($this->id() <= 0) {
             if (!$this->add($msg)) {
                 log_warning('ip range add failed');
             }
@@ -527,6 +533,22 @@ class ip_range extends db_object_seq_id
             }
         }
         return $msg->is_ok();
+    }
+
+    /**
+     * delete the ip range and log who has deleted it, but only by an admin or the system (can_delete)
+     * @param user_message $msg with the requesting user and to report why the delete is refused
+     * @return bool true if the ip range has been deleted
+     */
+    function del(user_message $msg): bool
+    {
+        global $db_con;
+        $result = false;
+        $qp = $this->sql_delete($db_con->sql_creator(), $msg, new sql_type_list([sql_type::LOG]));
+        if ($qp !== null) {
+            $result = $db_con->delete($qp, 'del ' . $this->dsp_id(), $msg);
+        }
+        return $result;
     }
 
     /**

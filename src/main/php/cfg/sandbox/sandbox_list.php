@@ -143,7 +143,7 @@ class sandbox_list extends list_db_write
      *
      * @param IdObject|TextIdObject|CombineObject|db_object_seq_id|sandbox $db_obj the user sandbox object that should be added to the list
      * @param array|null $db_rows is an array of an array with the database values
-     * @param user_message $msg to collect the mapping errors
+     * @param user_message $msg to collect the mapping errors of all rows; each row is mapped with its own message
      * @param bool $load_all force to include also the excluded phrases e.g. for admins
      * @return bool true if at least one object has been loaded
      */
@@ -154,21 +154,31 @@ class sandbox_list extends list_db_write
         bool                                                         $load_all = false
     ): bool
     {
+        global $sys;
         $result = false;
         if ($db_rows != null) {
+            $total = count($db_rows);
+            $done = 0;
             foreach ($db_rows as $db_row) {
+                // the mapping of many rows takes seconds, so the status line names how far it is
+                $sys->times->progress_rows($done, $total);
+                $done++;
                 $excluded = null;
                 if (array_key_exists(fields::FLD_EXCLUDED, $db_row)) {
                     $excluded = $db_row[fields::FLD_EXCLUDED];
                 }
                 if (is_null($excluded) or $excluded == 0 or $load_all) {
                     $obj_to_add = $db_obj->clone_reset(true);
-                    $obj_to_add->row_mapper_sandbox($db_row, $msg);
+                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
                     // TODO Prio 3 check if object direct should be used to save time
-                    $this->add_obj($obj_to_add);
-                    $result = true;
+                    if ($obj_to_add->row_mapper_sandbox($db_row, $row_msg)) {
+                        $this->add_obj($obj_to_add);
+                        $result = true;
+                    }
+                    $msg->merge($row_msg);
                 }
             }
+            $sys->times->end_rows();
         }
         return $result;
     }
@@ -367,7 +377,8 @@ class sandbox_list extends list_db_write
     ): sql_par
     {
         $qp = new sql_par($sbx::class);
-        // TODO Prio 0 fill
+        // TODO Prio 2 fill, so create the prepared sql functions to save the user data and use them to update the user data,
+        //      once load_user_changes has a caller, because until then this empty statement is never executed
         /* $sql = "SELECT u.formula_name,
                  u.resolved_text AS usr_formula_text,
                  f.resolved_text AS formula_text,
@@ -508,7 +519,7 @@ class sandbox_list extends list_db_write
             $msg->add(msg_id::USER_MISSING,
                 [msg_id::VAR_NAME => $this->dsp_id()]);
         }
-        if ($obj_to_add->get_user() !== $this->get_user()) {
+        if (!$this->is_list_user($obj_to_add->get_user())) {
             if (!$this->get_user()->is_admin() and !$this->get_user()->is_system()) {
                 $msg->add(msg_id::LIST_USER_NO_MATCH,
                     [
@@ -537,7 +548,7 @@ class sandbox_list extends list_db_write
     ): bool
     {
         $same = true;
-        if ($obj_to_add->get_user() !== $this->get_user()) {
+        if (!$this->is_list_user($obj_to_add->get_user())) {
             if ($obj_to_add->get_user() == null) {
                 $obj_to_add->set_user($this->get_user());
             } else {
@@ -551,6 +562,19 @@ class sandbox_list extends list_db_write
             }
         }
         return $same;
+    }
+
+    /**
+     * @param user|null $usr the user of an object to add to this list
+     * @return bool true if it is the user of this list, also as another object of the same database row, because a
+     *              load creates its own user object; a user without a database id only as the same object
+     */
+    private function is_list_user(?user $usr): bool
+    {
+        $is_same_obj = ($usr === $this->get_user());
+        $is_same_row = ($usr != null and $usr->id() > 0 and $usr->id() == $this->get_user()->id());
+        $result = ($is_same_obj or $is_same_row);
+        return $result;
     }
 
 

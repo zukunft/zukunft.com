@@ -324,20 +324,18 @@ class view extends sandbox_code_id
         }
 
         // after the view has it's components assign the view to the terms, which view_list::save
-        // writes after the views (see view::save_term_links)
+        // writes after the views (see view::save_term_links); the mapper takes the term only from the
+        // import, because e.g. a term of another file gets its database id in set_term_links_by_db_name
         if (key_exists(json_fields::ASSIGNED, $in_ex_json)) {
             $value = $in_ex_json[json_fields::ASSIGNED];
             foreach ($value as $trm_name) {
-                $trm = new term($this->get_user());
-                $trm->load_by_name($trm_name, $msg);
-                if ($trm->id() == 0) {
+                $trm = $dto?->get_term_by_name($trm_name, $msg);
+                if ($trm == null) {
                     // keep the name, because it identifies the link until the ids are known
                     // (docs/llm/architecture.md); without it every term that a view assigns
                     // before it exists would look like the same term assigned twice
+                    $trm = new term($this->get_user());
                     $trm->set_name($trm_name);
-                    log_warning('word "' . $trm_name .
-                        '" created to link it to view "' . $this->name() .
-                        '" as requested by the import of ');
                 }
                 $this->add_term($trm, $msg, json_encode($in_ex_json));
             }
@@ -374,7 +372,7 @@ class view extends sandbox_code_id
                 if (array_key_exists(json_fields::NAME, $cmp_lnk_json)) {
                     $cmp_name = $cmp_lnk_json[json_fields::NAME];
                 }
-                $msg->add_warning_with_vars(msg_id::JSON_ORDER_POS_COMPONENT, [
+                $msg->add_finding_with_vars(msg_id::JSON_ORDER_POS_COMPONENT, [
                     msg_id::VAR_VALUE => $json_pos,
                     msg_id::VAR_VALUE_CHK => $pos,
                     msg_id::VAR_COMPONENT_NAME => $cmp_name,
@@ -562,20 +560,18 @@ class view extends sandbox_code_id
 
         // TODO Prio 2 add the assigned terms
         // after the view has it's components assign the view to the terms
-        // TODO Prio 0 switch to a key_exists
-        foreach ($in_ex_json as $key => $value) {
-            if ($key == json_fields::ASSIGNED) {
-                foreach ($value as $trm_name) {
-                    $trm = new term($this->get_user());
-                    $trm->load_by_name($trm_name, $msg);
-                    if ($trm->id() == 0) {
-                        log_warning('word "' . $trm_name .
-                            '" created to link it to view "' . $this->name() .
-                            '" as requested by the import of ');
-                    }
-                    if ($trm->id() != 0) {
-                        $this->add_term_db($trm, $msg);
-                    }
+        // the links to the terms are written here, because the mapper only keeps them in memory for view_list::save
+        if (array_key_exists(json_fields::ASSIGNED, $in_ex_json)) {
+            foreach ($in_ex_json[json_fields::ASSIGNED] as $trm_name) {
+                $trm = new term($this->get_user());
+                $trm->load_by_name($trm_name, $msg);
+                if ($trm->id() == 0) {
+                    log_warning('word "' . $trm_name .
+                        '" created to link it to view "' . $this->name() .
+                        '" as requested by the import of ');
+                }
+                if ($trm->id() != 0) {
+                    $this->add_term_db($trm, $msg);
                 }
             }
         }
@@ -856,11 +852,13 @@ class view extends sandbox_code_id
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
         $sc->set_class($this::class);
+        // the texts of a view in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         return parent::load_sql_fields(
             $sc, $query_name,
             view_db::FLD_NAMES,
             view_db::FLD_NAMES_USR,
-            view_db::FLD_NAMES_NUM_USR
+            view_db::FLD_NAMES_NUM_USR,
+            true
         );
     }
 
@@ -911,6 +909,10 @@ class view extends sandbox_code_id
      * TODO Prio 2 check if it can be combined with load_sql from component_link_list
      * TODO Prio 2 make the order user-specific
      *
+     * with the sql creator of the given connection, because the user table of the components has one row per
+     * language since L3c and the creator joins only the row of the default language (add_join_language)
+     * TODO Prio 2 remove if not needed, because view::load_components reads with component_link_list
+     *
      * @param sql_db $db_con as a function parameter for unit testing
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
@@ -925,21 +927,22 @@ class view extends sandbox_code_id
             log_err("Either the database ID (" . $this->id() . "), the view name (" . $this->name . ") or the code_id (" . $this->get_code_id() . ")  must be set to load the components of a view.", "view->load_components_sql");
         }
 
-        $db_con->set_class(component_link::class);
-        $db_con->set_usr($this->get_user()->id);
-        $db_con->set_name($qp->name);
-        $db_con->set_fields(component_link::FLD_NAMES);
-        $db_con->set_usr_num_fields(component_link::FLD_NAMES_NUM_USR);
-        $db_con->set_join_usr_fields(
+        $sc = $db_con->sql_creator();
+        $sc->set_class(component_link::class);
+        $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id);
+        $sc->set_fields(component_link::FLD_NAMES);
+        $sc->set_usr_num_fields(component_link::FLD_NAMES_NUM_USR);
+        $sc->set_join_usr_fields(
             array_merge(component::FLD_NAMES_USR, array(component::FLD_NAME)),
             component::class);
-        $db_con->set_join_usr_num_fields(
+        $sc->set_join_usr_num_fields(
             component::FLD_NAMES_NUM_USR,
             component::class);
-        $db_con->add_par(sql_par_type::INT, $this->id());
-        $db_con->set_order(component_link::FLD_ORDER_NBR);
-        $qp->sql = $db_con->select_by_field_list(array(view_fields::FLD_ID));
-        $qp->par = $db_con->get_par();
+        $sc->add_where(view_fields::FLD_ID, $this->id());
+        $sc->set_order(component_link::FLD_ORDER_NBR);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }
@@ -1260,6 +1263,30 @@ class view extends sandbox_code_id
     function save_component_links(user_message $msg): bool
     {
         return $this->cmp_lnk_lst->save($msg);
+    }
+
+    /**
+     * take the database term of each term that this view is assigned to only by its name e.g. a term of another
+     * import file, which the import mapper cannot know, because it maps from the import only
+     * @param user_message $msg with the requesting user to report a load problem
+     * @return void
+     */
+    function set_term_links_by_db_name(user_message $msg): void
+    {
+        foreach ($this->trm_msk_lst?->lst() ?? [] as $lnk) {
+            $trm = $lnk->term();
+            if ($trm != null and $trm->id() == 0) {
+                $db_trm = new term($this->get_user());
+                $db_trm->load_by_name($trm->name(), $msg);
+                if ($db_trm->id() == 0) {
+                    // a finding, because the user is told by save_term_links (IMPORT_TERM_NOT_FOUND)
+                    log_finding('term "' . $trm->name() . '" assigned to view "' . $this->name()
+                        . '" is not in the database');
+                } else {
+                    $lnk->set_term($db_trm);
+                }
+            }
+        }
     }
 
     /**
