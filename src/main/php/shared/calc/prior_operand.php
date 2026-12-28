@@ -62,11 +62,15 @@ class prior_operand
      *  construct and map
      */
 
+    // all phrase names participating in any "is follower of" link, precomputed as a hash set
+    private array $members;
+
     /**
      * @param array $prior per phrase name the name of the phrase before it in its "is follower of" chain
      */
     function __construct(private readonly array $prior = [])
     {
+        $this->members = array_flip([...array_keys($this->prior), ...array_values($this->prior)]);
     }
 
     /**
@@ -131,8 +135,12 @@ class prior_operand
     {
         $result = '';
         if (count($names) > 1 and in_array(phrase_types::PRIOR_NAME, $names)) {
-            $members = [...array_keys($this->prior), ...array_values($this->prior)];
-            $found = array_values(array_intersect($ctx, $members));
+            $found = [];
+            foreach ($ctx as $name) {
+                if (isset($this->members[$name])) {
+                    $found[] = $name;
+                }
+            }
             if (count($found) == 1 and ($this->prior[$found[0]] ?? null) !== self::UNCLEAR) {
                 $result = $found[0];
             }

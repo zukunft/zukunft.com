@@ -381,13 +381,16 @@ class formula_calc
     {
         $vals = [];
         $phrase_sets = [];
+        $wanted = [...$names, ...$ctx];
+        $excluded = array_flip(words::LIST_FUNCTION_EXCLUDED);
         foreach ($val_lst->lst() as $val) {
-            $phr_names = $this->phrase_names($val);
-            $has_all = $this->knd->has_all($phr_names, [...$names, ...$ctx]);
-            $is_excluded = array_intersect($phr_names, words::LIST_FUNCTION_EXCLUDED) != [];
-            if ($has_all and !$is_excluded and !$this->is_same_formula($val, $res)) {
-                $vals[] = $val;
-                $phrase_sets[] = $phr_names;
+            if (!$this->is_same_formula($val, $res)) {
+                $phr_names = $this->phrase_names($val);
+                $is_excluded = array_intersect_key(array_flip($phr_names), $excluded) != [];
+                if (!$is_excluded and $this->knd->has_all($phr_names, $wanted)) {
+                    $vals[] = $val;
+                    $phrase_sets[] = $phr_names;
+                }
             }
         }
         return phrase_kinds::with_fewest_phrases($vals, $phrase_sets);
@@ -517,14 +520,20 @@ class formula_calc
     {
         $result = null;
         $fewest_foreign = PHP_INT_MAX;
-        $res_names = $this->phrase_names($res);
+        $names_set = array_flip($names);
+        $ctx_set = array_flip($ctx);
+        $res_set = array_flip($this->phrase_names($res));
         foreach ($this->candidates($names, $val_lst) as $val) {
-            $phr_names = $this->phrase_names($val);
-            $matches = (array_diff($names, $phr_names) == [] and array_diff($phr_names, $ctx) == []);
-            $foreign = count(array_diff($phr_names, $names, $res_names));
-            if (!$this->is_same_result($val, $res) and $matches and $foreign < $fewest_foreign) {
-                $result = $val;
-                $fewest_foreign = $foreign;
+            if (!$this->is_same_result($val, $res)) {
+                $phr_set = array_flip($this->phrase_names($val));
+                $matches = (array_diff_key($names_set, $phr_set) == [] and array_diff_key($phr_set, $ctx_set) == []);
+                if ($matches) {
+                    $foreign = count(array_diff_key($phr_set, $names_set, $res_set));
+                    if ($foreign < $fewest_foreign) {
+                        $result = $val;
+                        $fewest_foreign = $foreign;
+                    }
+                }
             }
         }
         return $result;

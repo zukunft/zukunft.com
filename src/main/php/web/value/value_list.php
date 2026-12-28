@@ -434,39 +434,43 @@ class value_list extends ListBase
     ): value_list
     {
         $val_lst = new value_list();
-        if ($dbo::class == word::class or $dbo::class == triple::class) {
-            // a value of a child phrase belongs to the page phrase too, e.g. a "global warming"
-            // value is shown on the "global problem" page, because the context list contains
-            // the triple "global warming (global problem)"; by id, because the api sends the
-            // phrases of a value in the default language and the context in the language of the page
-            $child_ids = $ctx_lst?->row_ids($dbo->phrase()) ?? [];
-            foreach ($this->lst() as $val) {
-                if ($val->has_phrase($dbo->phrase(), $msg)) {
-                    $val_lst->add($val, $msg);
-                } elseif (array_intersect($child_ids, $val->grp->phr_lst()->ids()) != []) {
-                    $val_lst->add($val, $msg);
+        if ($dbo != null) {
+            if ($dbo::class == word::class or $dbo::class == triple::class) {
+                // a value of a child phrase belongs to the page phrase too, e.g. a "global warming"
+                // value is shown on the "global problem" page, because the context list contains
+                // the triple "global warming (global problem)"; by id, because the api sends the
+                // phrases of a value in the default language and the context in the language of the page
+                $child_ids = $ctx_lst?->row_ids($dbo->phrase()) ?? [];
+                $child_id_set = array_flip($child_ids);
+                foreach ($this->lst() as $val) {
+                    if ($val->has_phrase($dbo->phrase(), $msg)) {
+                        $val_lst->add($val, $msg);
+                    } elseif ($child_id_set != [] and array_intersect_key($child_id_set, array_flip($val->grp->phr_lst()->ids())) != []) {
+                        $val_lst->add($val, $msg);
+                    }
                 }
             }
-        }
-        if ($dbo::class == source::class) {
-            foreach ($this->lst() as $val) {
-                // a value without a source belongs to no source, so the null source id must not
-                // match the id 0 of a source that is not yet written to the database
-                if ($val->source_id() != null and $val->source_id() == $dbo->id()) {
-                    $val_lst->add($val, $msg);
+            if ($dbo::class == source::class) {
+                foreach ($this->lst() as $val) {
+                    // a value without a source belongs to no source, so the null source id must not
+                    // match the id 0 of a source that is not yet written to the database
+                    if ($val->source_id() != null and $val->source_id() == $dbo->id()) {
+                        $val_lst->add($val, $msg);
+                    }
                 }
             }
-        }
-        if ($dbo::class == value::class) {
-            // the backend selects the values of the same category (see value::load_values_similar),
-            // but the category needs the 'is a' links, which the page cache does not carry and the
-            // frontend must not read from the database, so a shared phrase is the fallback here;
-            // the value itself is never similar to itself, so it is left out like the backend does
-            $phr_names = $dbo->grp->phr_lst()->names();
-            foreach ($this->lst() as $val) {
-                if ($val->id() != $dbo->id()
-                    and array_intersect($phr_names, $val->grp->phr_lst()->names()) != []) {
-                    $val_lst->add($val, $msg);
+            if ($dbo::class == value::class) {
+                // the backend selects the values of the same category (see value::load_values_similar),
+                // but the category needs the 'is a' links, which the page cache does not carry and the
+                // frontend must not read from the database, so a shared phrase is the fallback here;
+                // the value itself is never similar to itself, so it is left out like the backend does
+                $phr_name_set = array_flip($dbo->grp->phr_lst()->names());
+                foreach ($this->lst() as $val) {
+                    if ($val->id() != $dbo->id()
+                        and $phr_name_set != []
+                        and array_intersect_key($phr_name_set, array_flip($val->grp->phr_lst()->names())) != []) {
+                        $val_lst->add($val, $msg);
+                    }
                 }
             }
         }

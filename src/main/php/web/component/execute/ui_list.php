@@ -2270,12 +2270,14 @@ class ui_list extends ui_base
         $prior_ids = $this->prior_phrase_ids($dto, $msg);
         foreach ($tbl_lst->lst() as $res) {
             if ($res instanceof result) {
+                $res_ctx_ids = [...$res->src_grp->phr_lst()->ids(), ...$prior_ids];
                 foreach ($calc->missing_operands($res, $page_lst, $frm_lst) as $opr_lst) {
                     foreach ($this->measured_phrases($opr_lst, $msg)->lst() as $phr) {
                         $phr_lst->add_phrase($phr);
                         $phr_id = $phr->id();
-                        $res_ctx_ids = [...$res->src_grp->phr_lst()->ids(), ...$prior_ids];
-                        $ctx_by_phr[$phr_id] = array_merge($ctx_by_phr[$phr_id] ?? [], $res_ctx_ids);
+                        foreach ($res_ctx_ids as $ctx_id) {
+                            $ctx_by_phr[$phr_id][$ctx_id] = $ctx_id;
+                        }
                     }
                 }
             }
@@ -2307,14 +2309,16 @@ class ui_list extends ui_base
             $todo_lst = new phrase_list();
             $ctx_ids = [];
             foreach ($phr_lst->lst() as $phr) {
-                $phr_ctx_ids = $ctx_by_phr[$phr->id()] ?? [];
+                $phr_ctx_ids = array_values($ctx_by_phr[$phr->id()] ?? []);
                 if (!$dto->has_results_within($phr->id(), $phr_ctx_ids)) {
                     $todo_lst->add_phrase($phr);
-                    $ctx_ids = [...$ctx_ids, ...$phr_ctx_ids];
+                    foreach ($phr_ctx_ids as $ctx_id) {
+                        $ctx_ids[$ctx_id] = $ctx_id;
+                    }
                 }
             }
             if (!$todo_lst->is_empty()) {
-                $uni_ctx_ids = array_values(array_unique($ctx_ids));
+                $uni_ctx_ids = array_values($ctx_ids);
                 $res_lst = new result_list();
                 $res_lst->load_by_phrase_list($todo_lst, $msg, $uni_ctx_ids);
                 // also an empty answer is kept, so that the phrases are not asked again
@@ -7490,7 +7494,7 @@ class ui_list extends ui_base
             $num_id = array_pop($open);
             if ($this->calculator_is_new_result($num_id, $res_plan, $needed)) {
                 $needed[$num_id] = true;
-                $open = array_merge($open, $this->calculator_token_refs($res_plan[$num_id]));
+                array_push($open, ...$this->calculator_token_refs($res_plan[$num_id]));
             }
         }
         // the result plan is sorted by the html id, which the intersection keeps
@@ -8076,8 +8080,9 @@ class ui_list extends ui_base
         // by id, because the api sends the phrases of a result in the default language and the page in its language
         $row_ids = $ctx_lst?->row_ids($dbo->phrase()) ?? [];
         $row_ids[] = $dbo->phrase()->id();
+        $row_id_set = array_flip($row_ids);
         foreach ($dto?->res_lst?->lst() ?? [] as $res) {
-            if (array_intersect($row_ids, $res->grp->phr_lst()->ids()) != []) {
+            if (array_intersect_key($row_id_set, array_flip($res->grp->phr_lst()->ids())) != []) {
                 $res_lst->add_result($res);
             }
         }
