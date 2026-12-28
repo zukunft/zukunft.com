@@ -271,7 +271,7 @@ class phrase_data
         $val_lst->load_by_phr_lst($val_phr_lst, $msg, true);
         $val_lst->filter_readable_by($usr);
         // the value walk has only the values that name the phrase, so no field value of another phrase of these values
-        $val_ids = $walk == phrase_data_walks::FROM ? $this->value_phrase_ids($val_lst, $msg) : [];
+        $val_ids = $walk == phrase_data_walks::FROM ? $this->value_phrase_ids($val_lst) : [];
         $this->add_field_values($val_lst, $phr_lst, $val_ids, $kwd_ids, $msg);
         $this->add_quotation_units($val_lst, $msg);
         $this->debug_step('values loaded for ' . $val_phr_lst->count() . ' phrases', $val_lst->count());
@@ -298,7 +298,7 @@ class phrase_data
         $this->next_time_step(system_time_type::PHRASE_DATA_PHRASES);
         $ids = array_merge(
             $phr_lst->id_lst(),
-            $this->value_phrase_ids($val_lst, $msg),
+            $this->value_phrase_ids($val_lst),
             $this->result_phrase_ids($res_lst));
         $all_lst = new phrase_list($usr);
         $phr_lst = $this->complete_phrases($ids, $all_lst, $msg);
@@ -320,6 +320,7 @@ class phrase_data
         // one load of all phrases, because only the database knows the order of the answer (by usage and its name order)
         $phr_lst = $this->phrases_by_ids($all_lst->id_lst(), $msg);
         $phr_lst->filter_readable_by($usr);
+        $this->load_value_groups($val_lst, $msg);
         $this->report_missing_value_phrases($val_lst, $phr_lst, $msg);
         $trp_lst = $this->full_triples($phr_lst, $msg);
         $trp_lst->filter_readable_by($usr);
@@ -337,7 +338,7 @@ class phrase_data
         $vars[json_fields::SOURCES] = $this->with_ids($src_lst, $msg);
         $this->debug_step('sources exported', count($vars[json_fields::SOURCES]));
         // the values and results without a reload of each one, which takes longer than the time limit of the api
-        // for a page with many numbers; value_phrase_ids has loaded the group of each value with its name, description
+        // for a page with many numbers; load_value_groups has loaded the group of each value with its name, description
         // and phrases, the result list load the phrases of the results, so only the sources and formulas are set
         $this->set_sources($val_lst, $src_lst, $msg);
         $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg, $phr_lst, false);
@@ -910,8 +911,7 @@ class phrase_data
         $fld_val_lst->filter_readable_by($msg->usr);
         $ids = array_merge($phr_lst->id_lst(), $fld_ids, $val_ids);
         foreach ($fld_val_lst->lst() as $val) {
-            $val->load_phrases($msg);
-            if ($this->is_within($val->phrase_list()->id_lst(), $ids)) {
+            if ($this->is_within($val->grp()->id_lst(), $ids)) {
                 $val_lst->add($val);
             }
         }
@@ -939,8 +939,7 @@ class phrase_data
             $qu_val_lst->load_by_phr_lst($qu_phr_lst, $msg);
             $qu_val_lst->filter_readable_by($msg->usr);
             foreach ($qu_val_lst->lst() as $val) {
-                $val->load_phrases($msg);
-                if (array_intersect($val->phrase_list()->id_lst(), $ccy_ids) != []) {
+                if (array_intersect($val->grp()->id_lst(), $ccy_ids) != []) {
                     $val_lst->add($val);
                 }
             }
@@ -958,7 +957,7 @@ class phrase_data
         global $sys;
         $result = [];
         $per_id = $sys->verb(verbs::PER)?->id();
-        $unit_lst = $this->phrases_by_ids(array_values(array_unique($this->value_phrase_ids($val_lst, $msg))), $msg);
+        $unit_lst = $this->phrases_by_ids(array_values(array_unique($this->value_phrase_ids($val_lst))), $msg);
         foreach ($this->full_triples($unit_lst, $msg)->lst() as $trp) {
             if ($per_id != null and $trp->get_verb_id() == $per_id and $trp->to_id() != 0) {
                 $result[] = $trp->to_id();
@@ -979,18 +978,30 @@ class phrase_data
 
     /**
      * @param value_list $val_lst the values of the data
-     * @param user_message $msg with the requesting user
      * @return array the phrase ids of all values e.g. the months of the monthly values
      */
-    private function value_phrase_ids(value_list $val_lst, user_message $msg): array
+    private function value_phrase_ids(value_list $val_lst): array
     {
-        $result = [];
+        $chunks = [];
         foreach ($val_lst->lst() as $val) {
-            // a value of a list load knows its group id, the phrases come with the group
-            $val->load_phrases($msg);
-            $result = array_merge($result, $val->phrase_list()->id_lst());
+            // decode the phrase ids directly from the group key without loading each group from the database
+            $chunks[] = $val->grp()->id_lst();
         }
-        return $result;
+        return array_merge([], ...$chunks);
+    }
+
+    /**
+     * load the group and phrases once per final kept value before missing-phrase checks and export
+     *
+     * @param value_list $val_lst the final values of the data
+     * @param user_message $msg with the requesting user
+     * @return void
+     */
+    private function load_value_groups(value_list $val_lst, user_message $msg): void
+    {
+        foreach ($val_lst->lst() as $val) {
+            $val->load_phrases($msg);
+        }
     }
 
     /**
@@ -1000,15 +1011,15 @@ class phrase_data
      */
     private function result_phrase_ids(result_list $res_lst): array
     {
-        $result = [];
+        $chunks = [];
         foreach ($res_lst->lst() as $res) {
             // the group keys contain the phrase ids, so the phrases are loaded once with all others
-            $result = array_merge($result, $res->grp()->id_lst());
+            $chunks[] = $res->grp()->id_lst();
             if ($res->source_group()->is_id_set()) {
-                $result = array_merge($result, $res->source_group()->id_lst());
+                $chunks[] = $res->source_group()->id_lst();
             }
         }
-        return $result;
+        return array_merge([], ...$chunks);
     }
 
     /**
