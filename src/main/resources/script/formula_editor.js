@@ -529,16 +529,17 @@
 
         /* index of the first '=' outside double-quoted phrase names */
         function findCalcEqual(text) {
+            let result = -1;
             let inQuotes = false;
             for (let i = 0; i < text.length; i = i + 1) {
                 const ch = text[i];
                 if (ch === TERM_DELIMITER) {
                     inQuotes = !inQuotes;
-                } else if (!inQuotes && ch === CHAR_CALC) {
-                    return i;
+                } else if (result < 0 && !inQuotes && ch === CHAR_CALC) {
+                    result = i;
                 }
             }
-            return -1;
+            return result;
         }
 
         /* the parsed expression: the result phrases left of the = and the calculation right of it */
