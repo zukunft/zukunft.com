@@ -3963,10 +3963,12 @@ class frontend
             $msg_db = new backend_user_message($usr_db); // a buffer of the backend import that is merged back into the message of the page
             $imp = new import();
             $imp->usr = $usr_db;
-            // the import writes its progress for the console, which is no part of the page
-            ob_start();
-            $imp->put_json(json_encode($json), $msg_db);
-            ob_end_clean();
+            if ($imp->put_permitted($msg_db)) {
+                // the import writes its progress for the console, which is no part of the page
+                ob_start();
+                $imp->put_json(json_encode($json), $msg_db);
+                ob_end_clean();
+            }
             $msg_ui->merge($map->convertMsgToUi($msg_db));
             if ($msg_db->is_ok()) {
                 $msg_ui->add(msg_id::WIKIDATA_IMPORTED, [], true);
