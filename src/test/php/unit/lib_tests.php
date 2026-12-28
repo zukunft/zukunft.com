@@ -95,6 +95,7 @@ use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\create\test_const;
+use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\utils\test_api;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
@@ -110,6 +111,20 @@ class lib_tests
     // the name of a pod that is not the default name of the expected files
     const string POD_OTHER = 'dev.zukunft.com';
     const string FILE_PREFIX = 'zukunft_test_lib_';
+    // a git repository in a temp folder with a committed file, a file that git does not know, their texts and the git
+    // commands that commit the file without the user, the signature and the hooks of the git config of the developer
+    const string GIT_FILE = 'committed.md';
+    const string GIT_FILE_NEW = 'new.md';
+    const string GIT_TEXT = 'committed text';
+    const string GIT_TEXT_CHANGED = 'text of an earlier run';
+    const array GIT_COMMIT = [
+        ['init', '-q'],
+        ['add', self::GIT_FILE],
+        ['-c', 'user.name=test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false',
+            '-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', 'test'],
+    ];
+    // the command that removes the temp folder with the files of the git repository
+    const array REMOVE_FOLDER = ['rm', '-rf'];
 
     function run(test_cleanup $t): void
     {
@@ -648,6 +663,35 @@ class lib_tests
         // a path below a file can never be written, also not by root, because the file is no directory
         $test_name = '... but not a file below another file';
         $t->assert_false($test_name, $t->can_write($file . DIRECTORY_SEPARATOR . self::POD_OTHER));
+        unlink($file);
+
+        // e.g. a recalc times report of an earlier run, so that the test compares the new report with the committed one
+        $test_name = 'a file that git has committed is rolled back to the committed text';
+        $folder = $this->git_folder();
+        file_put_contents($folder . self::GIT_FILE, self::GIT_TEXT_CHANGED);
+        $t->rollback_path_file($folder . self::GIT_FILE);
+        $text = $t->path_file($folder . self::GIT_FILE);
+        $t->assert($test_name, $text, self::GIT_TEXT);
+        $test_name = '... also if it has been deleted';
+        unlink($folder . self::GIT_FILE);
+        $t->rollback_path_file($folder . self::GIT_FILE);
+        $text = $t->path_file($folder . self::GIT_FILE);
+        $t->assert($test_name, $text, self::GIT_TEXT);
+        // negative: e.g. the report of a new page, which its first run writes
+        $test_name = '... but not a file that git does not know';
+        file_put_contents($folder . self::GIT_FILE_NEW, self::GIT_TEXT_CHANGED);
+        $t->rollback_path_file($folder . self::GIT_FILE_NEW);
+        $text = $t->path_file($folder . self::GIT_FILE_NEW);
+        $t->assert($test_name, $text, self::GIT_TEXT_CHANGED);
+        $process = proc_open([...self::REMOVE_FOLDER, $folder], [], $pipes);
+        proc_close($process);
+        // negative: e.g. the program of a pod without git
+        $test_name = '... nor a file outside of a git repository';
+        $file = tempnam(sys_get_temp_dir(), self::FILE_PREFIX);
+        file_put_contents($file, self::GIT_TEXT_CHANGED);
+        $t->rollback_path_file($file);
+        $text = $t->path_file($file);
+        $t->assert($test_name, $text, self::GIT_TEXT_CHANGED);
         unlink($file);
 
         // a browser that ends at once e.g. because www-data cannot write its home; the shell command is no browser
@@ -2788,6 +2832,21 @@ class lib_tests
         $t->assert($test_name . ' does not change the data',
             json_encode(json_decode($lib->json_compact_format($std), true)),
             json_encode(json_decode($target, true)));
+    }
+
+    /**
+     * @return string the path of a new temp folder with a git repository, in which GIT_FILE with GIT_TEXT is committed
+     */
+    private function git_folder(): string
+    {
+        $folder = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid(self::FILE_PREFIX) . DIRECTORY_SEPARATOR;
+        mkdir($folder);
+        file_put_contents($folder . self::GIT_FILE, self::GIT_TEXT);
+        foreach (self::GIT_COMMIT as $arguments) {
+            $process = proc_open([test_base::GIT, test_base::GIT_FOLDER, $folder, ...$arguments], [], $pipes);
+            proc_close($process);
+        }
+        return $folder;
     }
 
 }

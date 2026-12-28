@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2388 of 7024 public functions have at least 2 unit test calls; the 4419 functions below do not; the 217 functions of the last section are called nowhere
+2390 of 7024 public functions have at least 2 unit test calls; the 4417 functions below do not; the 217 functions of the last section are called nowhere
 
 ## 1644 functions of main backend have no test at all
 
@@ -2834,7 +2834,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1269 functions of main backend have incomplete tests
+## 1267 functions of main backend have incomplete tests
 
 ```
 \-- access_log
@@ -3525,7 +3525,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_code_id - 3 unit test calls shared by 8 classes
     \-- set_from_api - 2 unit test calls shared by 4 classes
     \-- set_share - 1 unit test calls shared by 2 classes
-    \-- set_share_id - 3 unit test calls shared by 2 classes
     \-- sql_insert - 7 unit test calls shared by 9 classes
     \-- sql_insert_switch - 1 unit test calls shared by 3 classes
     \-- sql_insert_user - 2 unit test calls shared by 2 classes
@@ -3657,7 +3656,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- save_translations - 3 unit test calls shared by 3 classes
     \-- set_from_api - 2 unit test calls shared by 4 classes
     \-- set_saved - 1 unit test calls shared by 2 classes
-    \-- set_share_id - 3 unit test calls shared by 2 classes
     \-- sql_insert - 7 unit test calls shared by 9 classes
     \-- sql_insert_switch - 1 unit test calls shared by 3 classes
     \-- sql_insert_user - 2 unit test calls shared by 2 classes

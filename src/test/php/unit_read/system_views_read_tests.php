@@ -239,6 +239,20 @@ class system_views_read_tests
     const string RECALC_BROWSER = 'librewolf';
     const string RECALC_FIELD_ROW = '| Target weight first child | 1.00 | 3.00 | 3.0 |';
     const string RECALC_PART_ROW = '| calc recalculate | step | 2.00 | 3.00 |';
+    // an edit of the generated page that takes longer than a relevant change (recalc_times::RELEVANT_FACTOR), one that
+    // differs only by the noise of a run and a size of the page that differs only by a few kB
+    const float RECALC_SLOW_MS = self::RECALC_PAGE_MS * recalc_times::RELEVANT_FACTOR + self::RECALC_PAGE_MS;
+    const float RECALC_NOISE_MS = 3.5;
+    const int RECALC_SIZE_CHANGED = 51000;
+    // the row of the slow load with the previous time of the generated page and its change factor above
+    // recalc_times::RELEVANT_FACTOR, of the edit with the noise of a run with its factor and of the size in a report
+    // without an earlier one, which is new and has no previous time
+    const string RECALC_SLOW_ROW = '| load until the test script (ms) | 1.00 | 33.00 | 3.00 | 11.0 ! |';
+    const string RECALC_NOISE_ROW = '| Target weight first child | 1.00 | 3.50 | 3.5 | 3.00 | 1.2 |';
+    const string RECALC_NEW_ROW = '| html size (kB) | 50 | 51 |  | ! |';
+    // a step of the page load that the generated page no longer measures and the intro of an older report
+    const string RECALC_LOAD_STEP = 'calc load';
+    const string RECALC_INTRO_OLD = 'How long a page takes.';
     // a page script with an inner function of a function in strict mode, the same with the wrap of the profile, and a
     // script whose function has no inner function
     const string RECALC_SCRIPT = "function render(host) {\n    'use strict';\n    function sum(a, b) {\n"
@@ -2300,8 +2314,9 @@ class system_views_read_tests
      * again after a changed field, written next to the sample e.g. to portfolio_split_calculator_recalc_times.md with
      * the time of a page load and the most time consuming parts of both pages, to find out how the tests and the pages
      * can become faster; the page of a sample is the one that the browser builds, else the one of the server; the
-     * times change from run to run, so the report is written again by each run and only its parts are checked, and
-     * without a browser with a precise timer the measurement is skipped
+     * times change from run to run, so the report is rolled back to the committed one and written again only if they
+     * have changed by a relevant amount (recalc_times::is_relevant_change) and only its parts are checked, and without
+     * a browser with a precise timer the measurement is skipped
      *
      * @param test_cleanup $t the test environment with the test users
      * @return void
@@ -2349,6 +2364,56 @@ class system_views_read_tests
         // negative: a function without inner functions and the code outside of a function stay as they are
         $test_name = '... but not a function without inner functions';
         $t->assert($test_name, $rct->profiled_script(self::RECALC_SCRIPT_FLAT), self::RECALC_SCRIPT_FLAT);
+        // the times change by each run, so the report is written again only if a time has changed by a relevant amount
+        $test_name = 'the recalc times report is written again if a time has changed by a relevant factor';
+        $old_res = $this->recalc_result([self::LABEL_FIRST_CHILD, self::LABEL_THIRD_CHILD], self::RECALC_PAGE_MS);
+        $old_rpt = $rct->report($sample_file, $page_file, $sample_res, $old_res, self::RECALC_BROWSER);
+        $new_res = $this->recalc_result([self::LABEL_FIRST_CHILD, self::LABEL_THIRD_CHILD], self::RECALC_SLOW_MS);
+        $new_rpt = $rct->report($sample_file, $page_file, $sample_res, $new_res, self::RECALC_BROWSER, $old_rpt);
+        $changed = $rct->is_relevant_change($old_rpt, $new_rpt);
+        $t->assert_true($test_name, $changed);
+        // the reader sees which row has written the report again
+        $test_name = '... and marks the row with its previous time and its change factor';
+        $t->assert_text_contains($test_name, $new_rpt, self::RECALC_SLOW_ROW);
+        // negative: the fields are listed by their time, so the noise of a run also changes their order
+        $test_name = '... but not if the numbers differ only by the noise of a run or a few kB of the page';
+        $old_res[recalc_times::CASE_TIMES][recalc_times::FIELDS][1][recalc_times::MS] = self::RECALC_NOISE_MS;
+        $old_rpt = $rct->report($sample_file, $page_file, $sample_res, $old_res, self::RECALC_BROWSER);
+        $new_res = $this->recalc_result([self::LABEL_FIRST_CHILD, self::LABEL_THIRD_CHILD], self::RECALC_PAGE_MS);
+        $new_res[recalc_times::CASE_TIMES][recalc_times::FIELDS][0][recalc_times::MS] = self::RECALC_NOISE_MS;
+        $new_res[recalc_times::CASE_LOAD][recalc_times::SIZE] = self::RECALC_SIZE_CHANGED;
+        $new_rpt = $rct->report($sample_file, $page_file, $sample_res, $new_res, self::RECALC_BROWSER, $old_rpt);
+        $changed = $rct->is_relevant_change($old_rpt, $new_rpt);
+        $t->assert_false($test_name, $changed);
+        $test_name = '... whose change factor has no mark';
+        $t->assert_text_contains($test_name, $new_rpt, self::RECALC_NOISE_ROW);
+        // negative: both come from the written report, so the written report would else never stay
+        $test_name = '... and the previous time and the change factor are no change themselves';
+        $first_rpt = $rct->report($sample_file, $page_file, $sample_res, $new_res, self::RECALC_BROWSER);
+        $changed = $rct->is_relevant_change($first_rpt, $new_rpt);
+        $t->assert_false($test_name, $changed);
+        // a text is compared exactly, so e.g. a changed field of a page is written even if all times are the same
+        $test_name = '... but always if a field of a page has changed';
+        $new_res = $this->recalc_result([self::LABEL_FIRST_CHILD, self::LABEL_WALK_ORDER], self::RECALC_PAGE_MS);
+        $new_rpt = $rct->report($sample_file, $page_file, $sample_res, $new_res, self::RECALC_BROWSER);
+        $changed = $rct->is_relevant_change($old_rpt, $new_rpt);
+        $t->assert_true($test_name, $changed);
+        $test_name = '... or a line or a cell of the written report is missing';
+        $step_res = $old_res;
+        $step_res[recalc_times::CASE_LOAD][recalc_times::LOAD_STEPS] = [
+            [recalc_times::NAME => self::RECALC_LOAD_STEP, recalc_times::MS => self::RECALC_PAGE_MS]];
+        $step_rpt = $rct->report($sample_file, $page_file, $sample_res, $step_res, self::RECALC_BROWSER);
+        $changed = $rct->is_relevant_change($step_rpt, $old_rpt);
+        $t->assert_true($test_name, $changed);
+        $test_name = '... or a line of the head e.g. the intro';
+        $intro_rpt = str_replace(recalc_times::INTRO, self::RECALC_INTRO_OLD, $new_rpt);
+        $changed = $rct->is_relevant_change($intro_rpt, $new_rpt);
+        $t->assert_true($test_name, $changed);
+        $test_name = '... and if no report has been written before';
+        $changed = $rct->is_relevant_change('', $new_rpt);
+        $t->assert_true($test_name, $changed);
+        $test_name = '... where each row is marked as new without a previous time';
+        $t->assert_text_contains($test_name, $first_rpt, self::RECALC_NEW_ROW);
         $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
         $test_name = 'the page of a sample is the one that the browser builds';
         $name = basename($sample_file, test_files::SAMPLE_SUFFIX . test_files::HTML);
@@ -2370,8 +2435,19 @@ class system_views_read_tests
                 if ($page_file != '') {
                     $sample = $this->recalc_measure($t, $brw, $rct, $sample_file, $t->path_file($sample_path));
                     $page = $this->recalc_measure($t, $brw, $rct, $page_file, $t->path_file($dir . $page_file));
-                    $t->update_path_file($dir . $name . test_files::RECALC_TIMES_SUFFIX . test_files::MD,
-                        $rct->report($sample_file, $page_file, $sample, $page, $browser_name));
+                    $rpt_path = $dir . $name . test_files::RECALC_TIMES_SUFFIX . test_files::MD;
+                    // the report of an earlier run that is not committed is rolled back, so that it is written again
+                    // only if it differs from the committed one by a relevant change
+                    $t->rollback_path_file($rpt_path);
+                    // the report of a new page is written by its first run
+                    $old_rpt = '';
+                    if (is_file($rpt_path)) {
+                        $old_rpt = $t->path_file($rpt_path);
+                    }
+                    $rpt = $rct->report($sample_file, $page_file, $sample, $page, $browser_name, $old_rpt);
+                    if ($rct->is_relevant_change($old_rpt, $rpt)) {
+                        $t->update_path_file($rpt_path, $rpt);
+                    }
                 }
             }
         }
