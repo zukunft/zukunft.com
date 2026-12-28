@@ -3,7 +3,8 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
          bootstrap="src/test/php/PHPUnit/bootstrap.php"
          colors="true"
-         failOnWarning="true">
+         failOnWarning="true"
+         failOnRisky="true">
     <testsuites>
         <testsuite name="standalone">
             <directory>src/test/php/PHPUnit</directory>
