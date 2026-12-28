@@ -888,7 +888,7 @@ class sql_db
     function retry_delay(): int
     {
         global $cfg;
-        if ($this->reconnect_delay = 0) {
+        if ($this->reconnect_delay == 0) {
             $this->reconnect_delay = $cfg->get_by([words::DATABASE, words::RETRY, triples::START_DELAY], def::FALLBACK_RETRY);
         } else {
             $max_delay = $cfg->get_by([words::DATABASE, words::RETRY, triples::MAX_DELAY], def::FALLBACK_RETRY);

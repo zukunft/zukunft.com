@@ -112,11 +112,18 @@ class ref_list extends sandbox_list
      * set and get
      */
 
+    protected function set_hash_dirty(): void
+    {
+        parent::set_hash_dirty();
+        $this->key_lst_dirty = true;
+    }
+
     function key_list(): array
     {
         if ($this->key_lst_dirty) {
-            foreach ($this->key_lst as $key) {
-                $this->key_lst[] = $key;
+            $this->key_lst = [];
+            foreach ($this->lst() as $ref) {
+                $this->key_lst[$ref->get_key()] = true;
             }
             $this->key_lst_dirty = false;
         }
@@ -377,7 +384,7 @@ class ref_list extends sandbox_list
     {
         $result = false;
         if ($to_add != null) {
-            if (!in_array($to_add->get_key(), array_keys($this->key_list()))) {
+            if (!array_key_exists($to_add->get_key(), $this->key_list())) {
                 // add only objects that have all mandatory values, judged by a local message,
                 // because can_be_ready returns the state of the given message, so a shared
                 // message with an earlier error would block a reference that is fine
@@ -393,9 +400,6 @@ class ref_list extends sandbox_list
                     $msg->merge($rdy_msg);
                 }
             }
-        } else {
-            $this->add_direct($to_add);
-            $result = true;
         }
         return $result;
     }
@@ -403,7 +407,9 @@ class ref_list extends sandbox_list
     function add_direct(ref|IdObject|TextIdObject|CombineObject|value_types|null $obj_to_add): void
     {
         parent::add_direct($obj_to_add);
-        $this->key_lst[] = $obj_to_add->get_key();
+        if ($obj_to_add != null and !$this->key_lst_dirty) {
+            $this->key_lst[$obj_to_add->get_key()] = true;
+        }
     }
 
     function del(user_message $msg): void

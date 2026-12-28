@@ -2874,7 +2874,7 @@ class library
         } elseif (is_string($target) and is_string($result)) {
             $msg = $this->str_diff_msg($result, $target);
         } else {
-            $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($target) . ' are not expected.';
+            $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($result) . ' are not expected.';
         }
         return $msg;
     }

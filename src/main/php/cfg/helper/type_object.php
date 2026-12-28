@@ -1107,6 +1107,8 @@ class type_object extends db_object_seq_id
                         msg_id::VAR_NAME => $this->name(),
                     ]);
                 }
+            } else {
+                $can_del = true;
             }
         } else {
             // for the system user it should be possible to delete a type
