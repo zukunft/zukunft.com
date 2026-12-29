@@ -450,6 +450,7 @@ class files
     CONST string JOB_SERVICE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
         . 'systemd' . DIRECTORY_SEPARATOR . 'zukunft-jobs.service';
     CONST string DOCKER_COMPOSE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker-compose.yaml';
+    CONST string DOCKER_APACHE_CONF = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'apache-config.conf';
     CONST string DOCKERFILE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'Dockerfile';
 
     // the snapshots that no test of a run writes, but that must never be removed by the

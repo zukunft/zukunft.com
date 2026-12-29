@@ -669,6 +669,12 @@ class install_steps_tests
     const string SAMPLE_APACHE_STEP = self::INSTALL_APACHE . "() {\n    apt-get install -y apache2\n}\n";
     // the rules of the template without which apache ignores the .htaccess files, lists a folder or serves a dot file
     const array APACHE_RULES = ['Options -Indexes', 'AllowOverride All', '<FilesMatch "^\.">', 'Require all denied'];
+    const array APACHE_HEADERS = [
+        'Header setifempty X-Content-Type-Options "nosniff"',
+        'Header setifempty X-Frame-Options "SAMEORIGIN"',
+        'Header setifempty Referrer-Policy "strict-origin-when-cross-origin"',
+    ];
+    const string APACHE_DENIED_DIR_PATTERN = '/<Directory\s+(?:\/var\/www\/html|\{\{\s*zukunft_www_root\s*\}\})\/([^\s>]+)>\s*Require all denied\s*<\/Directory>/';
     const array APACHE_RULES_NO_OVERRIDE = ['AllowOverride All'];
     const string SAMPLE_APACHE_NO_OVERRIDE = "<Directory /var/www/html>\n    Options -Indexes\n</Directory>\n"
         . "<FilesMatch \"^\.\">\n    Require all denied\n</FilesMatch>\n";
@@ -1852,6 +1858,17 @@ class install_steps_tests
         $test_name = '... but not rules without AllowOverride All';
         $missing = $this->missing_texts(self::SAMPLE_APACHE_NO_OVERRIDE, self::APACHE_RULES);
         $t->assert($test_name, $missing, self::APACHE_RULES_NO_OVERRIDE);
+        // e.g. a header or folder block added to docker/apache-config.conf would else be missing on install.sh and Ansible pods
+        $docker_conf = (string)file_get_contents(test_files::DOCKER_APACHE_CONF);
+        $test_name = 'the template sets the same security headers as docker/apache-config.conf';
+        $t->assert($test_name, $this->missing_texts($template, self::APACHE_HEADERS), []);
+        $t->assert($test_name, $this->missing_texts($docker_conf, self::APACHE_HEADERS), []);
+        preg_match_all(self::APACHE_DENIED_DIR_PATTERN, $template, $template_dirs);
+        preg_match_all(self::APACHE_DENIED_DIR_PATTERN, $docker_conf, $docker_dirs);
+        sort($template_dirs[1]);
+        sort($docker_dirs[1]);
+        $test_name = 'the template denies the same folders as docker/apache-config.conf';
+        $t->assert($test_name, $template_dirs[1], $docker_dirs[1]);
         // e.g. a new var of the template would else reach apache unreplaced
         $test_name = 'install.sh replaces each var of the template';
         $t->assert($test_name, $this->missing_texts($step, $this->template_vars($template)), []);
