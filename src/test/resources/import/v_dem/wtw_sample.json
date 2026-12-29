@@ -1,6 +1,6 @@
 {
   "version": "0.0.3",
-  "data_version": "0.0.1",
+  "data_version": "0.0.2",
   "pod": "zukunft.com",
   "description": "Affective political polarization worldwide, encoded from WTW (Willis Towers Watson) Political Risk Index H1 2025, section 'Mapping political polarization around the world'. Figure 3 global time series (1900-2024) included. Narrative findings carry their source; the Figure 3 series is a manual chart digitization and therefore tagged 'assumed value' with a confidence value per point. Figure 3 'Global average affective polarization' (unit: index, V-Dem expert scale; underlying data: Varieties of Democracy (V-Dem) Project): the 30 points of this series are in the values, each tagged 'assumed' and followed by its 'confidence'. Values manually digitized by reading the Figure 3 curve against its gridlines (axis 1.8-2.6, gridlines every 0.2). They are NOT published numbers. Confidence is per-point; turning points (1915 trough, 1944 spike, 1971 peak, 2003 trough, 2024 top) are more reliable than mid-segment interpolations. Replace with exact V-Dem v2cl_acjst / polarization series values when available.",
   "words": [
@@ -60,7 +60,7 @@
     {"name": "2022", "type": "time"},
     {"name": "2024", "type": "time"}
   ],
-  "verbs": [{"name": "is measured by"}, {"name": "has value for year"}, {"name": "is a"}, {"name": "kind of"}],
+  "verbs": [{"name": "is measured by"}, {"name": "has value for year"}],
   "triples": [
     {
       "name": "affective polarization",

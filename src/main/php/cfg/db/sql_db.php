@@ -1486,6 +1486,8 @@ class sql_db
         $log_txt = $sys->log_txt;
         // the log entries of the setup go to the text error log until the sys_log has its code links and users
         $sys->sys_log_ready = false;
+        // the new database has no log entry yet, so each text is written again (see log_msg_repeated)
+        $sys->log_msg_lst = [];
 
         // remove all tables, views and sql functions remaining from an outdated or incomplete setup
         // to avoid conflicts with the index and constraint creation of the setup script
@@ -1569,6 +1571,7 @@ class sql_db
             $job = new job($usr);
             $job->set_type(job_types::BASE_IMPORT, $usr);
             $job->priority = job_statuum::PRIO_HIGHEST;
+            $job->set_working($usr);
             $job->save($sys_msg);
 
             $import = new import_file();
@@ -1591,6 +1594,11 @@ class sql_db
             // followed only by the use cases added after it, whose phrases get the next free ids, so that no id of
             // the XBRL fileset moves e.g. the format of the bank csv
             $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_AFTER_XBRL);
+            // with its own message, because after a message of an import the job would not be saved
+            $job_msg = new user_message($usr);
+            $job->set_done($usr);
+            $job->save($job_msg);
+            $sys_msg->merge($job_msg);
             // a types api call during the imports may have cached the system phrases without the
             // symbol triples imported after it e.g. "g/kWh is symbol for gram per kWh"
             new db_cache(user::system())->del_types($sys_msg);
