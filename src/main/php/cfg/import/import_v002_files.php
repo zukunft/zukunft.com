@@ -183,8 +183,15 @@ class import_v002_files
      */
     private function user_names(string $usr_file): array
     {
-        $usr_json = json_decode(file_get_contents($usr_file), true);
-        return array_column($usr_json[json_fields::USERS] ?? [], json_fields::NAME);
+        $result = [];
+        $raw = file_get_contents($usr_file);
+        $usr_json = $raw !== false ? json_decode($raw, true) : null;
+        if (is_array($usr_json)) {
+            $result = array_column($usr_json[json_fields::USERS] ?? [], json_fields::NAME);
+        } else {
+            log_err('Cannot read or decode v0.0.2 users file: ' . $usr_file);
+        }
+        return $result;
     }
 
 }

@@ -615,16 +615,20 @@ class db_check
                 $diff_txt = match ($db_version) {
                     def::NEXT_VERSION => $this->db_upgrade_0_0_4($db_con, $msg),
                     def::FIRST_VERSION => $this->db_upgrade_0_0_3($db_con, $msg),
+                    default => '',
                 };
+                if ($diff_txt == '' and $db_version != def::NEXT_VERSION and $db_version != def::FIRST_VERSION) {
+                    log_err('Unsupported database upgrade version ' . $db_version);
+                }
                 $msg->add_message_text($diff_txt);
             }
         } else {
             $last_consistency_check = $cfg->get_db(config::LAST_CONSISTENCY_CHECK, $db_con, $msg, 'get last consistency check');
             // run a database consistency check if the status report has not done it e.g. on a pod without job runner
-            $last_check = strtotime($last_consistency_check);
+            $last_check = strtotime((string)$last_consistency_check);
             $check_limit = strtotime(self::CHECK_MAX_AGE);
             // by a script e.g. the job runner and never by a page request, which would wait for it
-            if ($last_check < $check_limit and PHP_SAPI == sql_db::SAPI_CLI) {
+            if (($last_check === false or $last_check < $check_limit) and PHP_SAPI == sql_db::SAPI_CLI) {
                 // TODO Prio 2 open a simple db connection just to write the log entry
                 /*
                 log_info('Last database consistency check has been at ' . date('Y-m-d H:i:s', $last_check)

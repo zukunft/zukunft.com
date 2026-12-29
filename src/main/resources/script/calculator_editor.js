@@ -3337,7 +3337,7 @@ function renderPane() {
     if (activeTab === "page") {
         previewPage(host.firstChild, open);
     }
-    host.querySelectorAll('[data-sel="' + selected + '"]').forEach(function (el) {
+    host.querySelectorAll('[data-sel="' + CSS.escape(String(selected)) + '"]').forEach(function (el) {
         el.classList.add("is-sel");
     });
     document.querySelectorAll(".tab").forEach(function (t) {
@@ -3855,7 +3855,7 @@ async function apiCall(method, route, params, body) {
         opts.body = JSON.stringify(body);
     }
     const token = document.querySelector('input[name="' + SESSION_TOKEN_NAME + '"]');
-    if (method !== "GET" && token) {
+    if (method !== "GET" && token && new URL(url, location.href).origin === location.origin) {
         opts.headers[CSRF_HEADER] = token.value;
     }
     let result = {ok: false, status: 0, json: null, message: ""};
@@ -4817,7 +4817,23 @@ async function boot() {
     /* only a copy served by a pod below /http/ reads the database; a file or the preview of an IDE shows the demo data */
     SOURCE.online = (location.protocol === "http:" || location.protocol === "https:") && cut >= 0;
     SOURCE.root = cut >= 0 ? path.slice(0, cut + 1) : "/";
-    SOURCE.base = params.get("api") || (SOURCE.root + "api/");
+    const rawApi = params.get("api");
+    let apiBase = SOURCE.root + "api/";
+    if (rawApi) {
+        if (!SOURCE.online) {
+            apiBase = rawApi.replace(/\/?$/, "/");
+        } else {
+            try {
+                const parsedApi = new URL(rawApi, location.href);
+                if (parsedApi.origin === location.origin) {
+                    apiBase = parsedApi.href.replace(/\/?$/, "/");
+                }
+            } catch (ignore) {
+                // ignore malformed ?api= override and keep the default same-origin API base
+            }
+        }
+    }
+    SOURCE.base = apiBase;
     let loaded = false;
     if (SOURCE.online && id !== 0) {
         SOURCE.mode = "api";

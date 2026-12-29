@@ -76,6 +76,34 @@ class recalc_times
     ];
     // the number of the most time consuming functions and html of a page in the report
     const int TOP_PARTS = 10;
+    // the factor by which a number of the page load or of the edits must change to write the report again, because a
+    // busy pc makes a time up to seven times longer and a page changes its size by a few kB in almost every second run
+    const float RELEVANT_FACTOR = 10.0;
+    // the start of a section of the report, of a section of the parts, which change by each run, the separator of the
+    // cells of a table row and of the parts of the key of a cell, which no line contains
+    const string SECTION_START = '## ';
+    const string PART_TITLE = self::SECTION_START . 'Most time consuming parts of ';
+    const string CELL_SEPARATOR = '|';
+    const string KEY_SEPARATOR = "\n";
+    // the title of the column with the change factor of a row, which the compare leaves out, because it differs by
+    // each run, and the mark of a row that is relevant for the write e.g. because a number has changed by more than
+    // RELEVANT_FACTOR
+    const string CHANGE_TITLE = 'change factor';
+    const string CHANGE_MARK = '!';
+    // the title of the column with the cell of the generated page in the written report, which the compare also leaves
+    // out, because it comes from the written report
+    const string PREVIOUS_TITLE = 'previous generated';
+    const array NOT_COMPARED_TITLES = [self::PREVIOUS_TITLE, self::CHANGE_TITLE];
+    // the title of the section of the page load, the titles of its columns and of the columns of the edits, each with
+    // the title of the column of the generated page
+    const string LOAD_SECTION = 'Page load';
+    const string LOAD_PAGE = 'generated page';
+    const array LOAD_TITLES = ['', 'sample', self::LOAD_PAGE];
+    const string FIELD_PAGE = 'generated page (ms)';
+    const array FIELD_TITLES = ['field', 'sample (ms)', self::FIELD_PAGE, 'generated / sample'];
+    // the section and the row of the mean of the fields, apart from the fields, because a field may have any label
+    const string MEAN_SECTION = 'Mean time of an edit of these fields';
+    const string MEAN_ROW = 'mean';
     // the kind of a part that the page measures itself and that includes the parts that it calls (recalc_times.js)
     const string KIND_STEP = 'step';
     // the start of a script, before which the script of the measurement is added, and its end, which a script that is
@@ -103,7 +131,11 @@ class recalc_times
         . 'include the parts that they call, and by their own time the functions of the page scripts, also the inner '
         . 'ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; '
         . 'the profiler makes each call of a function slower, so a function with many short calls looks slower than it '
-        . 'is. The times change from run to run, so the test writes the report again by each run and never compares it.';
+        . 'is. The times change from run to run, so the test never compares the report, but writes it again only if a '
+        . 'number of the page load or of the edits has changed by more than a factor of ' . self::RELEVANT_FACTOR
+        . ' or another text except the parts has changed; the ' . self::PREVIOUS_TITLE . ' is the number of the '
+        . 'generated page in the written report and the change factor of a row the biggest one of its numbers against '
+        . 'it, with ' . self::CHANGE_MARK . ' if the row has changed by more or is new.';
 
     /**
      * a copy of the page with the script that measures it before the first script of the page, so that the script of
@@ -268,12 +300,22 @@ class recalc_times
      * @param array $sample the results of the sample by the case e.g. CASE_TIMES, null for a measurement not ended
      * @param array $page the results of the generated page by the case
      * @param string $browser the name of the browser e.g. librewolf
+     * @param string $old the report that an earlier run has written, against which the change factor of a row is
+     *                    calculated, empty if there is none
      * @return string the report as markdown
      */
-    function report(string $sample_file, string $page_file, array $sample, array $page, string $browser): string
+    function report(
+        string $sample_file,
+        string $page_file,
+        array  $sample,
+        array  $page,
+        string $browser,
+        string $old = ''
+    ): string
     {
         $sample_times = $sample[self::CASE_TIMES] ?? [];
         $page_times = $page[self::CASE_TIMES] ?? [];
+        $old_cells = $this->summary_cells($old);
         $result = '# Recalc times of ' . $page_file . ' and ' . $sample_file . "\n\n" . self::INTRO . "\n\n";
         $result .= 'browser: ' . $browser . ', timer resolution: '
             . $this->ms(max($sample_times[self::RESOLUTION] ?? 0, $page_times[self::RESOLUTION] ?? 0)) . ' ms' . "\n";
@@ -288,8 +330,8 @@ class recalc_times
         if ($not_ended != '') {
             $result .= "\n" . $not_ended;
         }
-        $result .= $this->load_section($sample, $page);
-        $result .= $this->field_section($sample_times, $page_times);
+        $result .= $this->load_section($sample, $page, $old_cells);
+        $result .= $this->field_section($sample_times, $page_times, $old_cells);
         $result .= $this->part_section('the generated page', $page[self::CASE_PROFILE] ?? []);
         $result .= $this->part_section('the sample', $sample[self::CASE_PROFILE] ?? []);
         $result .= $this->only_section($sample_times, $page_times);
@@ -297,12 +339,34 @@ class recalc_times
     }
 
     /**
+     * @param string $old the report that an earlier run has written, empty if there is none
+     * @param string $new the report of this run
+     * @return bool true if the new report should replace the old one, because a number of the page load or of the
+     *              edits has changed by more than RELEVANT_FACTOR, another text except the parts has changed or there
+     *              is no old report
+     */
+    function is_relevant_change(string $old, string $new): bool
+    {
+        $old_cells = $this->summary_cells($old);
+        $new_cells = $this->summary_cells($new);
+        $result = false;
+        // the cells of both, so that e.g. a new or a removed field is a change
+        foreach (array_keys($old_cells + $new_cells) as $key) {
+            $old_cell = $old_cells[$key] ?? null;
+            $new_cell = $new_cells[$key] ?? null;
+            $result = ($result or $this->is_relevant_cell($old_cell, $new_cell));
+        }
+        return $result;
+    }
+
+    /**
      * @param array $sample the results of the sample by the case
      * @param array $page the results of the generated page by the case
+     * @param array $old_cells the summary_cells() of the written report, empty if there is none
      * @return string the table of the size, the load and the fields of both pages, and of the steps that a page
      *                measures at its load
      */
-    private function load_section(array $sample, array $page): string
+    private function load_section(array $sample, array $page, array $old_cells): string
     {
         $sample_load = $sample[self::CASE_LOAD] ?? [];
         $page_load = $page[self::CASE_LOAD] ?? [];
@@ -323,38 +387,112 @@ class recalc_times
             $this->count($sample[self::CASE_TIMES][self::FIELDS] ?? null), $this->count($page[self::CASE_TIMES][self::FIELDS] ?? null)];
         $rows['fields not measured'] = [
             $sample[self::CASE_TIMES][self::NOT_MEASURED] ?? '', $page[self::CASE_TIMES][self::NOT_MEASURED] ?? ''];
-        $result = "\n" . '## Page load' . "\n\n" . '| | sample | generated page |' . "\n" . '|---|---:|---:|' . "\n";
-        foreach ($rows as $name => $cells) {
-            $result .= '| ' . $name . ' | ' . $cells[0] . ' | ' . $cells[1] . ' |' . "\n";
-        }
+        $result = "\n" . self::SECTION_START . self::LOAD_SECTION . "\n\n"
+            . $this->change_table($old_cells, self::LOAD_SECTION, self::LOAD_TITLES, self::LOAD_PAGE, $rows);
         return $result;
     }
 
     /**
      * @param array $sample the result of times() of the sample
      * @param array $page the result of times() of the generated page
+     * @param array $old_cells the summary_cells() of the written report, empty if there is none
      * @return string the table of the time of an edit of each field that both pages have, the slowest of the
-     *                generated page first, so that the field that makes the page slow is on top
+     *                generated page first, so that the field that makes the page slow is on top, and of their mean
      */
-    private function field_section(array $sample, array $page): string
+    private function field_section(array $sample, array $page, array $old_cells): string
     {
         $sample_ms = $this->ms_by_label($sample[self::FIELDS] ?? []);
         $page_ms = $this->ms_by_label($page[self::FIELDS] ?? []);
         $both = array_intersect_key($page_ms, $sample_ms);
         arsort($both);
-        $result = "\n" . '## Time of an edit (' . count($both) . ' fields of both pages)' . "\n";
+        $section = 'Time of an edit (' . count($both) . ' fields of both pages)';
+        $result = "\n" . self::SECTION_START . $section . "\n";
         if ($both != []) {
-            $result .= "\n" . '| field | sample (ms) | generated page (ms) | generated / sample |' . "\n"
-                . '|---|---:|---:|---:|' . "\n";
+            $rows = [];
             foreach ($both as $label => $ms) {
-                $result .= '| ' . $label . ' | ' . $this->ms($sample_ms[$label]) . ' | ' . $this->ms($ms) . ' | '
-                    . $this->ratio($ms, $sample_ms[$label]) . ' |' . "\n";
+                $rows[$label] = [$this->ms($sample_ms[$label]), $this->ms($ms), $this->ratio($ms, $sample_ms[$label])];
             }
             $sample_mean = array_sum(array_intersect_key($sample_ms, $both)) / count($both);
             $page_mean = array_sum($both) / count($both);
-            $result .= '| mean | ' . $this->ms($sample_mean) . ' | ' . $this->ms($page_mean) . ' | '
-                . $this->ratio($page_mean, $sample_mean) . ' |' . "\n";
+            $mean = [self::MEAN_ROW => [
+                $this->ms($sample_mean), $this->ms($page_mean), $this->ratio($page_mean, $sample_mean)]];
+            $result .= "\n" . $this->change_table($old_cells, $section, self::FIELD_TITLES, self::FIELD_PAGE, $rows)
+                . "\n" . self::SECTION_START . self::MEAN_SECTION . "\n\n"
+                . $this->change_table($old_cells, self::MEAN_SECTION, self::FIELD_TITLES, self::FIELD_PAGE, $mean);
         }
+        return $result;
+    }
+
+    /**
+     * @param array $old_cells the summary_cells() of the written report, empty if there is none
+     * @param string $section the title of the section without its start, which is part of the key of a cell
+     * @param array $titles the titles of the columns, the first one of the column with the name of the row
+     * @param string $page_title the title of the column of the generated page, whose cell in the written report is
+     *                           shown as the previous time
+     * @param array $rows the other cells of each row by the name of the row
+     * @return string the markdown table with the previous time and the change factor of each row against the written
+     *                report
+     */
+    private function change_table(
+        array  $old_cells,
+        string $section,
+        array  $titles,
+        string $page_title,
+        array  $rows
+    ): string
+    {
+        $result = $this->row([...$titles, ...self::NOT_COMPARED_TITLES])
+            . '|---|' . str_repeat('---:|', count($titles) + 1) . "\n";
+        foreach ($rows as $name => $cells) {
+            $previous = $old_cells[$this->cell_key($section, $name, $page_title)] ?? '';
+            $by_title = array_combine(array_slice($titles, 1), $cells);
+            $change = $this->change_cell($old_cells, $section, $name, $by_title);
+            $result .= $this->row([$name, ...$cells, $previous, $change]);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $old_cells the summary_cells() of the written report, empty if there is none
+     * @param string $section the title of the section without its start
+     * @param string $name the first cell of the row
+     * @param array $cells the other cells of the row by the title of their column
+     * @return string the biggest factor by which a number of the row has changed against the written report, with
+     *                CHANGE_MARK if a cell of the row is relevant for the write e.g. because it is new
+     */
+    private function change_cell(array $old_cells, string $section, string $name, array $cells): string
+    {
+        $factors = [];
+        $is_relevant = false;
+        foreach ($cells as $title => $cell) {
+            $old = $old_cells[$this->cell_key($section, $name, $title)] ?? null;
+            $is_relevant = ($is_relevant or $this->is_relevant_cell($old, $cell));
+            if (is_numeric($old) and is_numeric($cell)) {
+                $factors[] = $this->change_factor((float)$old, (float)$cell);
+            }
+        }
+        $result = [];
+        // a number that has been zero has no factor
+        if ($factors != [] and is_finite(max($factors))) {
+            $result[] = number_format(max($factors), 1, '.', '');
+        }
+        if ($is_relevant) {
+            $result[] = self::CHANGE_MARK;
+        }
+        return implode(' ', $result);
+    }
+
+    /**
+     * @param array $cells the cells of a table row
+     * @return string the markdown line of the row, an empty cell with one space e.g. the title of the row names
+     */
+    private function row(array $cells): string
+    {
+        $result = self::CELL_SEPARATOR;
+        foreach ($cells as $cell) {
+            $result .= rtrim(' ' . $cell) . ' ' . self::CELL_SEPARATOR;
+        }
+        $result .= "\n";
         return $result;
     }
 
@@ -372,7 +510,7 @@ class recalc_times
         $own = array_values(array_filter($parts, fn(array $part) => $part[self::KIND] != self::KIND_STEP));
         $top = array_slice($own, 0, self::TOP_PARTS);
         $field = $profile[self::FIELD] ?? '';
-        $result = "\n" . '## Most time consuming parts of ' . $name . ($field == '' ? '' : ' by an edit of ' . $field) . "\n";
+        $result = "\n" . self::PART_TITLE . $name . ($field == '' ? '' : ' by an edit of ' . $field) . "\n";
         if ($edits > 0) {
             if ($steps != []) {
                 $result .= "\n" . 'The steps that the page measures, each with the parts that it calls (' . count($steps) . '):' . "\n"
@@ -418,6 +556,93 @@ class recalc_times
             foreach ($lines as $line) {
                 $result .= '- ' . $line . "\n";
             }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $rpt a report of report() or the text of a report file
+     * @return array the cells of the head, the page load and the edits in the order of the report by the title of the
+     *               section, the first cell of the row and the title of the column, and the titles and the other lines
+     *               by the section, so that the order of the rows by their time does not count; without the parts,
+     *               because which parts take the most time changes by each run, and without the columns of
+     *               NOT_COMPARED_TITLES, which come from the written report
+     */
+    private function summary_cells(string $rpt): array
+    {
+        $result = [];
+        $section = '';
+        $is_part = false;
+        $header = [];
+        foreach (explode("\n", $rpt) as $line) {
+            $is_title = str_starts_with($line, self::SECTION_START);
+            if ($is_title) {
+                $section = substr($line, strlen(self::SECTION_START));
+                $is_part = str_starts_with($line, self::PART_TITLE);
+                $header = [];
+            }
+            $is_compared = (!$is_part and trim($line) != '');
+            if ($is_compared and $is_title) {
+                $result[$section] = '';
+            } elseif ($is_compared and str_starts_with($line, self::CELL_SEPARATOR)) {
+                $row = explode(self::CELL_SEPARATOR, trim($line, self::CELL_SEPARATOR));
+                $cells = array_map(fn(string $cell) => trim($cell), $row);
+                // the first row of a table has the title of each column
+                if ($header == []) {
+                    $header = $cells;
+                }
+                foreach (array_slice($cells, 1, null, true) as $col => $cell) {
+                    if (!in_array($header[$col], self::NOT_COMPARED_TITLES)) {
+                        $result[$this->cell_key($section, $cells[0], $header[$col])] = $cell;
+                    }
+                }
+            } elseif ($is_compared) {
+                $result[$section . self::KEY_SEPARATOR . $line] = '';
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $section the title of the section without its start
+     * @param string $name the first cell of the row
+     * @param string $title the title of the column
+     * @return string the key of the cell in summary_cells()
+     */
+    private function cell_key(string $section, string $name, string $title): string
+    {
+        return $section . self::KEY_SEPARATOR . $name . self::KEY_SEPARATOR . $title;
+    }
+
+    /**
+     * @param string|null $old a cell of the summary of the written report, null if it has none at this place
+     * @param string|null $new the cell at the same place of the new report, null if it has none
+     * @return bool true if a cell is new or missing, a number has changed by more than RELEVANT_FACTOR or another text
+     *              has changed
+     */
+    private function is_relevant_cell(?string $old, ?string $new): bool
+    {
+        $result = ($old === null or $new === null or $old != $new);
+        if ($result and is_numeric($old) and is_numeric($new)) {
+            $result = $this->change_factor((float)$old, (float)$new) > self::RELEVANT_FACTOR;
+        }
+        return $result;
+    }
+
+    /**
+     * @param float $old a number of the written report
+     * @param float $new the number at the same place of the new report
+     * @return float the factor by which the bigger number is bigger than the smaller one, INF if only the smaller is 0
+     */
+    private function change_factor(float $old, float $new): float
+    {
+        $min = min($old, $new);
+        $max = max($old, $new);
+        $result = 1.0;
+        if ($min > 0) {
+            $result = $max / $min;
+        } elseif ($max > $min) {
+            $result = INF;
         }
         return $result;
     }

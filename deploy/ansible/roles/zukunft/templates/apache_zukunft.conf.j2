@@ -19,7 +19,44 @@
     Require all denied
 </FilesMatch>
 
+# baseline security headers for static assets as well (setifempty lets PHP send stricter values)
+<IfModule mod_headers.c>
+    Header setifempty X-Content-Type-Options "nosniff"
+    Header setifempty X-Frame-Options "SAMEORIGIN"
+    Header setifempty Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
 # the top-level test runners reset the database and are shell-only
 <Directory {{ zukunft_www_root }}/test>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/src/main/php>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/src/test>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/server_admin>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/script>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/bin>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/vendor>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/cache>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/optional>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/deploy>
+    Require all denied
+</Directory>
+<Directory {{ zukunft_www_root }}/docker>
     Require all denied
 </Directory>

@@ -223,7 +223,9 @@ class value_time_series extends sandbox_value
                 $this->source = new source($this->get_user());
                 $this->source->id = $db_row[source_fields::FLD_ID];
             }
-            $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE], $this->dsp_id()));
+            if (array_key_exists(fields::FLD_LAST_UPDATE, $db_row) and $db_row[fields::FLD_LAST_UPDATE] !== null) {
+                $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE], $this->dsp_id()));
+            }
         }
         return $msg->is_ok();
     }
@@ -325,12 +327,12 @@ class value_time_series extends sandbox_value
      * TODO Prio 2 load the related time series data
      * @param int|string $id the id of the reference
      * @param ?sql_type $typ if known the value data type to preselect the table
-     * @return int the id of the object found and zero if nothing is found
+     * @return int|string the id of the object found and zero if nothing is found
      */
     function load_by_id(
         int|string $id,
         user_message $msg, ?sql_type  $typ = null
-    ): int
+    ): int|string
     {
         return parent::load_by_id($id, $msg);
     }

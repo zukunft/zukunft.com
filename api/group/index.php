@@ -77,16 +77,14 @@ if ($db_con->is_open()) {
         if ($grp_id != 0 and $grp_id != '') {
             $grp = new group($load_usr);
             $grp->load_by_id($grp_id, $msg);
-            $result = $grp->api_json([], $msg);
+            if ($grp->is_readable_by($usr)) {
+                $result = $grp->api_json([], $msg);
+            } else {
+                $msg->add_message_text('group id is missing');
+            }
         } else {
             $msg->add_message_text('group id is missing');
         }
-    }
-
-    // do not disclose another user's private group loaded by id (idor); neutral message
-    if ($result != '' and !$grp->is_readable_by($usr)) {
-        $result = '';
-        $msg->add_message_text('group id is missing');
     }
 
     $ctrl = new controller();

@@ -166,6 +166,26 @@ class signup_url_tests extends url_test_base
     }
 
     /**
+     * only in the user fields, because the id of the new user is a small number, which e.g. a view or a list size of
+     * the page can also have
+     *
+     * @param string $content the url lines or the html of a workflow step
+     * @param int $db_id the db id of the new user
+     * @param int $fixed_id the fixed test signup id
+     * @return string the content with the fixed test signup id
+     */
+    function normalize_id(string $content, int $db_id, int $fixed_id): string
+    {
+        $url_fields = implode('|', [url_var::USER, url_var::USER_TO_EDIT, url_var::USER_TO_EDIT_HUMAN,
+            url_var::BACK . url_var::ID]);
+        $form_fields = implode('|', [url_var::USER, url_var::USER_TO_EDIT]);
+        $before = '[?&;](?:' . $url_fields . ')='
+            . '|name="(?:' . $form_fields . ')" value="'
+            . '|"' . url_var::USER_TO_EDIT_HUMAN . '": "';
+        return preg_replace('/(' . $before . ')' . $db_id . '\b/', '${1}' . $fixed_id, $content);
+    }
+
+    /**
      * check that the signup has written the new user with the reserved name profile and the key of the
      * signup mail, and replace the random key of the mail with the known test key for the next steps
      *

@@ -1,5 +1,90 @@
 # pending - list of planned llm prompts with prio 1
 
+## open issues of the install log
+
+from `docs/llm/exe-log/2026-12-28_install_log.txt`, an install of the code without the uncommitted fixes; the tasks 1 to
+4 do not depend on each other
+
+| run | errors | solved in the uncommitted code | open |
+|---|---|---|---|
+| `reset_db.php` | 18 | 18 pages of `views_by_id` | |
+| `test.php`, first and second run | 9 and 8 | 7 and 6: signup, user links, page title, system log | 2 each: task 4 |
+| `test_installation.php` | 0 | | |
+| `test_full_load.php` | 16 | 15: 13 imports, 2 signup pages | 1: task 2 |
+| `pod_check.php` | 0 of 394 pages | | |
+| `job_check.php` | 1 | 1: time budget of a job, task 1 | |
+
+### 1. job scheduler does not start the job of the check
+
+- error: "the job scheduler has not started the job within 300 sec"
+- cause, confirmed by `docs/llm/exe-log/2026-12-28_jobs.txt` (28 Dec): the first run started at 16:52:12 and its
+  `value_update` job 2 took 585 sec; the job 506 of the check was the first job of the next run at 17:01:58 and was done
+  within a second, so the timer, the rights and the order of the jobs are fine
+- solved in the uncommitted code: such a job stops after `job_runner::RUN_BUDGET_SEC` and the next run continues it; a
+  single value takes up to 30 sec, so the check should wait less than 3 of its 5 minutes
+- also solved: the first run no longer fails with 'Job type "base_import" not defined'
+- developer: after the next install check that `job_check.php` has no error and that `journalctl -u zukunft-jobs` has
+  "time over, … value(s) left for the next run" and no run longer than about 90 sec
+
+| `value_update` job of an import | 26/27 Dec | 27 Dec, second install | 28 Dec |
+|---|---|---|---|
+| first import (job 2) | 22'326 sec | 592 sec | 585 sec |
+| repeated import (job 217 resp. 502) | 455 sec | 2'117 sec | 885 sec |
+
+- open: why these jobs are slow; a run uses only 42 to 52 sec of cpu time in php, so the rest is most likely waiting for
+  the database; the 22'326 sec may include a sleep of the computer, because the log has no run from 01:50 to 14:10
+- llm: log the slowest sql statements of a `value_update` job of many values, then speed them up
+
+### 2. names without a German translation
+
+- error: the German page of the NPP vote shows the word and the formula "scale mio to one" and the word "2005" in English
+- cause: "scale mio to one" is only in `zukunft_v0.0.2_sample_data_timon.json`, which has no translations; "2005" is used
+  by `wealth_cap_value_of_statistical_life_calculator.json` of the setup, but is translated only in
+  `conformity_mri_berns.json` of the full load
+- not known: why the same check has no error in `test.php`; an open warning of the same name hides a new one
+  (`translation::log_missing`), so check this first
+- llm: add the translations of "scale million to one" (`scaling.json`) to the formula of the sample and those of "2005" to
+  the file of the calculator, and raise both `data_version`; check that the word of the formula is translated too
+
+### 3. import messages without the name of the file
+
+- cause: `import_test_data` joins the messages of all files, so the summary does not name the file, and a warning e.g.
+  of an unknown source type is not counted as an error
+- llm: add the name of the file to the messages of each file in `import_test_data` and count a file with a warning like
+  a failed file, so that `install.sh` reports it; test it with an unknown source type and with a correct file
+
+### 4. wikidata files of the pod
+
+- error: "store the wikidata property json for P2284 could not write the file" and "the converted import json is written
+  to the wikidata to import folder"
+- cause: the web user may not write to `src/test/resources/import/wikidata`, because the program belongs to root
+- llm: skip the write and its two checks in `wikidata_write_tests` with `test_base::can_write`, never a wider permission
+- blocked: the privacy plugin refuses at times that the llm reads this test; developer: allow it for this file or make
+  the change
+
+### 5. test run and new log
+
+- developer: run `test/reset_db.php` and `test/test_re_pin.php`, because the triples "South Sudan" and "sauce
+  hollandaise" of the 0.0.2 sample can shift ids, then `test/test_part.php`
+- developer: run `test/test.php` twice with `AUTO_UPDATE_TEST_FILES = true`; about 48 pages of `views_by_id` get
+  smaller, because they no longer have the phrases and formulas of the pod; check them and set it back to `false`
+- developer: merge the fixes to `develop`, because `install.sh` clones the branch from github, then run the install again
+  and save its log
+- llm: check the new log and add each remaining error with its cause to this section; the errors that are solved in the
+  uncommitted code must be gone, and the full load has no message about "percent" or an unknown source type
+
+### 6. other errors of the job runner
+
+from `docs/llm/exe-log/2026-12-28_jobs.txt`, none of them is the cause of task 1
+
+- two `value_update` jobs (263 and 264) fail in both installs: the results of "example PV installation" e.g. "emission
+  payback" and "net avoided emission" "use each other, so no order can calculate them", and many results of its months
+  are not updated, because "its formula gives 0 numbers instead of one for its row"
+    - llm: reproduce it with a value of `pv_lifetime_balance.json`, check if the loop is real or only seen by the order of
+      the chain (`result_list`), and why the formulas of the months find no numbers
+- the lines of the job runner name "user 1 (zukunft.com system)" for each job, also if another user has requested it
+    - llm: add the owner and the number of values of the job to the "start" line of `job_runner::run_job`
+
 ## check of the copy of the prod database
 
 - developer: run `script/copy_prod_db.sh` once on the test pod, whose copy is used only if `bin/pod_check.php` finds no
@@ -42,62 +127,7 @@ vm (`docs/deployment.md`, "new pod")
 from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=dev`, `DB=postgres` and
 `POD_NAME=dev.zukunft.com`
 
-| run | errors | tasks |
-|---|---|---|
-| `reset_db.php` | 18 | 1 |
-| `test.php`, first and second run | 9 and 8 | 2, 3, 4 |
-| `test_full_load.php` | 15: 13 imports, 2 pages | 5, 6, 2 |
-| `test_installation.php` | 47 | 1; the others by its run after the full load, so check them in the next log |
-| `pod_check.php` | 0 of 392 pages | |
-
-#### 1. page tests without the phrases of the pod
-
-- cause: the pages of `system_view_ui_tests` get the phrase data (e.g. of "math const") by the api of the pod, so the
-  selection lists of 15 views, e.g. "add ref" and "export_json", have the phrases that the database has at this moment
-- llm: give these pages a fixed phrase list of the test resources and no api request; check with a test that a page of a
-  unit test sends no request
-- developer: renew the pages, which get much smaller, because each has now about 17'500 phrases
-- this solves the 18 errors of the reset and the same views of `test_installation.php`
-
-#### 2. user ids in the expected pages
-
-- `signup_confirm_wf36`: the id of the new user is replaced in every id field, so the view id 14 and the list size 20
-  change if the user has the same number; llm: replace it only in the user fields like `login_write_url_tests`
-- `word_default` (CHF) and `formula_default` (increase): the link to the user of a change (`ue=`) has the id of the pod,
-  which depends on the number of users of the `.env`; llm: compare it by the user name like
-  `test_db_load::csv_env_neutral`
-
-#### 3. name of the pod and files of the pod
-
-- `dsp_header`: the title has the name of the pod; llm: use `POD_NAME` in `system_views_read_tests::run_web_frontend`
-- wikidata: the web user may not write to `src/test/resources/import/wikidata`, because the program belongs to root;
-  llm: skip the write and its two checks in `wikidata_write_tests` with `test_base::can_write`, not a wider permission
-
-#### 4. log entries of the setup
-
-- `sys_log_list` fails only in the first `test.php`: `reset_db.php` sets up the database twice and `log_msg` writes each
-  text only once per process, so the new database probably has no entry of the setup
-- llm: empty `$sys->log_msg_lst` when the database is recreated, with a test for the entries after a second setup
-
-#### 5. full load: a triple without a name
-
-- 6 files fail with "already exists": `ABB_2013`, `ABB_2017`, `ABB_2019`, `pro_contra_npp_ch`,
-  `pro_contra_npp_ch_republic`, `climate_damage_attribution_by_wealth`, e.g. "gram" per "kWh"
-- all these triples have no name, but another description than the triple in the database, which belongs to another
-  user; the same link with a name is imported without error
-- llm: reproduce it with an import test, then use the existing triple in `triple_list::rename_link_conflicts` and save
-  the description for the user; no change of the json files
-
-#### 6. full load: data of the import files
-
-- "South Sudan" (`country-ISO-3166`, `travel_scoring`, `travel_scoring_value_list`) and "sauce hollandaise"
-  (`THOMY_test`) are words of the 0.0.2 sample, but triples of these files; llm: let `import_v002_file` create the
-  triples "south" of "Sudan" and "sauce" kind of "hollandaise"
-- `true_costs_climate_change`: "total cost" is "cost" of "total", but "kind of" in `economics.json`; llm: use "kind of"
-- `v_dem_sample` and `wtw_sample`: llm: remove the system verbs "is a" and "kind of" from the list of new verbs
-- not counted as an error, but in the summary of the import: five source types of `v_dem`, e.g. "meta-analysis", are not
-  found, and the word "percent" already exists, so words like "Afghanistan" are not saved; llm: name the file in this
-  summary, find the cause and count it as an error
+the open errors are in "open issues of the install log" at the top of this file
 
 #### names of the 0.0.2 data
 
@@ -112,7 +142,6 @@ from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=d
   takes the time before anything is changed
 - the login of the web tests requests `http://localhost//http/view.php` and stops after one second; llm: remove the
   double slash and allow more time
-- developer: after the tasks 1 to 6 run the install again; llm: check the new log
 
 ### test the install
 

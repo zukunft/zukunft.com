@@ -1,49 +1,54 @@
 # Recalc times of ahv_vat_vote.html and ahv_vat_vote_sample.html
 
-How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
+How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test never compares the report, but writes it again only if a number of the page load or of the edits has changed by more than a factor of 10 or another text except the parts has changed; the previous generated is the number of the generated page in the written report and the change factor of a row the biggest one of its numbers against it, with ! if the row has changed by more or is new.
 
 browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
-| | sample | generated page |
-|---|---:|---:|
-| html size (kB) | 131 | 99 |
-| load until the test script (ms) | 51.26 | 40.36 |
-| test call of the page load (ms) | 146.42 | 65.60 |
-| test call of the edits (ms) | 381.78 | 377.81 |
-| test call of the parts of an edit (ms) | 100.09 | 83.93 |
-| fields measured | 10 | 10 |
-| fields not measured | 26 | 13 |
+| | sample | generated page | previous generated | change factor |
+|---|---:|---:|---:|---:|
+| html size (kB) | 131 | 99 | 99 | 1.0 |
+| load until the test script (ms) | 52.94 | 43.68 | 43.24 | 1.8 |
+| test call of the page load (ms) | 225.75 | 83.74 | 74.26 | 1.3 |
+| test call of the edits (ms) | 367.74 | 373.47 | 354.07 | 1.1 |
+| test call of the parts of an edit (ms) | 93.13 | 81.71 | 84.12 | 1.0 |
+| fields measured | 10 | 10 | 10 | 1.0 |
+| fields not measured | 26 | 13 | 13 | 1.0 |
 
 ## Time of an edit (7 fields of both pages)
 
-| field | sample (ms) | generated page (ms) | generated / sample |
-|---|---:|---:|---:|
-| Weight of the unfunded part | 2.60 | 1.74 | 0.7 |
-| VAT increase of the normal rate | 2.77 | 1.73 | 0.6 |
-| Household wage income subject to AHV contributions | 2.87 | 1.71 | 0.6 |
-| After a no: share replaced by payroll contributions | 2.73 | 1.69 | 0.6 |
-| Household spending at the normal VAT rate | 3.09 | 1.65 | 0.5 |
-| After a no: share replaced from the federal budget | 2.63 | 1.60 | 0.6 |
-| Pass-through of the VAT increase to prices | 2.67 | 1.59 | 0.6 |
-| mean | 2.77 | 1.67 | 0.6 |
+| field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
+|---|---:|---:|---:|---:|---:|
+| After a no: share replaced by payroll contributions | 3.56 | 2.00 | 0.6 | 1.94 | 1.4 |
+| Household wage income subject to AHV contributions | 4.05 | 1.96 | 0.5 | 1.92 | 1.3 |
+| VAT increase of the normal rate | 3.12 | 1.93 | 0.6 | 1.92 | 1.2 |
+| Pass-through of the VAT increase to prices | 2.12 | 1.90 | 0.9 | 1.74 | 1.5 |
+| Household spending at the normal VAT rate | 3.37 | 1.89 | 0.6 | 1.81 | 1.2 |
+| After a no: share replaced from the federal budget | 2.63 | 1.84 | 0.7 | 1.82 | 1.0 |
+| Weight of the unfunded part | 2.15 | 1.83 | 0.9 | 1.91 | 1.3 |
 
-## Most time consuming parts of the generated page by an edit of Weight of the unfunded part
+## Mean time of an edit of these fields
 
-The functions and the html by their own time without the functions that they call (1 of 1):
+| field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
+|---|---:|---:|---:|---:|---:|
+| mean | 3.00 | 1.91 | 0.6 | | ! |
 
-| part | kind | calls per edit | ms per edit |
-|---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.22 |
-
-## Most time consuming parts of the sample by an edit of Household spending at the normal VAT rate
+## Most time consuming parts of the generated page by an edit of After a no: share replaced by payroll contributions
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 63.00 | 0.29 |
+| set innerHTML | html | 38.00 | 0.21 |
+
+## Most time consuming parts of the sample by an edit of Household wage income subject to AHV contributions
+
+The functions and the html by their own time without the functions that they call (1 of 1):
+
+| part | kind | calls per edit | ms per edit |
+|---|---|---:|---:|
+| set innerHTML | html | 63.00 | 0.35 |
 
 ## Measured fields of only one page (6)
 

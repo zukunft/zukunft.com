@@ -1468,8 +1468,14 @@ class html_base
      */
     function ref_to_frame(string $url, string $name, string $frame, string $css_class, string $icon, string $title): string
     {
-        return '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '" ' . self::TARGET . '="' . $frame . '" '
-            . self::CLASS_HTML . '="' . $css_class . '"' . $this->title_attr($title) . '>' . $this->icon_and_text($icon, $name) . '</' . self::A . '>';
+        $result = $this->icon_and_text($icon, $name);
+        if (!$this->url_scheme_allowed($url)) {
+            log_warning($this->blocked_link_text($url));
+        } else {
+            $result = '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '" ' . self::TARGET . '="' . $frame . '" '
+                . self::CLASS_HTML . '="' . $css_class . '"' . $this->title_attr($title) . '>' . $result . '</' . self::A . '>';
+        }
+        return $result;
     }
 
     /**
@@ -1488,7 +1494,13 @@ class html_base
      */
     function refresh(string $url): string
     {
-        return '<' . self::META . ' http-equiv="refresh" content="0; url=' . htmlspecialchars($url, ENT_QUOTES) . '">';
+        $result = '';
+        if (!$this->url_scheme_allowed($url)) {
+            log_warning($this->blocked_link_text($url));
+        } else {
+            $result = '<' . self::META . ' http-equiv="refresh" content="0; url=' . htmlspecialchars($url, ENT_QUOTES) . '">';
+        }
+        return $result;
     }
 
     /**
@@ -1573,6 +1585,7 @@ class html_base
         bool   $with_user = true
     ): string
     {
+        $raw_name = $name;
         if (!$name_is_html) {
             $name = $this->esc($name);
         }
@@ -1586,7 +1599,7 @@ class html_base
                 $url = $this->url_with_user($url);
             }
             $result = '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '"';
-            if ($title != '' && $title != $name) {
+            if ($title != '' and $title != $raw_name) {
                 $result .= ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
             }
             if ($css_class != '') {
@@ -1639,10 +1652,7 @@ class html_base
     function ref_view(int|string $msk, int $id, string $name, string $par = ''): string
     {
         $msk_id = self::view_for_url($msk);
-        // $name is always the plain object name shown as the link text, so
-        // escape it here to stop a name like '<img src=x onerror=...>' from
-        // running when another user browses or searches for the object
-        $name = $this->esc($name);
+        // ref() escapes $name once when $name_is_html is false
         if ($par == '') {
             return $this->ref(api::MAIN_SCRIPT
                 . '?' . url_var::MASK . '=' . $msk_id
@@ -1657,13 +1667,18 @@ class html_base
 
     function img(string $img_path, string $alt, string $class = ''): string
     {
-        $result = '<' . self::IMG
-            . ' ' . self::SRC . '="' . $img_path . '"'
-            . ' ' . self::ALT . '="' . htmlspecialchars($alt, ENT_QUOTES) . '"';
-        if ($class !== '') {
-            $result .= ' ' . self::CLASS_HTML . '="' . $class . '"';
+        $result = '';
+        if (!$this->url_scheme_allowed($img_path)) {
+            log_warning($this->blocked_link_text($img_path));
+        } else {
+            $result = '<' . self::IMG
+                . ' ' . self::SRC . '="' . htmlspecialchars($img_path, ENT_QUOTES) . '"'
+                . ' ' . self::ALT . '="' . htmlspecialchars($alt, ENT_QUOTES) . '"';
+            if ($class !== '') {
+                $result .= ' ' . self::CLASS_HTML . '="' . $class . '"';
+            }
+            $result .= '>';
         }
-        $result .= '>';
         return $result;
     }
 
@@ -4051,7 +4066,7 @@ class html_base
         }
         $class = ' class="' . self::BS_FORM . $class_add . '"';
         if ($placeholder != '') {
-            $placeholder = ' placeholder="' . $placeholder . '"';
+            $placeholder = ' placeholder="' . htmlspecialchars($placeholder, ENT_QUOTES) . '"';
         }
         $id = ' id="' . $id . '"';
         $form = '';
@@ -4838,9 +4853,9 @@ class html_base
         $type = ' ' . self::TYPE . '="' . $type . '"';
         // a named submit button posts its name as a url key (e.g. POST_SUBMIT) so the entry point can
         // tell a data-changing submit apart from a plain navigation and run url_to_action
-        $name = $name == '' ? '' : ' ' . self::NAME . '="' . $name . '"';
+        $name = $name == '' ? '' : ' ' . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) . '"';
         if ($value != '') {
-            $name .= ' ' . self::VALUE . '="' . $value . '"';
+            $name .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"';
         }
         // a screen reader has no text to read on an icon, so the label names the action
         $label_attr = '';

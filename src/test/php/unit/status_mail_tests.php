@@ -51,7 +51,9 @@ include_once paths::SHARED . 'api.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'mail_sender.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
+include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_sys_log.php';
 include_once test_paths::CREATE . 'test_values.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
@@ -73,7 +75,9 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_sys_log;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -368,6 +372,33 @@ class status_mail_tests
         $t->assert($test_name, $job_off->execute($msg), 0);
         $t->assert($test_name, $job_off->execute_without_db(msg_id::STATUS_CHECKS_FAILED, $msg), 0);
         $t->assert($test_name, count($snd->subjects), 4);
+
+        $t->subheader($ts . 'mail server');
+        // negative: e.g. a dev pod whose .env has still the smtp host of .env.example
+        $test_name = 'without a mail server neither a check nor a mail';
+        $snd->server = false;
+        $t->assert($test_name, $job->execute($msg), 0);
+        $t->assert($test_name, $job->execute_without_db(msg_id::STATUS_CHECKS_FAILED, $msg), 0);
+        $t->assert($test_name, count($snd->subjects), 4);
+        $test_name = '... and no error';
+        $t->assert_msg($test_name, $msg);
+        $test_name = '... which the job runner names';
+        $t->assert_true($test_name, $job->is_server_missing());
+        $test_name = '... but not if the admin wants no mail';
+        $t->assert_false($test_name, $job_off->is_server_missing());
+        $test_name = '... and not with a mail server';
+        $snd->server = true;
+        $t->assert_false($test_name, $job->is_server_missing());
+        $test_name = '... with which the same event is sent';
+        $t->assert($test_name, $job->execute_without_db(msg_id::STATUS_CHECKS_FAILED, $msg), 1);
+        $env_line = ENV_SIGNUP_MAIL_HOST . '=smtp.' . mail_sender::HOST_PLACEHOLDER;
+        $test_name = 'the smtp host of .env.example is a placeholder';
+        $t->assert_text_contains($test_name, (string)file_get_contents(test_files::ENV_EXAMPLE), $env_line);
+        $t->assert_true($test_name, mail_sender::is_placeholder('smtp.' . mail_sender::HOST_PLACEHOLDER . '.tld'));
+        $test_name = '... but not a real host';
+        $t->assert_false($test_name, mail_sender::is_placeholder('smtp.example.com'));
+        $test_name = '... and not the local sendmail';
+        $t->assert_false($test_name, mail_sender::is_placeholder(''));
         unlink($state_file);
     }
 

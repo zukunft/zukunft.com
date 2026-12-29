@@ -120,7 +120,7 @@ if ($db_con->is_open()) {
             $lst->load_phrases($msg);
             $sys->times->switch();
             $sys->times->switch(system_time_type::MAP_JSON);
-            $result = $lst->api_json([...api_type_list::VALUES_RELATED, api_types::PHRASES_ONCE], $msg);
+            $result = $lst->api_json([...api_type_list::VALUES_RELATED, api_types::PHRASES_ONCE], $msg, $usr);
             $sys->times->switch();
         } elseif ($id_lst != '') {
             $lst = new value_list($usr);
@@ -128,7 +128,7 @@ if ($db_con->is_open()) {
             // drop the values the requesting user may not read, so listing ids cannot disclose
             // another user's private/personal value (idor); see value::is_readable_by
             $lst->filter_readable_by($usr);
-            $result = $lst->api_json([], $msg);
+            $result = $lst->api_json([], $msg, $usr);
         } else {
             $msg->add_message_text('value or phrase id list is missing');
         }
