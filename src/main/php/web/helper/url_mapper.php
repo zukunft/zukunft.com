@@ -79,7 +79,7 @@ class url_mapper
         // standard urls and the '9'-prefixed back targets built from it use the numeric id, while
         // standard_url_to_human maps it back to the code id for display. a numeric mask is returned
         // unchanged and keeps its type so the action routing's strict comparisons still match
-        if (array_key_exists(url_var::MASK, $std_array)) {
+        if (array_key_exists(url_var::MASK, $std_array) and (is_int($std_array[url_var::MASK]) or is_string($std_array[url_var::MASK]))) {
             $std_array[url_var::MASK] = $this->map_mask_to_std($std_array[url_var::MASK]);
         }
         // e.g. the admin user edit names its user by USER_TO_EDIT, but every object is loaded by its id
@@ -229,7 +229,7 @@ class url_mapper
         if ($triple_rows != []) {
             $json[json_fields::URL_PART_TRIPLE_ROW] = $triple_rows;
         }
-        return json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        return (json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) ?: '{}');
     }
 
     /**
@@ -569,11 +569,13 @@ class url_mapper
     ): array
     {
         $std_array = [];
+        $mapped_keys = [];
         foreach ($map_lst as $map) {
             if (array_key_exists(3, $map)) {
                 if ($map[3]) {
                     if (array_key_exists($map[0], $url_array)) {
                         $std_array[$map[1]] = $url_array[$map[0]] ?? $map[2];
+                        $mapped_keys[$map[0]] = true;
                     } else {
                         $msg->add(msg_id::URL_KEY_MISSING, [
                             msg_id::VAR_URL_KEY => $map[0]
@@ -582,28 +584,29 @@ class url_mapper
                 } else {
                     if (array_key_exists($map[0], $url_array)) {
                         $std_array[$map[1]] = $url_array[$map[0]] ?? $map[2];
+                        $mapped_keys[$map[0]] = true;
                     }
                 }
             } elseif (array_key_exists(2, $map)) {
                 if (array_key_exists($map[0], $url_array)) {
                     $std_array[$map[1]] = $url_array[$map[0]] ?? $map[2];
+                    $mapped_keys[$map[0]] = true;
                 }
             } elseif (array_key_exists(1, $map)) {
                 if (array_key_exists($map[0], $url_array)) {
                     $std_array[$map[1]] = $url_array[$map[0]];
+                    $mapped_keys[$map[0]] = true;
                 }
             } else {
                 log_err($map_name . ' array had not at least two col');
             }
         }
-        // detect missing mappings
-        if (count($std_array) < count($url_array)) {
-            $diff = array_diff($url_array, $std_array);
-            foreach ($diff as $key => $val) {
-                $msg->add(msg_id::URL_MAP_MISSING, [
-                    msg_id::VAR_URL_KEY => $key
-                ]);
-            }
+        // detect missing mappings by key (not value)
+        $unmapped = array_diff_key($url_array, $mapped_keys);
+        foreach ($unmapped as $key => $val) {
+            $msg->add(msg_id::URL_MAP_MISSING, [
+                msg_id::VAR_URL_KEY => $key
+            ]);
         }
         // map the values
         $key = url_var::ACTION;
