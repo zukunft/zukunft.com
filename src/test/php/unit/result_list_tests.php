@@ -179,6 +179,20 @@ class result_list_tests
         $order = result_list::dependency_order($uses);
         $t->assert($test_name, $order, ['loss', 'low']);
 
+        $test_name = 'the loop is found without the results that only depend on it';
+        $uses = [
+            'dev' => ['lisn' => 'lisn'],
+            'lisn' => ['unit' => 'unit', 'lisp' => 'lisp'],
+            'lisp' => ['lisp' => 'lisp', 'lisn' => 'lisn'],
+            'unit' => []
+        ];
+        $loop = result_list::dependency_loop($uses, ['dev', 'lisn', 'lisp']);
+        $t->assert($test_name, $loop, ['lisn', 'lisp']);
+        // negative: a result that uses only itself is no loop
+        $test_name = '... but not in a chain without a loop';
+        $loop = result_list::dependency_loop(['low' => ['low' => 'low']], ['low']);
+        $t->assert($test_name, $loop, []);
+
 
         $t->subheader($ts . 'im- and export');
 

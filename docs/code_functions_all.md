@@ -4353,6 +4353,8 @@
     \-- run - section for function run not yet defined that it should be run in /system/job_runner.php
     \-- due_jobs - section for function due_jobs not yet defined that it should be run in /system/job_runner.php
     \-- run_job - section for function run_job not yet defined that it should be run internal in /system/job_runner.php
+    \-- start_text - section for function start_text not yet defined that it should be run internal in /system/job_runne
+            r.php
     \-- end_status - section for function end_status not yet defined that it should be run internal in /system/job_runne
             r.php
 \-- job_status
@@ -4436,6 +4438,12 @@
     \-- set_sql - section for function set_sql is expected to be set and get in /system/system_time_list.php
     \-- sql_step - section for function sql_step not yet defined that it should be interface in /system/system_time_list
             .php
+    \-- add_sql - section for function add_sql not yet defined that it should be interface in /system/system_time_list.p
+            hp
+    \-- reset_sql - section for function reset_sql not yet defined that it should be interface in /system/system_time_li
+            st.php
+    \-- sql_report - section for function sql_report not yet defined that it should be interface in /system/system_time_
+            list.php
     \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
             list.php
     \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
@@ -7083,6 +7091,13 @@
         \-- system_time_list - @param string $name the name of the sql that is created or runs e.g. word_by_id
     \-- sql_step
         \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- add_sql
+        \-- system_time_list - count the time of one sql call
+    \-- reset_sql
+        \-- system_time_list - forget the sql calls until now e.g. at the start of a job
+    \-- sql_report
+        \-- system_time_list - @return string the time of all sql calls since reset_sql and the slowest statements by th
+                eir sum
     \-- start_read
         \-- system_time_list - name the data of a read in the status line until end_read,
                  so that the user sees which data a slow read loads,
@@ -7394,6 +7409,8 @@
 \-- run internal
     \-- run_job
         \-- job_runner - execute a single job, update its status and log the start, the end and any error
+    \-- start_text
+        \-- job_runner - public only so that a unit test can check it
     \-- end_status
         \-- job_runner - @param job $job the executed job
 \-- db add

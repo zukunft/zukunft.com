@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2397 of 7034 public functions have at least 2 unit test calls; the 4420 functions below do not; the 217 functions of the last section are called nowhere
+2401 of 7039 public functions have at least 2 unit test calls; the 4421 functions below do not; the 217 functions of the last section are called nowhere
 
 ## 1635 functions of main backend have no test at all
 
@@ -2821,7 +2821,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1278 functions of main backend have incomplete tests
+## 1279 functions of main backend have incomplete tests
 
 ```
 \-- access_log
@@ -3282,6 +3282,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_next - 1 unit test calls
     \-- load_sql_by_type - 1 unit test calls shared by 3 classes
     \-- merge - 14 unit test calls shared by 12 classes
+\-- job_runner
+    \-- start_text - 1 unit test calls
 \-- job_status
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 47 unit test calls shared by 44 classes
@@ -3821,7 +3823,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_field - 2 unit test calls shared by 11 classes
     \-- row_mapper - 16 unit test calls shared by 23 classes
     \-- set - 13 unit test calls shared by 16 classes
-    \-- set_function_by_name - 1 unit test calls
     \-- set_user - 27 unit test calls shared by 15 classes
     \-- sql_table - 5 unit test calls shared by 8 classes
     \-- status_text - 3 unit test calls shared by 3 classes
@@ -3855,6 +3856,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- end_read - 1 unit test calls
     \-- end_rows - 1 unit test calls
     \-- move - 2 unit test calls shared by 2 classes
+    \-- reset_sql - 1 unit test calls
 \-- system_time_slow_list
     \-- load - 8 unit test calls shared by 19 classes
     \-- since - 2 unit test calls shared by 3 classes

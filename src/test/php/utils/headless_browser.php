@@ -227,16 +227,34 @@ class headless_browser
             fclose($this->socket);
             $this->socket = null;
         }
-        $start = microtime(true);
-        while ($this->pid > 0 and file_exists('/proc/' . $this->pid) and microtime(true) - $start < self::TIMEOUT) {
-            usleep(self::POLL);
-        }
         $this->pid = 0;
         if ($this->profile != '') {
+            // not only for the browser itself, because it may leave a process that cleans up the profile and would
+            // write to the folder while it is removed
+            $start = microtime(true);
+            while ($this->is_in_command_line($this->profile) and microtime(true) - $start < self::TIMEOUT) {
+                usleep(self::POLL);
+            }
             $lib = new library();
             $lib->dir_remove($this->profile);
             $this->profile = '';
         }
+    }
+
+    /**
+     * public only so that a unit test can check it without a browser
+     *
+     * @param string $text a part of a command line e.g. the path of the temporary profile
+     * @return bool true if a running process has the text in its command line
+     */
+    function is_in_command_line(string $text): bool
+    {
+        $result = false;
+        foreach (glob('/proc/[0-9]*/cmdline') as $file) {
+            // without a warning, because a process can end between the list and the read
+            $result = ($result or str_contains((string)@file_get_contents($file), $text));
+        }
+        return $result;
     }
 
     /**

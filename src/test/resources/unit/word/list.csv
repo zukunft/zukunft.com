@@ -3493,7 +3493,7 @@ word_id,user_id,word_name,plural,description,phrase_type_id,view_id,usage,impact
 3492,1,annual emission per person formula,,,21,,,,,,,,
 3493,1,implied budget per person formula,,,21,,,,,,,,
 3494,1,forum,,,1,,,,,,,,
-3495,1,2005,,,1,,,,,,,,
+3495,1,2005,,the common-era calendar year 2005,1,,,,,,,,
 3496,1,holder,,the person or the taxpayer who owns an asset,1,,,,,,,,
 3497,1,taxable,,what a tax can reach after the avoidance of the taxpayers,1,,,,,,,,
 3498,1,haircut,,a deduction from a value to allow for the risk that the full value cannot be reached,1,,,,,,,,

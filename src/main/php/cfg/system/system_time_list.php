@@ -91,6 +91,8 @@ class system_time_list
     const string SQL_PAR_START = ' with ';
     const int SQL_PAR_MAX_LEN = 30;
     const string SQL_PAR_CHARS = ' chars';
+    // the number of the slowest sql statements that sql_report names
+    const int SLOW_SQL = 5;
 
     /*
      * object vars
@@ -115,6 +117,8 @@ class system_time_list
     public string $sql_name = '';
     // the parameters of the sql that runs, which only the progress line of the test log names (sql_step)
     private array $sql_par = [];
+    // per sql name the seconds and the number of the calls since reset_sql (sql_report)
+    private array $sql_lst = [];
     // the data of the read that runs e.g. '"PV capacity" ... and 306 more' (start_read)
     private string $read_of = '';
     // the position of a long loop e.g. 1200 of 5000 rows (progress_rows); a total of 0 for no loop
@@ -185,6 +189,58 @@ class system_time_list
             }
         }
         return $result;
+    }
+
+    /**
+     * count the time of one sql call
+     *
+     * @param string $name the name of the sql statement e.g. word_by_id
+     * @param float $sec the seconds that the database has needed
+     * @return void
+     */
+    function add_sql(string $name, float $sec): void
+    {
+        [$sum, $calls] = $this->sql_lst[$name] ?? [0.0, 0];
+        $this->sql_lst[$name] = [$sum + $sec, $calls + 1];
+    }
+
+    /**
+     * forget the sql calls until now e.g. at the start of a job
+     * @return void
+     */
+    function reset_sql(): void
+    {
+        $this->sql_lst = [];
+    }
+
+    /**
+     * @return string the time of all sql calls since reset_sql and the slowest statements by their sum
+     *                e.g. "sql 41.2 sec in 520 calls, slowest: result_by_grp 30.5 sec in 400 calls"
+     */
+    function sql_report(): string
+    {
+        $lst = $this->sql_lst;
+        uasort($lst, fn(array $a, array $b) => $b[0] <=> $a[0]);
+        $slow = [];
+        foreach (array_slice($lst, 0, self::SLOW_SQL, true) as $name => [$sec, $calls]) {
+            $slow[] = $this->sql_text((string)$name, $sec, $calls);
+        }
+        $result = $this->sql_text('sql', array_sum(array_column($lst, 0)), array_sum(array_column($lst, 1)));
+        if ($slow != []) {
+            $result .= ', slowest: ' . implode(', ', $slow);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $name the name of the sql statement
+     * @param float $sec the seconds of all calls
+     * @param int $calls the number of the calls
+     * @return string the time of a statement e.g. "word_by_id 1.2 sec in 40 calls"
+     */
+    private function sql_text(string $name, float $sec, int $calls): string
+    {
+        return $name . ' ' . round($sec, 1) . ' sec in ' . $calls . ' calls';
     }
 
     /**
