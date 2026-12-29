@@ -135,7 +135,7 @@ class sandbox_typed extends sandbox_named
                 $this->type_id = $db_row[$type_fld];
             }
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
     /**
@@ -453,7 +453,7 @@ class sandbox_typed extends sandbox_named
     function needs_db_update(sandbox_typed|CombineObject|IdObject $db_obj, user_message $msg): bool
     {
         $result = parent::needs_db_update($db_obj, $msg);
-        if ($this->type_id != null) {
+        if ($this->type_id !== null) {
             if ($this->type_id != $db_obj->type_id) {
                 $result = true;
             }
@@ -478,7 +478,7 @@ class sandbox_typed extends sandbox_named
     function fill(sandbox_typed|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->type_id($msg) === null and $obj->type_id($msg) != null) {
+        if ($this->type_id($msg) === null and $obj->type_id($msg) !== null) {
             // a local buffer for the permission check; the fill copies a type already stored
             $this->set_type_id($obj->type_id($msg), new user_message($usr_req)); // not reported, see above
         }

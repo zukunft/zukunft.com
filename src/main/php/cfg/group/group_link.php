@@ -91,7 +91,7 @@ class group_link extends db_object_seq_id
             $this->grp_id = $db_row[group_fields::FLD_ID];
             $this->trp_id = $db_row[triple_fields::FLD_ID];
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
 
@@ -132,16 +132,16 @@ class group_link extends db_object_seq_id
 
         if ($grp->is_id_set()) {
             $qp->name .= 'grp_id';
-            $db_con->add_par(sql_par_type::INT, $grp->id());
+            $par_type = is_int($grp->id()) ? sql_par_type::INT : sql_par_type::TEXT;
+            $db_con->add_par($par_type, $grp->id());
+            $db_con->set_name($qp->name);
+            $db_con->set_fields(self::FLD_NAMES);
+            $qp->sql = $db_con->select_by_field(group_fields::FLD_ID);
+            $qp->par = $db_con->get_par();
         } else {
             log_err('The phrase group id must be set ' .
                 'to load a ' . self::class, self::class . '->load_by_group_id_sql');
-
         }
-        $db_con->set_name($qp->name);
-        $db_con->set_fields(self::FLD_NAMES);
-        $qp->sql = $db_con->select_by_field(group_fields::FLD_ID);
-        $qp->par = $db_con->get_par();
 
         return $qp;
     }

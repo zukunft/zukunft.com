@@ -140,7 +140,7 @@ class language_form extends type_object
                 $this->lng_id = ($db_row[language::FLD_ID]);
             }
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
     /**
