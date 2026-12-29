@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\log;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_LOG . 'change_value.php';
+include_once paths::MODEL_LOG . 'change.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
 // language.php includes the change log, so the class is loaded before a change is written

@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\log;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_LOG . 'change_log.php';
+include_once paths::MODEL_LOG . 'change.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_field_default.php';
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use DateTime;
+use DateTimeInterface;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -168,12 +170,17 @@ class change_value extends change_log
             $this->field_id = $db_row[self::FLD_FIELD_ID];
             if (array_key_exists(self::FLD_ROW_ID, $db_row)) {
                 $this->row_id = $db_row[self::FLD_ROW_ID];
-            } elseif (array_key_exists(group_fields::FLD_ID, $db_row)) {
-                $this->row_id = $db_row[group_fields::FLD_ID];
+                $this->group_id = $db_row[self::FLD_ROW_ID];
             }
             $this->set_time_str($db_row[self::FLD_TIME]);
             $this->old_value = $db_row[change::FLD_OLD_VALUE];
+            if (array_key_exists(change::FLD_OLD_ID, $db_row)) {
+                $this->old_id = $db_row[change::FLD_OLD_ID];
+            }
             $this->new_value = $db_row[change::FLD_NEW_VALUE];
+            if (array_key_exists(change::FLD_NEW_ID, $db_row)) {
+                $this->new_id = $db_row[change::FLD_NEW_ID];
+            }
 
             $this->set_table_by_field($msg);
             // TODO Prio 3 check if not the complete user should be loaded
@@ -244,9 +251,9 @@ class change_value extends change_log
     function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
         $vars = parent::api_json_array($typ_lst, $msg, $usr);
-        $vars[json_fields::OLD_VALUE] = $this->old_value;
-        $vars[json_fields::NEW_VALUE] = $this->new_value;
-        $vars[json_fields::STD_VALUE] = $this->std_value;
+        $vars[json_fields::OLD_VALUE] = $this->scalar_value($this->old_value);
+        $vars[json_fields::NEW_VALUE] = $this->scalar_value($this->new_value);
+        $vars[json_fields::STD_VALUE] = $this->scalar_value($this->std_value);
 
         return $vars;
     }
@@ -367,21 +374,34 @@ class change_value extends change_log
      * debug
      */
 
+    /**
+     * @param string|float|int|DateTime|null $val the old, new or standard value
+     * @return string|float|int|null the value as a scalar, with DateTime formatted as ATOM
+     */
+    private function scalar_value(string|float|int|DateTime|null $val): string|float|int|null
+    {
+        $result = $val;
+        if ($val instanceof DateTime) {
+            $result = $val->format(DateTimeInterface::ATOM);
+        }
+        return $result;
+    }
+
     function dsp_id(): string
     {
         $result = 'log ' . $this->action() . ' ';
         $result .= $this->table() . ',' . $this->field() . ' ';
         $result .= $this->name() . ' ';
-        if ($this->old_value != null) {
-            if ($this->new_value != null) {
-                $result .= 'from ' . $this->old_value;
-                $result .= 'to ' . $this->new_value;
+        if ($this->old_value !== null) {
+            if ($this->new_value !== null) {
+                $result .= 'from ' . $this->scalar_value($this->old_value);
+                $result .= 'to ' . $this->scalar_value($this->new_value);
             } else {
-                $result .= $this->old_value;
+                $result .= $this->scalar_value($this->old_value);
             }
         } else {
-            if ($this->new_value != null) {
-                $result .= $this->new_value;
+            if ($this->new_value !== null) {
+                $result .= $this->scalar_value($this->new_value);
             }
         }
         return $result;
