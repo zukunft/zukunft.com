@@ -112,7 +112,7 @@ class export
                 $export_obj->version = def::PRG_VERSION;
                 $export_obj->pod = $cfg_sys->get_db(config::SITE_NAME, $db_con, $msg, 'get pod name');
                 $export_obj->time = date("Y-m-d H:i:s");
-                $export_obj->user = $usr->name;
+                $export_obj->user = $usr?->name;
                 $export_obj->selection = $phr_lst->names(); // must be set by before the call TODO Prio 2 not nice better use the $phr_lst->object_exp_lst()
 
                 // 1.5. expand the selection to all triples (and their phrases) connected to the
