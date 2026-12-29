@@ -1219,7 +1219,7 @@ class result extends sandbox_value
         global $db_con;
         $result = false;
 
-        if ($grp->is_id_set()) {
+        if (!$grp->is_id_set()) {
             log_err('The result phrase group id and the user must be set ' .
                 'to load a ' . self::class, self::class . '->load_std_by_grp');
         } else {
@@ -1832,7 +1832,7 @@ class result extends sandbox_value
     // update the source word group id based on the word list ($this->grp()->phrase_list())
     private function save_prepare_phr_lst_src(user_message $msg): void
     {
-        if ($this->src_grp->phrase_list()->is_empty()) {
+        if (!$this->src_grp->phrase_list()->is_empty() and !$this->src_grp->is_id_set()) {
             // TODO Prio 2 check if the phrases are already loaded
             // $this->src_grp->phrase_list()->load();
             // get the word group id (and create the group if needed)
@@ -1850,7 +1850,7 @@ class result extends sandbox_value
     // update the word group id based on the word list ($this->grp()->phrase_list())
     private function save_prepare_phr_lst(user_message $msg): void
     {
-        if ($this->grp()->phrase_list()->is_empty()) {
+        if (!$this->grp()->phrase_list()->is_empty() and !$this->grp()->is_id_set()) {
             // get the word group id (and create the group if needed)
             // TODO Prio 2 include triples
             $grp = new group($this->get_user());
@@ -2527,9 +2527,9 @@ class result extends sandbox_value
         // check the parameters e.g. a result must always be linked to a formula
         if ($this->frm->id() <= 0) {
             log_err("Formula id missing.", "result->save");
-        } elseif (empty($this->grp()->phrase_list())) {
+        } elseif ($this->grp()->phrase_list()->is_empty()) {
             log_err("No words for the result.", "result->save");
-        } elseif (empty($this->src_grp->phrase_list())) {
+        } elseif ($this->src_grp->phrase_list()->is_empty()) {
             log_err("No words for the calculation.", "result->save");
         } elseif ($this->get_user() == null) {
             log_err("User missing.", "result->save");
@@ -2568,6 +2568,9 @@ class result extends sandbox_value
 
             // if value exists, check it an update is needed
             // updates of results are not logged because they could be reproduced
+            if ($row_found and $this->usr_cfg_id === null) {
+                $this->usr_cfg_id = $res_db->usr_cfg_id;
+            }
             if (!$this->is_std and $row_found) {
                 // calculated of a number of the user, so the standard result of all other users stays; without a
                 // standard row the result of the user is the first one and so the standard result, because the lists
@@ -2596,7 +2599,7 @@ class result extends sandbox_value
                 $sc = $db_con->sql_creator();
                 $qp = $this->sql_insert($sc, $msg);
                 if ($db_con->insert($qp, $msg_txt, $msg)) {
-                    $msg->set_db_row_id($row_id);
+                    $msg->set_db_row_id($this->id());
                 }
             }
             // the standard numbers give the standard result again e.g. after the user has removed the user value
