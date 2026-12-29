@@ -57,20 +57,23 @@ class sql_sync_sequences
             }
 
             // Get max value of the column
-            $max_query = "SELECT MAX(" . $column . ") AS max_val FROM " . $table;
+            $col_id = pg_escape_identifier($db_con->postgres_link, $column);
+            $tbl_id = pg_escape_identifier($db_con->postgres_link, $table);
+            $seq_id = pg_escape_identifier($db_con->postgres_link, $sequence);
+            $max_query = "SELECT MAX(" . $col_id . ") AS max_val FROM " . $tbl_id;
             $max_result = pg_query($db_con->postgres_link, $max_query);
             $max_row = pg_fetch_assoc($max_result);
             $max_val = $max_row['max_val'] ?? 0;
 
             // Get current sequence value
-            $curr_seq_query = "SELECT last_value FROM \"$sequence\"";
+            $curr_seq_query = "SELECT last_value FROM " . $seq_id;
             $curr_seq_result = pg_query($db_con->postgres_link, $curr_seq_query);
             $curr_seq_row = pg_fetch_assoc($curr_seq_result);
             $curr_val = $curr_seq_row['last_value'] ?? 0;
 
             // Compare and update if needed
             if ($max_val > $curr_val) {
-                $set_val_sql = "SELECT setval('$sequence', $max_val)";
+                $set_val_sql = "SELECT setval(" . pg_escape_literal($db_con->postgres_link, $sequence) . ", " . (int)$max_val . ")";
                 pg_query($db_con->postgres_link, $set_val_sql);
                 $log_txt->echo_log("Sequence '$sequence' updated to $max_val");
             } else {
@@ -98,25 +101,28 @@ class sql_sync_sequences
             }
 
             // Get max value
-            $max_sql = "SELECT MAX(`$column`) AS max_val FROM `$table`";
+            $tbl_id = '`' . str_replace('`', '``', $table) . '`';
+            $col_id = '`' . str_replace('`', '``', $column) . '`';
+            $max_sql = "SELECT MAX(" . $col_id . ") AS max_val FROM " . $tbl_id;
             $max_result = mysqli_query($db_con->mysql, $max_sql);
-            $max_row = mysqli_fetch_assoc($max_result);
-            $max_val = $max_row['max_val'] ?? 0;
+            $max_row = ($max_result !== false) ? mysqli_fetch_assoc($max_result) : null;
+            $max_val = (int)($max_row['max_val'] ?? 0);
 
-            // Get current AUTO_INCREMENT value
-            $status_sql = "SHOW TABLE STATUS LIKE '$table'";
+            // Get current AUTO_INCREMENT value (WHERE Name = avoids LIKE '_' wildcard matching)
+            $status_sql = "SHOW TABLE STATUS WHERE Name = '" . mysqli_real_escape_string($db_con->mysql, $table) . "'";
             $status_result = mysqli_query($db_con->mysql, $status_sql);
-            $status_row = mysqli_fetch_assoc($status_result);
-            $auto_increment = $status_row['Auto_increment'] ?? 0;
+            $status_row = ($status_result !== false) ? mysqli_fetch_assoc($status_result) : null;
+            $auto_increment = (int)($status_row['Auto_increment'] ?? 0);
 
             // Compare and update
-            if ($max_val + 1 > $auto_increment) {
-                $set_ai_sql = "ALTER TABLE `$table` AUTO_INCREMENT = " . ($max_val + 1);
+            $next_ai = $max_val + 1;
+            if ($next_ai > $auto_increment) {
+                $set_ai_sql = "ALTER TABLE " . $tbl_id . " AUTO_INCREMENT = " . $next_ai;
                 mysqli_query($db_con->mysql, $set_ai_sql);
-                $log_txt->echo_log("→ Updated AUTO_INCREMENT for '$table' to " . ($max_val + 1));
+                $log_txt->echo_log("→ Updated AUTO_INCREMENT for '$table' to " . $next_ai);
             } else {
                 if ($debug > 0) {
-                    $log_txt->echo_log("→ AUTO_INCREMENT for '$table' is already up to date ($auto_increment >= $max_val + 1)");
+                    $log_txt->echo_log("→ AUTO_INCREMENT for '$table' is already up to date ($auto_increment >= $next_ai)");
                 }
             }
         }
@@ -136,26 +142,33 @@ class sql_sync_sequences
                     JOIN pg_attribute a ON t.oid = a.attrelid
                     JOIN pg_depend d ON d.refobjid = t.oid AND d.refobjsubid = a.attnum
                     JOIN pg_class s ON s.oid = d.objid
+                    JOIN pg_namespace n ON n.oid = t.relnamespace
                     WHERE d.deptype = 'a'
-                    AND s.relkind = 'S';
+                    AND s.relkind = 'S'
+                    AND n.nspname = current_schema();
                 ";
 
+                $result = false;
                 try {
                     $result = pg_query($db_con->postgres_link, $sql);
                 } catch (Exception $e) {
-                    $db_con->log_db_exception('sequence reset', $e, $sql, $log_level);
+                    $db_con->log_db_exception('sequence reset', $e, $sql);
                 }
-                $msg->merge($this->sync_postgres($result, $db_con));
+                if ($result !== false) {
+                    $msg->merge($this->sync_postgres($result, $db_con));
+                }
                 break;
             case sql_db::MYSQL:
                 $sql = "
                     SELECT TABLE_NAME, COLUMN_NAME
                     FROM INFORMATION_SCHEMA.COLUMNS
-                    WHERE TABLE_SCHEMA = ".SQL_DB_NAME_MYSQL."
+                    WHERE TABLE_SCHEMA = '" . mysqli_real_escape_string($db_con->mysql, SQL_DB_NAME_MYSQL) . "'
                     AND EXTRA = 'auto_increment';
                 ";
                 $result = mysqli_query($db_con->mysql, $sql);
-                $msg->merge($this->sync_mysql($result, $db_con));
+                if ($result !== false) {
+                    $msg->merge($this->sync_mysql($result, $db_con));
+                }
         }
         return $msg;
     }

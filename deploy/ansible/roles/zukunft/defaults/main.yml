@@ -53,6 +53,8 @@ zukunft_waf: detect
 zukunft_pod_name: zukunft.com
 zukunft_this_url: "http://{{ inventory_hostname }}/"
 zukunft_sys_log_url: ""
+# the api url of the parent pod in the network of pods
+zukunft_parent_url: "https://api.zukunft.com/"
 
 # the database of the pod (the password is in the vault)
 zukunft_db_name: zukunft

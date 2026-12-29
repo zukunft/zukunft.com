@@ -67,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
@@ -118,6 +119,8 @@ class test_api extends test_base
     const string HEADER_FORWARDED = 'X-Forwarded-For: 203.0.113.7';
     // the number of chars shown of the start and of the end of an api response that is no valid json
     const int API_RESPONSE_SHOW_CHARS = 500;
+    // the job of the api fixture job.json, which the system test user has requested
+    const int JOB_ID = 1;
 
     /**
      * check if the HTML frontend object can be set based on the api json message
@@ -481,6 +484,10 @@ class test_api extends test_base
         if ($class == value::class) {
             $data[url_var::WITH_PHRASES] = url_var::TRUE;
         }
+        // only the owner and an admin get a job
+        if ($class == job::class) {
+            $data[url_var::USER] = users::SYSTEM_TEST_ADMIN_ID;
+        }
         // TODO Prio 2 check why for formula a double call is needed
         if ($class == formula::class) {
             $actual = json_decode($this->api_call_timed(rest_ctrl::GET, $url, $data), true);
@@ -525,6 +532,10 @@ class test_api extends test_base
         }
         if ($class == user::class) {
             $filename = 'user_via_api';
+        }
+        // the first job of the database is the completed import of the setup
+        if ($class == job::class) {
+            $filename = 'job_setup';
         }
         if ($levels > 0) {
             $filename = $class_api . '_with_component_id';
@@ -624,6 +635,23 @@ class test_api extends test_base
             $result = true;
         }
         return $result;
+    }
+
+    /**
+     * check that the own html frontend gets no job for a normal user who has not requested it (see api/job)
+     *
+     * @return bool true if the normal user gets only the message that the job is missing
+     */
+    function assert_api_get_job_not_permitted(): bool
+    {
+        global $mtr;
+        $lib = new library();
+        $url = $this->class_to_url(job::class);
+        $data = [url_var::ID => self::JOB_ID, url_var::USER => users::SYSTEM_TEST_NORMAL_ID];
+        $answer = json_decode($this->api_call_timed(rest_ctrl::GET, $url, $data), true);
+        $missing = $lib->msg_var_text([[msg_id::JOB_ROW_MISSING, [msg_id::VAR_NAME => (string)self::JOB_ID]]], $mtr);
+        $test_name = 'the own frontend gets no job for a normal user who has not requested it';
+        return $this->assert($test_name, $answer, [json_fields::MSG => $missing], self::TIMEOUT_LIMIT_REST);
     }
 
     /**

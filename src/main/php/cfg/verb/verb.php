@@ -664,6 +664,7 @@ class verb extends type_object
                 $this->load_triples_related($trp_usr, $msg);
             }
             if ($this->triples_related != null) {
+                $this->triples_related->filter_readable_by($usr ?? $trp_usr);
                 $vars[json_fields::TRIPLES] = $this->triples_related->api_json_array(
                     [], $msg, $usr);
             }

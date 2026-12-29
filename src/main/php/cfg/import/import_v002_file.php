@@ -84,6 +84,14 @@ class import_v002_file extends import_file
         'Unilever', 'Somalia', 'The Gambia', 'Kyrgyz Republic', "Cote d'Ivoire"];
     // "Macau" is the German name of the base word, which cannot be saved if another word has this name
     const array RENAMED = ['Macau' => 'Macao'];
+    // the words of 0.0.2 that are triples in the later loaded data files, so they are added as this triple
+    const array NEW_TRIPLES = [
+        'South Sudan' => [
+            json_fields::EX_FROM => 'south', json_fields::EX_VERB => 'of', json_fields::EX_TO => 'Sudan'],
+        'sauce hollandaise' => [
+            json_fields::EX_FROM => 'sauce', json_fields::EX_VERB => verbs::KIND_OF_NAME,
+            json_fields::EX_TO => 'hollandaise'],
+    ];
     // a part of a name with letters and numbers and a symbol part, which keeps its capital letters e.g. "GDP" or "K"
     const string NAME_PART = "/[\p{L}\p{N}']+/u";
     const string SYMBOL_PART = '/^.{1,2}$|.\p{Lu}/u';
@@ -147,6 +155,8 @@ class import_v002_file extends import_file
      */
     function converted(array $json, array $db = self::NO_NAMES): array
     {
+        // a word of the database stays a word (see existing_phrase)
+        $db[json_fields::TRIPLES] += self::NEW_TRIPLES;
         $trp_names = array_keys($db[json_fields::TRIPLES]);
         $phr_names = array_merge($db[json_fields::WORDS], $trp_names);
         $wrd_names = $this->section_names($json, json_fields::WORDS);

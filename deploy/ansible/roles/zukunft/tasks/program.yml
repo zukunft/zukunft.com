@@ -8,6 +8,9 @@
     fail_msg: "{{ item }} is undefined or contains a # or a line break"
   loop:
     - vault_db_password
+    - vault_db_cache_password
+    - vault_db_read_password
+    - vault_db_pod_admin_password
     - vault_server_admin_pw
     - vault_server_admin_2_pw
     - vault_server_admin_3_pw

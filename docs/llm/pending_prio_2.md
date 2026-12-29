@@ -1,5 +1,13 @@
 # pending prio 2
 
+## the user in the api json of the result list
+
+`api/resultList/index.php` calls `$lst->api_json(...)` twice without the requesting user, unlike `api/valueList`, which
+passes `$usr` since #562; no answer changes yet, because `result::api_json_array` checks the readable formula, the used
+values, results and formulas and the expression parts only for a page (`incl_related`); pass `$usr` to both calls, so
+that a list that asks for these parts later sends a non-public one to the users who may read it
+(`sandbox::is_readable_by`)
+
 ## the types cache after a change of a unit outside an import
 
 to review: a word with a unit or scaling type or a symbol triple that is saved or deleted outside an import (e.g. by
@@ -4334,13 +4342,12 @@ The old scripts ran in the request: `async_process.php` imported the system data
 calculated it (`formula::calc`) and printed the progress every response time. Today:
 - the jobs run in `bin/job_runner.php` (`cfg/system/job_runner.php`), started once per minute by systemd: it takes
   the new jobs in the order of priority and request time and runs one after the other within a time budget
-  (`run`, `:109`), but each job runs to its end (`run_job`, `:197`)
+  (`run`); a `VALUE_UPDATE` job of many values stops at the end of the budget and the next run continues it (`run_job`)
 - `job::exe` (`cfg/system/job.php`) runs only `VALUE_UPDATE`, `CACHE_REFRESH`, `DB_CLEANUP`, `STATUS_REPORT` and
   `CRITICAL_CHECK`; a job of any other type, e.g. `BASE_IMPORT` (`job_types::BASE_IMPORT_ID` 11) or
   `FORMULA_UPDATE`, ends with `msg_id::JOB_TYPE_INVALID`
-- the setup creates a `BASE_IMPORT` job and then imports the system data itself (`cfg/db/sql_db.php:1569-1576`), so
-  the first run of the job runner ends this job as failed and the first daily report of a new pod names one failed job
-  and three new errors; as soon as `job::exe` can run it, the runner would import the system data a second time
+- the setup imports the system data itself and sets its `BASE_IMPORT` job to done (`sql_db::setup_db`), so the runner
+  never imports it a second time
 - a job has no field for its progress (`job.php:171-190`: status, request, start and end time, parameter, row id)
 - `api/job` changes the priority of a job or cancels it (PUT), but creates none
 - the job control view (`views::JOB_CONTROL_ID`, 142) shows only the placeholder `process_list`, the async view
@@ -4354,8 +4361,6 @@ Two changes, each with its own log file:
 
 - `job::exe` gets the `BASE_IMPORT` branch, which imports the system data as the system user like the setup
   (`import_file::import_system_data`), in its own handler class like `job_cache_refresh`
-- the setup sets its `BASE_IMPORT` job to done after its own import (or creates none, ask the developer), so that
-  the runner never imports a second time
 - `api/job` creates a job with POST, only for an admin and only for the job types that an admin may start, with
   the request user as the owner; add it to `src/main/resources/openapi/zukunft_com_api.yaml`
 - the job control view shows an admin button that creates the import job and the list of the jobs with their

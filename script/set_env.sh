@@ -40,7 +40,7 @@ PW_LEN=20
 # the vars of the role (deploy/ansible/roles/zukunft/templates/env.j2) and the key of the .env of each, without the
 # database and the secrets
 ROLE_VAR_KEYS=(zukunft_env=ENV zukunft_branch=BRANCH zukunft_www_root=WWW_ROOT zukunft_git_dir=ZUKUNFT_GIT_DIR
-    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
+    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_parent_url=PARENT_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
     zukunft_cache=CACHE zukunft_cache_time=CACHE_TIME zukunft_web_user=WEB_USER
     zukunft_server_admin_ip=SERVER_ADMIN_IP zukunft_server_admin_user=SERVER_ADMIN_USER
     zukunft_server_admin_2_user=SERVER_ADMIN_2_USER zukunft_server_admin_2_ip_from=SERVER_ADMIN_2_IP_FROM
@@ -81,17 +81,26 @@ envHasKey() {
 
 # $1 the .env, $2 a key, $3 the new value, which replaces the whole line of the key e.g. also a comment after the value
 setEnvValue() {
-    local env_file="$1" tmp_file
+    local env_file="$1" tmp_file orig_mode orig_owner orig_group
     if ! envHasKey "$env_file" "$2"; then
         # starts with a line break, because the last line of the .env may have none
         printf '\n%s=%s\n' "$2" "$3" >> "$env_file"
         return
     fi
+    orig_mode=$(stat -c '%a' "$env_file" 2>/dev/null || stat -f '%Lp' "$env_file" 2>/dev/null || true)
+    orig_owner=$(stat -c '%u' "$env_file" 2>/dev/null || stat -f '%u' "$env_file" 2>/dev/null || true)
+    orig_group=$(stat -c '%g' "$env_file" 2>/dev/null || stat -f '%g' "$env_file" 2>/dev/null || true)
     # mktemp creates the file with the mode 0600
     tmp_file=$(mktemp "$env_file.XXXXXX") || return 1
     # by the environment, because awk would read a \ of a value given by -v as an escape
     KEY="$2" VALUE="$3" awk 'index($0, ENVIRON["KEY"] "=") == 1 {print ENVIRON["KEY"] "=" ENVIRON["VALUE"]; next}
         {print}' "$env_file" > "$tmp_file"
+    if [[ -n "$orig_mode" ]]; then
+        chmod "$orig_mode" "$tmp_file" 2>/dev/null || true
+    fi
+    if [[ -n "$orig_owner" && -n "$orig_group" ]]; then
+        chown "$orig_owner:$orig_group" "$tmp_file" 2>/dev/null || true
+    fi
     mv -f "$tmp_file" "$env_file"
 }
 
@@ -229,6 +238,9 @@ askValue() {
     echo "$question, an empty answer $empty_does"
     # the .env reads everything from a # as a comment
     while [[ "$answer" == *"#"* ]]; do
+        if [[ "$answer" != "#" ]]; then
+            echo "Values must not contain '#' (treated as a comment in .env)."
+        fi
         printf '%s=' "$key"
         if isSecret "$key"; then
             read -rs answer || answer=""

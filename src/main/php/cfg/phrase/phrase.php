@@ -334,7 +334,10 @@ class phrase extends combine_named
                     if (array_key_exists(fields::FLD_PROTECT . $fld_ext, $db_row)) {
                         $wrd->set_protection_id($db_row[fields::FLD_PROTECT . $fld_ext]);
                     }
-                    //$wrd->set_owner_id($db_row[_user_db::FLD_ID . $fld_ext]);
+                    // without the owner is_readable_by would hide a private word from its owner
+                    if (array_key_exists(user_db::FLD_ID . $fld_ext, $db_row)) {
+                        $wrd->set_owner_id($db_row[user_db::FLD_ID . $fld_ext]);
+                    }
                     $this->obj = $wrd;
                     $result = true;
                 } elseif ($db_row[$id_fld] < 0) {
@@ -360,9 +363,11 @@ class phrase extends combine_named
                     if (array_key_exists(fields::FLD_PROTECT . $fld_ext, $db_row)) {
                         $trp->set_protection_id($db_row[fields::FLD_PROTECT . $fld_ext]);
                     }
+                    if (array_key_exists(user_db::FLD_ID . $fld_ext, $db_row)) {
+                        $trp->set_owner_id($db_row[user_db::FLD_ID . $fld_ext]);
+                    }
                     // not yet loaded with initial load
                     // $trp->name = $db_row[triple_fields::FLD_NAME_GIVEN . $fld_ext];
-                    // $trp->set_owner_id($db_row[_user_db::FLD_ID . $fld_ext]);
                     // $trp->from->set_id($db_row[triple_fields::FLD_FROM]);
                     // $trp->to->set_id($db_row[triple_fields::FLD_TO]);
                     // $trp->verb->set_id($db_row[verb_db::FLD_ID]);

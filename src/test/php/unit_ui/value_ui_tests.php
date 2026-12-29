@@ -871,8 +871,12 @@ class value_ui_tests
 
         // the api sends the source with its name for a page request, so no cache is needed
         $test_name = 'the source sent by the api is shown without the cache';
-        $t->assert_text_contains($test_name, $sfm->show_source($t_val->value_form_ui($msg)),
-            sources::BFS);
+        $t->assert_text_contains($test_name,
+            $sfm->show_source($t_val->value_form_ui(new user_message($t->usr1))), sources::BFS);
+        // negative: see value::api_json_array; not with usr2, who is a system user in a run with the database
+        $test_name = '... but the name of a source that is not public is not sent to another user';
+        $t->assert($test_name, $sfm->show_source($t_val->value_form_ui(new user_message($t->usr_normal))),
+            $t->labeled(msg_id::FORM_SELECT_SOURCE, ''));
 
         // a value without any source shows the source label without a name
         $test_name = 'a value without a source shows only the source label';

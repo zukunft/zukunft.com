@@ -1,0 +1,77 @@
+name: CI Checks
+
+on:
+  push:
+    branches: [develop, release, master]
+  pull_request:
+    branches: [develop, release, master]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Syntax & Format Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish
+
+      - name: Lint PHP files (PHP 8.4)
+        run: |
+          find . -path ./.git -prune -o -name '*.php' -print0 \
+            | xargs -0 -P 4 -n 25 sh -c '
+              rc=0
+              for f in "$@"; do
+                php -l "$f" >/dev/null || rc=1
+              done
+              exit $rc
+            ' _
+
+      - name: Check shell scripts
+        run: |
+          find . -path ./.git -prune -o -name '*.sh' -print | while read -r f; do
+            bash -n "$f"
+          done
+
+      - name: Check JavaScript syntax
+        run: |
+          find . -path ./.git -prune -o -name '*.js' -print | while read -r f; do
+            node --check "$f"
+          done
+
+      - name: Check Python syntax
+        run: |
+          find . -path ./.git -prune -o -name '*.py' -print | while read -r f; do
+            python3 -m py_compile "$f"
+          done
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          errors = []
+          for p in pathlib.Path('src').rglob('*.json'):
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+              except Exception as exc:
+                  errors.append(f'{p}: {exc}')
+          if errors:
+              print('\n'.join(errors), file=sys.stderr)
+              sys.exit(1)
+          print('All JSON files under src/ are valid.')
+          PY
+
+      - name: Install dev dependencies and run PHPUnit
+        run: |
+          composer install --ignore-platform-reqs --no-interaction --no-progress
+          vendor/bin/phpunit

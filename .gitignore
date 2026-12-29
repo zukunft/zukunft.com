@@ -9,6 +9,7 @@
 /composer.lock
 /composer.phar
 /vendor/
+/.phpunit.result.cache
 /cache/cfg_zukunft.com system.json
 # runtime state of the sys_log insert throttle (see files::SYS_LOG_THROTTLE)
 /cache/sys_log_throttle.json

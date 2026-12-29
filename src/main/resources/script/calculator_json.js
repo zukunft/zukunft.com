@@ -967,7 +967,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 nodes.push(walker.currentNode);
             }
             nodes.filter(function (node) {
-                return node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null;
+                return node.parentElement !== null && node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null;
             }).forEach(function (node) {
                 const parts = node.nodeValue.split(pattern);
                 const found = node.nodeValue.match(pattern) || [];
@@ -1194,10 +1194,24 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
+    function findCalcEqual(text) {
+        let result = -1;
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            if (ch === '"') {
+                inQuotes = !inQuotes;
+            } else if (result < 0 && !inQuotes && ch === CHAR_CALC) {
+                result = i;
+            }
+        }
+        return result;
+    }
+
     function calculation(res) {
         const frm = formulas.get(res.formula);
         const text = frm === undefined ? '' : String(frm.expression || '');
-        const pos = text.indexOf(CHAR_CALC);
+        const pos = findCalcEqual(text);
         const result = pos < 0 || res.context.length === 0 ? '' : text.slice(pos + 1);
         return result;
     }
@@ -1387,6 +1401,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function resultOperands(res) {
         const result = [];
         const exp = calculation(res);
+        OPERAND_PATTERN.lastIndex = 0;
         let found = OPERAND_PATTERN.exec(exp);
         while (found !== null) {
             const names = operandNames(found[0]);
@@ -1415,7 +1430,12 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 if (LIST_ARGUMENT_START.test(all.slice(0, start))) {
                     // a result of the list is calculated again like one operand, so that a sum follows the walk of the inputs
                     const nums = listEntries(operandNames(term), res).map(function (e) {
-                        return operandNumber(e, done, open).toFixed(12);
+                        const n = operandNumber(e, done, open);
+                        if (n === null) {
+                            missing = true;
+                            return '0';
+                        }
+                        return n.toFixed(12);
                     });
                     missing = missing || nums.length === 0;
                     return nums.length === 0 ? '0' : nums.join(FUNC_ARG_SEPARATOR);
@@ -1441,10 +1461,16 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the number of an operand: a value as entered, a result as stored for the check or else
        calculated, and without a calculation e.g. a modelled result as stored */
     function operandNumber(entry, done, open) {
-        let result = Number(entry.number);
+        let result = entry.number === null || entry.number === undefined ? null : Number(entry.number);
         if (entry.result) {
             const num = done === null ? null : calculated(entry, done, open);
-            result = num === null ? Number(entry.stored) : num;
+            if (num !== null) {
+                result = num;
+            } else if (entry.stored === null || entry.stored === undefined) {
+                result = null;
+            } else {
+                result = Number(entry.stored);
+            }
         }
         return result;
     }
@@ -1499,7 +1525,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const op = tokens[state.pos];
             state.pos++;
             const next = product(tokens, state);
-            result = op === '+' ? result + next : result - next;
+            result = finiteNumber(op === '+' ? result + next : result - next);
         }
         return result;
     }
@@ -1510,7 +1536,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const op = tokens[state.pos];
             state.pos++;
             const next = powerOf(tokens, state);
-            result = op === '*' ? result * next : finiteNumber(result / next);
+            result = finiteNumber(op === '*' ? result * next : result / next);
         }
         return result;
     }
@@ -2994,7 +3020,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const pageTriples = (seed.triples || []).filter(function (t) {
             return t.from === page.name;
         }).map(function (t) {
-            return {name: t.name.replace(page.name, caseTriple), from: caseTriple, verb: t.verb, to: t.to};
+            const tName = t.name || generatedName(t);
+            return {name: tName.replace(page.name, caseTriple), from: caseTriple, verb: t.verb, to: t.to};
         });
         // the is a triple of an added instance by its from, verb and to, as the save of the page adds it (numberField)
         const instanceTriples = [];
@@ -3041,8 +3068,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function caseProblem(text) {
         document.getElementById(CASE_STATUS_ID)?.remove();
         const warnings = host.querySelector('div.' + STYLE.warnings);
-        warnings.insertAdjacentHTML('beforeend', block('div', esc(text), STYLE.warning));
-        lowerChemicalDigits(warnings);
+        if (warnings !== null) {
+            warnings.insertAdjacentHTML('beforeend', block('div', esc(text), STYLE.warning));
+            lowerChemicalDigits(warnings);
+        }
     }
 
     /* the step of a slow save of a new case behind its field */
@@ -3062,27 +3091,32 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         // the attribute, because the property id of a form is its hidden input named id
         if (event.target.getAttribute('id') === FORM && name !== '' && name !== caseName()) {
             event.preventDefault();
-            const token = event.target.querySelector('input[name="token"]').value;
-            fetch(CASE_ROUTE, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': token}),
-                body: JSON.stringify(caseMessage(name))
-            }).then(function (response) {
-                return apiStatus.answerText(response, caseStatus).then(JSON.parse);
-            }).then(function (json) {
-                const id = json.body?.triples?.[0]?.id;
-                if (id) {
-                    const url = new URL(location.href);
-                    // the phrase id of a triple is negative
-                    url.searchParams.set(ID_VAR, String(-id));
-                    location.assign(url.toString());
-                } else {
-                    caseProblem(json.message || TEXTS[TXT.case_failed]);
-                }
-            }).catch(function (error) {
-                caseProblem(error.message);
-            });
+            const tokenInput = event.target.querySelector('input[name="token"]');
+            if (tokenInput === null) {
+                caseProblem(TEXTS[TXT.case_failed]);
+            } else {
+                const token = tokenInput.value;
+                fetch(CASE_ROUTE, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': token}),
+                    body: JSON.stringify(caseMessage(name))
+                }).then(function (response) {
+                    return apiStatus.answerText(response, caseStatus).then(JSON.parse).catch(() => ({}));
+                }).then(function (json) {
+                    const id = json.body?.triples?.[0]?.id;
+                    if (id) {
+                        const url = new URL(location.href);
+                        // the phrase id of a triple is negative
+                        url.searchParams.set(ID_VAR, String(-id));
+                        location.assign(url.toString());
+                    } else {
+                        caseProblem(json.message || TEXTS[TXT.case_failed]);
+                    }
+                }).catch(function (error) {
+                    caseProblem(error.message);
+                });
+            }
         }
     }
 
@@ -3471,7 +3505,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }
         }
         const title = report ? titleAttr(buttonHint(item, KW.report)) : '';
-        const link = report ? '<a href="' + esc(settings.report) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
+        const link = report ? '<a href="' + esc(safeUrl(settings.report)) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
         const frame = report ? '<iframe name="' + STYLE.reportFrame + '" class="' + STYLE.reportFrame + '" title="' + esc(report) + '"></iframe>' : '';
         // the copy buttons in one line on the right (ui_list::calculator_buttons)
         const copyRow = copyHtml === '' ? '' : block('div', copyHtml, STYLE.copyActions);

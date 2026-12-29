@@ -441,6 +441,27 @@ class ref_tests
         $t->assert_key_not_exists($test_name, json_fields::PHRASE_ID, $vars);
         $msg->reset();
 
+        // a page request sends the phrase itself, but a phrase that is not public only to its owner
+        $page_typ = [api_types::INCL_RELATED, api_types::TEST_MODE];
+        $test_name = 'the public phrase of a reference is sent with its name to every user';
+        $ref = $t_ref->reference();
+        $vars = $ref->api_json_array($page_typ, $msg, $t->usr2);
+        $t->assert($test_name, $vars[json_fields::PHRASES][0][json_fields::NAME] ?? '', word_names::PI);
+        $test_name = 'the private phrase of a reference is sent with its name to its owner';
+        $wrd = $ref->phrase()->obj();
+        $wrd->set_owner_id($t->usr1->id());
+        $wrd->set_share_id($private_id);
+        $vars = $ref->api_json_array($page_typ, $msg, $t->usr1);
+        $t->assert($test_name, $vars[json_fields::PHRASES][0][json_fields::NAME] ?? '', word_names::PI);
+        $test_name = '... but only its id to another user';
+        $vars = $ref->api_json_array($page_typ, $msg, $t->usr2);
+        $t->assert_key_not_exists($test_name, json_fields::PHRASES, $vars);
+        $t->assert($test_name, $vars[json_fields::PHRASE_ID] ?? 0, word_names::PI_ID);
+        $test_name = '... also if only the phrases are requested';
+        $vars = $ref->api_json_array([api_types::INCL_PHRASES, api_types::TEST_MODE], $msg, $t->usr2);
+        $t->assert_key_not_exists($test_name, json_fields::PHRASES, $vars);
+        $msg->reset();
+
         // the source of a reference is sent by its id
         $test_name = 'the source id of a reference';
         $ref = $t_ref->reference_plus();
@@ -453,6 +474,25 @@ class ref_tests
         $ref = $t_ref->reference();
         $vars = $ref->api_json_array([], $msg);
         $t->assert_key_not_exists($test_name, json_fields::SOURCE_ID, $vars);
+        $msg->reset();
+
+        // a page request sends the source itself, but a source that is not public only to its owner
+        $test_name = 'the public source of a reference is sent with its name to every user';
+        $ref = $t_ref->reference_plus();
+        $vars = $ref->api_json_array($page_typ, $msg, $t->usr2);
+        $t->assert($test_name, $vars[json_fields::SOURCE][json_fields::NAME] ?? '', $ref->get_source()->name());
+        $test_name = 'the private source of a reference is sent with its name to its owner';
+        $src = $ref->get_source();
+        $src->set_owner_id($t->usr1->id());
+        $src->set_share_id($private_id);
+        $vars = $ref->api_json_array($page_typ, $msg, $t->usr1);
+        $t->assert($test_name, $vars[json_fields::SOURCE][json_fields::NAME] ?? '', $src->name());
+        $test_name = '... but not to another user';
+        $vars = $ref->api_json_array($page_typ, $msg, $t->usr2);
+        $t->assert_key_not_exists($test_name, json_fields::SOURCE, $vars);
+        $test_name = '... and not to a request without a user';
+        $vars = $ref->api_json_array($page_typ, $msg);
+        $t->assert_key_not_exists($test_name, json_fields::SOURCE, $vars);
         $msg->reset();
 
         // the cached impact is sent if it has been calculated

@@ -235,7 +235,7 @@ sudo -u www-data php /var/www/html/bin/job_runner.php   # use your WEB_USER and 
 
 ### mails to the admin
 
-The jobs send two mails to the `ADMIN_MAIL` of the `.env` with the mail account of the signup (`SIGNUP_MAIL_*`). They contain only numbers and the link to the admin dashboard. An empty `ADMIN_MAIL` sends none.
+The jobs send two mails to the `ADMIN_MAIL` of the `.env` with the mail account of the signup (`SIGNUP_MAIL_*`). They contain only numbers and the link to the admin dashboard. An empty `ADMIN_MAIL` or the placeholder of `.env.example` as `SIGNUP_MAIL_HOST` sends none and skips the checks of the mails; for the placeholder each run writes one line to its log.
 
 - daily status report: once per day from the hour `pod > email > report` of `config.yaml`, with a consistency check that adds missing code links and owners
 - critical events: checked every minute, e.g. many requests or failed logins, a fatal error, a full disk or a database that cannot be opened. The same event is sent again after the hours of `pod > email > warning > period`

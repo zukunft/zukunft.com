@@ -219,7 +219,7 @@ class phrase_data
     {
         $result = [];
         $phr = new phrase($msg->usr);
-        if ($phr->load_by_id($phr_id, $msg) == 0) {
+        if ($phr->load_by_id($phr_id, $msg) == 0 or !$phr->is_readable_by($msg->usr)) {
             $lib = new library();
             $msg->add(msg_id::OBJECT_NOT_FOUND, [
                 msg_id::VAR_CLASS_NAME => $lib->class_to_name(phrase::class),
@@ -1288,7 +1288,7 @@ class phrase_data
             if (!in_array($name, $names)) {
                 $src = new source($msg->usr);
                 // a placeholder of a source that does not exist is shown without a number by the client
-                if ($src->load_by_name($name, $msg) != 0) {
+                if ($src->load_by_name($name, $msg) != 0 and $src->is_readable_by($msg->usr)) {
                     $result[] = $src;
                     $names[] = $name;
                 }

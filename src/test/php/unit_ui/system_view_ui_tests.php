@@ -1016,8 +1016,16 @@ class system_view_ui_tests
         // the admin dashboard with the critical entries shown directly and the others behind a plus sign
         $this->assert_admin_dashboard($t, $ui, $usr_sys_ui);
 
-        // loop over the system views
-        $this->assert_views_by_id($t, $t_map, $ui, $usr_sys_ui, $msg, $lib);
+        // loop over the system views with an own cache and without an api request, because the pages would else
+        // show the phrases that the database of the pod has at this moment
+        $ui_page = new frontend('unit test pages');
+        $ui_page->set_cache($tl->ui_test_cache($t->usr_dev, $t, $cac_msg));
+        $ui_page->load_dummy_cache_from_test_resources($msg, file_get_contents(test_files::TYPE_LISTS_CACHE));
+        $ui_page->dto->online = false;
+        $phr_count = $ui_page->dto->phr_lst->count();
+        $this->assert_views_by_id($t, $t_map, $ui_page, $usr_sys_ui, $msg, $lib);
+        $test_name = 'the pages of the system views load no phrase of the pod';
+        $t->assert($test_name, $ui_page->dto->phr_lst->count(), $phr_count);
 
         // restore the normal usr1 so the following tests run with the email profile user again
         $t->usr1 = $usr1_saved;

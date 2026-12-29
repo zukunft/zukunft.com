@@ -3554,6 +3554,7 @@
     \-- is_same_std - section for function is_same_std is expected to be info in /sandbox/sandbox.php
     \-- is_similar_std - section for function is_similar_std is expected to be info in /sandbox/sandbox.php
     \-- is_formula_word - section for function is_formula_word is expected to be info in /sandbox/sandbox.php
+    \-- is_other_row - section for function is_other_row is expected to be info in /sandbox/sandbox.php
     \-- is_similar - section for function is_similar is expected to be info in /sandbox/sandbox.php
     \-- is_same - section for function is_same is expected to be info in /sandbox/sandbox.php
     \-- get_similar - section for function get_similar is expected to be save in /sandbox/sandbox.php
@@ -4309,6 +4310,8 @@
     \-- change_by_user - section for function change_by_user not yet defined that it should be modify in /system/job.php
     \-- apply_change - section for function apply_change not yet defined that it should be modify in /system/job.php
     \-- exe_val_upd - section for function exe_val_upd not yet defined that it should be modify in /system/job.php
+    \-- rest_job - section for function rest_job not yet defined that it should be modify in /system/job.php
+    \-- keep_rest - section for function keep_rest not yet defined that it should be modify in /system/job.php
     \-- has_row_id - section for function has_row_id not yet defined that it should be modify in /system/job.php
     \-- is_row_missing - section for function is_row_missing is expected to be info in /system/job.php
     \-- exe - section for function exe not yet defined that it should be modify in /system/job.php
@@ -4350,6 +4353,8 @@
     \-- run - section for function run not yet defined that it should be run in /system/job_runner.php
     \-- due_jobs - section for function due_jobs not yet defined that it should be run in /system/job_runner.php
     \-- run_job - section for function run_job not yet defined that it should be run internal in /system/job_runner.php
+    \-- end_status - section for function end_status not yet defined that it should be run internal in /system/job_runne
+            r.php
 \-- job_status
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /system/job_status.php
@@ -5806,6 +5811,8 @@
         \-- access_log - @return bool true if the user of this process has the right to read the log
     \-- limit
         \-- access_log - the limit for high traffic or the lower limit for unusual traffic
+    \-- is_server_missing
+        \--  - @return bool true if the admin should get the mails, but the pod has no mail server
     \-- term_lst_of_names
         \-- verb_list - convert this verb list object into a term list object
 \-- save
@@ -7387,6 +7394,8 @@
 \-- run internal
     \-- run_job
         \-- job_runner - execute a single job, update its status and log the start, the end and any error
+    \-- end_status
+        \-- job_runner - @param job $job the executed job
 \-- db add
     \-- db_insert_no_log
         \-- list_db_write - add all list objects to the database using grouped calls of prepared SQL statements

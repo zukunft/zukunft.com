@@ -734,7 +734,14 @@ class sandbox extends db_object_seq_id_user
      */
     function set_from_api(string $api_json, user_message $msg): bool
     {
-        return $this->api_mapper(json_decode($api_json, true), $msg);
+        $decoded = json_decode($api_json, true);
+        $result = false;
+        if (is_array($decoded)) {
+            $result = $this->api_mapper($decoded, $msg);
+        } else {
+            log_err_msg('Invalid API JSON passed to ' . static::class . '->set_from_api', $msg);
+        }
+        return $result;
     }
 
     /**
@@ -3115,6 +3122,16 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * an object never blocks its own change e.g. the generated name of a triple that another user has added
+     * @param object $sim the similar object of the database
+     * @return bool true if the similar object is another database row than this object
+     */
+    function is_other_row(object $sim): bool
+    {
+        return $this::class != $sim::class or $this->id() != $sim->id();
+    }
+
+    /**
      * avoid duplicates
      * if any of the unit keys of the object matches true is returned
      * so if the formulas "millions" is compared with the word "millions" this function returns true
@@ -3473,7 +3490,7 @@ class sandbox extends db_object_seq_id_user
                             } else {
                                 log_debug('name updated of ' . $db_rec->name() . ' to ' . $this->name());
                             }
-                        } else {
+                        } elseif ($this->is_other_row($sim)) {
                             // add first the detail information how the $sim object matches
                             $msg->merge($sim_msg);
                             // suggest to use a different name if not yet done
