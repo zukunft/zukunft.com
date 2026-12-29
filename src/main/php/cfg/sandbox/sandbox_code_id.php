@@ -108,7 +108,7 @@ class sandbox_code_id extends sandbox_typed
 
     // database field to select single object used by the system
     // without using the type that can potentially select more than one object
-    public ?string $code_id;
+    public ?string $code_id = null;
 
 
     /*
@@ -268,7 +268,10 @@ class sandbox_code_id extends sandbox_typed
     function set_code_id(?string $code_id, user_message $msg): bool
     {
         $result = false;
-        if ($msg->usr->can_set_code_id()) {
+        if ($msg->usr === null) {
+            log_err_reported('user not set in user_message', 'set_code_id');
+            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+        } elseif ($msg->usr->can_set_code_id()) {
             $this->code_id = $code_id;
             $result = true;
         } else {
@@ -375,7 +378,7 @@ class sandbox_code_id extends sandbox_typed
     function is_similar(sandbox_code_id|combine_named|type_object|sandbox|null $obj_to_check): bool
     {
         $result = parent::is_similar($obj_to_check);
-        if ($this::class == $obj_to_check::class) {
+        if ($obj_to_check !== null and $this::class == $obj_to_check::class) {
             if (in_array($this::class, def::CODE_ID_CLASSES)) {
                 if ($this->code_id == $obj_to_check->code_id
                     or $obj_to_check->code_id === null) {
@@ -399,7 +402,7 @@ class sandbox_code_id extends sandbox_typed
     function is_same(sandbox_code_id|combine_named|type_object|sandbox $obj_to_check): bool
     {
         $result = parent::is_same($obj_to_check);
-        if ($this::class == $obj_to_check::class) {
+        if ($obj_to_check !== null and $this::class == $obj_to_check::class) {
             if (in_array($this::class, def::CODE_ID_CLASSES)) {
                 if ($this->code_id != $obj_to_check->code_id
                     and $obj_to_check->code_id !== null) {
