@@ -466,7 +466,8 @@ class html_base
      */
     function forward_url_page(string $url): string
     {
-        return sprintf(self::FORWARD_URL_PAGE, htmlspecialchars($url, ENT_QUOTES));
+        $safe_url = $this->url_scheme_allowed($url) ? $url : '';
+        return sprintf(self::FORWARD_URL_PAGE, htmlspecialchars($safe_url, ENT_QUOTES));
     }
 
     /**
