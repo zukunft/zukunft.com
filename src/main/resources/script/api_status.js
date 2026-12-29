@@ -85,6 +85,8 @@ var apiStatus = apiStatus || (function () {
 
     /* the bytes of the answer without its status lines e.g. of a pdf; each status line is given to onStatus as
        text when it arrives; the parts of the answer itself are only collected */
+    const MAX_STATUS_LINE = 4096;
+
     async function answerBytes(resp, onStatus) {
         let head = new Uint8Array(0);
         const parts = [];
@@ -98,14 +100,16 @@ var apiStatus = apiStatus || (function () {
                     const found = split(joined([head, part.value]));
                     found.steps.forEach(onStatus);
                     head = found.rest;
-                    if (!mayBeStatus(head)) {
+                    if (!mayBeStatus(head) || head.length > MAX_STATUS_LINE) {
                         parts.push(head);
                     }
                 }
                 part = await reader.read();
             }
         } else {
-            head = split(new Uint8Array(await resp.arrayBuffer())).rest;
+            const found = split(new Uint8Array(await resp.arrayBuffer()));
+            found.steps.forEach(onStatus);
+            head = found.rest;
         }
         return parts.length > 0 ? joined(parts) : head;
     }
