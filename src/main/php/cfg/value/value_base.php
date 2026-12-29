@@ -2388,6 +2388,10 @@ class value_base extends sandbox_value
             // cannot bypass the system-setting check for a protected group id
             if (!$result and $this->is_id_set()) {
                 $chk = $this->clone_all();
+                // use the original names, because the user may have renamed a phrase for himself
+                $sys_usr = user::system();
+                $chk->set_user($sys_usr);
+                $chk->grp()->set_user($sys_usr);
                 $chk->load_phrases($msg, true);
                 $db_names = $chk->phr_names();
                 if ($db_names != []) {
