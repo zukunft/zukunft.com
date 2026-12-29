@@ -489,14 +489,16 @@ class sandbox_translation
         foreach ($tbl_lst as $sbx) {
             $sbx->db_trl_lst = [];
         }
-        $id_fld = reset($tbl_lst)->id_field();
-        foreach ($db_rows as $db_row) {
-            $sbx = $tbl_lst[$db_row[$id_fld]] ?? null;
-            if ($sbx == null) {
-                log_err_msg('translation of ' . $db_row[$id_fld] . ' has not been requested', $msg);
-            } else {
-                $trl = $sbx->translation_from_row($db_row);
-                $sbx->db_trl_lst[$db_row[user_db::FLD_ID]][$trl->lan_id] = $trl;
+        if ($tbl_lst != []) {
+            $id_fld = reset($tbl_lst)->id_field();
+            foreach ($db_rows as $db_row) {
+                $sbx = $tbl_lst[$db_row[$id_fld]] ?? null;
+                if ($sbx == null) {
+                    log_err_msg('translation of ' . $db_row[$id_fld] . ' has not been requested', $msg);
+                } else {
+                    $trl = $sbx->translation_from_row($db_row);
+                    $sbx->db_trl_lst[$db_row[user_db::FLD_ID]][$trl->lan_id] = $trl;
+                }
             }
         }
     }

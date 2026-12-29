@@ -112,7 +112,7 @@ class combine_object extends CombineObject
 
     function isset(): bool
     {
-        return $this->obj()->isset();
+        return ($this->obj()?->isset() ?? false);
     }
 
 
@@ -153,14 +153,17 @@ class combine_object extends CombineObject
         }
         $lib = new library();
         $obj = $this->obj();
-        $vars = $obj->api_json_array($typ_lst, $msg, $usr);
-        if ($obj->id() != 0) {
-            $class = $lib->class_to_name($obj::class);
-            if ($obj::class == verb::class) {
-                $vars[json_fields::OBJECT_CLASS] = $class;
-            } else {
-                if (!$obj->is_excluded() or $typ_lst->test_mode() or $typ_lst->with_excluded()) {
+        $vars = [];
+        if ($obj !== null) {
+            $vars = $obj->api_json_array($typ_lst, $msg, $usr);
+            if ($obj->id() != 0) {
+                $class = $lib->class_to_name($obj::class);
+                if ($obj::class == verb::class) {
                     $vars[json_fields::OBJECT_CLASS] = $class;
+                } else {
+                    if (!$obj->is_excluded() or $typ_lst->test_mode() or $typ_lst->with_excluded()) {
+                        $vars[json_fields::OBJECT_CLASS] = $class;
+                    }
                 }
             }
         }
@@ -189,7 +192,7 @@ class combine_object extends CombineObject
      */
     function db_ready(user_message $msg): bool
     {
-        return $this->obj()->db_ready($msg);
+        return ($this->obj()?->db_ready($msg) ?? false);
     }
 
 }

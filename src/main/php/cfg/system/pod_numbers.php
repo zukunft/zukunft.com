@@ -254,7 +254,8 @@ class pod_numbers
     static function setting(array $names, int $fallback): float
     {
         global $cfg;
-        return (float)($cfg?->get_by($names) ?: $fallback);
+        $val = (float)($cfg?->get_by($names) ?? 0);
+        return ($val > 0) ? $val : (float)$fallback;
     }
 
 

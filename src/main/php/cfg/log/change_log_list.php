@@ -180,6 +180,9 @@ class change_log_list extends list_db_read
         sql_type::BIG->value => changes_big::class,
     ];
 
+    // per-instance cache of user sandbox table ids resolved by user_table_ids()
+    private ?array $user_table_ids_cache = null;
+
 
     /*
      * api
@@ -312,12 +315,10 @@ class change_log_list extends list_db_read
             // the standard object and the users that have changed the object are given, so that the
             // values of the other users read neither of them a second time for the same object
             $row_changers = $changers[$sbx->id()] ?? null;
-            if ($batched and $row_changers == null) {
-                // no other user has changed this object, so there is nothing left to read
-                continue;
-            }
-            foreach ($this->other_user_values($sbx, $msg, $std, $row_changers) as $fld => $by_user) {
-                $other_values[$sbx->id()][$fld] = $by_user;
+            if (!$batched or $row_changers != null) {
+                foreach ($this->other_user_values($sbx, $msg, $std, $row_changers) as $fld => $by_user) {
+                    $other_values[$sbx->id()][$fld] = $by_user;
+                }
             }
         }
     }
@@ -608,7 +609,7 @@ class change_log_list extends list_db_read
         $qp = $this->load_sql_obj_fld(
             $db_con->sql_creator(),
             $class,
-            $field_name,
+            $field_name ?? '',
             $id,
             $usr,
             $lan_id);
@@ -838,17 +839,20 @@ class change_log_list extends list_db_read
      */
     private function user_table_ids(): array
     {
-        global $sys;
-        $result = [];
-        foreach (change_tables::USER_TABLES as $table_name) {
-            // checked without auto-adding the table, because a table that is not used yet
-            // simply has no changes to select
-            $table_id = $sys->typ_lst->cng_tbl->id($table_name, false);
-            if ($table_id > 0) {
-                $result[] = $table_id;
+        if ($this->user_table_ids_cache === null) {
+            global $sys;
+            $result = [];
+            foreach (change_tables::USER_TABLES as $table_name) {
+                // checked without auto-adding the table, because a table that is not used yet
+                // simply has no changes to select
+                $table_id = $sys->typ_lst->cng_tbl->id($table_name, false);
+                if ($table_id > 0) {
+                    $result[] = $table_id;
+                }
             }
+            $this->user_table_ids_cache = $result;
         }
-        return $result;
+        return $this->user_table_ids_cache;
     }
 
     /**

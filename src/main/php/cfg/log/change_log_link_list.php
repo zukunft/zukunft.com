@@ -225,8 +225,10 @@ class change_log_link_list extends list_db_read
         if ($qp->name == '') {
             log_err_msg('The query cannot be created to load a ' . self::class, $msg);
         } else {
+            $prev_usr_id = $db_con->usr_id;
             $db_con->usr_id = $usr->id;
             $db_rows = $db_con->get($qp, $msg, 'link change list');
+            $db_con->usr_id = $prev_usr_id;
             if ($db_rows != null) {
                 foreach ($db_rows as $db_row) {
                     $chg = new change_link($usr);
