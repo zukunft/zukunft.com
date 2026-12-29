@@ -205,7 +205,7 @@ class sql_field_list
         return $this->lst[$pos]->type;
     }
 
-    function pos(string $name): int
+    function pos(string $name): int|false
     {
         return array_search($name, $this->names());
     }
