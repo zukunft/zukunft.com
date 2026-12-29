@@ -93,6 +93,7 @@ class config_numbers extends value_list
     // building all value and phrase objects on every request (see set_cache_json);
     // each row contains the flipped phrase names, the raw value, the text flag and the value id
     private array $lookup_rows = [];
+    private ?array $exact_lookup_cache = null;
     // the cached config json to build the complete value objects only on demand
     private ?array $cache_json = null;
     // when the held config values have started to be read, the age of an answer built from them
@@ -350,15 +351,20 @@ class config_numbers extends value_list
      */
     function exact_lookup(): array
     {
-        $result = [];
         if ($this->lookup_rows == []) {
+            $result = [];
             foreach ($this->lst() as $val) {
                 $result[self::names_key($val->grp()->phrase_list()->names())] ??= $val;
             }
-        } else {
+        } elseif ($this->exact_lookup_cache === null) {
+            $cache = [];
             foreach ($this->lookup_rows as [$row_names, $raw_value, $is_text, $id]) {
-                $result[self::names_key(array_keys($row_names))] ??= $this->lookup_value($raw_value, $is_text, $id);
+                $cache[self::names_key(array_keys($row_names))] ??= $this->lookup_value($raw_value, $is_text, $id);
             }
+            $this->exact_lookup_cache = $cache;
+            $result = $cache;
+        } else {
+            $result = $this->exact_lookup_cache;
         }
         return $result;
     }
@@ -452,6 +458,7 @@ class config_numbers extends value_list
     {
         $this->cache_json = $api_json;
         $this->lookup_rows = [];
+        $this->exact_lookup_cache = null;
         foreach ($api_json as $api_row) {
             $names = [];
             foreach ($api_row[json_fields::PHRASES] ?? [] as $phr_row) {
@@ -497,6 +504,7 @@ class config_numbers extends value_list
     {
         $this->cache_json = null;
         $this->lookup_rows = $this->yaml_rows($yml_arr, []);
+        $this->exact_lookup_cache = null;
         return $this->lookup_rows != [];
     }
 
@@ -642,7 +650,7 @@ class config_numbers extends value_list
         $files = glob($folder . files::CACHE_CONFIG . files::SEP . '*' . files::JSON) ?: [];
         foreach ($files as $file_name) {
             // a file is removed by the right to write its folder
-            if (!is_writable($folder) or !unlink($file_name)) {
+            if (!is_writable(dirname($file_name)) or !unlink($file_name)) {
                 $msg->add(msg_id::FILE_REMOVE_FAILED, [msg_id::VAR_FILE_NAME => $file_name]);
                 $result = false;
             }
@@ -735,7 +743,7 @@ class config_numbers extends value_list
         $result = false;
         if ($this->is_file_cache_valid($usr, $phr)) {
             $json = file_get_contents($this->cache_file($usr, $phr));
-            $array = json_decode($json, true);
+            $array = ($json !== false) ? json_decode($json, true) : null;
             if (is_array($array)) {
                 $result = $this->set_cache_json($array);
                 // the time of the file is the snap time of its data (write_file_cache)
@@ -835,7 +843,7 @@ class config_numbers extends value_list
         $file_name = $this->cache_file($usr, $phr);
         $array = $this->cache_array($msg);
         $json = json_encode($array);
-        if (!is_safe_cache_file($file_name) or file_put_contents($file_name, $json) === false) {
+        if ($json === false or !is_safe_cache_file($file_name) or file_put_contents($file_name, $json) === false) {
             // only a warning like in write_db_cache, because the user already has the config values, but each request
             // loads them again from the database until the web user may write the file
             log_warning_msg('caching the config for ' . $usr->dsp_id()
@@ -878,7 +886,7 @@ class config_numbers extends value_list
         if (file_exists($file_path)) {
             $cac_time = filemtime($file_path);
             $cfg_time = filemtime(files::SYSTEM_CONFIG);
-            $result = $cfg_time < $cac_time;
+            $result = ($cfg_time !== false and $cac_time !== false and $cfg_time < $cac_time);
         }
         return $result;
     }
