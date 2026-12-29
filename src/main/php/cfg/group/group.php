@@ -1484,7 +1484,11 @@ class group extends sandbox_multi
         $sql_where = '';
         if ($this->id() != 0) {
             $sql_from .= 'groups ';
-            $sql_where .= 'group_id = ' . $this->id();
+            $grp_id = $this->id();
+            $grp_id_sql = (is_int($grp_id) or ctype_digit((string)$grp_id))
+                ? (string)(int)$grp_id
+                : "'" . str_replace("'", "''", (string)$grp_id) . "'";
+            $sql_where .= 'group_id = ' . $grp_id_sql;
         } else {
             $pos = 1;
             $prev_pos = 1;
@@ -1498,9 +1502,9 @@ class group extends sandbox_multi
                             $sql_from .= ', group_word_links l' . $pos;
                         }
                         if ($sql_where == '') {
-                            $sql_where .= 'l' . $pos . '.word_id = ' . $wrd->id();
+                            $sql_where .= 'l' . $pos . '.word_id = ' . (int)$wrd->id();
                         } else {
-                            $sql_where .= ' AND l' . $pos . '.word_id = l' . $prev_pos . '.word_id AND l' . $pos . '.word_id = ' . $wrd->id();
+                            $sql_where .= ' AND l' . $pos . '.group_id = l' . $prev_pos . '.group_id AND l' . $pos . '.word_id = ' . (int)$wrd->id();
                         }
                     }
                 }
@@ -2011,9 +2015,9 @@ class group extends sandbox_multi
 
     /**
      * TODO Prio 2 add a unit test
-     * @return phrase of the most relevant time
+     * @return phrase|null of the most relevant time
      */
-    function time(user_message $msg): phrase
+    function time(user_message $msg): ?phrase
     {
         $phr = new phrase($this->get_user());
         $phr_lst = $this->phrase_list()->time_word_list($msg);
@@ -2047,7 +2051,9 @@ class group extends sandbox_multi
             // get any time value: to be adjusted to: use the latest
             if ($result === false) {
                 $grp_ex_time = $this->get_ex_time($msg);
-                $result = $res->load_std_by_grp($this, $msg);
+                if ($grp_ex_time !== null) {
+                    $result = $res->load_std_by_grp($grp_ex_time, $msg);
+                }
                 if ($result === false) {
                     log_info('no result found for ' . $this->dsp_id());
                 } else {
@@ -2113,7 +2119,7 @@ class group extends sandbox_multi
     function get_ex_time(user_message $msg): ?group
     {
         $grp = null;
-        $phr_lst = $this->phrase_list();
+        $phr_lst = clone $this->phrase_list();
         $phr_lst->ex_time($msg);
         // e.g. the group of only the year 2020 has no group without time, which is no error of the caller
         if (!$phr_lst->is_empty()) {
@@ -2164,7 +2170,7 @@ class group extends sandbox_multi
         }
 
         if ($msg->is_ok() and $do_save) {
-            $msg->add_message_text($this->save_id($msg));
+            $this->save_id($msg);
         }
 
         return $msg;
