@@ -43,6 +43,7 @@ include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
 include_once paths::DB . 'sql_type_list.php';
+include_once paths::MODEL_VALUE . 'value_time_series.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;

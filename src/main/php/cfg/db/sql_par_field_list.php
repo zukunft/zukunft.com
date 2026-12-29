@@ -117,7 +117,7 @@ class sql_par_field_list
             if (is_string($type)) {
                 $fld->type = sql_par_type::TEXT;
             } else {
-                if ($type::class === sql_field_type::class) {
+                if ($type instanceof sql_field_type) {
                     $fld->type = $type->par_type();
                 } else {
                     $fld->type = $type;
@@ -143,10 +143,10 @@ class sql_par_field_list
      */
     function add_with_split(sql_par_field $fld): void
     {
-        if ($fld->value != null or $fld->old != null) {
+        if ($fld->value !== null or $fld->old !== null) {
             $this->add_name_part($fld);
         }
-        if ($fld->id != null or $fld->old_id != null) {
+        if ($fld->id !== null or $fld->old_id !== null) {
             $this->add_id_part($fld);
         }
     }
@@ -211,6 +211,10 @@ class sql_par_field_list
         if ($type === null) {
             if (is_string($value)) {
                 $fld->type = sql_par_type::TEXT;
+            } elseif (is_float($value)) {
+                $fld->type = sql_par_type::FLOAT;
+            } elseif ($value instanceof DateTime) {
+                $fld->type = sql_par_type::TIME;
             } else {
                 $fld->type = sql_par_type::INT;
             }
@@ -545,13 +549,11 @@ class sql_par_field_list
                 . ': ' . $lib->dsp_array($values) . ').', "user_log->add");
         } else {
             $i = 0;
+            $has_types = (count($types) == count($fields));
+            $sc = $has_types ? null : new sql_creator();
             foreach ($fields as $fld) {
                 $val = $values[$i];
-                $sc = new sql_creator();
-                $type = $sc->get_sql_par_type($val);
-                if (count($types) == count($fields)) {
-                    $type = $types[$i];
-                }
+                $type = $has_types ? $types[$i] : $sc->get_sql_par_type($val);
                 $this->add_field($fld, $val, $type);
                 $i++;
             }
