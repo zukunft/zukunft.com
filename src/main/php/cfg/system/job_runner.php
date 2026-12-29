@@ -208,36 +208,41 @@ class job_runner
         $result = true;
 
         // mark the job as running so a parallel inspection sees the progress
-        $this->set_status($job, job_statuum::STATUS_WORKING);
-        log_info('job start ' . $job->dsp_id(), 'job_runner->run_job');
-        $this->out($this->start_text($job));
-        $sys->times->reset_sql();
-
-        // execute the job and catch any error so one failing job does not stop the run
-        try {
-            $exe_msg = $job->exe($run_until);
-            if (!$exe_msg->is_ok()) {
-                $result = false;
-                log_err('job reported errors ' . $job->dsp_id() . ': ' . $exe_msg->all_message_text(), 'job_runner->run_job');
-                $this->err('errors ' . $job->dsp_id() . ': ' . $exe_msg->all_message_text());
-            }
-        } catch (Throwable $e) {
+        if (!$this->set_status($job, job_statuum::STATUS_WORKING)) {
             $result = false;
-            log_err('job failed ' . $job->dsp_id() . ': ' . $e->getMessage(), 'job_runner->run_job');
-            $this->err('failed ' . $job->dsp_id() . ': ' . $e->getMessage());
-        }
-
-        $this->out($sys->times->sql_report());
-
-        // record the final status so the job is not executed again; the end time marks the job as completed
-        if ($job->has_rest) {
-            $this->out('time over, ' . count($job->row_ids) . ' value(s) left for the next run');
         } else {
-            $job->end_time = new DateTime();
+            log_info('job start ' . $job->dsp_id(), 'job_runner->run_job');
+            $this->out($this->start_text($job));
+            $sys->times->reset_sql();
+
+            // execute the job and catch any error so one failing job does not stop the run
+            try {
+                $exe_msg = $job->exe($run_until);
+                if (!$exe_msg->is_ok()) {
+                    $result = false;
+                    log_err('job reported errors ' . $job->dsp_id() . ': ' . $exe_msg->all_message_text(), 'job_runner->run_job');
+                    $this->err('errors ' . $job->dsp_id() . ': ' . $exe_msg->all_message_text());
+                }
+            } catch (Throwable $e) {
+                $result = false;
+                log_err('job failed ' . $job->dsp_id() . ': ' . $e->getMessage(), 'job_runner->run_job');
+                $this->err('failed ' . $job->dsp_id() . ': ' . $e->getMessage());
+            }
+
+            $this->out($sys->times->sql_report());
+
+            // record the final status so the job is not executed again; the end time marks the job as completed
+            if ($job->has_rest) {
+                $this->out('time over, ' . count($job->row_ids) . ' value(s) left for the next run');
+            } else {
+                $job->end_time = new DateTime();
+            }
+            if (!$this->set_status($job, $this->end_status($job, $result))) {
+                $result = false;
+            }
+            log_info('job end ' . $job->dsp_id(), 'job_runner->run_job');
+            $this->out('end ' . $job->dsp_id());
         }
-        $this->set_status($job, $this->end_status($job, $result));
-        log_info('job end ' . $job->dsp_id(), 'job_runner->run_job');
-        $this->out('end ' . $job->dsp_id());
 
         return $result;
     }
@@ -376,9 +381,9 @@ class job_runner
      * process without a permission check and independent of the job's requesting user
      * @param job $job the job whose status should be changed
      * @param string $status_code_id the code id of the new status e.g. job_statuum::STATUS_DONE
-     * @return void
+     * @return bool true if the status change was persisted
      */
-    private function set_status(job $job, string $status_code_id): void
+    private function set_status(job $job, string $status_code_id): bool
     {
         global $sys;
         $msg = new user_message($this->usr); // only to log why the status save has failed
@@ -389,6 +394,7 @@ class job_runner
                 . ': ' . $msg->all_message_text(), 'job_runner->set_status');
             $this->err('cannot save status ' . $status_code_id . ' for ' . $job->dsp_id());
         }
+        return $saved;
     }
 
 

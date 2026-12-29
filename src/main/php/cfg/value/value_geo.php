@@ -178,7 +178,14 @@ class value_geo extends value_base
         parent::api_mapper($api_json, $msg);
 
         if (array_key_exists(json_fields::GEO_VALUE, $api_json)) {
-            $this->set_geo_value($api_json[json_fields::GEO_VALUE]);
+            $value = $api_json[json_fields::GEO_VALUE];
+            if ($value === null or is_string($value)) {
+                $this->set_geo_value($value);
+            } else {
+                $msg->add(msg_id::IMPORT_VALUE_FORMAT_NOT_KNOWN, [
+                    msg_id::VAR_JSON_TEXT => json_fields::GEO_VALUE . ' (' . gettype($value) . ')'
+                ]);
+            }
         }
 
         return $msg->is_ok();
