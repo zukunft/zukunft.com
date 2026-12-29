@@ -313,13 +313,12 @@ class group_id extends id
      */
     function is_prime(int|string $grp_id): bool
     {
-        // TODO Prio 2 check why is_int is not working
-        // if (is_int($grp_id)) {
-        if (is_numeric($grp_id) and $grp_id < PHP_INT_MAX and $grp_id > PHP_INT_MIN) {
-            return true;
-        } else {
-            return false;
+        $result = false;
+        if (is_int($grp_id) or (is_string($grp_id) and preg_match('/^-?\d+$/D', $grp_id) === 1)) {
+            $num = (int)$grp_id;
+            $result = ($num < PHP_INT_MAX and $num > PHP_INT_MIN);
         }
+        return $result;
     }
 
     /**
