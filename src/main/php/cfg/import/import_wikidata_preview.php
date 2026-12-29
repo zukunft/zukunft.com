@@ -102,6 +102,8 @@ class import_wikidata_preview
     private user $usr;
     // the converter with the reader of wikidata, which an offline test replaces by its fixture folder
     private import_wikidata $imp;
+    // cached phrase id of ISO_4217_CODE to avoid reloading it per currency symbol check
+    private ?int $iso_code_id = null;
 
     /**
      * @param user $usr the user who sees the preview and who would write the import
@@ -413,12 +415,16 @@ class import_wikidata_preview
     private function is_currency_code(phrase $code, user_message $msg): bool
     {
         global $sys;
-        $iso_code = new phrase($this->usr);
-        $iso_code->load_by_name(self::ISO_4217_CODE, $msg);
+        if ($this->iso_code_id === null) {
+            $iso_code = new phrase($this->usr);
+            $iso_code->load_by_name(self::ISO_4217_CODE, $msg);
+            $this->iso_code_id = $iso_code->id();
+        }
         $lnk = new triple($this->usr);
         $is_id = $sys->typ_lst->vrb->id(verbs::IS);
         return $code->id() != 0
-            and $lnk->load_by_link_id($code->id(), $msg, $is_id, $iso_code->id()) > 0;
+            and $this->iso_code_id != 0
+            and $lnk->load_by_link_id($code->id(), $msg, $is_id, $this->iso_code_id) > 0;
     }
 
     /**
@@ -436,7 +442,10 @@ class import_wikidata_preview
         if ($unit_code->id() != $entity_code->id()
             and $pair->load_by_link_id($unit_code->id(), $msg, $per_id, $entity_code->id()) > 0
             and $pair->is_measure()) {
-            $result = $this->loaded_phrase($pair->phrase()->id(), $msg);
+            $phr_id = $pair->phrase()?->id() ?? 0;
+            if ($phr_id != 0) {
+                $result = $this->loaded_phrase($phr_id, $msg);
+            }
         }
         return $result;
     }
