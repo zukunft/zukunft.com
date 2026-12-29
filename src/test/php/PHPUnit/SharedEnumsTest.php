@@ -21,6 +21,7 @@ final class SharedEnumsTest extends TestCase
         $this->assertSame(table_forms::CHART, table_forms::by_url([url_var::DISPLAY_LIST_AS => 'chart']));
         $this->assertSame(table_forms::TABLE_AND_CHART, table_forms::by_url([url_var::DISPLAY_LIST_AS => 'table_chart']));
         $this->assertSame(table_forms::TABLE, table_forms::by_url([url_var::DISPLAY_LIST_AS => 'unknown']));
+        $this->assertSame(table_forms::TABLE, table_forms::by_url([url_var::DISPLAY_LIST_AS => ['chart']]));
     }
 
     public function test_table_forms_messages_and_flags(): void
