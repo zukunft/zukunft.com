@@ -94,20 +94,23 @@ class system_time_slow_list extends list_db_read
     {
         global $db_con;
         $sys_tim_typ_lst = new system_time_type_list();
-        $sys_tim_typ_lst->load($db_con, $msg);
-        $type_id = $sys_tim_typ_lst->id(system_time_type::API_REQUEST);
-        $min_ms = (int)round(system_time_list::log_limit() * system_time_list::MILLISECONDS_PER_SECOND);
-        $qp = $this->load_sql($db_con->sql_creator(), $type_id, self::since(time()), $min_ms);
-        $db_rows = $db_con->get($qp, $msg, 'slow requests');
-        // false means that the query itself has failed, which the db layer has already reported
-        if (is_array($db_rows)) {
-            foreach ($db_rows as $db_row) {
-                $sys_tim = new system_time();
-                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
-                if ($sys_tim->row_mapper($db_row, $row_msg)) {
-                    $this->add_obj($sys_tim);
+        if ($sys_tim_typ_lst->load($db_con, $msg)) {
+            $type_id = $sys_tim_typ_lst->id(system_time_type::API_REQUEST);
+            if ($type_id > 0) {
+                $min_ms = (int)round(system_time_list::log_limit() * system_time_list::MILLISECONDS_PER_SECOND);
+                $qp = $this->load_sql($db_con->sql_creator(), $type_id, self::since(time()), $min_ms);
+                $db_rows = $db_con->get($qp, $msg, 'slow requests');
+                // false means that the query itself has failed, which the db layer has already reported
+                if (is_array($db_rows)) {
+                    foreach ($db_rows as $db_row) {
+                        $sys_tim = new system_time();
+                        $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                        if ($sys_tim->row_mapper($db_row, $row_msg)) {
+                            $this->add_obj($sys_tim);
+                        }
+                        $msg->merge($row_msg);
+                    }
                 }
-                $msg->merge($row_msg);
             }
         }
         return !$this->is_empty();

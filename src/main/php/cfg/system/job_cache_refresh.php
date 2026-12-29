@@ -120,11 +120,13 @@ class job_cache_refresh implements job_exe
     private function invalidate_if_outdated(string $type_code_id, user $usr, user_message $msg): bool
     {
         $result = false;
+        $type_msg = new user_message($usr); // a buffer per cache type, merged below, see docs/llm/dependent-errors.md
         $cac = new db_cache($usr);
-        $id = $cac->load_by_type($type_code_id, $msg);
+        $id = $cac->load_by_type_and_user($type_code_id, $type_msg);
         if ($id > 0 and $cac->is_outdated()) {
-            $result = $cac->del($msg);
+            $result = $cac->del($type_msg);
         }
+        $msg->merge($type_msg);
         return $result;
     }
 

@@ -49,6 +49,7 @@ include_once paths::MODEL_VIEW . 'view_relation_list.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
+include_once paths::SHARED_TYPES . 'view_relation_types.php';
 include_once paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
@@ -63,6 +64,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\views as view_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\view_relation_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class view_sys_list extends type_list
@@ -141,9 +143,11 @@ class view_sys_list extends type_list
         if ($ids != []) {
             $all_mrl->load_by_parent_ids($ids, $msg, $db_con);
         }
+        $links_by_view = $this->links_by_view_id($all_lnk);
+        $editors_by_view = $this->editor_ids_by_view($all_mrl);
         foreach ($msk_lst as $msk) {
-            $msk->cmp_lnk_lst = $all_lnk->by_view_id($msk->id());
-            $msk->editor_id = $all_mrl->editor_id($msk->id());
+            $msk->cmp_lnk_lst = $links_by_view[$msk->id()] ?? new component_link_list($this->usr);
+            $msk->editor_id = $editors_by_view[$msk->id()] ?? null;
             $this->add($msk);
         }
         // the time of this message is the component load of all system views
@@ -234,11 +238,52 @@ class view_sys_list extends type_list
     }
 
     /**
+     * group the loaded component links by their view id in one pass
+     * @param component_link_list $all_lnk all component links of the system views
+     * @return array<int, component_link_list> component links keyed by view id
+     */
+    private function links_by_view_id(component_link_list $all_lnk): array
+    {
+        $result = [];
+        foreach ($all_lnk->lst() as $lnk) {
+            $view_id = $lnk->get_view()?->id();
+            if ($view_id !== null) {
+                if (!array_key_exists($view_id, $result)) {
+                    $result[$view_id] = new component_link_list($this->usr);
+                }
+                $result[$view_id]->add_obj($lnk);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * map each parent view id to the editor view id of its lowest-id editor relation in one pass
+     * @param view_relation_list $all_mrl all view relations of the system views
+     * @return array<int, ?int> editor view id keyed by parent view id
+     */
+    private function editor_ids_by_view(view_relation_list $all_mrl): array
+    {
+        $result = [];
+        $mrl_ids = [];
+        foreach ($all_mrl->lst() as $mrl) {
+            $prt_id = $mrl->parent()?->id();
+            $is_editor = ($prt_id !== null
+                and $mrl->get_predicate_code_id() == view_relation_types::EDITOR);
+            if ($is_editor and (!array_key_exists($prt_id, $mrl_ids) or $mrl->id() < $mrl_ids[$prt_id])) {
+                $mrl_ids[$prt_id] = $mrl->id();
+                $result[$prt_id] = $mrl->child()?->id();
+            }
+        }
+        return $result;
+    }
+
+    /**
      * return the database id of the default view sys
      */
     function default_id(): int
     {
-        return parent::id(view_shared::WORD_NAME);
+        return parent::id(view_shared::WORD);
     }
 
 }
