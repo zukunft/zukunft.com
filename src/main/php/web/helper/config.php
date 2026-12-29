@@ -270,12 +270,16 @@ class config extends value_list
     private function get_by_names_specific(array $names, array $without = []): ?value
     {
         $result = null;
+        $best_count = null;
         foreach ($this->lst() as $val) {
-            if ($val->match_all($names)
-                and array_intersect($without, $val->phr_lst()->names()) == []
-                and ($result == null
-                    or count($val->phr_lst()->names()) < count($result->phr_lst()->names()))) {
-                $result = $val;
+            if ($val->match_all($names)) {
+                $val_names = $val->phr_lst()->names();
+                $val_count = count($val_names);
+                if (array_intersect($without, $val_names) == []
+                    and ($best_count === null or $val_count < $best_count)) {
+                    $result = $val;
+                    $best_count = $val_count;
+                }
             }
         }
         return $result;

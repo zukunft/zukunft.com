@@ -437,7 +437,7 @@ class type_lists
             $result = $this->load_backend_only($db_con, $msg);
         }
         if ($result) {
-            $result = $this->load_log($db_con, $msg);
+            $result = $this->load_change_log($db_con, $msg);
         }
 
         // load the type database enum
@@ -566,12 +566,12 @@ class type_lists
     }
 
     /**
-     * reload the cache used for logging the changes
+     * load the change log type lists without reloading the user type lists
      * @param sql_db $db_con an open database connection to be able to redirect the loading
      * @param user_message $msg to collect any load errors
      * @return bool false if the load is incomplete
      */
-    function load_log(sql_db $db_con, user_message $msg): bool
+    private function load_change_log(sql_db $db_con, user_message $msg): bool
     {
         $result = $this->cng_act->load($db_con, $msg);
         if ($result) {
@@ -580,6 +580,18 @@ class type_lists
         if ($result) {
             $result = $this->cng_fld->load($db_con, $msg);
         }
+        return $result;
+    }
+
+    /**
+     * reload the cache used for logging the changes
+     * @param sql_db $db_con an open database connection to be able to redirect the loading
+     * @param user_message $msg to collect any load errors
+     * @return bool false if the load is incomplete
+     */
+    function load_log(sql_db $db_con, user_message $msg): bool
+    {
+        $result = $this->load_change_log($db_con, $msg);
         if ($result) {
             $result = $this->usr_pro->load($db_con, $msg);
         }
