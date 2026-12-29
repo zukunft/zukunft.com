@@ -1,5 +1,13 @@
 # pending prio 2
 
+## the database reads of the pod setting check of a value save
+
+since #619 `value_base::is_pod_setting_denied` reads the phrases of the group from the database (`group_by_id` and
+twice `phrase_list_by_ids_fast`) for each save of a value with a group id by a user who is no admin, also for each
+value of an import (`value_list.php:1412`), so 3 more reads per value; the group id holds the phrase ids, so the check
+could compare them with the ids of the phrases of `triples::CONFIG_SYSTEM_PATH` without a read; a rights check, so the
+developer decides; the pod settings of `value_tests` and `value_read_tests` must stay green
+
 ## the user in the api json of the result list
 
 `api/resultList/index.php` calls `$lst->api_json(...)` twice without the requesting user, unlike `api/valueList`, which

@@ -510,14 +510,16 @@ class a_selected_test extends all_unit_tests
         //new wikipedia_tests()->run($this);
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
         // and the source in the changed fields of a value compared with the standard row
-        //new value_tests()->run($this);
+        // and the pod settings without a database read
+        new value_tests()->run($this);
         // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
         //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
         //new formula_calc_tests()->run($this);
-        //new formula_list_tests()->run($this);
+        // the formulas of a phrase and of a phrase list ordered by their id
+        new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
@@ -793,7 +795,7 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_npp_ch_vote_pdf($this);
             // the time of an edit of each sample and its generated page with the most time consuming parts, written to
             // the *_recalc_times.md next to the sample
-            $msk_tests->run_recalc_times($this);
+            //$msk_tests->run_recalc_times($this);
             // the editor preview builds the page by calculator_json.js too
             //$msk_tests->run_calculator_editor($this);
             // the table editor page that the scenarios of use_case_ui_tests below change
@@ -830,7 +832,8 @@ class a_selected_test extends all_unit_tests
             //new term_read_tests()->run($this);
             //new term_list_read_tests()->run($this);
             // the seed value of Switzerland only loaded, so that the test never writes (test_installation.php)
-            //new value_read_tests()->run($this);
+            // and the pod settings decided by the phrases of the database
+            new value_read_tests()->run($this);
             // the inhabitants of all years, which needs the seed values without an exclusion of the test user
             // and the next page of a paged load decided by the rows read from the database
             //new value_list_read_tests()->run($this);
@@ -857,7 +860,7 @@ class a_selected_test extends all_unit_tests
             // after the log functions
             //new sys_log_read_tests()->run($this);
             // the import job of the setup is done
-            new job_read_tests()->run($this);
+            //new job_read_tests()->run($this);
             //new type_lists_ui_tests()->run($this, $ui);
             //new word_ui_read_tests()->run($this, $ui);
             //new start_ui_read_tests()->run($this, $ui);
@@ -870,7 +873,8 @@ class a_selected_test extends all_unit_tests
             //new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
-            //new api_tests()->run($this);
+            // and the system formulas of api/typeLists ordered by their id
+            new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
 
@@ -912,7 +916,7 @@ class a_selected_test extends all_unit_tests
             //new group_ui_tests()->run($this);
             // a value with the source "my estimates" is assumed and lists no source
             // and the name of a source that is not public is not sent to another user
-            new value_ui_tests()->run($this);
+            //new value_ui_tests()->run($this);
             //new value_list_ui_tests()->run($this);
             //new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
