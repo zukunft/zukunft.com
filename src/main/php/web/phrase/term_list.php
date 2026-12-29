@@ -82,18 +82,7 @@ class term_list extends sandbox_list_named
      */
     function word_by_id(int $id): ?word
     {
-        $wrd = null;
-        $trm = new term();
-        $trm->set_term_obj(new word());
-        $trm->set_id_from_obj($id, word::class);
-        $trm_id = $trm->id();
-        if ($trm_id != 0) {
-            $trm = $this->get($trm_id);
-            if ($trm != null) {
-                $wrd = $trm->get_word();
-            }
-        }
-        return $wrd;
+        return $this->term_by_obj_id($id, word::class)?->get_word();
     }
 
     /**
@@ -104,18 +93,7 @@ class term_list extends sandbox_list_named
      */
     function triple_by_id(int $id): ?triple
     {
-        $trp = null;
-        $trm = new term();
-        $trm->set_term_obj(new triple());
-        $trm->set_id_from_obj($id, triple::class);
-        $trm_id = $trm->id();
-        if ($trm_id != 0) {
-            $trm = $this->get($trm_id);
-            if ($trm != null) {
-                $trp = $trm->get_triple();
-            }
-        }
-        return $trp;
+        return $this->term_by_obj_id($id, triple::class)?->get_triple();
     }
 
     /**
@@ -126,18 +104,7 @@ class term_list extends sandbox_list_named
      */
     function formula_by_id(int $id): ?formula
     {
-        $frm = null;
-        $trm = new term();
-        $trm->set_term_obj(new formula());
-        $trm->set_id_from_obj($id, formula::class);
-        $trm_id = $trm->id();
-        if ($trm_id != 0) {
-            $trm = $this->get($trm_id);
-            if ($trm != null) {
-                $frm = $trm->get_formula();
-            }
-        }
-        return $frm;
+        return $this->term_by_obj_id($id, formula::class)?->get_formula();
     }
 
     /**
@@ -148,18 +115,7 @@ class term_list extends sandbox_list_named
      */
     function verb_by_id(int $id): ?verb
     {
-        $vrb = null;
-        $trm = new term();
-        $trm->set_term_obj(new verb());
-        $trm->set_id_from_obj($id, verb::class);
-        $trm_id = $trm->id();
-        if ($trm_id != 0) {
-            $trm = $this->get($trm_id);
-            if ($trm != null) {
-                $vrb = $trm->get_verb();
-            }
-        }
-        return $vrb;
+        return $this->term_by_obj_id($id, verb::class)?->get_verb();
     }
 
 
@@ -227,12 +183,8 @@ class term_list extends sandbox_list_named
         $this->sort_by_impact();
         // each entry is the term name link followed by a "fas fa-edit" link to the term's edit page
         $entries = [];
-        $pos = 0;
-        foreach ($this->lst() as $trm) {
-            if ($pos < $limit) {
-                $entries[] = $trm->name_link() . ' ' . $trm->edit_link($msg, $url_array);
-                $pos++;
-            }
+        foreach (array_slice($this->lst(), 0, max($limit, 0)) as $trm) {
+            $entries[] = $trm->name_link() . ' ' . $trm->edit_link($msg, $url_array);
         }
         return $this->columns($entries, 3);
     }
@@ -282,14 +234,20 @@ class term_list extends sandbox_list_named
      */
     function term_by_obj_id(int $id, string $class): ?term
     {
-        $trm = new term();
-        $trm->set_obj_from_class($class);
-        $trm->set_obj_id($id);
-        $trm_id = $trm->id();
-        if ($trm_id != 0) {
-            $trm = $this->get($trm_id);
+        $result = null;
+        if ($id > 0) {
+            $trm_id = match ($class) {
+                word::class => ($id * 2) - 1,
+                triple::class => ($id * -2) + 1,
+                formula::class => $id * 2,
+                verb::class => $id * -2,
+                default => 0,
+            };
+            if ($trm_id != 0) {
+                $result = $this->get($trm_id);
+            }
         }
-        return $trm;
+        return $result;
     }
 
 }

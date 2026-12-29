@@ -730,7 +730,7 @@ class phrase extends combine_named
         // e.g. for "Swiss franc is a currency" collect all currencies: Swiss franc, Euro and US Dollar
         foreach ($phr_lst->children($this, $msg)->lst() as $is_a_trp) {
             $vrb = $is_a_trp->get_verb();
-            if ($vrb?->get_code_id() == verbs::IS) {
+            if ($vrb?->get_code_id() == verbs::IS and $is_a_trp->get_to() != null) {
                 foreach ($phr_lst->parents($is_a_trp->get_to(), $msg, $vrb)->lst() as $sibling) {
                     $result->add_phrase($sibling);
                 }
@@ -1015,7 +1015,7 @@ class phrase extends combine_named
     {
         $html = new html_base();
         return $html->ref(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::PHRASE . '&'
-            . url_var::ID . '=' . $this->id(), $this->name(), $this->obj()->description, $style);
+            . url_var::ID . '=' . $this->id(), $this->name(), $this->get_description() ?? '', $style);
     }
 
     /**
@@ -1033,14 +1033,14 @@ class phrase extends combine_named
     {
         $html = new html_base();
         return $html->ref(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::PHRASE . '&'
-            . url_var::ID . '=' . $this->id(), $this->name(), $this->obj()->description);
+            . url_var::ID . '=' . $this->id(), $this->name(), $this->get_description() ?? '');
     }
 
     function name_linked(): string
     {
         $html = new html_base();
         return $html->ref(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::PHRASE . '&'
-            . url_var::ID . '=' . $this->id(), $this->name(), $this->obj()->description);
+            . url_var::ID . '=' . $this->id(), $this->name(), $this->get_description() ?? '');
     }
 
     /**
@@ -1329,7 +1329,7 @@ class phrase extends combine_named
      */
     private function add_triple_of_row(array $fields, user_message $msg): void
     {
-        $to = $this->phrase_of_row((string)$fields[url_var::PHRASE_TO], $msg);
+        $to = $this->phrase_of_row((string)($fields[url_var::PHRASE_TO] ?? ''), $msg);
         if ($to != null) {
             $trp = new triple();
             $trp->set_from($this);
@@ -1368,7 +1368,7 @@ class phrase extends combine_named
      */
     private function save_ref_row(array $fields, user_message $msg): void
     {
-        $action = $fields[url_var::ACTION];
+        $action = $fields[url_var::ACTION] ?? '';
         if ($action == url_var::CRUD_CREATE) {
             $this->add_ref_of_row($fields, $msg);
         } else {
@@ -1378,7 +1378,7 @@ class phrase extends combine_named
                 $ref_url = array_merge($ref->to_url_array($msg), $this->ref_url_of_row($fields));
                 $ref->url_mapper($ref_url, $msg);
                 $msg->merge($ref->update($msg));
-            } elseif ($ref != null) {
+            } elseif ($ref != null and $action == url_var::CRUD_DELETE) {
                 $msg->merge($ref->del($msg));
             }
         }

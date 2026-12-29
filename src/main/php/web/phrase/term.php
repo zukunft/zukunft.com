@@ -89,29 +89,31 @@ class term extends combine_named
      */
     function api_mapper(array $json_array, user_message $msg): bool
     {
-        if ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_WORD) {
+        $obj_class = $json_array[json_fields::OBJECT_CLASS] ?? '';
+        if ($obj_class == json_fields::CLASS_WORD) {
             $wrd = new word();
             $wrd->api_mapper($json_array, $msg);
             $this->set_obj($wrd);
             // unlike the cases below the switch of the term id to the object id not needed for words
-        } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_TRIPLE) {
+        } elseif ($obj_class == json_fields::CLASS_TRIPLE) {
             $trp = new triple();
             $trp->api_mapper($json_array, $msg);
             $this->set_obj($trp);
             // TODO Prio 3 check if needed
             //$this->set_id($trp->id());
-        } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_VERB) {
+        } elseif ($obj_class == json_fields::CLASS_VERB) {
             $vrb = new verb();
             $vrb->api_mapper($json_array, $msg);
             $this->set_obj($vrb);
             //$this->set_id($vrb->id());
-        } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_FORMULA) {
+        } elseif ($obj_class == json_fields::CLASS_FORMULA) {
             $frm = new formula();
             $frm->api_mapper($json_array, $msg);
             $this->set_obj($frm);
             //$this->set_id($frm->id());
         } else {
-            $msg->add_error_text('Json class ' . $json_array[json_fields::OBJECT_CLASS] . ' not expected for a term');
+            $class_txt = is_scalar($obj_class) ? (string)$obj_class : gettype($obj_class);
+            $msg->add_error_text('Json class ' . $class_txt . ' not expected for a term');
         }
         return $msg->is_ok();
     }
@@ -172,17 +174,20 @@ class term extends combine_named
      */
     function id(): int
     {
-        if ($this->is_word()) {
-            return ($this->obj_id() * 2) - 1;
-        } elseif ($this->is_triple()) {
-            return ($this->obj_id() * -2) + 1;
-        } elseif ($this->is_formula()) {
-            return $this->obj_id() * 2;
-        } elseif ($this->is_verb()) {
-            return $this->obj_id() * -2;
-        } else {
-            return 0;
+        $result = 0;
+        $obj_id = $this->obj_id();
+        if ($obj_id != 0 and $obj_id !== null) {
+            if ($this->is_word()) {
+                $result = ($obj_id * 2) - 1;
+            } elseif ($this->is_triple()) {
+                $result = ($obj_id * -2) + 1;
+            } elseif ($this->is_formula()) {
+                $result = $obj_id * 2;
+            } elseif ($this->is_verb()) {
+                $result = $obj_id * -2;
+            }
         }
+        return $result;
     }
 
     /**
@@ -191,7 +196,7 @@ class term extends combine_named
      */
     function obj_id(): int|string|null
     {
-        return $this->obj()->id();
+        return $this->obj()?->id();
     }
 
 
@@ -247,7 +252,8 @@ class term extends combine_named
         $wrd = new word();
         if ($wrd->load_by_id($id, $msg)) {
             $phr_typ = type_lists::phrase_types($msg);
-            if ($wrd->type_id($msg) == $phr_typ?->id(phrase_types::FORMULA_LINK)) {
+            $frm_lnk_id = $phr_typ?->id(phrase_types::FORMULA_LINK);
+            if ($frm_lnk_id > 0 and $wrd->type_id($msg) == $frm_lnk_id) {
                 $result = $this->load_formula_by_id($id, $msg);
             } else {
                 $this->set_id_from_obj($wrd->id(), word::class);
@@ -320,26 +326,8 @@ class term extends combine_named
     function set_id_from_obj(int $id, string $class): void
     {
         if ($id != null) {
-            if ($class == word::class) {
-                if ($this->obj == null) {
-                    $this->obj = new word();
-                }
-            } elseif ($class == triple::class) {
-                if ($this->obj == null) {
-                    $this->obj = new triple();
-                }
-            } elseif ($class == formula::class) {
-                if ($this->obj == null) {
-                    $this->obj = new formula();
-                }
-            } elseif ($class == verb::class) {
-                if ($this->obj == null) {
-                    $this->obj = new verb();
-                }
-            } else {
-                if ($this->obj == null) {
-                    $this->obj = new word();
-                }
+            if ($this->obj == null or $this->obj::class != $class) {
+                $this->set_obj_from_class($class);
             }
             $this->obj->id = $id;
         }
@@ -506,7 +494,7 @@ class term extends combine_named
     function get_word(): word
     {
         $wrd = new word();
-        if (get_class($this->obj) == word::class) {
+        if ($this->obj instanceof word) {
             $wrd = $this->obj;
         }
         return $wrd;
@@ -515,7 +503,7 @@ class term extends combine_named
     function get_triple(): triple
     {
         $lnk = new triple();
-        if (get_class($this->obj) == triple::class) {
+        if ($this->obj instanceof triple) {
             $lnk = $this->obj;
         }
         return $lnk;
@@ -524,7 +512,7 @@ class term extends combine_named
     function get_formula(): formula
     {
         $frm = new formula();
-        if (get_class($this->obj) == formula::class) {
+        if ($this->obj instanceof formula) {
             $frm = $this->obj;
         }
         return $frm;
@@ -533,7 +521,7 @@ class term extends combine_named
     function get_verb(): verb
     {
         $vrb = new verb();
-        if (get_class($this->obj) == verb::class) {
+        if ($this->obj instanceof verb) {
             $vrb = $this->obj;
         }
         return $vrb;
@@ -549,7 +537,7 @@ class term extends combine_named
      */
     function dsp_id(): string
     {
-        return $this->obj()->dsp_id();
+        return $this->obj()?->dsp_id() ?? parent::dsp_id();
     }
 
     /**
@@ -652,13 +640,13 @@ class term extends combine_named
      */
     function dsp_unlink(int $link_id): string
     {
-        $btn = new button();
         $html = new html_base();
         // after the unlink the user returns to this phrase
         $del_call = $html->url_back(views::TRIPLE_DEL, $link_id,
             [url_var::MASK => html_base::view_for_url(views::PHRASE), url_var::ID => $this->id()]);
+        $btn = new button($del_call);
         $result = '    <td>' . "\n";
-        $result .= $btn->del(msg_id::WORD_UNLINK, $del_call);
+        $result .= $btn->del(msg_id::WORD_UNLINK);
         $result .= '    </td>' . "\n";
 
         return $result;
