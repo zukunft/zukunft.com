@@ -167,7 +167,7 @@ class job_critical_check extends job_mail
     private function add_switches(pod_numbers $pod_num): void
     {
         $pod_num->add(msg_id::STATUS_WHITELISTS_ON, server_guard::whitelists_switched_on($pod_num->since));
-        $setup_on = (getenv(ENV_DB_SETUP) == ENV_DB_SETUP_ON and filemtime(ENV_FILE_PATH) >= $pod_num->since);
+        $setup_on = (getenv(ENV_DB_SETUP) == ENV_DB_SETUP_ON and is_file(ENV_FILE_PATH) and filemtime(ENV_FILE_PATH) >= $pod_num->since);
         $pod_num->add(msg_id::STATUS_DB_SETUP_ON, (int)$setup_on);
         $pod_num->add(msg_id::STATUS_LOG_SUPPRESSED, sys_log_suppressed($pod_num->since));
     }
@@ -189,7 +189,7 @@ class job_critical_check extends job_mail
             // more than one hour e.g. in the first minute of an hour
             foreach ($acc_log->count_new($now, $msg) as $hour => $requests) {
                 $limit = $acc_log->limit($hour);
-                if ($requests / $limit > $use) {
+                if ($limit > 0 and $requests / $limit > $use) {
                     $use = $requests / $limit;
                     $pod_num->add_with_limit(msg_id::STATUS_HOUR_REQUESTS, $requests, $limit);
                 }
@@ -242,8 +242,9 @@ class job_critical_check extends job_mail
     private function is_due(pod_numbers $pod_num, array $state, int $now): bool
     {
         $result = false;
+        $period = self::period();
         foreach ($pod_num->findings() as $id) {
-            if ($now - ($state[$id->value] ?? 0) >= self::period()) {
+            if ($now - ($state[$id->value] ?? 0) >= $period) {
                 $result = true;
             }
         }

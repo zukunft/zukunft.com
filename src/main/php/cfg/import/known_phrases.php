@@ -137,7 +137,7 @@ class known_phrases
         $dir = new RecursiveDirectoryIterator($path, RecursiveDirectoryIterator::SKIP_DOTS);
         foreach (new RecursiveIteratorIterator($dir) as $file) {
             $file_path = $file->getRealPath();
-            if (str_ends_with($file_path, files::JSON) and !in_array($file_path, $skip_real)) {
+            if (is_string($file_path) and str_ends_with($file_path, files::JSON) and !in_array($file_path, $skip_real)) {
                 $file_paths[] = $file_path;
             }
         }
@@ -208,16 +208,20 @@ class known_phrases
      */
     function add_json(array $json): void
     {
-        foreach ($json[json_fields::WORDS] ?? [] as $wrd) {
-            $name = $this->word_name($wrd);
-            if ($name != '') {
-                $this->names[$this->key($name)] ??= $name;
-                $this->words[$name] = true;
+        if (is_array($json[json_fields::WORDS] ?? null)) {
+            foreach ($json[json_fields::WORDS] as $wrd) {
+                $name = $this->word_name($wrd);
+                if ($name != '') {
+                    $this->names[$this->key($name)] ??= $name;
+                    $this->words[$name] = true;
+                }
             }
         }
-        foreach ($json[json_fields::TRIPLES] ?? [] as $trp) {
-            if (is_array($trp) and $this->is_link($trp)) {
-                $this->add_triple($trp);
+        if (is_array($json[json_fields::TRIPLES] ?? null)) {
+            foreach ($json[json_fields::TRIPLES] as $trp) {
+                if (is_array($trp) and $this->is_link($trp)) {
+                    $this->add_triple($trp);
+                }
             }
         }
     }
@@ -349,7 +353,7 @@ class known_phrases
      */
     private function key(string $name): string
     {
-        return strtolower(str_replace(self::PART_SEPARATOR, self::KEY_SEPARATOR, $name));
+        return mb_strtolower(str_replace(self::PART_SEPARATOR, self::KEY_SEPARATOR, $name));
     }
 
     /**
@@ -417,8 +421,15 @@ class known_phrases
     {
         $result = true;
         if (file_exists($cache_path)) {
-            $last_change = max(array_map('filemtime', [...$file_paths, __FILE__]));
-            $result = ($last_change >= filemtime($cache_path));
+            $cache_time = filemtime($cache_path);
+            if ($cache_time !== false) {
+                $mtimes = [];
+                foreach ([...$file_paths, __FILE__] as $path) {
+                    $mtime = is_file($path) ? filemtime($path) : false;
+                    $mtimes[] = ($mtime !== false) ? $mtime : PHP_INT_MAX;
+                }
+                $result = (max($mtimes) >= $cache_time);
+            }
         }
         return $result;
     }
@@ -431,13 +442,24 @@ class known_phrases
      */
     function from_cache(string $cache_path, array $file_paths): bool
     {
-        $cache = json_decode((string)file_get_contents($cache_path), true);
-        $result = (is_array($cache) and ($cache[self::CACHE_FILES] ?? []) === $file_paths);
-        if ($result) {
-            $this->names = $cache[self::CACHE_NAMES];
-            $this->words = $cache[self::CACHE_WORDS];
-            $this->triples = $cache[self::CACHE_TRIPLES];
-            $this->links = $cache[self::CACHE_LINKS];
+        $result = false;
+        if (is_safe_cache_file($cache_path) and is_file($cache_path)) {
+            $raw = file_get_contents($cache_path);
+            $cache = ($raw !== false) ? json_decode($raw, true) : null;
+            $result = (
+                is_array($cache)
+                and ($cache[self::CACHE_FILES] ?? []) === $file_paths
+                and is_array($cache[self::CACHE_NAMES] ?? null)
+                and is_array($cache[self::CACHE_WORDS] ?? null)
+                and is_array($cache[self::CACHE_TRIPLES] ?? null)
+                and is_array($cache[self::CACHE_LINKS] ?? null)
+            );
+            if ($result) {
+                $this->names = $cache[self::CACHE_NAMES];
+                $this->words = $cache[self::CACHE_WORDS];
+                $this->triples = $cache[self::CACHE_TRIPLES];
+                $this->links = $cache[self::CACHE_LINKS];
+            }
         }
         return $result;
     }
@@ -459,7 +481,7 @@ class known_phrases
         ];
         $text = json_encode($cache);
         $is_written = ($text !== false and is_safe_cache_file($cache_path)
-            and file_put_contents($cache_path, $text) !== false);
+            and file_put_contents($cache_path, $text, LOCK_EX) !== false);
         if ($is_written) {
             $is_written = touch($cache_path, $snap);
         }
@@ -488,7 +510,7 @@ class known_phrases
      */
     private function may_stand_for(string $known, string $name): bool
     {
-        return $known == $name or $known != strtoupper($known);
+        return $known == $name or $known != mb_strtoupper($known);
     }
 
 }
