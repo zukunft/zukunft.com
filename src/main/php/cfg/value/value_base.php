@@ -388,12 +388,12 @@ class value_base extends sandbox_value
     {
         $lib = new library();
 
-        parent::api_mapper($api_json, $msg);
-
-        // make sure that there are no unexpected leftovers but keep the user
+        // make sure that there are no unexpected leftovers before mapping, while keeping the user
         // TODO Prio 2 check that it is always moved to sandbox object
         // TODO Prio 2 use sand
         $this->reset(true);
+
+        parent::api_mapper($api_json, $msg);
 
         if (array_key_exists(json_fields::ID, $api_json)) {
             $this->set_id($api_json[json_fields::ID]);
@@ -768,9 +768,14 @@ class value_base extends sandbox_value
      */
     function load_by_phr_ids(array $phr_ids, user_message $msg): int
     {
+        $result = 0;
         $phr_lst = new phrase_list($this->get_user());
         $phr_lst->load_names_by_ids((new phr_ids($phr_ids)), $msg);
-        return $this->load_by_grp($phr_lst->get_grp_id($msg), $msg);
+        $grp = $phr_lst->get_grp_id($msg);
+        if ($grp !== null) {
+            $result = (int)$this->load_by_grp($grp, $msg);
+        }
+        return $result;
     }
 
     /**
@@ -1910,7 +1915,7 @@ class value_base extends sandbox_value
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            if ($db_row[user_db::FLD_ID] > 0) {
+            if (is_array($db_row) and ($db_row[user_db::FLD_ID] ?? 0) > 0) {
                 $result = false;
             }
         }
@@ -2378,13 +2383,17 @@ class value_base extends sandbox_value
         $result = false;
         if (!$usr->is_admin() and !$usr->is_system()) {
             $names = $this->phr_names();
-            // e.g. a value of the settings page names only its id, so its phrases are loaded to check them
-            if ($names == []) {
+            $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $names) == []);
+            // always check the database phrases when the id is set so caller-supplied phrase names
+            // cannot bypass the system-setting check for a protected group id
+            if (!$result and $this->is_id_set()) {
                 $chk = $this->clone_all();
                 $chk->load_phrases($msg, true);
-                $names = $chk->phr_names();
+                $db_names = $chk->phr_names();
+                if ($db_names != []) {
+                    $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $db_names) == []);
+                }
             }
-            $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $names) == []);
         }
         return $result;
     }
