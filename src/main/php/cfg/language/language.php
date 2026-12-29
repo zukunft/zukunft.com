@@ -176,9 +176,13 @@ class language extends type_object
             if ($api_json[json_fields::WIKI_CODE] <> '') {
                 $this->wiki_code = $api_json[json_fields::WIKI_CODE];
             }
+        }
+        if (array_key_exists(json_fields::LOCAL_NAME, $api_json)) {
             if ($api_json[json_fields::LOCAL_NAME] <> '') {
                 $this->local_name = $api_json[json_fields::LOCAL_NAME];
             }
+        }
+        if (array_key_exists(json_fields::USAGE, $api_json)) {
             if ($api_json[json_fields::USAGE] <> '') {
                 $this->usage = $api_json[json_fields::USAGE];
             }

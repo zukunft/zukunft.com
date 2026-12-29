@@ -189,7 +189,9 @@ class element extends db_object_seq_id_user
                 and array_key_exists(element_db::FLD_TYPE, $db_row)) {
                 $id = $db_row[element_db::FLD_REF_ID];
                 $typ_id = $db_row[element_db::FLD_TYPE];
-                $this->set_object_by_id($id, $typ_id, $msg);
+                if ($id !== null and $typ_id !== null) {
+                    $this->set_object_by_id($id, $typ_id, $msg);
+                }
             }
         }
         if ($this->id() != 0) {
@@ -362,7 +364,7 @@ class element extends db_object_seq_id_user
         return $this->obj?->id();
     }
 
-    function term(): term
+    function term(): ?term
     {
         return $this->obj?->term();
     }
@@ -380,29 +382,30 @@ class element extends db_object_seq_id_user
         $typ_lst = $sys->typ_lst->elm_typ;
 
         if ($trm == null) {
-            $trm = $this->obj->term();
+            $trm = $this->obj?->term();
         }
         if ($trm == null) {
             log_err('term cannot be null when trying to set the type of an element');
-        }
-        if ($trm->is_word()) {
-            if ($res_phr) {
-                $this->typ_id = $typ_lst->id(element_types::WORD_RESULT);
-            } else {
-                $this->typ_id = $typ_lst->id(element_types::WORD_SELECTOR);
-            }
-        } elseif ($this->type() == verb::class) {
-            $this->typ_id = $typ_lst->id(element_types::VERB_SELECTOR);
-        } elseif ($this->type() == triple::class) {
-            if ($res_phr) {
-                $this->typ_id = $typ_lst->id(element_types::TRIPLE_RESULT);
-            } else {
-                $this->typ_id = $typ_lst->id(element_types::TRIPLE_SELECTOR);
-            }
-        } elseif ($this->type() == formula::class) {
-            $this->typ_id = $typ_lst->id(element_types::FORMULA_SELECTOR);
         } else {
-            log_err('type of term ' . $trm->dsp_id() . ' is unknown');
+            if ($trm->is_word()) {
+                if ($res_phr) {
+                    $this->typ_id = $typ_lst->id(element_types::WORD_RESULT);
+                } else {
+                    $this->typ_id = $typ_lst->id(element_types::WORD_SELECTOR);
+                }
+            } elseif ($this->type() == verb::class) {
+                $this->typ_id = $typ_lst->id(element_types::VERB_SELECTOR);
+            } elseif ($this->type() == triple::class) {
+                if ($res_phr) {
+                    $this->typ_id = $typ_lst->id(element_types::TRIPLE_RESULT);
+                } else {
+                    $this->typ_id = $typ_lst->id(element_types::TRIPLE_SELECTOR);
+                }
+            } elseif ($this->type() == formula::class) {
+                $this->typ_id = $typ_lst->id(element_types::FORMULA_SELECTOR);
+            } else {
+                log_err('type of term ' . $trm->dsp_id() . ' is unknown');
+            }
         }
     }
 
@@ -642,7 +645,7 @@ class element extends db_object_seq_id_user
             }
         }
         if (!$result) {
-            log_err('element type ' . $this->typ_id . ' does not match term ' . $trm->dsp_id());
+            log_err('element type ' . $this->typ_id . ' does not match term ' . ($trm?->dsp_id() ?? 'null'));
         }
         return $result;
     }
