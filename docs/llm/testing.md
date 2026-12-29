@@ -252,6 +252,18 @@ So the target is to keep the number of changes low: every change has to be
 covered by the selected tests and confirmed by a `test_part.php` run, and a short
 list of changes keeps both the selected run and the next full run short.
 
+## The PHPUnit tests run with `phpunit.xml.dist`
+
+The db-free PHPUnit tests in `src/test/php/PHPUnit/` need the bootstrap that `phpunit.xml.dist` names
+(`src/test/php/PHPUnit/bootstrap.php`), because it defines `ROOT_PATH` for `paths`; a run without it, e.g. with
+`--no-configuration`, ends with `Undefined constant "...\cfg\const\ROOT_PATH"`.
+
+- CLI: `php8.4 vendor/bin/phpunit` from the repo root, which reads `phpunit.xml.dist` by itself.
+- PhpStorm: Settings → PHP → Test Frameworks → "Default configuration file" `phpunit.xml.dist`; without it each
+  run from the editor gets `--no-configuration`.
+- Other IDEs and CI: pass `--configuration phpunit.xml.dist` or set it as the default configuration.
+- So a test file needs no own `require` of the bootstrap.
+
 ## The test log shows a new line every two seconds
 
 The log of a test run gets a new entry at least after twice the `behaviour > response time >

@@ -93,6 +93,8 @@ The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all)
 `test_part.php` (the tests that `a_selected_test::run` switches on),
 `test_coding_rules.php` (consistency checks), `test_horizontal.php` and
 `test_installation.php` (an installed pod checked without a database change).
+The db-free PHPUnit tests of `src/test/php/PHPUnit/` run only with `phpunit.xml.dist`, never with
+`--no-configuration`. → `docs/llm/testing.md`
 
 **An LLM never runs the predefined test scripts in `/test/*` — especially not
 `test/test.php`.** They need a local deployment (served checkout, database,
