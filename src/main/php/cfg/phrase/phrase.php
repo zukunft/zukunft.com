@@ -260,7 +260,7 @@ class phrase extends combine_named
     {
         if ($obj == null) {
             // create a dummy word object to remember the user
-            parent::__construct(new word($this->get_user()));
+            parent::__construct(new word(new user()));
         } else {
             if ($obj::class == user::class) {
                 // create a dummy word object to remember the user
@@ -638,20 +638,28 @@ class phrase extends combine_named
 
     function is_similar(phrase|term|type_object|sandbox|null $obj_to_check): bool
     {
-        if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
-            return $this->obj()->is_similar($obj_to_check->obj());
-        } else {
-            return $this->obj()->is_similar($obj_to_check);
+        $result = false;
+        if ($obj_to_check !== null) {
+            if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
+                $result = $this->obj()->is_similar($obj_to_check->obj());
+            } else {
+                $result = $this->obj()->is_similar($obj_to_check);
+            }
         }
+        return $result;
     }
 
     function is_same(phrase|term|type_object|sandbox|null $obj_to_check): bool
     {
-        if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
-            return $this->obj()->is_same($obj_to_check->obj());
-        } else {
-            return $this->obj()->is_same($obj_to_check);
+        $result = false;
+        if ($obj_to_check !== null) {
+            if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
+                $result = $this->obj()->is_same($obj_to_check->obj());
+            } else {
+                $result = $this->obj()->is_same($obj_to_check);
+            }
         }
+        return $result;
     }
 
     /**
@@ -1417,10 +1425,6 @@ class phrase extends combine_named
             if ($this->obj()::class == word::class) {
                 $result = true;
             }
-        } else {
-            if ($this->id() > 0) {
-                $result = true;
-            }
         }
         return $result;
     }
@@ -1433,10 +1437,6 @@ class phrase extends combine_named
         $result = false;
         if (isset($this->obj)) {
             if (get_class($this->obj) == triple::class) {
-                $result = true;
-            }
-        } else {
-            if ($this->id() < 0) {
                 $result = true;
             }
         }
@@ -1452,10 +1452,6 @@ class phrase extends combine_named
         $result = false;
         if (isset($this->obj)) {
             if (get_class($this->obj) == formula::class) {
-                $result = true;
-            }
-        } else {
-            if ($this->id() < 0) {
                 $result = true;
             }
         }
@@ -1859,13 +1855,13 @@ class phrase extends combine_named
         $wrd = new word($this->get_user());
         $wrd->load_by_name($this->name(), $msg);
         if ($wrd->id() > 0) {
-            $this->set_obj_id($wrd->id());
+            $this->set_obj($wrd);
         } else {
             // try if the triple exists
             $trp = new triple($this->get_user());
             $trp->load_by_name($this->name(), $msg);
             if ($trp->id() > 0) {
-                $this->set_obj_id($trp->id());
+                $this->set_obj($trp);
             } else {
                 // create a word if neither the word nor the triple exists
                 $wrd = new word($this->get_user());
@@ -1875,7 +1871,7 @@ class phrase extends combine_named
                 if ($wrd->id() == 0) {
                     log_err('Cannot add from word ' . $this->dsp_id(), 'phrase->save');
                 } else {
-                    $this->set_obj_id($wrd->id());
+                    $this->set_obj($wrd);
                 }
             }
         }
@@ -1920,6 +1916,9 @@ class phrase extends combine_named
             $wrd = new word($this->get_user());
             $wrd->set_name($name);
             $wrd->save($msg);
+            if ($wrd->id() > 0) {
+                $this->set_obj($wrd);
+            }
         }
         return $msg->is_ok();
     }
