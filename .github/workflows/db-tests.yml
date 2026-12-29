@@ -1,0 +1,127 @@
+name: DB Tests (PostgreSQL)
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-tests:
+    name: PostgreSQL 17 DB Unit & Coding Rules
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: zukunft
+          POSTGRES_USER: zukunft
+          POSTGRES_PASSWORD: ci_test_pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U zukunft -d zukunft"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pgsql, pdo_pgsql, yaml, mysqli, curl, zip, mbstring, pcntl
+          coverage: none
+
+      - name: Create .env for CI
+        run: |
+          POD_SECRET="$(openssl rand -hex 32)"
+          python3 - <<PY
+          import pathlib
+
+          overrides = {
+              "WWW_ROOT": "${{ github.workspace }}",
+              "ENV": "dev",
+              "DB": "postgres",
+              "DB_SETUP": "true",
+              "PGSQL_HOST": "127.0.0.1",
+              "PGSQL_PORT": "5432",
+              "PGSQL_DATABASE": "zukunft",
+              "PGSQL_USERNAME": "zukunft",
+              "PGSQL_PASSWORD": "ci_test_pw",
+              "THIS_URL": "http://127.0.0.1:8080/",
+              "POD_SECRET": "${POD_SECRET}",
+              "ADMIN_USER": "admin",
+              "ADMIN_PW": "CiAdminTest123!",
+              "USER_NAME": "vr",
+              "USER_PW": "CiUserTest123!",
+              "CO_ADMIN_USER": "deputy",
+              "CO_ADMIN_PW": "CiDeputyTest123!",
+              "CO_USER_NAME": "management",
+              "CO_USER_PW": "CiCoUserTest123!",
+              "ZUKUNFT_ALLOW_SETUP": "1",
+          }
+
+          lines = pathlib.Path(".env.example").read_text(encoding="utf-8").splitlines()
+          seen = set()
+          out = []
+          for line in lines:
+              if "=" in line and not line.lstrip().startswith("#"):
+                  key = line.split("=", 1)[0].strip()
+                  if key in overrides:
+                      out.append(f"{key}={overrides[key]}")
+                      seen.add(key)
+                      continue
+              out.append(line)
+          for key, value in overrides.items():
+              if key not in seen:
+                  out.append(f"{key}={value}")
+          pathlib.Path(".env").write_text("\n".join(out) + "\n", encoding="utf-8")
+          PY
+
+      - name: Start local PHP server
+        run: |
+          nohup php -S 127.0.0.1:8080 >/tmp/php-server.log 2>&1 &
+          echo $! > /tmp/php-server.pid
+          for i in $(seq 1 30); do
+            if python3 -c "import socket; s = socket.create_connection(('127.0.0.1', 8080), 1); s.close()" 2>/dev/null; then
+              echo "PHP server listening on 127.0.0.1:8080"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "PHP server failed to start"
+          cat /tmp/php-server.log || true
+          exit 1
+
+      - name: Reset and seed database
+        run: php test/reset_db.php
+
+      - name: Run internal unit tests
+        run: php test/test_unit.php
+
+      - name: Run coding rule checks
+        run: php test/test_coding_rules.php
+
+      - name: Show PHP server log on failure
+        if: failure()
+        run: |
+          if [ -s /tmp/php-server.log ]; then
+            echo "--- /tmp/php-server.log ---"
+            tail -n 100 /tmp/php-server.log
+          fi
+
+      - name: Stop local PHP server
+        if: always()
+        run: |
+          if [ -f /tmp/php-server.pid ]; then
+            kill "$(cat /tmp/php-server.pid)" 2>/dev/null || true
+          fi
