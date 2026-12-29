@@ -84,15 +84,19 @@ class system_time extends db_object
     {
         parent::api_mapper($json_array, $msg);
         if (array_key_exists(json_fields::TIME_START, $json_array)) {
-            try {
-                $this->start_time = new DateTime($json_array[json_fields::TIME_START]);
-            } catch (Exception $e) {
-                $msg->add_error_text('Error converting the request start time ' . $json_array[json_fields::TIME_START]
-                    . ' because ' . $e->getMessage());
+            if (is_string($json_array[json_fields::TIME_START]) and $json_array[json_fields::TIME_START] != '') {
+                try {
+                    $this->start_time = new DateTime($json_array[json_fields::TIME_START]);
+                } catch (Exception $e) {
+                    $msg->add_error_text('Error converting the request start time ' . $json_array[json_fields::TIME_START]
+                        . ' because ' . $e->getMessage());
+                }
+            } else {
+                $this->start_time = null;
             }
         }
         if (array_key_exists(json_fields::URL, $json_array)) {
-            $this->url = $json_array[json_fields::URL];
+            $this->url = is_string($json_array[json_fields::URL]) ? $json_array[json_fields::URL] : '';
         }
         if (array_key_exists(json_fields::MILLISECONDS, $json_array)) {
             $this->milliseconds = (int)$json_array[json_fields::MILLISECONDS];

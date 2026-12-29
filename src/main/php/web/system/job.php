@@ -71,13 +71,24 @@ class job extends db_object
      */
 
     private DateTime $request_time;
-    private ?DateTime $start_time;
-    private ?DateTime $end_time;
-    private int $user_id;
+    private ?DateTime $start_time = null;
+    private ?DateTime $end_time = null;
+    private int $user_id = 0;
     public string $user_name = '';
-    public string $type;
-    private string $status;
-    private int $priority;
+    public int $type = 0;
+    private string $status = '';
+    private int $priority = 0;
+
+
+    /*
+     * construct and map
+     */
+
+    function __construct(?string $api_json = null)
+    {
+        $this->request_time = new DateTime();
+        parent::__construct($api_json);
+    }
 
 
     /*
@@ -96,18 +107,22 @@ class job extends db_object
         // TODO Prio 3 use empty date instead?
         $request_timestamp = new DateTime();
         if (array_key_exists(json_fields::TIME_REQUEST, $json_array)) {
-            try {
-                $request_timestamp = new DateTime($json_array[json_fields::TIME_REQUEST]);
-            } catch (Exception $e) {
-                $msg->add_error_text('Error converting system log timestamp ' . $json_array[json_fields::TIME_REQUEST]
-                    . ' because ' . $e->getMessage());
+            if (is_string($json_array[json_fields::TIME_REQUEST]) and $json_array[json_fields::TIME_REQUEST] != '') {
+                try {
+                    $request_timestamp = new DateTime($json_array[json_fields::TIME_REQUEST]);
+                } catch (Exception $e) {
+                    $msg->add_error_text('Error converting system log timestamp ' . $json_array[json_fields::TIME_REQUEST]
+                        . ' because ' . $e->getMessage());
+                }
             }
         } else {
             log_err('Mandatory time missing in API JSON ' . json_encode($json_array));
         }
         $this->set_request_time($request_timestamp);
         $start_time = null;
-        if (array_key_exists(json_fields::TIME_START, $json_array)) {
+        if (array_key_exists(json_fields::TIME_START, $json_array)
+            and is_string($json_array[json_fields::TIME_START])
+            and $json_array[json_fields::TIME_START] != '') {
             try {
                 $start_time = new DateTime($json_array[json_fields::TIME_START]);
             } catch (Exception $e) {
@@ -117,7 +132,9 @@ class job extends db_object
         }
         $this->set_start_time($start_time);
         $end_time = null;
-        if (array_key_exists(json_fields::TIME_END, $json_array)) {
+        if (array_key_exists(json_fields::TIME_END, $json_array)
+            and is_string($json_array[json_fields::TIME_END])
+            and $json_array[json_fields::TIME_END] != '') {
             try {
                 $end_time = new DateTime($json_array[json_fields::TIME_END]);
             } catch (Exception $e) {
@@ -126,28 +143,30 @@ class job extends db_object
             }
         }
         $this->set_end_time($end_time);
-        if (array_key_exists(json_fields::USER_ID, $json_array)) {
-            $this->set_user_id($json_array[json_fields::USER_ID]);
+        if (array_key_exists(json_fields::USER_ID, $json_array) and is_numeric($json_array[json_fields::USER_ID])) {
+            $this->set_user_id((int)$json_array[json_fields::USER_ID]);
         } else {
             $this->set_user_id(0);
         }
-        if (array_key_exists(json_fields::TYPE, $json_array)) {
-            $this->set_type($json_array[json_fields::TYPE]);
+        if (array_key_exists(json_fields::TYPE, $json_array) and is_numeric($json_array[json_fields::TYPE])) {
+            $this->set_type((int)$json_array[json_fields::TYPE]);
         } else {
             $this->set_type(0);
         }
-        if (array_key_exists(json_fields::STATUS, $json_array)) {
-            $this->set_status($json_array[json_fields::STATUS]);
+        if (array_key_exists(json_fields::STATUS, $json_array) and is_scalar($json_array[json_fields::STATUS])) {
+            $this->set_status((string)$json_array[json_fields::STATUS]);
         } else {
             $this->set_status('');
         }
-        if (array_key_exists(json_fields::PRIORITY, $json_array)) {
-            $this->set_priority($json_array[json_fields::PRIORITY]);
+        if (array_key_exists(json_fields::PRIORITY, $json_array) and is_numeric($json_array[json_fields::PRIORITY])) {
+            $this->set_priority((int)$json_array[json_fields::PRIORITY]);
         } else {
             $this->set_priority(0);
         }
         if (array_key_exists(json_fields::USER_NAME, $json_array)) {
-            $this->user_name = $json_array[json_fields::USER_NAME];
+            $this->user_name = is_scalar($json_array[json_fields::USER_NAME])
+                ? (string)$json_array[json_fields::USER_NAME]
+                : '';
         }
         return $msg->is_ok();
     }

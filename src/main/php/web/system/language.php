@@ -91,10 +91,14 @@ class language extends type_object
     {
         parent::url_mapper($url_array, $msg, $dto);
         if (array_key_exists(url_var::LANGUAGE_SYMBOL, $url_array)) {
-            $this->wiki_code = $url_array[url_var::LANGUAGE_SYMBOL];
+            $this->wiki_code = is_string($url_array[url_var::LANGUAGE_SYMBOL])
+                ? $url_array[url_var::LANGUAGE_SYMBOL]
+                : null;
         }
         if (array_key_exists(url_var::USAGE, $url_array)) {
-            $this->usage = $url_array[url_var::USAGE];
+            $this->usage = is_numeric($url_array[url_var::USAGE])
+                ? (int)$url_array[url_var::USAGE]
+                : null;
         }
         return $msg;
     }
