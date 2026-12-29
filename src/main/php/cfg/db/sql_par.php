@@ -187,7 +187,8 @@ class sql_par
     {
         $this->sql .= $qp->sql;
         if ($unique) {
-            $this->par = array_unique(array_merge($this->par, $qp->par));
+            // unique by the position and not by the value, which would drop distinct parameters with equal values
+            $this->par = $this->par + $qp->par;
         } else {
             $this->par = array_merge($this->par, $qp->par);
         }
