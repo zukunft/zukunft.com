@@ -3839,8 +3839,12 @@ class sql_db
                     if (!$this->mysql_bind_values($stmt, $sql_array)) {
                         throw new Exception('Unexpected number of parameters in ' . $sql);
                     }
-                    $stmt->execute();
+                    $done = $stmt->execute();
                     $result = $stmt->get_result();
+                    // a successful write has no result set, so get_result is false without an error
+                    if ($result === false and $done and $stmt->errno == 0) {
+                        $result = true;
+                    }
                 }
             }
             if ($result === false) {
@@ -4150,13 +4154,15 @@ class sql_db
                 } else {
                     try {
                         $exe_result = $this->exe($sql, $sql_name, $sql_array, '', '', sys_log_levels::ERROR_ID, $debug_txt);
-                        if ($fetch_all) {
-                            while ($sql_row = mysqli_fetch_array($exe_result, MYSQLI_BOTH)) {
-                                $result[] = $sql_row;
+                        if ($exe_result instanceof mysqli_result) {
+                            if ($fetch_all) {
+                                while ($sql_row = mysqli_fetch_array($exe_result, MYSQLI_BOTH)) {
+                                    $result[] = $sql_row;
+                                }
+                            } else {
+                                // null if no row is found, which is an empty array like with postgres
+                                $result = $exe_result->fetch_array(MYSQLI_BOTH) ?? [];
                             }
-                        } else {
-                            // null if no row is found, which is an empty array like with postgres
-                            $result = $exe_result->fetch_array(MYSQLI_BOTH) ?? [];
                         }
                     } catch (Exception $e) {
                         $msg = 'Select';
@@ -5466,7 +5472,12 @@ class sql_db
                 }
             } else {
                 if (!$usr_tbl) {
-                    $db_id = mysqli_fetch_array($sql_result, MYSQLI_BOTH);
+                    if ($sql_result instanceof mysqli_result) {
+                        $row = mysqli_fetch_array($sql_result, MYSQLI_BOTH);
+                        $db_id = is_array($row) ? ($row[0] ?? 0) : 0;
+                    } elseif ($sql_result === true) {
+                        $db_id = mysqli_insert_id($this->mysql);
+                    }
                 }
             }
             if (!$usr_tbl) {
