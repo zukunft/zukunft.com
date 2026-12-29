@@ -283,14 +283,19 @@ class sys_log extends db_object_seq_id
 
         $fnc = $sys->typ_lst->sys_log_fnc->get_by_name($func_name);
         if ($fnc == null) {
-            $fnc = new sys_log_function($func_name, $func_name, '', 0);
             // a system action with the virtual system user, which needs no database read, so that an error is
             // logged also on a pod without loaded system users (log 2026-12-12_log_function_user.md)
             $sys_msg = new user_message(user::system()); // merged below
-            $is_saved = $fnc->save($sys_msg);
+            $fnc = new sys_log_function();
+            // another request can have added the function since the types have been cached
+            $has_fnc = ($fnc->load_by_name($func_name, $sys_msg) > 0);
+            if (!$has_fnc) {
+                $fnc = new sys_log_function($func_name, $func_name, '', 0);
+                $has_fnc = $fnc->save($sys_msg);
+            }
             // the insert of the entry does not read the message, so the entry is still written
             $msg->merge($sys_msg);
-            if ($is_saved) {
+            if ($has_fnc) {
                 $sys->typ_lst->sys_log_fnc->add($fnc);
                 // TODO Prio 2 trigger update of the types in frontend
                 $this->function_id = $fnc->id;

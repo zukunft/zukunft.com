@@ -1,6 +1,6 @@
 {
   "version": "0.0.3",
-  "data_version": "0.0.1",
+  "data_version": "0.0.2",
   "time": "2026-12-21 12:00:00",
   "user": "timon",
   "selection": ["wealth cap example"],
@@ -55,7 +55,7 @@
     {"name": "coverage"},
     {"name": "scenario"},
     {"name": "annual"},
-    {"name": "2005"},
+    {"name": "2005", "description": "the common-era calendar year 2005", "translations": {"de": {"name": "2005", "description": "das Kalenderjahr 2005 unserer Zeitrechnung"}, "it": {"name": "2005", "description": "l'anno 2005 del calendario dell'era volgare"}, "fr": {"name": "2005", "description": "l'année civile 2005 de l'ère commune"}, "es": {"name": "2005", "description": "el año 2005 del calendario de la era común"}, "zh": {"name": "2005", "description": "公元纪年的 2005 年"}, "ar": {"name": "2005", "description": "السنة الميلادية 2005"}}},
     {"name": "2006"},
     {"name": "2023"},
     {"name": "2024"},
