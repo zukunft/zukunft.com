@@ -495,11 +495,13 @@ class sandbox_link extends sandbox
      */
     function to_id(): int|string|null
     {
-        if ($this->tob == null) {
-            return 0;
-        } else {
-            return $this->tob->id();
+        $result = 0;
+        if (is_string($this->tob)) {
+            $result = $this->tob;
+        } elseif ($this->tob !== null) {
+            $result = $this->tob->id();
         }
+        return $result;
     }
 
     /**
@@ -515,15 +517,17 @@ class sandbox_link extends sandbox
      */
     function to_id_or_name(): int|string|null
     {
-        if ($this->tob == null) {
-            return 0;
-        } else {
+        $result = 0;
+        if (is_string($this->tob)) {
+            $result = $this->tob;
+        } elseif ($this->tob !== null) {
             if ($this->tob->id() == 0) {
-                return $this->tob->name();
+                $result = $this->tob->name();
             } else {
-                return $this->tob->id();
+                $result = $this->tob->id();
             }
         }
+        return $result;
     }
 
     /**
@@ -917,8 +921,14 @@ class sandbox_link extends sandbox
     {
         $result = parent::is_similar($obj_to_check);
 
-        if ($this::class == $obj_to_check::class) {
-            if ($this->fob?->is_similar($obj_to_check->fob) and $this->tob?->is_similar($obj_to_check->tob)) {
+        if ($obj_to_check !== null and $this::class == $obj_to_check::class) {
+            $to_similar = false;
+            if (is_string($this->tob) or is_string($obj_to_check->tob)) {
+                $to_similar = ($this->tob === $obj_to_check->tob);
+            } elseif ($this->tob !== null) {
+                $to_similar = $this->tob->is_similar($obj_to_check->tob);
+            }
+            if ($this->fob?->is_similar($obj_to_check->fob) and $to_similar) {
                 if (in_array($this::class, def::LINK_TYPE_CLASSES)) {
                     if ($this->predicate_id == $obj_to_check->predicate_id) {
                         $result = true;
@@ -949,7 +959,7 @@ class sandbox_link extends sandbox
 
         // for predicated links (e.g. ref) the link type must match too to be the same link
         if ($result) {
-            if ($this::class != $obj_to_check::class) {
+            if ($obj_to_check === null or $this::class != $obj_to_check::class) {
                 $result = false;
             } else {
                 if ($this->fob == null or $obj_to_check->fob == null
@@ -1043,12 +1053,14 @@ class sandbox_link extends sandbox
         // the same split as for the from side: only a to that is really absent is excused by
         // needs_to (e.g. a reference that carries an external key instead of a target object);
         // a named to without a database id is never ready
-        if ($this->tob == null or $this->tob->name() == '') {
+        if ($this->tob == null
+            or (is_string($this->tob) and $this->tob === '')
+            or (!is_string($this->tob) and $this->tob->name() == '')) {
             if ($this->needs_to()) {
                 $msg->add(msg_id::TO_MISSING,
                     [msg_id::VAR_NAME => $this->dsp_id()]);
             }
-        } else {
+        } elseif (!is_string($this->tob)) {
             if (!$this->tob->is_valid()) {
                 $msg->add(msg_id::TO_ZERO_ID,
                     [msg_id::VAR_NAME => $this->dsp_id()]);
@@ -1529,11 +1541,16 @@ class sandbox_link extends sandbox
                 and isset($this->tob)
                 and isset($obj_to_check->fob)
                 and isset($obj_to_check->tob)) {
-                if ($this->fob->id() == $obj_to_check->fob->id() and
-                    $this->tob->id() == $obj_to_check->tob->id()) {
+                $to_same = false;
+                if (is_string($this->tob) or is_string($obj_to_check->tob)) {
+                    $to_same = ($this->tob === $obj_to_check->tob);
+                } else {
+                    $to_same = ($this->tob->id() == $obj_to_check->tob->id());
+                }
+                if ($this->fob->id() == $obj_to_check->fob->id() and $to_same) {
                     $result = true;
                 }
-            } elseif ($obj_to_check::class == triple::class) {
+            } elseif ($this instanceof triple and $obj_to_check::class == triple::class) {
                 if (isset($this->fob)
                     and $this->has_verb()
                     and isset($this->tob)
