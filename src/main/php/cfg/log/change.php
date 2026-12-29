@@ -552,7 +552,7 @@ class change extends change_log
         }
 
         if ($this->old_id > 0) {
-            $sql_values[] = $this->new_id;
+            $sql_values[] = $this->old_id;
         }
         if ($this->new_id > 0) {
             $sql_values[] = $this->new_id;
