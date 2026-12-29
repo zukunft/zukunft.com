@@ -55,6 +55,7 @@ class Translator
     // structure elements of the translation yaml
     const string MESSAGES = "messages";
     const string TEXT = "text";
+    private const string LAN_CODE_FORMAT = '/^[a-z]{2,3}(?:_[a-z]{2})?$/D';
 
     // the message id of a database field, table or action is its code id with the matching prefix
     // e.g. the field 'numeric_value' (change_fields.csv) uses 'system_db_field_numeric_value'
@@ -173,11 +174,16 @@ class Translator
      * @return bool true if the language has a translation file e.g. de.yaml, which has every text of the ui,
      *              so that e.g. the static start page can be written in the language
      */
+    private static function is_valid_lan_code(string $lan): bool
+    {
+        return preg_match(self::LAN_CODE_FORMAT, $lan) === 1;
+    }
+
     static function has_language_file(string $lan): bool
     {
         // the file of a regional variant has only its own texts
         $is_variant = array_key_exists($lan, languages::VARIANT_BASE);
-        return (!$is_variant and file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML));
+        return (self::is_valid_lan_code($lan) and !$is_variant and file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML));
     }
 
     /**
@@ -261,13 +267,15 @@ class Translator
      */
     private function read_variant(string $lan): array
     {
-        $own = [];
-        if (file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML)) {
-            $own = $this->read_file($lan);
-        }
         $result = [];
-        foreach ($this->read_file(languages::VARIANT_BASE[$lan]) as $id => $entry) {
-            $result[$id] = $own[$id] ?? $this->variant_entry($entry, $lan);
+        if (self::is_valid_lan_code($lan)) {
+            $own = [];
+            if (file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML)) {
+                $own = $this->read_file($lan);
+            }
+            foreach ($this->read_file(languages::VARIANT_BASE[$lan]) as $id => $entry) {
+                $result[$id] = $own[$id] ?? $this->variant_entry($entry, $lan);
+            }
         }
         return $result;
     }
@@ -290,19 +298,21 @@ class Translator
 
     private function read_file(string $lan = ''): array
     {
-        $file_path = files_shared::TRANSLATION_PATH . $lan . files::YAML;;
-        $result = yaml_parse_file($file_path);
-        if ($result === false) {
-            log_warning('translation file ' . $file_path . ' missing');
-            return [];
+        $result = [];
+        if (!self::is_valid_lan_code($lan)) {
+            log_warning('invalid language code ' . $lan);
         } else {
-            if (array_key_exists(self::MESSAGES, $result)) {
-                return $result[self::MESSAGES];
+            $file_path = files_shared::TRANSLATION_PATH . $lan . files::YAML;
+            $parsed = yaml_parse_file($file_path);
+            if ($parsed === false) {
+                log_warning('translation file ' . $file_path . ' missing');
+            } elseif (array_key_exists(self::MESSAGES, $parsed)) {
+                $result = $parsed[self::MESSAGES];
             } else {
                 log_warning(self::MESSAGES . ' key missing in translation file ' . $file_path);
-                return [];
             }
         }
+        return $result;
     }
 
 }
