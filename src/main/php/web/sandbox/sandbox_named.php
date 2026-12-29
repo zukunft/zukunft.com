@@ -295,8 +295,8 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
             $this->set_description($url_array[url_var::DESCRIPTION]);
         }
         if (array_key_exists(url_var::USAGE, $url_array)) {
-            if ($url_array[url_var::USAGE] != null) {
-                $this->usage = $url_array[url_var::USAGE];
+            if (is_numeric($url_array[url_var::USAGE])) {
+                $this->usage = (int)$url_array[url_var::USAGE];
             }
         }
         return $msg;

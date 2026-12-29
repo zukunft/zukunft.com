@@ -82,7 +82,7 @@ class sandbox_typed extends sandbox_named
     {
         parent::url_mapper($url_array, $msg, $dto);
         if (array_key_exists(url_var::TYPE, $url_array)) {
-            $this->set_type_id($url_array[url_var::TYPE]);
+            $this->set_type_id(is_numeric($url_array[url_var::TYPE]) ? (int)$url_array[url_var::TYPE] : null);
         } else {
             $this->set_type_id();
         }

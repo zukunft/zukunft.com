@@ -92,13 +92,13 @@ class combine_named extends combine_object
      */
     function name(): string
     {
-        return $this->obj()?->name();
+        return $this->obj()?->name() ?? '';
     }
 
     /**
      * @return string|null the name of the word, triple, formula or verb
      */
-    function name_or_null(): string
+    function name_or_null(): ?string
     {
         return $this->obj()?->name_or_null();
     }
@@ -125,7 +125,7 @@ class combine_named extends combine_object
      */
     function get_plural(): ?string
     {
-        return $this->obj()->plural;
+        return $this->obj()?->get_plural();
     }
 
     /**

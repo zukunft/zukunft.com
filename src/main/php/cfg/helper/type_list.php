@@ -694,6 +694,7 @@ class type_list extends ListOfIdNamedCodeObjects
         }
         $vars = [];
         foreach ($this->lst() as $typ) {
+            $typ_vars = [];
             // TODO Prio 3 avoid this exceptions
             if ($typ::class == ref_type::class
                 or $typ::class == verb::class

@@ -811,7 +811,7 @@ class sandbox_value extends sandbox
      */
     function value_linked(): string
     {
-        return $this->number;
+        return (string)($this->number ?? '');
     }
 
     /**
@@ -901,11 +901,8 @@ class sandbox_value extends sandbox
      */
     function is_id_set(): bool
     {
-        if ($this->id() != 0) {
-            return true;
-        } else {
-            return false;
-        }
+        $id = $this->id();
+        return is_string($id) ? ($id !== '' and $id !== '0') : $id != 0;
     }
 
 }

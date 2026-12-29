@@ -103,7 +103,7 @@ class sandbox_link extends sandbox
             // the linked objects are set in the child object
             // e.g. the view is set in the view_relation class
             if (array_key_exists(url_var::TYPE, $url_array)) {
-                $this->predicate_id = $url_array[url_var::TYPE];
+                $this->predicate_id = is_numeric($url_array[url_var::TYPE]) ? (int)$url_array[url_var::TYPE] : null;
             }
         }
         return $msg;

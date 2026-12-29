@@ -239,7 +239,9 @@ class db_id_object_non_sandbox extends db_object_seq_id
 
         $sc = $db_con->sql_creator();
         $qp = $this->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG]));
-        $db_con->delete($qp, 'del and log ' . $this->dsp_id(), $msg);
+        if ($qp !== null) {
+            $db_con->delete($qp, 'del and log ' . $this->dsp_id(), $msg);
+        }
 
         return $msg->is_ok();
     }
@@ -471,7 +473,7 @@ class db_id_object_non_sandbox extends db_object_seq_id
     function key_field(): string
     {
         log_err('key_field used but not overwritten in ' . $this::class);
-        return false;
+        return '';
     }
 
     function import_mapper(
