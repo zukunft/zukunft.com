@@ -530,7 +530,6 @@ class triple extends sandbox_link_named
     ): bool
     {
         global $sys;
-        global $sys;
         global $db_con;
 
         parent::import_mapper($in_ex_json, $msg, $dto);
@@ -539,9 +538,6 @@ class triple extends sandbox_link_named
             $this->set_type($in_ex_json[json_fields::TYPE_CODE_ID], $msg);
         } elseif (key_exists(json_fields::TYPE_NAME, $in_ex_json)) {
             $this->set_type($in_ex_json[json_fields::TYPE_NAME], $msg);
-        }
-        if (key_exists(json_fields::TYPE_NAME, $in_ex_json)) {
-            $this->type_id = $sys->typ_lst->phr_typ->id($in_ex_json[json_fields::TYPE_NAME]);
         }
         if (key_exists(json_fields::PLURAL, $in_ex_json)) {
             if ($in_ex_json[json_fields::PLURAL] <> '') {
@@ -3207,10 +3203,13 @@ class triple extends sandbox_link_named
         $class_name = $lib->class_to_name($this::class);
 
         // system users are always allowed to add objects e.g. for the system views
-        if (!$usr->is_system()) {
+        if ($usr === null) {
+            log_err_reported('user not set on triple', 'check_preserved');
+            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+        } elseif (!$usr->is_system()) {
             if (in_array($this->name(), $this->reserved_names())) {
                 // the admin user needs to add the read test objects during initial load
-                if ($usr->is_admin() and !in_array($this->name(), $this->fixed_names())) {
+                if (!$usr->is_admin() and !in_array($this->name(), $this->fixed_names())) {
                     $msg->add(msg_id::GROUP_IS_RESERVED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_JSON_TEXT => $msg_res . ' ' . $class_name . ' ' . $msg_for
@@ -3307,7 +3306,7 @@ class triple extends sandbox_link_named
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            if (key_exists(user_db::FLD_ID, $db_row)) {
+            if (is_array($db_row) and key_exists(user_db::FLD_ID, $db_row)) {
                 if ($db_row[user_db::FLD_ID] > 0) {
                     $result = false;
                 }
@@ -3936,11 +3935,11 @@ class triple extends sandbox_link_named
         }
 
         $from = $this->fob;
-        if ($from::class == phrase::class) {
+        if ($from instanceof phrase) {
             $from = $from->obj;
         }
         $to = $this->tob;
-        if ($to::class == phrase::class) {
+        if ($to instanceof phrase) {
             $to = $to->obj;
         }
 
