@@ -94,17 +94,21 @@ class formula_link_list extends ListBase
      */
     function get_phrase_list(phrase_list $cac_lst, user_message $msg): phrase_list
     {
+        $missing_ids = [];
+        foreach ($this->lst() as $lnk) {
+            $phr_id = $lnk->phrase()->id();
+            if ($phr_id != 0 and $cac_lst->get($phr_id) == null) {
+                $missing_ids[$phr_id] = $phr_id;
+            }
+        }
+        $loaded = new phrase_list();
+        if ($missing_ids != []) {
+            $loaded->load_by_ids(array_values($missing_ids), $msg);
+        }
         $phr_lst = new phrase_list();
         foreach ($this->lst() as $lnk) {
             $phr_id = $lnk->phrase()->id();
-            $to_add = $cac_lst->get($phr_id);
-            if ($to_add == null) {
-                if ($phr_id != 0) {
-                    // TODO Prio 2 speed up by loading all phrase at once
-                    $to_add = new phrase();
-                    $to_add->load_by_id($phr_id, $msg);
-                }
-            }
+            $to_add = $cac_lst->get($phr_id) ?? $loaded->get($phr_id);
             if ($to_add != null) {
                 $phr_lst->add_phrase($to_add);
             }
@@ -122,16 +126,24 @@ class formula_link_list extends ListBase
      */
     function get_formula_list(phrase $phr, user_message $msg, ?formula_list $cac_lst = null): formula_list
     {
+        $missing_ids = [];
+        foreach ($this->lst() as $lnk) {
+            if ($lnk->phrase()->id() == $phr->id()) {
+                $frm_id = $lnk->formula()?->id() ?? 0;
+                if ($frm_id != 0 and $cac_lst?->get($frm_id) == null) {
+                    $missing_ids[$frm_id] = $frm_id;
+                }
+            }
+        }
+        $loaded = new formula_list();
+        if ($missing_ids != []) {
+            $loaded->load_by_ids(array_values($missing_ids), $msg);
+        }
         $frm_lst = new formula_list();
         foreach ($this->lst() as $lnk) {
             if ($lnk->phrase()->id() == $phr->id()) {
                 $frm_id = $lnk->formula()?->id() ?? 0;
-                $to_add = $cac_lst?->get($frm_id);
-                if ($to_add == null and $frm_id != 0) {
-                    // TODO Prio 2 speed up by loading all formulas at once
-                    $to_add = new formula();
-                    $to_add->load_by_id($frm_id, $msg);
-                }
+                $to_add = $cac_lst?->get($frm_id) ?? $loaded->get($frm_id);
                 if ($to_add != null) {
                     $frm_lst->add($to_add, $msg);
                 }

@@ -94,6 +94,8 @@ class sys_log_list
 
     // the list of log entries
     private array $lst = [];
+    // true after the backend has answered without error so callers can reuse an empty loaded list
+    private bool $loaded = false;
 
 
     /*
@@ -176,12 +178,18 @@ class sys_log_list
      *                          which is shown to the user in the notification bar of the page
      * @return bool true if the backend has sent the log entries
      */
+    function is_loaded(): bool
+    {
+        return $this->loaded;
+    }
+
     function api_load(array $json_body, user_message $msg): bool
     {
         if (array_key_exists(json_fields::MSG, $json_body)) {
             $msg->add(msg_id::API_MESSAGE, [msg_id::VAR_JSON_TEXT => $json_body[json_fields::MSG]]);
             $result = false;
         } else {
+            $this->loaded = true;
             $result = $this->set_from_json_array($json_body, $msg);
         }
         return $result;
