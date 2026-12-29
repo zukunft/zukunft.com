@@ -23,5 +23,8 @@ include_once ROOT_PATH . 'src/main/php/shared/calc/arithmetic.php';
 include_once ROOT_PATH . 'src/main/php/shared/calc/phrase_kinds.php';
 include_once ROOT_PATH . 'src/main/php/shared/calc/prior_operand.php';
 include_once ROOT_PATH . 'src/main/php/shared/enum/table_orders.php';
+include_once ROOT_PATH . 'src/main/php/shared/json_fields.php';
 include_once ROOT_PATH . 'src/main/php/shared/helper/api_status.php';
 include_once ROOT_PATH . 'src/main/php/shared/helper/mail_sender.php';
+include_once ROOT_PATH . 'src/main/php/shared/helper/TextIdObject.php';
+include_once ROOT_PATH . 'src/main/php/shared/types/api_type_list.php';
