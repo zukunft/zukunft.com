@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2401 of 7039 public functions have at least 2 unit test calls; the 4421 functions below do not; the 217 functions of the last section are called nowhere
+2402 of 7040 public functions have at least 2 unit test calls; the 4422 functions below do not; the 216 functions of the last section are called nowhere
 
 ## 1635 functions of main backend have no test at all
 
@@ -1809,7 +1809,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- generate_valid_xml_from_obj - 0 unit test calls
 ```
 
-## 44 functions of shared have no test at all
+## 45 functions of shared have no test at all
 
 ```
 \-- IdObject
@@ -1831,6 +1831,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_message_translated - 0 unit test calls
     \-- is_hint - 0 unit test calls
 \-- TextIdObject
+    \-- needs_backend_update - 0 unit test calls
     \-- set_modified - 0 unit test calls shared by 2 classes
 \-- Translator
     \-- base_language - 0 unit test calls
@@ -5237,8 +5238,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_formula_name
 \-- word_list
     \-- load_user_changes_sql
-\-- TextIdObject
-    \-- needs_backend_update
 \-- Translator
     \-- text_db_action
 \-- Workflow
