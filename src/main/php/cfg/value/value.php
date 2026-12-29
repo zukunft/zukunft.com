@@ -167,7 +167,7 @@ class value extends value_base
                 $this->set_value($value);
             } else {
                 $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
-                    msg_id::VAR_VALUE => $value,
+                    msg_id::VAR_VALUE => is_scalar($value) ? (string)$value : gettype($value),
                     msg_id::VAR_GROUP => $this->grp()->dsp_id()
                 ]);
             }
@@ -188,7 +188,13 @@ class value extends value_base
      */
     function set_value(float|DateTime|string|null $val): void
     {
-        $this->set_num_value($val);
+        if ($val === null) {
+            $this->set_num_value(null);
+        } elseif (is_numeric($val)) {
+            $this->set_num_value((float)$val);
+        } else {
+            log_err('numeric value expected, got ' . (is_object($val) ? $val::class : gettype($val)), self::class . '->set_value');
+        }
     }
 
     /**
@@ -436,7 +442,7 @@ class value extends value_base
     function fill(value|sandbox_multi|db_object_multi $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->number === null and $obj->number != null) {
+        if ($this->number === null and $obj->number !== null) {
             $this->number = $obj->number;
         }
         return $msg;
