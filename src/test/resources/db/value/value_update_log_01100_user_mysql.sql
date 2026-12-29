@@ -21,9 +21,9 @@ BEGIN
 END;
 
 PREPARE value_update_log_01100_user_call FROM
-    'SELECT value_update_log_01100_user (?,?,?,?,?,?)';
+    'CALL value_update_log_01100_user (?,?,?,?,?,?)';
 
-SELECT value_update_log_01100_user
+CALL value_update_log_01100_user
        (3,
         1,
         298,

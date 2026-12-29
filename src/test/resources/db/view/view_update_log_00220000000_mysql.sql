@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE view_update_log_00220000000_call FROM
-    'SELECT view_update_log_00220000000 (?,?,?,?,?,?,?,?,?)';
+    'CALL view_update_log_00220000000 (?,?,?,?,?,?,?,?,?)';
 
-SELECT view_update_log_00220000000
+CALL view_update_log_00220000000
        (3,
         2,
         699,

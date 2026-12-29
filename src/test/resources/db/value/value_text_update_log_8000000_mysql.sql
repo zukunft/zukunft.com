@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE value_text_update_log_8000000_call FROM
-    'SELECT value_text_update_log_8000000 (?,?,?,?,?,?,?,?)';
+    'CALL value_text_update_log_8000000 (?,?,?,?,?,?,?,?)';
 
-SELECT value_text_update_log_8000000
+CALL value_text_update_log_8000000
        (2,
         1,
         353,

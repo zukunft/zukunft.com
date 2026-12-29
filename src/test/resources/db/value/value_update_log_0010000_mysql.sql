@@ -10,7 +10,7 @@ BEGIN
 END;
 
 PREPARE value_update_log_0010000_call FROM
-    'SELECT value_update_log_0010000 (?)';
+    'CALL value_update_log_0010000 (?)';
 
-SELECT value_update_log_0010000
+CALL value_update_log_0010000
        ('07+1V+1X+23+25+2L+2U+');

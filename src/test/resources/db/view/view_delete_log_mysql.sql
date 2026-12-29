@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE view_delete_log_call FROM
-    'SELECT view_delete_log (?,?,?,?,?,?)';
+    'CALL view_delete_log (?,?,?,?,?,?)';
 
-SELECT view_delete_log
+CALL view_delete_log
        (3,
         3,
         699,

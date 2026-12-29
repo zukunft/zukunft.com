@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE phrase_type_delete_log_call FROM
-    'SELECT phrase_type_delete_log (?,?,?,?,?)';
+    'CALL phrase_type_delete_log (?,?,?,?,?)';
 
-SELECT phrase_type_delete_log
+CALL phrase_type_delete_log
        (1,
         3,
         106,

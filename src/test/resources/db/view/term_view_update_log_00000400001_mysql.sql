@@ -26,9 +26,9 @@ BEGIN
 END;
 
 PREPARE term_view_update_log_00000400001_call FROM
-    'SELECT term_view_update_log_00000400001 (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL term_view_update_log_00000400001 (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT term_view_update_log_00000400001
+CALL term_view_update_log_00000400001
        (3,
         2,
         758,

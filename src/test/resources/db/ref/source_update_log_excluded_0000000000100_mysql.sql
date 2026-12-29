@@ -22,9 +22,9 @@ BEGIN
 END;
 
 PREPARE source_update_log_excluded_0000000000100_call FROM
-    'SELECT source_update_log_excluded_0000000000100 (?,?,?,?,?,?,?,?)';
+    'CALL source_update_log_excluded_0000000000100 (?,?,?,?,?,?,?,?)';
 
-SELECT source_update_log_excluded_0000000000100
+CALL source_update_log_excluded_0000000000100
        (3,
         2,
         203,

@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE formula_delete_log_call FROM
-    'SELECT formula_delete_log (?,?,?,?,?,?)';
+    'CALL formula_delete_log (?,?,?,?,?,?)';
 
-SELECT formula_delete_log
+CALL formula_delete_log
        (3,
         3,
         631,

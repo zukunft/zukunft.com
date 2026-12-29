@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE word_insert_log_1110000000000_lan_req_user_call FROM
-    'SELECT word_insert_log_1110000000000_lan_req_user (?,?,?,?,?,?,?)';
+    'CALL word_insert_log_1110000000000_lan_req_user (?,?,?,?,?,?,?)';
 
-SELECT word_insert_log_1110000000000_lan_req_user
+CALL word_insert_log_1110000000000_lan_req_user
        (2,
         1,
         127,

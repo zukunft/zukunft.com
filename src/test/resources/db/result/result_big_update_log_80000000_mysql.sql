@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE result_big_update_log_80000000_call FROM
-    'SELECT result_big_update_log_80000000 (?,?,?,?,?,?,?,?)';
+    'CALL result_big_update_log_80000000 (?,?,?,?,?,?,?,?)';
 
-SELECT result_big_update_log_80000000
+CALL result_big_update_log_80000000
        (2,
         1,
         922,

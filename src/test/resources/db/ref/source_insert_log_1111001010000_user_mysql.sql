@@ -27,9 +27,9 @@ BEGIN
 END;
 
 PREPARE source_insert_log_1111001010000_user_call FROM
-    'SELECT source_insert_log_1111001010000_user (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL source_insert_log_1111001010000_user (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT source_insert_log_1111001010000_user
+CALL source_insert_log_1111001010000_user
        (3,
         1,
         208,

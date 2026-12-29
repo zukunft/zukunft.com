@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE component_delete_log_lan_user_description_call FROM
-    'SELECT component_delete_log_lan_user_description (?,?,?,?,?,?)';
+    'CALL component_delete_log_lan_user_description (?,?,?,?,?,?)';
 
-SELECT component_delete_log_lan_user_description
+CALL component_delete_log_lan_user_description
        (3,
         3,
         805,

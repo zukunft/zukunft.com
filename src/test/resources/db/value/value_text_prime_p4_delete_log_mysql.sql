@@ -24,7 +24,7 @@ BEGIN
 
 END;
 
-SELECT value_text_prime_p4_delete_log
+CALL value_text_prime_p4_delete_log
        (3,
         3,
         350,

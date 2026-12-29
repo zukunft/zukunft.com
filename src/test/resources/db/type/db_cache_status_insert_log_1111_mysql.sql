@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO db_cache_statuum ( status_name)
          SELECT                   _status_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_status_id;
+    SELECT LAST_INSERT_ID() INTO @new_status_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_status_name,_status_name,@new_status_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE db_cache_statuum.status_id = @new_status_id;
 
+    SELECT @new_status_id;
+
 END;
 
 PREPARE db_cache_status_insert_log_1111_call FROM
-    'SELECT db_cache_status_insert_log_1111 (?,?,?,?,?,?,?,?)';
+    'CALL db_cache_status_insert_log_1111 (?,?,?,?,?,?,?,?)';
 
-SELECT db_cache_status_insert_log_1111
+CALL db_cache_status_insert_log_1111
        ('clean',
         3,
         1,

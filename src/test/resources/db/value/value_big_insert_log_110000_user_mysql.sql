@@ -18,10 +18,10 @@ END;
 
 PREPARE value_big_insert_log_110000_user_call FROM
 
-    'SELECT value_big_insert_log_110000_user
+    'CALL value_big_insert_log_110000_user
        (?,?, ?, ?, ?)';
 
-SELECT value_big_insert_log_110000_user
+CALL value_big_insert_log_110000_user
        (1,
         1,
         1,

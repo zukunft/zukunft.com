@@ -103,6 +103,7 @@ class sql
         . ' WHERE table_schema = DATABASE()';
     const string RETURNING = 'RETURNING';
     const string RETURN = 'RETURN';
+    const string CALL = 'CALL';
     const string VIEW = 'VIEW';
     const string AS = 'AS';
     const string FROM = 'FROM';
@@ -153,7 +154,7 @@ class sql
     const string WITH = 'WITH';
     const string PRIMARY_KEY = 'PRIMARY KEY';
 
-    const string LAST_ID_MYSQL = 'SELECT LAST_INSERT_ID() AS ';
+    const string LAST_ID_MYSQL = 'SELECT LAST_INSERT_ID() INTO ';
     const string TRUE = '1'; // representing true in the where part for a smallint field
     const string FALSE = '0'; // representing true in the where part for a smallint field
     const int ID_NULL = 0; // the 'not set' value for an id; could have been null if postgres index would allow it

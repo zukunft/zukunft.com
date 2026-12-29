@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE word_delete_log_user_call FROM
-    'SELECT word_delete_log_user (?,?,?,?,?)';
+    'CALL word_delete_log_user (?,?,?,?,?)';
 
-SELECT word_delete_log_user
+CALL word_delete_log_user
        (3,
         3,
         127,

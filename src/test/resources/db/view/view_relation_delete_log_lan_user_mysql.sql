@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE view_relation_delete_log_lan_user_call FROM
-    'SELECT view_relation_delete_log_lan_user (?,?,?,?,?,?)';
+    'CALL view_relation_delete_log_lan_user (?,?,?,?,?,?)';
 
-SELECT view_relation_delete_log_lan_user
+CALL view_relation_delete_log_lan_user
        (3,
         3,
         746,

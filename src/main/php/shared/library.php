@@ -788,8 +788,8 @@ class library
             . 'SELECT (\S+) \((.+)\);$/';
         $my_procedure = '/^DROP PROCEDURE IF EXISTS (\S+); CREATE PROCEDURE (\S+) \((.+?)\) '
             . 'BEGIN (.+) END; '
-            . "(PREPARE (\S+) FROM 'SELECT (\S+) \((.+?)\)'; )?"
-            . 'SELECT (\S+) \((.+)\);$/';
+            . "(PREPARE (\S+) FROM 'CALL (\S+) \((.+?)\)'; )?"
+            . 'CALL (\S+) \((.+)\);$/';
         $pg_insert = '/^PREPARE (\S+)(?: \((.+?)\))? AS (INSERT INTO .+);$/';
         $my_insert = "/^PREPARE (\S+) FROM '(INSERT INTO .+)';$/";
         $pg_update = '/^PREPARE (\S+) \((.+?)\) AS (UPDATE .+);$/';
@@ -1161,9 +1161,9 @@ class library
             . "\n\nEND;\n\n";
         if ($prt[5] != '') {
             $result .= 'PREPARE ' . $prt[6] . " FROM\n"
-                . "    'SELECT " . $prt[7] . ' (' . implode(',', $this->sql_split($prt[8])) . ")';\n\n";
+                . "    'CALL " . $prt[7] . ' (' . implode(',', $this->sql_split($prt[8])) . ")';\n\n";
         }
-        return $result . 'SELECT ' . $prt[9] . "\n" . $this->sql_format_call_args($this->sql_split($prt[10]));
+        return $result . 'CALL ' . $prt[9] . "\n" . $this->sql_format_call_args($this->sql_split($prt[10]));
     }
 
     /**

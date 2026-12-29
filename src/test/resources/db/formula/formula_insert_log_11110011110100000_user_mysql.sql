@@ -35,9 +35,9 @@ BEGIN
 END;
 
 PREPARE formula_insert_log_11110011110100000_user_call FROM
-    'SELECT formula_insert_log_11110011110100000_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL formula_insert_log_11110011110100000_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT formula_insert_log_11110011110100000_user
+CALL formula_insert_log_11110011110100000_user
        (3,
         1,
         647,

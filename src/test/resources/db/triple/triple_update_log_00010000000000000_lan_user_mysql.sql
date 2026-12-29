@@ -21,9 +21,9 @@ BEGIN
 END;
 
 PREPARE triple_update_log_00010000000000000_lan_user_call FROM
-    'SELECT triple_update_log_00010000000000000_lan_user (?,?,?,?,?,?,?)';
+    'CALL triple_update_log_00010000000000000_lan_user (?,?,?,?,?,?,?)';
 
-SELECT triple_update_log_00010000000000000_lan_user
+CALL triple_update_log_00010000000000000_lan_user
        (3,
         2,
         178,

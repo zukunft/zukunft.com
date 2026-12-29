@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE ip_range_delete_log_call FROM
-    'SELECT ip_range_delete_log (?,?,?,?,?)';
+    'CALL ip_range_delete_log (?,?,?,?,?)';
 
-SELECT ip_range_delete_log
+CALL ip_range_delete_log
        (1,
         3,
         849,

@@ -27,9 +27,9 @@ BEGIN
 END;
 
 PREPARE value_update_log_8210000_call FROM
-    'SELECT value_update_log_8210000 (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_update_log_8210000 (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_update_log_8210000
+CALL value_update_log_8210000
        (2,
         1,
         283,

@@ -15,7 +15,7 @@ BEGIN
     INSERT INTO term_views ( view_id, view_link_type_id, term_id)
          SELECT             _view_id,_view_link_type_id,_term_id ;
 
-    SELECT LAST_INSERT_ID() AS @new_term_view_id;
+    SELECT LAST_INSERT_ID() INTO @new_term_view_id;
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, new_text_from, new_text_link, new_text_to, new_from_id, new_link_id,       new_to_id, row_id)
          SELECT               _user_id,_change_action_id,_change_table_id,_new_text_from,_new_text_link,_new_text_to,_view_id,    _view_link_type_id,_term_id,  @new_term_view_id ;
@@ -27,12 +27,14 @@ BEGIN
        SET user_id = _user_id
      WHERE term_views.term_view_id = @new_term_view_id;
 
+    SELECT @new_term_view_id;
+
 END;
 
 PREPARE term_view_insert_log_01550500000_call FROM
-    'SELECT term_view_insert_log_01550500000 (?,?,?,?,?,?,?,?,?,?)';
+    'CALL term_view_insert_log_01550500000 (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT term_view_insert_log_01550500000
+CALL term_view_insert_log_01550500000
        (185,
         1,
         -1,

@@ -16,9 +16,9 @@ BEGIN
 END;
 
 PREPARE term_view_insert_log_111000000_lan_user_call FROM
-    'SELECT term_view_insert_log_111000000_lan_user (?,?,?,?,?,?)';
+    'CALL term_view_insert_log_111000000_lan_user (?,?,?,?,?,?)';
 
-SELECT term_view_insert_log_111000000_lan_user
+CALL term_view_insert_log_111000000_lan_user
        (3,
         1,
         772,

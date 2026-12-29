@@ -38,9 +38,9 @@ BEGIN
 END;
 
 PREPARE formula_update_log_00200022200100000_call FROM
-    'SELECT formula_update_log_00200022200100000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL formula_update_log_00200022200100000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT formula_update_log_00200022200100000
+CALL formula_update_log_00200022200100000
     (3,
      2,
      30,

@@ -22,9 +22,9 @@ BEGIN
 END;
 
 PREPARE value_big_update_log_21000_user_call FROM
-    'SELECT value_big_update_log_21000_user (?,?,?,?,?,?,?)';
+    'CALL value_big_update_log_21000_user (?,?,?,?,?,?,?)';
 
-SELECT value_big_update_log_21000_user
+CALL value_big_update_log_21000_user
        (3,
         1,
         295,

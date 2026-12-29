@@ -17,7 +17,7 @@ BEGIN
 
 END;
 
-SELECT user_delete_log
+CALL user_delete_log
        (2,
         3,
         211,

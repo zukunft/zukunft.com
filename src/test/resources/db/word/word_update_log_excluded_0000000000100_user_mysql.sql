@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE word_update_log_excluded_0000000000100_user_call FROM
-    'SELECT word_update_log_excluded_0000000000100_user (?,?,?,?,?,?,?,?)';
+    'CALL word_update_log_excluded_0000000000100_user (?,?,?,?,?,?,?,?)';
 
-SELECT word_update_log_excluded_0000000000100_user
+CALL word_update_log_excluded_0000000000100_user
        (3,
         2,
         134,

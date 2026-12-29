@@ -33,9 +33,9 @@ BEGIN
 END;
 
 PREPARE component_update_log_00220040000000000000_user_call FROM
-    'SELECT component_update_log_00220040000000000000_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_update_log_00220040000000000000_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_update_log_00220040000000000000_user
+CALL component_update_log_00220040000000000000_user
        (3,
         2,
         150,

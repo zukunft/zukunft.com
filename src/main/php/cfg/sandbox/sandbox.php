@@ -5039,6 +5039,10 @@ class sandbox extends db_object_seq_id_user
                 if ($id_fld_new != '' and !$usr_tbl) {
                     $sql .= sql::RETURN . ' ' . $id_fld_new . '; ';
                 }
+            } elseif ($sc->db_type == sql_db::MYSQL) {
+                if ($id_fld_new != '' and !$usr_tbl) {
+                    $sql .= sql::SELECT . ' ' . sql::PAR_PREFIX_MYSQL . $id_fld_new . '; ';
+                }
             }
         }
 

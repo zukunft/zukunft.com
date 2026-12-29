@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE view_relation_delete_log_user_call FROM
-    'SELECT view_relation_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL view_relation_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT view_relation_delete_log_user
+CALL view_relation_delete_log_user
        (3,
         3,
         101,

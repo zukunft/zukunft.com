@@ -31,9 +31,9 @@ BEGIN
 END;
 
 PREPARE value_prime_p1_update_log_0210001_call FROM
-    'SELECT value_prime_p1_update_log_0210001 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_prime_p1_update_log_0210001 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_prime_p1_update_log_0210001
+CALL value_prime_p1_update_log_0210001
        (3,
         1,
         283,

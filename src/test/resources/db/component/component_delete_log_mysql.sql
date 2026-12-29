@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE component_delete_log_call FROM
-    'SELECT component_delete_log (?,?,?,?,?,?)';
+    'CALL component_delete_log (?,?,?,?,?,?)';
 
-SELECT component_delete_log
+CALL component_delete_log
        (3,
         3,
         782,

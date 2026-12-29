@@ -17,7 +17,7 @@ BEGIN
     INSERT INTO words ( word_name)
          SELECT        _word_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_word_id;
+    SELECT LAST_INSERT_ID() INTO @new_word_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,         new_value,                        row_id)
          SELECT          _user_id,_change_action_id,_field_id_word_name,     _word_name,                       @new_word_id ;
@@ -41,12 +41,14 @@ BEGIN
            protect_id     = _protect_id
      WHERE words.word_id = @new_word_id;
 
+    SELECT @new_word_id;
+
 END;
 
 PREPARE word_insert_log_0111005000001_call FROM
-    'SELECT word_insert_log_0111005000001 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL word_insert_log_0111005000001 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT word_insert_log_0111005000001
+CALL word_insert_log_0111005000001
        ('mathematics',
         3,
         1,

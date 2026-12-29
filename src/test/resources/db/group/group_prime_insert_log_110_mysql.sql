@@ -18,9 +18,9 @@ BEGIN
 END;
 
 PREPARE group_prime_insert_log_110_call FROM
-    'SELECT group_prime_insert_log_110 (?,?,?,?,?,?)';
+    'CALL group_prime_insert_log_110 (?,?,?,?,?,?)';
 
-SELECT group_prime_insert_log_110
+CALL group_prime_insert_log_110
        (3,
         1,
         250,

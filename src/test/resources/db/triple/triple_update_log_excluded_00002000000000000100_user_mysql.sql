@@ -28,9 +28,9 @@ BEGIN
 END;
 
 PREPARE triple_update_log_excluded_00002000000000000100_user_call FROM
-    'SELECT triple_update_log_excluded_00002000000000000100_user (?,?,?,?,?,?,?,?,?)';
+    'CALL triple_update_log_excluded_00002000000000000100_user (?,?,?,?,?,?,?,?,?)';
 
-SELECT triple_update_log_excluded_00002000000000000100_user
+CALL triple_update_log_excluded_00002000000000000100_user
        (3,
         2,
         175,

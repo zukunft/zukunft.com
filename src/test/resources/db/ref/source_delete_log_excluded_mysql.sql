@@ -17,7 +17,7 @@ BEGIN
 
 END;
 
-SELECT source_delete_log_excluded
+CALL source_delete_log_excluded
        (3,
         3,
         57,

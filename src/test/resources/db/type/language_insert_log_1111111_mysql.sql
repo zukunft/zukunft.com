@@ -19,7 +19,7 @@ BEGIN
     INSERT INTO languages ( language_name)
          SELECT            _language_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_language_id;
+    SELECT LAST_INSERT_ID() INTO @new_language_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,         new_value,      row_id)
          SELECT          _user_id,_change_action_id,_field_id_language_name, _language_name, @new_language_id ;
@@ -47,12 +47,14 @@ BEGIN
            `usage`        = _usage
      WHERE languages.language_id = @new_language_id;
 
+    SELECT @new_language_id;
+
 END;
 
 PREPARE language_insert_log_1111111_call FROM
-    'SELECT language_insert_log_1111111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL language_insert_log_1111111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT language_insert_log_1111111
+CALL language_insert_log_1111111
        ('German',
         3,
         1,

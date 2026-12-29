@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE value_prime_p1_delete_log_call FROM
-    'SELECT value_prime_p1_delete_log (?,?,?,?,?,?,?,?,?)';
+    'CALL value_prime_p1_delete_log (?,?,?,?,?,?,?,?,?)';
 
-SELECT value_prime_p1_delete_log
+CALL value_prime_p1_delete_log
        (3,
         3,
         283,

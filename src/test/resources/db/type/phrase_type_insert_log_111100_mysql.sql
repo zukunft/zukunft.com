@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO phrase_types ( type_name)
          SELECT               _type_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_phrase_type_id;
+    SELECT LAST_INSERT_ID() INTO @new_phrase_type_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_type_name,  _type_name,  @new_phrase_type_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE phrase_types.phrase_type_id = @new_phrase_type_id;
 
+    SELECT @new_phrase_type_id;
+
 END;
 
 PREPARE phrase_type_insert_log_111100_call FROM
-    'SELECT phrase_type_insert_log_111100 (?,?,?,?,?,?,?,?)';
+    'CALL phrase_type_insert_log_111100 (?,?,?,?,?,?,?,?)';
 
-SELECT phrase_type_insert_log_111100
+CALL phrase_type_insert_log_111100
        ('standard',
         3,
         1,

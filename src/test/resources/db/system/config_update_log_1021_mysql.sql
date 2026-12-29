@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE config_update_log_1021_call FROM
-    'SELECT config_update_log_1021 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL config_update_log_1021 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT config_update_log_1021
+CALL config_update_log_1021
        (3,
         2,
         2,

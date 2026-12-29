@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE component_delete_log_lan_user_call FROM
-    'SELECT component_delete_log_lan_user (?,?,?,?,?,?)';
+    'CALL component_delete_log_lan_user (?,?,?,?,?,?)';
 
-SELECT component_delete_log_lan_user
+CALL component_delete_log_lan_user
        (3,
         3,
         804,

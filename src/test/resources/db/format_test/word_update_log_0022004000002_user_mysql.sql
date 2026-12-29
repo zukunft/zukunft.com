@@ -39,9 +39,9 @@ BEGIN
 END;
 
 PREPARE word_update_log_0022004000002_user_call FROM
-    'SELECT word_update_log_0022004000002_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL word_update_log_0022004000002_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT word_update_log_0022004000002_user
+CALL word_update_log_0022004000002_user
        (3,
         2,
         10,

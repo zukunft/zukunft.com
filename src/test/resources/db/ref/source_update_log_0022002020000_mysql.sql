@@ -36,9 +36,9 @@ BEGIN
 END;
 
 PREPARE source_update_log_0022002020000_call FROM
-    'SELECT source_update_log_0022002020000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL source_update_log_0022002020000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT source_update_log_0022002020000
+CALL source_update_log_0022002020000
        (3,
         2,
         195,

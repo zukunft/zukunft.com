@@ -17,7 +17,7 @@ BEGIN
     INSERT INTO view_relations ( parent_view_id, view_relation_type_id, child_view_id)
          SELECT                 _parent_view_id,_view_relation_type_id,_child_view_id ;
 
-    SELECT LAST_INSERT_ID() AS @new_view_relation_id;
+    SELECT LAST_INSERT_ID() INTO @new_view_relation_id;
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, new_text_from, new_text_link, new_text_to, new_from_id,    new_link_id,           new_to_id,     row_id)
          SELECT               _user_id,_change_action_id,_change_table_id,_new_text_from,_new_text_link,_new_text_to,_parent_view_id,_view_relation_type_id,_child_view_id,@new_view_relation_id ;
@@ -33,12 +33,14 @@ BEGIN
            start_pos = _start_pos
      WHERE view_relations.view_relation_id = @new_view_relation_id;
 
+    SELECT @new_view_relation_id;
+
 END;
 
 PREPARE view_relation_insert_log_0155510000_call FROM
-    'SELECT view_relation_insert_log_0155510000 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL view_relation_insert_log_0155510000 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT view_relation_insert_log_0155510000
+CALL view_relation_insert_log_0155510000
        (48,
         1,
         116,

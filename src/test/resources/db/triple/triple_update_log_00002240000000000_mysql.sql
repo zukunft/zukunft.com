@@ -32,9 +32,9 @@ BEGIN
 END;
 
 PREPARE triple_update_log_00002240000000000_call FROM
-    'SELECT triple_update_log_00002240000000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL triple_update_log_00002240000000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT triple_update_log_00002240000000000
+CALL triple_update_log_00002240000000000
        (3,
         2,
         18,

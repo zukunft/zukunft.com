@@ -3439,7 +3439,7 @@ class sql_db
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
             // MySQL part
-            $result = $this->exe_mysql($sql, $sql_name, $sql_array, $sql_call, $log_level);            // check database connection
+            $result = $this->exe_mysql($sql, $sql_name, $sql_array, $sql_call, $sql_call_name, $log_level);            // check database connection
         } else {
             throw new Exception('Unknown database type "' . $this->db_type . '"');
         }
@@ -3797,6 +3797,7 @@ class sql_db
         string $sql_name = '',
         array  $sql_array = array(),
         string $sql_call = '',
+        string $sql_call_name = '',
         int    $log_level = sys_log_levels::ERROR_ID): mysqli_result|bool
     {
         $result = null;
@@ -3819,7 +3820,38 @@ class sql_db
             if ($sql_name == '') {
                 $result = mysqli_query($this->mysql, $sql);
             } else {
-                $qp = $this->mysql_prepared_par($sql, $sql_name, $sql_array);
+                $exec_sql = $sql;
+                $exec_name = $sql_name;
+                if ($sql_call != '') {
+                    // create the stored procedure first (DROP PROCEDURE ...; CREATE PROCEDURE ...;), then call it
+                    if (!$this->has_query($sql_name)) {
+                        $created = mysqli_multi_query($this->mysql, $sql);
+                        if ($created) {
+                            $create_ok = true;
+                            do {
+                                $res = mysqli_store_result($this->mysql);
+                                if ($res instanceof mysqli_result) {
+                                    mysqli_free_result($res);
+                                }
+                                if ($this->mysql->errno != 0) {
+                                    $create_ok = false;
+                                }
+                            } while ($this->mysql->more_results() and $this->mysql->next_result());
+                            if ($this->mysql->errno != 0) {
+                                $create_ok = false;
+                            }
+                            if (!$create_ok) {
+                                throw new Exception('Database error ' . mysqli_error($this->mysql) . ' when preparing ' . $sql);
+                            }
+                            $this->prepared_sql_names[] = $sql_name;
+                        } else {
+                            throw new Exception('Database error ' . mysqli_error($this->mysql) . ' when preparing ' . $sql);
+                        }
+                    }
+                    $exec_sql = $sql_call;
+                    $exec_name = ($sql_call_name != '') ? $sql_call_name : ($sql_name . '_call');
+                }
+                $qp = $this->mysql_prepared_par($exec_sql, $exec_name, $sql_array);
                 $sql = $qp->sql;
                 $sql_name = $qp->name;
                 $sql_array = $qp->par;
@@ -3841,6 +3873,14 @@ class sql_db
                     }
                     $done = $stmt->execute();
                     $result = $stmt->get_result();
+                    // drain trailing result sets from CALL so subsequent statements do not hit "Commands out of sync"
+                    while ($stmt->more_results()) {
+                        $stmt->next_result();
+                        $extra = $stmt->get_result();
+                        if ($extra instanceof mysqli_result) {
+                            $extra->free();
+                        }
+                    }
                     // a successful write has no result set, so get_result is false without an error
                     if ($result === false and $done and $stmt->errno == 0) {
                         $result = true;
@@ -3980,6 +4020,7 @@ class sql_db
     {
         $result = new sql_par('');
         $result->name = $sql_name;
+        $sql = ltrim($sql);
         if (str_starts_with($sql, sql::PREPARE . ' ')) {
             $start = strpos($sql, "'") + 1;
             $sql = substr($sql, $start, strrpos($sql, "'") - $start);

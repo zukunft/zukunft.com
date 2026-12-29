@@ -36,9 +36,9 @@ BEGIN
 END;
 
 PREPARE ip_range_update_log_111110_call FROM
-    'SELECT ip_range_update_log_111110 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL ip_range_update_log_111110 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT ip_range_update_log_111110
+CALL ip_range_update_log_111110
        (3,
         2,
         849,

@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE word_delete_log_call FROM
-    'SELECT word_delete_log (?,?,?,?,?,?)';
+    'CALL word_delete_log (?,?,?,?,?,?)';
 
-SELECT word_delete_log
+CALL word_delete_log
        (3,
         3,
         112,

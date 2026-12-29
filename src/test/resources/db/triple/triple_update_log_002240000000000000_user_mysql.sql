@@ -34,9 +34,9 @@ BEGIN
 END;
 
 PREPARE triple_update_log_002240000000000000_user_call FROM
-    'SELECT triple_update_log_002240000000000000_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL triple_update_log_002240000000000000_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT triple_update_log_002240000000000000_user
+CALL triple_update_log_002240000000000000_user
        (3,
         2,
         175,

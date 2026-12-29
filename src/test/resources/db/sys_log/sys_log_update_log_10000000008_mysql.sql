@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE sys_log_update_log_10000000008_call FROM
-    'SELECT sys_log_update_log_10000000008 (?,?,?,?,?,?,?,?)';
+    'CALL sys_log_update_log_10000000008 (?,?,?,?,?,?,?,?)';
 
-SELECT sys_log_update_log_10000000008
+CALL sys_log_update_log_10000000008
        (3,
         2,
         29,

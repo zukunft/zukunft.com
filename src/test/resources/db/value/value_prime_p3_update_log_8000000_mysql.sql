@@ -27,9 +27,9 @@ BEGIN
 END;
 
 PREPARE value_prime_p3_update_log_8000000_call FROM
-    'SELECT value_prime_p3_update_log_8000000 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_prime_p3_update_log_8000000 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_prime_p3_update_log_8000000
+CALL value_prime_p3_update_log_8000000
        (2,
         1,
         286,

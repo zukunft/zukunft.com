@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE component_link_insert_log_110150000_user_call FROM
-    'SELECT component_link_insert_log_110150000_user (?,?,?,?,?,?,?,?)';
+    'CALL component_link_insert_log_110150000_user (?,?,?,?,?,?,?,?)';
 
-SELECT component_link_insert_log_110150000_user
+CALL component_link_insert_log_110150000_user
        (3,
         1,
         840,

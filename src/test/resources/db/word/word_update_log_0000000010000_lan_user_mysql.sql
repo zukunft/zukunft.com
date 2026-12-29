@@ -21,9 +21,9 @@ BEGIN
 END;
 
 PREPARE word_update_log_0000000010000_lan_user_call FROM
-    'SELECT word_update_log_0000000010000_lan_user (?,?,?,?,?,?,?)';
+    'CALL word_update_log_0000000010000_lan_user (?,?,?,?,?,?,?)';
 
-SELECT word_update_log_0000000010000_lan_user
+CALL word_update_log_0000000010000_lan_user
        (3,
         2,
         128,

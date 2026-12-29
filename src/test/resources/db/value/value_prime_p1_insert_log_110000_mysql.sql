@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE value_prime_p1_insert_log_110000_call FROM
-    'SELECT value_prime_p1_insert_log_110000 (?,?,?,?,?,?,?,?,?)';
+    'CALL value_prime_p1_insert_log_110000 (?,?,?,?,?,?,?,?,?)';
 
-SELECT value_prime_p1_insert_log_110000
+CALL value_prime_p1_insert_log_110000
        (3,
         1,
         283,

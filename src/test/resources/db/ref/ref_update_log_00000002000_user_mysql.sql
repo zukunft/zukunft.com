@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE ref_update_log_00000002000_user_call FROM
-    'SELECT ref_update_log_00000002000_user (?,?,?,?,?,?)';
+    'CALL ref_update_log_00000002000_user (?,?,?,?,?,?)';
 
-SELECT ref_update_log_00000002000_user
+CALL ref_update_log_00000002000_user
        (3,
         2,
         242,

@@ -34,10 +34,10 @@ END;
 
 PREPARE value_update_log_0010222_call FROM
 
-    'SELECT value_update_log_0010222
+    'CALL value_update_log_0010222
        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
 
-SELECT value_update_log_0010222
+CALL value_update_log_0010222
        (3,
         1,
         5,

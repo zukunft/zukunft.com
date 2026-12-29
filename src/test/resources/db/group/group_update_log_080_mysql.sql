@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE group_update_log_080_call FROM
-    'SELECT group_update_log_080 (?,?,?,?,?,?,?,?)';
+    'CALL group_update_log_080 (?,?,?,?,?,?,?,?)';
 
-SELECT group_update_log_080
+CALL group_update_log_080
        (2,
         1,
         249,

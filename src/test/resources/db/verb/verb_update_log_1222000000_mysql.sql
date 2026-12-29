@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE verb_update_log_1222000000_call FROM
-    'SELECT verb_update_log_1222000000 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL verb_update_log_1222000000 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT verb_update_log_1222000000
+CALL verb_update_log_1222000000
        (3,
         1,
         140,

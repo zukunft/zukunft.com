@@ -23,9 +23,9 @@ BEGIN
 END;
 
 PREPARE component_link_delete_log_user_call FROM
-    'SELECT component_link_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_link_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_link_delete_log_user
+CALL component_link_delete_log_user
        (3,
         3,
         111,

@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO user_types ( type_name)
          SELECT             _type_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_user_type_id;
+    SELECT LAST_INSERT_ID() INTO @new_user_type_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_type_name,  _type_name,  @new_user_type_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE user_types.user_type_id = @new_user_type_id;
 
+    SELECT @new_user_type_id;
+
 END;
 
 PREPARE user_type_insert_log_1111_call FROM
-    'SELECT user_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
+    'CALL user_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
 
-SELECT user_type_insert_log_1111
+CALL user_type_insert_log_1111
        ('Verified',
         3,
         1,

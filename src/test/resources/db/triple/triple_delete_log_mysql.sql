@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE triple_delete_log_call FROM
-    'SELECT triple_delete_log (?,?,?,?,?,?)';
+    'CALL triple_delete_log (?,?,?,?,?,?)';
 
-SELECT triple_delete_log
+CALL triple_delete_log
        (3,
         3,
         156,
