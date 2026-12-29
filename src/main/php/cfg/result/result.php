@@ -2322,8 +2322,9 @@ class result extends sandbox_value
             $this->outdated = true;
         } else {
             $msg->add(msg_id::RESULT_RECALC_NOT_ONE_NUMBER, [
-                msg_id::VAR_NAME => $this->name(),
-                msg_id::VAR_COUNTER => count($with_number)
+                msg_id::VAR_NAME => $this->name() . ' (' . $this->frm->name() . ')',
+                // with the number of built results e.g. 0/0 if the formula finds no phrases and 0/3 if it finds no numbers
+                msg_id::VAR_COUNTER => count($with_number) . '/' . $res_lst->count()
             ]);
         }
         return $result;

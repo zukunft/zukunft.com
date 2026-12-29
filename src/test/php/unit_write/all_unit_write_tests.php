@@ -324,6 +324,7 @@ class all_unit_write_tests extends all_unit_read_tests
         foreach (files::BASE_DATA_FILES as $filename) {
             $imp_msg = new user_message($usr); // a buffer per file, because only its last message is returned
             $imf->json_file(files::MESSAGE_PATH . $filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
             // TODO Prio 1 merge to the $msg parameter
             $result .= $imp_msg->get_last_message();
         }
@@ -332,6 +333,7 @@ class all_unit_write_tests extends all_unit_read_tests
         foreach (files::BASE_DATA_PATH_FILES as $filename) {
             $imp_msg = new user_message($usr); // a buffer per file, because only its last message is returned
             $imf->json_file($filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
             // TODO Prio 1 merge to the $msg parameter
             $result .= $imp_msg->get_last_message();
         }
@@ -363,6 +365,7 @@ class all_unit_write_tests extends all_unit_read_tests
         foreach (test_files::TEST_DATA_FILES as $filename) {
             $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
             $imf->json_file($filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
             $msg->merge($imp_msg);
         }
 
@@ -371,6 +374,7 @@ class all_unit_write_tests extends all_unit_read_tests
         foreach (test_files::TEST_DATA_FILES_NOT_REVIEWED as $filename) {
             $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
             $imf->json_file($filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
             $msg->merge($imp_msg);
         }
 
@@ -378,6 +382,20 @@ class all_unit_write_tests extends all_unit_read_tests
         log_debug('import test ... done');
 
         return $msg->is_ok();
+    }
+
+    /**
+     * count a file that is imported with a warning like a failed file, so that script/install.sh reports it
+     *
+     * @param string $filename the path of the imported file
+     * @param user_message $imp_msg the messages of only this file
+     */
+    private function count_import_warning(string $filename, user_message $imp_msg): void
+    {
+        $txt = $this->import_warning_text($filename, $imp_msg);
+        if ($txt != '') {
+            log_err($txt);
+        }
     }
 
     /**

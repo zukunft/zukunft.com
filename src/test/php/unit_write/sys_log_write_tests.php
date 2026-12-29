@@ -37,6 +37,7 @@ namespace Zukunft\ZukunftCom\test\php\unit_write;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'sql_db.php';
+include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
@@ -46,6 +47,7 @@ include_once paths::SHARED_TYPES . 'verbs.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
@@ -58,6 +60,8 @@ class sys_log_write_tests
 
     function run(test_cleanup $t): void
     {
+        global $db_con;
+        global $sys;
 
         // init
         $t_sys = new test_sys_log($t);
@@ -77,9 +81,17 @@ class sys_log_write_tests
         $sys_log->description = sys_log_functions::TEST_COM;
         $t->assert_update($test_name, $sys_log, $msg, [sql_type::LOG]);
 
+        // e.g. a pod whose cached types are older than the function
+        $test_name = 'a function that is missing in the cached types is taken from the database and not added again';
+        $slg = new sys_log();
+        $slg->set_function_by_name(sys_log_functions::TEST_NAME, $msg);
+        $t->assert($test_name, $slg->function_id, $sys_log->id(), $t::TIMEOUT_LIMIT_DB);
+
 
         // cleanup - fallback delete
         $t_sys->cleanup($ts);
+        // the check above has added the removed function to the types
+        $sys->typ_lst->sys_log_fnc->load($db_con, $msg);
 
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(sandbox::class));
