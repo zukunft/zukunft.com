@@ -11,6 +11,7 @@ final class OpenApiContractTest extends TestCase
     private const string SPEC_REL_PATH = 'src/main/resources/openapi/zukunft_com_api.yaml';
     private const string API_REL_PATH = 'api';
     private const array HTTP_METHODS = ['get', 'post', 'put', 'delete', 'patch'];
+    private const array METHOD_CHECKING_CONTROLLERS = ['job', 'json', 'updatePut', 'word'];
 
     public function test_all_api_directories_and_openapi_base_paths_match(): void
     {
@@ -86,6 +87,30 @@ final class OpenApiContractTest extends TestCase
         $this->assertSame([], $missing, 'Explicit controller HTTP method(s) missing from OpenAPI spec');
     }
 
+    public function test_method_checking_controllers_have_no_stale_openapi_methods(): void
+    {
+        $spec = $this->parse_spec(ROOT_PATH . self::SPEC_REL_PATH);
+        $controller_methods = [];
+        foreach (self::METHOD_CHECKING_CONTROLLERS as $dir) {
+            $code = (string)file_get_contents(ROOT_PATH . self::API_REL_PATH . '/' . $dir . '/index.php');
+            $controller_methods[$dir] = $this->controller_handled_methods($code);
+        }
+
+        $stale = $this->find_stale_methods($spec['base_methods'], $controller_methods);
+
+        $this->assertSame([], $stale, 'OpenAPI documents HTTP method(s) not handled by controller');
+    }
+
+    public function test_stale_method_detector_flags_unhandled_post_on_job(): void
+    {
+        $stale = $this->find_stale_methods(
+            ['job' => ['get', 'post', 'put']],
+            ['job' => ['get', 'put']]
+        );
+
+        $this->assertSame(['job POST'], $stale);
+    }
+
     public function test_broken_ref_detector_reports_unknown_schema(): void
     {
         $broken = $this->find_broken_refs(
@@ -112,6 +137,47 @@ final class OpenApiContractTest extends TestCase
         }
         sort($dirs);
         return $dirs;
+    }
+
+    /**
+     * Collect HTTP methods handled by a controller script. GET is always included because it is the
+     * default fallback and often not compared explicitly.
+     *
+     * @return list<string>
+     */
+    private function controller_handled_methods(string $code): array
+    {
+        $methods = ['get'];
+        if (preg_match_all('/[!=]==?\s*rest_ctrl::(GET|POST|PUT|DELETE|PATCH)\b/', $code, $matches) > 0) {
+            foreach (array_unique($matches[1]) as $method) {
+                $method_lc = strtolower($method);
+                if (!in_array($method_lc, $methods, true)) {
+                    $methods[] = $method_lc;
+                }
+            }
+        }
+        sort($methods);
+        return $methods;
+    }
+
+    /**
+     * @param array<string, list<string>> $spec_base_methods
+     * @param array<string, list<string>> $controller_methods
+     * @return list<string>
+     */
+    private function find_stale_methods(array $spec_base_methods, array $controller_methods): array
+    {
+        $stale = [];
+        foreach ($controller_methods as $dir => $handled) {
+            $documented = $spec_base_methods[$dir] ?? [];
+            foreach ($documented as $method) {
+                if (!in_array($method, $handled, true)) {
+                    $stale[] = $dir . ' ' . strtoupper($method);
+                }
+            }
+        }
+        sort($stale);
+        return $stale;
     }
 
     /**

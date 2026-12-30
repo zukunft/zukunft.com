@@ -1566,7 +1566,7 @@ paths:
                 type: string
                 description: Error message
       requestBody:
-        description: 'job update action e.g. {"id": 1, "action": "job_cancel"}'
+        description: 'job update action e.g. {"id": 1, "action": "ajc"}'
         required: true
         content:
           application/json:
@@ -1581,7 +1581,12 @@ paths:
                   format: int64
                 action:
                   type: string
-                  example: job_cancel
+                  enum:
+                    - aju
+                    - ajd
+                    - ajc
+                  description: 'action code from url_var: aju (increase priority, admin only), ajd (reduce priority), ajc (cancel the job)'
+                  example: ajc
                 user_id:
                   type: integer
                   format: int64
