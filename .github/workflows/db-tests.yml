@@ -7,6 +7,10 @@ on:
     branches: [develop]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -14,6 +18,7 @@ jobs:
   postgres-tests:
     name: PostgreSQL 17 DB Unit & Coding Rules
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     services:
       postgres:
@@ -89,11 +94,11 @@ jobs:
 
       - name: Start local PHP server
         run: |
-          nohup php -S 127.0.0.1:8080 >/tmp/php-server.log 2>&1 &
+          PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8080 >/tmp/php-server.log 2>&1 &
           echo $! > /tmp/php-server.pid
           for i in $(seq 1 30); do
             if python3 -c "import socket; s = socket.create_connection(('127.0.0.1', 8080), 1); s.close()" 2>/dev/null; then
-              echo "PHP server listening on 127.0.0.1:8080"
+              echo "PHP server listening on 127.0.0.1:8080 (workers=4)"
               exit 0
             fi
             sleep 0.5
@@ -102,14 +107,62 @@ jobs:
           cat /tmp/php-server.log || true
           exit 1
 
+      - name: Helper to verify test summary counters
+        run: |
+          cat <<'PY' > /tmp/check_test_summary.py
+          import pathlib, re, sys
+
+          log_path = sys.argv[1]
+          label = sys.argv[2]
+          text = pathlib.Path(log_path).read_text(encoding="utf-8", errors="replace")
+
+          patterns = {
+              "timeouts": re.compile(r"^(\d+) timeouts\s*$", re.MULTILINE),
+              "test errors": re.compile(r"^(\d+) test errors\s*$", re.MULTILINE),
+              "internal errors": re.compile(r"^(\d+) internal errors\s*$", re.MULTILINE),
+          }
+
+          failed = False
+          summary = {}
+          for key, pat in patterns.items():
+              matches = pat.findall(text)
+              if not matches:
+                  print(f"::error::{label}: missing '{key}' summary line in {log_path}")
+                  failed = True
+              else:
+                  count = int(matches[-1])
+                  summary[key] = count
+                  if count != 0:
+                      print(f"::error::{label}: reported {count} {key}")
+                      failed = True
+
+          print(f"{label} summary: {summary}")
+          if failed:
+              sys.exit(1)
+          PY
+
       - name: Reset and seed database
-        run: php test/reset_db.php
+        id: reset
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 1200 php -d output_buffering=0 -d implicit_flush=1 test/reset_db.php 2>&1 | tee /tmp/reset_db.log
+          python3 /tmp/check_test_summary.py /tmp/reset_db.log "reset_db.php"
 
       - name: Run internal unit tests
-        run: php test/test_unit.php
+        id: unit
+        if: steps.reset.outcome == 'success'
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 300 php -d output_buffering=0 -d implicit_flush=1 test/test_unit.php 2>&1 | tee /tmp/test_unit.log
+          python3 /tmp/check_test_summary.py /tmp/test_unit.log "test_unit.php"
 
       - name: Run coding rule checks
-        run: php test/test_coding_rules.php
+        id: coding_rules
+        if: always() && steps.reset.outcome == 'success'
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 300 php -d output_buffering=0 -d implicit_flush=1 test/test_coding_rules.php 2>&1 | tee /tmp/test_coding_rules.log
+          python3 /tmp/check_test_summary.py /tmp/test_coding_rules.log "test_coding_rules.php"
 
       - name: Show PHP server log on failure
         if: failure()
