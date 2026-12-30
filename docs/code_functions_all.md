@@ -11759,7 +11759,8 @@
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
     \-- 1
         \-- view_link_type_list - @return int the database id of the default view link type
-        \-- user_type_list - 
+        \-- user_type_list - prepared for user-specific types and not used yet; keep this class so it is not deleted as 
+                unused code
     \-- selector
         \-- component_link_type_list - create the HTML code to select a component link type
         \-- component_type_list - create the HTML code to select a component type

@@ -101,7 +101,7 @@ class install_steps_tests
     // the same call whose errors are counted (runAndCountErrors) or "$WWW_ROOT/script/server_admin.sh"
     // update-pinned-pages, so that a comment or the path of the sudoers entry is no step
     const string INSTALL_SCRIPT_PATTERN
-        = '/^\s*(?:runAndCountErrors )?(?:php |runPhp )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
+        = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?(?:php |runPhp )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
     // a php script of the program that runs as root: in install.sh without runPhp, in the container without the user
     // www-data and in the role without runuser, because root would follow a link of the web user e.g. in its cache
     const array ROOT_PHP_PATTERNS = [
@@ -212,7 +212,27 @@ class install_steps_tests
         'rememberPackages', 'aptGet', 'updateDebian', 'setPostgresUser', 'startProgress', 'stopProgress',
         'showProgress', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
         'removeExistingPod', 'restoreEnv', 'cloneCheckout', 'hasProgram', 'hasGitDir', 'isInstalled', 'wwwRootFiles',
-        'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall', self::INSTALL_DATA_V002, self::INSTALL_LOAD];
+        'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall', self::INSTALL_DATA_V002, self::INSTALL_LOAD,
+        self::INSTALL_TEST, 'withAdminLogin'];
+    // the setup, the tests and the full load with a php that only names its script and the password that it gets;
+    // without the password of the developer, which the .env gives to the process of this test
+    const string TESTS_LOGIN_CALL = 'unset ADMIN_PW; ENV=%s; IMPORT_DIR=; '
+        . 'runPhp() { echo "${1##*/} pw=$(printenv ADMIN_PW)"; }; '
+        . self::INSTALL_SETUP . '; ' . self::INSTALL_TEST . '; ' . self::INSTALL_LOAD;
+    const string TESTS_LOGIN_PATTERN = '/^\S+\.php pw=.*$/m';
+    const array TESTS_LOGIN_DEV = ['reset_db.php pw=', 'test.php pw=' . self::SAMPLE_ADMIN_PW,
+        'test.php pw=' . self::SAMPLE_ADMIN_PW, 'test_full_load.php pw=' . self::SAMPLE_ADMIN_PW,
+        'import_v0.0.2.php pw='];
+    const array TESTS_LOGIN_PROD = ['reset_db.php pw=', 'import_v0.0.2.php pw='];
+    // the tests end with an error, which the install names with the failed command
+    const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; FINISHED=true; trap showResult EXIT; runPhp() { :; }; '
+        . self::INSTALL_SETUP . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
+    const string ROLE_ADMIN_PW = 'vault_admin_pw';
+    const string ANSIBLE_STDIN = 'stdin';
+    // reads the .env of a folder like the program and shows two of its values
+    const string ENV_READ_CODE = 'function log_err(string $txt): void {} define("ROOT_PATH", $argv[1]); '
+        . 'require $argv[2]; echo ADMIN_PW . "|" . getenv(ENV_ALLOW_SETUP);';
+    const string ENV_READ_CALL = 'export ADMIN_PW="$1" ZUKUNFT_ALLOW_SETUP=true; shift; "$@"';
     // the function of install.sh with the folder of the files of 0.0.2 and how the role gets this folder
     const string INSTALL_DATA_V002 = 'dataFolderV002';
     const string INSTALL_ROLE_V002 = '-e "{\"zukunft_v002_dir\": \"$(' . self::INSTALL_DATA_V002 . ')\"}"';
@@ -631,7 +651,11 @@ class install_steps_tests
     // container e.g. docker compose exec app php test/reset_db.php
     const string INSTALL_DOCKER = 'installZukunftInDocker';
     const string DOCKER_SCRIPT_PATTERN
-        = '/^\s*(?:runAndCountErrors )?docker compose exec (?:-u www-data )?app (?:php|bash) (\S+)( [a-z-]+)?/m';
+        = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?docker compose exec (?:-e ADMIN_PW )?(?:-u www-data )?app '
+        . '(?:php|bash) (\S+)( [a-z-]+)?/m';
+    // the script of the container that gets the login of the web tests, without the value, which ps would show
+    const string DOCKER_LOGIN_STEP
+        = 'withAdminLogin docker compose exec -e ADMIN_PW -u www-data app php ' . self::FULL_LOAD_STEP;
     // the cache folder for the www-data of the container, like install.sh creates it for the web user of the server
     const string DOCKER_CACHE_STEP = 'docker compose exec app install -d -o www-data -g www-data -m 0750 cache';
     const string DOCKER_ERROR_LOG_STEP
@@ -959,6 +983,7 @@ class install_steps_tests
         $this->run_apache($t, $ts);
         $this->run_waf($t, $ts);
         $this->run_env_secrets($t, $ts);
+        $this->run_tests_login($t, $ts);
         $this->run_file_rights($t, $ts);
         $this->run_log_files($t, $ts);
         $this->run_web_user($t, $ts);
@@ -1948,6 +1973,82 @@ class install_steps_tests
         $test_name = '... but not a step that only blanks the logins';
         $missing = $this->missing_texts(self::SAMPLE_ENV_BLANK_LOGINS, self::DB_SETUP_OFF_STEPS);
         $t->assert($test_name, $missing, self::DB_SETUP_OFF_STEPS);
+    }
+
+    /**
+     * the install gives the password of the admin only to the process of the tests, never to a file or the log
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_tests_login(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'login of the web tests');
+        $folder = $this->set_env_copy();
+        mkdir($folder . self::WWW_FOLDER);
+        $env_file = $folder . self::ENV_FILE;
+        $env_text = ENV_ADMIN_PW . '=' . self::SAMPLE_ADMIN_PW . "\n";
+
+        // e.g. the tests of the login would else be skipped, because the setup removes the password from the .env
+        $test_name = 'install.sh gives the password of the admin to the tests, but not to the script after them';
+        file_put_contents($env_file, $env_text);
+        [, $output] = $this->run_install($folder, sprintf(self::TESTS_LOGIN_CALL, ENV_DEV));
+        preg_match_all(self::TESTS_LOGIN_PATTERN, $output, $matches);
+        $t->assert($test_name, $matches[0], self::TESTS_LOGIN_DEV);
+        $test_name = '... and not to the .env';
+        $t->assert_text_not_contains($test_name, (string)file_get_contents($env_file), self::SAMPLE_ADMIN_PW);
+        $test_name = '... and on prod to no script';
+        file_put_contents($env_file, $env_text);
+        [, $output] = $this->run_install($folder, sprintf(self::TESTS_LOGIN_CALL, ENV_PROD));
+        preg_match_all(self::TESTS_LOGIN_PATTERN, $output, $matches);
+        $t->assert($test_name, $matches[0], self::TESTS_LOGIN_PROD);
+        $test_name = '... and never to the log, also if the tests stop with an error';
+        file_put_contents($env_file, $env_text);
+        [, $output] = $this->run_install($folder, self::TESTS_LOGIN_FAILED_CALL);
+        $t->assert_text_contains($test_name, $output, 'finished with 2 error(s)');
+        $t->assert_text_not_contains($test_name, $output, self::SAMPLE_ADMIN_PW);
+        $test_name = '... and in docker only to the full load';
+        $install_text = (string)file_get_contents(test_files::INSTALL_SCRIPT);
+        $docker_text = $this->install_function($install_text, self::INSTALL_DOCKER);
+        $t->assert_text_contains($test_name, $docker_text, self::DOCKER_LOGIN_STEP);
+        $t->assert($test_name, substr_count($docker_text, ENV_ADMIN_PW), 1);
+
+        // ansible would else write the password to the system log of the server
+        $test_name = 'the role gives the password only to the tests and never shows it';
+        $tasks = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK];
+        $login_tasks = array_filter($tasks, fn(array $task) => str_contains((string)json_encode($task), self::ROLE_ADMIN_PW));
+        $steps = $this->tasks_steps($login_tasks, dirname(test_files::ANSIBLE_MAIN_TASKS));
+        $t->assert($test_name, $steps, [self::TEST_STEP, self::FULL_LOAD_STEP]);
+        $t->assert($test_name, array_column($login_tasks, self::ANSIBLE_NO_LOG), [true, true]);
+        $test_name = '... nor as a parameter, which is visible in ps';
+        $commands = array_column($login_tasks, self::ANSIBLE_COMMAND);
+        $stdin = '{{ ' . self::ROLE_ADMIN_PW . ' }}';
+        $t->assert($test_name, array_column($commands, self::ANSIBLE_STDIN), [$stdin, $stdin]);
+        $t->assert_text_not_contains($test_name, implode(array_column($commands, self::ANSIBLE_CMD)), self::ROLE_ADMIN_PW);
+
+        $test_name = 'the program uses the password of its process if the .env has none';
+        copy(ROOT_PATH . VERSION_FILE, $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR . VERSION_FILE);
+        file_put_contents($env_file, ENV_ADMIN_PW . "=\n" . ENV_ALLOW_SETUP . "=\n");
+        $t->assert($test_name, $this->env_read($folder, self::SAMPLE_ADMIN_PW), self::SAMPLE_ADMIN_PW . '|');
+        // negative: the permission of the setup is only given by the .env
+        $test_name = '... but not another value of its process, e.g. the switched off setup, and no password if both have none';
+        $t->assert($test_name, $this->env_read($folder, ''), '|');
+        $test_name = '... and the password of the .env wins';
+        file_put_contents($env_file, $env_text . ENV_ALLOW_SETUP . "=\n");
+        $t->assert($test_name, $this->env_read($folder, self::SAMPLE_KEPT_PW), self::SAMPLE_ADMIN_PW . '|');
+        $this->remove_folder($folder);
+    }
+
+    /**
+     * @param string $folder the temp folder of set_env_copy() with a .env and the web root
+     * @param string $password the password of the admin that the process gets by its environment
+     * @return string the password of the admin and the permission of the setup as the program reads them
+     */
+    private function env_read(string $folder, string $password): string
+    {
+        $www_root = $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR;
+        $call = [$password, PHP_BINARY, '-r', self::ENV_READ_CODE, '--', $www_root, paths::SHARED_CONST . 'env.php'];
+        return $this->run_bash($folder, ['-c', self::ENV_READ_CALL, 'bash', ...$call])[1];
     }
 
     /**
