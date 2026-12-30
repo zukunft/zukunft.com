@@ -193,6 +193,7 @@ math_function_report: $mth
 message: $ui_msg
 number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
 pdf_writer: $pdf, $pdf_log
+phpunit_suite: $phu
 phr_ids: $ids, $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui
 phrase_kinds: $knd, $knd_loop, $no_kinds

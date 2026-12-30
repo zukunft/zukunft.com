@@ -62,6 +62,7 @@ include_once test_paths::UNIT . 'formula_list_tests.php';
 include_once test_paths::UNIT . 'pod_check_tests.php';
 include_once test_paths::UNIT . 'status_mail_tests.php';
 include_once test_paths::UNIT . 'test_processes_tests.php';
+include_once test_paths::UNIT . 'phpunit_tests.php';
 include_once test_paths::UNIT . 'result_list_tests.php';
 include_once test_paths::UNIT . 'triple_tests.php';
 include_once test_paths::UNIT . 'user_tests.php';
@@ -183,6 +184,7 @@ use Zukunft\ZukunftCom\test\php\unit\install_steps_tests;
 use Zukunft\ZukunftCom\test\php\unit\server_admin_tests;
 use Zukunft\ZukunftCom\test\php\unit\pod_check_tests;
 use Zukunft\ZukunftCom\test\php\unit\test_processes_tests;
+use Zukunft\ZukunftCom\test\php\unit\phpunit_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_view_tests;
@@ -406,8 +408,7 @@ class a_selected_test extends all_unit_tests
         // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
         // and the markdown of a page keeps the space between two links e.g. of the unit CO2-eq kg
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
-        // and the compare of an api answer leaves out the sandbox usage of a user
-        new lib_tests()->run($this);
+        //new lib_tests()->run($this);
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
         //new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
@@ -417,7 +418,7 @@ class a_selected_test extends all_unit_tests
         // only an admin or the system saves an ip range, also by the import (security finding 3)
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the refused database reset
-        // and the fields that a user may send are those that the import reads
+        // and the coverage report with the PHPUnit tests
         new coding_rule_tests()->run($this);
         // a page cut by the time limit of the pod does not replace the snapshot of the complete page
         // and the last loading step of a cut page names where the pod has stopped (log 2026-12-18_npp_page_loading.md)
@@ -448,6 +449,8 @@ class a_selected_test extends all_unit_tests
         // and the timeout limit times the parallel groups
         // and the detail of a calculator step in the progress line, built only if the line is written
         //new test_processes_tests()->run($this);
+        // the PHPUnit tests within test.php, so that they count in docs/code_test_coverage.md
+        new phpunit_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         // and the delete of a link with another statement name than the add
@@ -463,7 +466,8 @@ class a_selected_test extends all_unit_tests
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         //new user_tests()->run($this);
         //new user_list_tests()->run($this);
-        //new base_object_tests()->run($this);
+        // the backend update of a text id object
+        new base_object_tests()->run($this);
         // the translation code of sandbox moved to sandbox_translation (group translation wave 1)
         // and a sandbox row of another owner without a warning that the user ids do not match
         //new sandbox_tests()->run($this);
@@ -516,7 +520,7 @@ class a_selected_test extends all_unit_tests
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
         // and the source in the changed fields of a value compared with the standard row
         // and the pod settings without a database read
-        new value_tests()->run($this);
+        //new value_tests()->run($this);
         // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
         //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
@@ -524,7 +528,7 @@ class a_selected_test extends all_unit_tests
         // the city population formula with sum( instead of the html entity of country.json
         //new formula_calc_tests()->run($this);
         // the formulas of a phrase and of a phrase list ordered by their id
-        new formula_list_tests()->run($this);
+        //new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
@@ -552,14 +556,13 @@ class a_selected_test extends all_unit_tests
         // and two triples of one file with the same link but different names
         // and the response time of the progress messages read once per import
         // and a normal user may import a json by the api (log 2026-12-22_import_menu.md)
-        // and the json of a user with a field that the import does not read is refused
-        new import_tests()->run($this);
+        //new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         // and an answer that cannot be saved is reported without a php warning
         new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
         //new db_setup_tests()->run($this);
-        new api_tests()->run_openapi_test($this);
+        //new api_tests()->run_openapi_test($this);
         // the static start page in the language of the page and its links e.g. "Deutsch" to index_de.html
         // and the import section of the edit menu (log 2026-12-22_import_menu.md)
         //new base_ui_tests()->run($this);
@@ -841,7 +844,7 @@ class a_selected_test extends all_unit_tests
             //new term_list_read_tests()->run($this);
             // the seed value of Switzerland only loaded, so that the test never writes (test_installation.php)
             // and the pod settings decided by the phrases of the database
-            new value_read_tests()->run($this);
+            //new value_read_tests()->run($this);
             // the inhabitants of all years, which needs the seed values without an exclusion of the test user
             // and the next page of a paged load decided by the rows read from the database
             //new value_list_read_tests()->run($this);
@@ -882,7 +885,7 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             // and the system formulas of api/typeLists ordered by their id
-            new api_tests()->run($this);
+            //new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
 
@@ -1007,7 +1010,7 @@ class a_selected_test extends all_unit_tests
             //new ref_write_url_tests()->run($this);
             // the add value pages of a write run without the base words in the request cache, like on a pod
             // and the calculator change of an input of the poverty loss resorts the start page only for usr1 (recalc)
-            new value_write_url_tests()->run($this);
+            //new value_write_url_tests()->run($this);
             // the user add gives guest and active (security 15)
             //new signup_write_url_tests()->run($this);
             //new login_write_url_tests()->run($this);
@@ -1078,7 +1081,7 @@ class a_selected_test extends all_unit_tests
             //new source_write_tests()->run($this);
             //new export_write_tests()->run($this);
             // a user without login may not upload a json, a normal user may (log 2026-12-22_import_menu.md)
-            new import_upload_write_tests()->run($this);
+            //new import_upload_write_tests()->run($this);
             //new ref_write_tests()->run($this);
             //new value_write_tests()->run($this);
             //new value_list_write_tests()->run($t);
@@ -1121,7 +1124,7 @@ class a_selected_test extends all_unit_tests
             //new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor,
             // which needs the import right and a body within the import limit (security findings 3 and 17)
-            new import_write_tests()->run_api_json($this);
+            //new import_write_tests()->run_api_json($this);
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
             // which also renews the XBRL json of the db setup
             // the XBRL unit Tonne as the word tonne of units.json, so the json of the db setup equals the converted fileset
