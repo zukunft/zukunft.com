@@ -53,6 +53,22 @@ if ($version[0] < 8) {
     }
 }
 
+// register Composer PSR-4 autoloading (with a zero-dependency fallback when vendor/ is absent)
+if (is_file(ROOT_PATH . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php')) {
+    include_once ROOT_PATH . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
+} else {
+    spl_autoload_register(static function (string $class): void {
+        $prefix = 'Zukunft\\ZukunftCom\\';
+        if (str_starts_with($class, $prefix)) {
+            $file = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR
+                . str_replace('\\', DIRECTORY_SEPARATOR, substr($class, strlen($prefix))) . '.php';
+            if (is_file($file)) {
+                include_once $file;
+            }
+        }
+    });
+}
+
 // set all path for the frontend program code here at once
 const WEB_CONST = WEB . 'const' . DIRECTORY_SEPARATOR;
 include_once WEB_CONST . 'paths.php';
