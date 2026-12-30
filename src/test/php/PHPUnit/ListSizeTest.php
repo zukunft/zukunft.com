@@ -15,7 +15,6 @@ include_once WEB . 'const/paths.php';
 include_once WEB . 'helper/list_size.php';
 
 use PHPUnit\Framework\TestCase;
-use stdClass;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\web\helper\list_size;
@@ -69,8 +68,7 @@ final class ListSizeTest extends TestCase
                 return $names[1] === words::INITIAL ? $this->short : $this->more;
             }
         };
-        $ui_sys = new stdClass();
-        $ui_sys->cfg = $cfg;
+        $ui_sys = (object)['cfg' => $cfg];
         $msg = new user_message();
         $this->assertSame(self::SHORT_LIST_CONFIGURED, list_size::short_list($msg), $test_name);
         $this->assertSame(self::MORE_LIST_CONFIGURED, list_size::more_list($msg), $test_name);
