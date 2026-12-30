@@ -212,7 +212,7 @@ class word extends sandbox_code_id
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
         if ($map_msg->is_ok()) {
-            if (array_key_exists(url_var::PLURAL, $url_array)) {
+            if (array_key_exists(url_var::PLURAL, $url_array) and !is_array($url_array[url_var::PLURAL])) {
                 $this->plural = $url_array[url_var::PLURAL];
             } else {
                 $this->plural = null;
