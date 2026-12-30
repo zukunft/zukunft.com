@@ -7436,11 +7436,14 @@ class test_base
     function api_login(): bool
     {
         $result = false;
-        $cookie_file = $this->login_admin_cookie();
+        $token = '';
+        $cookie_file = $this->login_admin_cookie($token);
         if ($cookie_file != '') {
             // the cookie file is kept for the whole test run so that every
             // api call of this process is done with the admin session
             $this->api_login_cookie_file = $cookie_file;
+            // only here, because each other login of a test has a session and a token of its own
+            $this->api_login_token = $token;
             rest_call::set_session_cookie_file($cookie_file);
             rest_call::set_session_token($this->api_login_token);
             $result = true;
@@ -7474,11 +7477,12 @@ class test_base
      * the admin user is used, because on a fresh setup this is the only user
      * with a password (see sql_db->add_admin_users_from_env)
      *
+     * @param string $token set to the anti csrf token of the session, which the api write calls of this session send
      * @return string the path of the session cookie file, or '' if the login is
      *                not possible (missing curl or admin credentials); the caller
      *                must unlink the returned file after use
      */
-    private function login_admin_cookie(): string
+    private function login_admin_cookie(string &$token = ''): string
     {
         $cookie_file = '';
         if (!function_exists('curl_init')) {
@@ -7524,10 +7528,6 @@ class test_base
                     $this->dsp_warning('the login of the admin user for the web tests has failed');
                     unlink($cookie_file);
                     $cookie_file = '';
-                } else {
-                    // remember the anti csrf token of the session so that it can be sent
-                    // with the api write calls of this session (see api_login)
-                    $this->api_login_token = $token;
                 }
             }
         }
@@ -7748,10 +7748,31 @@ class test_base
     }
 
     /**
+     * create a page part without the admin session of api_login, because the api answers a call with a session for the
+     * user of the session and not for the visitor whom the frontend names (user::get)
+     *
+     * @param callable $create the function that creates the html code with api calls of the frontend
+     * @return string the html code as the visitor sees it
+     */
+    function html_without_session(callable $create): string
+    {
+        rest_call::set_session_cookie_file('');
+        rest_call::set_session_token('');
+        try {
+            $result = $create();
+        } finally {
+            // also after an exception, because the next tests need the session
+            rest_call::set_session_cookie_file($this->api_login_cookie_file);
+            rest_call::set_session_token($this->api_login_token);
+        }
+        return $result;
+    }
+
+    /**
      * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
      * another page or program that has no session of this pod, to test the session check of a change
      *
-     * @param string $url the complete url of the entry point with the id e.g. api/word/0
+     * @param string $url the complete url of the entry point with the id e.g. api/word/?id=0
      * @param string $token the anti csrf token sent in its header, empty to send none
      * @param bool $with_session false to send the request without the session cookie
      * @param array $extra_headers e.g. the headers of the own frontend (rest_call::frontend_headers)

@@ -406,7 +406,8 @@ class a_selected_test extends all_unit_tests
         // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
         // and the markdown of a page keeps the space between two links e.g. of the unit CO2-eq kg
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
-        //new lib_tests()->run($this);
+        // and the compare of an api answer leaves out the sandbox usage of a user
+        new lib_tests()->run($this);
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
         //new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
@@ -416,7 +417,8 @@ class a_selected_test extends all_unit_tests
         // only an admin or the system saves an ip range, also by the import (security finding 3)
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the refused database reset
-        //new coding_rule_tests()->run($this);
+        // and the fields that a user may send are those that the import reads
+        new coding_rule_tests()->run($this);
         // a page cut by the time limit of the pod does not replace the snapshot of the complete page
         // and the last loading step of a cut page names where the pod has stopped (log 2026-12-18_npp_page_loading.md)
         //new coding_rule_tests()->html_cut_page_tests($this);
@@ -550,13 +552,14 @@ class a_selected_test extends all_unit_tests
         // and two triples of one file with the same link but different names
         // and the response time of the progress messages read once per import
         // and a normal user may import a json by the api (log 2026-12-22_import_menu.md)
-        //new import_tests()->run($this);
+        // and the json of a user with a field that the import does not read is refused
+        new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         // and an answer that cannot be saved is reported without a php warning
         new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
         //new db_setup_tests()->run($this);
-        //new api_tests()->run_openapi_test($this);
+        new api_tests()->run_openapi_test($this);
         // the static start page in the language of the page and its links e.g. "Deutsch" to index_de.html
         // and the import section of the edit menu (log 2026-12-22_import_menu.md)
         //new base_ui_tests()->run($this);
@@ -1004,7 +1007,7 @@ class a_selected_test extends all_unit_tests
             //new ref_write_url_tests()->run($this);
             // the add value pages of a write run without the base words in the request cache, like on a pod
             // and the calculator change of an input of the poverty loss resorts the start page only for usr1 (recalc)
-            //new value_write_url_tests()->run($this);
+            new value_write_url_tests()->run($this);
             // the user add gives guest and active (security 15)
             //new signup_write_url_tests()->run($this);
             //new login_write_url_tests()->run($this);
@@ -1075,7 +1078,7 @@ class a_selected_test extends all_unit_tests
             //new source_write_tests()->run($this);
             //new export_write_tests()->run($this);
             // a user without login may not upload a json, a normal user may (log 2026-12-22_import_menu.md)
-            //new import_upload_write_tests()->run($this);
+            new import_upload_write_tests()->run($this);
             //new ref_write_tests()->run($this);
             //new value_write_tests()->run($this);
             //new value_list_write_tests()->run($t);
@@ -1118,7 +1121,7 @@ class a_selected_test extends all_unit_tests
             //new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor,
             // which needs the import right and a body within the import limit (security findings 3 and 17)
-            //new import_write_tests()->run_api_json($this);
+            new import_write_tests()->run_api_json($this);
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
             // which also renews the XBRL json of the db setup
             // the XBRL unit Tonne as the word tonne of units.json, so the json of the db setup equals the converted fileset
