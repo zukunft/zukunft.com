@@ -504,6 +504,26 @@ class import_tests
         $t->assert_true($test_name, $imp->body_refused($body_ok . ' ', $limit_mb, $body_msg));
         $test_name = '... and tells the user the limit';
         $t->assert_msg_false($test_name, $body_msg, 'import limit of ' . $limit_mb . ' MB');
+        // a field that the import does not read would be lost without a message
+        $fld_msg = new user_message($t->usr_normal);
+        $fld_json = array_fill_keys(import::FIELDS, []);
+        $test_name = 'a user may send a json with all fields of the import';
+        $t->assert_false($test_name, $imp->fields_refused($fld_json, $fld_msg));
+        $test_name = '... without a message';
+        $t->assert_msg($test_name, $fld_msg);
+        $test_name = '... but not with a field that the import does not read';
+        $fld_json[json_fields::TYPE_NAME] = '';
+        $fld_json[json_fields::USER_ID] = 0;
+        $t->assert_true($test_name, $imp->fields_refused($fld_json, $fld_msg));
+        $test_name = '... and the message names each of these fields';
+        $t->assert_text_contains($test_name, $fld_msg->all_message_text(), '"' . json_fields::TYPE_NAME . '"');
+        $t->assert_text_contains($test_name, $fld_msg->all_message_text(), '"' . json_fields::USER_ID . '"');
+        $test_name = '... and nothing of the json is imported';
+        $fld_msg = new user_message($t->usr_normal);
+        ob_start(); // the import writes its progress for the console
+        $done = $imp->put_json(json_encode($fld_json), $fld_msg, true);
+        ob_end_clean();
+        $t->assert_false($test_name, $done);
 
         // the names of an import file are in the default language, whatever the language of the request
         $t->subheader($ts . 'language');

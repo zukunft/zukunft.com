@@ -2396,6 +2396,11 @@ class lib_tests
         $result = $t->json_remove_volatile($json_with_log_fnc);
         $t->assert("json remove volatile log function list", $result, ['a' => 1]);
 
+        // the sandbox usage of a user depends on the tests before, but the other fields are compared
+        $test_name = 'json remove volatile sandbox usage';
+        $result = $t->json_remove_volatile([json_fields::ID => 1, json_fields::USES_SANDBOX => true]);
+        $t->assert($test_name, $result, [json_fields::ID => 1]);
+
         // the auto update writes the api answer with the fields that only the frontend gets, because the ui tests
         // read e.g. the type list cache from the expected file (test_api::assert_api_compare)
         $test_name = 'the type list cache of the ui tests has the usage of a language';

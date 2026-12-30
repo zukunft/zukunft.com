@@ -2683,6 +2683,8 @@
             rent process for continuous timestamp reporting in /import/import.php
     \-- body_refused - section for function body_refused not yet defined that it should be use to apply the time of the 
             parent process for continuous timestamp reporting in /import/import.php
+    \-- fields_refused - section for function fields_refused not yet defined that it should be use to apply the time of 
+            the parent process for continuous timestamp reporting in /import/import.php
     \-- put_json_direct - section for function put_json_direct not yet defined that it should be use to apply the time o
             f the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object - section for function get_data_object is expected to be set and get in /import/import.php
@@ -7184,6 +7186,8 @@
         \-- import - @param float $limit_mb the import limit e.g. of limit_mb()
     \-- body_refused
         \-- import - public, because it decides if the json of api/json PUT is imported, so it is unit tested
+    \-- fields_refused
+        \-- import - public, because it decides if the json of a user is imported, so it is unit tested
     \-- put_json_direct
         \-- import - drop a zukunft.com json message direct to the database
     \-- get_data_object

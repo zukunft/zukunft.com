@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2403 of 7041 public functions have at least 2 unit test calls; the 4422 functions below do not; the 216 functions of the last section are called nowhere
+2404 of 7042 public functions have at least 2 unit test calls; the 4422 functions below do not; the 216 functions of the last section are called nowhere
 
-## 1635 functions of main backend have no test at all
+## 1634 functions of main backend have no test at all
 
 ```
 \-- access_log
@@ -497,7 +497,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- display_progress - 0 unit test calls
     \-- end - 0 unit test calls shared by 3 classes
     \-- limit_mb - 0 unit test calls
-    \-- put_json - 0 unit test calls
     \-- put_upload - 0 unit test calls
     \-- put_yaml - 0 unit test calls
     \-- save_per_sec - 0 unit test calls
@@ -2822,7 +2821,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1279 functions of main backend have incomplete tests
+## 1280 functions of main backend have incomplete tests
 
 ```
 \-- access_log
@@ -3218,6 +3217,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_message - 1 unit test calls
     \-- limit_bytes - 1 unit test calls
     \-- progress_due - 3 unit test calls shared by 2 classes
+    \-- put_json - 1 unit test calls
     \-- status_text - 3 unit test calls shared by 3 classes
 \-- import_convert_xbrl
     \-- convert_facts - 1 unit test calls

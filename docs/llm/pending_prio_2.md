@@ -4806,18 +4806,15 @@ pinned views with its own ids (`install_steps_tests` compares only the debian pa
 ansible role (`main.yml`, `defaults/main.yml`, `README.md`) says that `test/test.php` recreates the database, which it
 does only on a dev pod (`all_tests::db_reset_allowed`, `RESET_DB` is false for a test pod).
 
-## the 405 of a delete with the pod headers
+## the id in the api path
 
-Added on 2026-12-11 (`docs/llm/dev-log/2026-12-10_pod_secret.md`): on the developer pod a DELETE of `api/word/0` with the
-headers of the own frontend (`rest_call::frontend_headers`, here with a wrong pod secret) gets the status 405 in less
-than a millisecond, so from the web server before php, whereas the same DELETE without the headers gets the 401 of the
-api (`api_tests::run_session_check`); the api itself never answers 405. Until it is reviewed,
-`api_tests::run_own_frontend` allows both 401 and 405 for "... and its change is refused without session"
-(`HTTP_METHOD_NOT_ALLOWED`). To review: compare the answer of both DELETEs with `curl -si` (the `Server:` and `Allow:`
-lines and the body), find the web server rule that refuses the request and decide if a delete of the own frontend
-must reach the api; then the test expects 401 only again. The positive twin "... and its change passes the session
-check" checks only that the answer has no refusal text of the api, so a 405 of the web server would pass it too, and
-it should also check the status.
+the api takes the id as the url var `id` e.g. `api/word/?id=1` for the read, the update and the delete of a word, because
+apache has no rule that passes a path like `api/word/1` to `api/word/index.php`
+
+- llm: `rest_call::api_put` sends the id only in the body, so add it to the url before `db_object::update` calls the api
+  ("TODO Prio 2 activate api call")
+- llm: name the id and the name in `zukunft_com_api.yaml` as query parameters instead of the paths `/word/{id}` and
+  `/word/{name}`, also for the other objects
 
 ## the pod secret on a redirect of the own pod
 
