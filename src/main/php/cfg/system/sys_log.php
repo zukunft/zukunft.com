@@ -463,9 +463,9 @@ class sys_log extends db_object_seq_id
         $vars = parent::api_json_array($typ_lst, $msg, $usr);
 
         $vars[json_fields::ID] = $this->id();
-        $vars[json_fields::TIME] = $this->log_time->format(DateTimeInterface::ATOM);
-        $vars[json_fields::USER_ID] = $this->usr->id();
-        $vars[json_fields::USER_NAME] = $this->usr->name();
+        $vars[json_fields::TIME] = $this->log_time?->format(DateTimeInterface::ATOM);
+        $vars[json_fields::USER_ID] = $this->usr?->id();
+        $vars[json_fields::USER_NAME] = $this->usr?->name();
         $vars[json_fields::FUNCTION_ID] = $this->function_id;
         $vars[json_fields::TRACE] = $this->log_trace;
         $vars[json_fields::TYPE] = $this->level_id;
@@ -695,14 +695,14 @@ class sys_log extends db_object_seq_id
         }
 
         // the unique issue text is expected to be changed only in rare cases by an admin
-        if ($do_log) {
-            $lst->add_field(
-                sql::FLD_LOG_FIELD_PREFIX . sys_log_db::FLD_TEXT,
-                $sys->typ_lst->cng_fld->id($table_id . sys_log_db::FLD_TEXT),
-                change::FLD_FIELD_ID_SQL_TYP
-            );
-        }
         if ($obj->log_text !== $this->log_text) {
+            if ($do_log) {
+                $lst->add_field(
+                    sql::FLD_LOG_FIELD_PREFIX . sys_log_db::FLD_TEXT,
+                    $sys->typ_lst->cng_fld->id($table_id . sys_log_db::FLD_TEXT),
+                    change::FLD_FIELD_ID_SQL_TYP
+                );
+            }
             $lst->add_field(
                 sys_log_db::FLD_TEXT,
                 $this->log_text,
