@@ -1546,19 +1546,18 @@ paths:
                 type: string
                 description: Error message
   /job:
-    post:
+    put:
       tags:
         - job
-      description: request to start a job process
-      operationId: JobAdd
+      description: change the priority of a job or cancel it
+      operationId: JobUpdate
       responses:
         "200":
-          description: Ok
+          description: the updated batch job
           content:
             application/json:
               schema:
-                type: string
-                example: ""
+                $ref: '#/components/schemas/Job'
         "500":
           description: internal server error
           content:
@@ -1567,12 +1566,30 @@ paths:
                 type: string
                 description: Error message
       requestBody:
-        description: the batch job that should be added
+        description: 'job update action e.g. {"id": 1, "action": "ajc"}'
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Job'
+              type: object
+              required:
+                - id
+                - action
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                action:
+                  type: string
+                  enum:
+                    - aju
+                    - ajd
+                    - ajc
+                  description: 'action code from url_var: aju (increase priority, admin only), ajd (reduce priority), ajc (cancel the job)'
+                  example: ajc
+                user_id:
+                  type: integer
+                  format: int64
   /job/{id}:
     get:
       tags:
@@ -1582,7 +1599,7 @@ paths:
       parameters:
         - name: id
           in: path
-          description: ID of reference to fetch
+          description: ID of job to fetch
           required: true
           schema:
             type: integer
@@ -2278,7 +2295,7 @@ paths:
   /figure/:
     get:
       tags:
-        - value
+        - figure
       summary: get a figure (value or result) by query parameters
       operationId: getFigure
       responses:
