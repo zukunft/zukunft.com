@@ -7514,11 +7514,13 @@ class test_base
                     url_var::SESSION_TOKEN => $token,
                     url_var::POST_SUBMIT => 1
                 ];
-                $login_page = $this->web_page_curl($login_url, $cookie_file, $login_form, self::TIMEOUT_LIMIT_LOGIN);
+                $next_url = '';
+                $this->web_page_curl($login_url, $cookie_file, $login_form, self::TIMEOUT_LIMIT_LOGIN, $next_url);
 
-                // a rejected login shows the login form again, so the username field is the fail signal
-                if ($login_page == ''
-                    or str_contains($login_page, 'name="' . url_var::USERNAME_HUMAN . '"')) {
+                // a login is answered with a redirect without a page (POST-Redirect-GET),
+                // whose url names the user only if the login has been accepted (see frontend::redirect_url)
+                parse_str((string)parse_url($next_url, PHP_URL_QUERY), $next_par);
+                if (!array_key_exists(url_var::USER, $next_par)) {
                     $this->dsp_warning('the login of the admin user for the web tests has failed');
                     unlink($cookie_file);
                     $cookie_file = '';
@@ -7608,9 +7610,16 @@ class test_base
      * @param string $cookie_file the file to read and write the session cookie
      * @param array $post_form the form fields to post or an empty array for a simple get request
      * @param int $timeout the max seconds to wait for the response before giving up
+     * @param string $next_url set to the url of the next page if the answer is a redirect, else to an empty string
      * @return string the html page or an empty string if the page cannot be requested
      */
-    private function web_page_curl(string $url, string $cookie_file, array $post_form = [], int $timeout = self::TIMEOUT_LIMIT_LONG): string
+    private function web_page_curl(
+        string $url,
+        string $cookie_file,
+        array  $post_form = [],
+        int    $timeout = self::TIMEOUT_LIMIT_LONG,
+        string &$next_url = ''
+    ): string
     {
         global $sys;
 
@@ -7626,6 +7635,7 @@ class test_base
             curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($post_form));
         }
         $page = curl_exec($curl);
+        $next_url = (string)curl_getinfo($curl, CURLINFO_REDIRECT_URL);
         if ($page === false) {
             $this->dsp_warning('requesting ' . $url . ' failed due to ' . curl_error($curl));
             $page = '';

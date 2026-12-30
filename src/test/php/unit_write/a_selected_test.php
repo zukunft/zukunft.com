@@ -448,7 +448,8 @@ class a_selected_test extends all_unit_tests
         //new test_processes_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
-        //new change_log_tests()->run($this);
+        // and the delete of a link with another statement name than the add
+        new change_log_tests()->run($this);
         // the row_id of a job as text
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         //new job_tests()->run($this);
@@ -485,7 +486,8 @@ class a_selected_test extends all_unit_tests
         // a unit triple without from phrase is loaded with its to phrase
         // and the add form without a from phrase writes no warning
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
-        //new triple_tests()->run($this);
+        // and a list in the url is no from phrase, no to phrase and no plural
+        new triple_tests()->run($this);
         // a triple with the link of another triple and another name, also if the other triple is added after the first check
         // and the usage check of a delete counts also the triples that the user has excluded (security finding 16)
         //new triple_list_tests()->run($this);
@@ -901,7 +903,8 @@ class a_selected_test extends all_unit_tests
             //new horizontal_ui_tests()->run($this, $ui);
             // only the change or the delete of a word needs its id (url_is_change_action)
             // the verb edit icon only for an admin (security finding 6)
-            //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
+            // a list in the url is no name, no description and no plural
+            new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
@@ -935,11 +938,12 @@ class a_selected_test extends all_unit_tests
             //new figure_list_ui_tests()->run($this);
             //new term_ui_tests()->run($this);
             //new term_list_ui_tests()->run($this);
-            //new view_ui_tests()->run($this, $ui);
+            new view_ui_tests()->run($this, $ui);
             //new view_list_ui_tests()->run($this);
             // the title of a component page, the name of an object and the cancel button of a confirm page write no warning
             // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
-            //new component_ui_tests()->run($this);
+            // and an empty view or component of the url of a component link is not set
+            new component_ui_tests()->run($this);
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc

@@ -201,7 +201,7 @@ class triple extends sandbox_code_id
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
         if ($map_msg->is_ok()) {
             if (array_key_exists(url_var::PHRASE_FROM, $url_array)) {
-                if ($url_array[url_var::PHRASE_FROM] != null) {
+                if (!is_array($url_array[url_var::PHRASE_FROM]) and $url_array[url_var::PHRASE_FROM] != null) {
                     $this->set_from_by_id($url_array[url_var::PHRASE_FROM], $msg, $dto);
                 }
             }
@@ -211,7 +211,7 @@ class triple extends sandbox_code_id
                 }
             }
             if (array_key_exists(url_var::PHRASE_TO, $url_array)) {
-                if ($url_array[url_var::PHRASE_TO] != null) {
+                if (!is_array($url_array[url_var::PHRASE_TO]) and $url_array[url_var::PHRASE_TO] != null) {
                     $this->set_to_by_id($url_array[url_var::PHRASE_TO], $msg, $dto);
                 }
             }
@@ -224,7 +224,7 @@ class triple extends sandbox_code_id
                 }
             }
             // TODO Prio 2 use the languages forms
-            if (array_key_exists(url_var::PLURAL, $url_array)) {
+            if (array_key_exists(url_var::PLURAL, $url_array) and !is_array($url_array[url_var::PLURAL])) {
                 $this->plural = $url_array[url_var::PLURAL];
             } else {
                 $this->plural = null;

@@ -19,6 +19,27 @@ moved from `docs/llm/pending.md`, "open issues of the install log"; the numbers 
 - slow pages: `pod_check.php` waits up to 32 sec for a page with a calculator, e.g. `view.php?m=16&id=-4851`, and 18 sec
   for the first page `view.php?m=entry_view`; measure what takes the time before anything is changed
 
+## a list in the url of a page
+
+a list in the url, e.g. `id[]=1`, stops the page with a php type error for each field that a `url_mapper` of
+`src/main/php/web` takes without a type check, e.g. the id (`db_object`), the usage (`sandbox_named`), the plural of a
+verb, the url of a source and the user name; the name, description and plural of a word and a triple and the from and to
+phrase of a triple are checked
+
+- llm: drop the lists once where the url enters (`http/view.php`, `$url_array`) instead of a check per field, and remove
+  the `!is_array` checks of `triple`, `word` and `sandbox_named`; check first that no form posts a list; test: a url with
+  a list for the id and the name shows the page like without these fields
+
+## the direct log of a link change
+
+`change_link::add` is called only by functions that no code calls (`log_link_add` and `log_del_link` of `sandbox_link` and
+`triple`, `log_link_add`, `log_link_upd` and `log_link_del` of `ref`, `log_link` and `log_unlink` of `component`), because
+the link changes are logged by the sql functions (`sql_creator::sql_func_log_link`)
+
+- developer: decide if these functions are removed (recommended) or kept
+- llm, if kept: `change_link::db_fields` counts only ids > 0, so the add of a triple without a from phrase and the add of
+  one with a triple as from phrase get the same statement name but another sql; count each id that is not 0
+
 ## the database reads of the pod setting check of a value save
 
 since #619 `value_base::is_pod_setting_denied` reads the phrases of the group from the database (`group_by_id` and

@@ -516,8 +516,10 @@ class change_link extends change_log
         $db_con->set_usr($this->get_user()->id);
         $sc = $db_con->sql_creator();
         $qp = $this->sql_insert_log($sc, $msg);
-        $db_con->insert($qp, 'insert log link ' . $this->dsp_id(), $msg);
-        $log_id = $this->id();
+        $log_id = 0;
+        if ($db_con->insert($qp, 'insert log link ' . $this->dsp_id(), $msg)) {
+            $log_id = $msg->get_row_id();
+        }
 
         if ($log_id <= 0) {
             // write the error message in steps to get at least some message if the parameters causes an additional the error
@@ -614,6 +616,12 @@ class change_link extends change_log
             $qp->name = $lib->class_to_name($this::class);
         }
         $qp->name .= $ext;
+        // the old and the new ids use the same number of fields, so without the extension
+        // the prepared statement of an add would be used for a delete;
+        // the to id, because the from can be missing, and not only > 0, because the id of a triple is negative
+        if ($sbx == null and $this->old_to_id != 0) {
+            $qp->name .= sql::NAME_SEP . self::FLD_OLD_TO_ID;
+        }
         $sc->set_name($qp->name);
         $qp->sql = $sc->create_sql_insert($fvt_lst, $sc_par_lst);
         $qp->par = $fvt_lst->values();
