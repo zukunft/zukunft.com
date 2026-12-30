@@ -284,7 +284,9 @@ class combine_named extends combine_object
         $sql_tbl = '';
         foreach ($this::TBL_FLD_LST_VIEW as $tbl) {
             if ($sql_tbl != '') {
-                $sql_tbl .= ' ' . sql::UNION . ' ';
+                // branch IDs are disjoint by sign/parity (words/triples/formulas/verbs), so UNION ALL avoids
+                // full-view deduplication and allows PostgreSQL/MySQL predicate pushdown into each base table
+                $sql_tbl .= ' ' . sql::UNION_ALL . ' ';
             }
             $sub_class = $tbl[0];
             $fld_lst = $tbl[1];
