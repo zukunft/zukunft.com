@@ -93,6 +93,9 @@ The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all)
 `test_part.php` (the tests that `a_selected_test::run` switches on),
 `test_coding_rules.php` (consistency checks), `test_horizontal.php` and
 `test_installation.php` (an installed pod checked without a database change).
+`test.php` runs on a prod or test pod only once, as part of the initial `script/install.sh`, and is refused after it
+(`test_app::is_allowed`), so that no test changes the data of a live pod; a live pod is checked with e.g.
+`test_installation.php` or `test_unit.php`. All tests with their environment and impact: `docs/test_overview.md`.
 The db-free PHPUnit tests of `src/test/php/PHPUnit/` run only with `phpunit.xml.dist`, never with
 `--no-configuration`. → `docs/llm/testing.md`
 

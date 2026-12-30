@@ -27,7 +27,7 @@ If you get the message that the database cannot be accessed one solution could b
    php /var/www/html/test/reset_db.php
    ```
 
-To run all build in tests start from bash
+To run all build in tests on a dev pod start from bash
    ```bash
    php /var/www/html/test/test.php
    ```
@@ -53,8 +53,13 @@ this line has the name of the task. The complete output is in
 
 Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
 `config` table, which the setup writes. On a test or prod pod `script/install.sh` stops if the database exists, and the
-ansible role and `test/reset_db.php` stop if it has any table, so the admin has to remove a broken setup by hand. On a
-prod pod no test script runs that writes test rows.
+ansible role and `test/reset_db.php` stop if it has any table, so the admin has to remove a broken setup by hand.
+
+On a test or prod pod the tests that write test rows run only once, as part of the initial install: `test/test.php` and,
+only on a test pod, `test/test_full_load.php`. `script/install.sh` gives only its own processes the id of the install
+(`INITIAL_TESTS_ID`), and the first test saves it in the row `initial_tests` of the `config` table, so each later start is
+refused. A live pod is checked with `test/test_installation.php` or `test/test_unit.php`
+([overview of the tests](test_overview.md)).
 
 `script/install.sh` also stops before any change if `WWW_ROOT` has other files than the default page of apache or if
 `ZUKUNFT_GIT_DIR` exists and they are not from zukunft.com, also on a dev pod.
@@ -288,7 +293,8 @@ change `config`.
 
 To check the users of a pod:
 
-1. on a test pod run `test/test.php`: "rights of the database users" must name no missing user
+1. check in the log of the install or on a dev pod with `test/test.php` that "rights of the database users" names no
+   missing user
 2. open some pages without login, as a normal user and as an admin
 3. check that the `sys_log` has no "permission denied"
 
@@ -347,7 +353,7 @@ Steps:
    docker compose exec app install -d -o www-data -g www-data -m 0750 /var/www/html/cache
    docker compose exec app install -m 0640 -o www-data -g www-data /dev/null /var/www/html/error.log
    docker compose exec -u www-data app php /var/www/html/test/reset_db.php
-   docker compose exec -u www-data app php /var/www/html/test/test_full_load.php
+   docker compose exec -e INITIAL_TESTS_ID="$(openssl rand -hex 16)" -u www-data app php /var/www/html/test/test_full_load.php
    docker compose exec app bash /var/www/html/script/server_admin.sh update-pinned-pages
    ```
 

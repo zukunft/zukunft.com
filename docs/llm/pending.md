@@ -51,6 +51,22 @@ from `docs/llm/exe-log/2026-12-30_jobs.txt`, install of 2026-12-29 21:41
 
 it seems that durich the ansible installation no progress is shown beside the increasing time stamp and that no log entry is written. And the 'about one hour' is an underestimate, because the installation takes several hours.
 
+### 7. tests on an installed pod
+
+Target: `test.php` runs on a test or prod pod only once, as part of the initial `install.sh`, and is refused after it; a
+live pod is checked with `test_installation.php`, `test_unit.php`, `pod_check.php` and `job_check.php`
+(`docs/test_overview.md`)
+
+- developer: run the install of a new test pod, then start `test/test.php` by hand, which must be refused
+- a test or prod pod that has been installed without the row `initial_tests` in its `config` table refuses a start by
+  hand, but would allow one run with `INITIAL_TESTS_ID` set by hand
+- `test_installation.php` expects the rows of the setup, so on a live pod it may report the data of users as errors, e.g.
+  `job_read_tests` and `sys_log_read_tests`; llm: separate the checks that are only valid directly after the setup
+- `test_unit.php` writes no test row on a live pod, but a login session and its run time in `system_times`; llm: check if
+  both writes can be skipped
+- the plan of `deploy_to_prod.php` in `pending_prio_2.md` deletes all test scripts, but a live prod pod needs those of the
+  check
+
 ## check of the copy of the prod database
 
 - developer: run `script/copy_prod_db.sh` once on the test pod, whose copy is used only if `bin/pod_check.php` finds no
@@ -145,6 +161,50 @@ the WAF does not replace the limit per ip and user ("denial of service test" of 
 
 
 # after release
+
+## run the unit tests by ci
+
+Target: ci runs the unit tests of `src/test/php/unit/` with each push and names the failed group; `test.php` still runs
+all relevant tests, also those of `src/test/php/PHPUnit/` (`phpunit_tests`).
+
+Checked on 2026-12-29 in a copy without network and database, not yet with PHPUnit itself: with the preparation of
+`all_unit_tests::run_unit` (test users, type lists of the csv files, frontend test cache) and an empty config 65 of the 66
+groups ran to the end, 57 of them without an error, in about 80 sec. `word_tests` was not checked, because its `run` needs
+a second parameter.
+
+The groups of `unit/` are not copied: they stay in `unit/` and PHPUnit starts them.
+
+### steps
+
+1. llm: add one PHPUnit test `UnitGroupsTest` with a data provider that has one row per group; it calls `run` of the
+   group and fails with the error texts if the group has reported an error. `test_base::$error_counter` is private, so it
+   needs a function to read it
+2. llm: move the preparation of `run_unit` into one function that both use, and give it a config without a database, e.g.
+   `test_values::config_empty`
+3. llm: add the groups in the order of the table, each step with an error free `vendor/bin/phpunit` and `test_unit.php`
+4. llm: add an own test suite `groups` in `phpunit.xml.dist` and an own step in `ci.yml`, so that the fast suite
+   `standalone` stays separate; `phpunit_suite` starts only `standalone`, because `test.php` runs the groups itself
+
+| step | groups | why |
+|---|---|---|
+| a | `lib`, `math`, `expression`, `formula_calc`, `json_key_scan`, `wikidata`, `wikipedia`, `pod_check`, `test_processes`, `change_link_validation`, `permission`, `pinned_pages` | mainly functions without sql files; no error, about 1 sec |
+| b | the objects without an error, e.g. `verb`, `triple`, `phrase`, `group`, `source`, `ref`, `value`, `formula`, `element`, `result`, `figure`, `term` and `component` with their lists and links; also `type`, `language`, `job`, `config`, `sql`, `db_cache`, `db_setup`, `change_log`, `sandbox` | compare the sql and api files; no error, about 8 sec |
+| c | `word`, `base_object`, `horizontal`, `source_list`, `sys_log`, `system`, `user`, `view`, `import` | `word` needs the type lists as a parameter; the others had 1 to 9 errors each, e.g. by the empty config, a missing view relation type or the order of the groups; find the cause first |
+| d | `coding_rule`, `install_steps`, `server_admin` | no error, but 13, 16 and 1 sec; they start bash and git, and `coding_rule` writes generated docs |
+
+Not for PHPUnit: `unit_read`, `unit_write`, `unit_write_workflow` and `unit_api`, because they need a database or the api
+of a pod; `unit_ui` and `unit_workflow` are not yet checked.
+
+### to be solved first
+
+- `AUTO_UPDATE_TEST_FILES = true` with an incomplete preparation overwrites the expected files with wrong results (423
+  files in the check), so `UnitGroupsTest` must stop if the switch is on
+- `log_err` tries to write to the database: without one this most likely caused about 17 sec of the preparation, and on
+  the computer of a developer it would write to the real database; the bootstrap needs a switch for the text log only
+- ci has no `.env`, so the bootstrap must set the environment without a secret, and ci needs the php extensions, e.g. yaml
+  and pgsql
+- the groups share the global vars, so they run in one process and in the order of `run_unit`
+- `test_base` measures the time of each test, and a timeout must not fail ci, because its computers are slower
 
 ## global problem table
 

@@ -59,6 +59,7 @@ include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'workflows.php';
+include_once test_paths::CREATE . 'test_users.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
@@ -81,6 +82,7 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\const\workflows;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\unit_workflow\word_url_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -467,7 +469,7 @@ class word_write_url_tests extends word_url_tests
         $this->cleanup_test_words($t);
         $this->logout();
 
-        // make sure both test users can log in with the fixed test password;
+        // make sure both test users have the password of this test run;
         // the users are loaded fresh by name - the same key user::login uses -
         // so the hash is checked and set on the row that the login reads
         $this->ensure_test_password($t, users::SYSTEM_TEST_NAME);
@@ -488,7 +490,7 @@ class word_write_url_tests extends word_url_tests
         $fail_usr = new user();
         $fail_msg = new user_message();
         $failed_login = $fail_usr->login(
-            users::SYSTEM_TEST_PARTNER_NAME, users::TEST_USER_PASSWORD, $fail_msg);
+            users::SYSTEM_TEST_PARTNER_NAME, test_users::run_password(), $fail_msg);
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_false($test_name, $failed_login);
@@ -515,7 +517,7 @@ class word_write_url_tests extends word_url_tests
 
         // the sandbox flag save must not touch the stored password hash
         $test_name = 'the password hash of user 2 is unchanged after the sandbox flag update';
-        $pw_kept = password_verify(users::TEST_USER_PASSWORD, $usr_chk->get_password() ?? '');
+        $pw_kept = password_verify(test_users::run_password(), $usr_chk->get_password() ?? '');
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_true($test_name, $pw_kept);
@@ -629,7 +631,7 @@ class word_write_url_tests extends word_url_tests
         $wrong_url = [
             url_var::MASK => views::LOGIN_ID,
             url_var::USERNAME => users::SYSTEM_TEST_NAME,
-            url_var::USER_PASSWORD => strrev(users::TEST_USER_PASSWORD),
+            url_var::USER_PASSWORD => strrev(test_users::run_password()),
         ];
         $wrong_msg = new user_message_ui();
         $this->ui->url_to_action($wrong_url, $wrong_msg, $this->ui->dto, true);

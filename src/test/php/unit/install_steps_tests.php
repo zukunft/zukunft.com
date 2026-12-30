@@ -53,6 +53,7 @@ include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CREATE . 'test_pinned_ids.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
@@ -69,6 +70,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_pinned_ids;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -85,6 +87,12 @@ class install_steps_tests
     const string ANSIBLE_WHEN = 'when';
     const string WHEN_INITIAL = 'zukunft_initial_install | bool';
     const string WHEN_INITIAL_TESTS = self::WHEN_INITIAL . ' and zukunft_run_tests | bool';
+    const string WHEN_FULL_LOAD = self::WHEN_INITIAL_TESTS . " and zukunft_env != 'prod'";
+    // the id of the install that the role gives to a test script and the same by install.sh in docker
+    const string ROLE_TESTS_ENV = 'environment: "{{ zukunft_initial_tests_env }}"';
+    const string DOCKER_TESTS_ENV = 'withAdminLogin docker compose exec -e ' . test_app::INSTALL_ID_ENV . '=';
+    // the switch of the role for the tests as install.sh ansible writes it
+    const string VARS_TESTS_ON = 'zukunft_run_tests: true';
     // a switch of the role used without "| bool", which fails with a value of the command line, because it is a text
     const string SWITCH_NO_BOOL_PATTERN = '/(?:when:|that:|and|or|if) (?:zukunft_(?:initial_install|reset_existing_db'
         . '|run_tests|manage_\w+|certbot_staging|certbot_redirect))\b(?! \| bool)/';
@@ -163,9 +171,12 @@ class install_steps_tests
     const array SAMPLE_V002_FILES = ['zukunft_v0.0.2_data_timon.json', 'zukunft_v0.0.2_users.json'];
     // the data json of all users, which no user can import
     const string SAMPLE_V002_ALL = 'zukunft_v0.0.2.json';
-    // the function of install.sh that runs the tests, which are skipped on prod by the condition
+    // the function of install.sh that runs the tests, run together with the full load for an environment and with a php
+    // command that only writes the name of its script and the id of the install that the process gets
     const string INSTALL_TEST = 'testZukunft';
-    const string INSTALL_NOT_PROD = 'if [[ "$ENV" != "prod" ]]; then';
+    const string INSTALL_TESTS_CALL = 'ENV=%s; IMPORT_DIR=; runPhp() { echo "${1##*/} id=$(printenv '
+        . test_app::INSTALL_ID_ENV . ')"; }; ' . self::INSTALL_TEST . '; ' . self::INSTALL_LOAD;
+    const string INSTALL_TESTS_PATTERN = '/^(\w\S*\.php) id=(\w*)$/m';
     // the function of install.sh that creates the database, run with commands that only write their parameters: sudo
     // answers the question for the database with the number of the found databases, a text if the question fails
     const string INSTALL_POSTGRES = 'installAndConfigurePostgresql';
@@ -223,9 +234,10 @@ class install_steps_tests
     const array TESTS_LOGIN_DEV = ['reset_db.php pw=', 'test.php pw=' . self::SAMPLE_ADMIN_PW,
         'test.php pw=' . self::SAMPLE_ADMIN_PW, 'test_full_load.php pw=' . self::SAMPLE_ADMIN_PW,
         'import_v0.0.2.php pw='];
-    const array TESTS_LOGIN_PROD = ['reset_db.php pw=', 'import_v0.0.2.php pw='];
+    const array TESTS_LOGIN_PROD = ['reset_db.php pw=', 'test.php pw=' . self::SAMPLE_ADMIN_PW,
+        'import_v0.0.2.php pw='];
     // the tests end with an error, which the install names with the failed command
-    const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; FINISHED=true; trap showResult EXIT; runPhp() { :; }; '
+    const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; ENV=dev; FINISHED=true; trap showResult EXIT; runPhp() { :; }; '
         . self::INSTALL_SETUP . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
     const string ROLE_ADMIN_PW = 'vault_admin_pw';
     const string ANSIBLE_STDIN = 'stdin';
@@ -651,11 +663,10 @@ class install_steps_tests
     // container e.g. docker compose exec app php test/reset_db.php
     const string INSTALL_DOCKER = 'installZukunftInDocker';
     const string DOCKER_SCRIPT_PATTERN
-        = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?docker compose exec (?:-e ADMIN_PW )?(?:-u www-data )?app '
-        . '(?:php|bash) (\S+)( [a-z-]+)?/m';
+        = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?docker compose exec (?:-e \w+(?:="[^"]+")? )*'
+        . '(?:-u www-data )?app (?:php|bash) (\S+)( [a-z-]+)?/m';
     // the script of the container that gets the login of the web tests, without the value, which ps would show
-    const string DOCKER_LOGIN_STEP
-        = 'withAdminLogin docker compose exec -e ADMIN_PW -u www-data app php ' . self::FULL_LOAD_STEP;
+    const string DOCKER_LOGIN_STEP = ' -e ADMIN_PW -u www-data app php ' . self::FULL_LOAD_STEP;
     // the cache folder for the www-data of the container, like install.sh creates it for the web user of the server
     const string DOCKER_CACHE_STEP = 'docker compose exec app install -d -o www-data -g www-data -m 0750 cache';
     const string DOCKER_ERROR_LOG_STEP
@@ -788,19 +799,23 @@ class install_steps_tests
         $steps_before_check = array_slice($role_steps, 0, -count(self::CHECK_STEPS));
         $last_change = (string)end($steps_before_check);
         $t->assert($test_name, $last_change, self::PINNED_PAGES_STEP);
-        // like install.sh, because prod runs no tests, but its ids also differ from those of the repository
+        // like install.sh, because also the ids of prod differ from those of the repository
         $test_name = '... in every initial install, also on prod';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::PINNED_PAGES_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL);
-        // negative: the full load needs the tests, so it never runs on prod
-        $test_name = '... but the full load only with the tests';
-        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::FULL_LOAD_STEP);
+        // negative: a later run would write test rows to the data of the users
+        $test_name = '... but the tests only in an initial install';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::TEST_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL_TESTS);
+        // negative: the sample data of the full load would stay on prod
+        $test_name = '... and the full load only with the tests and never on prod';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::FULL_LOAD_STEP);
+        $t->assert($test_name, $condition, self::WHEN_FULL_LOAD);
         // the users of 0.0.2 before their data, which may use the base data
         $test_name = '... and the one-time import of 0.0.2 directly after the full load';
         $next_step = $role_steps[$load_pos + 1] ?? '';
         $t->assert($test_name, $next_step, self::IMPORT_V002_STEP);
-        // e.g. the pod of zukunft.com is installed by prod.yml, which runs no tests
+        // e.g. the pod of zukunft.com is installed by prod.yml, which by default runs no tests
         $test_name = '... also without the tests in every initial install';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::IMPORT_V002_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL);
@@ -1043,16 +1058,36 @@ class install_steps_tests
             }
         }
 
-        $test_name = 'install.sh runs the tests, which write test rows, not on prod';
-        $test_lines = $this->install_function($install_text, self::INSTALL_TEST);
-        [$before, $not_prod] = explode(self::INSTALL_NOT_PROD, $test_lines, 2) + ['', ''];
-        [$inside, $after] = explode(self::INSTALL_IF_END, $not_prod, 2) + ['', ''];
-        $t->assert($test_name, $this->install_steps($before . $after), []);
-        $test_name = '... but on the other pods';
-        $t->assert($test_name, $this->install_steps($inside), [self::TEST_STEP]);
+        $test_script = basename(self::TEST_STEP);
+        $load_script = basename(self::FULL_LOAD_STEP);
+        $import_script = basename(self::IMPORT_V002_STEP);
+        $test_name = 'install.sh runs the tests on a test pod once and then the full load';
+        [$scripts, $ids] = $this->run_install_tests(ENV_UA);
+        $t->assert($test_name, $scripts, [$test_script, $load_script, $import_script]);
+        $test_name = '... both with the same id of the install';
+        $t->assert_true($test_name, ($ids[0] ?? '') != '' and $ids[0] == ($ids[1] ?? ''));
+        // negative: only the tests may write test rows
+        $test_name = '... that no later script gets';
+        $t->assert($test_name, $ids[2] ?? null, '');
+        $test_name = '... and another install has another id';
+        [$scripts, $other_ids] = $this->run_install_tests(ENV_PROD);
+        $t->assert_true($test_name, ($other_ids[0] ?? '') != '' and $other_ids[0] != ($ids[0] ?? ''));
+        // negative: the sample data of the full load would stay on prod
+        $test_name = '... on prod without the full load';
+        $t->assert($test_name, $scripts, [$test_script, $import_script]);
+        $test_name = '... and in dev the tests twice, because the errors of the first run are not counted';
+        [$scripts] = $this->run_install_tests(ENV_DEV);
+        $t->assert($test_name, $scripts, [$test_script, $test_script, $load_script, $import_script]);
+        $test_name = 'the ansible role gives the id of the install only to the tests and the full load';
+        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
+        $t->assert($test_name, substr_count($role_text, self::ROLE_TESTS_ENV), 2);
+        $test_name = '... and install.sh in docker to the full load';
+        $docker_text = $this->install_function($install_text, self::INSTALL_DOCKER);
+        $t->assert_text_contains($test_name, $docker_text, self::DOCKER_TESTS_ENV);
+        $test_name = 'install.sh ansible asks the role to run the tests also on prod';
+        $t->assert_text_contains($test_name, $this->ansible_vars(ENV_PROD), self::VARS_TESTS_ON);
 
         $test_name = 'the ansible role refuses to recreate a database of prod or test';
-        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
         $t->assert_text_contains($test_name, $role_text, self::ROLE_RESET_ONLY_DEV);
         $test_name = 'install.sh ansible asks the role to recreate the database in dev';
         $t->assert_text_contains($test_name, $this->ansible_vars(ENV_DEV), self::VARS_RESET_ON);
@@ -1997,7 +2032,7 @@ class install_steps_tests
         $t->assert($test_name, $matches[0], self::TESTS_LOGIN_DEV);
         $test_name = '... and not to the .env';
         $t->assert_text_not_contains($test_name, (string)file_get_contents($env_file), self::SAMPLE_ADMIN_PW);
-        $test_name = '... and on prod to no script';
+        $test_name = '... and on prod only to the tests of the initial install';
         file_put_contents($env_file, $env_text);
         [, $output] = $this->run_install($folder, sprintf(self::TESTS_LOGIN_CALL, ENV_PROD));
         preg_match_all(self::TESTS_LOGIN_PATTERN, $output, $matches);
@@ -2710,6 +2745,20 @@ class install_steps_tests
         $result[] = file_exists($setup_env) ? substr(sprintf('%o', fileperms($setup_env)), -4) : '';
         $this->remove_folder($folder);
         return $result;
+    }
+
+    /**
+     * run the tests and the full load of install.sh, but with a php command that only names its script
+     * @param string $env the environment of the .env e.g. ENV_PROD
+     * @return array the names of the started php scripts and the id of the install that each of them gets
+     */
+    private function run_install_tests(string $env): array
+    {
+        $folder = $this->set_env_copy();
+        [, $output] = $this->run_install($folder, sprintf(self::INSTALL_TESTS_CALL, $env));
+        $this->remove_folder($folder);
+        preg_match_all(self::INSTALL_TESTS_PATTERN, $output, $matches);
+        return [$matches[1], $matches[2]];
     }
 
     /**

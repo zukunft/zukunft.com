@@ -258,9 +258,11 @@ The db-free PHPUnit tests in `src/test/php/PHPUnit/` need the bootstrap that `ph
 (`src/test/php/PHPUnit/bootstrap.php`), because it defines `ROOT_PATH` for `paths`; a run without it, e.g. with
 `--no-configuration`, ends with `Undefined constant "...\cfg\const\ROOT_PATH"`.
 
+- Once per checkout: `composer install` in the repo root, because git ignores `vendor/`; without PHPUnit in it a run
+  from PhpStorm ends with `Class "PHPUnit_TextUI_ResultPrinter" not found`.
 - CLI: `php8.4 vendor/bin/phpunit` from the repo root, which reads `phpunit.xml.dist` by itself.
-- PhpStorm: Settings → PHP → Test Frameworks → "Default configuration file" `phpunit.xml.dist`; without it each
-  run from the editor gets `--no-configuration`.
+- PhpStorm: Settings → PHP → Test Frameworks → "Path to script" `vendor/autoload.php` and "Default configuration file"
+  `phpunit.xml.dist`; without the second each run from the editor gets `--no-configuration`.
 - Other IDEs and CI: pass `--configuration phpunit.xml.dist` or set it as the default configuration.
 - So a test file needs no own `require` of the bootstrap.
 - `test.php` and `test_unit.php` run the whole suite in a process of its own (`phpunit_tests`): each test case is one

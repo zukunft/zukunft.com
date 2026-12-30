@@ -142,6 +142,7 @@ use Zukunft\ZukunftCom\main\php\cfg\element\element;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user as user_backend;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
@@ -169,9 +170,15 @@ class sql_tests
     // the server api of php for a web request of apache and for an api request of php-fpm (PHP_SAPI)
     const string SAPI_APACHE = 'apache2handler';
     const string SAPI_FPM = 'fpm-fcgi';
-    // an environment that the program does not know and the start name of test/test.php, which writes test rows
+    // an environment that the program does not know, the start name of test/test_part.php, which writes test rows but is
+    // no part of an install, and the ids of two installs
     const string ENV_UNKNOWN = 'staging';
-    const string SCRIPT_WRITE_TESTS = 'unit and integration testing';
+    const string SCRIPT_SELECTED_TESTS = 'selected tests';
+    const string INSTALL_ID = 'id-of-this-install';
+    const string INSTALL_ID_OTHER = 'id-of-another-install';
+    // the start of a script like a page, which does not check if the script may run on a live pod
+    const string START_NO_CHECK_PATTERN = '/new application\b/';
+    const string SAMPLE_START_NO_CHECK = '$app = new application();';
     // a text that has been written to the log before the setup of a database
     const string LOG_TEXT = 'warning before the setup';
     const string SQL_ANY_ROW = 'SELECT TRUE;';
@@ -1891,17 +1898,64 @@ class sql_tests
         $test_name = '... and without a table it is empty';
         $t->assert_false($test_name, $this->any_table_stub(sql_db::MYSQL, [])->has_any_table($msg));
 
+        $this->test_script_tests($t);
+    }
+
+    /**
+     * the tests that write test rows run in dev and on a test or prod pod only once in the initial install
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function test_script_tests(test_cleanup $t): void
+    {
         $test_name = 'the test scripts run in dev';
-        $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_DEV));
-        $test_name = '... and in test';
-        $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_UA));
-        // negative: e.g. test.php would else write test rows to the user data
+        $t->assert_true($test_name, test_app::is_allowed(test_app::ALL_TESTS, ENV_DEV));
+        foreach ([ENV_UA, ENV_PROD] as $env) {
+            // negative: e.g. test.php would else write test rows to the user data
+            $test_name = '... but not if they are started by hand in ' . $env;
+            $t->assert_false($test_name, test_app::is_allowed(test_app::ALL_TESTS, $env));
+            $test_name = '... where the initial install starts them';
+            $t->assert_true($test_name, test_app::is_allowed(test_app::ALL_TESTS, $env, self::INSTALL_ID));
+            $test_name = '... but no script that is not part of the install';
+            $t->assert_false($test_name, test_app::is_allowed(self::SCRIPT_SELECTED_TESTS, $env, self::INSTALL_ID));
+            $test_name = '... and the setup, the check of the installation and the unit tests always run';
+            $refused = array_filter(test_app::LIVE_SCRIPTS,
+                fn(string $script) => !test_app::is_allowed($script, $env));
+            $t->assert($test_name, $refused, []);
+        }
+        $test_name = 'the initial install runs the full load in test';
+        $t->assert_true($test_name, test_app::is_allowed(test_app::FULL_LOAD, ENV_UA, self::INSTALL_ID));
+        // negative: its sample data would stay in the database
         $test_name = '... but not in prod';
-        $t->assert_false($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_PROD));
-        $test_name = '... where only the setup, the check of the installation and the unit tests run';
-        $refused = array_filter(test_app::PROD_SCRIPTS,
-            fn(string $script) => !test_app::is_allowed($script, ENV_PROD));
-        $t->assert($test_name, $refused, []);
+        $t->assert_false($test_name, test_app::is_allowed(test_app::FULL_LOAD, ENV_PROD, self::INSTALL_ID));
+        $test_name = 'without environment or in an unknown one no test writes test rows';
+        $allowed = array_filter(['', self::ENV_UNKNOWN],
+            fn(string $env) => test_app::is_allowed(test_app::ALL_TESTS, $env, self::INSTALL_ID));
+        $t->assert($test_name, $allowed, []);
+
+        // e.g. a script that starts like a page would else change the database of a live pod
+        $test_name = 'no script of the test folder starts without test_app, which refuses it on a live pod';
+        $scripts = array_map('file_get_contents', glob(test_paths::SCRIPTS . '*.php'));
+        $t->assert_true($test_name, $scripts != [] and preg_grep(self::START_NO_CHECK_PATTERN, $scripts) == []);
+        // negative: a start like a page is found
+        $test_name = '... but a script that starts like a page is found';
+        $t->assert($test_name, preg_match(self::START_NO_CHECK_PATTERN, self::SAMPLE_START_NO_CHECK) === 1, true);
+
+        $test_name = 'the first install saves its id before the tests';
+        $t->assert_true($test_name, $this->claim_stubbed(self::INSTALL_ID, '', self::INSTALL_ID));
+        $test_name = '... also if the config table of a new pod has no row for it';
+        $t->assert_true($test_name, $this->claim_stubbed(self::INSTALL_ID, null, self::INSTALL_ID));
+        $test_name = '... so that its next test script also runs';
+        $t->assert_true($test_name, $this->claim_stubbed(self::INSTALL_ID, self::INSTALL_ID));
+        // negative: e.g. the id set by hand on a live pod
+        $test_name = '... but not the tests of another install';
+        $t->assert_false($test_name, $this->claim_stubbed(self::INSTALL_ID_OTHER, self::INSTALL_ID));
+        $test_name = '... nor a start by hand without id';
+        $t->assert_false($test_name, $this->claim_stubbed('', ''));
+        $test_name = '... nor the first install if its id cannot be saved';
+        $t->assert_false($test_name, $this->claim_stubbed(self::INSTALL_ID, '', ''));
+        $test_name = '... nor after a failed read';
+        $t->assert_false($test_name, $this->claim_stubbed(self::INSTALL_ID, self::INSTALL_ID, '', self::READ_FAILED));
     }
 
     /**
@@ -2070,6 +2124,67 @@ class sql_tests
         // negative: e.g. a page request
         $test_name = '... but no other process';
         $t->assert_false($test_name, $db_chk->upgrade_allowed(''));
+    }
+
+    /**
+     * @param string $install_id the id of the install that asks for the initial tests
+     * @param string|null $db_id the id in the config table of the database or null if the row is missing
+     * @param string $saved_id the id in the config table after the write
+     * @param string $read_error the message of a failed read or empty if the read is fine
+     * @return bool the result of the claim of the initial tests, but without database
+     */
+    private function claim_stubbed(
+        string  $install_id,
+        ?string $db_id,
+        string  $saved_id = '',
+        string  $read_error = ''
+    ): bool
+    {
+        $con = new class($db_id, $saved_id, $read_error) extends sql_db {
+            function __construct(
+                private ?string         $db_id,
+                private readonly string $saved_id,
+                private readonly string $read_error
+            )
+            {
+                parent::__construct();
+            }
+
+            function get1(sql_par $qp, user_message $msg, string $debug_txt = ''): ?array
+            {
+                if ($this->read_error != '') {
+                    $msg->add_message_text($this->read_error);
+                }
+                return $this->db_id === null ? null : [
+                    config::FLD_ID => 1,
+                    config::FLD_NAME => null,
+                    fields::FLD_CODE_ID => config::INITIAL_TESTS,
+                    fields::FLD_VALUE => $this->db_id,
+                    fields::FLD_DESCRIPTION => ''
+                ];
+            }
+
+            // a missing row is added with the empty default value
+            function insert(
+                sql_par      $qp,
+                string       $description,
+                user_message $msg,
+                sql_message  $sql_msg = new sql_message(),
+                bool         $usr_tbl = false,
+                bool         $is_val = false
+            ): bool
+            {
+                $this->db_id = '';
+                return true;
+            }
+
+            function update(sql_par $qp, string $description, user_message $msg): bool
+            {
+                $this->db_id = $this->saved_id;
+                return true;
+            }
+        };
+        return test_app::claim_initial_tests($install_id, $con, new user_message(user_backend::system()));
     }
 
     /**
