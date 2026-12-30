@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_LOG . 'change_field.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -94,6 +95,7 @@ include_once test_paths::CONST . 'triple_names.php';
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as files_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
@@ -2642,6 +2644,13 @@ class coding_rule_tests
 
         $test_name = 'every import section has a mapper class in ' . json_validation::class;
         $t->assert($test_name, implode(', ', $names), '');
+
+        // the json of a user is refused if a field is not in this list, only the direct import reads "refs"
+        $test_name = 'a user may send every field that the import reads';
+        $read_lst = array_merge(json_validation::TOP_LEVEL_FIELDS, array_keys(json_validation::SECTION_MAPPER));
+        $t->assert($test_name, array_values(array_diff($read_lst, import::FIELDS)), [json_fields::REFS]);
+        $test_name = '... and no other field';
+        $t->assert($test_name, array_values(array_diff(import::FIELDS, $read_lst)), []);
     }
 
     /**

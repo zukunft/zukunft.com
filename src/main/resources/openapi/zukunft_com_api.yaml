@@ -120,6 +120,63 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    put:
+      tags:
+        - word
+      summary: Update an existing word
+      description: Update an existing word by Id
+      operationId: updateWord
+      parameters:
+        - name: id
+          in: query
+          description: ID of word to update
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Update an existent word in the database
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Word'
+        required: true
+      responses:
+        '200':
+          description: Successful updates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '400':
+          description: ID missing or invalid, word not found or change not possible
+    delete:
+      tags:
+        - word
+      summary: exclude or delete word for the requesting user
+      description: deletes a single word based on the ID supplied
+      operationId: deleteWord
+      parameters:
+        - name: id
+          in: query
+          description: ID of word to delete
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: word deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /word/{id}:
     get:
       tags:
@@ -148,66 +205,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Word'
-        default:
-          description: unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-    put:
-      tags:
-        - word
-      summary: Update an existing word
-      description: Update an existing word by Id
-      operationId: updateWord
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to update
-          required: true
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        description: Update an existent word in the database
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Word'
-        required: true
-      responses:
-        '200':
-          description: Successful updates
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Word'
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/Word'
-        '400':
-          description: Invalid ID supplied
-        '404':
-          description: Word not found
-        '405':
-          description: Validation exception
-    delete:
-      tags:
-        - word
-      summary: exclude or delete word for the requesting user
-      description: deletes a single word based on the ID supplied
-      operationId: deleteWord
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to delete
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '204':
-          description: word deleted
         default:
           description: unexpected error
           content:
@@ -1491,6 +1488,7 @@ paths:
           the json contains the complete business logic of on business case including the self consistency check
           but everything just for one user, so the import should not change data of other user 
           if not explicitly requested
+          a json with a top level field that the import does not read is refused and nothing is imported
         required: true
         content:
           application/json:
