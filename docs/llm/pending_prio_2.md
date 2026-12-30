@@ -29,9 +29,16 @@ phrase of a triple are checked
 - llm: drop the lists once where the url enters (`http/view.php`, `$url_array`) instead of a check per field, and remove
   the `!is_array` checks of `triple`, `word` and `sandbox_named`; check first that no form posts a list; test: a url with
   a list for the id and the name shows the page like without these fields
-- llm: an empty or text id in the url, e.g. of a form without a selected view, also stops the page for the view and term
-  of `term_view`, the two views of `view_relation` and the phrase of `formula_link`; use an id of 0 like
-  `component_link::url_mapper`, with one shared `int_or_null` instead of the copies in `component` and `component_link`
+
+## the direct log of a link change
+
+`change_link::add` is called only by functions that no code calls (`log_link_add` and `log_del_link` of `sandbox_link` and
+`triple`, `log_link_add`, `log_link_upd` and `log_link_del` of `ref`, `log_link` and `log_unlink` of `component`), because
+the link changes are logged by the sql functions (`sql_creator::sql_func_log_link`)
+
+- developer: decide if these functions are removed (recommended) or kept
+- llm, if kept: `change_link::db_fields` counts only ids > 0, so the add of a triple without a from phrase and the add of
+  one with a triple as from phrase get the same statement name but another sql; count each id that is not 0
 
 ## the database reads of the pod setting check of a value save
 

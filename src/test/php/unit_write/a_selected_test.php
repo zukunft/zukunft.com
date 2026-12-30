@@ -448,7 +448,8 @@ class a_selected_test extends all_unit_tests
         //new test_processes_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
-        //new change_log_tests()->run($this);
+        // and the delete of a link with another statement name than the add
+        new change_log_tests()->run($this);
         // the row_id of a job as text
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         //new job_tests()->run($this);

@@ -122,6 +122,15 @@ the open errors are in "open issues of the install log" at the top of this file
 - llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
   what it finds
 
+## an empty id in the url of a link object
+
+an empty or text id in the url, e.g. of a form without a selected view, stops the page with a php type error for the view
+and the term of `term_view`, the two views of `view_relation` and the phrase of `formula_link`
+
+- llm: use the id 0, which means not set, in `url_mapper` of these three classes like in `component_link::url_mapper`,
+  with one shared `int_or_null` instead of the copies in `component` and `component_link`; test: for each of the three
+  classes an empty and a text id give the id 0 and a normal id is still used
+
 ## security
 
 ### block attacks with the WAF
