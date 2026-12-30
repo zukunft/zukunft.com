@@ -10,13 +10,38 @@
 if (!defined('ROOT_PATH')) {
     define('ROOT_PATH', dirname(__DIR__, 4) . DIRECTORY_SEPARATOR);
 }
+if (!defined('PHP_PATH')) {
+    define('PHP_PATH', ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR);
+}
+if (!defined('WEB')) {
+    define('WEB', PHP_PATH . 'web' . DIRECTORY_SEPARATOR);
+}
 
 $vendor_autoload = ROOT_PATH . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
 if (is_file($vendor_autoload)) {
     include_once $vendor_autoload;
+} else {
+    spl_autoload_register(static function (string $class): void {
+        $prefix = 'Zukunft\\ZukunftCom\\';
+        if (str_starts_with($class, $prefix)) {
+            $file = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR
+                . str_replace('\\', DIRECTORY_SEPARATOR, substr($class, strlen($prefix))) . '.php';
+            if (is_file($file)) {
+                include_once $file;
+            }
+        }
+    });
 }
 
 include_once ROOT_PATH . 'src/main/php/cfg/const/paths.php';
+include_once ROOT_PATH . 'src/main/php/web/const/paths.php';
+// Preload sql_db.php before any web/ or cfg/ class so the circular include_once chain
+// (system_time_type.php -> cfg/helper/type_object.php -> db_object_seq_id.php -> sql_db.php
+// -> component.php -> sql_par_field_list.php -> term_view.php -> sandbox_link.php -> sandbox.php
+// -> db_object_seq_id_user.php -> change.php -> change_log.php) does not hit
+// "Class db_object_seq_id_user not found" when loading classes standalone.
+include_once ROOT_PATH . 'src/main/php/cfg/db/sql_db.php';
+include_once ROOT_PATH . 'src/main/php/cfg/log_text/text_log_functions.php';
 include_once ROOT_PATH . 'src/main/php/shared/const/def.php';
 include_once ROOT_PATH . 'src/main/php/shared/group_id_url.php';
 include_once ROOT_PATH . 'src/main/php/shared/calc/arithmetic.php';
