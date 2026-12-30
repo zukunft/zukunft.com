@@ -20,15 +20,18 @@
     # and one error for each script with another exit code than 0 e.g. of reset_db.php if the setup has failed
     zukunft_php_failed: "{{ zukunft_php_runs | map(attribute='rc', default=0) | reject('equalto', 0) | length }}"
     zukunft_php_errors: "{{ zukunft_php_found | flatten | map('int') | sum + zukunft_php_failed | int }}"
+    # only the processes of this install get the id, with which a test or prod pod allows the tests that write test rows
+    # once, like testZukunft of install.sh; the start time of the play, so that both test scripts get the same id
+    zukunft_initial_tests_env:
+      INITIAL_TESTS_ID: "{{ ansible_facts.date_time.iso8601_micro }}"
   block:
     - name: Check that the branch matches the environment
       ansible.builtin.assert:
         that:
           - "zukunft_branch == {'prod': 'master', 'test': 'release', 'dev': 'develop'}[zukunft_env]"
-          - not (zukunft_env == 'prod' and zukunft_run_tests | bool)
           - not (zukunft_env != 'dev' and zukunft_reset_existing_db | bool)
           - zukunft_db in ['postgres', 'mariadb']
-        fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested, only a dev database is ever recreated and the database must be postgres or mariadb"
+        fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, only a dev database is ever recreated and the database must be postgres or mariadb"
       tags: [zukunft]
 
     # script/uninstall.sh removes only the packages that were not installed before
@@ -83,20 +86,21 @@
 
     # the php scripts of the program by runuser as the web user, because they write e.g. its cache, in which root would
     # follow a link of the web user; not by become_user, because async writes its status into the home of the user
-    # e.g. /var/www, which belongs to root
+    # e.g. /var/www, which belongs to root; only in an initial install, because the tests write test rows
     # like withAdminLogin of script/install.sh only the process of the tests gets the password for the login of the web
     # tests; by stdin and not by "environment", which ansible puts on a command line, and with no_log, because ansible
     # writes stdin to the system log; an exit code other than 0 is counted in the result of the install (see above)
-    - name: Run all tests, which recreates the database and takes about an hour
+    - name: Run all tests, which recreates the database in dev and takes about an hour
       ansible.builtin.command:
         cmd: bash -c 'IFS= read -r ADMIN_PW; export ADMIN_PW; exec "$@"' bash runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test.php
         stdin: "{{ vault_admin_pw }}"
+      environment: "{{ zukunft_initial_tests_env }}"
       async: 7200
       poll: 60
       register: zukunft_test_run
       failed_when: zukunft_test_run.rc is not defined
       no_log: true
-      when: zukunft_run_tests | bool
+      when: zukunft_initial_install | bool and zukunft_run_tests | bool
       tags: [zukunft, zukunft_tests]
 
     # like testDatabase of script/install.sh, in every initial install, also on prod, because it changes no row of the
@@ -116,12 +120,13 @@
       ansible.builtin.command:
         cmd: bash -c 'IFS= read -r ADMIN_PW; export ADMIN_PW; exec "$@"' bash runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_full_load.php
         stdin: "{{ vault_admin_pw }}"
+      environment: "{{ zukunft_initial_tests_env }}"
       async: 7200
       poll: 60
       register: zukunft_full_load_run
       failed_when: zukunft_full_load_run.rc is not defined
       no_log: true
-      when: zukunft_initial_install | bool and zukunft_run_tests | bool
+      when: zukunft_initial_install | bool and zukunft_run_tests | bool and zukunft_env != 'prod'
       tags: [zukunft, zukunft_tests]
 
     # because no_log hides also the error of a stopped run; only the output, because the rest of the result has the stdin

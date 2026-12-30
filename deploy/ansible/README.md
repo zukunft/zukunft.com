@@ -109,7 +109,7 @@ systemd `certbot.timer` of the Debian package.
 not exist (without a host the folder of an earlier install is moved to e.g. `zukunft.com.2026-12-31_235959`), installs ansible and the collections, asks for the settings of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
 `install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
 `ENV=prod`) as a first install, which recreates an existing database only with `ENV=dev` and else stops if the database
-has tables, with the tests and the full load except on prod.
+has tables, with the tests and, except on prod, the full load.
 Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
 The passwords are only in `zukunft.com/.env` and `install_vault.yml` (mode 0600), never in the inventory. After an install
 without error both keep no login password, only the hash of the server admin password.
@@ -172,11 +172,14 @@ itself is updated via the server admin page (`script/update.sh`), which also upg
 
 ## tests
 
-`-e zukunft_run_tests=true` runs `test/test.php` on a test pod. It writes test rows, recreates
-the database only in dev and takes about an hour; `prod.yml` never runs it. Together with
-`zukunft_initial_install` the role then runs `test/test_full_load.php`, which runs the tests without the
-database read and write tests again and imports the full initial setup data, which takes about another hour, before it
-writes the pages of the pinned views.
+`-e zukunft_run_tests=true` together with `zukunft_initial_install` runs `test/test.php`, also on prod. It writes test
+rows, recreates the database only in dev and takes about an hour. Except on prod the role then runs
+`test/test_full_load.php`, which runs the tests without the database read and write tests again and imports the full
+initial setup data, which takes about another hour, before it writes the pages of the pinned views.
+
+A test or prod pod allows these tests only once: the role gives its processes the id of the install
+(`INITIAL_TESTS_ID`), which the first test saves in the row `initial_tests` of the `config` table. Each other start is
+refused.
 
 ## not included
 

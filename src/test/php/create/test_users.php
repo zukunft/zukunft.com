@@ -368,6 +368,16 @@ class test_users
     }
 
     /**
+     * random, so that nobody can log in as a test user that a stopped run has left on a prod pod
+     * @return string the password of the test users, which is the same within one run
+     */
+    static function run_password(): string
+    {
+        static $pw = bin2hex(random_bytes(16));
+        return $pw;
+    }
+
+    /**
      * @return array the fields that the signup form posts for the test user of the signup_confirm workflow
      */
     static function signup_url_array(): array
@@ -375,8 +385,8 @@ class test_users
         return [
             url_var::USERNAME => users::TEST_SIGNUP_NAME,
             url_var::EMAIL => users::TEST_SIGNUP_EMAIL,
-            url_var::USER_PASSWORD => users::TEST_USER_PASSWORD,
-            url_var::USER_PASSWORD_RETYPE => users::TEST_USER_PASSWORD,
+            url_var::USER_PASSWORD => self::run_password(),
+            url_var::USER_PASSWORD_RETYPE => self::run_password(),
         ];
     }
 
@@ -388,7 +398,7 @@ class test_users
     {
         return [
             url_var::USERNAME_HUMAN => users::TEST_SIGNUP_NAME,
-            url_var::USER_PASSWORD_HUMAN => users::TEST_USER_PASSWORD,
+            url_var::USER_PASSWORD_HUMAN => self::run_password(),
         ];
     }
 

@@ -81,7 +81,7 @@ $app = new test_app();
 // that this script fixes; a message with an error stops the row mappers (e.g. of the user), so the start gets
 // its own message and the loading and the reports of the tests start with a clean one
 $start_msg = new user_message();
-$db_con = $app->start("unit and integration testing with full data load", $start_msg);
+$db_con = $app->start(test_app::FULL_LOAD, $start_msg);
 $msg = new user_message();
 
 if ($db_con->is_open()) {

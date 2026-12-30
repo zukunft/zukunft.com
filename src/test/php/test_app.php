@@ -69,36 +69,76 @@ use Zukunft\ZukunftCom\test\php\create\test_const;
 class test_app
 {
 
-    // the start names of the only scripts that run on a prod pod, because they write no test row: the setup of an
-    // empty database, the check of the installed pod and the unit tests
+    // the start names of the only scripts that run on a live test or prod pod, because they write no test row: the
+    // setup of an empty database, the check of the installed pod and the unit tests
     const string DB_RESET = 'db reset';
     const string INSTALLATION_TESTS = 'installation tests';
     const string UNIT_TESTS = 'unit tests';
-    const array PROD_SCRIPTS = [self::DB_RESET, self::INSTALLATION_TESTS, self::UNIT_TESTS];
+    const array LIVE_SCRIPTS = [self::DB_RESET, self::INSTALLATION_TESTS, self::UNIT_TESTS];
+    // the start names of the scripts that the initial install runs once: test.php with its groups and the full load,
+    // which is not for prod, because its sample data stays in the database
+    const string ALL_TESTS = 'unit and integration testing';
+    const string FULL_LOAD = 'unit and integration testing with full data load';
+    const array INITIAL_SCRIPTS = [
+        ENV_UA => [self::ALL_TESTS, self::FULL_LOAD],
+        ENV_PROD => [self::ALL_TESTS]
+    ];
+    // the id of the install, which script/install.sh and the ansible role set only for their own processes
+    const string INSTALL_ID_ENV = 'INITIAL_TESTS_ID';
     // the exit code of a script that has been refused, so that the caller e.g. the install counts an error
     const int EXIT_REFUSED = 1;
 
     /**
-     * public, because it decides if test rows are written to a prod pod, so it is unit tested
+     * public, because it decides if test rows are written to a live pod, so it is unit tested
      * @param string $code_name the start name of the test script e.g. self::DB_RESET
      * @param string $env the environment of the .env or of the database e.g. ENV_PROD
-     * @return bool false if the script might write test rows to the user data of a prod pod
+     * @param string $install_id the id of the running install or empty if the script is started by hand
+     * @return bool false if the script might write test rows to the user data of a test or prod pod
      */
-    static function is_allowed(string $code_name, string $env): bool
+    static function is_allowed(string $code_name, string $env, string $install_id = ''): bool
     {
-        return ($env != ENV_PROD or in_array($code_name, self::PROD_SCRIPTS, true));
+        $is_initial = in_array($code_name, self::INITIAL_SCRIPTS[$env] ?? [], true);
+        return ($env == ENV_DEV
+            or in_array($code_name, self::LIVE_SCRIPTS, true)
+            or ($is_initial and $install_id != ''));
+    }
+
+    /**
+     * allow the tests that write test rows only for the first install that asks for it: its id is saved in the database
+     * before the first test, so that also a stopped run is never repeated on a pod that may have user data;
+     * public, because it protects the user data, so it is tested
+     *
+     * @param string $install_id the id of the running install
+     * @param sql_db $db_con the open connection to the database of the pod
+     * @param user_message $msg with the system user, to report why the id cannot be read or saved
+     * @return bool true if the initial tests of the pod belong to this install
+     */
+    static function claim_initial_tests(string $install_id, sql_db $db_con, user_message $msg): bool
+    {
+        $cfg = new config();
+        $db_id = (string)$cfg->get_db(config::INITIAL_TESTS, $db_con, $msg);
+        if ($db_id == '' and $install_id != '' and $msg->is_ok()) {
+            $cfg->set(config::INITIAL_TESTS, $install_id, $db_con, $msg);
+            // read again, because no test may start without the saved id
+            $db_id = (string)$cfg->get_db(config::INITIAL_TESTS, $db_con, $msg);
+        }
+        return ($install_id != '' and $db_id == $install_id and $msg->is_ok());
     }
 
     /**
      * end the script before its first write if it must not run in the environment
      * @param string $code_name the start name of the test script
      * @param string $env the environment of the .env or of the database
+     * @param string $install_id the id of the running install or empty if the script is started by hand
      * @return void
      */
-    private function stop_on_prod(string $code_name, string $env): void
+    private function stop_if_refused(string $code_name, string $env, string $install_id): void
     {
-        if (!self::is_allowed($code_name, $env)) {
-            echo 'The script "' . $code_name . '" writes test data, so it never runs on a prod pod.' . "\n";
+        if (!self::is_allowed($code_name, $env, $install_id)) {
+            // without the name the admin would not see that the setting is missing
+            $pod = $env == '' ? 'pod without ' . ENVIRONMENT . ' setting' : 'live ' . $env . ' pod';
+            echo 'The script "' . $code_name . '" writes test data, so it never runs on a ' . $pod . ', but only'
+                . ' on a dev pod or, if it is part of the initial install, once by script/install.sh.' . "\n";
             exit(self::EXIT_REFUSED);
         }
     }
@@ -115,7 +155,7 @@ class test_app
     }
 
     /**
-     * start a test run, but on a prod pod only the scripts that write no test row
+     * start a test run, but on a live test or prod pod only the scripts that write no test row
      * return null if the db connection fails or the db is not compatible
      * TODO Prio 2 create a separate class for starting the backend and frontend
      *
@@ -132,7 +172,8 @@ class test_app
     {
         global $sys;
 
-        $this->stop_on_prod($code_name, (string)getenv(ENVIRONMENT));
+        $install_id = (string)getenv(self::INSTALL_ID_ENV);
+        $this->stop_if_refused($code_name, (string)getenv(ENVIRONMENT), $install_id);
 
         $sys->script = $code_name;
         $sys->times->switch(system_time_type::INIT);
@@ -179,11 +220,18 @@ class test_app
 
         $result = $this->open_db($code_name, $msg);
         // also if the .env names another environment than the setup of the database e.g. a wrong ENV of a prod pod
-        if ($result->is_open() and !in_array($code_name, self::PROD_SCRIPTS, true)) {
+        if ($result->is_open() and !in_array($code_name, self::LIVE_SCRIPTS, true)) {
             $sys_msg = new user_message(user::system()); // merged below: the system user adds a missing config row
-            $db_env = new config()->get_db(config::ENVIRONMENT, $result, $sys_msg, 'get database environment');
+            $db_env = (string)new config()->get_db(config::ENVIRONMENT, $result, $sys_msg, 'get database environment');
+            $this->stop_if_refused($code_name, $db_env, $install_id);
+            // after a failed read the environment of the database is only assumed
+            $is_dev = ($env == ENV_DEV and $db_env == ENV_DEV and $sys_msg->is_ok());
+            if (!$is_dev and !self::claim_initial_tests($install_id, $result, $sys_msg)) {
+                echo 'ERROR The script "' . $code_name . '" writes test data and the initial tests of this pod belong to'
+                    . ' another install, so it is not started again. ' . $sys_msg->all_message_text() . "\n";
+                exit(self::EXIT_REFUSED);
+            }
             $msg->merge($sys_msg);
-            $this->stop_on_prod($code_name, (string)$db_env);
         }
         return $result;
     }

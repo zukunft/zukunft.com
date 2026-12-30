@@ -782,7 +782,7 @@ askSettings() {
 # the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
 # the web root of its host
 downloadProgram() {
-    echo -e "\nExcept on prod each run of the tests and the load of the data take about an hour."
+    echo -e "\nEach run of the tests and, except on prod, the load of the data take about an hour."
     startLog
     PACKAGES_BEFORE=$(installedPackages)
     aptGet update
@@ -1290,15 +1290,18 @@ configureServerAdmin() {
 testZukunft() {
     show "\n${GREEN}Test zukunft.com ...${NC}"
 
-    # like the ansible role never on prod, because the tests write test rows
-    if [[ "$ENV" != "prod" ]]; then
+    # only the processes of this install get the id, with which a test or prod pod allows the tests that write test rows
+    # once (test_app::claim_initial_tests); removed after the full load
+    INITIAL_TESTS_ID=$(openssl rand -hex 16)
+    export INITIAL_TESTS_ID
+
+    if [[ "$ENV" == "dev" ]]; then
         # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has
         # errors, but an exit code other than 0 is, by the ERR trap
+        # TODO Prio 2 remove the first run by fixing its errors
         withAdminLogin runPhp "$WWW_ROOT/test/test.php"
-
-        # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
-        runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test.php"
     fi
+    runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
 
@@ -1338,6 +1341,7 @@ loadZukunft() {
     if [[ "$ENV" != "prod" ]]; then
         runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
+    unset INITIAL_TESTS_ID
 
     # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (docs/install.md), also on prod and
     # additional to the sample of the full load; the web user cannot read the folder of the files, so it gets a copy
@@ -1456,10 +1460,11 @@ installZukunftInDocker() {
 
     testDatabase
 
-    # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
+    # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change;
+    # with the id of the install like testZukunft
     if [[ "$ENV" != "prod" ]]; then
-        # -e without the value, because docker takes it from its own environment
-        runAndCountErrors withAdminLogin docker compose exec -e ADMIN_PW -u www-data app php test/test_full_load.php
+        # the password without its value, because docker takes it from its own environment
+        runAndCountErrors withAdminLogin docker compose exec -e INITIAL_TESTS_ID="$(openssl rand -hex 16)" -e ADMIN_PW -u www-data app php test/test_full_load.php
     fi
     docker compose exec app bash script/server_admin.sh update-pinned-pages
 
