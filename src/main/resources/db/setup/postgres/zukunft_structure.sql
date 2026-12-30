@@ -5399,7 +5399,7 @@ UNION ALL
       FROM formulas AS f
      WHERE f.formula_id < 32767
 UNION ALL
-    SELECT v.verb_id * -2 AS term_id,
+    SELECT v.verb_id::bigint * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
@@ -5470,7 +5470,7 @@ UNION ALL
            f.latex
       FROM formulas AS f
 UNION ALL
-    SELECT v.verb_id * -2 AS term_id,
+    SELECT v.verb_id::bigint * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
@@ -5546,7 +5546,7 @@ UNION ALL
      WHERE f.formula_id < 32767
        AND f.language_id = 1
 UNION ALL
-    SELECT v.verb_id * -2 AS term_id,
+    SELECT v.verb_id::bigint * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
@@ -5620,7 +5620,7 @@ UNION ALL
       FROM user_formulas AS f
      WHERE f.language_id = 1
 UNION ALL
-    SELECT v.verb_id * -2 AS term_id,
+    SELECT v.verb_id::bigint * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,

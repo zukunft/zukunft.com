@@ -16,3 +16,11 @@ parameters:
     treatPhpDocTypesAsCertain: false
     # Keep baseline-shrinking merges (such as bugfix PRs) green until the baseline is refreshed.
     reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # ROOT_PATH is defined by every entry point (http/const.php, api/api_const.php, bin/*, test/test_const.php)
+        # before including init.php or web/init_ui.php (added by #675 after #674's baseline was generated).
+        -
+            message: '#^Constant ROOT_PATH not found\.$#'
+            paths:
+                - src/main/php/init.php
+                - src/main/php/web/init_ui.php
