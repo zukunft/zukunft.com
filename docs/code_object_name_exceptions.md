@@ -193,6 +193,7 @@ math_function_report: $mth
 message: $ui_msg
 number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
 pdf_writer: $pdf, $pdf_log
+phpunit_suite: $suite
 phr_ids: $ids, $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui
 phrase_kinds: $knd, $knd_loop, $no_kinds
@@ -236,6 +237,7 @@ sql_sync_sequences: $sql_seq
 sql_type_list: $key_par_lst, $log_lst, $log_par, $no_sbx, $par_lst, $req_lst, $sc_par_lst, $sc_par_lst_sub, $sc_par_lst_upd, $sc_par_typ, $usr_ins, $usr_tbl
 sql_where: $pwh, $whr
 sql_where_list: $whr_lst
+stdClass: $ui_sys
 sys_log_function: $fnc, $fnc_new, $log_fnc, $log_fuc, $sys_log, $typ
 sys_log_level: $log_typ
 sys_log_list: $answer_lst, $err_lst, $err_lst_ui, $errors, $log_lst, $log_lst_ui, $lst, $lst_ui, $refused_lst, $result, $slg_lst, $sys_lst

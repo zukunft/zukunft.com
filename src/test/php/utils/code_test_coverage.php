@@ -6,7 +6,7 @@
     -------------------------------------
 
     creates the markdown report docs/code_test_coverage.md with all public source functions
-    that are called less than twice in the unit tests of the src/test/php/unit* folders
+    that are called less than twice in the unit tests of the src/test/php/unit* and PHPUnit folders
 
     a function call counts as a unit test when it is between a '$test_name = ...' line
     and the last '$t->assert...' or '$this->assert...' line of the same code block,
@@ -55,7 +55,9 @@ class code_test_coverage
 
     // the unit test folders that are scanned for test calls: every tier counts, because a database
     // read or a page render test covers a function as well as a pure unit test (see the tiers in
-    // docs/llm/testing.md); listed explicitly, because scandir fatals on a folder that does not exist
+    // docs/llm/testing.md); listed explicitly, because scandir fatals on a folder that does not exist;
+    // the PHPUnit tests count too, because test.php runs them (phpunit_tests), also on a pc without
+    // PHPUnit, so that the report is the same on each pc
     const array TEST_TIERS = [
         test_paths::UNIT,
         test_paths::UNIT_READ,
@@ -64,6 +66,7 @@ class code_test_coverage
         test_paths::UNIT_WRITE,
         test_paths::UNIT_WORKFLOW,
         test_paths::UNIT_WRITE_WORKFLOW,
+        test_paths::PHPUNIT,
     ];
     // the code that can call a source function: the main code, the api and http entry scripts and the tests
     const array CALLER_PATHS = [paths::PHP_LIB, paths::API, html_paths::HTTP, TEST_PHP_PATH];
@@ -143,7 +146,7 @@ class code_test_coverage
         $md_txt .= "\n";
         $md_txt .= 'a function call counts as a unit test when it is between a $test_name assignment' . "\n";
         $md_txt .= 'and the last assert of the same block (a block ends at the next empty line)' . "\n";
-        $md_txt .= 'in a test file of the src/test/php/unit* folders; the count is by function name' . "\n";
+        $md_txt .= 'in a test file of the src/test/php/unit* or PHPUnit folders; the count is by function name' . "\n";
         $md_txt .= 'and cannot tell the classes apart, so a name that several classes declare needs' . "\n";
         $md_txt .= self::MIN_TESTS . ' calls per class and is listed as shared otherwise' . "\n";
         $md_txt .= "\n";

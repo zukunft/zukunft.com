@@ -263,6 +263,11 @@ The db-free PHPUnit tests in `src/test/php/PHPUnit/` need the bootstrap that `ph
   run from the editor gets `--no-configuration`.
 - Other IDEs and CI: pass `--configuration phpunit.xml.dist` or set it as the default configuration.
 - So a test file needs no own `require` of the bootstrap.
+- `test.php` and `test_unit.php` run the whole suite in a process of its own (`phpunit_tests`): each test case is one
+  test line; without PHPUnit, e.g. on a pod without the dev dependencies, they write a warning.
+- So a PHPUnit test counts in `docs/code_test_coverage.md` like a unit test: each case is one block of
+  `$test_name = '...';`, the calls and the `$this->assert...` lines without an empty line, and each assert gets
+  `$test_name` as its message.
 
 ## The test log shows a new line every two seconds
 

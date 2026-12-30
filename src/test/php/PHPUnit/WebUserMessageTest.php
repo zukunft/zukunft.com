@@ -19,59 +19,67 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message;
 
 final class WebUserMessageTest extends TestCase
 {
+    // an info that the target message has already, so that a merge must not add it again
+    private const string INFO_EXISTING = 'Existing info';
+    // an info that only the merged message has
+    private const string INFO_NEW = 'New info';
+    // the html of an info
+    private const string INFO_HTML = '<p>Info html</p>';
+    // the html of a done action
+    private const string DONE_HTML = '<p>Saved</p>';
+    // the error text of a failed write
+    private const string ERROR_WRITE = 'Write failed';
+
     public function test_merge_preserves_info_info_html_and_done_html(): void
     {
+        $test_name = 'a merge adds the new info, info html and done html';
         $target = new user_message();
-        $target->add_info('Existing info');
-
+        $target->add_info(self::INFO_EXISTING);
         $source = new user_message();
-        $source->add_info('Existing info');
-        $source->add_info('New info');
-        $source->add_info_html('<p>Info html</p>');
-        $source->add_done_html('<p>Saved</p>');
-
+        $source->add_info(self::INFO_EXISTING);
+        $source->add_info(self::INFO_NEW);
+        $source->add_info_html(self::INFO_HTML);
+        $source->add_done_html(self::DONE_HTML);
         $target->merge($source);
-
-        $this->assertTrue($target->is_ok());
-        $this->assertTrue($target->has_info());
-        $this->assertSame('New info', $target->get_last_info());
-        $this->assertSame('<p>Info html</p>', $target->get_last_info_html());
-        $this->assertSame('<p>Saved</p>', $target->get_last_done_html());
+        $this->assertTrue($target->is_ok(), $test_name);
+        $this->assertTrue($target->has_info(), $test_name);
+        $this->assertSame(self::INFO_NEW, $target->get_last_info(), $test_name);
+        $this->assertSame(self::INFO_HTML, $target->get_last_info_html(), $test_name);
+        $this->assertSame(self::DONE_HTML, $target->get_last_done_html(), $test_name);
 
         // Merging the same message again must not duplicate existing entries.
+        $test_name = 'merging the same message again does not duplicate entries';
         $target->merge($source);
-        $this->assertSame('New info', $target->get_last_info());
-        $this->assertSame('<p>Info html</p>', $target->get_last_info_html());
-        $this->assertSame('<p>Saved</p>', $target->get_last_done_html());
+        $this->assertSame(self::INFO_NEW, $target->get_last_info(), $test_name);
+        $this->assertSame(self::INFO_HTML, $target->get_last_info_html(), $test_name);
+        $this->assertSame(self::DONE_HTML, $target->get_last_done_html(), $test_name);
     }
 
     public function test_merge_preserves_text_and_status(): void
     {
+        $test_name = 'a merge keeps the error text and status of the source';
         $target = new user_message();
-        $source = new user_message(null, 'Write failed');
-        $source->add_done_html('<p>First write succeeded</p>');
-
+        $source = new user_message(null, self::ERROR_WRITE);
+        $source->add_done_html(self::DONE_HTML);
         $target->merge($source);
-
-        $this->assertFalse($target->is_ok());
-        $this->assertSame('Write failed', $target->get_message(1));
-        $this->assertSame('<p>First write succeeded</p>', $target->get_last_done_html());
+        $this->assertFalse($target->is_ok(), $test_name);
+        $this->assertSame(self::ERROR_WRITE, $target->get_message(1), $test_name);
+        $this->assertSame(self::DONE_HTML, $target->get_last_done_html(), $test_name);
     }
 
     public function test_reset_clears_messages_and_keeps_user(): void
     {
-        $msg = new user_message(null, 'Initial error');
-        $msg->add_info('Notice');
-        $msg->add_info_html('<p>HTML</p>');
-        $msg->add_done_html('<p>Done</p>');
-
+        $test_name = 'a reset clears all messages';
+        $msg = new user_message(null, self::ERROR_WRITE);
+        $msg->add_info(self::INFO_NEW);
+        $msg->add_info_html(self::INFO_HTML);
+        $msg->add_done_html(self::DONE_HTML);
         $msg->reset();
-
-        $this->assertTrue($msg->is_ok());
-        $this->assertFalse($msg->has_info());
-        $this->assertSame('', $msg->get_message(1));
-        $this->assertSame('', $msg->get_last_info());
-        $this->assertSame('', $msg->get_last_info_html());
-        $this->assertSame('', $msg->get_last_done_html());
+        $this->assertTrue($msg->is_ok(), $test_name);
+        $this->assertFalse($msg->has_info(), $test_name);
+        $this->assertSame('', $msg->get_message(1), $test_name);
+        $this->assertSame('', $msg->get_last_info(), $test_name);
+        $this->assertSame('', $msg->get_last_info_html(), $test_name);
+        $this->assertSame('', $msg->get_last_done_html(), $test_name);
     }
 }

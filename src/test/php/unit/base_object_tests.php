@@ -40,6 +40,7 @@ include_once paths::DB . 'sql_message.php';
 include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'ListOf.php';
+include_once paths::SHARED_HELPER . 'TextIdObject.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once html_paths::USER . 'user_message.php';
 include_once test_paths::CREATE . 'test_ip_ranges.php';
@@ -64,6 +65,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\ListOfIdNamedObjects;
 use Zukunft\ZukunftCom\main\php\shared\helper\ListOfIdObjects;
 use Zukunft\ZukunftCom\main\php\shared\helper\ListOf;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
@@ -737,6 +739,17 @@ class base_object_tests
         $added = $wrd_lst->add_by_key($wrd_no_key, false, $msg);
         $t->assert_false($test_name, $added);
         $msg->reset();
+
+        // a text id object has no function that clears its modified flag yet, so it needs an update in each case
+        $t->subheader($ts . 'text id object');
+        $test_name = 'a new object needs a backend update';
+        $text_obj = new TextIdObject();
+        $needs_upd = $text_obj->needs_backend_update();
+        $t->assert_true($test_name, $needs_upd);
+        $test_name = '... and also after its id has been set';
+        $text_obj->id = test_objects::TV_ID;
+        $needs_upd = $text_obj->needs_backend_update();
+        $t->assert_true($test_name, $needs_upd);
 
         // TODO Prio 2 add tests fpr CombineObject, Config, IdObject, ListOfIdObjects, MapObjects, TextIdObjects, Translator and Workflow
 
