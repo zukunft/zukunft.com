@@ -29,6 +29,9 @@ phrase of a triple are checked
 - llm: drop the lists once where the url enters (`http/view.php`, `$url_array`) instead of a check per field, and remove
   the `!is_array` checks of `triple`, `word` and `sandbox_named`; check first that no form posts a list; test: a url with
   a list for the id and the name shows the page like without these fields
+- llm: an empty or text id in the url, e.g. of a form without a selected view, also stops the page for the view and term
+  of `term_view`, the two views of `view_relation` and the phrase of `formula_link`; use an id of 0 like
+  `component_link::url_mapper`, with one shared `int_or_null` instead of the copies in `component` and `component_link`
 
 ## the database reads of the pod setting check of a value save
 
