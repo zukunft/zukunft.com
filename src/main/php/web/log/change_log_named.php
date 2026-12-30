@@ -225,7 +225,7 @@ class change_log_named extends change_log
         } else {
             $this->row_name = null;
         }
-        if (array_key_exists(json_fields::OTHER_VALUES, $json_array)) {
+        if (is_array($json_array[json_fields::OTHER_VALUES] ?? null)) {
             $this->other_values = $json_array[json_fields::OTHER_VALUES];
         } else {
             $this->other_values = [];
@@ -307,8 +307,8 @@ class change_log_named extends change_log
         */
 
         $time_text = date_format($this->change_time, $ui_sys->cfg->date_time_format());
-        if (!$user_changes) {
-            $time_text .= ' by ' . $html->esc($this->usr->name);
+        if (!$user_changes and $this->usr != null) {
+            $time_text .= ' by ' . $html->esc($this->usr->name());
         }
         // the old and new value are user settable (e.g. a word name or a
         // description), so escape them before they reach the history table
@@ -376,8 +376,8 @@ class change_log_named extends change_log
     private function action_code_id(): string
     {
         global $ui_sys;
-        $action = $ui_sys->typ_lst_cache->cng_act->get($this->action_id);
-        return $action->code_id;
+        $action = $ui_sys?->typ_lst_cache?->cng_act?->get($this->action_id);
+        return $action?->code_id ?? '';
     }
 
     /**
@@ -386,8 +386,8 @@ class change_log_named extends change_log
     private function action_name(): string
     {
         global $ui_sys;
-        $action = $ui_sys->typ_lst_cache->cng_act->get($this->action_id);
-        return $action->name;
+        $action = $ui_sys?->typ_lst_cache?->cng_act?->get($this->action_id);
+        return $action?->name ?? '';
     }
 
     /**
@@ -396,8 +396,8 @@ class change_log_named extends change_log
     private function field_description(): string
     {
         global $ui_sys;
-        $field = $ui_sys->typ_lst_cache->cng_fld->get($this->field_id);
-        return $field->description;
+        $field = $ui_sys?->typ_lst_cache?->cng_fld?->get($this->field_id);
+        return $field?->description ?? '';
     }
 
     /**
@@ -512,8 +512,8 @@ class change_log_named extends change_log
     private function table_name(): string
     {
         global $ui_sys;
-        $table = $ui_sys->typ_lst_cache->cng_tbl->get($this->table_id);
-        return $table->name;
+        $table = $ui_sys?->typ_lst_cache?->cng_tbl?->get($this->table_id);
+        return $table?->name ?? '';
     }
 
     /**

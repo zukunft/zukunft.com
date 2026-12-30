@@ -83,15 +83,15 @@ class change_log extends sandbox
     function api_mapper(array $json_array, user_message $msg): bool
     {
         parent::api_mapper($json_array, $msg);
-        if (array_key_exists(json_fields::CHANGE_TIME, $json_array)) {
+        $this->change_time = new DateTime();
+        if (array_key_exists(json_fields::CHANGE_TIME, $json_array)
+            and is_string($json_array[json_fields::CHANGE_TIME])) {
             try {
                 $this->change_time = new DateTime($json_array[json_fields::CHANGE_TIME]);
             } catch (Exception $e) {
                 $msg->add_message_text($json_array[json_fields::CHANGE_TIME]
                     . ' has wrong change time format because ' . $e->getMessage());
             }
-        } else {
-            $this->change_time = new DateTime();
         }
         if (array_key_exists(json_fields::USR, $json_array)) {
             $usr = new user(json_encode($json_array[json_fields::USR]));

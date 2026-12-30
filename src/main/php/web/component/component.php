@@ -232,34 +232,34 @@ class component extends sandbox_code_id
         // the component form posts the type as url_var::COMPONENT_TYPE (see to_url_array), which
         // the parent does not read, so without this branch an added component loses its type
         if (array_key_exists(url_var::COMPONENT_TYPE, $url_array)) {
-            $this->set_type_id($url_array[url_var::COMPONENT_TYPE]);
+            $this->set_type_id($this->int_or_null($url_array[url_var::COMPONENT_TYPE]));
         }
         if (array_key_exists(url_var::STYLE, $url_array)) {
-            $this->style_id = $url_array[url_var::STYLE];
+            $this->style_id = $this->int_or_null($url_array[url_var::STYLE]);
         }
         if (array_key_exists(url_var::PHRASE_ROW, $url_array)) {
-            $this->row_phrase = $url_array[url_var::PHRASE_ROW];
+            $this->row_phrase = $this->int_or_null($url_array[url_var::PHRASE_ROW]);
         }
         if (array_key_exists(url_var::PHRASE_COL, $url_array)) {
-            $this->col_phrase = $url_array[url_var::PHRASE_COL];
+            $this->col_phrase = $this->int_or_null($url_array[url_var::PHRASE_COL]);
         }
         if (array_key_exists(url_var::PHRASE_COL_SUB, $url_array)) {
-            $this->col_sub_phrase = $url_array[url_var::PHRASE_COL_SUB];
+            $this->col_sub_phrase = $this->int_or_null($url_array[url_var::PHRASE_COL_SUB]);
         }
         if (array_key_exists(url_var::LINK_TYPE, $url_array)) {
-            $this->link_type_id = $url_array[url_var::LINK_TYPE];
+            $this->link_type_id = $this->int_or_null($url_array[url_var::LINK_TYPE]);
         }
         if (array_key_exists(url_var::FORMULA, $url_array)) {
-            $this->formula_id = $url_array[url_var::FORMULA];
+            $this->formula_id = $this->int_or_null($url_array[url_var::FORMULA]);
         }
         if (array_key_exists(url_var::LINKED_COMPONENT, $url_array)) {
-            $this->linked_component_id = $url_array[url_var::LINKED_COMPONENT];
+            $this->linked_component_id = $this->int_or_null($url_array[url_var::LINKED_COMPONENT]);
         }
         if (array_key_exists(url_var::COMPONENT_LINK_TYPE, $url_array)) {
-            $this->component_link_type_id = $url_array[url_var::COMPONENT_LINK_TYPE];
+            $this->component_link_type_id = $this->int_or_null($url_array[url_var::COMPONENT_LINK_TYPE]);
         }
         if (array_key_exists(url_var::SAMPLE_PHRASE, $url_array)) {
-            $this->sample_phrase = (int)$url_array[url_var::SAMPLE_PHRASE];
+            $this->sample_phrase = $this->int_or_null($url_array[url_var::SAMPLE_PHRASE]);
         }
         // the ui message links posted by the component form of a system or developer user;
         // an empty submitted field clears the link, a missing field keeps the loaded one
@@ -267,13 +267,19 @@ class component extends sandbox_code_id
         // mapped by the parent, because every sandbox_code_id object has one
         global $mtr;
         if (array_key_exists(url_var::UI_MSG_CODE_ID, $url_array)) {
-            $this->ui_msg_code_id = $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID], $mtr);
+            $this->ui_msg_code_id = is_string($url_array[url_var::UI_MSG_CODE_ID])
+                ? $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID], $mtr)
+                : null;
         }
         if (array_key_exists(url_var::UI_MSG_CODE_ID_VARS, $url_array)) {
-            $this->ui_msg_code_id_vars = $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID_VARS], $mtr);
+            $this->ui_msg_code_id_vars = is_string($url_array[url_var::UI_MSG_CODE_ID_VARS])
+                ? $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID_VARS], $mtr)
+                : null;
         }
         if (array_key_exists(url_var::UI_MSG_CODE_ID_EXCEPTION, $url_array)) {
-            $this->ui_msg_code_id_exception = $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID_EXCEPTION], $mtr);
+            $this->ui_msg_code_id_exception = is_string($url_array[url_var::UI_MSG_CODE_ID_EXCEPTION])
+                ? $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID_EXCEPTION], $mtr)
+                : null;
         }
         if (array_key_exists(url_var::UI_MSG_VALUE_EXCEPTION, $url_array)) {
             // an edit form without an exception value entry posts an empty string, which is no value
@@ -398,7 +404,7 @@ class component extends sandbox_code_id
             $this->link_id = 0;
         }
         if (array_key_exists(json_fields::POS_TYPE, $json_array)) {
-            $this->pos_type_id = $json_array[json_fields::POS_TYPE];
+            $this->pos_type_id = $json_array[json_fields::POS_TYPE] ?? position_types::DEFAULT_ID;
         } else {
             $this->pos_type_id = position_types::DEFAULT_ID;
         }
@@ -906,7 +912,7 @@ class component extends sandbox_code_id
      */
     function text(): string
     {
-        return $this->name();
+        return new html_base()->esc($this->name());
     }
 
     /**
@@ -948,14 +954,14 @@ class component extends sandbox_code_id
     /**
      * @return string the name of a phrase and give the user the possibility to change the phrase name
      */
-    function word_name(phrase $phr, user_message $msg): string
+    function word_name(?phrase $phr, user_message $msg): string
     {
         global $ui_sys;
-        if ($ui_sys->typ_lst_cache->cmp_typ->get_code_id($this->type_id($msg)) == component_types::PHRASE_NAME) {
-            return $phr->name();
-        } else {
-            return 'Missing component type';
+        $result = 'Missing component type';
+        if ($phr != null and $ui_sys->typ_lst_cache->cmp_typ->get_code_id($this->type_id($msg)) == component_types::PHRASE_NAME) {
+            $result = new html_base()->esc($phr->name());
         }
+        return $result;
     }
 
     /**
@@ -1002,14 +1008,19 @@ class component extends sandbox_code_id
         return $result;
     }
 
+    private function int_or_null(mixed $val): ?int
+    {
+        return is_numeric($val) ? (int)$val : null;
+    }
+
     function log_err(string $msg): void
     {
-        echo $msg;
+        \log_err($msg);
     }
 
     function log_debug(string $msg): void
     {
-        echo '';
+        \log_debug($msg);
     }
 
     /**
