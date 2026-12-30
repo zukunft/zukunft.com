@@ -118,8 +118,8 @@ class change_log_link extends change_log_named
     private function table_name(): string
     {
         global $ui_sys;
-        $table = $ui_sys->typ_lst_cache->cng_tbl->get($this->table_id);
-        return $table->name;
+        $table = $ui_sys?->typ_lst_cache?->cng_tbl?->get($this->table_id);
+        return $table?->name ?? '';
     }
 
     /**

@@ -435,7 +435,8 @@ class a_selected_test extends all_unit_tests
         // the ansible role and install.sh run the same scripts, ending with the check of the installed pod and its pages
         // and the role writes the pages of the pinned views in every initial install
         // and the copy of the prod database to test and the rules of the web application firewall
-        //new install_steps_tests()->run($this);
+        // and only the process of the tests gets the password of the admin for the login of the web tests
+        new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
@@ -527,7 +528,8 @@ class a_selected_test extends all_unit_tests
         // the row of a user result with its number
         //new result_tests()->run($this);
         // the order of the chain of a value update job, also with a variance bound that seems to use itself
-        //new result_list_tests()->run($this);
+        // and with an annual number that is no operand of a formula of the months
+        new result_list_tests()->run($this);
         // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
@@ -548,7 +550,8 @@ class a_selected_test extends all_unit_tests
         // and a normal user may import a json by the api (log 2026-12-22_import_menu.md)
         //new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
-        //new wikidata_tests()->run($this);
+        // and an answer that cannot be saved is reported without a php warning
+        new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
@@ -843,7 +846,7 @@ class a_selected_test extends all_unit_tests
             //new element_list_read_tests()->run($this);
             // the previous row and the operands of the split walk read from the stored rows and the results that a
             // value update job calculates again
-            //new element_group_read_tests()->run($this);
+            new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
             //new view_read_tests()->run($this);
             //new view_list_read_tests()->run($this);
@@ -1088,7 +1091,7 @@ class a_selected_test extends all_unit_tests
             //new job_write_tests()->run($this);
             //new job_write_tests()->run_list($this);
             // the value update job of a user value as the job runner executes it, with the user results
-            // and a job of two values that needs a second run
+            // and a job of two values that needs a second run or whose first value is missing
             new job_write_tests()->run_value_chain($this);
             // the daily status report with the consistency check, but without sending a mail
             // and no report without a mail server

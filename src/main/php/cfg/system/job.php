@@ -697,10 +697,13 @@ class job extends db_object_seq_id_user
             // at least one per run, so that a job always gets to its end
             $rest = $this->row_ids;
             do {
-                $val = $this->value_of_row(array_shift($rest), $msg);
-                if ($val !== null and $val->update_depending($msg)) {
+                // a message per value, so that the problem of one value does not stop the next values
+                $val_msg = $msg->clone_reset();
+                $val = $this->value_of_row(array_shift($rest), $val_msg);
+                if ($val !== null and $val->update_depending($val_msg)) {
                     $std_changed = true;
                 }
+                $msg->merge($val_msg);
             } while ($rest != [] and !self::is_time_over($run_until));
             if ($rest != [] and !$msg->is_ok()) {
                 $rest = $this->move_rest($rest, $msg);

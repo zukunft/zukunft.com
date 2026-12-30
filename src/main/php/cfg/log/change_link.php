@@ -339,7 +339,7 @@ class change_link extends change_log
     function load_last_by_user(user $usr, user_message $msg): int
     {
         global $db_con;
-        $qp = $this->load_sql_by_user($db_con, $usr);
+        $qp = $this->load_sql_by_user($db_con->sql_creator(), $usr);
         return $this->load($qp, $msg);
     }
 
@@ -687,7 +687,7 @@ class change_link extends change_log
             }
             $fvt_lst->add_field(self::FLD_NEW_FROM_ID, $this->new_from_id, sql_par_type::INT, null, $par_name);
         } else {
-            if ($sbx->is_excluded() and !$sc_par_lst->is_delete()) {
+            if ($sbx != null and $sbx->is_excluded() and !$sc_par_lst->is_delete()) {
                 $par_name = '_' . $sbx->from_field();
                 $fvt_lst->add_field(self::FLD_NEW_FROM_ID, $this->new_from_id, sql_par_type::INT, null, $par_name);
             }
@@ -699,7 +699,7 @@ class change_link extends change_log
             }
             $fvt_lst->add_field(self::FLD_NEW_LINK_ID, $this->new_link_id, sql_par_type::INT, null, $par_name);
         } else {
-            if ($sbx->is_excluded() and !$sc_par_lst->is_delete()) {
+            if ($sbx != null and $sbx->is_excluded() and !$sc_par_lst->is_delete()) {
                 $par_name = '_' . $sbx->type_field();
                 $fvt_lst->add_field(self::FLD_NEW_LINK_ID, $this->new_link_id, sql_par_type::INT, null, $par_name);
             }
@@ -711,7 +711,7 @@ class change_link extends change_log
             }
             $fvt_lst->add_field(self::FLD_NEW_TO_ID, $this->new_to_id, sql_par_type::INT, null, $par_name);
         } else {
-            if ($sbx->is_excluded() and !$sc_par_lst->is_delete()) {
+            if ($sbx != null and $sbx->is_excluded() and !$sc_par_lst->is_delete()) {
                 $par_name = '_' . $sbx->to_field();
                 $fvt_lst->add_field(self::FLD_NEW_TO_ID, $this->new_to_id, sql_par_type::INT, null, $par_name);
             }

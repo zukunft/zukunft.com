@@ -159,7 +159,9 @@ survives the git-based program update. `install.sh` additionally blanks the one-
 passwords (`ADMIN_PW`, `CO_ADMIN_PW`, `USER_PW`, `CO_USER_PW`) in that `.env` right after the
 initial users have been created (they are stored bcrypt-hashed in the database); the database
 connection passwords are kept because the app needs them, and the database admin passwords for a later setup
-of the database e.g. with `DB_SETUP=true`.
+of the database e.g. with `DB_SETUP=true`. For the login of the web tests the install gives `ADMIN_PW` only to the
+process of the tests by its environment, never to the log; the program uses it only on the command line and only if the
+`ADMIN_PW` of the `.env` is empty.
 
 The names `ADMIN_USER`, `CO_ADMIN_USER`, `USER_NAME` and `CO_USER_NAME` must not start with `zukunft.com`, because a
 system user, which is each user with such a name or with a profile above the admin (id 12), never logs in by the login

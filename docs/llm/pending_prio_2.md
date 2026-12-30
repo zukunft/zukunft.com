@@ -1,5 +1,24 @@
 # pending prio 2
 
+## small points of the install
+
+moved from `docs/llm/pending.md`, "open issues of the install log"; the numbers are from
+`docs/llm/exe-log/2026-12-30_install_log.txt` and, for the jobs, from `docs/llm/exe-log/2026-12-30_jobs.txt`
+
+- first run of `test.php`: it has no error on a new pod, so remove this uncounted run and its TODO from `testZukunft` in
+  `script/install.sh`, which saves about 26 minutes per install; test: the install runs `test.php` once and counts its
+  errors
+- unique names of the log functions, to be solved before the first upgrade of a pod with the unique name: the setup sql
+  has a unique name and code id for `sys_log_functions`, so a new row in `sys_log_functions.csv` fails if a pod has already
+  added a function with this name, because `sql_db::load_db_code_link_file` searches only the id; search also the name
+- slow job: the `value_update` job of an import takes up to 30 minutes, and nearly all of this time is waiting for the
+  database: in `docs/llm/exe-log/2026-12-30_jobs.txt` `term_list_by_ids` needs 988 of 1731 sec of all statements, with
+  44 ms per call and 22370 calls, because each value of the job has its own `formula_cache` and
+  `formula_cache::operand_names` reads the terms of a formula once with and once without prior; read the terms of a
+  formula once per job
+- slow pages: `pod_check.php` waits up to 32 sec for a page with a calculator, e.g. `view.php?m=16&id=-4851`, and 18 sec
+  for the first page `view.php?m=entry_view`; measure what takes the time before anything is changed
+
 ## the database reads of the pod setting check of a value save
 
 since #619 `value_base::is_pod_setting_denied` reads the phrases of the group from the database (`group_by_id` and

@@ -69,36 +69,38 @@ class display_list extends html_base
 
         // set the default values
         $row_nbr = 0;
-        $num_rows = count($this->lst);
-        foreach ($this->lst as $entry) {
-            if (html_base::UI_USE_BOOTSTRAP) {
-                $result .= '<tr><td>';
-            }
+        if ($this->lst != null) {
+            $num_rows = count($this->lst);
+            foreach ($this->lst as $entry) {
+                if (html_base::UI_USE_BOOTSTRAP) {
+                    $result .= '<tr><td>';
+                }
 
-            // list of all possible view components
-            $row_nbr = $row_nbr + 1;
-            $result .= $this->ref_view($msk_id, $entry->id, $entry->name) . ' ';
-            // add a link to move this item up if not the first item
-            if ($row_nbr > 1) {
-                $result .= $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::UP), url_var::UP) . ' ';
+                // list of all possible view components
+                $row_nbr = $row_nbr + 1;
+                $result .= $this->ref_view($msk_id, $entry->id, $entry->name) . ' ';
+                // add a link to move this item up if not the first item
+                if ($row_nbr > 1) {
+                    $result .= $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::UP), url_var::UP) . ' ';
+                }
+                if ($row_nbr > 1 and $row_nbr < $num_rows) {
+                    $result .= '/';
+                }
+                // add a link to move this item down if not the last item
+                if ($row_nbr < $num_rows) {
+                    $result .= $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::DOWN), url_var::DOWN) . ' ';
+                }
+                if (html_base::UI_USE_BOOTSTRAP) {
+                    $result .= '</td><td>';
+                }
+                $result .= ' ';
+                // the delete button of the entry leads to its del view and returns to the calling page
+                $result .= $entry->btn_del($url_arr);
+                if (html_base::UI_USE_BOOTSTRAP) {
+                    $result .= '</td></tr>';
+                }
+                $result .= '<br>';
             }
-            if ($row_nbr > 1 and $row_nbr < $num_rows) {
-                $result .= '/';
-            }
-            // add a link to move this item down if not the last item
-            if ($row_nbr < $num_rows) {
-                $result .= $this->ref_view($msk_id, $entry->id, $mtr->txt(msg_id::DOWN), url_var::DOWN) . ' ';
-            }
-            if (html_base::UI_USE_BOOTSTRAP) {
-                $result .= '</td><td>';
-            }
-            $result .= ' ';
-            // the delete button of the entry leads to its del view and returns to the calling page
-            $result .= $entry->btn_del($url_arr);
-            if (html_base::UI_USE_BOOTSTRAP) {
-                $result .= '</td></tr>';
-            }
-            $result .= '<br>';
         }
 
         return $result;

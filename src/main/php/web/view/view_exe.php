@@ -271,7 +271,10 @@ class view_exe extends view_base
             // a use case page e.g. the calculator shows its first row as the header and its
             // side-or-below group as panels in one grid instead of the bootstrap rows and columns
             $use_case = in_array($html->get_style_code($this->get_style_id()), view_styles::USE_CASE_PAGES);
-            foreach ($this->cmp_lst->lst() as $cmp) {
+            if ($cfg == null) {
+                $this->log_err('frontend data object is missing');
+            } else {
+                foreach ($this->cmp_lst->lst() as $cmp) {
                 $pos_type = $cmp->pos_type_code_id($cfg->typ_lst_cache);
                 // add previous collected components to the final result
                 if ($row != '' or $col_lst != []) {
@@ -318,9 +321,6 @@ class view_exe extends view_base
                         $row = '';
                     }
                 }
-                if ($cfg == null) {
-                    $this->log_err('frontend data object is missing');
-                }
                 // if a row contains something else than standard form components
                 // it needs to be grouped into a row by explicit components
                 // so buttons, hidden components, subheader and lists of related objects
@@ -364,12 +364,13 @@ class view_exe extends view_base
                 }
 
             }
-            if ($col_lst != []) {
-                // close a side-or-below group at the end of the view
-                $col_lst[] = $html->add_style($row, $style_id);
-                $result .= $this->dsp_side_or_below_row($col_lst, $msg, $use_case);
-            } elseif ($row != '') {
-                $result .= $row;
+                if ($col_lst != []) {
+                    // close a side-or-below group at the end of the view
+                    $col_lst[] = $html->add_style($row, $style_id);
+                    $result .= $this->dsp_side_or_below_row($col_lst, $msg, $use_case);
+                } elseif ($row != '') {
+                    $result .= $row;
+                }
             }
         }
 

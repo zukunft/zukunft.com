@@ -218,20 +218,20 @@ class word extends sandbox_code_id
                 $this->plural = null;
             }
             if (array_key_exists(url_var::IMPACT, $url_array)) {
-                if ($url_array[url_var::IMPACT] != null) {
-                    $this->impact = $url_array[url_var::IMPACT];
+                if (is_numeric($url_array[url_var::IMPACT])) {
+                    $this->impact = (float)$url_array[url_var::IMPACT];
                 }
             }
             if (array_key_exists(url_var::VIEW, $url_array)) {
-                if ($url_array[url_var::VIEW] != null) {
-                    $this->view_id = $url_array[url_var::VIEW];
+                if (is_numeric($url_array[url_var::VIEW])) {
+                    $this->view_id = (int)$url_array[url_var::VIEW];
                 }
             }
             // the phrase type field is posted as url_var::PHRASE_TYPE ('py'), not the generic
             // url_var::TYPE the parent reads, so capture it here to persist a phrase type change
             if (array_key_exists(url_var::PHRASE_TYPE, $url_array)) {
-                if ($url_array[url_var::PHRASE_TYPE] != null) {
-                    $this->set_type_id($url_array[url_var::PHRASE_TYPE]);
+                if (is_numeric($url_array[url_var::PHRASE_TYPE])) {
+                    $this->set_type_id((int)$url_array[url_var::PHRASE_TYPE]);
                 }
             }
         }
@@ -359,8 +359,10 @@ class word extends sandbox_code_id
         } else {
             $this->impact = 0.0;
         }
-        if (array_key_exists(json_fields::PARENT, $json_array)) {
-            $this->parent = $json_array[json_fields::PARENT];
+        if (array_key_exists(json_fields::PARENT, $json_array) and is_array($json_array[json_fields::PARENT])) {
+            $phr = new phrase();
+            $phr->api_mapper($json_array[json_fields::PARENT], $msg);
+            $this->parent = $phr;
         } else {
             $this->parent = null;
         }

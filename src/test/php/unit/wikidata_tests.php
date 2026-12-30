@@ -269,6 +269,27 @@ class wikidata_tests
         $t->assert($test_name, $pod_imp->live_or_saved_json(self::ZURICH_KEY, false), '');
         $test_name = '... but the live answer';
         $t->assert($test_name, $pod_imp->live_or_saved_json(self::ZURICH_KEY, '{"entities":{}}'), '{"entities":{}}');
+        $test_name = 'an answer is saved in a folder that the user may change';
+        $folder = sys_get_temp_dir() . DIRECTORY_SEPARATOR;
+        $id = uniqid(self::ZURICH_KEY);
+        $t->assert_true($test_name, $pod_imp->store_text($id, '{"entities":{}}', $folder)->is_ok());
+        $test_name = '... as a readable json';
+        $file = $folder . $id . import_wikidata::JSON_EXTENSION;
+        $t->assert($test_name, json_decode((string)file_get_contents($file), true), ['entities' => []]);
+        unlink($file);
+        // negative: e.g. the web user of an installed pod may not change the cache folder of the tests
+        $test_name = 'an answer that cannot be saved is reported with its file';
+        $warnings = [];
+        set_error_handler(function (int $level, string $text) use (&$warnings): bool {
+            $warnings[] = $text;
+            return true;
+        });
+        $missing_folder = $folder . $id . DIRECTORY_SEPARATOR;
+        $msg = $pod_imp->store_text($id, '{"entities":{}}', $missing_folder);
+        restore_error_handler();
+        $t->assert_msg_false($test_name, $msg, $missing_folder . $id . import_wikidata::JSON_EXTENSION);
+        $test_name = '... but without a php warning';
+        $t->assert($test_name, $warnings, []);
 
         $t->subheader($ts . 'page request');
         // an import waits long and repeats a failed request, because no user waits for it
