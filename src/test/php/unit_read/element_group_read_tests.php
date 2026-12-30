@@ -270,11 +270,11 @@ class element_group_read_tests
 
         $test_name = 'the walk deviation reads the cumulative deviation of the row before';
         $prior_names = $frm->operand_names(true, $msg);
-        $t->assert($test_name, $prior_names, [triple_names::CUMULATIVE_DEVIATION]);
+        $t->assert($test_name, $prior_names, [[triple_names::CUMULATIVE_DEVIATION]]);
         $msg->reset();
         // negative: the other operands are read in the own row
         $test_name = '... and the split count, the unit value, the target share and the holding value of its own row';
-        $own_names = $this->sorted_names($frm->operand_names(false, $msg));
+        $own_names = $this->sorted_names(array_unique(array_merge(...$frm->operand_names(false, $msg))));
         $own_expected = $this->sorted_names([triple_names::SPLIT_COUNT, triple_names::UNIT_VALUE, triple_names::TARGET_SHARE, triple_names::HOLDING_VALUE]);
         $t->assert($test_name, $own_names, $own_expected);
         $msg->reset();

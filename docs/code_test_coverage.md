@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2402 of 7040 public functions have at least 2 unit test calls; the 4422 functions below do not; the 216 functions of the last section are called nowhere
+2403 of 7041 public functions have at least 2 unit test calls; the 4422 functions below do not; the 216 functions of the last section are called nowhere
 
 ## 1635 functions of main backend have no test at all
 
@@ -3254,7 +3254,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- job
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 47 unit test calls shared by 44 classes
-    \-- exe - 3 unit test calls shared by 3 classes
+    \-- exe - 4 unit test calls shared by 3 classes
     \-- get_source_id - 2 unit test calls shared by 2 classes
     \-- id_field - 2 unit test calls shared by 11 classes
     \-- rest_job - 1 unit test calls
@@ -3779,7 +3779,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_field - 2 unit test calls shared by 11 classes
     \-- set_usr_fields - 3 unit test calls shared by 2 classes
 \-- sql_db
-    \-- exe - 3 unit test calls shared by 3 classes
+    \-- exe - 4 unit test calls shared by 3 classes
     \-- get_id_field_name - 3 unit test calls shared by 2 classes
     \-- get_table_name - 2 unit test calls shared by 2 classes
     \-- grant_app_user - 1 unit test calls
@@ -3808,7 +3808,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- merge - 14 unit test calls shared by 12 classes
     \-- set - 13 unit test calls shared by 16 classes
 \-- sql_par_list
-    \-- exe - 3 unit test calls shared by 3 classes
+    \-- exe - 4 unit test calls shared by 3 classes
 \-- sql_type_list
     \-- do_log - 1 unit test calls
     \-- is_big - 1 unit test calls shared by 6 classes

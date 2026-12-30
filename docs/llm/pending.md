@@ -2,114 +2,54 @@
 
 ## open issues of the install log
 
-from `docs/llm/exe-log/2026-12-29_install_log.txt`, which ends with "installation finished with 3 error(s)"; the tasks do
-not depend on each other
+from `docs/llm/exe-log/2026-12-30_install_log.txt`, which ends with "installation finished successfully"; the tasks do not
+depend on each other; the non-critical ones are in "small points of the install" of `docs/llm/pending_prio_2.md`
 
-| run | errors | counted by `install.sh` | task |
+| run | errors | timeouts | open task |
 |---|---|---|---|
-| `reset_db.php` | 0 | 0 | |
-| `test.php`, first run | 2 | not counted | 1 |
-| `test.php`, second run | 2 | 2 | 1 |
-| `test_installation.php` | 0 | 0 | |
-| `test_full_load.php` | 1 | 1 | 2 |
-| `pod_check.php` | 0 of 394 pages | 0 | |
-| `job_check.php` | 0, job executed after 60 sec | 0 | |
-
-### 1. wikidata files of the pod
-
-- errors: "store the wikidata property json for P2284 could not write the file" and "the converted import json is written
-  to the wikidata to import folder"
-- cause: the web user may not write to `src/test/resources/import/wikidata`, because the program belongs to root
-- solved in the uncommitted code: `wikidata_write_tests` writes the two files only if the user may change them, and else
-  checks the saved property file of git and the converted json in memory
-- the importer also writes each answer to the cache folder, which gives 11 "PHP Warning: file_put_contents" per run that
-  are not counted as errors; llm: skip this write in `import_wikidata::store_text` if the file cannot be written, and
-  still return `FILE_WRITE_FAILED`
-- test: as a user without write permission no error and no PHP warning; as the developer the files are still written
-- the privacy plugin refuses at times that the llm reads `import_wikidata.php`; developer: allow it for this file or make
-  the change
-
-### 2. names without a German translation
-
-- error: the German page of the NPP vote shows the word and the formula "scale mio to one" and the word "2005" in English
-- cause: "scale mio to one" is only in `zukunft_v0.0.2_sample_data_timon.json`, which has no translations; "2005" is used
-  by `wealth_cap_value_of_statistical_life_calculator.json` of the setup, but is translated only in
-  `conformity_mri_berns.json` of the full load, which is imported after the check
-- solved in the uncommitted code: the formula and "2005" have translations in the files that are imported first
-- `test.php` has no error, although its snapshot `npp_ch_vote_de.html` also has "scale mio to one", so the check misses
-  the warnings there; possible causes:
-    - on an installed pod `sys_log_insert_allowed` stops the log after 200 entries within 10 minutes, and the tests share
-      the counter with the pod; in the uncommitted code the test resets the counter before the page and fails if entries
-      are suppressed; a local pod with an own folder has an own counter, which the test cannot see
-    - a log function that the cached types do not have was added again with another id than
-      `test_cleanup::open_missing_since` selects; solved in the uncommitted code: `sys_log::set_function_by_name` searches
-      the function in the database first and the setup sql has a unique name and code id for `sys_log_functions`, which an
-      existing database gets only by a new setup
-    - an older open warning with the same text hides the new one (`translation::log_missing`)
-- the line "… new warnings of names without translation after entry …" of the page names the new entries by function id,
-  the suppressed entries and the older open warnings, so the next log shows the cause if a name is missed again
-- developer, optional, because the next log has no missing name to confirm the cause: run this on the pod of the install of
-  29 Dec, whose second `test.php` has loaded the page about 10:04 UTC and `test_full_load.php` about 10:22 UTC; no row of
-  10:04 confirms the first cause, two function ids the second and an older open row the third:
-  `SELECT l.sys_log_id, l.sys_log_time, l.sys_log_status_id, l.sys_log_function_id, f.sys_log_function_name FROM
-  sys_log l JOIN sys_log_functions f USING (sys_log_function_id) WHERE l.sys_log_text LIKE '%"scale mio to one"%'
-  OR l.sys_log_text LIKE '%"2005"%' ORDER BY l.sys_log_id;`
-- llm, before the first upgrade of a pod with the unique name: a new row in `sys_log_functions.csv` fails if a pod has
-  already added a function with this name, because `sql_db::load_db_code_link_file` searches only the id; search also the
-  name
-- developer: check the changed baselines: "2005" has a description now, so the snapshots of the pages that use it and the
-  word `list.csv` differ, and `npp_ch_vote_de.html` shows "Mio auf Eins skalieren"
-- test: no error in `test.php` and in `test_full_load.php`
-
-### 3. import messages without the name of the file
-
-- cause: `import_test_data` joins the messages of all files, so the summary does not name the file, and a warning e.g.
-  of an unknown source type is not counted as an error
-- solved in the uncommitted code: `import_test_data` and `import_base_data` log a file with a warning as an internal error
-  with its name, so that `install.sh` counts it; a failed file is already logged with its name by `import_file::json_file`
-- llm, with the next log: fix each file that a line "ERROR internal … import of … with the warning …" names; the next
-  install can count more errors than the last, because these warnings have not been shown before
+| `reset_db.php` | 0 | 103 | |
+| `test.php`, first run | 0 | 506 | 4 |
+| `test.php`, second run | 0 | 547 | 4 |
+| `test_installation.php` | 0 | 171 | |
+| `test_full_load.php` | 0 | 315 | |
+| `pod_check.php` | 0 of 394 pages | | |
+| `job_check.php` | 0, job executed after 20 sec | | 5 |
 
 ### 4. tests skipped without the admin login
 
-- cause: `install.sh` removes `ADMIN_PW` from the `.env` after the setup, so each run of the tests skips the login, the
-  user api, the calculator pdf, the session check and the json api import, and the install does not report it
+- llm, with the next install log: check that "the admin user is missing in the env file" is only in the output of
+  `test_installation.php`, which gets no password, and that `test.php` tests the login, the user api, the calculator pdf,
+  the session check and the json api import
 
 #### Questions to the developer
 
-- how should the install test the login?
-    - a: `install.sh` hands `ADMIN_PW` only to the process of the tests by its environment, never by a file or the log
-      (recommended)
-    - b: only the summary of `install.sh` names the skipped tests
+- `test.php` recreates the database in dev, so after the install only the admin has a password, but the last message of
+  `install.sh` also shows the ones of `CO_ADMIN_USER`, `USER_NAME` and `CO_USER_NAME`; how should they get it?
+    - a: `install.sh` and the role hand all four passwords to the process of the tests like `ADMIN_PW` (recommended) -> A like ADMIN_PW
+    - b: the last message names only the login of the admin
 
 ### 5. job runner
 
-from `docs/llm/exe-log/2026-12-28_jobs.txt`
+from `docs/llm/exe-log/2026-12-30_jobs.txt`, install of 2026-12-29 21:41
 
-- developer: check that `journalctl -u zukunft-jobs` of the install of 29 Dec has "time over, … value(s) left for the next
-  run" and no run longer than about 90 sec, and save it as `docs/llm/exe-log/2026-12-29_jobs.txt`
-- the `value_update` job of an import takes about 8 to 35 minutes, but a run uses only 42 to 52 sec of cpu time in php, so
-  the rest is most likely waiting for the database
-    - in the uncommitted code the job runner writes "sql … sec in … calls, slowest: …" after each job
-    - llm, with the next journal: speed up the slowest statements
-- two `value_update` jobs (263 and 264) fail in both installs: the results of "example PV installation" e.g. "emission
-  payback" and "net avoided emission" "use each other, so no order can calculate them", and many results of its months
-  are not updated, because "its formula gives 0 numbers instead of one for its row"
-    - in the uncommitted code the first message starts with one loop, "result (formula) -> result (formula)", before the
-      results that only depend on it, and the second names the formula and the number of built results: "0/0" if the
-      formula finds no phrases, "0/3" if it finds no numbers
-    - llm, with the next journal: check if the loop is real or only seen by the order of the chain (`result_list`), and why
-      the formulas of the months find no numbers; reproduce it with a value of `pv_lifetime_balance.json`
-- the lines of the job runner name "user 1 (zukunft.com system)" for each job, also if another user has requested it
-    - solved in the uncommitted code: the "start" line names the id of the requesting user and the number of values
+- two `value_update` jobs (266 and 267) of the value "PV capacity" fail: 6 results "use each other" and the other 122
+  results of the chain give "0/0 numbers instead of one"
+    - cause: the loop is not real, and its error was in the message of the calculation, with which
+      `expression::element_from_symbol` creates no operand, so each result after it had no number
+    - llm, with the journal of the next install: check that it has no "use each other", no "numbers instead of one" and no
+      job with "failed"
 
 ### 6. test run and new log
 
-- developer: run `test/test.php`, merge to `develop`, then run the install again and save its log and, for task 5, the
-  output of `journalctl -u zukunft-jobs` as a second file, because the install log does not have the lines of the jobs
-- developer: switch off the automatic sleep of the computer during the install; the log has gaps of about 8.3 hours, 9
-  and 8 minutes that are most likely a sleep
-- llm: check the new log and add each remaining error with its cause to this section
+- developer: run `test/test_part.php` and `test/test.php`, merge to `develop`, then run the install again and save its log
+  and its journal of the jobs
+- developer: switch off the automatic sleep of the computer during the install; the log has gaps of about 3.2 hours and 59
+  minutes that are most likely a sleep
+- llm: check the new log, which must have no "PHP Warning", and add each remaining error with its cause to this section
+
+### ansible log
+
+it seems that durich the ansible installation no progress is shown beside the increasing time stamp and that no log entry is written. And the 'about one hour' is an underestimate, because the installation takes several hours.
 
 ## check of the copy of the prod database
 
@@ -159,15 +99,6 @@ the open errors are in "open issues of the install log" at the top of this file
 
 - developer: check the names of the real 0.0.2 data that are not in the sample and add each proper name without an "is a"
   triple to `import_v002_file::PROPER_NAMES`
-
-#### smaller points
-
-- llm: remove the first run of `test.php` as soon as a new pod has no error in it (the TODO in `testZukunft`); its only
-  errors are those of task 1 of "open issues of the install log", and a run takes about 34 minutes
-- `pod_check.php` waits up to 23 sec for a page with a calculator, e.g. `view.php?m=16&id=-4851`; llm: measure what
-  takes the time before anything is changed
-- the login of the web tests requests `http://localhost//http/view.php` and stops after one second; llm: remove the
-  double slash and allow more time
 
 ### test the install
 

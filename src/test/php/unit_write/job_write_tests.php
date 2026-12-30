@@ -237,6 +237,13 @@ class job_write_tests
         $t->assert($test_name, $rest_job?->row_ids, array_slice($row_ids, 1));
         $rest_job?->del($msg);
         $job->del($msg);
+        // negative: the results of the second value would be reported too if they had seen the error of the first
+        $test_name = 'a job with time left reports only the missing first value and calculates the second';
+        $job_id = $this->add_rows_job($t, $price_grp, $msg, self::ROW_ID_MISSING);
+        $job = $this->load_job($t, $job_id, $msg);
+        $all_text = $job->exe(microtime(true) + job_runner::RUN_BUDGET_SEC)->all_message_text();
+        $t->assert($test_name, $all_text, $job_text, $t::TIMEOUT_LIMIT_IMPORT);
+        $job->del($msg);
         $msg->reset();
 
         // the standard price of the user removes the user value, and its job the user results

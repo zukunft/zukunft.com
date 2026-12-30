@@ -57,6 +57,8 @@ ENV_COPY=""
 # the .env of this install and its folder that only root can read
 ENV_FILE=""
 ENV_DIR=""
+# the login of the web tests, which blankLogins removes from the .env (withAdminLogin); never exported, shown or logged
+TEST_ADMIN_PW=""
 # the copy of the json files of 0.0.2 for the web user
 IMPORT_DIR=""
 # the answers and the created passwords for the last message (set_env.sh)
@@ -324,6 +326,12 @@ runAndCountErrors() {
 # follow a link of the web user (like run_php of server_admin.sh)
 runPhp() {
     runuser -u "$WEB_USER" -- php "$@"
+}
+
+# $@ a command that runs the tests, whose process alone gets the password of the admin for the login of the web tests;
+# by its environment, because a parameter is visible in ps
+withAdminLogin() {
+    ADMIN_PW="$TEST_ADMIN_PW" "$@"
 }
 
 # the selected settings with the created passwords in clear text, because the .env has only the hash of the server admin
@@ -1154,6 +1162,7 @@ stopAfterFailedReset() {
 # ZUKUNFT_ALLOW_SETUP is blanked too so that http/setup.php refuses after the initial setup and DB_SETUP is switched off,
 # because the setup of the web user cannot do it: only root writes the folder of the .env
 blankLogins() {
+    TEST_ADMIN_PW=$(envValue "$1" ADMIN_PW)
     local blanked
     blanked=$(sed -E -e 's/^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*/\1=/' \
         -e 's/^DB_SETUP=.*/DB_SETUP=false/' "$1")
@@ -1285,10 +1294,10 @@ testZukunft() {
     if [[ "$ENV" != "prod" ]]; then
         # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has
         # errors, but an exit code other than 0 is, by the ERR trap
-        runPhp "$WWW_ROOT/test/test.php"
+        withAdminLogin runPhp "$WWW_ROOT/test/test.php"
 
         # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
-        runAndCountErrors runPhp "$WWW_ROOT/test/test.php"
+        runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test.php"
     fi
 
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
@@ -1327,7 +1336,7 @@ loadZukunft() {
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_full_load.php"
+        runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
 
     # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (docs/install.md), also on prod and
@@ -1449,7 +1458,8 @@ installZukunftInDocker() {
 
     # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors docker compose exec -u www-data app php test/test_full_load.php
+        # -e without the value, because docker takes it from its own environment
+        runAndCountErrors withAdminLogin docker compose exec -e ADMIN_PW -u www-data app php test/test_full_load.php
     fi
     docker compose exec app bash script/server_admin.sh update-pinned-pages
 

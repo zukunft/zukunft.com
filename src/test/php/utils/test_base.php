@@ -523,7 +523,7 @@ class test_base
     const float TIMEOUT_LIMIT_DB = 0.2;  // time limit for database modification functions
     const float TIMEOUT_LIMIT_DB_MULTI = 0.9;  // time limit for many database modifications
     const int TIMEOUT_LIMIT_LONG = 3;    // time limit for complex functions
-    const int TIMEOUT_LIMIT_LOGIN = 1;    // time limit for the admin login curl; kept short because a login that the pod does not accept (e.g. no session support in the test env) should fail fast instead of blocking every dependent test for the full curl timeout
+    const int TIMEOUT_LIMIT_LOGIN = 30;    // time limit for the admin login curl; the first page of a new pod takes up to 18 seconds and a login that the pod does not accept is answered without waiting for the limit
     const int TIMEOUT_LIMIT_IMPORT = 12;    // time limit for complex import tests in seconds
     const float TIMEOUT_TEST_INIT = 0.7;  // time limit to switch to a new test (maily to reset the timer)
     // the test name of the timeout of a section switch, which test_timing::timeouts reads back
@@ -7393,7 +7393,7 @@ class test_base
         $result = '';
         $cookie_file = $this->login_admin_cookie();
         if ($cookie_file != '') {
-            $result = $this->web_page_curl(THIS_URL . $url_path, $cookie_file);
+            $result = $this->web_page_curl(THIS_URL . $url_path, $cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
             unlink($cookie_file);
         }
         return $result;
@@ -7458,8 +7458,8 @@ class test_base
     {
         if ($this->api_login_cookie_file != '') {
             // invalidate the session on the pod like a user clicking logout
-            $this->web_page_curl(
-                THIS_URL . api::LOGOUT_SCRIPT, $this->api_login_cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
+            $logout_url = rtrim(THIS_URL, '/') . api::LOGOUT_SCRIPT;
+            $this->web_page_curl($logout_url, $this->api_login_cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
             // stop using the session for the api calls of this process
             rest_call::set_session_cookie_file('');
             rest_call::set_session_token('');
@@ -7492,8 +7492,8 @@ class test_base
             // like a real browser first load the login form, which starts the session and creates
             // the anti-csrf token that must be sent back with the login post,
             // because a login post without the token is rejected (see frontend::request_token_valid)
-            $form_page = $this->web_page_curl(
-                THIS_URL . api::LOGIN_SCRIPT, $cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
+            $form_url = rtrim(THIS_URL, '/') . api::LOGIN_SCRIPT;
+            $form_page = $this->web_page_curl($form_url, $cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
             $token = '';
             if (preg_match('/name="' . url_var::SESSION_TOKEN . '" value="([0-9a-f]+)"/', $form_page, $matches)) {
                 $token = $matches[1];
@@ -7506,7 +7506,7 @@ class test_base
 
                 // after the login the start view is requested, because showing the login view again
                 // would reset the logged flag of the session
-                $login_url = THIS_URL . api::LOGIN_SCRIPT
+                $login_url = $form_url
                     . url_var::ADD . url_var::BACK . url_var::MASK . url_var::EQ . views::START_ID;
                 $login_form = [
                     url_var::USERNAME => ADMIN_USER,
@@ -7514,8 +7514,6 @@ class test_base
                     url_var::SESSION_TOKEN => $token,
                     url_var::POST_SUBMIT => 1
                 ];
-                // use the short login timeout: a login that the pod does not accept
-                // should fail fast instead of blocking the test for the full curl limit
                 $login_page = $this->web_page_curl($login_url, $cookie_file, $login_form, self::TIMEOUT_LIMIT_LOGIN);
 
                 // a rejected login shows the login form again, so the username field is the fail signal

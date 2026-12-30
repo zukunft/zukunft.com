@@ -1838,7 +1838,10 @@ class value_base extends sandbox_value
         $chain = new result_list($this->get_user());
         $chain->load_chain($this, $frm_cac, $msg);
         foreach ($chain->lst() as $res) {
-            $res->update($std_changed, $frm_cac, $msg);
+            // a message per result, because an expression has no operands if the message has already an error
+            $res_msg = $msg->clone_reset();
+            $res->update($std_changed, $frm_cac, $res_msg);
+            $msg->merge($res_msg);
             $frm_cac->set_calculated($res);
         }
         return $std_changed;

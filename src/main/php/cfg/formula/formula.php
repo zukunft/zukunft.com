@@ -1873,19 +1873,23 @@ class formula extends formula_map
      * @param bool $prior true for the operands that read the row before e.g. "cumulative deviation","prior", false for
      *                    the operands of the own row
      * @param user_message $msg to report a problem of the expression
-     * @return array the names of the words and triples of these operands, each once
+     * @return array per operand the names of its words and triples, which a number of the operand has all; one entry
+     *               per phrase for the operand of a list function, because its numbers may name e.g. LISP and not stock
      */
     function operand_names(bool $prior, user_message $msg): array
     {
         $trm_lst = $this->load_exp_terms($msg);
         $exp = $this->expression($msg, $trm_lst);
+        $list_symbols = $this->list_symbols(chars::CHAR_CALC . $exp->r_part($msg)) ?? [];
         $result = [];
         foreach ($exp->element_grp_lst($msg, $trm_lst)->lst() as $elm_grp) {
-            if ($elm_grp->reads_prior_row() == $prior) {
-                $result = [...$result, ...$elm_grp->phrase_names()];
+            $names = $elm_grp->phrase_names();
+            if ($elm_grp->reads_prior_row() == $prior and $names != []) {
+                $is_list = in_array($elm_grp->build_symbol(), $list_symbols);
+                $result = [...$result, ...($is_list ? array_chunk($names, 1) : [$names])];
             }
         }
-        return array_values(array_unique($result));
+        return $result;
     }
 
     /**
