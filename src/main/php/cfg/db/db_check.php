@@ -544,23 +544,6 @@ class db_check
             $result .= $db_con->exe_try('add the user log table', $sql);
         }
 
-        // refresh the phrase and term views from sql_create_view() so existing databases pick up UNION ALL
-        // and the PostgreSQL v.verb_id::bigint cast without duplicating the view SQL
-        $sc = $db_con->sql_creator();
-        $usr = new user();
-        $phr = new phrase($usr);
-        $tbl_name = $lib->class_to_name(phrase::class);
-        foreach (phrase::TBL_LIST as $sc_par_lst) {
-            $sql = $phr->sql_create_view($sc, $tbl_name, $sc_par_lst);
-            $result .= $db_con->exe_try('Refresh phrase views', $sql);
-        }
-        $trm = new term($usr);
-        $tbl_name = $lib->class_to_name(term::class);
-        foreach (term::TBL_LIST as $sc_par_lst) {
-            $sql = $trm->sql_create_view($sc, $tbl_name, $sc_par_lst);
-            $result .= $db_con->exe_try('Refresh term views', $sql);
-        }
-
         $db_version = $cfg->get_db(config::VERSION_DB, $db_con, $msg, 'get database version');
         if ($db_version != def::PRG_VERSION) {
             $result = 'Database upgrade to 0.0.4 has failed';
