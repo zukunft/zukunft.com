@@ -46,8 +46,10 @@ use Zukunft\ZukunftCom\main\php\cfg\element\element_list;
 use Zukunft\ZukunftCom\main\php\cfg\element\element_type;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\web\element\element as element_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
@@ -119,6 +121,17 @@ class element_tests
         $elm_ui = new element_ui();
         $t->assert_false($test_name, $elm_ui->api_mapper($elm_json, $msg_ui));
         $msg_ui->reset();
+
+        $t->subheader($ts . 'html');
+        $test_name = 'a verb element is shown with its name';
+        $elm_ui = new element_ui();
+        $elm_ui->obj = new verb_ui(test_verbs::verb_part()->api_json());
+        $t->assert($test_name, $elm_ui->link(), verbs::PART_NAME);
+        // negative: a verb name is shown without a link, so no link escapes a tag in it
+        $test_name = '... but a tag in the name is escaped';
+        $tag = '<script>alert(1)</script>';
+        $elm_ui->obj->name = $tag;
+        $t->assert($test_name, $elm_ui->link(), htmlspecialchars($tag, ENT_NOQUOTES));
 
         $t->subheader($ts . 'api json array');
 

@@ -184,7 +184,8 @@ class element extends db_object
                     $result = $this->obj->name_link($url_arr);
                 }
                 if ($this->obj::class == verb::class) {
-                    $result = $this->obj->name();
+                    // a verb has no link, whose creation would escape the name
+                    $result = htmlspecialchars($this->obj->name(), ENT_NOQUOTES);
                 }
                 if ($this->obj::class == formula::class) {
                     $result = $this->obj->edit_link($url_arr);

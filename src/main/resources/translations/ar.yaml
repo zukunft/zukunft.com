@@ -915,6 +915,7 @@ messages:
   info_no_search_result: "لم يتم العثور على نتيجة لـ 'z$VarPattern$z'"
   info_no_phrase_for_pattern: "لا توجد كلمة أو ثلاثية تبدأ بـ 'z$VarPattern$z'"
   url_value_not_numeric: "'z$VarValue$z' ليس رقمًا"
+  url_value_format_unexpected: "'z$VarValue$z' ليس بالتنسيق المتوقع للحقل 'z$VarFieldName$z'"
   info_no_formula_to_link: "لا توجد صيغة للربط"
   info_no_category_to_select: "لا توجد فئة للاختيار"
   info_link_formula_to_phrase: "ربط الصيغة 'z$VarFormulaName$z' بالعبارة 'z$VarPhraseName$z'"

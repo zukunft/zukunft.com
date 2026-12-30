@@ -1080,6 +1080,29 @@ class ref_url_tests extends url_test_base
     }
 
     /**
+     * the reference that a confirmed row adds is replaced only in the links to a reference, because its db id can
+     * be the same number as the id of a phrase on the triple page e.g. 1030 of the triple "profit tax"
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param string $content the url lines or the html of a workflow step
+     * @param int $db_id the volatile db id that is replaced
+     * @param int $fixed_id the fixed test id that the snapshot shows instead
+     * @return string the content with the fixed test id
+     */
+    function normalize_id(string $content, int $db_id, int $fixed_id): string
+    {
+        if ($fixed_id == refs::SYSTEM_TEST_ROW_ADD_ID) {
+            // the refresh and the edit icon of a reference
+            $views = views::JOB_ASYNC_ID . '|' . views::REF_EDIT_ID;
+            $before = '[?&;]' . url_var::MASK . '=(?:' . $views . ')&(?:amp;)?' . url_var::ID . '=';
+            $result = preg_replace('/(' . $before . ')' . $db_id . '\b/', '${1}' . $fixed_id, $content);
+        } else {
+            $result = parent::normalize_id($content, $db_id, $fixed_id);
+        }
+        return $result;
+    }
+
+    /**
      * run the ref_row_confirm workflow on the triple Zurich (canton): for each case the edit view is
      * saved with one reference row, the add of a conceptnet reference, the change of the wikidata id or
      * the delete of the wikipedia reference, once with the stored and once with a new description, and

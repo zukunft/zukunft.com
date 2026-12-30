@@ -141,11 +141,12 @@ the open errors are in "open issues of the install log" at the top of this file
 ## an empty id in the url of a link object
 
 an empty or text id in the url, e.g. of a form without a selected view, stops the page with a php type error for the view
-and the term of `term_view`, the two views of `view_relation` and the phrase of `formula_link`
+and the term of `term_view`, the two views of `view_relation` and the link type of `sandbox_link`; `component`,
+`component_link`, `word` and `triple` drop a text id without a message
 
-- llm: use the id 0, which means not set, in `url_mapper` of these three classes like in `component_link::url_mapper`,
-  with one shared `int_or_null` instead of the copies in `component` and `component_link`; test: for each of the three
-  classes an empty and a text id give the id 0 and a normal id is still used
+- llm: use `db_object::has_number` in `url_mapper` of these classes like in `formula_link::url_mapper`, instead of the
+  two copies of `int_or_null`; test: for each class an empty id is ignored, a text id is reported and a normal id is
+  still used
 
 ## security
 

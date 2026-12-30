@@ -671,6 +671,7 @@ messages:
   info_no_search_result: "no result for 'z$VarPattern$z' found"
   info_no_phrase_for_pattern: "no word or triple starts with 'z$VarPattern$z'"
   url_value_not_numeric: "'z$VarValue$z' is not a number"
+  url_value_format_unexpected: "'z$VarValue$z' does not have the format expected for the field 'z$VarFieldName$z'"
   info_no_formula_to_link: "no formula to link"
   info_no_category_to_select: "no category to select"
   info_link_formula_to_phrase: "Link formula 'z$VarFormulaName$z' to phrase 'z$VarPhraseName$z'"

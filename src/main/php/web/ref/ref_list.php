@@ -106,7 +106,7 @@ class ref_list extends ListBase
         $result = null;
         // a phrase has at most one reference per type, like in the backend ref_list
         foreach ($this->lst() as $ref) {
-            if ($ref->predicate_id() == $type_id) {
+            if ($type_id > 0 and $ref->predicate_id() === $type_id) {
                 $result = $ref;
             }
         }
