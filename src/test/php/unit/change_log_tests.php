@@ -289,17 +289,17 @@ class change_log_tests
         // the from phrase is a triple, whose phrase id is negative
         $log_add = $t_log->log_link();
         $log_add->new_from_id = triple_names::PI_ID * -1;
-        $log_del = new change_link($t->usr1);
-        $log_del->set_action(change_actions::DELETE, $msg);
-        $log_del->set_table(change_tables::TRIPLE, $msg);
-        $log_del->old_from_id = $log_add->new_from_id;
-        $log_del->old_link_id = $log_add->new_link_id;
-        $log_del->old_to_id = $log_add->new_to_id;
-        $log_del->row_id = $log_add->row_id;
+        $log = new change_link($t->usr1);
+        $log->set_action(change_actions::DELETE, $msg);
+        $log->set_table(change_tables::TRIPLE, $msg);
+        $log->old_from_id = $log_add->new_from_id;
+        $log->old_link_id = $log_add->new_link_id;
+        $log->old_to_id = $log_add->new_to_id;
+        $log->row_id = $log_add->row_id;
         $sc->reset(sql_db::POSTGRES);
         $qp_add = $log_add->sql_insert_log($sc, $msg);
         $sc->reset(sql_db::POSTGRES);
-        $qp_del = $log_del->sql_insert_log($sc, $msg);
+        $qp_del = $log->sql_insert_log($sc, $msg);
         $test_name = 'the delete of a link is not logged with the prepared statement of an add';
         $t->assert_false($test_name, $qp_del->name == $qp_add->name);
         $test_name = '... because it fills the old instead of the new ids';

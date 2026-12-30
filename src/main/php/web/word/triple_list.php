@@ -293,16 +293,16 @@ class triple_list extends ListBase
      */
     function ex_measure_and_time_lst(user_message $msg): triple_list_ui
     {
-        $wrd_lst_ex = new triple_list_ui();
+        $trp_lst = new triple_list_ui();
         foreach ($this->lst() as $trp) {
             if (!$trp->is_type(phrase_type_shared::TIME, $msg)
                 and !$trp->is_type(phrase_type_shared::MEASURE, $msg)
                 and !$trp->is_scaling($msg)
                 and !$trp->is_type(phrase_type_shared::PERCENT, $msg)) {
-                $wrd_lst_ex->add($trp, $msg);
+                $trp_lst->add($trp, $msg);
             }
         }
-        return $wrd_lst_ex;
+        return $trp_lst;
     }
 
     /**
