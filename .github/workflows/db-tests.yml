@@ -62,7 +62,7 @@ jobs:
               "PGSQL_DATABASE": "zukunft",
               "PGSQL_USERNAME": "zukunft",
               "PGSQL_PASSWORD": "ci_test_pw",
-              "THIS_URL": "http://127.0.0.1:8080/",
+              "THIS_URL": "http://localhost/",
               "POD_SECRET": "${POD_SECRET}",
               "ADMIN_USER": "admin",
               "ADMIN_PW": "CiAdminTest123!",
@@ -94,11 +94,13 @@ jobs:
 
       - name: Start local PHP server
         run: |
-          PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8080 >/tmp/php-server.log 2>&1 &
+          PHP_BIN="$(readlink -f "$(which php)")"
+          sudo setcap 'cap_net_bind_service=+ep' "$PHP_BIN"
+          PHP_CLI_SERVER_WORKERS=4 nohup "$PHP_BIN" -S 127.0.0.1:80 >/tmp/php-server.log 2>&1 &
           echo $! > /tmp/php-server.pid
           for i in $(seq 1 30); do
-            if python3 -c "import socket; s = socket.create_connection(('127.0.0.1', 8080), 1); s.close()" 2>/dev/null; then
-              echo "PHP server listening on 127.0.0.1:8080 (workers=4)"
+            if python3 -c "import socket; s = socket.create_connection(('localhost', 80), 1); s.close()" 2>/dev/null; then
+              echo "PHP server listening on localhost:80 (workers=4)"
               exit 0
             fi
             sleep 0.5
