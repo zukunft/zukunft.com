@@ -284,8 +284,8 @@ class combine_named extends combine_object
         $sql_tbl = '';
         foreach ($this::TBL_FLD_LST_VIEW as $tbl) {
             if ($sql_tbl != '') {
-                // branch IDs are disjoint by sign/parity (words/triples/formulas/verbs), so UNION ALL avoids
-                // full-view deduplication and allows PostgreSQL/MySQL predicate pushdown into each base table
+                // branch IDs are disjoint by sign/parity (words/triples/formulas/verbs), so UNION ALL skips
+                // full-view deduplication (and on PostgreSQL, casting v.verb_id::bigint lets term_id filters push down)
                 $sql_tbl .= ' ' . sql::UNION_ALL . ' ';
             }
             $sub_class = $tbl[0];
@@ -319,6 +319,9 @@ class combine_named extends combine_object
                                 $sql_fld .= "''";
                             } else {
                                 $sql_fld .= $tbl_chr . '.' . $sc->name_sql_esc($fld_name);
+                                if ($sc->db_type == sql_db::POSTGRES and $sub_class == verb::class and $fld_name == verb::FLD_ID) {
+                                    $sql_fld .= '::bigint';
+                                }
                             }
                         }
                     } else {
