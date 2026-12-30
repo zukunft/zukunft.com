@@ -1027,7 +1027,9 @@ copy instead and names the reason (via `import_wikidata::request_failure`) in a 
 The refresh workflows are then skipped with one step line, because their backend reads the live
 page too and every step would fail as a follow-up; their cleanups still run. The same way the
 `wikidata_import` workflow (`workflows::WF_WIKIDATA_IMPORT`) is skipped with a step line that names
-the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. Without a copy, e.g.
+the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. The add of Bremen
+(`word_write_url_tests::add_word_with_suggestions`) then checks the info for the user instead of the suggestions,
+because the word can be added without them. Without a copy, e.g.
 before the first run with network, the failed read is an error that names the reason. An
 unreadable page never updates the expected import json of the last run
 (`test_files::IMPORT_WIKIPEDIA_REFRESH_*`). The hand made `summary_Geneva.json` and

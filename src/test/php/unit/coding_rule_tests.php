@@ -86,6 +86,7 @@ include_once test_paths::UTILS . 'test_object_overview.php';
 include_once test_paths::UTILS . 'test_timing.php';
 include_once test_paths::UTILS . 'wikidata_ref_check.php';
 include_once test_paths::UNIT_WORKFLOW . 'url_test_base.php';
+include_once test_paths::UNIT_WORKFLOW . 'ref_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'signup_url_tests.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 include_once test_paths::CONST . 'files.php';
@@ -142,6 +143,7 @@ use Zukunft\ZukunftCom\test\php\utils\test_timing;
 use Zukunft\ZukunftCom\test\php\utils\wikidata_ref_check;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\unit_workflow\ref_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\signup_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\url_test_base;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -847,6 +849,20 @@ class coding_rule_tests
         $test_name = '... but not in a view id, a list size or another user id';
         $content = '?m=85&amp;id=14&amp;dls=14&amp;u=142" <input name="m" value="14">';
         $t->assert($test_name, $sgn->normalize_id($content, 14, users::TEST_SIGNUP_ID), $content);
+
+        // the id of the reference that a confirmed row adds can be the same number as the id of a triple of the page
+        $ref_wf = new ref_url_tests();
+        $links = 'view.php?m=' . views::JOB_ASYNC_ID . '&amp;id=%1$s" view.php?m=' . views::REF_EDIT_ID . '&amp;id=%1$s"';
+        $test_name = 'the id of an added reference is replaced in the links to the reference';
+        $result = $ref_wf->normalize_id(sprintf($links, 1030), 1030, refs::SYSTEM_TEST_ROW_ADD_ID);
+        $t->assert($test_name, $result, sprintf($links, refs::SYSTEM_TEST_ROW_ADD_ID));
+        // negative: also not a part of another reference id
+        $test_name = '... but not in the link to a triple or to another reference';
+        $content = 'view.php?m=' . views::TRIPLE_ID . '&amp;id=1030" view.php?m=' . views::REF_EDIT_ID . '&amp;id=10301"';
+        $t->assert($test_name, $ref_wf->normalize_id($content, 1030, refs::SYSTEM_TEST_ROW_ADD_ID), $content);
+        $test_name = '... and the id of the object of a reference workflow is still replaced in each object field';
+        $result = $ref_wf->normalize_id('id=1030&9id=1030', 1030, refs::SYSTEM_TEST_ADD_ID);
+        $t->assert($test_name, $result, 'id=' . refs::SYSTEM_TEST_ADD_ID . '&9id=' . refs::SYSTEM_TEST_ADD_ID);
 
         // the group id of a new value is built from the db ids of its test words, so the add value workflows
         // map it to the group id of the fixed test ids (value_url_tests::set_value_norm_id)

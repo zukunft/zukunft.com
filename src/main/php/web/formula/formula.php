@@ -190,25 +190,25 @@ class formula extends sandbox_code_id
             $refresh = $url_array[url_var::REFRESH] ?? '';
             if (array_key_exists(url_var::USER_EXPRESSION, $url_array)
                 and $refresh != url_var::REFRESH_EXPRESSION) {
-                if (is_string($url_array[url_var::USER_EXPRESSION])) {
+                if ($this->has_text($url_array, url_var::USER_EXPRESSION, $msg)) {
                     $this->set_usr_text($url_array[url_var::USER_EXPRESSION]);
                 }
             }
             if (array_key_exists(url_var::LATEX, $url_array)
                 and $refresh != url_var::REFRESH_LATEX) {
-                if (is_string($url_array[url_var::LATEX])) {
+                if ($this->has_text($url_array, url_var::LATEX, $msg)) {
                     $this->set_latex($url_array[url_var::LATEX]);
                 }
             }
             if (array_key_exists(url_var::NEED_ALL, $url_array)) {
-                if (is_scalar($url_array[url_var::NEED_ALL])) {
+                if ($this->has_text($url_array, url_var::NEED_ALL, $msg)) {
                     $this->need_all_val = (bool)$url_array[url_var::NEED_ALL];
                 } else {
                     $this->need_all_val = false;
                 }
             }
             if (array_key_exists(url_var::IMPACT, $url_array)) {
-                if (is_numeric($url_array[url_var::IMPACT])) {
+                if ($this->has_number($url_array, url_var::IMPACT, $msg)) {
                     $this->impact = (float)$url_array[url_var::IMPACT];
                 } else {
                     $this->impact = 0.0;
@@ -217,14 +217,14 @@ class formula extends sandbox_code_id
                 $this->impact = 0.0;
             }
             if (array_key_exists(url_var::VIEW, $url_array)) {
-                if (is_numeric($url_array[url_var::VIEW])) {
+                if ($this->has_number($url_array, url_var::VIEW, $msg)) {
                     $this->view_id = (int)$url_array[url_var::VIEW];
                 }
             }
             // the formula type field is posted as url_var::FORMULA_TYPE ('fy'), not the generic
             // url_var::TYPE the parent reads, so capture it here to persist a formula type change
             if (array_key_exists(url_var::FORMULA_TYPE, $url_array)) {
-                if (is_numeric($url_array[url_var::FORMULA_TYPE])) {
+                if ($this->has_number($url_array, url_var::FORMULA_TYPE, $msg)) {
                     $this->set_type_id((int)$url_array[url_var::FORMULA_TYPE]);
                 }
             }
@@ -321,12 +321,12 @@ class formula extends sandbox_code_id
         }
         if (array_key_exists(json_fields::FORMULA_NAME_PHRASE, $json_array)) {
             $name_phr = $json_array[json_fields::FORMULA_NAME_PHRASE];
-            if (is_array($name_phr)) {
+            if (is_string($name_phr)) {
+                $this->name_wrd = new phrase($name_phr);
+            } elseif ($this->has_array($json_array, json_fields::FORMULA_NAME_PHRASE, $msg)) {
                 $phr = new phrase();
                 $phr->api_mapper($name_phr, $msg);
                 $this->name_wrd = $phr;
-            } elseif (is_string($name_phr)) {
-                $this->name_wrd = new phrase($name_phr);
             } else {
                 $this->name_wrd = null;
             }

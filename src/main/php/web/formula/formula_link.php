@@ -150,24 +150,23 @@ class formula_link extends sandbox_link
         if ($map_msg->is_ok()) {
             // the page url carries only the ids of the linked objects, so the names for the
             // link title come from the request cache
-            if (array_key_exists(url_var::FORMULA, $url_array)
-                and (is_int($url_array[url_var::FORMULA]) or is_string($url_array[url_var::FORMULA]))) {
+            if ($this->has_number($url_array, url_var::FORMULA, $msg)) {
                 $frm = new formula();
-                $frm->set_id($url_array[url_var::FORMULA]);
+                $frm->set_id((int)$url_array[url_var::FORMULA]);
                 $this->set_formula($this->named_from_cache($frm, $dto?->formula_list()));
             }
-            if (array_key_exists(url_var::PHRASE, $url_array) and is_numeric($url_array[url_var::PHRASE])) {
+            if ($this->has_number($url_array, url_var::PHRASE, $msg)) {
                 $phr = new phrase();
                 $phr->set_id((int)$url_array[url_var::PHRASE]);
                 $this->set_phrase($this->named_from_cache($phr, $dto?->phrase_list()));
             }
             if (array_key_exists(url_var::FORMULA_LINK_PRIO, $url_array)) {
-                $this->order_nbr = is_numeric($url_array[url_var::FORMULA_LINK_PRIO])
+                $this->order_nbr = $this->has_number($url_array, url_var::FORMULA_LINK_PRIO, $msg)
                     ? (int)$url_array[url_var::FORMULA_LINK_PRIO]
                     : null;
             }
             if (array_key_exists(url_var::DESCRIPTION, $url_array)) {
-                $this->description = is_string($url_array[url_var::DESCRIPTION])
+                $this->description = $this->has_text($url_array, url_var::DESCRIPTION, $msg)
                     ? $url_array[url_var::DESCRIPTION]
                     : null;
             }
@@ -185,21 +184,21 @@ class formula_link extends sandbox_link
     function api_mapper(array $json_array, user_message $msg): bool
     {
         parent::api_mapper($json_array, $msg);
-        if (array_key_exists(json_fields::FORMULA, $json_array) and is_array($json_array[json_fields::FORMULA])) {
+        if ($this->has_array($json_array, json_fields::FORMULA, $msg)) {
             $frm = new formula();
             $frm->api_mapper($json_array[json_fields::FORMULA], $msg);
             $this->set_formula($frm);
-        } elseif (array_key_exists(json_fields::FORMULA_ID, $json_array) and is_numeric($json_array[json_fields::FORMULA_ID])) {
+        } elseif ($this->has_number($json_array, json_fields::FORMULA_ID, $msg)) {
             $frm = new formula();
             $frm->set_id((int)$json_array[json_fields::FORMULA_ID]);
             // TODO Prio 2 get from cache (or api)
             $this->set_formula($frm);
         }
-        if (array_key_exists(json_fields::PHRASE, $json_array) and is_array($json_array[json_fields::PHRASE])) {
+        if ($this->has_array($json_array, json_fields::PHRASE, $msg)) {
             $phr = new phrase();
             $phr->api_mapper($json_array[json_fields::PHRASE], $msg);
             $this->set_phrase($phr);
-        } elseif (array_key_exists(json_fields::PHRASE_ID, $json_array) and is_numeric($json_array[json_fields::PHRASE_ID])) {
+        } elseif ($this->has_number($json_array, json_fields::PHRASE_ID, $msg)) {
             $phr = new phrase();
             $phr->set_id((int)$json_array[json_fields::PHRASE_ID]);
             // TODO Prio 2 get from cache (or api)

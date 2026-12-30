@@ -915,6 +915,7 @@ messages:
   info_no_search_result: "未找到 'z$VarPattern$z' 的结果"
   info_no_phrase_for_pattern: "没有以 'z$VarPattern$z' 开头的词或三元组"
   url_value_not_numeric: "'z$VarValue$z' 不是数字"
+  url_value_format_unexpected: "'z$VarValue$z' 不符合字段 'z$VarFieldName$z' 预期的格式"
   info_no_formula_to_link: "没有可关联的公式"
   info_no_category_to_select: "没有可选择的类别"
   info_link_formula_to_phrase: "将公式 'z$VarFormulaName$z' 关联到短语 'z$VarPhraseName$z'"

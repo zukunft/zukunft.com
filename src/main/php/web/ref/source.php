@@ -131,26 +131,24 @@ class source extends sandbox_code_id
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
         if ($map_msg->is_ok()) {
-            if (array_key_exists(url_var::URL, $url_array) and is_string($url_array[url_var::URL])) {
+            if ($this->has_text($url_array, url_var::URL, $msg)) {
                 $this->url = $url_array[url_var::URL];
             } else {
                 $this->url = null;
             }
-            if (array_key_exists(url_var::DOI, $url_array) and is_string($url_array[url_var::DOI])) {
+            if ($this->has_text($url_array, url_var::DOI, $msg)) {
                 $this->doi = $url_array[url_var::DOI];
             } else {
                 $this->doi = null;
             }
-            if (is_numeric($url_array[url_var::VIEW] ?? null)) {
+            if ($this->has_number($url_array, url_var::VIEW, $msg)) {
                 $this->view_id = (int)$url_array[url_var::VIEW];
             }
             // the source type field is posted as url_var::SOURCE_TYPE ('st'), not the generic
             // url_var::TYPE the parent reads, so capture it here to persist the type of the add form
             // (like the phrase type of a word)
-            if (array_key_exists(url_var::SOURCE_TYPE, $url_array)) {
-                if (is_numeric($url_array[url_var::SOURCE_TYPE])) {
-                    $this->set_type_id((int)$url_array[url_var::SOURCE_TYPE]);
-                }
+            if ($this->has_number($url_array, url_var::SOURCE_TYPE, $msg)) {
+                $this->set_type_id((int)$url_array[url_var::SOURCE_TYPE]);
             }
         }
         return $msg;

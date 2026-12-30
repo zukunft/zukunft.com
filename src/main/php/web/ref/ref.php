@@ -169,34 +169,34 @@ class ref extends sandbox
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
         if ($map_msg->is_ok()) {
-            if (array_key_exists(url_var::PHRASE, $url_array) and is_numeric($url_array[url_var::PHRASE])) {
+            if ($this->has_number($url_array, url_var::PHRASE, $msg)) {
                 $this->set_phrase_by_id((int)$url_array[url_var::PHRASE]);
             } else {
                 $this->phr = null;
             }
-            if (array_key_exists(url_var::SOURCE, $url_array) and is_numeric($url_array[url_var::SOURCE])) {
+            if ($this->has_number($url_array, url_var::SOURCE, $msg)) {
                 $this->set_source_by_id((int)$url_array[url_var::SOURCE]);
             } else {
                 $this->source = null;
             }
-            if (array_key_exists(url_var::EXTERNAL_KEY, $url_array) and is_string($url_array[url_var::EXTERNAL_KEY])) {
+            if ($this->has_text($url_array, url_var::EXTERNAL_KEY, $msg)) {
                 $this->external_key = $url_array[url_var::EXTERNAL_KEY];
             } else {
                 $this->external_key = '';
             }
-            if (array_key_exists(url_var::URL, $url_array) and is_string($url_array[url_var::URL])) {
+            if ($this->has_text($url_array, url_var::URL, $msg)) {
                 $this->url = $url_array[url_var::URL];
             } else {
                 $this->url = null;
             }
             // the reference type has an own url var, because the generic url_var::TYPE cannot
             // be told apart from the type of the other objects (see type_lists::url_key_to_type_list)
-            if (array_key_exists(url_var::REF_TYPE, $url_array) and is_numeric($url_array[url_var::REF_TYPE])) {
+            if ($this->has_number($url_array, url_var::REF_TYPE, $msg)) {
                 $this->set_predicate_id((int)$url_array[url_var::REF_TYPE]);
             } else {
                 $this->set_predicate_id();
             }
-            if (array_key_exists(url_var::DESCRIPTION, $url_array) and is_string($url_array[url_var::DESCRIPTION])) {
+            if ($this->has_text($url_array, url_var::DESCRIPTION, $msg)) {
                 $this->description = $url_array[url_var::DESCRIPTION];
             } else {
                 $this->description = null;
@@ -242,20 +242,20 @@ class ref extends sandbox
     function api_mapper(array $json_array, user_message $msg): bool
     {
         parent::api_mapper($json_array, $msg);
-        if (array_key_exists(json_fields::PHRASE_ID, $json_array) and is_numeric($json_array[json_fields::PHRASE_ID])) {
+        if ($this->has_number($json_array, json_fields::PHRASE_ID, $msg)) {
             $phr = new phrase();
             $wrd = new word();
             $phr->set_obj($wrd);
             $phr->set_id((int)$json_array[json_fields::PHRASE_ID]);
             $this->phr = $phr;
-        } elseif (array_key_exists(json_fields::PHRASES, $json_array) and is_array($json_array[json_fields::PHRASES])) {
+        } elseif ($this->has_array($json_array, json_fields::PHRASES, $msg)) {
             $phr = new phrase();
             $phr_lst_json = $json_array[json_fields::PHRASES];
             if (count($phr_lst_json) > 1) {
                 log_warning('reference ' . json_encode($json_array) . 'is not expected to have more than on phrase');
             } elseif (count($phr_lst_json) < 1) {
                 log_warning('reference ' . json_encode($json_array) . 'is not expected to have no phrase');
-            } elseif (is_array($phr_lst_json[0] ?? null)) {
+            } elseif ($this->has_array($phr_lst_json, 0, $msg)) {
                 $phr = new phrase();
                 $phr_json = $phr_lst_json[0];
                 $phr->api_mapper($phr_json, $msg);
@@ -264,13 +264,13 @@ class ref extends sandbox
         } else {
             $this->phr = null;
         }
-        if (array_key_exists(json_fields::SOURCE, $json_array) and is_array($json_array[json_fields::SOURCE])) {
+        if ($this->has_array($json_array, json_fields::SOURCE, $msg)) {
             // the nested source with the name is sent for a page request,
             // so the ref default page can link the source
             $src = new source();
             $src->api_mapper($json_array[json_fields::SOURCE], $msg);
             $this->source = $src;
-        } elseif (array_key_exists(json_fields::SOURCE_ID, $json_array) and is_numeric($json_array[json_fields::SOURCE_ID])) {
+        } elseif ($this->has_number($json_array, json_fields::SOURCE_ID, $msg)) {
             $this->set_source_by_id((int)$json_array[json_fields::SOURCE_ID]);
         } else {
             $this->source = null;
