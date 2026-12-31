@@ -392,7 +392,24 @@ class sandbox_value extends sandbox_multi
     function api_mapper(array $api_json, user_message $msg): bool
     {
         if (array_key_exists(json_fields::LAST_UPDATE, $api_json)) {
-            $this->set_last_update($api_json[json_fields::LAST_UPDATE]);
+            $val = $api_json[json_fields::LAST_UPDATE];
+            if ($val instanceof DateTime or $val === null) {
+                $this->set_last_update($val);
+            } elseif (is_string($val) and $val !== '') {
+                try {
+                    $this->set_last_update(new DateTime($val));
+                } catch (\Throwable) {
+                    $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
+                        msg_id::VAR_VALUE => $val,
+                        msg_id::VAR_GROUP => $this->grp()->dsp_id()
+                    ]);
+                }
+            } else {
+                $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
+                    msg_id::VAR_VALUE => is_scalar($val) ? (string)$val : gettype($val),
+                    msg_id::VAR_GROUP => $this->grp()->dsp_id()
+                ]);
+            }
         }
         return parent::api_mapper($api_json, $msg);
     }
@@ -2240,14 +2257,14 @@ class sandbox_value extends sandbox_multi
                     $lst->add_field(
                         value_fields::FLD_VALUE_GEO,
                         $this->get_value(),
-                        sql_field_type::NUMERIC_FLOAT,
+                        sql_field_type::GEO,
                         $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
                         value_fields::FLD_VALUE_GEO,
                         $this->get_value(),
-                        sql_field_type::NUMERIC_FLOAT
+                        sql_field_type::GEO
                     );
                 }
             }
@@ -2316,7 +2333,7 @@ class sandbox_value extends sandbox_multi
         if ($sbx->grp_id() <> $this->grp_id()) {
             $result[] = group_fields::FLD_ID;
         }
-        if ($sbx->number() <> $this->number()) {
+        if ($sbx->number() !== $this->number()) {
             $result[] = value_fields::FLD_VALUE;
         }
         return $result;
@@ -2335,7 +2352,7 @@ class sandbox_value extends sandbox_multi
         if ($sbx_val->grp_id() <> $this->grp_id()) {
             $result[] = $this->grp_id();
         }
-        if ($sbx_val->number() <> $this->number()) {
+        if ($sbx_val->number() !== $this->number()) {
             $result[] = $this->number();
         }
         return $result;
