@@ -135,6 +135,8 @@ class pod_check
     // the first line of the check and the line of the checked pages
     const string START = 'check the pages of ';
     const string PAGES_CHECKED = ' pages checked of ';
+    // the start of the line of a wrong page, which script/install.sh and the ansible role show, like job_check::ERROR
+    const string ERROR = 'ERROR ';
     // the last line of the check, which script/install.sh and the ansible role count, the same text as
     // test_base::SUMMARY_TEST_ERRORS, which is not loaded by bin/pod_check.php
     const string SUMMARY_ERRORS = ' test errors';
@@ -503,11 +505,11 @@ class pod_check
      * @param string $issue what is wrong, '' if it is fine
      * @return int 1 if something is wrong, which is shown at once, else 0
      */
-    private function report(string $name, string $issue): int
+    function report(string $name, string $issue): int
     {
         $result = 0;
         if ($issue != '') {
-            $this->line($name . ': ' . $issue);
+            $this->line(self::ERROR . $name . ': ' . $issue);
             $result = 1;
         }
         return $result;

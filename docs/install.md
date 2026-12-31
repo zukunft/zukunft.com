@@ -43,12 +43,14 @@ To install a test pod (release branch) or a prod pod (master branch) on Debian 1
 computer, use the ansible playbooks in [deploy/ansible](../deploy/ansible/README.md); on the server
 itself `script/install.sh` does the same steps. Both end with the result e.g. "zukunft.com installation finished
 with 3 error(s)", which counts the failed steps and the "test errors" and "internal errors" of the summary of
-the tests, because the test scripts end without an error code; the lines with ERROR or in red above name them.
+the tests, because the test scripts end without an error code; a test script without this summary is one error; the lines
+with ERROR or in red above name them.
 
 `script/install.sh` shows only its steps, the questions and the errors with the last lines of their output and repeats the
-errors in its last message, a failed command with its line in the script. Every 10 seconds it updates one line with the time
-since the last message and the last line of the output; ansible writes the output of a script only at its end, so until then
-this line has the name of the task. The complete output is in
+errors in its last message, a failed command with its line in the script and its last error with the line in the log. Every
+10 seconds it updates one line with the time since the last message and the last line of the output; ansible writes the
+output of a script only at its end, so until then this line has the name of the task or, for `test/test.php` and
+`test/test_full_load.php`, the last line of their log on the pod. The complete output is in
 `/var/log/zukunft/install.log`, which only root can read and which a further install continues.
 
 Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
