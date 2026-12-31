@@ -445,7 +445,7 @@ class a_selected_test extends all_unit_tests
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
         // title of the start view, and the request that the web application firewall must refuse
-        //new pod_check_tests()->run($this);
+        new pod_check_tests()->run($this);
         // the results of the test groups that run beside the unit tests and the view tests of each group
         // and the timeout limit times the parallel groups
         // and the detail of a calculator step in the progress line, built only if the line is written
@@ -530,7 +530,8 @@ class a_selected_test extends all_unit_tests
         //new formula_calc_tests()->run($this);
         // the formulas of a phrase and of a phrase list ordered by their id
         //new formula_list_tests()->run($this);
-        //new formula_link_tests()->run($this);
+        // a formula link type with a phrase type is saved by the setup before the phrase types are loaded
+        new formula_link_tests()->run($this);
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);

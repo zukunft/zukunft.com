@@ -224,7 +224,7 @@ class install_steps_tests
         'showProgress', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
         'removeExistingPod', 'restoreEnv', 'cloneCheckout', 'hasProgram', 'hasGitDir', 'isInstalled', 'wwwRootFiles',
         'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall', self::INSTALL_DATA_V002, self::INSTALL_LOAD,
-        self::INSTALL_TEST, 'withAdminLogin'];
+        self::INSTALL_TEST, 'withAdminLogin', 'errorReason', 'outputEnd', 'installCollections'];
     // the setup, the tests and the full load with a php that only names its script and the password that it gets;
     // without the password of the developer, which the .env gives to the process of this test
     const string TESTS_LOGIN_CALL = 'unset ADMIN_PW; ENV=%s; IMPORT_DIR=; '
@@ -237,8 +237,9 @@ class install_steps_tests
     const array TESTS_LOGIN_PROD = ['reset_db.php pw=', 'test.php pw=' . self::SAMPLE_ADMIN_PW,
         'import_v0.0.2.php pw='];
     // the tests end with an error, which the install names with the failed command
-    const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; ENV=dev; FINISHED=true; trap showResult EXIT; runPhp() { :; }; '
-        . self::INSTALL_SETUP . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
+    const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; ENV=dev; FINISHED=true; trap showResult EXIT; '
+        . 'runPhp() { echo "0 internal errors"; }; ' . self::INSTALL_SETUP
+        . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
     const string ROLE_ADMIN_PW = 'vault_admin_pw';
     const string ANSIBLE_STDIN = 'stdin';
     // reads the .env of a folder like the program and shows two of its values
@@ -581,6 +582,26 @@ class install_steps_tests
     const string ANSIBLE_ENV_CHECK = 'checkAnsibleEnv .env';
     const string SAMPLE_ENV_URL = 'THIS_URL=' . self::SAMPLE_THIS_URL . "\n";
     const int EXIT_STOPPED = 1;
+    // the versions of the collections in the ansible 12.0.0 of Debian 13
+    const array DEBIAN_COLLECTIONS = ['community.postgresql' => '4.1.0', 'community.mysql' => '3.15.0',
+        'community.general' => '11.2.1'];
+    // the download of the collections from a server that is down for the given number of tries
+    const string COLLECTIONS_CALL = 'unset -f install; DOWN=%d; trap showResult EXIT; startLog; ansible-galaxy() { '
+        . 'echo "galaxy call"; if [[ "$DOWN" -gt 0 ]]; then DOWN=$((DOWN - 1)); echo "[ERROR]: HTTP Code: 503"; '
+        . 'echo "an end"; return 1; fi; }; installCollections; echo "the playbook"; FINISHED=true';
+    const string COLLECTIONS_STOPPED = 'the ansible collections cannot be loaded: line 12: [ERROR]: HTTP Code: 503';
+    const string TASK_TIMES = 'export ANSIBLE_CALLBACKS_ENABLED=ansible.posix.profile_tasks';
+    // the vars of the role that start a test with its log and that count a script without a summary, and a test that
+    // names its login, writes to both outputs and ends with an error
+    const string ROLE_RUN_WITH_LOG = 'zukunft_run_with_log';
+    const string ROLE_STOPPED = '{{ zukunft_php_failed + zukunft_php_no_summary }}';
+    const string ROLE_TEST_LOG = 'test.log';
+    const string ROLE_LOG_PATTERN = '/\/var\/log\/zukunft\/\w+\.log/';
+    const array ROLE_LOGS = ['/var/log/zukunft/test.log', '/var/log/zukunft/test_full_load.log'];
+    const string SAMPLE_TEST_RUN = ' bash -c \'[[ "$ADMIN_PW" == "' . self::SAMPLE_ADMIN_PW . '" ]] && echo login; '
+        . 'echo warning >&2; exit 3\'';
+    const string SAMPLE_TEST_OUTPUT = "login\nwarning\n";
+    const int SAMPLE_TEST_EXIT = 3;
     // an install with a log: a step, a command with more output than showLogEnd repeats, a question, a php script with
     // errors, a failed command with a password and the last message
     const string INSTALL_LOG = 'log' . DIRECTORY_SEPARATOR . 'install.log';
@@ -590,7 +611,8 @@ class install_steps_tests
         . 'ls "/missing/$password" 2> /dev/null; FINISHED=true';
     // what the admin has to see on the terminal and what is only in the log
     const array INSTALL_LOG_SHOWN = ['a step', 'a question', 'ERROR a test', '- 2 error(s) in the output of printf',
-        ': ls "/missing/$password"', 'ADMIN_PW=' . self::SAMPLE_KEPT_PW, 'finished with 3 error(s)'];
+        '  line 25: ERROR a test', ': ls "/missing/$password"', 'ADMIN_PW=' . self::SAMPLE_KEPT_PW,
+        'finished with 3 error(s)'];
     const array INSTALL_LOG_WRITTEN = ['a step', 'a detail', 'ERROR a test', 'finished with 3 error(s)'];
     const string INSTALL_LOG_ONLY = 'a detail';
     // a long step with a colored output, during which the terminal shows the progress, and a question without it
@@ -598,6 +620,31 @@ class install_steps_tests
     const string PROGRESS_STEP_CALL = self::PROGRESS_CALL . 'command sleep 1; stopProgress';
     const string PROGRESS_QUESTION_CALL = self::PROGRESS_CALL . 'onTerminal command sleep 1; stopProgress';
     const string PROGRESS_PATTERN = '/\r\033\[K\033\[\?7l0:0\d a detail\033\[\?7h/';
+    // a test of the role with its own log, on this server and on another one, and the next task of the role
+    const string PROGRESS_ROLE_CALL = self::PROGRESS_CALL . 'echo "a test step" > log/test.log; '
+        . 'echo "TASK [zukunft : a test, follow it with tail -f $PWD/log/test.log] ***"; echo "ASYNC POLL"; ';
+    const string PROGRESS_END = 'command sleep 1; stopProgress';
+    const string PROGRESS_HOST = 'TARGET_HOST=' . self::SAMPLE_HOST . '; ssh() { echo "a step on $6"; }; ';
+    const string PROGRESS_NEXT_TASK = 'echo "TASK [zukunft : the next task] ***"; ';
+    // the last error since the last step, also if the role has put it in a list, but no earlier one
+    const string REASON_CALL = 'unset -f install; startLog; printf "a detail\n    \"ERROR a role test\"\nan end\n"; '
+        . 'onTerminal errorReason; show "a step"; echo "another detail"; onTerminal errorReason; stopProgress';
+    const array REASONS = ['line 4: "ERROR a role test"', 'line 7: another detail'];
+    const string REASON_PATTERN = '/line \d+: .*/';
+    // the result called by another process than install.sh, like by a progress that is stopped directly after its start
+    const string RESULT_CHILD_CALL = 'ENV_DIR=$PWD/env; mkdir "$ENV_DIR"; FINISHED=true; (showResult); ls -d env';
+    const string RESULT_CHILD = "env\n";
+    // commands that only write their parameters or the summary with the errors that install.sh counts: a test and a check
+    // without a summary, one with a summary (\r of docker), a failed one and the commands that never have a summary
+    const string SUMMARY_CALL = 'runAndCountErrors %s; echo "counted $ERRORS"';
+    const array SUMMARY_ERRORS = [
+        'echo runPhp html/test/test.php' => 1,
+        'echo docker compose exec -u www-data app php bin/pod_check.php http://localhost/' => 1,
+        'printf "0 test errors\r\n%.0s" html/test/test.php' => 0,
+        'printf "2 test errors\n%.0s" html/test/test.php' => 2,
+        'false html/test/test.php' => 1,
+        'echo runPhp html/bin/import_v0.0.2.php' => 0,
+        'echo script/update.sh' => 0];
     // the sql of a new and of an existing database user, whose password has a quote
     const string SQL_USER_CALL = 'sudo() { if [[ "$*" == *-tAc* ]]; then echo "$USER_FOUND"; else echo "$*"; cat; fi; }; '
         . 'setPostgresUser zukunft <<< "dummy\'password"';
@@ -932,6 +979,9 @@ class install_steps_tests
         // negative: only a line of the summary is counted, not a number of errors that the text of an error names
         $test_name = '... but not the errors named within the text of an error';
         $t->assert($test_name, $this->reported_errors(self::SAMPLE_ERROR_TEXT), 0);
+        // e.g. test.php that ends before the first test would else be a successful run
+        $test_name = 'the role counts a script without a summary like a stopped one';
+        $t->assert_text_contains($test_name, $role_text, self::ROLE_STOPPED);
 
         $t->subheader($ts . 'check of an installed pod');
         $t_pin = new test_pinned_ids();
@@ -1847,6 +1897,32 @@ class install_steps_tests
         $test_name = '... which install.sh checks before the playbook';
         $install_text = (string)file_get_contents(test_files::INSTALL_SCRIPT);
         $t->assert_text_contains($test_name, $install_text, self::ANSIBLE_ENV_CHECK);
+        $test_name = '... which writes the time of each task';
+        $ansible_text = $this->install_function($install_text, self::INSTALL_ANSIBLE);
+        $t->assert_text_contains($test_name, $ansible_text, self::TASK_TIMES);
+
+        // e.g. each install would else fail while galaxy.ansible.com is down
+        $test_name = 'the role needs no other collections than the ones of Debian 13';
+        $requirements = yaml_parse_file(test_files::ANSIBLE_REQUIREMENTS)['collections'];
+        $versions = array_column($requirements, 'version', 'name');
+        $too_old = array_filter(self::DEBIAN_COLLECTIONS,
+            fn(string $version, string $name) => version_compare($version, ltrim($versions[$name], '>='), '<'),
+            ARRAY_FILTER_USE_BOTH);
+        $t->assert($test_name, $too_old, []);
+        $t->assert($test_name, array_keys($versions), array_keys(self::DEBIAN_COLLECTIONS));
+        $test_name = 'install.sh repeats a failed download of the collections';
+        $this->run_install($folder, sprintf(self::COLLECTIONS_CALL, 2));
+        $log = (string)file_get_contents($folder . self::INSTALL_LOG);
+        $t->assert($test_name, substr_count($log, 'galaxy call'), 3);
+        $t->assert_text_contains($test_name, $log, 'the playbook');
+        // negative: the role would else run with untested versions
+        $test_name = '... but stops before the playbook after the third try and names the reason';
+        unlink($folder . self::INSTALL_LOG);
+        [$exit_code, $output] = $this->run_install($folder, sprintf(self::COLLECTIONS_CALL, 3));
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert_text_contains($test_name, $output, self::COLLECTIONS_STOPPED);
+        $log = (string)file_get_contents($folder . self::INSTALL_LOG);
+        $t->assert_text_not_contains($test_name, $log, 'the playbook');
         $this->remove_folder($folder);
     }
 
@@ -2060,6 +2136,20 @@ class install_steps_tests
         $stdin = '{{ ' . self::ROLE_ADMIN_PW . ' }}';
         $t->assert($test_name, array_column($commands, self::ANSIBLE_STDIN), [$stdin, $stdin]);
         $t->assert_text_not_contains($test_name, implode(array_column($commands, self::ANSIBLE_CMD)), self::ROLE_ADMIN_PW);
+        $test_name = 'the name of each test task has the log that its command writes';
+        preg_match_all(self::ROLE_LOG_PATTERN, implode(array_column($login_tasks, 'name')), $named);
+        preg_match_all(self::ROLE_LOG_PATTERN, implode(array_column($commands, self::ANSIBLE_CMD)), $written);
+        $t->assert($test_name, $named[0], self::ROLE_LOGS);
+        $t->assert($test_name, $written[0], self::ROLE_LOGS);
+        $test_name = 'the role writes the complete output of a test to its log and keeps the exit code';
+        $run = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0]['vars'][self::ROLE_RUN_WITH_LOG];
+        $code = $run . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $t->assert($test_name, $output, self::SAMPLE_TEST_OUTPUT);
+        $t->assert($test_name, (string)file_get_contents($folder . self::ROLE_TEST_LOG), self::SAMPLE_TEST_OUTPUT);
+        $test_name = '... that only root can read';
+        $t->assert($test_name, fileperms($folder . self::ROLE_TEST_LOG) & 0777, 0600);
 
         $test_name = 'the program uses the password of its process if the .env has none';
         copy(ROOT_PATH . VERSION_FILE, $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR . VERSION_FILE);
@@ -2246,6 +2336,35 @@ class install_steps_tests
         $test_name = '... but not during a question';
         [, $output] = $this->run_install($folder, self::PROGRESS_QUESTION_CALL);
         $t->assert($test_name, preg_match(self::PROGRESS_PATTERN, $output), 0);
+        // ansible writes the output of a script only at its end
+        $test_name = '... but the last line of its own log during a test of the ansible role';
+        [, $output] = $this->run_install($folder, self::PROGRESS_ROLE_CALL . self::PROGRESS_END);
+        $t->assert_text_contains($test_name, $output, ' a test step');
+        $test_name = '... also on another server';
+        $host_call = self::PROGRESS_HOST . self::PROGRESS_ROLE_CALL . self::PROGRESS_END;
+        [, $output] = $this->run_install($folder, $host_call);
+        $t->assert_text_contains($test_name, $output, ' a step on ' . self::SAMPLE_HOST);
+        // negative: the last line of a finished test is no progress of the next task
+        $test_name = '... but not during the next task';
+        $next_call = self::PROGRESS_ROLE_CALL . self::PROGRESS_NEXT_TASK . self::PROGRESS_END;
+        [, $output] = $this->run_install($folder, $next_call);
+        $t->assert_text_not_contains($test_name, $output, ' a test step');
+
+        $test_name = 'the reason of an error is the last error since the last step, or else the last line';
+        unlink($folder . self::INSTALL_LOG);
+        [, $output] = $this->run_install($folder, self::REASON_CALL);
+        preg_match_all(self::REASON_PATTERN, $output, $matches);
+        $t->assert($test_name, $matches[0], self::REASONS);
+        // e.g. the .env would else be removed during the install
+        $test_name = 'only install.sh itself shows the result and removes the folder of the .env';
+        [, $output] = $this->run_install($folder, self::RESULT_CHILD_CALL);
+        $t->assert($test_name, $output, self::RESULT_CHILD);
+        // e.g. test.php that ends before the first test would else be a successful run
+        foreach (self::SUMMARY_ERRORS as $command => $errors) {
+            $test_name = 'the install counts ' . $errors . ' error(s) of: ' . $command;
+            [, $output] = $this->run_install($folder, sprintf(self::SUMMARY_CALL, $command));
+            $t->assert_text_contains($test_name, $output, 'counted ' . $errors . "\n");
+        }
 
         foreach (self::SQL_USER_COMMANDS as $user_found => $command) {
             $test_name = $command . ' accepts a password with a quote';

@@ -93,7 +93,8 @@ systemd `certbot.timer` of the Debian package.
 
 ## preparation
 
-1. install the collections: `ansible-galaxy collection install -r requirements.yml`
+1. install the collections: `ansible-galaxy collection install -r requirements.yml`, which downloads nothing with the
+   ansible of Debian 13
 2. copy `inventory.example.ini` to `inventory.ini` and set the hosts, `zukunft_this_url` and `zukunft_pod_name`
 3. copy `group_vars/vault.yml.example` to `group_vars/zukunft_test/vault.yml` and
    `group_vars/zukunft_prod/vault.yml`, set other secrets for each pod and encrypt them:
@@ -113,6 +114,7 @@ has tables, with the tests and, except on prod, the full load.
 Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
 The passwords are only in `zukunft.com/.env` and `install_vault.yml` (mode 0600), never in the inventory. After an install
 without error both keep no login password, only the hash of the server admin password.
+If a needed collection cannot be loaded in three tries, it stops before the playbook and names the reason.
 
 ## uninstall
 
@@ -157,7 +159,8 @@ update via the server admin page.
 The run ends with the result of the install: "zukunft.com installation finished successfully", "finished with x
 error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php`,
 `test_full_load.php`, `test_installation.php`, `pod_check.php` and `job_check.php`, or, if a task fails, "stopped with x
-error(s)" with the name of the failed task, e.g. the check of the installed pod if the admin is missing.
+error(s)" with the name of the failed task, e.g. the check of the installed pod if the admin is missing. A script that has
+stopped or that ends without this summary is one error. The task before the result shows the lines with ERROR.
 
 ## later runs
 
@@ -175,7 +178,11 @@ itself is updated via the server admin page (`script/update.sh`), which also upg
 `-e zukunft_run_tests=true` together with `zukunft_initial_install` runs `test/test.php`, also on prod. It writes test
 rows, recreates the database only in dev and takes about an hour. Except on prod the role then runs
 `test/test_full_load.php`, which runs the tests without the database read and write tests again and imports the full
-initial setup data, which takes about another hour, before it writes the pages of the pinned views.
+initial setup data, which takes about another hour, before it writes the pages of the pinned views. Ansible stops each of
+the two after four hours.
+
+While they run, their output is written on the pod to `/var/log/zukunft/test.log` and `test_full_load.log`, which only root
+can read: `sudo tail -f /var/log/zukunft/test.log`.
 
 A test or prod pod allows these tests only once: the role gives its processes the id of the install
 (`INITIAL_TESTS_ID`), which the first test saves in the row `initial_tests` of the `config` table. Each other start is
