@@ -90,19 +90,26 @@ $log_txt = new text_log();
 // the backend for the local names of the languages, the configuration of the start page and the translator
 global $sys;
 $app = new application();
-$db_con = $app->start('pinned_pages', false, true);
+$is_updated = false;
+$error_text = '';
+try {
+    $db_con = $app->start('pinned_pages', false, true);
 
-// the views and the phrases that a visitor cannot see are reported by the load, because the pages are for visitors
-$cfg_msg = new backend_message(user::system());
-$startup = new startup_config()->load($cfg_msg);
-$is_updated = $cfg_msg->is_ok();
-$error_text = $cfg_msg->text();
-if ($is_updated) {
-    $msg = new user_message();
-    $lan_lst = $sys->typ_lst->lan->major_languages();
-    new pinned_pages($startup)->update(ROOT_PATH, $lan_lst, $msg, $stage);
-    $is_updated = $msg->is_ok();
-    $error_text = $msg->text();
+    // the views and the phrases that a visitor cannot see are reported by the load, because the pages are for visitors
+    $cfg_msg = new backend_message(user::system());
+    $startup = new startup_config()->load($cfg_msg);
+    $is_updated = $cfg_msg->is_ok();
+    $error_text = $cfg_msg->text();
+    if ($is_updated) {
+        $msg = new user_message();
+        $lan_lst = $sys->typ_lst->lan->major_languages();
+        new pinned_pages($startup)->update(ROOT_PATH, $lan_lst, $msg, $stage);
+        $is_updated = $msg->is_ok();
+        $error_text = $msg->text();
+    }
+} catch (\Throwable $e) {
+    $is_updated = false;
+    $error_text = $e->getMessage();
 }
 
 if ($is_updated) {

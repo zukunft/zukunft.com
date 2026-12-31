@@ -588,7 +588,7 @@ class view_relation extends sandbox_link
         }
         $vars[json_fields::TYPE_NAME] = $this->get_predicate_code_id();
 
-        if ($this->start_pos >= 0) {
+        if ($this->start_pos !== null and $this->start_pos >= 0) {
             $vars[json_fields::POSITION] = $this->start_pos;
         }
         if ($this->description != '') {
@@ -643,10 +643,10 @@ class view_relation extends sandbox_link
     function fill(view_relation|sandbox|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->start_pos === null and $obj->start_pos != null) {
+        if ($this->start_pos === null and $obj->start_pos !== null) {
             $this->start_pos = $obj->start_pos;
         }
-        if ($this->description === null and $obj->description != null) {
+        if ($this->description === null and $obj->description !== null) {
             $this->description = $obj->description;
         }
         return $msg;

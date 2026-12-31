@@ -201,7 +201,9 @@ class view extends view_exe
             $this->log_err("The display ID (" . $this->id() . ") must be set to display a view.", "view_ui->dsp_navbar");
         } else {
             if (html_base::UI_USE_BOOTSTRAP) {
-                $result = $this->dsp_navbar_bs(TRUE, $cfg->usr, $url_arr);
+                if ($cfg !== null and $cfg->usr !== null) {
+                    $result = $this->dsp_navbar_bs(TRUE, $cfg->usr, $url_arr);
+                }
             } else {
                 $result = $this->dsp_navbar_html($url_arr);
             }
@@ -499,9 +501,9 @@ class view extends view_exe
         return $result;
     }
 
-    function log_err(string $msg): void
+    function log_err(string $msg, string $source = ''): void
     {
-        echo $msg;
+        echo htmlspecialchars($msg, ENT_QUOTES);
     }
 
     /*
@@ -585,7 +587,7 @@ class view extends view_exe
         global $mtr;
         $lib = new library();
         $result = $lib->msg_var_replace($mtr->txt($msg_id), msg_id::VAR_NAME, $dbo_name);
-        return $lib->msg_var_replace($result, msg_id::VAR_VIEW_NAME, $this->name());
+        return $lib->msg_var_replace($result, msg_id::VAR_VIEW_NAME, $this->name() ?? '');
     }
 
     /**

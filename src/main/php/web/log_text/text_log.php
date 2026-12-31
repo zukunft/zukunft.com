@@ -63,7 +63,7 @@ class text_log extends text_log_base
             $this->echo_lines($header_text);
         } else {
             $html = new html_base();
-            echo '<br><br>' . $html->h2($this->time_stamp() . $header_text) . '<br>' . "\n";
+            echo '<br><br>' . $html->h2($html->esc($this->time_stamp() . $header_text)) . '<br>' . "\n";
         }
         log_info($header_text);
     }
@@ -79,7 +79,7 @@ class text_log extends text_log_base
             $this->echo_lines($header_text);
         } else {
             $html = new html_base();
-            echo '<br>' . $html->h3($this->time_stamp() . $header_text) . '<br>' . "\n";
+            echo '<br>' . $html->h3($html->esc($this->time_stamp() . $header_text)) . '<br>' . "\n";
         }
         log_info($header_text);
     }

@@ -443,7 +443,7 @@ class markdown
         // a single star only, because an underscore is part of many names e.g. idea_and_intro
         $text = preg_replace('/(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])/', '<em>$1</em>', $text);
         return preg_replace_callback('/' . self::CODE_MARK . '(\d+)' . self::CODE_MARK . '/',
-            fn(array $m): string => $codes[(int)$m[1]], $text);
+            fn(array $m): string => $codes[(int)$m[1]] ?? $m[0], $text);
     }
 
     /**

@@ -92,7 +92,7 @@ class figure extends combine_object
      */
     function __construct(user|value_base|result|null $obj)
     {
-        if ($obj::class == user::class) {
+        if ($obj !== null and $obj::class == user::class) {
             // create a dummy value object to remember the user
             parent::__construct(new value($obj));
         } else {
@@ -111,7 +111,7 @@ class figure extends combine_object
     {
         $result = false;
         $this->set_id(0);
-        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+        if ($db_row !== false and $db_row !== null and $db_row !== [] and array_key_exists($id_fld, $db_row)) {
             if ($db_row[$id_fld] > 0) {
                 $this->set_obj_id($db_row[$id_fld]);
                 // map a user value
@@ -130,7 +130,7 @@ class figure extends combine_object
                 log_warning('figure with id 0 is not expected');
             }
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
     /**
@@ -141,16 +141,25 @@ class figure extends combine_object
      */
     function api_mapper(array $api_json, user_message $msg): bool
     {
-        if ($api_json[json_fields::ID] > 0) {
-            $val = new value($this->get_user());
-            if ($val->api_mapper($api_json, $msg)) {
-                $this->obj = $val;
-            }
-        } else {
-            $res = new result($this->get_user());
-            $api_json[json_fields::ID] = $api_json[json_fields::ID] * -1;
-            if ($res->api_mapper($api_json, $msg)) {
-                $this->obj = $res;
+        if (array_key_exists(json_fields::ID, $api_json)) {
+            $id = $api_json[json_fields::ID];
+            $is_prefixed_result = (is_string($id) and str_starts_with($id, group_id_url::FIGURE_RESULT_PREFIX));
+            $is_negative_result = (is_numeric($id) and $id < 0);
+            if ($is_prefixed_result or $is_negative_result) {
+                $res = new result($this->get_user());
+                if ($is_prefixed_result) {
+                    $api_json[json_fields::ID] = substr($id, strlen(group_id_url::FIGURE_RESULT_PREFIX));
+                } else {
+                    $api_json[json_fields::ID] = $id * -1;
+                }
+                if ($res->api_mapper($api_json, $msg)) {
+                    $this->obj = $res;
+                }
+            } else {
+                $val = new value($this->get_user());
+                if ($val->api_mapper($api_json, $msg)) {
+                    $this->obj = $val;
+                }
             }
         }
         return $msg->is_ok();
@@ -296,11 +305,8 @@ class figure extends combine_object
      */
     function is_result(): bool
     {
-        if ($this->obj()::class == result::class) {
-            return true;
-        } else {
-            return false;
-        }
+        $obj = $this->obj();
+        return ($obj !== null and $obj::class == result::class);
     }
 
 
