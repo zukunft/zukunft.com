@@ -395,7 +395,10 @@ class formula_link_type extends type_object
             }
             global $sys;
             // TODO Prio 2 use this check for all type field
-            if (!$sys->typ_lst->phr_typ->has($this->phr_id)) {
+            // skip when phr_typ has not been loaded yet (e.g. initial code-link seeding before phrase_types.csv)
+            if ($this->phr_id !== null
+                and !$sys->typ_lst->phr_typ->is_empty()
+                and !$sys->typ_lst->phr_typ->has($this->phr_id)) {
                 $msg->add(msg_id::PHRASE_TYPE_MISSING, [
                     msg_id::VAR_TYPE => $this->phr_id,
                     msg_id::VAR_NAME => $this->dsp_id()
