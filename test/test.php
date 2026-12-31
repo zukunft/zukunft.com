@@ -63,7 +63,7 @@ global $db_con;
 // open database and display header
 $app = new test_app();
 $msg = new user_message();
-$db_con = $app->start("unit and integration testing", $msg);
+$db_con = $app->start(test_app::ALL_TESTS, $msg);
 
 if ($db_con->is_open()) {
 

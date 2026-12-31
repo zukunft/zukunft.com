@@ -27,7 +27,7 @@ If you get the message that the database cannot be accessed one solution could b
    php /var/www/html/test/reset_db.php
    ```
 
-To run all build in tests start from bash
+To run all build in tests on a dev pod start from bash
    ```bash
    php /var/www/html/test/test.php
    ```
@@ -43,18 +43,25 @@ To install a test pod (release branch) or a prod pod (master branch) on Debian 1
 computer, use the ansible playbooks in [deploy/ansible](../deploy/ansible/README.md); on the server
 itself `script/install.sh` does the same steps. Both end with the result e.g. "zukunft.com installation finished
 with 3 error(s)", which counts the failed steps and the "test errors" and "internal errors" of the summary of
-the tests, because the test scripts end without an error code; the lines with ERROR or in red above name them.
+the tests, because the test scripts end without an error code; a test script without this summary is one error; the lines
+with ERROR or in red above name them.
 
 `script/install.sh` shows only its steps, the questions and the errors with the last lines of their output and repeats the
-errors in its last message, a failed command with its line in the script. Every 10 seconds it updates one line with the time
-since the last message and the last line of the output; ansible writes the output of a script only at its end, so until then
-this line has the name of the task. The complete output is in
+errors in its last message, a failed command with its line in the script and its last error with the line in the log. Every
+10 seconds it updates one line with the time since the last message and the last line of the output; ansible writes the
+output of a script only at its end, so until then this line has the name of the task or, for `test/test.php` and
+`test/test_full_load.php`, the last line of their log on the pod. The complete output is in
 `/var/log/zukunft/install.log`, which only root can read and which a further install continues.
 
 Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
 `config` table, which the setup writes. On a test or prod pod `script/install.sh` stops if the database exists, and the
-ansible role and `test/reset_db.php` stop if it has any table, so the admin has to remove a broken setup by hand. On a
-prod pod no test script runs that writes test rows.
+ansible role and `test/reset_db.php` stop if it has any table, so the admin has to remove a broken setup by hand.
+
+On a test or prod pod the tests that write test rows run only once, as part of the initial install: `test/test.php` and,
+only on a test pod, `test/test_full_load.php`. `script/install.sh` gives only its own processes the id of the install
+(`INITIAL_TESTS_ID`), and the first test saves it in the row `initial_tests` of the `config` table, so each later start is
+refused. A live pod is checked with `test/test_installation.php` or `test/test_unit.php`
+([overview of the tests](test_overview.md)).
 
 `script/install.sh` also stops before any change if `WWW_ROOT` has other files than the default page of apache or if
 `ZUKUNFT_GIT_DIR` exists and they are not from zukunft.com, also on a dev pod.
@@ -159,7 +166,9 @@ survives the git-based program update. `install.sh` additionally blanks the one-
 passwords (`ADMIN_PW`, `CO_ADMIN_PW`, `USER_PW`, `CO_USER_PW`) in that `.env` right after the
 initial users have been created (they are stored bcrypt-hashed in the database); the database
 connection passwords are kept because the app needs them, and the database admin passwords for a later setup
-of the database e.g. with `DB_SETUP=true`.
+of the database e.g. with `DB_SETUP=true`. For the login of the web tests the install gives `ADMIN_PW` only to the
+process of the tests by its environment, never to the log; the program uses it only on the command line and only if the
+`ADMIN_PW` of the `.env` is empty.
 
 The names `ADMIN_USER`, `CO_ADMIN_USER`, `USER_NAME` and `CO_USER_NAME` must not start with `zukunft.com`, because a
 system user, which is each user with such a name or with a profile above the admin (id 12), never logs in by the login
@@ -286,7 +295,8 @@ change `config`.
 
 To check the users of a pod:
 
-1. on a test pod run `test/test.php`: "rights of the database users" must name no missing user
+1. check in the log of the install or on a dev pod with `test/test.php` that "rights of the database users" names no
+   missing user
 2. open some pages without login, as a normal user and as an admin
 3. check that the `sys_log` has no "permission denied"
 
@@ -345,7 +355,7 @@ Steps:
    docker compose exec app install -d -o www-data -g www-data -m 0750 /var/www/html/cache
    docker compose exec app install -m 0640 -o www-data -g www-data /dev/null /var/www/html/error.log
    docker compose exec -u www-data app php /var/www/html/test/reset_db.php
-   docker compose exec -u www-data app php /var/www/html/test/test_full_load.php
+   docker compose exec -e INITIAL_TESTS_ID="$(openssl rand -hex 16)" -u www-data app php /var/www/html/test/test_full_load.php
    docker compose exec app bash /var/www/html/script/server_admin.sh update-pinned-pages
    ```
 

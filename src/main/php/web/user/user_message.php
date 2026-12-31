@@ -433,6 +433,17 @@ class user_message extends Message
         foreach ($msg_to_add->get_all_id_messages() as $msg_id) {
             $this->add_info_id($msg_id);
         }
+        if ($msg_to_add instanceof self) {
+            foreach ($msg_to_add->info as $info_text) {
+                $this->add_info($info_text);
+            }
+            foreach ($msg_to_add->info_html as $info_html) {
+                $this->add_info_html($info_html);
+            }
+            foreach ($msg_to_add->done_html as $done_html) {
+                $this->add_done_html($done_html);
+            }
+        }
         $this->combine_status($msg_to_add);
     }
 

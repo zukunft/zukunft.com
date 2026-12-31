@@ -52,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_types as phrase_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
@@ -76,6 +77,9 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class formula_link_tests
 {
+    // the highest id of the database field, which no phrase type has
+    const int UNKNOWN_PHRASE_TYPE_ID = 32767;
+
     function run(test_cleanup $t): void
     {
         global $sys;
@@ -383,6 +387,34 @@ class formula_link_tests
         $exp_phr_typ = $exp[json_fields::PHRASE_TYPE];
         $t->assert($test_name, $exp_phr_typ, phrase_types::TIME);
         $msg->reset();
+
+        $t->subheader($ts . 'type sql write');
+        $test_name = 'a formula link type is saved with a phrase type of the list';
+        $typ_empty = new formula_link_type('');
+        $frm_lnk_typ->db_fields_changed($typ_empty, $msg);
+        $t->assert($test_name, $msg->all_message_text());
+        $msg->reset();
+        $test_name = '... and without its phrase type if the user removes it';
+        $typ_empty->db_fields_changed($frm_lnk_typ, $msg);
+        $t->assert($test_name, $msg->all_message_text());
+        $msg->reset();
+        // negative: the database would else have a link to a missing phrase type
+        $test_name = '... but a phrase type that is not in the list is reported';
+        $typ_unknown = new formula_link_type('');
+        $typ_unknown->phr_id = self::UNKNOWN_PHRASE_TYPE_ID;
+        $typ_unknown->db_fields_changed($typ_empty, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), (string)self::UNKNOWN_PHRASE_TYPE_ID);
+        $msg->reset();
+        // else the first setup stops with formula_link_types.csv and reports each row of the later csv files
+        $test_name = '... and the setup saves a phrase type before the phrase types are loaded';
+        $phr_typ_loaded = $sys->typ_lst->phr_typ;
+        $sys->typ_lst->phr_typ = new phrase_type_list();
+        $frm_lnk_typ->db_fields_changed($typ_empty, $msg);
+        $sys->typ_lst->phr_typ = $phr_typ_loaded;
+        $t->assert($test_name, $msg->all_message_text());
+        $msg->reset();
+
+        $t->subheader($ts . 'frontend api mapper');
         $test_name = 'the frontend api mapper sets the priority of the formula link';
         $lnk_ui = new formula_link_ui();
         $lnk_ui->api_mapper(json_decode($t_frm->formula_link()->api_json([], $msg), true), $msg_ui);

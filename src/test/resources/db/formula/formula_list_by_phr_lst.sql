@@ -22,4 +22,5 @@ PREPARE formula_list_by_phr_lst (bigint, bigint[]) AS
                               AND u.user_id = $1
                               AND u.language_id = 1
      LEFT JOIN formula_links l ON s.formula_id = l.formula_id
-         WHERE l.phrase_id = ANY ($2);
+         WHERE l.phrase_id = ANY ($2)
+      ORDER BY s.formula_id;

@@ -118,9 +118,9 @@ class formula_cache
 
     /**
      * @param phrase_list $phr_lst the phrases of a changed value or result (result_list::load_depending)
-     * @param bool $prior true for the formulas that read one of the phrases in the row before, false in the own row
+     * @param bool $prior true for the formulas that read the number in the row before, false in the own row
      * @param user_message $msg to report a problem of the load
-     * @return array the formulas that read one of the phrases by their id, each once
+     * @return array the formulas with an operand that can read the number of the phrases by their id, each once
      */
     function formulas_using(phrase_list $phr_lst, bool $prior, user_message $msg): array
     {
@@ -133,12 +133,25 @@ class formula_cache
         $phr_names = $phr_lst->names();
         $result = [];
         foreach ($named as $id => $frm) {
-            $reads = array_intersect($this->operand_names($frm, $prior, $msg), $phr_names);
-            if ($reads != []) {
+            if (self::has_operand($this->operand_names($frm, $prior, $msg), $phr_names)) {
                 $result[$id] = $frm;
             }
         }
         return $result;
+    }
+
+    /**
+     * public and static, because it decides which results use each other, so it is unit tested
+     *
+     * @param array $operands per operand of a formula the names of its phrases (formula::operand_names)
+     * @param array $names the phrase names of a changed value or result
+     * @return bool true if the number has all phrases of one operand, as element_group::best_of selects it, e.g. the
+     *              annual consumption mix is not read by "consumption mix","January"
+     */
+    static function has_operand(array $operands, array $names): bool
+    {
+        $read = array_filter($operands, fn(array $operand) => array_diff($operand, $names) == []);
+        return $read != [];
     }
 
     /**
@@ -443,7 +456,7 @@ class formula_cache
      * @param formula $frm a formula that names a changed phrase
      * @param bool $prior true for the operands that read the row before (formula::operand_names)
      * @param user_message $msg to report a problem of the parse
-     * @return array the names of the phrases of the operands of the formula
+     * @return array per operand of the formula the names of its phrases
      */
     private function operand_names(formula $frm, bool $prior, user_message $msg): array
     {

@@ -3414,6 +3414,7 @@ class sql_db
     ): \PgSql\Result|mysqli_result|bool|null
     {
         global $debug;
+        global $sys;
 
         // trace the caller description at its named db level, so '&debug=6' shows all writes and
         // '&debug=7' all reads; the raw sql itself is only shown in the depth range from '&debug=11'
@@ -3433,6 +3434,7 @@ class sql_db
         }
 
         // sql db selector
+        $start = microtime(true);
         if ($this->db_type == sql_db::POSTGRES) {
             // Postgres part
             $this->use_role_for($sql);
@@ -3451,6 +3453,8 @@ class sql_db
         } else {
             throw new Exception('Unknown database type "' . $this->db_type . '"');
         }
+        // for the slowest statements of a job (job_runner); not yet set e.g. at the start of the program
+        $sys?->times->add_sql($sql_name, microtime(true) - $start);
 
         return $result;
     }

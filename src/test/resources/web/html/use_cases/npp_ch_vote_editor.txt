@@ -2594,13 +2594,15 @@ large
 rooftop PV above 100 kW
 timing
 when a new NPP could deliver relative to the shutdown of the existing ones
+2005
+the common-era calendar year 2005
 inhabitants, full, type, ZU, exchange, US, franc, Swiss, energy, operating, read, table, value, storage, sources,
 level, limits, risk, more, scale, a, tariff, maximum, minimum, subsidy, supply, wind, surcharge, demand, argument,
 2050, trade, land, 2006, model, construction, capital, added, consumer, statistical, no, security, photovoltaic,
 cycle, example, 8000, intensity, assumption, only, decimals, note, slider, tag, cell, sensitivity, existing, shifted,
 need, bill, break, even, scenario, optimistic, pessimistic, moderate, rooftop, onshore, hydro, jobs, wholesale, peak,
 cluster, competitiveness, stability, yes, undecided, generation, cheaper, 3, 9, 5000, 8826, 12000, 16000, reserve,
-pumped, 2005
+pumped
 Triples
 kilowatt hour
 kilowatt times hour
@@ -2616,10 +2618,10 @@ terawatt times hour
 measure unit
 A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption
 of a country.
-kW (unit symbol)
-kW is symbol for kilowatt
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 54 of 91
 
+kW (unit symbol)
+kW is symbol for kilowatt
 GW (unit symbol)
 GW is symbol for gigawatt
 g (unit symbol)
@@ -2670,10 +2672,10 @@ exchange rate
 rate of exchange
 An exchange rate is the rate at which one currency will be exchanged for another. It is also regarded as the value
 of one country's currency in relation to another currency.
-Swiss franc
-franc kind of Swiss
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 55 of 91
 
+Swiss franc
+franc kind of Swiss
 The Swiss franc (symbol: Fr. or CHF; currency code: CHF) is the official currency and legal tender of Switzerland
 and Liechtenstein, and is also used in the Italian exclave of Campione d'Italia. Issued by the Swiss National Bank, it
 is widely regarded as a safe-haven currency due to Switzerland's political stability and low inflation.
@@ -2725,10 +2727,10 @@ life cycle
 cycle of life
 the whole life of a product from the raw materials over the use to the disposal, the scope of a life cycle assessment
 process catch
-catch kind of process
-the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 56 of 91
 
+catch kind of process
+the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the
 result
 process catch field
 input of process catch
@@ -2782,9 +2784,9 @@ are the has a triples of the row phrase or the filter phrase
 calculator detail table
 calculator (system) has a table
 list: the detail tables, each with its columns (has a) and its extra rows (with)
-calculator highlight
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 57 of 91
 
+calculator highlight
 calculator (system) has a highlight
 flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row
 calculator signed

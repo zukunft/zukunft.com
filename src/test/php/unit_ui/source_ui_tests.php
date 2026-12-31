@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\source_types;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -143,6 +144,16 @@ class source_ui_tests
         $src_lst = new source_list();
         $api_json = [[json_fields::NAME => sources::SIB]];
         $t->assert_false($test_name, $src_lst->api_mapper($api_json)->is_ok());
+
+        $t->subheader($ts . 'load by ids');
+        $test_name = 'a load without ids keeps the sources of the list';
+        $src_lst = new source_list($t_src->source_list()->api_json());
+        $t->assert_true($test_name, $src_lst->load_by_ids([], $msg));
+        $test_name = '... and loads nothing into an empty list';
+        $src_lst = new source_list();
+        $t->assert_false($test_name, $src_lst->load_by_ids([], $msg));
+        $test_name = '... without a message, because the api is not called';
+        $t->assert_true($test_name, $msg->is_ok());
 
         $t->subheader($ts . 'show fields');
 
@@ -323,11 +334,35 @@ class source_ui_tests
         $src->url_mapper([url_var::ID => sources::BFS_ID, url_var::NAME => sources::BFS], $msg, $ui_sys);
         $t->assert_null($test_name, $src->view_id());
         $msg->reset();
+        $test_name = '... and a text as the view id is not used';
+        $src = new source();
+        $src->url_mapper([
+            url_var::ID => sources::BFS_ID,
+            url_var::NAME => sources::BFS,
+            url_var::VIEW => word_names::ZH
+        ], $msg, $ui_sys);
+        $t->assert_null($test_name, $src->view_id());
+        $test_name = '... but reported';
+        $t->assert_msg_false($test_name, $msg, word_names::ZH);
 
         $test_name = 'the page url of a source carries the default view';
-        $t->assert($test_name, $src_filled->to_url_array($msg)[url_var::VIEW] ?? '', views::SOURCE_ID);
+        $src_url_arr = $src_filled->to_url_array($msg);
+        $t->assert($test_name, $src_url_arr[url_var::VIEW] ?? '', views::SOURCE_ID);
+        $test_name = '... the url';
+        $t->assert($test_name, $src_url_arr[url_var::URL] ?? '', sources::BFS_ULR);
+        $test_name = '... the doi';
+        $t->assert($test_name, $src_url_arr[url_var::DOI] ?? '', sources::TEST_DOI);
+        $test_name = '... and the type by the key of the source form';
+        $t->assert($test_name, $src_url_arr[url_var::SOURCE_TYPE] ?? '', source_types::PDF_ID);
+        $test_name = '... but not by the generic type key that no form posts';
+        $t->assert_key_not_exists($test_name, url_var::TYPE, $src_url_arr);
         $test_name = 'the page url of a source without a default view has no view';
-        $t->assert($test_name, $src_no_url->to_url_array($msg)[url_var::VIEW] ?? '', '');
+        $src_url_arr = $src_no_url->to_url_array($msg);
+        $t->assert($test_name, $src_url_arr[url_var::VIEW] ?? '', '');
+        $test_name = '... no url';
+        $t->assert_key_not_exists($test_name, url_var::URL, $src_url_arr);
+        $test_name = '... and no doi';
+        $t->assert_key_not_exists($test_name, url_var::DOI, $src_url_arr);
 
         $test_name = 'the view db field of a source is mapped to its url var';
         $t->assert($test_name, $src_filled->db_fld_to_url()[fields::FLD_VIEW] ?? '', url_var::VIEW);

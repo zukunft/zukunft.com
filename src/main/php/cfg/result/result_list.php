@@ -126,6 +126,9 @@ use Exception;
 class result_list extends sandbox_value_list
 {
 
+    // between a result and the result that it uses in the message of a loop
+    const string LOOP_SEP = ' -> ';
+
     /*
      * load
      */
@@ -231,12 +234,45 @@ class result_list extends sandbox_value_list
         $this->set_lst($lst);
         $loop_keys = array_diff(array_keys($by_key), $order);
         if ($loop_keys != []) {
+            // the loop itself first with the formulas, because most of the other results only depend on it
+            $loop = self::dependency_loop($uses, $loop_keys);
             $loop_names = [];
-            foreach ($loop_keys as $key) {
-                $loop_names[] = $by_key[$key]->name();
+            foreach ($loop as $key) {
+                $frm = $frm_cac->formula($by_key[$key]->frm->id(), $msg);
+                $loop_names[] = $by_key[$key]->name() . ' (' . $frm->name() . ')';
             }
-            $msg->add(msg_id::RESULT_CHAIN_CYCLE, [msg_id::VAR_NAME => implode('; ', $loop_names)]);
+            $names = [implode(self::LOOP_SEP, $loop_names)];
+            foreach (array_diff($loop_keys, $loop) as $key) {
+                $names[] = $by_key[$key]->name();
+            }
+            $msg->add(msg_id::RESULT_CHAIN_CYCLE, [msg_id::VAR_NAME => implode('; ', array_filter($names))]);
         }
+    }
+
+    /**
+     * public and static like dependency_order
+     *
+     * @param array $uses per result key the keys of the results of the chain that it uses as the keys of a set
+     * @param array $open_keys the keys that dependency_order has left out
+     * @return array the keys of one loop, each followed by a result that it uses and the last one by the first,
+     *               or an empty array if no results use each other
+     */
+    static function dependency_loop(array $uses, array $open_keys): array
+    {
+        $open = array_flip($open_keys);
+        $path = [];
+        $key = array_key_first($open);
+        while ($key !== null and !in_array($key, $path, true)) {
+            $path[] = $key;
+            // a result that uses only itself is no loop (dependency_order)
+            $next = array_diff_key(array_intersect_key($uses[$key], $open), [$key => $key]);
+            $key = array_key_first($next);
+        }
+        $result = [];
+        if ($key !== null) {
+            $result = array_slice($path, array_search($key, $path, true));
+        }
+        return $result;
     }
 
     /**

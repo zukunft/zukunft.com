@@ -157,6 +157,36 @@ class import
         json_fields::IP_BLACKLIST => words::IP_RANGES,
     ];
 
+    // the top level fields of a json that a user may send (fields_refused); not json_fields::REFS, which only the
+    // direct import reads
+    const array FIELDS = [
+        json_fields::VERSION,
+        json_fields::DATA_VERSION,
+        json_fields::POD,
+        json_fields::TIME,
+        json_fields::SELECTION,
+        json_fields::DESCRIPTION,
+        json_fields::USER_NAME,
+        json_fields::USERS,
+        json_fields::LIST_VERBS,
+        json_fields::WORDS,
+        json_fields::WORD_LIST,
+        json_fields::TRIPLES,
+        json_fields::FORMULAS,
+        json_fields::SOURCES,
+        json_fields::REFERENCES,
+        json_fields::PHRASE_VALUES,
+        json_fields::VALUES,
+        json_fields::VALUE_LIST,
+        json_fields::VIEWS,
+        json_fields::VIEW_RELATIONS,
+        json_fields::COMPONENTS,
+        json_fields::CALC_VALIDATION,
+        json_fields::RESULTS,
+        json_fields::VIEW_VALIDATION,
+        json_fields::IP_BLACKLIST,
+    ];
+
     // the user who wants to import data
     public ?user $usr = null;
 
@@ -524,11 +554,14 @@ class import
      *
      * @param string $json_str the zukunft.com JSON message to import as a string
      * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param bool $known_only true to refuse a json with a field that the import does not read e.g. of a user, who
+     *                         would else not know that a part of the json is missing
      * @return bool true if the import has been finished without error
      */
     function put_json(
         string       $json_str,
-        user_message $msg
+        user_message $msg,
+        bool         $known_only = false
     ): bool
     {
         global $cfg;
@@ -564,7 +597,7 @@ class import
         if (!is_array($json_array)) {
             $imp_msg->add(msg_id::JSON_DECODE,
                 [msg_id::VAR_JSON_TEXT => $json_str]);
-        } else {
+        } elseif (!$known_only or !$this->fields_refused($json_array, $imp_msg)) {
 
             // analyse the import file
             $this->step_main_start(msg_id::COUNT, $this->est_time_create);
@@ -628,7 +661,7 @@ class import
             } elseif (new json_key_scan()->has_unique_keys($this->file_name, $json_str, $msg)) {
                 // the import writes its progress for the console, which is no part of the page
                 ob_start();
-                $result = $this->put_json($json_str, $msg);
+                $result = $this->put_json($json_str, $msg, true);
                 ob_end_clean();
             }
         }
@@ -712,6 +745,21 @@ class import
             $msg->add(msg_id::IMPORT_BODY_TOO_BIG, [msg_id::VAR_VALUE_CHK => $limit_mb]);
         }
         return $refused;
+    }
+
+    /**
+     * public, because it decides if the json of a user is imported, so it is unit tested
+     * @param array $json_array the json that a user has sent as an array
+     * @param user_message $msg to report each field that the import does not read
+     * @return bool true if the json must not be imported, which $msg explains
+     */
+    function fields_refused(array $json_array, user_message $msg): bool
+    {
+        $unknown = array_diff(array_keys($json_array), self::FIELDS);
+        foreach ($unknown as $key) {
+            $msg->add(msg_id::IMPORT_UNKNOWN_ELEMENT, [msg_id::VAR_NAME => $key]);
+        }
+        return $unknown != [];
     }
 
     /**

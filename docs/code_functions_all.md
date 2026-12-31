@@ -2683,6 +2683,8 @@
             rent process for continuous timestamp reporting in /import/import.php
     \-- body_refused - section for function body_refused not yet defined that it should be use to apply the time of the 
             parent process for continuous timestamp reporting in /import/import.php
+    \-- fields_refused - section for function fields_refused not yet defined that it should be use to apply the time of 
+            the parent process for continuous timestamp reporting in /import/import.php
     \-- put_json_direct - section for function put_json_direct not yet defined that it should be use to apply the time o
             f the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object - section for function get_data_object is expected to be set and get in /import/import.php
@@ -4353,6 +4355,8 @@
     \-- run - section for function run not yet defined that it should be run in /system/job_runner.php
     \-- due_jobs - section for function due_jobs not yet defined that it should be run in /system/job_runner.php
     \-- run_job - section for function run_job not yet defined that it should be run internal in /system/job_runner.php
+    \-- start_text - section for function start_text not yet defined that it should be run internal in /system/job_runne
+            r.php
     \-- end_status - section for function end_status not yet defined that it should be run internal in /system/job_runne
             r.php
 \-- job_status
@@ -4436,6 +4440,12 @@
     \-- set_sql - section for function set_sql is expected to be set and get in /system/system_time_list.php
     \-- sql_step - section for function sql_step not yet defined that it should be interface in /system/system_time_list
             .php
+    \-- add_sql - section for function add_sql not yet defined that it should be interface in /system/system_time_list.p
+            hp
+    \-- reset_sql - section for function reset_sql not yet defined that it should be interface in /system/system_time_li
+            st.php
+    \-- sql_report - section for function sql_report not yet defined that it should be interface in /system/system_time_
+            list.php
     \-- start_read - section for function start_read not yet defined that it should be interface in /system/system_time_
             list.php
     \-- end_read - section for function end_read not yet defined that it should be interface in /system/system_time_list
@@ -7083,6 +7093,13 @@
         \-- system_time_list - @param string $name the name of the sql that is created or runs e.g. word_by_id
     \-- sql_step
         \-- system_time_list - @param string $step the category counted now e.g. "db_read"
+    \-- add_sql
+        \-- system_time_list - count the time of one sql call
+    \-- reset_sql
+        \-- system_time_list - forget the sql calls until now e.g. at the start of a job
+    \-- sql_report
+        \-- system_time_list - @return string the time of all sql calls since reset_sql and the slowest statements by th
+                eir sum
     \-- start_read
         \-- system_time_list - name the data of a read in the status line until end_read,
                  so that the user sees which data a slow read loads,
@@ -7169,6 +7186,8 @@
         \-- import - @param float $limit_mb the import limit e.g. of limit_mb()
     \-- body_refused
         \-- import - public, because it decides if the json of api/json PUT is imported, so it is unit tested
+    \-- fields_refused
+        \-- import - public, because it decides if the json of a user is imported, so it is unit tested
     \-- put_json_direct
         \-- import - drop a zukunft.com json message direct to the database
     \-- get_data_object
@@ -7394,6 +7413,8 @@
 \-- run internal
     \-- run_job
         \-- job_runner - execute a single job, update its status and log the start, the end and any error
+    \-- start_text
+        \-- job_runner - public only so that a unit test can check it
     \-- end_status
         \-- job_runner - @param job $job the executed job
 \-- db add
@@ -11742,7 +11763,8 @@
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
     \-- 1
         \-- view_link_type_list - @return int the database id of the default view link type
-        \-- user_type_list - 
+        \-- user_type_list - prepared for user-specific types and not used yet; keep this class so it is not deleted as 
+                unused code
     \-- selector
         \-- component_link_type_list - create the HTML code to select a component link type
         \-- component_type_list - create the HTML code to select a component type

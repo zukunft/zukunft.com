@@ -7,9 +7,12 @@ if (PHP_SAPI !== 'cli') {
 
 include_once 'test_const.php';
 
-use Zukunft\ZukunftCom\main\php\cfg\application;
+// load the main test class, which refuses the start on a live test or prod pod
+include_once TEST_PHP_PATH . 'test_app.php';
+
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+use Zukunft\ZukunftCom\test\php\test_app;
 
 // load the base testing functions
 include_once test_paths::UTILS . 'test_base.php';
@@ -28,30 +31,34 @@ use Zukunft\ZukunftCom\test\php\utils\all_tests;
 global $db_con;
 
 // open database and display header
-$app = new application();
+$app = new test_app();
 $msg = new user_message(); // frontend entry point
 $db_con = $app->start("sql sequence check", $msg);
 
-// load the session user parameters
-$start_usr = new user;
-$result = $start_usr->get($msg);
+if ($db_con->is_open()) {
 
-// check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-if ($start_usr->id() > 0) {
-    if ($start_usr->is_admin()) {
+    // load the session user parameters
+    $start_usr = new user;
+    $result = $start_usr->get($msg);
 
-        // init tests
-        $t = new all_tests();
-        $t->header('sql sequence check');
+    // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
+    if ($start_usr->id() > 0) {
+        if ($start_usr->is_admin()) {
 
-        // run the sql sequence checks
-        $sql_seq = new sql_sync_sequences();
-        $sql_seq->sync($db_con);
+            // init tests
+            $t = new all_tests();
+            $t->header('sql sequence check');
 
-    } else {
-        echo 'Only admin users are allowed to force to check the sql sequences.';
+            // run the sql sequence checks
+            $sql_seq = new sql_sync_sequences();
+            $sql_seq->sync($db_con);
+
+        } else {
+            echo 'Only admin users are allowed to force to check the sql sequences.';
+        }
     }
-}
 
-// Closing connection
-$app->end($db_con, $msg, false);
+    // Closing connection
+    $app->end($db_con, false);
+
+}

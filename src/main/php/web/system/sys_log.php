@@ -365,7 +365,7 @@ class sys_log extends log
         } else {
             $row_text .= $html->td();
         }
-        $row_text .= $html->td($this->status_name());
+        $row_text .= $html->td($html->esc($this->status_name()));
         if ($usr != null) {
             if ($usr->is_admin() or $usr->is_system()) {
                 $par_status = rest_ctrl::PAR_LOG_STATUS . '=' . $ui_sys->typ_lst_cache->sys_log_sta->id(sys_log_statuum::CLOSED);

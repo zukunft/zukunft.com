@@ -83,12 +83,17 @@ if ($db_tst->open()) {
     $app = new application();
     $usr = user::system();
     $msg = new user_message($usr);
-    $db_con = $app->start('job_check', false, true);
-    $errors = new job_check()->run($usr, $msg);
-    // closed without application::end, because it would write the time of the wait as a slow call
-    $db_con->close();
-    echo $errors . job_check::SUMMARY_ERRORS . PHP_EOL;
-    $exit_code = job_runner::EXIT_OK;
+    try {
+        $db_con = $app->start('job_check', false, true);
+        $errors = new job_check()->run($usr, $msg);
+        // closed without application::end, because it would write the time of the wait as a slow call
+        $db_con->close();
+        echo $errors . job_check::SUMMARY_ERRORS . PHP_EOL;
+        $exit_code = job_runner::EXIT_OK;
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'job_check failed: ' . $e->getMessage() . PHP_EOL);
+        $exit_code = job_runner::EXIT_ERROR;
+    }
 } else {
     fwrite(STDERR, 'the job scheduler cannot be checked, because the database cannot be opened' . PHP_EOL);
     $exit_code = job_runner::EXIT_ERROR;

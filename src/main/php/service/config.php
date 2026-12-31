@@ -95,6 +95,7 @@ class config extends db_object_seq_id
     const string LAST_STATUS_REPORT = 'last_status_report';         // datetime of the last status report that has been sent
     const string LAST_REPORT_TRY = 'last_status_report_try';        // datetime of the last try to send the status report
     const string ENVIRONMENT = 'environment';                       // the ENV of the setup; a reset needs dev (db_check)
+    const string INITIAL_TESTS = 'initial_tests';                   // the id of the install that has run the tests once (test_app)
     const string AVG_CALC_TIME = 'average_calculation_time';        // the average time to calculate and update all results of one formula in milliseconds
     const string TEST_YEARS = 'test_years';                         // the number of years around the current year created automatically
     const float MIN_PCT_OF_PHRASES_TO_PRESELECT = 0.3;             // if 30% or more of the phrases of a list are the same to probability is high that the next phrase is the same
@@ -447,6 +448,9 @@ class config extends db_object_seq_id
                 break;
             case self::ENVIRONMENT:
                 $result = 'the environment for which the database has been set up; only a dev database can be reset';
+                break;
+            case self::INITIAL_TESTS:
+                $result = 'the id of the install that has run the tests; once set, no other run can write test data';
                 break;
         }
 

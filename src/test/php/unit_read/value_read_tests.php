@@ -37,13 +37,16 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 
 include_once paths::SHARED_CONST . 'triples.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -227,6 +230,28 @@ class value_read_tests
         $t->assert($test_name, $result, $target);
         */
 
+
+        $t->subheader($ts . 'pod settings');
+        // the phrases of the database decide, because a request may send other names than its group id has
+        $pod_names = config_numbers::CACHE_ALLOWED_NAMES[db_cache_types::TYPES];
+        $pod_lst = new phrase_list($t->usr_normal);
+        $pod_lst->load_by_names($pod_names, $msg);
+        $usr_lst = new phrase_list($t->usr_normal);
+        $usr_lst->load_by_names(array_diff($pod_names, [words::SYSTEM]), $msg);
+        $test_name = 'a normal user cannot change a setting of the pod whose request leaves out the phrase system';
+        $grp_id = new group_id();
+        $grp = new group($t->usr_normal);
+        $grp->set_phrase_list_with_id($usr_lst, $grp_id->get_id($pod_lst));
+        $val_pod = new value($t->usr_normal);
+        $val_pod->set_grp($grp);
+        $denied = $val_pod->is_pod_setting_denied($msg);
+        $t->assert_true($test_name, $denied);
+        // negative: a user setting is not below system, so each logged-in user can overwrite it
+        $test_name = 'a normal user can change a user setting';
+        $val_usr = new value($t->usr_normal);
+        $val_usr->set_grp($usr_lst->get_grp_id($msg));
+        $denied = $val_usr->is_pod_setting_denied($msg);
+        $t->assert_false($test_name, $denied);
 
         $t->subheader($ts . 'frontend api');
         $val = new value($t->usr1);

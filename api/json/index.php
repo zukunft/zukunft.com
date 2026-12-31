@@ -87,7 +87,7 @@ if ($db_con->is_open()) {
                 if (!$imp->body_refused($json_str, $limit_mb, $msg)) {
                     // the import writes its progress for the console, which is no part of the api answer
                     ob_start();
-                    $imp->put_json($json_str, $msg);
+                    $imp->put_json($json_str, $msg, true);
                     ob_end_clean();
                 }
                 $ctrl->get_json(json_encode([]), $msg);

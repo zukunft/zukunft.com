@@ -57,6 +57,7 @@ class paths
     const string UNIT_WORKFLOW = TEST_PHP_PATH . 'unit_workflow' . DIRECTORY_SEPARATOR;  // to check the url based user workflow
     const string UNIT_WRITE_WORKFLOW = TEST_PHP_PATH . 'unit_write_workflow' . DIRECTORY_SEPARATOR;  // to check the url based user workflow incl. db write
     const string UNIT_INT = TEST_PHP_PATH . 'integration' . DIRECTORY_SEPARATOR;   // for integration tests
+    const string PHPUNIT = TEST_PHP_PATH . 'PHPUnit' . DIRECTORY_SEPARATOR;        // the db-free PHPUnit tests
     const string DEV = TEST_PHP_PATH . 'dev' . DIRECTORY_SEPARATOR;                // for test still in development
     const string DOCS = ROOT_PATH . 'docs' . DIRECTORY_SEPARATOR;                  // to check the doc consistency
     const string SCRIPTS = ROOT_PATH . 'test' . DIRECTORY_SEPARATOR;               // the test runner scripts e.g. test.php

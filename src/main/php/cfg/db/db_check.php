@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
+include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_REF . 'source_type.php';
 include_once paths::MODEL_RESULT . 'result_two.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
@@ -80,6 +81,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_type;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_two;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
@@ -404,9 +406,20 @@ class db_check
             $result .= $db_con->exe_try('Finally add the new views', $sql);
         }
         if ($db_con->db_type == sql_db::POSTGRES) {
-            $sql = file_get_contents(files::DB_UPGRADE_V003_PATH . files::DB_UPGRADE_POSTGRES);
-            //src/main/resources/db/upgrade/v0.0.3/upgrade_postgres.sql
-            //$result .= $db_con->exe_try('Finally add the new views', $sql);
+            $sc = $db_con->sql_creator();
+            $usr = new user();
+            $phr = new phrase($usr);
+            $tbl_name = $lib->class_to_name(phrase::class);
+            foreach (phrase::TBL_LIST as $sc_par_lst) {
+                $sql = $phr->sql_create_view($sc, $tbl_name, $sc_par_lst);
+                $result .= $db_con->exe_try('Finally add the new views', $sql);
+            }
+            $trm = new term($usr);
+            $tbl_name = $lib->class_to_name(term::class);
+            foreach (term::TBL_LIST as $sc_par_lst) {
+                $sql = $trm->sql_create_view($sc, $tbl_name, $sc_par_lst);
+                $result .= $db_con->exe_try('Finally add the new views', $sql);
+            }
         }
         $result .= $db_con->add_foreign_key('users_fk_2', 'user', 'user_profile_id', 'user_profile', 'user_profile_id', $msg);
         // TODO Prio 2 change prime key for postgres user_sources, user_values, user_view, user_components and user_component_links

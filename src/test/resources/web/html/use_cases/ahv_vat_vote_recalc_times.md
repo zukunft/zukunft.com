@@ -9,10 +9,10 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
 | html size (kB) | 131 | 99 | 99 | 1.0 |
-| load until the test script (ms) | 52.94 | 43.68 | 43.24 | 1.8 |
-| test call of the page load (ms) | 225.75 | 83.74 | 74.26 | 1.3 |
-| test call of the edits (ms) | 367.74 | 373.47 | 354.07 | 1.1 |
-| test call of the parts of an edit (ms) | 93.13 | 81.71 | 84.12 | 1.0 |
+| load until the test script (ms) | 43.76 | 49.24 | 28.70 | 1.7 |
+| test call of the page load (ms) | 79.84 | 86.30 | 48.30 | 1.8 |
+| test call of the edits (ms) | 442.43 | 371.74 | 357.63 | 1.2 |
+| test call of the parts of an edit (ms) | 103.96 | 83.38 | 100.88 | 1.2 |
 | fields measured | 10 | 10 | 10 | 1.0 |
 | fields not measured | 26 | 13 | 13 | 1.0 |
 
@@ -20,21 +20,21 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| After a no: share replaced by payroll contributions | 3.56 | 2.00 | 0.6 | 1.94 | 1.4 |
-| Household wage income subject to AHV contributions | 4.05 | 1.96 | 0.5 | 1.92 | 1.3 |
-| VAT increase of the normal rate | 3.12 | 1.93 | 0.6 | 1.92 | 1.2 |
-| Pass-through of the VAT increase to prices | 2.12 | 1.90 | 0.9 | 1.74 | 1.5 |
-| Household spending at the normal VAT rate | 3.37 | 1.89 | 0.6 | 1.81 | 1.2 |
-| After a no: share replaced from the federal budget | 2.63 | 1.84 | 0.7 | 1.82 | 1.0 |
-| Weight of the unfunded part | 2.15 | 1.83 | 0.9 | 1.91 | 1.3 |
+| Weight of the unfunded part | 2.73 | 2.02 | 0.7 | 1.04 | 1.9 |
+| Household spending at the normal VAT rate | 2.58 | 2.01 | 0.8 | 1.11 | 1.8 |
+| Pass-through of the VAT increase to prices | 2.62 | 1.89 | 0.7 | 0.94 | 2.0 |
+| Household wage income subject to AHV contributions | 2.50 | 1.80 | 0.7 | 1.09 | 1.7 |
+| VAT increase of the normal rate | 2.61 | 1.76 | 0.7 | 1.10 | 1.7 |
+| After a no: share replaced from the federal budget | 2.80 | 1.71 | 0.6 | 1.09 | 1.8 |
+| After a no: share replaced by payroll contributions | 2.63 | 1.65 | 0.6 | 1.13 | 1.7 |
 
 ## Mean time of an edit of these fields
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| mean | 3.00 | 1.91 | 0.6 | | ! |
+| mean | 2.64 | 1.83 | 0.7 | 1.07 | 1.7 |
 
-## Most time consuming parts of the generated page by an edit of After a no: share replaced by payroll contributions
+## Most time consuming parts of the generated page by an edit of Weight of the unfunded part
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
@@ -42,13 +42,13 @@ The functions and the html by their own time without the functions that they cal
 |---|---|---:|---:|
 | set innerHTML | html | 38.00 | 0.21 |
 
-## Most time consuming parts of the sample by an edit of Household wage income subject to AHV contributions
+## Most time consuming parts of the sample by an edit of Weight: personal gain
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 63.00 | 0.35 |
+| set innerHTML | html | 63.00 | 0.36 |
 
 ## Measured fields of only one page (6)
 

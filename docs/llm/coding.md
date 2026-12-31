@@ -93,6 +93,11 @@ The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all)
 `test_part.php` (the tests that `a_selected_test::run` switches on),
 `test_coding_rules.php` (consistency checks), `test_horizontal.php` and
 `test_installation.php` (an installed pod checked without a database change).
+`test.php` runs on a prod or test pod only once, as part of the initial `script/install.sh`, and is refused after it
+(`test_app::is_allowed`), so that no test changes the data of a live pod; a live pod is checked with e.g.
+`test_installation.php` or `test_unit.php`. All tests with their environment and impact: `docs/test_overview.md`.
+The db-free PHPUnit tests of `src/test/php/PHPUnit/` run only with `phpunit.xml.dist`, never with
+`--no-configuration`. → `docs/llm/testing.md`
 
 **An LLM never runs the predefined test scripts in `/test/*` — especially not
 `test/test.php`.** They need a local deployment (served checkout, database,
@@ -118,7 +123,8 @@ detail file. Order is by how often they fire, not importance.
 - Deliver the **smallest diff** that fulfils the task: never rename, move or delete an existing function, const, variable, db field, code_id or file that the task did not ask about, and never tidy up code the task merely touched — a better name found while working nearby goes into the final report or `docs/llm/pending_prio_2.md`, not into the diff. "Nothing references it any more" is not proof that a url var, code_id, message id or json field is dead; those are external contracts and retiring one is the developer's decision. This never weakens the rule above: a *defect* travels to every place sharing the broken structure, an *improvement* does not travel at all. → `docs/llm/structure.md`
 - Every non-trivial change that is not a bug fix gets a log file `docs/llm/dev-log/<start date>_<one to three words>.md` (the date first, so that the folder lists the logs in their order) that is started **before** the first edit with the request and two tables (file, old and new line range or the function before and after, reason): "Expected changes" lists the changes that the humans want, at most three (a request that needs more is split into several changes, each with its own log file), and "Changes that the expected changes might cause" lists the side effects that the LLM expects from them. "Unexpected changes" stays empty until the human developer has run the tests, and is then filled with the changes that neither table names, followed by the lessons learned from the difference. Once the first test has started, the two tables are never changed again: every change after that goes into "Unexpected changes", because the difference to the first plan is what the log has to show; examples: `docs/llm/dev-log/2026-11-07_ref_row_confirm.md`, `docs/llm/dev-log/2026-11-08_exclude_used_phrase.md`. The number of log files should be low: a follow-up request of the same feature (e.g. a change that the developer asks for after looking at the result) gets no new log file, but a "Follow-up request of <date>" subsection under "Request" with its text and decisions and its changes as rows of "Unexpected changes" of the log of that feature; example: `docs/llm/dev-log/2026-11-20_add_word_suggest.md`. The output of a test run e.g. of `test/test.php` is kept
   in `docs/llm/exe-log/<date>_test_log.txt`. The mail addresses in `docs/llm/exe-log/2026-12-27_install_log.txt` are more
-  or less public, so they are no issue in a review; passwords and other secrets never belong in a log.
+  or less public and the hostname `wohnzimmer` in the install logs is fine, so they are no issue in a review; passwords
+  and other secrets never belong in a log.
 - `docs/llm/pending.md` is worked task by task: a task (a `###` section) is one commit that ends with one error free `test/test.php`, so it groups all changes that can be tested together without a separate full run; its "Questions to the developer" and its "can be deleted after next full test.php" list are `####` subsections of that task, never at the top of the file.
 - A text for the developer (report, review, `docs/llm/*`) is short and relevant: an action is one line without its reason e.g. "set `AUTO_UPDATE_TEST_FILES` to `false`", and below a heading is only what the heading says e.g. no "nothing else is affected" below "Must be fixed before the commit".
 

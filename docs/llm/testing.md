@@ -252,6 +252,25 @@ So the target is to keep the number of changes low: every change has to be
 covered by the selected tests and confirmed by a `test_part.php` run, and a short
 list of changes keeps both the selected run and the next full run short.
 
+## The PHPUnit tests run with `phpunit.xml.dist`
+
+The db-free PHPUnit tests in `src/test/php/PHPUnit/` need the bootstrap that `phpunit.xml.dist` names
+(`src/test/php/PHPUnit/bootstrap.php`), because it defines `ROOT_PATH` for `paths`; a run without it, e.g. with
+`--no-configuration`, ends with `Undefined constant "...\cfg\const\ROOT_PATH"`.
+
+- Once per checkout: `composer install` in the repo root, because git ignores `vendor/`; without PHPUnit in it a run
+  from PhpStorm ends with `Class "PHPUnit_TextUI_ResultPrinter" not found`.
+- CLI: `php8.4 vendor/bin/phpunit` from the repo root, which reads `phpunit.xml.dist` by itself.
+- PhpStorm: Settings → PHP → Test Frameworks → "Path to script" `vendor/autoload.php` and "Default configuration file"
+  `phpunit.xml.dist`; without the second each run from the editor gets `--no-configuration`.
+- Other IDEs and CI: pass `--configuration phpunit.xml.dist` or set it as the default configuration.
+- So a test file needs no own `require` of the bootstrap.
+- `test.php` and `test_unit.php` run the whole suite in a process of its own (`phpunit_tests`): each test case is one
+  test line; without PHPUnit, e.g. on a pod without the dev dependencies, they write a warning.
+- So a PHPUnit test counts in `docs/code_test_coverage.md` like a unit test: each case is one block of
+  `$test_name = '...';`, the calls and the `$this->assert...` lines without an empty line, and each assert gets
+  `$test_name` as its message.
+
 ## The test log shows a new line every two seconds
 
 The log of a test run gets a new entry at least after twice the `behaviour > response time >
@@ -1008,7 +1027,9 @@ copy instead and names the reason (via `import_wikidata::request_failure`) in a 
 The refresh workflows are then skipped with one step line, because their backend reads the live
 page too and every step would fail as a follow-up; their cleanups still run. The same way the
 `wikidata_import` workflow (`workflows::WF_WIKIDATA_IMPORT`) is skipped with a step line that names
-the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. Without a copy, e.g.
+the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. The add of Bremen
+(`word_write_url_tests::add_word_with_suggestions`) then checks the info for the user instead of the suggestions,
+because the word can be added without them. Without a copy, e.g.
 before the first run with network, the failed read is an error that names the reason. An
 unreadable page never updates the expected import json of the last run
 (`test_files::IMPORT_WIKIPEDIA_REFRESH_*`). The hand made `summary_Geneva.json` and

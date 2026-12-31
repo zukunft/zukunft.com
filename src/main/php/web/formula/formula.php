@@ -190,26 +190,26 @@ class formula extends sandbox_code_id
             $refresh = $url_array[url_var::REFRESH] ?? '';
             if (array_key_exists(url_var::USER_EXPRESSION, $url_array)
                 and $refresh != url_var::REFRESH_EXPRESSION) {
-                if ($url_array[url_var::USER_EXPRESSION] != null) {
+                if ($this->has_text($url_array, url_var::USER_EXPRESSION, $msg)) {
                     $this->set_usr_text($url_array[url_var::USER_EXPRESSION]);
                 }
             }
             if (array_key_exists(url_var::LATEX, $url_array)
                 and $refresh != url_var::REFRESH_LATEX) {
-                if ($url_array[url_var::LATEX] != null) {
+                if ($this->has_text($url_array, url_var::LATEX, $msg)) {
                     $this->set_latex($url_array[url_var::LATEX]);
                 }
             }
             if (array_key_exists(url_var::NEED_ALL, $url_array)) {
-                if ($url_array[url_var::NEED_ALL] != null) {
-                    $this->need_all_val = $url_array[url_var::NEED_ALL];
+                if ($this->has_text($url_array, url_var::NEED_ALL, $msg)) {
+                    $this->need_all_val = (bool)$url_array[url_var::NEED_ALL];
                 } else {
                     $this->need_all_val = false;
                 }
             }
             if (array_key_exists(url_var::IMPACT, $url_array)) {
-                if ($url_array[url_var::IMPACT] != null) {
-                    $this->impact = $url_array[url_var::IMPACT];
+                if ($this->has_number($url_array, url_var::IMPACT, $msg)) {
+                    $this->impact = (float)$url_array[url_var::IMPACT];
                 } else {
                     $this->impact = 0.0;
                 }
@@ -217,15 +217,15 @@ class formula extends sandbox_code_id
                 $this->impact = 0.0;
             }
             if (array_key_exists(url_var::VIEW, $url_array)) {
-                if ($url_array[url_var::VIEW] != null) {
-                    $this->view_id = $url_array[url_var::VIEW];
+                if ($this->has_number($url_array, url_var::VIEW, $msg)) {
+                    $this->view_id = (int)$url_array[url_var::VIEW];
                 }
             }
             // the formula type field is posted as url_var::FORMULA_TYPE ('fy'), not the generic
             // url_var::TYPE the parent reads, so capture it here to persist a formula type change
             if (array_key_exists(url_var::FORMULA_TYPE, $url_array)) {
-                if ($url_array[url_var::FORMULA_TYPE] != null) {
-                    $this->set_type_id($url_array[url_var::FORMULA_TYPE]);
+                if ($this->has_number($url_array, url_var::FORMULA_TYPE, $msg)) {
+                    $this->set_type_id((int)$url_array[url_var::FORMULA_TYPE]);
                 }
             }
         }
@@ -313,18 +313,23 @@ class formula extends sandbox_code_id
         } else {
             $this->set_latex(null);
         }
-        if (array_key_exists(json_fields::NEED_ALL_VAL, $json_array)) {
-            $this->need_all_val = $json_array[json_fields::NEED_ALL_VAL];
-        } else {
-            $this->need_all_val = false;
-        }
+        $this->need_all_val = (bool)($json_array[json_fields::NEED_ALL_VAL] ?? false);
         if (array_key_exists(json_fields::LAST_UPDATE, $json_array)) {
             $lib = new library();
             $this->last_update = $lib->get_datetime(
                 $json_array[json_fields::LAST_UPDATE], $this->dsp_id(), 'formula api mapping');
         }
         if (array_key_exists(json_fields::FORMULA_NAME_PHRASE, $json_array)) {
-            $this->name_wrd = new phrase($json_array[json_fields::FORMULA_NAME_PHRASE]);
+            $name_phr = $json_array[json_fields::FORMULA_NAME_PHRASE];
+            if (is_string($name_phr)) {
+                $this->name_wrd = new phrase($name_phr);
+            } elseif ($this->has_array($json_array, json_fields::FORMULA_NAME_PHRASE, $msg)) {
+                $phr = new phrase();
+                $phr->api_mapper($name_phr, $msg);
+                $this->name_wrd = $phr;
+            } else {
+                $this->name_wrd = null;
+            }
         } else {
             $this->name_wrd = null;
         }
@@ -797,7 +802,7 @@ class formula extends sandbox_code_id
      */
     function need_all(): bool
     {
-        return $this->need_all_val;
+        return (bool)$this->need_all_val;
     }
 
 
@@ -841,13 +846,14 @@ class formula extends sandbox_code_id
     function dsp_text(user_message $msg, array $url_arr = [], term_list|null $trm_lst = null): string
     {
         log_debug();
-        $result = $this->usr_text;
+        $result = htmlspecialchars($this->usr_text ?? '', ENT_NOQUOTES);
 
         $exp = $this->expression($msg, $trm_lst);
         $elm_lst = $exp->element_list($msg, $trm_lst);
         foreach ($elm_lst->lst() as $elm) {
+            $name = htmlspecialchars($elm->name(), ENT_NOQUOTES);
             log_debug("replace " . $elm->name() . " with " . $elm->link($url_arr) . ".");
-            $result = str_replace('"' . $elm->name() . '"', $elm->link($url_arr), $result);
+            $result = str_replace(chars::TERM_DELIMITER . $name . chars::TERM_DELIMITER, $elm->link($url_arr), $result);
         }
 
         log_debug($result);

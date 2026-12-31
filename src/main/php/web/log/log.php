@@ -79,19 +79,21 @@ class log extends db_object_ui
         // TODO Prio 3 use empty date instead?
         $sys_log_timestamp = new DateTime();
         if (array_key_exists(json_fields::TIME, $json_array)) {
-            try {
-                $sys_log_timestamp = new DateTime($json_array[json_fields::TIME]);
-            } catch (Exception $e) {
-                // TODO Prio 2 avoid loops if date writing in log_err fails ?
-                log_err('Error converting system log timestamp ' . $json_array[json_fields::TIME]
-                    . ' because ' . $e->getMessage());
+            if (is_string($json_array[json_fields::TIME])) {
+                try {
+                    $sys_log_timestamp = new DateTime($json_array[json_fields::TIME]);
+                } catch (Exception $e) {
+                    // TODO Prio 2 avoid loops if date writing in log_err fails ?
+                    log_err('Error converting system log timestamp ' . $json_array[json_fields::TIME]
+                        . ' because ' . $e->getMessage());
+                }
             }
         } else {
             log_warning('Mandatory time missing in API JSON ' . json_encode($json_array));
         }
         $this->set_time($sys_log_timestamp);
-        if (array_key_exists(json_fields::USER_ID, $json_array)) {
-            $this->set_user_id($json_array[json_fields::USER_ID]);
+        if (array_key_exists(json_fields::USER_ID, $json_array) and is_numeric($json_array[json_fields::USER_ID])) {
+            $this->set_user_id((int)$json_array[json_fields::USER_ID]);
         } else {
             $this->set_user_id(0);
         }
@@ -100,13 +102,13 @@ class log extends db_object_ui
         } else {
             $this->set_user_name(null);
         }
-        if (array_key_exists(json_fields::TEXT, $json_array)) {
+        if (array_key_exists(json_fields::TEXT, $json_array) and is_string($json_array[json_fields::TEXT])) {
             $this->set_text($json_array[json_fields::TEXT]);
         } else {
             $this->set_text('');
         }
-        if (array_key_exists(json_fields::STATUS, $json_array)) {
-            $this->set_status($json_array[json_fields::STATUS]);
+        if (array_key_exists(json_fields::STATUS, $json_array) and is_numeric($json_array[json_fields::STATUS])) {
+            $this->set_status((int)$json_array[json_fields::STATUS]);
         } else {
             $this->set_status(0);
         }

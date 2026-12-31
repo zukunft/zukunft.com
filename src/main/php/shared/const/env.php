@@ -345,7 +345,9 @@ foreach ($env as $line) {
                         log_err($key . ' not expected to be ' . $var . ' (only ' . implode(',', ENV_DB_SETUP_VALUES) . ' allowed)');
                     }
                 }
-                if ($line != '') {
+                // the install removes the admin login from the .env after the setup and gives it only to the process of
+                // the tests, so the empty value must not replace it; no other key and never for a page request
+                if ($line != '' and !($key == ENV_ADMIN_PW and trim($var) == '' and PHP_SAPI == 'cli')) {
                     putenv($line);
                 }
             } else {

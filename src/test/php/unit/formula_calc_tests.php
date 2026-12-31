@@ -249,6 +249,21 @@ class formula_calc_tests
             . word_names::PRIOR_NAME . '</a>';
         $t->assert($test_name, $result, $target);
 
+        // negative: a user can use any name, so a tag in a name must never reach the page of another user
+        $test_name = 'formula increase; a tag in the name of a term is escaped and the term still linked';
+        $tag = '<script>alert(1)</script>';
+        $frm_tag = $t_frm->formula_this();
+        $frm_tag->set(formula_names::THIS_ID, $tag);
+        $trm_lst_tag = new term_list($t->usr1);
+        $trm_lst_tag->add($wrd_pct->term());
+        $trm_lst_tag->add($frm_tag->term());
+        $trm_lst_tag->add($frm_prior->term());
+        $frm_html->set_usr_text(str_replace(word_names::THIS_NAME, $tag, formula_names::INCREASE_EXP));
+        $result = $frm_html->dsp_text($msg_ui, [], new term_list_ui($trm_lst_tag->api_json()));
+        $t->assert_text_contains($test_name, $result, '>' . htmlspecialchars($tag, ENT_NOQUOTES) . '</a>');
+        $test_name = '... and never shown as html';
+        $t->assert_text_not_contains($test_name, $result, $tag);
+
         // define the element group object to retrieve the value
         // test the display name that can be used for user debugging
         if (count($elm_grp_lst->lst()) > 0) {

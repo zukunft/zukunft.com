@@ -8,11 +8,11 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
-| html size (kB) | 62 | 19 | 19 | 1.0 |
-| load until the test script (ms) | 142.58 | 31.88 | 35.42 | 1.2 |
-| test call of the page load (ms) | 247.64 | 73.50 | 70.05 | 1.1 |
-| test call of the edits (ms) | 189.88 | 56.25 | 47.77 | 1.2 |
-| test call of the parts of an edit (ms) | 108.83 | | | 1.5 |
+| html size (kB) | 62 | 19 | 20 | 1.1 |
+| load until the test script (ms) | 136.36 | 33.42 | 26.30 | 1.4 |
+| test call of the page load (ms) | 259.48 | 137.89 | 47.74 | 2.9 |
+| test call of the edits (ms) | 195.95 | 55.44 | 35.93 | 2.1 |
+| test call of the parts of an edit (ms) | 128.88 | | | 1.9 |
 | fields measured | 5 | 0 | 0 | 1.0 |
 | fields not measured | 0 | 0 | 0 | 1.0 |
 
@@ -26,8 +26,8 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 2.00 | 0.08 |
-| persist | function | 1.00 | 0.06 |
+| fmt | function | 2.00 | 0.09 |
+| persist | function | 1.00 | 0.05 |
 | renderYearHint | function | 1.00 | 0.03 |
 | numOf | function | 1.00 | 0.01 |
 

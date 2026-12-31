@@ -22,4 +22,5 @@ PREPARE formula_list_by_phr FROM
                               AND u.user_id = ?
                               AND u.language_id = 1
      LEFT JOIN formula_links l ON s.formula_id = l.formula_id
-         WHERE l.phrase_id = ?';
+         WHERE l.phrase_id = ?
+      ORDER BY s.formula_id';

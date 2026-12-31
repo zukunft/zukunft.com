@@ -208,11 +208,11 @@ class triple_list extends ListBase
      */
     private function remove(triple_list_ui $del_lst): void
     {
-        if (!$this->is_empty()) {
+        if (!$this->is_empty() and !$del_lst->is_empty()) {
             $result = array();
-            $lst_ids = $del_lst->id_lst();
+            $del_ids = array_flip($del_lst->id_lst());
             foreach ($this->lst() as $wrd) {
-                if (!in_array($wrd->id(), $lst_ids)) {
+                if (!isset($del_ids[$wrd->id()])) {
                     $result[] = $wrd;
                 }
             }
@@ -293,12 +293,16 @@ class triple_list extends ListBase
      */
     function ex_measure_and_time_lst(user_message $msg): triple_list_ui
     {
-        $wrd_lst_ex = clone $this;
-        $wrd_lst_ex->ex_time($msg);
-        $wrd_lst_ex->ex_measure($msg);
-        $wrd_lst_ex->ex_scaling($msg);
-        $wrd_lst_ex->ex_percent($msg); // the percent sign is normally added to the value
-        return $wrd_lst_ex;
+        $trp_lst = new triple_list_ui();
+        foreach ($this->lst() as $trp) {
+            if (!$trp->is_type(phrase_type_shared::TIME, $msg)
+                and !$trp->is_type(phrase_type_shared::MEASURE, $msg)
+                and !$trp->is_scaling($msg)
+                and !$trp->is_type(phrase_type_shared::PERCENT, $msg)) {
+                $trp_lst->add($trp, $msg);
+            }
+        }
+        return $trp_lst;
     }
 
     /**
@@ -352,7 +356,7 @@ class triple_list extends ListBase
     {
         $lst = new phrase_list_ui();
         foreach ($this->lst() as $trp) {
-            $lst->add($trp->from, $msg);
+            $lst->add($trp->get_from(), $msg);
         }
         return $lst;
     }
@@ -364,7 +368,7 @@ class triple_list extends ListBase
     {
         $lst = new phrase_list_ui();
         foreach ($this->lst() as $trp) {
-            $lst->add($trp->to, $msg);
+            $lst->add($trp->get_to(), $msg);
         }
         return $lst;
     }
