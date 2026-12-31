@@ -588,125 +588,175 @@ class change_log extends db_object_seq_id_user
     {
         $db_changed = false;
         foreach (change_action::ACTION_LIST as $action_name) {
-            $db_changed = $this->set_action($action_name, $msg);
+            if ($this->set_action($action_name, $msg)) {
+                $db_changed = true;
+            }
         }
         foreach (change_table_list::TABLE_LIST as $table_name) {
-            $db_changed = $this->set_table($table_name, $msg);
+            if ($this->set_table($table_name, $msg)) {
+                $db_changed = true;
+            }
             if ($table_name == change_tables::USER) {
                 $db_con->set_class(user::class);
                 $usr_fld_lst = array_diff(user_db::FLD_NAMES, user_db::FLD_NAMES_HELPER);
                 foreach ($usr_fld_lst as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::WORD) {
                 $db_con->set_class(word::class);
                 foreach (word_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::WORD_USR) {
                 $db_con->set_class(word::class, true);
                 foreach (word_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VERB) {
                 $db_con->set_class(verb::class);
                 foreach (verb_db::FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::TRIPLE) {
                 $db_con->set_class(triple::class);
                 foreach (triple_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::TRIPLE_USR) {
                 $db_con->set_class(triple::class, true);
                 foreach (triple_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VALUE) {
                 $db_con->set_class(value::class);
                 foreach (value_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VALUE_USR) {
                 $db_con->set_class(value::class, true);
                 foreach (value_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA) {
                 $db_con->set_class(formula::class);
                 foreach (formula_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA_USR) {
                 $db_con->set_class(formula::class, true);
                 foreach (formula_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA_LINK) {
                 $db_con->set_class(formula_link::class);
                 foreach (formula_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA_LINK_USR) {
                 $db_con->set_class(formula_link::class, true);
                 foreach (formula_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW) {
                 $db_con->set_class(view::class);
                 foreach (view_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_USR) {
                 $db_con->set_class(view::class, true);
                 foreach (view_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_TERM_LINK) {
                 $db_con->set_class(term_view::class);
                 foreach (term_view::FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_COMPONENT) {
                 $db_con->set_class(component::class);
                 foreach (component_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_COMPONENT_USR) {
                 $db_con->set_class(component::class, true);
                 foreach (component_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_LINK) {
                 $db_con->set_class(component_link::class);
                 foreach (component_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_LINK_USR) {
                 $db_con->set_class(component_link::class, true);
                 foreach (component_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::REF) {
                 $db_con->set_class(ref::class);
                 foreach (ref_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::REF_USR) {
                 $db_con->set_class(ref::class, true);
                 foreach (ref_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::SOURCE) {
                 $db_con->set_class(source::class);
                 foreach (source_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::SOURCE_USR) {
                 $db_con->set_class(source::class, true);
                 foreach (source_fields::ALL_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $msg, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VALUE_LINK) {
                 // the value links have no class any more, so their fields come only from change_fields.csv,

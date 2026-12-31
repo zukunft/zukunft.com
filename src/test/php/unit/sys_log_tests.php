@@ -493,6 +493,9 @@ class sys_log_tests
         $err = new sys_log();
         $t->assert_sql_by_id($sc, $err);
 
+        // sql to find a function that another request has added
+        $t->assert_sql_by_name($sc, new sys_log_function());
+
         $t->subheader($ts . 'system log SQL write');
         $log = $t_sys->sys_log();
         $t->assert_sql_insert($sc, $log);
@@ -614,6 +617,20 @@ class sys_log_tests
         $report = $sys_tim_lst->report();
         $t->assert_text_contains($test_name, $report,
             system_time_type::DB_READ . ': ' . round(2 * self::TV_STEP_DB_READ_SEC, 4) . ' sec');
+
+
+        $t->subheader($ts . 'slowest sql');
+        $test_name = 'the statement with the longest sum is named first';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->add_sql('word_by_id', 1.0);
+        $sys_tim_lst->add_sql('result_by_grp', 0.7);
+        $sys_tim_lst->add_sql('result_by_grp', 0.8);
+        $t->assert($test_name, $sys_tim_lst->sql_report(),
+            'sql 2.5 sec in 3 calls, slowest: result_by_grp 1.5 sec in 2 calls, word_by_id 1 sec in 1 calls');
+        // negative: the statements before the job are not counted
+        $test_name = '... but no statement after a reset';
+        $sys_tim_lst->reset_sql();
+        $t->assert($test_name, $sys_tim_lst->sql_report(), 'sql 0 sec in 0 calls');
 
 
         $t->subheader($ts . 'system time type sql setup');

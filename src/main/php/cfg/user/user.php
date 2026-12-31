@@ -2325,7 +2325,7 @@ class user extends db_id_object_non_sandbox
             // or if the owner is not set, he can do it (and the owner should be set, because every object should have an owner)
             if ($this->id == $msg->usr->id) {
                 $can_change = true;
-            } elseif ($msg->usr->is_admin() or $msg->usr->is_system()) {
+            } elseif ($msg->usr->can_change($this)) {
                 $can_change = true;
                 log_info('user ' . $this->dsp_id() . ' is change by admin user ' . $msg->usr->dsp_id());
             } else {

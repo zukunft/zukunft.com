@@ -2083,6 +2083,8 @@ enum messages: string
     case INFO_NO_PHRASE_FOR_PATTERN = 'info_no_phrase_for_pattern';
     // shown if a url field that expects a number e.g. the number of a new value gets a text
     case URL_VALUE_NOT_NUMERIC = 'url_value_not_numeric';
+    // shown if a url or api field that expects a text gets a list or a field that expects an object gets a text
+    case URL_VALUE_FORMAT_UNEXPECTED = 'url_value_format_unexpected';
     // shown instead of the formula selector of a phrase page if no formula can be offered
     case INFO_NO_FORMULA_TO_LINK = 'info_no_formula_to_link';
     // shown instead of the category selector of a phrase page if no category can be offered

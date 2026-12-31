@@ -151,6 +151,23 @@ class reference_ui_tests
         $t->assert_false($test_name, $ref_map->api_mapper([json_fields::EXTERNAL_KEY => refs::PI_KEY], $msg));
         $msg->reset();
 
+        // negative: a name is no id, so it is not used and the user is told
+        $test_name = 'a source name instead of the source id in the api message is reported';
+        $ref_map->api_mapper([json_fields::ID => refs::PI_ID, json_fields::SOURCE_ID => sources::BFS], $msg);
+        $t->assert_msg_false($test_name, $msg, sources::BFS);
+
+        $t->subheader($ts . 'url mapper');
+        $test_name = 'the phrase id of the url is used';
+        $ref_url = new ref();
+        $ref_url->url_mapper([url_var::ID => refs::PI_ID, url_var::PHRASE => (string)word_names::PI_ID], $msg);
+        $t->assert($test_name, $ref_url->phrase()->id(), word_names::PI_ID);
+        $msg->reset();
+        $test_name = '... but a phrase name is not used';
+        $ref_url->url_mapper([url_var::ID => refs::PI_ID, url_var::PHRASE => word_names::PI], $msg);
+        $t->assert($test_name, $ref_url->phrase()->id(), 0);
+        $test_name = '... but reported';
+        $t->assert_msg_false($test_name, $msg, word_names::PI);
+
         $t->subheader($ts . 'debug id');
 
         // a reference has no own debug text, so the db object debug text shows its id

@@ -393,6 +393,15 @@ class job_tests
         $t->assert_false($test_name, job::is_time_over(microtime(true) + job_runner::RUN_BUDGET_SEC));
         $test_name = '... and never without a budget';
         $t->assert_false($test_name, job::is_time_over(null));
+        $test_name = 'the start line names the user who has requested the job and the number of values';
+        $job = $t_job->job_value_update();
+        $job->owner = $t_usr->user_sys_normal();
+        $job->row_ids = $row_ids;
+        $line = $job_run->start_text($job);
+        $t->assert_text_contains($test_name, $line, 'requested by user ' . $job->owner->id() . ' with 2 value(s)');
+        // negative: the name of a user without login is the ip address
+        $test_name = '... but not the name of the user';
+        $t->assert_text_not_contains($test_name, $line, $job->owner->name());
         $test_name = 'the values that are not yet calculated are kept for the next run';
         $job = $t_job->job_value_update();
         $job->row_ids = $row_ids;

@@ -915,6 +915,7 @@ messages:
   info_no_search_result: "no se ha encontrado ningún resultado para 'z$VarPattern$z'"
   info_no_phrase_for_pattern: "ninguna palabra ni ningún triple empieza por 'z$VarPattern$z'"
   url_value_not_numeric: "'z$VarValue$z' no es un número"
+  url_value_format_unexpected: "'z$VarValue$z' no tiene el formato esperado para el campo 'z$VarFieldName$z'"
   info_no_formula_to_link: "no hay ninguna fórmula que vincular"
   info_no_category_to_select: "no hay ninguna categoría que seleccionar"
   info_link_formula_to_phrase: "Vincular la fórmula 'z$VarFormulaName$z' a la frase 'z$VarPhraseName$z'"

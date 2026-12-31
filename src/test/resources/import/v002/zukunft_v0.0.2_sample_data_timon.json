@@ -1,6 +1,6 @@
 {
     "version": "0.0.3",
-    "data_version": "0.0.1",
+    "data_version": "0.0.2",
     "time": "2026-12-23T18:10:00+00:00",
     "description": "the data of the real users of the zukunft.com 0.0.2 database",
     "words": [
@@ -4792,7 +4792,27 @@
         {
             "name": "scale mio to one",
             "expression": "\"one\"=\"million\"*1000000",
-            "assigned_word": "million"
+            "assigned_word": "million",
+            "translations": {
+                "de": {
+                    "name": "Mio auf Eins skalieren"
+                },
+                "it": {
+                    "name": "scalare da mio a uno"
+                },
+                "fr": {
+                    "name": "mettre à l'échelle de mio à un"
+                },
+                "es": {
+                    "name": "escalar de mio a uno"
+                },
+                "zh": {
+                    "name": "mio 换算为一"
+                },
+                "ar": {
+                    "name": "تحويل mio إلى واحد"
+                }
+            }
         },
         {
             "name": "scale billions to one",

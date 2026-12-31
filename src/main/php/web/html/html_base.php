@@ -466,7 +466,13 @@ class html_base
      */
     function forward_url_page(string $url): string
     {
-        return sprintf(self::FORWARD_URL_PAGE, htmlspecialchars($url, ENT_QUOTES));
+        $safe_url = $url;
+        if (!$this->url_scheme_allowed($url)) {
+            // open the start page, because an empty url would reload the forward page endlessly
+            log_warning($this->blocked_link_text($url));
+            $safe_url = '/';
+        }
+        return sprintf(self::FORWARD_URL_PAGE, htmlspecialchars($safe_url, ENT_QUOTES));
     }
 
     /**

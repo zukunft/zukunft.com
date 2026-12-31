@@ -717,6 +717,12 @@ class lib_tests
         $browser_name = $brw->start([
             self::BROWSER_FAILING => headless_browser::MARIONETTE, self::BROWSER_NEXT => headless_browser::DUMP_DOM]);
         $t->assert($test_name, $browser_name, self::BROWSER_NEXT);
+        // the profile is removed only after the last process that uses it, e.g. this test run as a running process
+        $test_name = 'a running process is found by its command line';
+        $t->assert_true($test_name, $brw->is_in_command_line(file_get_contents('/proc/self/cmdline')));
+        // negative: the profile of a browser that has ended
+        $test_name = '... but not a path that no process uses';
+        $t->assert_false($test_name, $brw->is_in_command_line(uniqid('headless_browser_')));
 
         // replace volatile CSRF token with a fixed dummy value for snapshot tests
         $token = test_const::DUMMY_SESSION_TOKEN;
@@ -2389,6 +2395,11 @@ class lib_tests
         $json_with_log_fnc = [json_fields::LIST_SYS_LOG_FUNCTIONS => [['id' => 1]], 'a' => 1];
         $result = $t->json_remove_volatile($json_with_log_fnc);
         $t->assert("json remove volatile log function list", $result, ['a' => 1]);
+
+        // the sandbox usage of a user depends on the tests before, but the other fields are compared
+        $test_name = 'json remove volatile sandbox usage';
+        $result = $t->json_remove_volatile([json_fields::ID => 1, json_fields::USES_SANDBOX => true]);
+        $t->assert($test_name, $result, [json_fields::ID => 1]);
 
         // the auto update writes the api answer with the fields that only the frontend gets, because the ui tests
         // read e.g. the type list cache from the expected file (test_api::assert_api_compare)

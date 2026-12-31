@@ -43,6 +43,7 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CONST . 'workflows.php';
+include_once test_paths::CREATE . 'test_users.php';
 include_once test_paths::UNIT_WORKFLOW . 'login_url_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -51,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\workflows;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\unit_workflow\login_url_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -72,7 +74,7 @@ class login_write_url_tests extends login_url_tests
         $usr = new user(users::TEST_SIGNUP_NAME, users::TEST_SIGNUP_EMAIL);
         $add_msg = new user_message($t->usr_system);
         $usr->raise_signup_profile(user_profiles::EMAIL, $t->usr_system, $add_msg);
-        $usr->set_password(users::TEST_USER_PASSWORD, $add_msg);
+        $usr->set_password(test_users::run_password(), $add_msg);
         $usr->save($add_msg);
         $this->login_id = $usr->id();
         $test_name = 'the user for the login is added';
@@ -85,12 +87,12 @@ class login_write_url_tests extends login_url_tests
 
         // without the page, because the workflow above checks the login view
         $test_name = 'the user can log in with the password';
-        $t->assert_true($test_name, $this->can_log_in(users::TEST_SIGNUP_NAME, users::TEST_USER_PASSWORD));
+        $t->assert_true($test_name, $this->can_log_in(users::TEST_SIGNUP_NAME, test_users::run_password()));
         $test_name = '... but not with a wrong password';
-        $t->assert_false($test_name, $this->can_log_in(users::TEST_SIGNUP_NAME, strrev(users::TEST_USER_PASSWORD)));
+        $t->assert_false($test_name, $this->can_log_in(users::TEST_SIGNUP_NAME, strrev(test_users::run_password())));
         $test_name = '... and a system user not even with the right password';
         $this->ensure_test_password($t, users::SYSTEM_TEST_NAME);
-        $t->assert_false($test_name, $this->can_log_in(users::SYSTEM_TEST_NAME, users::TEST_USER_PASSWORD));
+        $t->assert_false($test_name, $this->can_log_in(users::SYSTEM_TEST_NAME, test_users::run_password()));
 
         $t->subheader($this->ts . 'cleanup');
         // each refused login has written a failed login to the system log, which would sum up over the test runs

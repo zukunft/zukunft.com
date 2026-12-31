@@ -169,9 +169,9 @@ class controller
      * e.g. if it is requested to update the description but the type is set already by someone else
      * the returned json contains the updated description and the updated type
      *
-     * @param int $id the unique id of the db row that should be deleted of excluded
+     * @param int $id the unique id of the db row that should be updated; 0 is refused
      * @param array $api_json the api json message
-     * @param db_object_seq_id $dbo the database object that should be used to add the database row
+     * @param db_object_seq_id $dbo the database object that should be used to update the database row
      * @param user_message $msg the message of this request with the requesting user
      * @return void
      */
@@ -187,13 +187,16 @@ class controller
         }
 
         $result = ''; // reset the json message string
-        $readable = true;
-        if ($id > 0 and $dbo instanceof sandbox) {
+        $lib = new library();
+        // without an id the save would add a new object instead of updating one
+        $readable = ($id > 0);
+        if (!$readable) {
+            $msg->add_message_text($lib->class_to_name($dbo::class) . ' id is missing');
+        } elseif ($dbo instanceof sandbox) {
             $class = $dbo::class;
             $db_obj = new $class($msg->usr);
             $readable = ($db_obj->load_by_id($id, $msg) != 0 and $db_obj->is_readable_by($msg->usr));
             if (!$readable and $msg->is_ok()) {
-                $lib = new library();
                 $msg->add(msg_id::OBJECT_NOT_FOUND, [
                     msg_id::VAR_CLASS_NAME => $lib->class_to_name($class),
                     msg_id::VAR_ID => (string)$id

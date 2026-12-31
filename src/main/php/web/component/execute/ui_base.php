@@ -73,7 +73,7 @@ class ui_base
      */
     function verb_name(?db_object $dbo = null): string
     {
-        return $this->esc($dbo->name());
+        return $this->esc($dbo?->name() ?? '');
     }
 
     /**
@@ -82,7 +82,7 @@ class ui_base
      */
     function triple_name(?db_object $dbo = null): string
     {
-        return $this->esc($dbo->name());
+        return $this->esc($dbo?->name() ?? '');
     }
 
     /**
@@ -91,7 +91,7 @@ class ui_base
      */
     function value_name(?db_object $dbo = null): string
     {
-        return $this->esc($dbo->name());
+        return $this->esc($dbo?->name() ?? '');
     }
 
     /**
@@ -100,7 +100,7 @@ class ui_base
      */
     function group_name(?db_object $dbo = null): string
     {
-        return $this->esc($dbo->name());
+        return $this->esc($dbo?->name() ?? '');
     }
 
     /**
@@ -213,7 +213,7 @@ class ui_base
      */
     function table(?db_object $dbo = null, ?data_object $cfg = null): string
     {
-        return 'values related to ' . $this->esc($dbo->name()) . ' ';
+        return 'values related to ' . $this->esc($dbo?->name() ?? '') . ' ';
     }
 
     /**

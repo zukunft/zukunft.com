@@ -36,7 +36,7 @@
 // environment would echo the live sql and the internal call graph to any
 // anonymous visitor, so keep $debug at 0 until the environment is known
 global $debug;
-$debug_requested = $_GET['debug'] ?? 0;
+$debug_requested = is_scalar($_GET['debug'] ?? null) ? (int)$_GET['debug'] : 0;
 $debug = 0;
 
 // set the path const for the initial frontend settings

@@ -295,6 +295,20 @@ class pod_check_tests
         // e.g. a renamed summary line would else let every install end with "finished successfully"
         $test_name = 'the install counts the errors of the pod check like the ones of the test scripts';
         $t->assert($test_name, pod_check::SUMMARY_ERRORS, test_base::SUMMARY_TEST_ERRORS);
+        // e.g. the result of the install would else have only the number of the wrong pages
+        $test_name = 'a wrong page is one error, whose line starts with the keyword that the install shows';
+        ob_start();
+        $errors = $pod_chk->report(self::POD_PAGE, pod_check::ISSUE_NO_TITLE);
+        $line = (string)ob_get_clean();
+        $t->assert_true($test_name, $errors == 1);
+        $t->assert($test_name, $line, 'ERROR ' . self::POD_PAGE . ': ' . pod_check::ISSUE_NO_TITLE . "\n");
+        // negative: a page without an issue is not named
+        $test_name = '... but a correct page has no line';
+        ob_start();
+        $errors = $pod_chk->report(self::POD_PAGE, '');
+        $line = (string)ob_get_clean();
+        $t->assert_true($test_name, $errors == 0);
+        $t->assert($test_name, $line, '');
     }
 
 }

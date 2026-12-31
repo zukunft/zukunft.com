@@ -1492,6 +1492,12 @@ class base_ui_tests
         $test_name = '... and an url without one as it is';
         $blk_txt = $html->blocked_link_text(self::LOGO_URL_SCRIPT);
         $t->assert($test_name, $blk_txt, self::BLOCKED_LINK_TEXT);
+        // a forward page with a blocked link opens the start page instead of reloading itself endlessly
+        $test_name = 'a forward page with a blocked link opens the start page';
+        $fwd_blk = $html->forward_url_page(self::LOGO_URL_SCRIPT);
+        $t->assert_text_contains($test_name, $fwd_blk, 'content="0; url=/"');
+        $t->assert_text_not_contains($test_name, $fwd_blk, self::LOGO_URL_SCRIPT);
+        $t->close_log($html->blocked_link_text(self::LOGO_URL_SCRIPT), $msg_adm);
         // negative: a web, a relative and a mail url stay a link
         foreach (self::LINK_URLS_ALLOWED as $url) {
             $test_name = '... but a link to ' . $url . ' stays a link';

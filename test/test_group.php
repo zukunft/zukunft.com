@@ -69,7 +69,7 @@ global $db_con;
 // open the database with the name of test.php, so that the pages of a group are the same as in one process
 $app = new test_app();
 $msg = new user_message();
-$db_con = $app->start("unit and integration testing", $msg);
+$db_con = $app->start(test_app::ALL_TESTS, $msg);
 
 if ($db_con->is_open()) {
 

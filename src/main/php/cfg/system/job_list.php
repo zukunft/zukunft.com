@@ -335,20 +335,16 @@ class job_list extends list_db_write
     private function has_similar(job $job): user_message
     {
         $msg = new user_message(); // the message IS the return value, so the caller merges it
-
-        // build the list of phrase ids
-        $chk_phr_lst_ids = array();
-        foreach ($this->lst() as $chk_job) {
-            $chk_phr_lst_ids = $chk_job->phr_lst->id();
-        }
+        $job_frm_id = $job->frm?->id() ?? 0;
+        $job_usr_id = $job->get_user()?->id() ?? 0;
+        $job_phr_id = $job->phr_lst?->id() ?? '';
 
         foreach ($this->lst() as $chk_job) {
-            if ($chk_job->frm == $job->frm) {
-                if ($chk_job->usr == $job->get_user()) {
-                    if (in_array($chk_job->phr_lst->id(), $chk_phr_lst_ids)) {
-                        $msg->add(msg_id::JOB_ALREADY_ACTIVE, [msg_id::VAR_NAME => $chk_job->phr_lst->name()]);
-                    }
-                }
+            $same_frm = (($chk_job->frm?->id() ?? 0) === $job_frm_id);
+            $same_usr = (($chk_job->get_user()?->id() ?? 0) === $job_usr_id);
+            $same_phr = (($chk_job->phr_lst?->id() ?? '') === $job_phr_id);
+            if ($same_frm and $same_usr and $same_phr) {
+                $msg->add(msg_id::JOB_ALREADY_ACTIVE, [msg_id::VAR_NAME => $chk_job->phr_lst?->name() ?? '']);
             }
         }
         return $msg;

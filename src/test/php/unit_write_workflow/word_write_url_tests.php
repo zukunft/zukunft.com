@@ -47,6 +47,8 @@ include_once html_paths::HTML . 'styles.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'word.php';
+include_once paths::MODEL_IMPORT . 'import_wikidata.php';
+include_once paths::MODEL_REF . 'ref_link_wikipedia.php';
 include_once paths::MODEL_REF . 'ref_list.php';
 include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::MODEL_WORD . 'triple.php';
@@ -56,10 +58,14 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'workflows.php';
+include_once test_paths::CREATE . 'test_users.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\import\import_wikidata;
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref_link_wikipedia;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -78,9 +84,11 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\const\workflows;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\unit_workflow\word_url_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -467,7 +475,7 @@ class word_write_url_tests extends word_url_tests
         $this->cleanup_test_words($t);
         $this->logout();
 
-        // make sure both test users can log in with the fixed test password;
+        // make sure both test users have the password of this test run;
         // the users are loaded fresh by name - the same key user::login uses -
         // so the hash is checked and set on the row that the login reads
         $this->ensure_test_password($t, users::SYSTEM_TEST_NAME);
@@ -488,7 +496,7 @@ class word_write_url_tests extends word_url_tests
         $fail_usr = new user();
         $fail_msg = new user_message();
         $failed_login = $fail_usr->login(
-            users::SYSTEM_TEST_PARTNER_NAME, users::TEST_USER_PASSWORD, $fail_msg);
+            users::SYSTEM_TEST_PARTNER_NAME, test_users::run_password(), $fail_msg);
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_false($test_name, $failed_login);
@@ -515,7 +523,7 @@ class word_write_url_tests extends word_url_tests
 
         // the sandbox flag save must not touch the stored password hash
         $test_name = 'the password hash of user 2 is unchanged after the sandbox flag update';
-        $pw_kept = password_verify(users::TEST_USER_PASSWORD, $usr_chk->get_password() ?? '');
+        $pw_kept = password_verify(test_users::run_password(), $usr_chk->get_password() ?? '');
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_true($test_name, $pw_kept);
@@ -629,7 +637,7 @@ class word_write_url_tests extends word_url_tests
         $wrong_url = [
             url_var::MASK => views::LOGIN_ID,
             url_var::USERNAME => users::SYSTEM_TEST_NAME,
-            url_var::USER_PASSWORD => strrev(users::TEST_USER_PASSWORD),
+            url_var::USER_PASSWORD => strrev(test_users::run_password()),
         ];
         $wrong_msg = new user_message_ui();
         $this->ui->url_to_action($wrong_url, $wrong_msg, $this->ui->dto, true);
@@ -770,12 +778,14 @@ class word_write_url_tests extends word_url_tests
      * confirm writes the word with its references and 'is a' triples; the suggestions are read live, so
      * the steps are checked by their result and not by page snapshots; while the conceptnet api does not
      * answer, the triples come from the "instance of" items of wikidata, and if neither answers, the info
-     * that no triple is suggested is checked instead of the triples
+     * that no triple is suggested is checked instead of the triples; the same way the info that the page cannot
+     * be read is checked if wikipedia does not answer
      *
      * @param test_cleanup $t the test environment
      */
     private function add_word_with_suggestions(test_cleanup $t): void
     {
+        global $mtr;
         $msg = new user_message($t->usr1);
         $t->subheader($this->ts . 'add word suggestions');
         $this->cleanup_suggested_word($t);
@@ -798,10 +808,19 @@ class word_write_url_tests extends word_url_tests
         $test_name = '... without the steps of the collection e.g. the wikipedia page';
         $wiki_url = ref_types::WIKIPEDIA_PAGE_URL . word_names::BREMEN;
         $t->assert_text_not_contains($test_name, $sug_msg->get_last_info_html(), $wiki_url);
-        $test_name = '... with the description of the wikipedia page ' . word_names::BREMEN;
-        $t->assert_true($test_name, ($add_url[url_var::DESCRIPTION] ?? '') != '');
-        $test_name = '... and at least the wikipedia and the wikidata reference';
-        $t->assert_true($test_name, count(url_var::ref_rows($add_url)) >= 2);
+        $has_description = ($add_url[url_var::DESCRIPTION] ?? '') != '';
+        // a missing description is an error of the pod only if the test itself can read the page
+        if ($has_description or $this->can_read_wikipedia(word_names::BREMEN, $t)) {
+            $test_name = '... with the description of the wikipedia page ' . word_names::BREMEN;
+            $t->assert_true($test_name, $has_description);
+            $test_name = '... and at least the wikipedia and the wikidata reference';
+            $t->assert_true($test_name, count(url_var::ref_rows($add_url)) >= 2);
+        } else {
+            $test_name = '... and without wikipedia the info that the page cannot be read';
+            $no_wiki = [msg_id::SUGGEST_WIKIPEDIA_MISSING, [msg_id::VAR_NAME => word_names::BREMEN]];
+            $no_wiki_txt = new library()->msg_var_text([$no_wiki], $mtr);
+            $t->assert_text_contains($test_name, $sug_msg->get_last_info_html(), new html_base()->esc($no_wiki_txt));
+        }
         $parents = array_column(url_var::triple_rows($add_url), url_var::PHRASE_TO);
         if ($parents == []) {
             $test_name = '... and without a group of conceptnet and wikidata the info that no triple is suggested';
@@ -837,6 +856,22 @@ class word_write_url_tests extends word_url_tests
         $t->assert($test_name, $trp_lst->count(), count($parents));
 
         $this->cleanup_suggested_word($t, $new_parents);
+    }
+
+    /**
+     * @param string $page the name of the wikipedia page e.g. "Bremen"
+     * @param test_cleanup $t the test environment to name the reason of a failed read in a step line
+     * @return bool true if the live page can be read directly, so without the pod
+     */
+    private function can_read_wikipedia(string $page, test_cleanup $t): bool
+    {
+        $msg = new user_message($t->usr1); // not reported: the step line names the reason
+        $result = new ref_link_wikipedia()->summary($page, $msg) != [];
+        if (!$result) {
+            $t->step('the live wikipedia page ' . $page . ' cannot be read ('
+                . import_wikidata::request_failure() . '), so its suggestions are not checked');
+        }
+        return $result;
     }
 
     /**
