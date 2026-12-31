@@ -1552,6 +1552,29 @@ class base_ui_tests
         $test_name = '... and the switch to the dark mode in the user menu';
         $t->assert_text_contains($test_name, $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME),
             $html->esc(msg_id::NAVBAR_DARK_MODE->text()));
+        $test_name = '... and to the color mode';
+        $t->assert_text_contains($test_name, $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME),
+            $html->esc(msg_id::NAVBAR_COLOR_MODE->text()));
+        // negative: the rules of the color mode never change a page of another mode
+        $test_name = '... but not the style of the color mode';
+        $t->assert_text_not_contains($test_name, $head, files_shared::STYLE_COLOR);
+        // a user who has chosen the color mode gets its colours and its style
+        $ui_sys->cfg = new config_ui($t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_COLOR)->api_json([api_types::INCL_PHRASES]));
+        $head = $html->header_html(views::START_NAME, POD_NAME, new user_message_ui());
+        $test_name = 'a user in the color mode gets the style of the color mode';
+        $t->assert_text_contains($test_name, $head, files_shared::STYLE_COLOR);
+        $test_name = '... and its colours behind the light colours, so that they are used';
+        $light_grey = '--page-grey: ' . def::FALLBACK_PAGE_COLOURS['--page-grey'][1] . ';';
+        $t->assert_text_contains($test_name, strstr($head, $light_grey) ?: '', implode(' ', def::COLOR_MODE_COLOURS));
+        $test_name = '... without asking the browser';
+        $t->assert_text_not_contains($test_name, $head, $dark_query);
+        $nav = $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME);
+        $test_name = '... and the switch to the light mode in the user menu';
+        $t->assert_text_contains($test_name, $nav, $html->esc(msg_id::NAVBAR_LIGHT_MODE->text()));
+        $test_name = '... and to the dark mode';
+        $t->assert_text_contains($test_name, $nav, $html->esc(msg_id::NAVBAR_DARK_MODE->text()));
+        $test_name = '... but not to the color mode';
+        $t->assert_text_not_contains($test_name, $nav, $html->esc(msg_id::NAVBAR_COLOR_MODE->text()));
         // a user who follows the browser gets both switches, of which the css shows the one to the other mode
         $ui_sys->cfg = new config_ui($t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_BROWSER)->api_json([api_types::INCL_PHRASES]));
         $nav = $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME);

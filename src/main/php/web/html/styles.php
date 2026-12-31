@@ -66,6 +66,8 @@ class styles
     const string COL_MAIN = 'd-none d-md-table-cell';
     const string COL_MINOR = 'd-none d-xl-table-cell';
     const string COL_MARGINAL = 'd-none d-xxl-table-cell';
+    // a table column with numbers in the color mode (see style_color.css)
+    const string NUMBER = 'num';
     // a sub header inside the edit menu of the navbar e.g. "columns and values" above the column entries
     const string MENU_HEADER = 'menu-header';
     // the up / down icons behind a column header that sort the rows by the column, and the
