@@ -223,7 +223,7 @@ class combine_named extends combine_object
      */
     function is_excluded(): bool
     {
-        return $this->obj()?->is_excluded();
+        return ($this->obj()?->is_excluded() ?? false);
     }
 
     /**
@@ -231,7 +231,7 @@ class combine_named extends combine_object
      */
     function is_exclusion_set(): bool
     {
-        return $this->obj()->is_exclusion_set();
+        return ($this->obj()?->is_exclusion_set() ?? false);
     }
 
     /**
@@ -240,7 +240,9 @@ class combine_named extends combine_object
      */
     function set_plural(?string $plural): void
     {
-        $this->obj()->plural = $plural;
+        if ($this->obj() !== null) {
+            $this->obj()->plural = $plural;
+        }
     }
 
 

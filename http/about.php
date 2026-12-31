@@ -36,6 +36,7 @@ include_once 'const.php';
 include_once WEB . 'frontend.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
@@ -43,6 +44,8 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 // open database
 $app = new frontend();
 $msg_ui = new user_message_ui(); // frontend entry point
+global $mtr;
+$mtr = new Translator();
 global $sys;
 global $ui_sys;
 global $debug;

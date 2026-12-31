@@ -49,7 +49,10 @@ from `docs/llm/exe-log/2026-12-30_jobs.txt`, install of 2026-12-29 21:41
 
 ### ansible log
 
-it seems that durich the ansible installation no progress is shown beside the increasing time stamp and that no log entry is written. And the 'about one hour' is an underestimate, because the installation takes several hours.
+- developer: run `script/install.sh ansible` on a new debian 13 vm, once on this server and once with `--host`; the
+  terminal must show the running test or import, and `install.log`, `test.log` and `test_full_load.log` no password
+- llm, with this log: replace "about an hour" by the measured time in `tasks/main.yml` and `defaults/main.yml` of the role,
+  `deploy/ansible/README.md` and `downloadProgram` of `script/install.sh`
 
 ### 7. tests on an installed pod
 

@@ -422,6 +422,9 @@ class files
     // the setup of the sudo rule by hand
     CONST string SERVER_ADMIN_README = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'server_admin'
         . DIRECTORY_SEPARATOR . 'README.md';
+    // the collections that the role needs
+    CONST string ANSIBLE_REQUIREMENTS = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
+        . 'ansible' . DIRECTORY_SEPARATOR . 'requirements.yml';
     CONST string ANSIBLE_MAIN_TASKS = test_paths::ANSIBLE_TASKS . 'main.yml';
     // the tasks of the role that install the program with the sudoers entry of the web user
     CONST string ANSIBLE_PROGRAM_TASKS = test_paths::ANSIBLE_TASKS . 'program.yml';

@@ -160,7 +160,7 @@ formula_calc: $calc, $calc_idx, $formula_calc
 formula_dsp: $frm_html
 formula_link: $dbo, $dbo_ui, $flk, $frm_lnk, $frm_lnk2, $lnk, $lnk_api, $lnk_fld_url, $lnk_id_only, $lnk_in, $lnk_new, $lnk_plain, $lnk_raw, $lnk_rej, $lnk_row, $lnk_tab, $lnk_ui, $lnk_url, $obj
 formula_link_list: $frm_lnk_lst, $lnk_lst, $lnk_lst_ui, $lst
-formula_link_type: $frm_lnk_typ
+formula_link_type: $frm_lnk_typ, $typ_empty, $typ_unknown
 formula_list: $add_lst, $db_lst, $db_lst_all, $frm, $frm_be_lst, $frm_city_lst, $frm_fn_lst, $frm_inh_lst, $frm_list_lst, $frm_lst, $frm_max_lst, $frm_min_lst, $frm_other_lst, $frm_ref_lst, $frm_to_calc, $lan_frm_lst, $lst, $mwh_frm_lst, $result, $trp_lst
 formula_type: $frm_typ
 formula_type_list: $lst

@@ -112,11 +112,18 @@ class number_format
         $this->unit = $unit;
         $this->factor = 1.0;
         if ($unit != null and $max > 0) {
+            $visited = [$unit->id() . ':' . $unit->name() => true];
             $cnv = $this->next_unit($max, $digits, $msg);
             while ($cnv != null) {
-                $this->unit = $cnv[0];
-                $this->factor = $this->factor * $cnv[1];
-                $cnv = $this->next_unit($max, $digits, $msg);
+                $next_key = $cnv[0]->id() . ':' . $cnv[0]->name();
+                if (array_key_exists($next_key, $visited)) {
+                    $cnv = null;
+                } else {
+                    $visited[$next_key] = true;
+                    $this->unit = $cnv[0];
+                    $this->factor = $this->factor * $cnv[1];
+                    $cnv = $this->next_unit($max, $digits, $msg);
+                }
             }
         }
         $this->decimals = 0;

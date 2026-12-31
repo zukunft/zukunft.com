@@ -18,6 +18,11 @@ moved from `docs/llm/pending.md`, "open issues of the install log"; the numbers 
   formula once per job
 - slow pages: `pod_check.php` waits up to 32 sec for a page with a calculator, e.g. `view.php?m=16&id=-4851`, and 18 sec
   for the first page `view.php?m=entry_view`; measure what takes the time before anything is changed
+- uncounted stop of the full load: `test/test_full_load.php` writes the summary of its tests before the import, so if it
+  ends during the import with the exit code 0, the direct, the docker and the ansible install count no error; write only
+  one summary after the import (`dsp_result`, without the reset of `$sys->errors` and `$sys->error_texts` before the
+  import), so that the existing check for a missing summary finds the stop; test: a full load that ends during the import
+  with the exit code 0 is one error, and an error of the tests and one of the import are both counted once
 
 ## a list in the url of a page
 
