@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            test start page - zukunft.com
+        </title>
+        <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+        <link rel="stylesheet" href="/src/main/resources/style/style_color.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                --page-grey: #38445c;
+                --page-label: #5b6780;
+                --page-faint: #8792a8;
+                --page-link: #2f56b0;
+                --page-deep: #1b2f5c;
+                --page-border: #d5dce8;
+                --page-rule: #e3e8f0;
+                --page-input: #8a96ad;
+                --page-panel: #f5f7fb;
+                --page-hover: #1b3870;
+                --page-menu: #eef2f9;
+                --page-shadow: rgba(27, 47, 92, 0.16);
+                --btn-main: #274b8f;
+                --pv-text: var(--page-deep);
+                --pv-label: var(--page-grey);
+                --pv-muted: var(--page-label);
+                --pv-panel: var(--page-white);
+                --pv-border: var(--page-border);
+                --pv-rule: var(--page-rule);
+                color-scheme: light;
+            }
+        </style>
+    </head>
+    <body>
+        <nav  class="navbar site-header fixed-top">
+            <a href="/" title="zukunft.com" class="navbar-brand">
+                <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+            </a>
+            <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                <input type="hidden" name="m" value="107">
+                <label for="kp" class="visually-hidden">
+                    Search
+                </label>
+                <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+                <button class="btn btn-outline-primary" type="submit">
+                    Get numbers
+                </button>
+            </form>
+            <div class="col-md-2">
+                <ul class="nav navbar-nav">
+                    <li class="active">
+                        <details class="view-menu">
+                            <summary>
+                                <i class="fas fa-edit">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="?view=more" title="show more views">
+                                        ... more
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    customize
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=85&amp;id=1" title="call the view editor to customize this view">
+                                        change this view
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=84" title="create a new named view editor">
+                                        add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="lang-menu">
+                            <summary>
+                                <i class="fas fa-globe">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=en">
+                                        English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=en_us">
+                                        US English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=de" title="German">
+                                        Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=fr" title="French">
+                                        Français
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=es" title="Spanish">
+                                        Español
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=zh" title="Chinese">
+                                        漢語
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=ar" title="Arabic">
+                                        العربية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=language_select">
+                                        ... more
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="user-menu">
+                            <summary>
+                                <i class="fas fa-user-circle">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="/http/view.php?m=11">
+                                        Log in
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=13">
+                                        Signup
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/settings">
+                                        Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="main-container">
+            <div class="container text-center">
+                <h4>
+                    <a href="/http/view.php?m=4&amp;id=197">
+                        global problems
+                    </a>
+                </h4>
+            </div>
+            <p>
+                This is a priority list of the biggest global issues to solve.
+            </p>
+            <table class="table">
+                <tr>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=287">
+                            problem
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=287.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=287.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th class="num">
+                        <a href="/http/view.php?m=4&amp;id=242">
+                            potential loss
+                        </a>
+                        in
+                        <a href="/http/view.php?m=3&amp;id=365">
+                            trillion
+                        </a>
+                        <a href="/http/view.php?m=3&amp;id=369">
+                            EUR
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=-242.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=-242.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=308">
+                            solution
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=308.alpha_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=308.alpha_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th class="num">
+                        <a href="/http/view.php?m=4&amp;id=243">
+                            potential gain
+                        </a>
+                        in
+                        <a href="/http/view.php?m=3&amp;id=226">
+                            billion
+                        </a>
+                        <a href="/http/view.php?m=3&amp;id=364">
+                            HTP
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=-243.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dlo=-243.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=225" title="the long-term rise in Earth&#039;s average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.">
+                            global warming
+                        </a>
+                    </td>
+                    <td class="num" style="--v:1.000">
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-3h_3l_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            31.5
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                        (
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-1D-3h_3l_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            25
+                        </a>
+                        –
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-1C-3h_3l_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            40
+                        </a>
+                        )
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=364" title="a transparent, publicly calculated climate tariff that prices the emissions of imports and exports and thereby stops carbon leakage (concept paper section 3)">
+                            reduce climate gas emissions
+                        </a>
+                    </td>
+                    <td class="num" style="--v:1.000">
+                        <a href="/http/view.php?m=5&amp;id=3g-1n-1V-1W_3g_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            35.2
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=327" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+                            populism
+                        </a>
+                    </td>
+                    <td class="num" style="--v:0.756">
+                        <a href="/http/view.php?m=5&amp;id=1m-35_3h_3l_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            23.8
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=311" title="decisions based on precise and neutral knowledge instead of the emotional impulse of the group (concept paper section 4)">
+                            avoid wrong decisions
+                        </a>
+                    </td>
+                    <td class="num" style="--v:0.969">
+                        <a href="/http/view.php?m=5&amp;id=2r-1n-1W_35_3g_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            34.1
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=345" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
+                            poverty
+                        </a>
+                    </td>
+                    <td class="num" style="--v:0.648">
+                        <a href="/http/view.php?m=5&amp;id=1m-3N_3h_3l_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            20.4
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=344" title="systematic investigation to discover new knowledge">
+                            research
+                        </a>
+                    </td>
+                    <td class="num" style="--v:0.969">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3M_3N_3g_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            34.1
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=343" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+                            health
+                        </a>
+                    </td>
+                    <td class="num" style="--v:0.432">
+                        <a href="/http/view.php?m=5&amp;id=1m-3L_3h_3l_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            13.6
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=346" title="A tax is a mandatory financial charge imposed on a taxpayer by a governmental organisation to fund government spending and public expenditures.">
+                            taxes
+                        </a>
+                    </td>
+                    <td class="num" style="--v:0.250">
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3L_3O_3g_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            8.8
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=247" title="concentration of money and power that destroys democratic participation (concept paper section 5)">
+                            wealth concentration
+                        </a>
+                    </td>
+                    <td class="num" title="assumed" style="--v:0.356">
+                        <a href="/http/view.php?m=5&amp;id=1r-1m-3h_3l_4K_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            11.2
+                        </a>
+                        <sup>
+                            <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
+                                a
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=261" title="a proto unconditional basic income implemented as a negative income tax, started so low that almost nobody feels an effect and raised as long as the net effect stays positive (concept paper section 5)">
+                            basic income
+                        </a>
+                    </td>
+                    <td class="num" title="assumed" style="--v:0.455">
+                        <a href="/http/view.php?m=5&amp;id=23-1r-1n-1W_3g_4K_&amp;9m=1&amp;9dlc=3&amp;9dlv=1&amp;9dla=table">
+                            16
+                        </a>
+                        <sup>
+                            <span class="grey" title="assumed: an estimate without a direct observation" data-toggle="tooltip">
+                                a
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=1&amp;dlc=3&amp;dlv=1&amp;dla=table&amp;dls=20">
+                            ... and 8 more
+                        </a>
+                    </td>
+                    <td class="num">
+                    </td>
+                    <td>
+                    </td>
+                    <td class="num">
+                    </td>
+                </tr>
+            </table>
+        </main>
+        <!--usr_msg-->
+        <footer class="site-footer">
+            <p>
+                <a href="/http/about.php">
+                    About
+                </a>
+                &middot;
+                <a href="/http/docs.php?doc=privacy_policy">
+                    Privacy Policy
+                </a>
+                &middot; 
+All structured data is available under the
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">
+                    Creative Commons CC0
+                </a>
+                Licence unless otherwise stated and the
+                <a href="https://github.com/zukunft/zukunft.com">
+                    program code
+                </a>
+                of this version 0.0.3
+under the
+                <a href="https://www.gnu.org/licenses/agpl.html">
+                    AGPL3
+                </a>
+                Licence.
+            </p>
+        </footer>
+    </body>
+</html>

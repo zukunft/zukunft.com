@@ -144,7 +144,7 @@ class test_config_trees
     const int COLOUR_MODE_VALUE = def::MODE_DARK;
     const int COLOUR_MODE_ID = 16;
     // a mode number that is not in the mode selection, which the selection offers too
-    const int COLOUR_MODE_UNKNOWN = 3;
+    const int COLOUR_MODE_UNKNOWN = 9;
     // the code ids of the words and triples like in the database (see base_phrases.json)
     const array CODE_IDS = [
         self::FONT => words::FONT_CODE_ID,

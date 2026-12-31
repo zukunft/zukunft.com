@@ -1481,7 +1481,9 @@ no var. The test needs no database, so it is the fast check of a ranking change;
 the `views_by_id/start_page/` snapshots keep the few full pages with the frame,
 and the details page there is the only one fetched from the pod. A snapshot of a
 selection that the menus no longer offer is reported as orphaned like the
-`views_by_id` ones.
+`views_by_id` ones. `start_page_dlc_3_dlv_1_dla_table_color.html` is the page of
+a user in the color mode, next to its hand made targets `…_color_sample.html`
+and `…_color_de_sample.html`, which the cleanup keeps like every `_sample.html`.
 
 ## Every machine-checkable coding rule has a coded test
 

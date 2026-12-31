@@ -36,7 +36,7 @@ On a phone, today on the left and the proposal on the right:
 
 ## How to look at it
 
-Clone the branch and open `src/test/resources/web/html/start_page/start_page_proposal_de.html` or
+Clone the branch and open `../../src/test/resources/web/html/intro_page/index_color_sample_de.html` or
 `start_page_proposal.html` in a browser. No server and no database is needed.
 
 - the links of the start page lead to the two other pages or to www.zukunft.com; in the two other pages most links and the

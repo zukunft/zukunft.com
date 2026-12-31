@@ -727,6 +727,8 @@ messages:
   navbar_dark_mode_tip: "mostrar las páginas con texto claro sobre fondo oscuro y mantenerlo en sus próximas visitas"
   navbar_light_mode: "Modo claro"
   navbar_light_mode_tip: "mostrar las páginas con texto oscuro sobre fondo claro y mantenerlo en sus próximas visitas"
+  navbar_color_mode: "Modo de color"
+  navbar_color_mode_tip: "mostrar las páginas con el diseño azul y mantenerlo en sus próximas visitas"
   navbar_settings: "Configuración"
   navbar_jobs: "Tareas"
   navbar_dashboard: "Panel"

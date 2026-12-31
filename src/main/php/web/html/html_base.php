@@ -166,6 +166,8 @@ class html_base
     const string SRC = 'src';
     const string ALT = 'alt';
     const string STYLE = 'style';
+    // the css variable of style_color.css with the length of the bar behind a number
+    const string BAR_LENGTH = '--v:';
     // the config.yaml keys of the layout settings font, mode and colours (see theme_style), top down
     // as the confirmation of the mode switch names them
     const array LAYOUT_PATH = [words::USER, words::DEFAULT, words::FRONTEND, words::LAYOUT];
@@ -891,9 +893,14 @@ class html_base
             '/^[A-Za-z0-9 ,"\'_-]+$/', msg_id::CONFIG_FONT_INVALID, $msg);
         [$page_light, $page_dark] = $this->theme_colours(def::FALLBACK_PAGE_COLOURS, [words::PAGE, ...html_base::COLOUR_PATH], $msg);
         [$edit_light, $edit_dark] = $this->theme_colours(def::FALLBACK_EDITOR_COLOURS, [words::EDITOR, ...html_base::COLOUR_PATH], $msg);
+        $light = $page_light . ' ' . $edit_light;
+        if ($this->is_color_mode()) {
+            // behind the light colours, because the last definition of a css variable is used
+            $light .= ' ' . implode(' ', def::COLOR_MODE_COLOURS);
+        }
         return '<' . self::STYLE . '>' . "\n"
             . ':root { --font-page: ' . $font . '; }' . "\n"
-            . $this->theme_css($page_light . ' ' . $edit_light, $page_dark . ' ' . $edit_dark)
+            . $this->theme_css($light, $page_dark . ' ' . $edit_dark)
             . '</' . self::STYLE . '>' . "\n";
     }
 
@@ -901,7 +908,7 @@ class html_base
      * the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colour mode):
      * the light colours and if the browser asks for it the dark colours, always the light colours or
      * always the dark colours; with the colour scheme, so that the browser shows its form elements
-     * and scroll bars in the same mode
+     * and scroll bars in the same mode; the color mode is based on the light colours
      *
      * @param string $light the css variable definitions of the light mode e.g. "--bg: #eef2f8; ..."
      * @param string $dark the css variable definitions of the dark mode e.g. "--bg: #0e1524; ..."
@@ -912,14 +919,14 @@ class html_base
         $light_css = ':root { ' . $light . ' color-scheme: light; }' . "\n";
         $dark_css = ':root { ' . $dark . ' color-scheme: dark; }' . "\n";
         return match ($this->theme_mode()) {
-            def::MODE_LIGHT => $light_css,
+            def::MODE_LIGHT, def::MODE_COLOR => $light_css,
             def::MODE_DARK => $dark_css,
             default => $light_css . '@media (prefers-color-scheme: dark) { ' . $dark_css . '}' . "\n",
         };
     }
 
     /**
-     * @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
+     * @return int the dark, light or color mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
      */
     function theme_mode(): int
     {
@@ -927,10 +934,18 @@ class html_base
 
         $mode = (int)($ui_sys?->cfg?->value_by(html_base::MODE_PATH)?->number()
             ?? def::FALLBACK_MODE);
-        if (!in_array($mode, [def::MODE_BROWSER, def::MODE_LIGHT, def::MODE_DARK])) {
+        if (!in_array($mode, def::MODES)) {
             $mode = def::FALLBACK_MODE;
         }
         return $mode;
+    }
+
+    /**
+     * @return bool true if the user has chosen the color mode, whose additional rules are in files::STYLE_COLOR
+     */
+    function is_color_mode(): bool
+    {
+        return $this->theme_mode() == def::MODE_COLOR;
     }
 
     /**
@@ -1257,10 +1272,10 @@ class html_base
     }
 
     /**
-     * the entry of the user menu that switches to the other mode, saved as the overwrite of the user of the
+     * the entries of the user menu that switch to the other modes, saved as the overwrite of the user of the
      * config value frontend.layout.colour mode through the value edit mask like a setting (see config_tree::edit_form),
-     * so that the next visits keep it; if the user follows the browser, both entries are in the menu and
-     * the css shows only the one to the other mode than the browser (theme-to-dark and theme-to-light)
+     * so that the next visits keep it; if the user follows the browser, the dark and the light entry are in the menu
+     * and the css shows only the one to the other mode than the browser (theme-to-dark and theme-to-light)
      *
      * @param array $url_array the calling url, which is shown again after the switch
      * @return string the html list items of the switch or '' if the config has no mode value to overwrite
@@ -1280,6 +1295,11 @@ class html_base
             if ($mode != def::MODE_LIGHT) {
                 $result .= $this->theme_switch_item($val->id(), $mode, def::MODE_LIGHT,
                     msg_id::NAVBAR_LIGHT_MODE, msg_id::NAVBAR_LIGHT_MODE_TIP, styles::THEME_TO_LIGHT, $url_array);
+            }
+            if ($mode != def::MODE_COLOR) {
+                // without a class that hides it, because no browser asks for the color mode
+                $result .= $this->theme_switch_item($val->id(), $mode, def::MODE_COLOR,
+                    msg_id::NAVBAR_COLOR_MODE, msg_id::NAVBAR_COLOR_MODE_TIP, '', $url_array);
             }
         }
         return $result;
@@ -2768,9 +2788,16 @@ class html_base
      * @param string $style the bootstrap formatting class
      * @param int $intent the number of spaces on the left (or right e.g. for arabic) inside the table cell
      * @param string $title the mouseover popup text of the cell, e.g. the full text of a shortened cell
+     * @param float|null $bar the length of the bar behind the number from 0 to 1 (style_color.css), null for no bar
      * @return string the html code of the table cell
      */
-    function td(?string $cell_text = '', string $style = '', int $intent = 0, string $title = ''): string
+    function td(
+        ?string $cell_text = '',
+        string  $style = '',
+        int     $intent = 0,
+        string  $title = '',
+        ?float  $bar = null
+    ): string
     {
         // just for formatting the html code
         while ($intent > 0) {
@@ -2784,6 +2811,9 @@ class html_base
         // the title is user settable (e.g. the full change text of a shortened cell), so escape it
         if ($title != '') {
             $attributes .= ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
+        }
+        if ($bar !== null) {
+            $attributes .= ' ' . self::STYLE . '="' . self::BAR_LENGTH . number_format($bar, 3, '.', '') . '"';
         }
         return '<' . self::TD . $attributes . '>' . $cell_text . '</' . self::TD . '>';
     }
@@ -5149,11 +5179,15 @@ class html_base
     }
 
     /**
-     * @return string use a simple stylesheet without JavaScript
+     * @return string use a simple stylesheet without JavaScript, in the color mode with its additional rules
      */
     private function stylesheet(string $base_url = ''): string
     {
-        return $this->link_style(files::STYLE_HTML, $base_url);
+        $result = $this->link_style(files::STYLE_HTML, $base_url);
+        if ($this->is_color_mode()) {
+            $result .= "\n" . $this->link_style(files::STYLE_COLOR, $base_url);
+        }
+        return $result;
     }
 
     /**
