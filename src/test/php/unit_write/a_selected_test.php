@@ -530,7 +530,8 @@ class a_selected_test extends all_unit_tests
         //new formula_calc_tests()->run($this);
         // the formulas of a phrase and of a phrase list ordered by their id
         //new formula_list_tests()->run($this);
-        //new formula_link_tests()->run($this);
+        // a formula link type with a phrase type is saved by the setup before the phrase types are loaded
+        new formula_link_tests()->run($this);
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);

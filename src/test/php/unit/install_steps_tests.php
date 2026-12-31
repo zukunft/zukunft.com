@@ -238,7 +238,8 @@ class install_steps_tests
         'import_v0.0.2.php pw='];
     // the tests end with an error, which the install names with the failed command
     const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; ENV=dev; FINISHED=true; trap showResult EXIT; '
-        . 'runPhp() { echo "0 internal errors"; }; ' . self::INSTALL_SETUP . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
+        . 'runPhp() { echo "0 internal errors"; }; ' . self::INSTALL_SETUP
+        . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
     const string ROLE_ADMIN_PW = 'vault_admin_pw';
     const string ANSIBLE_STDIN = 'stdin';
     // reads the .env of a folder like the program and shows two of its values

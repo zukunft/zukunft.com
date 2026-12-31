@@ -248,6 +248,21 @@ class pod_check
         return $result;
     }
 
+    /**
+     * @param string $name the url of the page or the code id of a view
+     * @param string $issue what is wrong, '' if it is fine
+     * @return int 1 if something is wrong, which is shown at once, else 0
+     */
+    function report(string $name, string $issue): int
+    {
+        $result = 0;
+        if ($issue != '') {
+            $this->line(self::ERROR . $name . ': ' . $issue);
+            $result = 1;
+        }
+        return $result;
+    }
+
 
     /*
      * check
@@ -498,21 +513,6 @@ class pod_check
         curl_close($curl);
         $status = $this->status($html === false ? null : $headers);
         return [$status, (string)$html];
-    }
-
-    /**
-     * @param string $name the url of the page or the code id of a view
-     * @param string $issue what is wrong, '' if it is fine
-     * @return int 1 if something is wrong, which is shown at once, else 0
-     */
-    function report(string $name, string $issue): int
-    {
-        $result = 0;
-        if ($issue != '') {
-            $this->line(self::ERROR . $name . ': ' . $issue);
-            $result = 1;
-        }
-        return $result;
     }
 
     /**
