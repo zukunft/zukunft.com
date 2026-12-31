@@ -39,6 +39,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # with true the tests update the expected files, so e.g. the users of the .env of the runner are reported as an error,
+      # or rewrite the pinned ids
+      - name: Check that the auto update of the test files and the pinned ids is off
+        run: |
+          file=src/test/php/const/files.php
+          failed=0
+          for flag in AUTO_UPDATE_TEST_FILES AUTO_RE_PIN_OBJECT_ID; do
+            if ! grep -qE "$flag *= *false;" "$file"; then
+              echo "::error file=$file::$flag must be false in a commit"
+              failed=1
+            fi
+          done
+          exit $failed
+
       - name: Set up PHP 8.4
         uses: shivammathur/setup-php@v2
         with:
