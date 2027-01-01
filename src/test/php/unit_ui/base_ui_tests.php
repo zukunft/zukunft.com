@@ -2652,7 +2652,7 @@ class base_ui_tests
 
         $url = $html->url_back(views::WORD_ADD_DETAIL_ID);
         $target = '<h6>YesNo test</h6><a href="/http/view.php&confirm=1" title="Yes">Yes</a>/<a href="/http/view.php&confirm=-1" title="No">No</a>';
-        $target = '<h6></h6><a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=1">yes</a>/<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=-1">no</a>';
+        $target = '<h6></h6><a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=1">Yes</a>/<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=-1">No</a>';
         $result = (new button($url, $url_arr))->yes_no();
         $t->assert(", btn_yesno", $result, $target);
 
