@@ -20,6 +20,25 @@ final class MessageTest extends TestCase
     private const string HOST_MISSING = 'db';
     // the text of an expected error in the test log
     private const string LOG_TEST_TXT = 'expected error';
+    // a position after the only message of a message
+    private const int POS_AFTER_LAST = 2;
+    // the end of the text that get_message_translated returns for a position without a message
+    private const string POS_NOT_FOUND = 'not found';
+
+    // the system object of the request, which a test replaces by a stub with a busy log writer
+    private mixed $sys_before = null;
+
+    protected function setUp(): void
+    {
+        global $sys;
+        $this->sys_before = $sys ?? null;
+    }
+
+    protected function tearDown(): void
+    {
+        global $sys;
+        $sys = $this->sys_before;
+    }
 
     public function test_initial_state_and_status_monotonicity(): void
     {
@@ -128,6 +147,50 @@ final class MessageTest extends TestCase
         $ok = new Message();
         $base->merge($ok);
         $this->assertTrue($base->is_error(), $test_name);
+    }
+
+    public function test_var_message_text_and_get_message_translated(): void
+    {
+        // the summary message is only its var, so the text is the var
+        $test_name = 'the text of a message is the message with its vars';
+        $msg = new Message();
+        $msg->add(msg_id::IMPORT_SUMMARY, [msg_id::VAR_SUMMARY => word_names::ZH]);
+        $txt = $msg->var_message_text();
+        $this->assertSame(word_names::ZH, $txt, $test_name);
+
+        $test_name = 'the first message is translated';
+        $txt = $msg->get_message_translated(1);
+        $this->assertSame(word_names::ZH, $txt, $test_name);
+
+        // a busy log writer only counts the warning, so that the warning needs no database (see log_msg)
+        $test_name = 'a position after the last message is reported as not found';
+        global $sys;
+        $sys = (object)['log_writing' => true, 'log_dropped' => 0];
+        $txt = $msg->get_message_translated(self::POS_AFTER_LAST);
+        $this->assertStringEndsWith(self::POS_NOT_FOUND, $txt, $test_name);
+        $this->assertSame(1, $sys->log_dropped, $test_name);
+
+        $test_name = 'a message without entries has no text';
+        $msg->reset();
+        $txt = $msg->var_message_text();
+        $this->assertSame('', $txt, $test_name);
+    }
+
+    public function test_add_err(): void
+    {
+        // the test only flag keeps the log text in the message instead of writing it to the system log
+        $test_name = 'an added error sets the error status and keeps the text for the log';
+        $msg = new Message();
+        $msg->log_test_only = true;
+        $msg->add_err(msg_id::IMPORT_SUMMARY, [msg_id::VAR_SUMMARY => word_names::ZH]);
+        $this->assertTrue($msg->is_error(), $test_name);
+        $this->assertSame(word_names::ZH, $msg->log_test_txt, $test_name);
+
+        $test_name = 'an error without message id adds nothing';
+        $msg->reset();
+        $msg->add_err(null, []);
+        $this->assertTrue($msg->is_ok(), $test_name);
+        $this->assertSame([], $msg->msg_var_lst, $test_name);
     }
 
 }

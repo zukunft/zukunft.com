@@ -5,7 +5,7 @@
     web/component/execute/calculator_report.php - the pdf report of a calculator page
     -------------------------------------------
 
-    the suggested var name is $rpt
+    $rpt is the suggested var name
     the top of the report are the target positions per portfolio, read from the columns of a
     detail table that are filtered by the split count; everything below comes from the html
     tables of the page, so that the report shows the same numbers as the page; each portfolio and each

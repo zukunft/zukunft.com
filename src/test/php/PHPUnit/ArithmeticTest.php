@@ -48,6 +48,26 @@ final class ArithmeticTest extends TestCase
     private const string TXT_LIST_OPERAND = chars::FUNC_SUM . '(x)';
     private const string TXT_LIST_NUMBERS = chars::FUNC_SUM . '(1;2)';
     private const string TXT_LIST_FORMULA = chars::FUNC_SUM . '(x * 2)';
+    // the expression before an operand that is the first or a later argument of a list function
+    private const string TXT_BEFORE_LIST_ARG = chars::FUNC_SUM . chars::BRACKET_OPEN . ' ';
+    private const string TXT_BEFORE_LIST_NEXT_ARG = self::TXT_BEFORE_LIST_ARG . '1 ' . chars::FUNC_ARG_SEPARATOR . ' ';
+    // the expression before an operand of a function that is no list function and after a closed list function
+    private const string TXT_BEFORE_MIN_ARG = chars::FUNC_MIN . chars::BRACKET_OPEN . ' ';
+    private const string TXT_AFTER_LIST = self::TXT_LIST_OPERAND . ' + ';
+    // the numbers of TXT_SUM as a list, which sum up to NUM_SUM, and their count, mean and largest number
+    private const array NUMS_LIST = [1.0, 2.0, 3.0];
+    private const float NUM_LIST_COUNT = 3.0;
+    private const float NUM_LIST_MEAN = 2.0;
+    private const float NUM_LIST_LARGEST = 3.0;
+    // two to the power of three is eight, so the logarithm of eight to the base two is three
+    private const float NUM_BASE = 2.0;
+    private const float NUM_EXPONENT = 3.0;
+    private const float NUM_POWER = 8.0;
+    // a hundred and its logarithm to the default base ten
+    private const float NUM_HUNDRED = 100.0;
+    private const float NUM_LOG_HUNDRED = 2.0;
+    // a logarithm needs one or two numbers, so three numbers have no logarithm
+    private const array NUMS_TOO_MANY = [self::NUM_POWER, self::NUM_BASE, self::NUM_BASE];
 
     public function test_basic_precedence_and_brackets(): void
     {
@@ -128,6 +148,103 @@ final class ArithmeticTest extends TestCase
 
         $test_name = 'a list function of a formula is not plain';
         $this->assertFalse(arithmetic::list_args_are_plain(self::TXT_LIST_FORMULA), $test_name);
+    }
+
+    public function test_is_list_argument_positive_and_negative(): void
+    {
+        $test_name = 'an operand after the bracket of a list function is a list argument';
+        $is_lst = arithmetic::is_list_argument(self::TXT_BEFORE_LIST_ARG);
+        $this->assertTrue($is_lst, $test_name);
+
+        $test_name = 'an operand after the separator of a list function is a list argument';
+        $is_lst = arithmetic::is_list_argument(self::TXT_BEFORE_LIST_NEXT_ARG);
+        $this->assertTrue($is_lst, $test_name);
+
+        $test_name = 'an operand of a function that is no list function is no list argument';
+        $is_lst = arithmetic::is_list_argument(self::TXT_BEFORE_MIN_ARG);
+        $this->assertFalse($is_lst, $test_name);
+
+        $test_name = 'an operand after a closed list function is no list argument';
+        $is_lst = arithmetic::is_list_argument(self::TXT_AFTER_LIST);
+        $this->assertFalse($is_lst, $test_name);
+    }
+
+    public function test_list_number_positive_and_negative(): void
+    {
+        $test_name = 'the list functions calculate the sum, count, mean, largest and smallest number';
+        $sum = arithmetic::list_number(chars::FUNC_SUM, self::NUMS_LIST);
+        $cnt = arithmetic::list_number(chars::FUNC_COUNT, self::NUMS_LIST);
+        $avg = arithmetic::list_number(chars::FUNC_MEAN, self::NUMS_LIST);
+        $max = arithmetic::list_number(chars::FUNC_LARGEST, self::NUMS_LIST);
+        $min = arithmetic::list_number(chars::FUNC_SMALLEST, self::NUMS_LIST);
+        $this->assertEqualsWithDelta(self::NUM_SUM, $sum, self::FLOAT_NOISE, $test_name);
+        $this->assertEqualsWithDelta(self::NUM_LIST_COUNT, $cnt, self::FLOAT_NOISE, $test_name);
+        $this->assertEqualsWithDelta(self::NUM_LIST_MEAN, $avg, self::FLOAT_NOISE, $test_name);
+        $this->assertEqualsWithDelta(self::NUM_LIST_LARGEST, $max, self::FLOAT_NOISE, $test_name);
+        $this->assertEqualsWithDelta(1.0, $min, self::FLOAT_NOISE, $test_name);
+
+        $test_name = 'a function that is no list function is not a number';
+        $num = arithmetic::list_number(chars::FUNC_MIN, self::NUMS_LIST);
+        $this->assertNan($num, $test_name);
+
+        $test_name = 'the largest and the smallest number of an empty list are not a number';
+        $max = arithmetic::list_number(chars::FUNC_LARGEST, []);
+        $min = arithmetic::list_number(chars::FUNC_SMALLEST, []);
+        $this->assertNan($max, $test_name);
+        $this->assertNan($min, $test_name);
+    }
+
+    public function test_log_number_positive_and_negative(): void
+    {
+        $test_name = 'the logarithm without a base is the logarithm to the base ten';
+        $num = arithmetic::log_number([self::NUM_HUNDRED]);
+        $this->assertEqualsWithDelta(self::NUM_LOG_HUNDRED, $num, self::FLOAT_NOISE, $test_name);
+
+        $test_name = 'the logarithm to a given base';
+        $num = arithmetic::log_number([self::NUM_POWER, self::NUM_BASE]);
+        $this->assertEqualsWithDelta(self::NUM_EXPONENT, $num, self::FLOAT_NOISE, $test_name);
+
+        $test_name = 'a logarithm to the base zero is not a number';
+        $num = arithmetic::log_number([self::NUM_POWER, 0.0]);
+        $this->assertNan($num, $test_name);
+
+        $test_name = 'a logarithm without a number is not a number';
+        $num = arithmetic::log_number([]);
+        $this->assertNan($num, $test_name);
+
+        $test_name = 'a logarithm of too many numbers is not a number';
+        $num = arithmetic::log_number(self::NUMS_TOO_MANY);
+        $this->assertNan($num, $test_name);
+    }
+
+    public function test_one_number_positive_and_negative(): void
+    {
+        $test_name = 'the absolute number of a negative number is positive';
+        $num = arithmetic::one_number(chars::FUNC_ABS, -self::NUM_BASE);
+        $this->assertEqualsWithDelta(self::NUM_BASE, $num, self::FLOAT_NOISE, $test_name);
+
+        $test_name = 'the log function is the logarithm to the base ten';
+        $num = arithmetic::one_number(chars::FUNC_LOG, self::NUM_HUNDRED);
+        $this->assertEqualsWithDelta(self::NUM_LOG_HUNDRED, $num, self::FLOAT_NOISE, $test_name);
+
+        $test_name = 'the square root of a negative number is not a number';
+        $num = arithmetic::one_number(chars::FUNC_SQRT, -1.0);
+        $this->assertNan($num, $test_name);
+
+        $test_name = 'the natural logarithm of zero is not finite';
+        $num = arithmetic::one_number(chars::FUNC_LN, 0.0);
+        $this->assertInfinite($num, $test_name);
+    }
+
+    public function test_power_of_positive_and_negative(): void
+    {
+        $test_name = 'a number to the power of a number';
+        $num = arithmetic::power_of(self::NUM_BASE, self::NUM_EXPONENT);
+        $this->assertEqualsWithDelta(self::NUM_POWER, $num, self::FLOAT_NOISE, $test_name);
+
+        $test_name = 'a root of a negative number is not a number';
+        $num = arithmetic::power_of(-self::NUM_POWER, 1 / self::NUM_EXPONENT);
+        $this->assertNan($num, $test_name);
     }
 
 }

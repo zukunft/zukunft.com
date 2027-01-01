@@ -161,6 +161,100 @@ and the term of `term_view`, the two views of `view_relation` and the link type 
 
 the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
 
+## the functions of the coverage report without a sensible PHPUnit test
+
+The fourth and fifth wave of `docs/llm/dev-log/2026-12-30_phpunit_missing_tests.md` gave each function of
+`docs/code_test_coverage.md` either a PHPUnit test or a reason; the reason and the test that runs the function today
+are per function in `docs/llm/dev-log/2026-12-30_phpunit_missing_tests_reasons.tsv`:
+
+| reason | functions | run by a test today |
+|---|---|---|
+| a sql helper of `test_base` or of the unit test class compares its sql with the fixture | 465 | 465 |
+| reads the database | 446 | 339 |
+| writes the database | 160 | 113 |
+| calls the api of a running pod | 110 | 25 |
+| entry point, session or superglobal | 35 | 11 |
+| html of a whole page that only its snapshot can check | 14 | 13 |
+| reads or writes the files of the installation | 19 | 9 |
+| wikidata, wikipedia or mail | 8 | 7 |
+| sql builder without fixture | 19 | 0 |
+| needs a version, a db user or the mail host of `env.php` | 9 | |
+| dummy, placeholder or stub | 44 | |
+| has both blocks, listed because another class of the same name lacks them | 32 | |
+| inside a comment, without caller, without class, of an interface or other | 45 | |
+| suspected bug, see the dev-log | 94 | 31 |
+
+### 1. count the test calls per class
+
+- llm: `code_test_coverage` counts a call for the class of its object instead of for the name, because 1599 of the 2466
+  entries before the fourth wave were names of several classes, e.g. `default_id` with 91 of 92 calls listed all 46
+  classes; the class of `$wrd->` follows from the suggested var names and the `use` lines of the test file
+- llm: a `$t->assert_*` call counts for the source functions that the helper calls; alone, without the class per call,
+  this adds only 56 functions
+- llm: skip a function inside `/* */` (e.g. `sandbox::fix_user_overwrites_after_rename`, `sandbox::chk_owner`), count
+  the calls of a function without class (`log_err`, `log_debug`, `btn_add`), list no interface function
+  (`job_exe::execute`) and take only the class name of `class job_cache_refresh implements job_exe`
+- llm: a `$test_name` line for the 24 sql fixture calls outside a block, e.g. in `user_tests`, `user_log_tests` and
+  `ref_list_tests`
+
+### 2. name the test of a function that PHPUnit cannot test
+
+- llm: a docblock line `@tested_by <test file>` (e.g. `@tested_by unit_read/phrase_list_read_tests.php`) above each
+  function that a db, api, helper or snapshot test runs; `code_test_coverage` lists it as tested by that file if the
+  file calls the function or a `test_base` helper that calls it, and reports a line whose file does not
+- llm: `@tested_by none: <reason>` for a function that only a running pod can test, listed in a section of its own, so
+  that the gap stays visible
+
+#### Questions to the developer
+
+- the name of the docblock line:
+    - a: `@tested_by` (recommended)
+    - b: the phpDocumentor tag `@used-by`, which PhpStorm links, but which also names non-test callers
+
+### 3. the env consts in the PHPUnit bootstrap
+
+- llm: `bootstrap.php` defines `SYSTEM_PAGE_VERSION` and `SYSTEM_MINOR_VERSION` from `version.txt` like `env.php`,
+  and `sys_log_list::get_html_footer` and `ui_list::calculation_detail_json` get their tests; the db users, the mail
+  host and `ENVIRONMENT` stay undefined, because they are values of the installation
+
+#### can be deleted after next full test.php
+
+- `THIS_URL`, `POD_NAME`, `POSTGRES`, `MYSQL` and `TEST_PATH` in `bootstrap.php` and the tests of the functions that
+  need them (fifth wave of the dev-log)
+
+## long server processes as jobs
+
+the requests that need more than the 30 seconds of `max_execution_time` raise the limit with `set_time_limit`, so a
+server process and the user wait for up to an hour, and a request of a big phrase by anybody keeps a process for 10
+minutes (`docs/llm/dev-log/2026-12-31_phrase_data_time_limit.md`):
+
+| request | limit | set in |
+|---|---|---|
+| the data of a calculator page (`api/phraseData`) | 600 s | `phrase_data::MAX_TIME_SEC` |
+| a page, e.g. the server page of a calculator, which calculates the page for each sensitivity cell | 600 s | `frontend::MAX_PAGE_TIME_SEC` in `http/view.php` |
+| the pdf report of a calculator page | 600 s | `calculator_report::MAX_TIME_SEC` in `frontend::report_watch` |
+| the import of a json file | 3600 s | `import::MAX_IMPORT_TIME_SEC` in `import::put_json` |
+| the pdf of the calculator editor (`http/calculator_pdf.php`), which also locks the session of the user | 30 s | none |
+
+- llm: these requests save a job (`job_types`, executed by `job_runner::run_job`) like the page refresh
+  (`frontend::request_page_refresh`) and answer at once with the id of the job; the page shows the step of the job
+  (like the status lines of `api_status`) until the job has written its result, e.g. the api answer to
+  `db_cache_page` or the pdf to a file of the user, and then shows or offers it; afterwards each `set_time_limit`
+  above is removed
+- llm: a change of the data of a phrase queues a job that creates its phraseData answer again, so that a page finds it
+  in `db_cache_page`
+- test: the request of a big phrase answers within `TIMEOUT_LIMIT_PAGE` with the id of its job, and the result of the
+  job is the same as the direct `phrase_data->export_json`; a second request of the same phrase while the job runs
+  adds no second job
+
+#### Questions to the developer
+
+- the start of a job: `zukunft-jobs.timer` starts `bin/job_runner.php` once a minute (`deploy/systemd/README.md`) and
+  a run stops after `job_runner::RUN_BUDGET_SEC` (50 s), so a user waits up to a minute for the start and a big job
+  continues in the next minutes:
+    - a: a runner that waits for new jobs, e.g. a service with postgres `LISTEN`/`NOTIFY` (recommended)
+    - b: the minutely timer as today
+
 
 
 

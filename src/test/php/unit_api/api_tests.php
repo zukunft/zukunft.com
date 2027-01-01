@@ -541,7 +541,8 @@ class api_tests
             $url = THIS_URL . api::CALCULATOR_PDF_SCRIPT;
             $pv_json = file_get_contents(test_files::PHRASE_DATA_PV_INSTALL);
             $test_name = 'the pdf of the calculator editor is created from the posted data of the page';
-            [$status, $answer] = $t->post_with_session($url, $pv_json, $token);
+            // curl waits as long as the assert allows the pdf, so that the pdf is complete before the requests below
+            [$status, $answer] = $t->post_with_session($url, $pv_json, $token, $t::TIMEOUT_LIMIT_IMPORT);
             $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_IMPORT);
             $t->assert_text_starts($test_name, $answer, self::PDF_START);
             // negative: a request without the token of the session could come from another site

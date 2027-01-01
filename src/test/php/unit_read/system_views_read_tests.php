@@ -2239,33 +2239,43 @@ class system_views_read_tests
     {
         global $ui_sys;
 
-        $msg = new user_message();
+        // scoped to the load of the data, so that the pdf below is only compared if the data of the page is loaded
+        $load_msg = new user_message();
         $trp = new triple_ui();
-        $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
-        $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
+        $trp->load_by_name(triple_names::NEW_NPP_VOTE, $load_msg);
+        $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $load_msg);
+        $test_name = 'the data of the NPP vote for its editor pdf is loaded';
+        $t->assert($test_name, $load_msg->text(), '');
         $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR;
-        $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
         $rpt = new calculator_definition_report();
         $rpt->pod_name = POD_NAME_FALLBACK;
-        $writer = $rpt->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
-        // read before the assert books them
         $pdf_steps = [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_LEAD, ui_list::STEP_CALC_INPUT, ui_list::STEP_PDF_HTML,
             ui_list::STEP_PDF_SETUP];
-        $steps_pdf = $this->timed_steps($ui_sys, $pdf_steps);
-        $pdf = $writer->output();
-        $t->assert_file($test_name, $pdf, $file . test_files::PDF, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
-        // the text of the pdf as a file of its own, of which git shows each changed line
-        $test_name = '... and its text';
-        $t->assert_file($test_name, $writer->plain_text(), $file . test_files::TXT);
-        $test_name = '... and reports no problem';
-        $t->assert($test_name, $msg->text(), '');
-        // a slow pdf shows in the time report which of its parts takes the time
-        $test_name = '... and its time report names each part of the pdf';
-        $t->assert($test_name, $steps_pdf, $pdf_steps);
+        // without the data the pdf has only the title and the setup, which the auto update would write as expected file
+        if ($load_msg->is_ok()) {
+            $msg = new user_message();
+            $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
+            $writer = $rpt->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
+            // read before the assert books them
+            $steps_pdf = $this->timed_steps($ui_sys, $pdf_steps);
+            $pdf = $writer->output();
+            $t->assert_file($test_name, $pdf, $file . test_files::PDF, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
+            // the text of the pdf as a file of its own, of which git shows each changed line
+            $test_name = '... and its text';
+            $t->assert_file($test_name, $writer->plain_text(), $file . test_files::TXT);
+            $test_name = '... and reports no problem';
+            $t->assert($test_name, $msg->text(), '');
+            // a slow pdf shows in the time report which of its parts takes the time
+            $test_name = '... and its time report names each part of the pdf';
+            $t->assert($test_name, $steps_pdf, $pdf_steps);
+        } else {
+            $t->dsp_warning('the editor pdf of the NPP vote is not compared, because its data is not loaded');
+        }
         // negative: the pdf of a page without a calculator has no page, so it books only the cache and the setup
         $test_name = '... but the pdf of data without a calculator books no part of the page';
         $rpt->writer([], new DateTime(self::NPP_PDF_TIME), new user_message());
-        $t->assert($test_name, $this->timed_steps($ui_sys, $pdf_steps), [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_SETUP]);
+        $t->assert($test_name, $this->timed_steps($ui_sys, $pdf_steps),
+            [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_SETUP]);
     }
 
     /**

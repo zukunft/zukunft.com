@@ -2621,6 +2621,7 @@
     \-- fill_from_api_json - section for function fill_from_api_json not yet defined that it should be load in /helper/t
             ype_lists.php
     \-- load - section for function load not yet defined that it should be load in /helper/type_lists.php
+    \-- empty_lists - section for function empty_lists not yet defined that it should be load in /helper/type_lists.php
     \-- api_json - section for function api_json not yet defined that it should be api in /helper/type_lists.php
     \-- load_dummy - section for function load_dummy is expected to be load in /helper/type_lists.php
 \-- type_object
@@ -5450,6 +5451,9 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- empty_lists
+        \-- type_lists - the type lists that have no entry e.g. after a load that has stopped at an empty list,
+                 because a
     \-- load_main_data
         \-- known_phrases - read the main data from the cache file, because reading the json files takes much longer,
                  or else from the json

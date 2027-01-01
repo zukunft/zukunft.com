@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
@@ -47,6 +48,39 @@ final class IdAndCombineObjectTest extends TestCase
         $this->assertSame(0, $obj->id(), $test_name);
     }
 
+    public function test_id_object_modified_flag_and_db_update(): void
+    {
+        $test_name = 'a new id object needs a db update';
+        $obj = new IdObject();
+        $id_obj = new IdObject();
+        $msg = new user_message();
+        $this->assertTrue($obj->needs_db_update($id_obj, $msg), $test_name);
+
+        $test_name = 'an id object filled from a db row needs no db update';
+        $obj->id = words::CHF_ID;
+        $obj->unset_modified();
+        $this->assertFalse($obj->needs_db_update($id_obj, $msg), $test_name);
+
+        $test_name = 'a modified id object needs a db update again';
+        $obj->set_modified();
+        $this->assertTrue($obj->needs_db_update($id_obj, $msg), $test_name);
+
+        $test_name = 'the unset modified flag is set again by a changed id';
+        $obj->unset_modified();
+        $obj->id = words::CH_ID;
+        $this->assertTrue($obj->needs_db_update($id_obj, $msg), $test_name);
+
+        $test_name = 'the modified flag set in a clone is not set in the original';
+        $obj->unset_modified();
+        $copy = $obj->clone_all();
+        $copy->set_modified();
+        $this->assertFalse($obj->needs_db_update($id_obj, $msg), $test_name);
+
+        $test_name = 'a reset clone of an id object filled from a db row needs a db update';
+        $reset_copy = $obj->clone_reset();
+        $this->assertTrue($reset_copy->needs_db_update($id_obj, $msg), $test_name);
+    }
+
     public function test_combine_object_wrapping_id_and_text_id_objects(): void
     {
         $test_name = 'a combine object of an id object without id has no id';
@@ -74,6 +108,15 @@ final class IdAndCombineObjectTest extends TestCase
         $this->assertSame($text_obj, $combined->obj(), $test_name);
         $this->assertSame(self::TEXT_ID, $combined->id(), $test_name);
         $this->assertTrue($combined->has_id(), $test_name);
+    }
+
+    public function test_combine_object_set_obj_without_object(): void
+    {
+        $test_name = 'a combine object set to no object covers no object';
+        $id_obj = new IdObject();
+        $combined = new CombineObject($id_obj);
+        $combined->set_obj(null);
+        $this->assertNull($combined->obj(), $test_name);
     }
 
 }

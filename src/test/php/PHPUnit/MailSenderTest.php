@@ -7,6 +7,7 @@ namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 use PHPUnit\Framework\TestCase;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\helper\mail_sender;
+use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 
 final class MailSenderTest extends TestCase
 {
@@ -76,6 +77,19 @@ final class MailSenderTest extends TestCase
         $text = mail_sender::CRLF . mail_sender::CRLF . self::LINE_1
             . mail_sender::CRLF . self::LINE_2 . mail_sender::CRLF;
         $this->assertStringContainsString($text, $raw, $test_name);
+    }
+
+    public function test_send_refuses_an_injected_header(): void
+    {
+        // a sent mail is not tested, because the test must not send a mail
+        // the test only flag keeps the internal error in the message instead of writing it to the system log
+        $test_name = 'a mail to an address with an injected header is refused';
+        $msg = new Message();
+        $msg->log_test_only = true;
+        $to = users::TEST_SIGNUP_EMAIL . mail_sender::CRLF . self::HEADER_INJECTED;
+        $sent = new mail_sender()->send($to, self::SUBJECT, self::LINE_1, $msg);
+        $this->assertFalse($sent, $test_name);
+        $this->assertFalse($msg->is_ok(), $test_name);
     }
 
 }

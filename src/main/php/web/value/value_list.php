@@ -4300,8 +4300,7 @@ class value_list extends ListBase
                 }
 
                 // display the row differentiators
-                $sub_wrd->usr = $usr; // to be fixed in the lines before
-                log_debug("... get differentiator for " . $sub_wrd->id() . " and user " . $sub_wrd->usr->name . ".");
+                log_debug("... get differentiator for " . $sub_wrd->id() . " and user " . $usr->name . ".");
                 // get all potential differentiator words
                 $sub_wrd_lst = $sub_wrd->lst();
                 $differentiator_words = $sub_wrd_lst->differentiators_filtered($phr_lst_all);
