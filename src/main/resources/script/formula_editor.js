@@ -1922,7 +1922,11 @@
                 }
                 return result;
             }).then(function (doc) {
-                boot(doc);
+                if (doc && typeof doc.message === 'string' && doc.message !== '' && !doc.body && !doc.words) {
+                    throw new Error(doc.message);
+                }
+                const payload = (doc && doc.body) ? doc.body : doc;
+                boot(payload);
                 toast(txt(TXT.loaded, {[VAR.phrase]: model.page || name}));
             }).catch(function (e) {
                 toast(txt(TXT.loadFailed, {[VAR.phrase]: name, [VAR.value]: e.message}));
