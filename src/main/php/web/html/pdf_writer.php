@@ -197,7 +197,7 @@ class pdf_writer
     {
         // only a jpeg start, because php raises a notice for a short text
         $info = str_starts_with($data, self::JPEG_START) ? getimagesizefromstring($data) : false;
-        $is_jpeg = $info !== false;
+        $is_jpeg = ($info !== false and $info[0] > 0 and $info[1] > 0);
         if ($is_jpeg) {
             $this->img_data = $data;
             $this->img_width = $info[0];
@@ -241,7 +241,7 @@ class pdf_writer
     {
         $width = $this->width - 2 * self::MARGIN;
         $line = '';
-        foreach (preg_split('/\s+/u', trim($text)) as $word) {
+        foreach ((preg_split('/\s+/u', trim($text)) ?: []) as $word) {
             $next = $line == '' ? $word : $line . ' ' . $word;
             if ($line != '' and $this->text_width($next, $size, $bold) > $width) {
                 $this->text_line($line, $size, $bold);
@@ -465,7 +465,7 @@ class pdf_writer
         if ($this->text_width($text, $size, false) > $width) {
             $result = '';
             $fits = true;
-            foreach (preg_split('/\s+/u', trim($text)) as $word) {
+            foreach ((preg_split('/\s+/u', trim($text)) ?: []) as $word) {
                 $next = $result == '' ? $word : $result . ' ' . $word;
                 $fits = ($fits and $this->text_width($next . self::FOOTER_CUT, $size, false) <= $width);
                 if ($fits) {
