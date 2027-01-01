@@ -626,9 +626,11 @@ class install_steps_tests
     const string SAMPLE_TEST_OUTPUT = "login\nwarning\n";
     const int SAMPLE_TEST_EXIT = 3;
     // the var of the role that writes the output of a script without a password to a log, the log of the check of the
-    // installed pod, and the output of the sample test without the login
+    // installed pod, the same log in the name of its task and in its command, and the output of the sample test
+    // without the login
     const string ROLE_OUTPUT_TO_LOG = 'zukunft_output_to_log';
     const string ROLE_INSTALLATION_LOG = '/var/log/zukunft/test_installation.log';
+    const array ROLE_INSTALLATION_LOGS = [self::ROLE_INSTALLATION_LOG, self::ROLE_INSTALLATION_LOG];
     const string SAMPLE_TEST_OUTPUT_NO_LOGIN = "warning\n";
     // an install with a log: a step, a command with more output than showLogEnd repeats, a question, a php script with
     // errors, a failed command with a password and the last message
@@ -2201,20 +2203,21 @@ class install_steps_tests
         $test_name = 'the check of the installed pod writes its output to the log that the name of its task has';
         $check_task = $this->step_task(test_files::ANSIBLE_MAIN_TASKS, self::INSTALLATION_CHECK_STEP);
         $check_logs = $this->task_logs($check_task);
-        $t->assert($test_name, $check_logs, [self::ROLE_INSTALLATION_LOG, self::ROLE_INSTALLATION_LOG]);
+        $t->assert($test_name, $check_logs, self::ROLE_INSTALLATION_LOGS);
         // negative: the check needs no login
         $test_name = '... but gets no password';
         $check_stdin = $check_task[self::ANSIBLE_COMMAND][self::ANSIBLE_STDIN] ?? '';
         $t->assert($test_name, $check_stdin, '');
-        $test_name = 'the role writes the output of a script without a password to its log and keeps the exit code';
+        $test_name = 'the role keeps the exit code of a script without a password';
         $role_vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
         $code = $role_vars[self::ROLE_OUTPUT_TO_LOG] . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
         [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
         $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $test_name = '... and writes its output to its log';
         $log_text = (string)file_get_contents($folder . self::ROLE_TEST_LOG);
         $t->assert($test_name, $log_text, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
         // negative: a password on stdin never reaches the script
-        $test_name = '... and never gives a password to the script';
+        $test_name = '... but never gives a password to the script';
         $t->assert($test_name, $output, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
 
         $test_name = 'the program uses the password of its process if the .env has none';
