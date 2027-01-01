@@ -59,6 +59,17 @@ final class WebSystemFormButtonTest extends TestCase
         $mtr = $this->previousMtr;
     }
 
+    public function test_form_back(): void
+    {
+        $test_name = 'the back target is carried by the form, but not a key that would end the html attribute';
+        $html = new html_base();
+        $back_key = url_var::BACK . url_var::MASK;
+        $url = [$back_key => views::WORD_ID, url_var::BACK . '"><script>' => '', url_var::BACK . url_var::ID => [1]];
+        $form = new system_form()->form_back(views::WORD_EDIT_ID, word_names::MATH_ID, $url);
+        $this->assertStringContainsString($html->form_hidden($back_key, (string)views::WORD_ID), $form, $test_name);
+        $this->assertStringNotContainsString('script', $form, $test_name);
+    }
+
     public function test_button_save(): void
     {
         $test_name = 'the save button submits the form';

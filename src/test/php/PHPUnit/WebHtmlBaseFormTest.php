@@ -145,6 +145,18 @@ final class WebHtmlBaseFormTest extends TestCase
         $this->assertStringNotContainsString(word_names::MATH, $title, $test_name);
     }
 
+    public function test_form_hidden(): void
+    {
+        $test_name = 'a field name with html code is shown as text';
+        $html = new html_base();
+        $hidden = $html->form_hidden('"><script>', '');
+        $this->assertStringNotContainsString('<script>', $hidden, $test_name);
+
+        $test_name = '... but the name of a url var is not changed';
+        $hidden = $html->form_hidden(url_var::UNLINK_PHRASE, '');
+        $this->assertStringContainsString('name="' . url_var::UNLINK_PHRASE . '"', $hidden, $test_name);
+    }
+
     public function test_form_view_hidden(): void
     {
         $test_name = 'the view to return to is posted with the back prefix by the given form';

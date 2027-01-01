@@ -3082,7 +3082,7 @@ class html_base
             $form = ' ' . self::FORM . '="' . $form_name . '"';
         }
         return '<' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_HIDDEN .
-            '" ' . self::NAME . '="' . $name .
+            '" ' . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) .
             '" ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"' . $form . '>';
     }
 

@@ -916,7 +916,8 @@ class a_selected_test extends all_unit_tests
             // only the change or the delete of a word needs its id (url_is_change_action)
             // the verb edit icon only for an admin (security finding 6)
             // a list in the url is no name, no description and no plural
-            //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
+            // the back target, the link vars and the exclusion in the hidden fields of the confirm form (#593)
+            new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
@@ -928,7 +929,7 @@ class a_selected_test extends all_unit_tests
             //new phrase_list_ui_tests()->run($this);
             // a page url without id reports no missing id, only a change of a source without id does
             //new source_ui_tests()->run($this);
-            //new reference_ui_tests()->run($this);
+            new reference_ui_tests()->run($this);
             //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
@@ -1097,7 +1098,8 @@ class a_selected_test extends all_unit_tests
             //new export_write_tests()->run($this);
             // a user without login may not upload a json, a normal user may (log 2026-12-22_import_menu.md)
             //new import_upload_write_tests()->run($this);
-            //new ref_write_tests()->run($this);
+            // the references of an import are added only once (#574)
+            new ref_write_tests()->run($this);
             //new value_write_tests()->run($this);
             //new value_list_write_tests()->run($t);
             //new expression_write_tests()->run($this);
@@ -1136,7 +1138,7 @@ class a_selected_test extends all_unit_tests
             // and an update of the cached config writes no warning that the user ids do not match
             // and the import of a verb list with an existing verb
             // and the save refuses the ip range and the users of a normal user (log 2026-12-22_import_menu.md)
-            //new import_write_tests()->run($this);
+            new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor,
             // which needs the import right and a body within the import limit (security findings 3 and 17)
             //new import_write_tests()->run_api_json($this);

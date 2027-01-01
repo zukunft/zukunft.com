@@ -41,6 +41,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_HELPER . 'server_guard.php';
+include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 
@@ -49,6 +50,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -75,6 +77,15 @@ if ($db_con->is_open()) {
 
     // get the parameters
     $phr_id = $_GET[url_var::ID] ?? '';
+    $phr_name = $_GET[url_var::NAME] ?? '';
+    if ($phr_id == '' and $phr_name != '' and $usr->id > 0) {
+        $phr = new phrase($usr);
+        // in the language of the request, because the page shows the names in this language
+        $phr->load_by_name_in_language($phr_name, $msg);
+        if ($phr->id() != 0 and $phr->is_readable_by($usr)) {
+            $phr_id = (string)$phr->id();
+        }
+    }
     $incl_res_text = $_GET[url_var::INCL_RESULTS] ?? '';
     $walk_text = $_GET[url_var::PHRASE_DATA_WALK] ?? '';
     $walk = phrase_data_walks::DEFAULT;

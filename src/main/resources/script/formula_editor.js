@@ -1911,7 +1911,8 @@
 
         /* read another page phrase from the pod with one phraseData call */
         function loadPhrase(name) {
-            const url = API_PHRASE_DATA + '?name=' + encodeURIComponent(name) + '&pw=pwf&is=1';
+            /* k is url_var::NAME */
+            const url = API_PHRASE_DATA + '?k=' + encodeURIComponent(name) + '&pw=pwf&is=1';
             fetch(url, {headers: apiStatus.headers()}).then(function (response) {
                 let result = null;
                 if (response.ok) {
@@ -1922,7 +1923,11 @@
                 }
                 return result;
             }).then(function (doc) {
-                boot(doc);
+                if (doc && typeof doc.message === 'string' && doc.message !== '' && !doc.body && !doc.words) {
+                    throw new Error(doc.message);
+                }
+                const payload = (doc && doc.body) ? doc.body : doc;
+                boot(payload);
                 toast(txt(TXT.loaded, {[VAR.phrase]: model.page || name}));
             }).catch(function (e) {
                 toast(txt(TXT.loadFailed, {[VAR.phrase]: name, [VAR.value]: e.message}));

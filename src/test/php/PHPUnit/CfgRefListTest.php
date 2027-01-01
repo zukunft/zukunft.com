@@ -88,6 +88,25 @@ final class CfgRefListTest extends TestCase
         $is_added = $ref_lst->add_by_name_type_and_key($this->ref_pi($usr), $msg);
         $this->assertTrue($is_added, $test_name);
 
+        $test_name = 'the same ref is added only once, but its description is kept';
+        $ref = $this->ref_pi($usr);
+        $ref->description = refs::PI_KEY;
+        $is_added = $ref_lst->add_by_name_type_and_key($ref, $msg);
+        $ref_cnt = $ref_lst->count();
+        $this->assertFalse($is_added, $test_name);
+        $this->assertSame(1, $ref_cnt, $test_name);
+        $this->assertSame(refs::PI_KEY, $ref_lst->lst()[0]->description, $test_name);
+
+        $test_name = '... and a ref with another external key is added';
+        $ref = $this->ref_pi($usr);
+        $ref->set_external_key(refs::CHANGE_NEW_KEY);
+        $is_added = $ref_lst->add_by_name_type_and_key($ref, $msg);
+        $this->assertTrue($is_added, $test_name);
+
+        $test_name = 'no ref is not added';
+        $is_added = $ref_lst->add_by_name_type_and_key(null, $msg);
+        $this->assertFalse($is_added, $test_name);
+
         $test_name = 'a ref without phrase and external key is not added and reported';
         $is_added = $ref_lst->add_by_name_type_and_key(new ref($usr), $msg);
         $is_ok = $msg->is_ok();
@@ -104,6 +123,11 @@ final class CfgRefListTest extends TestCase
         $keys = $ref_lst->key_list();
         $key_cnt = count($keys);
         $this->assertSame(1, $key_cnt, $test_name);
+
+        $test_name = 'the keys are updated if the refs of the list are replaced';
+        $ref_lst->set_lst([]);
+        $keys = $ref_lst->key_list();
+        $this->assertSame([], $keys, $test_name);
 
         $test_name = 'an empty ref list has no keys';
         $ref_lst = new ref_list($usr);
