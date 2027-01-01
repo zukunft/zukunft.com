@@ -1408,7 +1408,6 @@ class value_base extends sandbox_value
             if ($scale_wrd->id() > 0) {
                 $frm = $scale_wrd->formula($msg);
                 if ($frm->ref_text != null and $frm->ref_text != '') {
-                    $frm->usr = $this->get_user(); // temp solution until the bug of not setting is found
                     $dto->add_formula($frm, $msg);
                     $exp = new expression($frm);
                     $exp->set_ref_text($frm->ref_text, $msg);

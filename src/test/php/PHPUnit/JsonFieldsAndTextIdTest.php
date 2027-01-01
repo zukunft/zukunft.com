@@ -75,4 +75,23 @@ final class JsonFieldsAndTextIdTest extends TestCase
         $this->assertTrue($obj->needs_backend_update(), $test_name);
     }
 
+    public function test_text_id_object_set_modified_and_reset_clone_id(): void
+    {
+        $test_name = 'a text id object set to modified needs a backend update';
+        $obj = new TextIdObject();
+        $obj->set_modified();
+        $this->assertTrue($obj->needs_backend_update(), $test_name);
+
+        $test_name = 'a text id object set to modified gets no id';
+        $obj->set_modified();
+        $this->assertSame(0, $obj->id, $test_name);
+
+        $test_name = 'a reset clone gets its own id and the original keeps its text id';
+        $obj->id = self::TEXT_ID;
+        $copy = $obj->clone_reset();
+        $copy->id = words::CHF_ID;
+        $this->assertSame(words::CHF_ID, $copy->id, $test_name);
+        $this->assertSame(self::TEXT_ID, $obj->id, $test_name);
+    }
+
 }

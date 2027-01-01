@@ -26,6 +26,8 @@ Message: $allowMsg, $base, $err, $info_only, $ok
 Translator: $mtr_ch, $mtr_de
 api_status: $fast_sts, $off_sts
 button: $b
+calculator_definition_report: $rpt
+calculator_report: $three_rpt
 change: $chg, $log_new, $log_other
 change_log: $chg, $log
 component: $cmp2, $cmp_added, $cmp_by_id, $cmp_filled, $cmp_frm, $cmp_imp, $cmp_in, $cmp_lnk, $cmp_lnk_cmp, $cmp_map, $cmp_no_exc, $cmp_no_lnk, $cmp_no_ovr, $cmp_obj, $cmp_owned, $cmp_plain, $cmp_reloaded, $cmp_renamed, $cmp_renamed_reloaded, $cmp_tab, $cmp_usr2, $cmp_usr2_reloaded, $cmp_zero, $cmp_zero_imp, $dbo, $msk, $obj
@@ -42,6 +44,7 @@ job_critical_check: $job, $job_off
 job_status_report: $job
 known_phrases: $knw_cac, $knw_files, $knw_txt, $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
+pdf_writer: $pdf_log
 phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_full, $phr_lan, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $same_trp, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
 protection_type_list: $lst
 ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_in, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $ref_url, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
@@ -100,8 +103,6 @@ arithmetic: $calc
 button_dsp: $btn
 calc_internal: $calc
 calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_simple, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $num_calc, $one_calc, $ro_calc, $row_calc, $unit_calc, $wrn_calc
-calculator_definition_report: $def_rpt, $rpt
-calculator_report: $rpt, $three_rpt
 change_action: $act, $typ
 change_field: $fld, $tbl, $typ, $type
 change_field_list: $cac_fld_lst, $cng_fld_cac, $cng_fld_lst
@@ -192,7 +193,6 @@ markdown: $md
 math_function_report: $mth
 message: $ui_msg
 number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
-pdf_writer: $pdf, $pdf_log
 phpunit_suite: $phu
 phr_ids: $ids, $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui

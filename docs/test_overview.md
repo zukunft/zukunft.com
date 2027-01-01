@@ -45,6 +45,7 @@ All scripts are started on the command line, e.g. `php test/test_unit.php`; a we
 | | `.github/workflows/full-tests.yml` | ci | `reset_db.php` and `test.php` for `release` and `master` | up to 2 hours | none; uses a temporary database |
 | **without a pod** | `vendor/bin/phpunit` | ci, dev | the PHPUnit tests of `src/test/php/PHPUnit/`, which also the unit tests start | ~seconds | none |
 | | `.github/workflows/ci.yml` | ci | syntax of all files, json files and PHPUnit | ~minutes | none |
+| | `.github/workflows/phpstan.yml` | ci | static analysis with `phpstan.neon` | ~minutes | none |
 | | `bin/wikidata_ref_check.php` | dev | the wikidata refs of the import json files | ~minutes | none; reads wikidata |
 | | `bin/test_timing.php`, `bin/test_timeouts.php` | dev | the slowest sections and the timeouts of a saved test log | seconds | files: `docs/test_timeouts.md` |
 | | `bin/code_test_coverage.php`, `bin/test_differences.php`, `bin/test_object_overview.php`, `bin/math_functions.php` | dev | reports about the tests | ~seconds | files: the report in `docs/` |

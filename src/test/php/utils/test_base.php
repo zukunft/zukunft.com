@@ -7574,9 +7574,11 @@ class test_base
      * @param string $url the complete url of the entry point
      * @param string $body the posted body
      * @param string $token the anti csrf token sent in its header, empty to send none
+     * @param int $timeout the seconds to wait for the answer, at least the time limit of the assert, because a request
+     *                     that curl ends has no status and holds the session until the pod has answered it
      * @return array the http status code as text e.g. "403", which an assert compares, and the answer
      */
-    function post_with_session(string $url, string $body, string $token): array
+    function post_with_session(string $url, string $body, string $token, int $timeout = self::TIMEOUT_LIMIT_LONG): array
     {
         global $sys;
 
@@ -7588,7 +7590,7 @@ class test_base
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
-        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        curl_setopt($curl, CURLOPT_TIMEOUT, $timeout);
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);

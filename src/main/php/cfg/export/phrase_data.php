@@ -156,6 +156,11 @@ use DateTime;
 class phrase_data
 {
 
+    // the seconds of php time for the export of one phrase: a calculator with many phrases maps thousands of rows,
+    // which can take more than the 30 seconds of max_execution_time, e.g. while other pages are created at the same
+    // time; as long as a report (calculator_report::MAX_TIME_SEC), which reads its page data from this export, so
+    // that the export never ends a report that is still within its own time
+    const int MAX_TIME_SEC = 600;
     // the time format of the header e.g. 2026-10-16 01:40:00
     const string TIME_FORMAT = 'Y-m-d H:i:s';
     // a source that a text names by its placeholder e.g. {source:ABB Ltd, ...} (web calculator::text_sources)

@@ -5,7 +5,7 @@
     web/html/pdf_writer.php - a minimal writer for a pdf with text, tables and one jpeg image
     -----------------------
 
-    the suggested var name is $pdf
+    $pdf is the suggested var name
     embeds the glyphs that the pdf uses of a TrueType font with the Identity-H encoding (pdf_font),
     so that any char of the font can be shown e.g. the CO₂ of a page; DejaVu Sans by default or Noto Sans,
     whose missing chars e.g. the ≈ are shown in DejaVu Sans; a table is scaled down to the page width,
