@@ -4,8 +4,8 @@ GitHub starts these tests, each on a new empty database:
 
 | event | database test (`db-tests.yml`) | full test (`full-tests.yml`) |
 |---|---|---|
-| push to `develop` or pull request to `develop` | yes | no |
-| pull request to `release` or `master` | yes | yes |
+| pull request to `develop`, `release` or `master` | yes | yes |
+| push to `develop` or `release` | yes | yes, then the pull request to the next branch is created |
 | start by hand (Actions, "Run workflow") | yes | yes |
 
 - the database test runs `test/reset_db.php`, `test/test_unit.php` and `test/test_coding_rules.php`
@@ -16,12 +16,17 @@ GitHub starts these tests, each on a new empty database:
 
 ## Branch settings
 
-A pull request to `release` or `master` can only be merged if both tests are successful. For each of the two branches
+A pull request can only be merged if both tests are successful. For `develop`, `release` and `master`
 this is set on GitHub in Settings, Branches:
 
-1. switch on "Require status checks to pass before merging" and "Require branches to be up to date before merging"
+1. switch on "Require status checks to pass before merging", but not "Require branches to be up to date before merging",
+   because each merge to `release` or `master` would then need a backward merge
 2. select the checks `PostgreSQL 17 DB Unit & Coding Rules` and `Full test / PostgreSQL 17 Full Test`
 3. switch on "Do not allow bypassing the above settings", because otherwise an admin can merge despite a failed test
+4. for `master` switch on "Require review from Code Owners", so that the owner confirms each new production version
+
+In Settings, Actions, General switch on "Allow GitHub Actions to create and approve pull requests".
+Merge to `release` and `master` with "Create a merge commit", because a squash would cause conflicts.
 
 ## Deployment (planned)
 

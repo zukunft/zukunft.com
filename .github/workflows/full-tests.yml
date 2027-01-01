@@ -1,8 +1,11 @@
 name: Full Tests (PostgreSQL)
 
 on:
+  # the pushed commit is the head of the next pull request, so this test counts for it
+  push:
+    branches: [develop, release]
   pull_request:
-    branches: [release, master]
+    branches: [develop, release, master]
   workflow_dispatch:
 
 permissions:
@@ -16,3 +19,24 @@ jobs:
     uses: ./.github/workflows/db-tests.yml
     with:
       full_test: true
+
+  next-pull-request:
+    name: Pull request to the next branch
+    needs: full-test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FROM: ${{ github.ref_name }}
+      TO: ${{ github.ref_name == 'develop' && 'release' || 'master' }}
+    steps:
+      - name: Create the pull request if none is open
+        run: |
+          open=$(gh pr list --head "$FROM" --base "$TO" --json number --jq length)
+          if [ "$open" -eq 0 ]; then
+            gh pr create --head "$FROM" --base "$TO" --title "$FROM to $TO" --body "The full test of $GITHUB_SHA is fine."
+          fi

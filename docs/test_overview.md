@@ -42,7 +42,7 @@ All scripts are started on the command line, e.g. `php test/test_unit.php`; a we
 | | `test/create_passwords.php` | any | random passwords with their hash for the `.env` | seconds | none |
 | | `test/test_const.php` | | no test: the start settings that the other scripts include | | |
 | **pull request on GitHub** ([build process](build_process.md)) | `.github/workflows/db-tests.yml` | ci | `reset_db.php`, `test_unit.php` and `test_coding_rules.php` for `develop`, `release` and `master` | ~10 to 15 min | none; uses a temporary database |
-| | `.github/workflows/full-tests.yml` | ci | `reset_db.php` and `test.php` for `release` and `master` | up to 2 hours | none; uses a temporary database |
+| | `.github/workflows/full-tests.yml` | ci | `reset_db.php` and `test.php` for `develop`, `release` and `master` | ~30 min | none; uses a temporary database |
 | **without a pod** | `vendor/bin/phpunit` | ci, dev | the PHPUnit tests of `src/test/php/PHPUnit/`, which also the unit tests start | ~seconds | none |
 | | `.github/workflows/ci.yml` | ci | syntax of all files, json files and PHPUnit | ~minutes | none |
 | | `.github/workflows/phpstan.yml` | ci | static analysis with `phpstan.neon` | ~minutes | none |
