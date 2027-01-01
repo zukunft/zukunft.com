@@ -105,6 +105,7 @@ class ref_link_wikipedia
     function refresh_from_url(word|triple $phr_obj, array $url_array, user_message $msg): void
     {
         if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_WIKIPEDIA) {
+            // the browsing user for a call of the own frontend (see user::data_user)
             $req_usr = $phr_obj->get_user() ?? $msg->usr;
             if ($req_usr?->is_blocked() ?? true) {
                 $msg->add(msg_id::CHANGE_BLOCKED_FOR_IP_USER, []);

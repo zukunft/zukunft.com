@@ -3991,6 +3991,9 @@ class frontend
                 ob_start();
                 $imp->put_json(json_encode($json), $msg_db);
                 ob_end_clean();
+            } else {
+                // without a message the refused import would be shown as done
+                $msg_db->add(msg_id::REQUEST_NOT_PERMITTED, []);
             }
             $msg_ui->merge($map->convertMsgToUi($msg_db));
             if ($msg_db->is_ok()) {

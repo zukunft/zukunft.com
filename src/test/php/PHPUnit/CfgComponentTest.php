@@ -13,6 +13,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
@@ -60,6 +61,23 @@ final class CfgComponentTest extends TestCase
         $cmp->set_col_phrase(null);
         $phr_id = $cmp->get_col_phrase_id();
         $this->assertSame(0, $phr_id, $test_name);
+    }
+
+    public function test_removed_formula(): void
+    {
+        $test_name = 'a removed formula is saved as unset, because the database has no formula with the id zero';
+        $usr = new user();
+        $msg = new user_message($usr);
+        $cmp = new component($usr);
+        $db_cmp = new component($usr);
+        $db_cmp->set_formula($this->formula($usr));
+        $fvt_lst = $cmp->db_fields_changed($db_cmp, $msg);
+        $this->assertTrue($fvt_lst->has_name(formula_fields::FLD_ID), $test_name);
+        $this->assertNull($fvt_lst->get_value(formula_fields::FLD_ID), $test_name);
+
+        $test_name = '... but an added formula is saved with its id';
+        $fvt_lst = $db_cmp->db_fields_changed($cmp, $msg);
+        $this->assertSame(formula_names::SCALE_TO_SEC_ID, $fvt_lst->get_value(formula_fields::FLD_ID), $test_name);
     }
 
     public function test_col_phrase_by_id(): void

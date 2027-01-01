@@ -850,6 +850,7 @@ messages:
   all_user_overwrites_none: "此用户未做任何更改。"
   change_blocked_for_ip_user: "此 Pod 不允许未登录时进行更改。请登录以添加或更改数据。"
   request_not_permitted: "此请求不被允许，因此未做任何更改。请登录并以 POST 请求发送更改。"
+  request_body_too_big: "更改超过了 z$VarValueCheck$z MB 的上限，因此未保存任何内容。请分成较小的部分保存。"
   url_user_not_session_user: "此链接是为 ID 为 z$VarObjId$z 的用户创建的，因此页面按您所见的样子显示。"
   change_blocked_cross_origin: "此更改请求已被拦截，因为它并非来自本网站。请从 zukunft.com 应用程序中重试。"
   change_blocked_session_token: "此更改请求已被拦截，因为它未携带您会话的安全令牌，例如因为会话已过期。请重新加载页面并重试。"

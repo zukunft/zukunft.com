@@ -23,6 +23,11 @@ final class CfgXmlSerializerTest extends TestCase
     private const string XML_NAME = self::XML_HEAD . self::NODES_START . '<' . json_fields::NAME . '>'
         . word_names::PI . '</' . json_fields::NAME . '>' . self::NODES_END;
     private const string XML_EMPTY = self::XML_HEAD . self::NODES_START . self::NODES_END;
+    // a text with each character that xml reserves and the same text as xml writes it
+    private const string TEXT_RESERVED = 'd\'un <b> & "c"';
+    private const string TEXT_ESCAPED = 'd&apos;un &lt;b&gt; &amp; &quot;c&quot;';
+    // a key that would close the node and open another one
+    private const string KEY_UNSAFE = 'name><script';
 
     public function test_generate_valid_xml_from_array(): void
     {
@@ -44,6 +49,21 @@ final class CfgXmlSerializerTest extends TestCase
         $test_name = 'an object without vars has only the nodes block';
         $xml = xml_serializer::generate_valid_xml_from_obj(new stdClass());
         $this->assertSame(self::XML_EMPTY, $xml, $test_name);
+    }
+
+    public function test_reserved_characters(): void
+    {
+        $test_name = 'the characters that xml reserves are written with the names that xml defines';
+        $xml = xml_serializer::generate_valid_xml_from_array([json_fields::NAME => self::TEXT_RESERVED]);
+        $this->assertStringContainsString('>' . self::TEXT_ESCAPED . '<', $xml, $test_name);
+
+        $test_name = 'an xml reader gets the original text';
+        $text = (string)simplexml_load_string($xml)->{json_fields::NAME};
+        $this->assertSame(self::TEXT_RESERVED, $text, $test_name);
+
+        $test_name = 'a key that is no xml name is written with the default node name';
+        $xml = xml_serializer::generate_valid_xml_from_array([self::KEY_UNSAFE => word_names::PI]);
+        $this->assertSame(self::XML_LIST, $xml, $test_name);
     }
 
 }

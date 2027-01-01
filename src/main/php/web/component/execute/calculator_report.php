@@ -68,6 +68,7 @@ use DateTime;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
+use WeakMap;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -149,13 +150,19 @@ class calculator_report
     private bool $wide_on_landscape = false;
     // the parts of each table of the html that is added, by the path of the table within the html (see table_parts)
     private array $tables = [];
-    // per-value_list cache of exchange rates indexed by currency code (see rate)
-    private array $rate_cache = [];
+    // per value list its exchange rates by currency code (see rate); by the list and not by its object id, because
+    // php uses the id of a deleted list again
+    private WeakMap $rate_cache;
     // the html wrapper to read a part of a page as utf-8
     const string DOM_PREFIX = '<?xml encoding="UTF-8"><div>';
     const string DOM_SUFFIX = '</div>';
     // the name of the pod in the footer of each page
     public string $pod_name = POD_NAME;
+
+    function __construct()
+    {
+        $this->rate_cache = new WeakMap();
+    }
 
     /**
      * @param word|triple|null $dbo the phrase of the page
@@ -418,8 +425,7 @@ class calculator_report
      */
     private function rate(string $currency, value_list $lst): ?float
     {
-        $list_id = spl_object_id($lst);
-        if (!array_key_exists($list_id, $this->rate_cache)) {
+        if (!isset($this->rate_cache[$lst])) {
             $rates = [];
             foreach ($lst->lst() as $val) {
                 // exactly these phrases, because the calculation uses this rate and not e.g. a dated rate of another source
@@ -434,9 +440,9 @@ class calculator_report
                     }
                 }
             }
-            $this->rate_cache[$list_id] = $rates;
+            $this->rate_cache[$lst] = $rates;
         }
-        return $currency == self::BASE_CURRENCY ? 1.0 : ($this->rate_cache[$list_id][$currency] ?? null);
+        return $currency == self::BASE_CURRENCY ? 1.0 : ($this->rate_cache[$lst][$currency] ?? null);
     }
 
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -16,6 +17,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 
@@ -311,10 +313,11 @@ final class CfgValueListTest extends TestCase
         $usr = CfgFormulaFixture::test_user();
         $other = new user();
         $other->set(users::SYSTEM_TEST_PARTNER_ID, users::SYSTEM_TEST_PARTNER_NAME);
+        $msg = new user_message($other);
         $wrd_pi = CfgListFixture::list_word($usr, word_names::PI_ID, word_names::PI);
         $val_lst = new value_list($usr);
         $val_lst->add($this->value_of($usr, values::PI_LONG, $wrd_pi));
-        $val_lst->filter_readable_by($other);
+        $val_lst->filter_readable_by($other, $msg);
         $val_cnt = $val_lst->count();
         $this->assertSame(1, $val_cnt, $test_name);
 
@@ -324,9 +327,35 @@ final class CfgValueListTest extends TestCase
         $val->set_share_id($sys->typ_lst->shr_typ->id(share_types::PRIVATE));
         $val_lst = new value_list($usr);
         $val_lst->add($val);
-        $val_lst->filter_readable_by($other);
+        $val_lst->filter_readable_by($other, $msg);
         $val_cnt = $val_lst->count();
         $this->assertSame(0, $val_cnt, $test_name);
+    }
+
+    public function test_load_sql_share_type(): void
+    {
+        $usr = new user();
+        $usr->set(users::SYSTEM_TEST_ID, users::SYSTEM_TEST_NAME);
+        $phr = CfgListFixture::list_word($usr, word_names::PI_ID, word_names::PI)->phrase();
+        // without the time values, which are not yet loaded by phrase, because their query names the time field twice
+        foreach ([value_types::NUMBER, value_types::TEXT, value_types::GEO] as $typ) {
+            $sql = new value_list($usr)->load_sql_by_phr(new sql_creator(), $phr, 0, 0, $typ)->sql;
+            // the part before the first select is only the name of the prepared query
+            $sql_parts = array_slice(explode('SELECT', $sql), 1);
+
+            $test_name = 'the share type of the owner is read for a ' . $typ->value . ' value that the user has not changed';
+            $this->assertStringContainsString('THEN s.share_type_id ELSE u.share_type_id END', $sql, $test_name);
+
+            // a union uses the field names of the first table for the rows of all tables
+            $test_name = 'the share type of a ' . $typ->value . ' value is at the same position for all tables';
+            $positions = [];
+            foreach ($sql_parts as $sql_part) {
+                $fld_lst = explode(',', explode(' FROM ', $sql_part)[0]);
+                $positions[] = array_keys(preg_grep('/share_type_id$/', array_map('trim', $fld_lst)));
+            }
+            $this->assertCount(1, $positions[0], $test_name);
+            $this->assertCount(1, array_unique($positions, SORT_REGULAR), $test_name);
+        }
     }
 
 }

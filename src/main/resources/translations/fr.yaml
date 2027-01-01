@@ -850,6 +850,7 @@ messages:
   all_user_overwrites_none: "Cet utilisateur n'a rien modifié."
   change_blocked_for_ip_user: "Ce pod n'autorise aucune modification sans connexion. Veuillez vous connecter pour ajouter ou modifier des données."
   request_not_permitted: "Cette requête n'est pas autorisée, rien n'a donc été modifié. Veuillez vous connecter et envoyer les modifications sous forme de requête POST."
+  request_body_too_big: "Les modifications dépassent la limite de z$VarValueCheck$z MB, rien n'a donc été enregistré. Veuillez les enregistrer en parties plus petites."
   url_user_not_session_user: "Ce lien a été créé pour l'utilisateur avec l'ID z$VarObjId$z, la page est donc affichée telle qu'elle apparaît pour vous."
   change_blocked_cross_origin: "Cette demande de modification a été bloquée, car elle ne provient pas de ce site. Veuillez réessayer depuis l'application zukunft.com."
   change_blocked_session_token: "Cette demande de modification a été bloquée, car elle ne contenait pas le jeton de sécurité de votre session, p. ex. parce que la session a expiré. Veuillez recharger la page et réessayer."

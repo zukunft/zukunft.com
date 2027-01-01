@@ -85,7 +85,7 @@ if ($db_con->is_open()) {
             $dsp_type = sys_log_list::DSP_ALL;
         }
         $page = max(0, $page);
-        $size = max(1, min($size, shared_config::ROW_LIMIT));
+        $size = max(1, min($size, sys_log_list::MAX_SIZE));
 
         $lst = new sys_log_list();
         $lst->set_user($load_usr);

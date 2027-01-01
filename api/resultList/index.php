@@ -121,7 +121,7 @@ if ($db_con->is_open()) {
                 $lst->filter_within_phrases(explode(",", $ctx_ids));
             }
             // drop the results the requesting user may not read (idor); see sandbox_multi::is_readable_by
-            $lst->filter_readable_by($usr);
+            $lst->filter_readable_by($usr, $msg);
             $sys->times->switch();
             // the frontend names the rows and the columns of a value table by the phrases of each
             // result, so the group phrases are loaded and emitted with the results, each phrase once
@@ -136,7 +136,7 @@ if ($db_con->is_open()) {
             $lst = new result_list($usr);
             $lst->load_by_ids($ids, $msg);
             // drop the results the requesting user may not read (idor); see sandbox_multi::is_readable_by
-            $lst->filter_readable_by($usr);
+            $lst->filter_readable_by($usr, $msg);
             $result = $lst->api_json([], $msg);
         } else {
             $msg->add_message_text('result or phrase id list is missing');

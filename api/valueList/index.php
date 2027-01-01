@@ -111,7 +111,7 @@ if ($db_con->is_open()) {
             $lst->load_by_phr_lst($phr_lst, $msg, true, page: $page, paged: true);
             // drop the values the requesting user may not read (idor); see value::is_readable_by
             $sys->times->switch(system_time_type::API_FILTER);
-            $lst->filter_readable_by($usr);
+            $lst->filter_readable_by($usr, $msg);
             $sys->times->switch();
             // the frontend names the rows and the columns of a value table by the phrases of each
             // value, so the group phrases are loaded and emitted with the values, and the source
@@ -127,7 +127,7 @@ if ($db_con->is_open()) {
             $lst->load_by_ids(explode(",", $id_lst), $msg);
             // drop the values the requesting user may not read, so listing ids cannot disclose
             // another user's private/personal value (idor); see value::is_readable_by
-            $lst->filter_readable_by($usr);
+            $lst->filter_readable_by($usr, $msg);
             $result = $lst->api_json([], $msg, $usr);
         } else {
             $msg->add_message_text('value or phrase id list is missing');

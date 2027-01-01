@@ -850,6 +850,7 @@ messages:
   all_user_overwrites_none: "Este usuario no ha cambiado nada."
   change_blocked_for_ip_user: "Este pod no permite cambios sin iniciar sesión. Inicie sesión para añadir o cambiar datos."
   request_not_permitted: "Esta solicitud no está permitida, por lo que no se ha cambiado nada. Inicie sesión y envíe los cambios como solicitud post."
+  request_body_too_big: "Los cambios superan el límite de z$VarValueCheck$z MB, por lo que no se ha guardado nada. Guárdelos en partes más pequeñas."
   url_user_not_session_user: "Este enlace se creó para el usuario con el id z$VarObjId$z, por lo que la página se muestra tal como la ve usted."
   change_blocked_cross_origin: "Esta solicitud de cambio se bloqueó porque no procede de este sitio. Vuelva a intentarlo desde la aplicación zukunft.com."
   change_blocked_session_token: "Esta solicitud de cambio se bloqueó porque no llevaba el token de seguridad de su sesión, p. ej. porque la sesión ha caducado. Vuelva a cargar la página e inténtelo de nuevo."

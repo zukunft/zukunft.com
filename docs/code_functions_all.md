@@ -2073,6 +2073,8 @@
     \-- id - section for function id not yet defined that it should be set and get in /formula/figure.php
     \-- obj_id - section for function obj_id not yet defined that it should be set and get in /formula/figure.php
     \-- is_readable_by - section for function is_readable_by is expected to be info in /formula/figure.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be set and get in /f
+            ormula/figure.php
     \-- number - section for function number not yet defined that it should be set and get in /formula/figure.php
     \-- last_update - section for function last_update not yet defined that it should be set and get in /formula/figure.
             php
@@ -3912,6 +3914,8 @@
     \-- share_type_name - section for function share_type_name not yet defined that it should be load types in /sandbox/
             sandbox_multi.php
     \-- is_readable_by - section for function is_readable_by is expected to be info in /sandbox/sandbox_multi.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be load types in /sa
+            ndbox/sandbox_multi.php
     \-- protection_type_code_id - section for function protection_type_code_id not yet defined that it should be load ty
             pes in /sandbox/sandbox_multi.php
     \-- protection_type_name - section for function protection_type_name not yet defined that it should be load types in
@@ -4237,6 +4241,7 @@
             lue.php
     \-- wrd_lst - section for function wrd_lst not yet defined that it should be load in /sandbox/sandbox_value.php
     \-- trp_lst - section for function trp_lst not yet defined that it should be load in /sandbox/sandbox_value.php
+    \-- is_own_only - section for function is_own_only is expected to be info in /sandbox/sandbox_value.php
     \-- log_add_value - section for function log_add_value is expected to be log in /sandbox/sandbox_value.php
     \-- sql_update_value - section for function sql_update_value not yet defined that it should be save in /sandbox/sand
             box_value.php
@@ -4590,6 +4595,9 @@
 \-- value_base
     \-- row_mapper_sandbox_multi - section for function row_mapper_sandbox_multi not yet defined that it should be const
             ruct and map in /value/value_base.php
+    \-- is_own_only - section for function is_own_only is expected to be info in /value/value_base.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be api in /value/val
+            ue_base.php
     \-- id - section for function id not yet defined that it should be set and get in /value/value_base.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /value/value_base.ph
             p
@@ -7699,6 +7707,8 @@
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
     \-- with_ids - section for function with_ids missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
+    \-- __construct - section for function __construct is expected to be construct and map in /component/execute/calcula
+            tor_report.php
     \-- pdf - section for function pdf missing in /component/execute/calculator_report.php
     \-- report_step - section for function report_step missing in /component/execute/calculator_report.php
     \-- add_footer - section for function add_footer missing in /component/execute/calculator_report.php
@@ -11141,6 +11151,7 @@
 \-- 
     \-- __construct
         \-- calculator - @param phrase $phr the phrase of the page e.g. example PV installation
+        \-- calculator_report - 
         \-- formula_calc - @param array $prior per phrase name of the page the phrase before it in its "is follower of" 
                 chain
         \-- number_format - @param formula_list|null $frm_lst the formulas that convert the units; null for the preloade
