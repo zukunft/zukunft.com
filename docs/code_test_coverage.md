@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-5202 of 7050 public functions have at least 2 unit test calls; the 1635 functions below do not; the 213 functions of the last section are called nowhere
+5203 of 7051 public functions have at least 2 unit test calls; the 1635 functions below do not; the 213 functions of the last section are called nowhere
 
 ## 696 functions of main backend have no test at all
 
@@ -841,7 +841,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- has_server - 0 unit test calls
 ```
 
-## 124 functions of frontend have no test at all
+## 123 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -952,7 +952,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- reset_body - 0 unit test calls
     \-- result_explain - 0 unit test calls
     \-- setup_body - 0 unit test calls
-    \-- signup_body - 0 unit test calls
     \-- simple_calculator_input - 0 unit test calls
     \-- simple_calculator_json - 0 unit test calls
     \-- simple_calculator_title - 0 unit test calls
@@ -1827,7 +1826,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- send - 1 unit test calls shared by 2 classes
 ```
 
-## 165 functions of frontend have incomplete tests
+## 166 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -1987,6 +1986,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_user - 1 unit test calls shared by 6 classes
 \-- system_page
     \-- about_body - 1 unit test calls shared by 2 classes
+    \-- signup_body - 1 unit test calls
     \-- undo - 2 unit test calls shared by 2 classes
     \-- value_details - 1 unit test calls
 \-- system_time_list

@@ -41,7 +41,6 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_HELPER . 'server_guard.php';
-include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 
@@ -50,7 +49,6 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
-use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -76,15 +74,10 @@ if ($db_con->is_open()) {
     $result = ''; // reset the json message string
 
     // get the parameters
-    $phr_id = $_GET[url_var::ID] ?? '';
-    $phr_name = $_GET[url_var::NAME] ?? '';
-    if ($phr_id == '' and $phr_name != '' and $usr->id > 0) {
-        $phr = new phrase($usr);
-        // in the language of the request, because the page shows the names in this language
-        $phr->load_by_name_in_language($phr_name, $msg);
-        if ($phr->id() != 0 and $phr->is_readable_by($usr)) {
-            $phr_id = (string)$phr->id();
-        }
+    $phd = new phrase_data();
+    $phr_id = null;
+    if ($usr->id > 0) {
+        $phr_id = $phd->requested_id($_GET, $msg);
     }
     $incl_res_text = $_GET[url_var::INCL_RESULTS] ?? '';
     $walk_text = $_GET[url_var::PHRASE_DATA_WALK] ?? '';
@@ -103,7 +96,9 @@ if ($db_con->is_open()) {
     $cac_key = '';
     // an object also without a user, so that the cache header can read why nothing has been cached
     $cac_page = new db_cache_page();
-    if ($usr->id > 0 and $walk != null) {
+    // without a user, with an unknown walk or an unknown name the result stays empty, which is no cached answer
+    $cac_ready = ($phr_id !== null and $walk != null);
+    if ($cac_ready) {
         $cac_par = [
             url_var::ID => $phr_id,
             url_var::PHRASE_DATA_WALK => $walk->value,
@@ -113,16 +108,13 @@ if ($db_con->is_open()) {
         $cac_page = new db_cache_page();
         $result = $cac_page->json_by_key($cac_key, $msg);
     }
-    // without a user or with an unknown walk the result stays empty, which is no cached answer
-    $cac_ready = ($usr->id > 0 and $walk != null);
     $cac_hit = ($cac_ready and $result !== null);
     if ($cac_ready and $result === null) {
         // the snap is taken before the data is read, so a change during the read outdates the entry
         $snap_time = new DateTime();
         // only an answer that is not cached gets the longer time of a big export (see phrase_data::MAX_TIME_SEC)
         set_time_limit(phrase_data::MAX_TIME_SEC);
-        $phd = new phrase_data();
-        $vars = $phd->export_json((int)$phr_id, $walk, $incl_res_text == url_var::TRUE, $msg);
+        $vars = $phd->export_json($phr_id, $walk, $incl_res_text == url_var::TRUE, $msg);
         $result = json_encode($vars);
         // e.g. the answer for an unknown phrase id is not cached, so that the phrase can be added later;
         // save_json refuses it and names the message as the reason

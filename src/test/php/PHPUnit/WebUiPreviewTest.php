@@ -76,10 +76,24 @@ final class WebUiPreviewTest extends TestCase
         $test_name = 'the confirm form keeps the exclusion, whose url key is a number for php';
         $msg = new user_message();
         $html = new html_base();
-        $url = [url_var::MASK => views::WORD_EDIT_ID, url_var::EXCLUDED => url_var::TRUE, self::KEY_QUOTE => ''];
+        $url = [
+            url_var::MASK => views::WORD_EDIT_ID,
+            url_var::NAME => word_names::ZH,
+            url_var::EXCLUDED => url_var::TRUE,
+            self::KEY_QUOTE => '',
+            url_var::DESCRIPTION => [triple_names::CITY_ZH_COM],
+        ];
         $pop_html = new ui_preview()->popup_changes($msg, $url, null, true);
         $field = $html->form_hidden(url_var::EXCLUDED, url_var::TRUE);
         $this->assertStringContainsString($field, $pop_html, $test_name);
+
+        $test_name = '... and a field with a text as url key';
+        $field = $html->form_hidden(url_var::NAME, word_names::ZH);
+        $this->assertStringContainsString($field, $pop_html, $test_name);
+
+        $test_name = '... but not a list';
+        $list_name = html_base::NAME . '="' . url_var::DESCRIPTION . '"';
+        $this->assertStringNotContainsString($list_name, $pop_html, $test_name);
 
         $test_name = '... but not a key that is no url var';
         $this->assertStringNotContainsString(htmlspecialchars(self::KEY_QUOTE), $pop_html, $test_name);

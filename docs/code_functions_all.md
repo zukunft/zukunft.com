@@ -2024,6 +2024,8 @@
     \-- add - section for function add not yet defined that it should be modify in /export/export_type_list.php
     \-- remove - section for function remove not yet defined that it should be modify in /export/export_type_list.php
 \-- phrase_data
+    \-- requested_id - section for function requested_id not yet defined that it should be export in /export/phrase_data
+            .php
     \-- export_json - section for function export_json is expected to be im- and export in /export/phrase_data.php
 \-- expression
     \-- term_id_list - section for function term_id_list not yet defined that it should be id lists in /formula/expressi
@@ -6811,6 +6813,9 @@
         \-- sandbox_link_list - drop the links the requesting user may not read,
                  so a list returned by the api never discloses
 \-- export
+    \-- requested_id
+        \-- phrase_data - the phrase that a request selects by the id or, without an id,
+                 by the name in the language of the request,
     \-- 1
         \-- translation_list - add the translation of each language that a user sees: the own row of the user,
                  else the standard

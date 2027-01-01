@@ -157,6 +157,37 @@ final class WebHtmlBaseFormTest extends TestCase
         $this->assertStringContainsString('name="' . url_var::UNLINK_PHRASE . '"', $hidden, $test_name);
     }
 
+    public function test_input(): void
+    {
+        $test_name = 'an input field with html code in the name shows it as text, also in the html id';
+        $html = new html_base();
+        $field = $html->input('_"><script>', msg_id::FORM_FIELD_NAME);
+        $this->assertStringNotContainsString('<script>', $field, $test_name);
+
+        $test_name = '... but the name of a url var is not changed';
+        $field = $html->input(url_var::UNLINK_PHRASE, msg_id::FORM_FIELD_NAME);
+        $this->assertStringContainsString('name="' . url_var::UNLINK_PHRASE . '"', $field, $test_name);
+    }
+
+    public function test_field_name_escaped(): void
+    {
+        $html = new html_base();
+        $create = [
+            'number' => fn(string $name) => $html->input_number($name, null, null, null, null),
+            'checkbox' => fn(string $name) => $html->input_checkbox($name, true, views::WORD_ADD),
+            'text' => fn(string $name) => $html->form_input(html_base::INPUT_TEXT, $name, '', word_names::MATH),
+        ];
+        foreach ($create as $type => $field_of) {
+            $test_name = 'a ' . $type . ' field with html code in the name shows it as text, also in the html id';
+            $field = $field_of('_"><script>');
+            $this->assertStringNotContainsString('<script>', $field, $test_name);
+
+            $test_name = '... but the name of a url var is not changed';
+            $field = $field_of(url_var::UNLINK_PHRASE);
+            $this->assertStringContainsString('name="' . url_var::UNLINK_PHRASE . '"', $field, $test_name);
+        }
+    }
+
     public function test_form_view_hidden(): void
     {
         $test_name = 'the view to return to is posted with the back prefix by the given form';

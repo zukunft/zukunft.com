@@ -39,6 +39,8 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'word.php';
@@ -109,6 +111,8 @@ use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
@@ -483,6 +487,25 @@ class update_put_write_tests
         $own_action = $put_body[json_fields::WORDS][0][json_fields::ACTION] ?? '';
         $t->assert($test_name, $own_action, update_put::UNCHANGED, test_base::TIMEOUT_LIMIT_DB_MULTI);
         $msg->reset();
+
+        // the api call of the own frontend for the other user, e.g. of the formula editor that loads a phrase by name
+        $phd_url = new html_base()->url_api($lib->class_to_api_route(phrase_data::class))
+            . url_var::PAR . http_build_query([url_var::NAME => word_names::TEST_ADD]);
+        if (POD_SECRET == '') {
+            $t->dsp_warning('the phrase data api is not tested with a private word, because the .env of this pod has no ' . ENV_POD_SECRET);
+        } else {
+            $test_name = 'the phrase data api does not find the private word of another user by its name';
+            $headers = rest_call::frontend_headers($phd_url, POD_SECRET, $t->usr_normal->id());
+            [, $answer] = $t->get_without_session($phd_url, $headers);
+            $answer_txt = json_decode($answer, true)[json_fields::MSG] ?? '';
+            $t->assert_text_contains($test_name, $answer_txt, $private_missing, $t::TIMEOUT_LIMIT_REST);
+            $t->assert_text_not_contains($test_name, $answer, word_names::TEST_ADD_COM);
+            $test_name = '... but the owner finds it';
+            $headers = rest_call::frontend_headers($phd_url, POD_SECRET, $t->usr1->id());
+            [, $answer] = $t->get_without_session($phd_url, $headers);
+            $sel_name = json_decode($answer, true)[json_fields::SELECTION][0][json_fields::NAME] ?? '';
+            $t->assert($test_name, $sel_name, word_names::TEST_ADD, $t::TIMEOUT_LIMIT_REST);
+        }
 
         // private again at the end, so that the delete below is the delete of a private word
         $wrd_id = $wrd->id();

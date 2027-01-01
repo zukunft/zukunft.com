@@ -1178,7 +1178,7 @@ class phrase extends combine_named
             // the wikidata item of the phrase needs no reference change
             if ($new_key != $old_key) {
                 $row_url = $this->wikidata_row_url($wd_ref, $new_key);
-                $result = array_merge($result, $row_url);
+                $result = array_replace($result, $row_url);
             }
         }
         return $result;
@@ -1255,7 +1255,8 @@ class phrase extends combine_named
         // name of a triple (see docs/llm/pending_prio_2.md "wikipedia refresh leftovers")
         $old_url = $old->to_url_array($msg);
         $back_url = $this->url_back_to_phrase($url_array);
-        $result = array_merge($back_url, $old_url, html_base::pre_url_array($old_url));
+        // array_merge would renumber the keys with only digits e.g. the old value of excluded
+        $result = array_replace($back_url, $old_url, html_base::pre_url_array($old_url));
         // like the confirm view of a form submit (see frontend::url_to_action)
         $result[url_var::ORIGIN_MASK] = $url_array[url_var::MASK] ?? $this->edit_view_id();
         $result[url_var::MASK] = html_base::view_for_url(views::CONFIRM_EDIT);

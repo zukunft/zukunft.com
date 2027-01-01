@@ -907,7 +907,8 @@ class a_selected_test extends all_unit_tests
             // and the start of a plain page before the setup with the steps of the setup
             // and the escaped name of an object
             // and the color mode of the page head and the user menu
-            //new base_ui_tests()->run($this);
+            // and the back target of the login and signup form (#593)
+            new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
             // the url var of the user to edit, whose view id has moved to url_var::view_id
             //new user_ui_tests()->run($this);
@@ -964,13 +965,15 @@ class a_selected_test extends all_unit_tests
             // the operands of the frontend calculation found by the index of formula_calc
             // the verdict undecided that the editor preview of the NPP vote shows by default
             // and the phrase data seed of a guest compared without its user id and name
-            //new use_case_ui_tests()->run($this);
+            // and the escaped label of the value input fields
+            new use_case_ui_tests()->run($this);
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             // the pdf report of three children is unchanged by its new progress steps
             new phrase_data_ui_tests()->run($this);
             // the login from the German start page returns to index_de.html
-            //new language_ui_tests()->run($this);
+            // and the confirm url of an undo
+            new language_ui_tests()->run($this);
             // task 6: the NPP page in German from the pod within the 30 s of php,
             // whose status line names the union of the values that runs e.g. value_list_by_phr_lst_all_p538
             //new language_ui_tests()->run_npp_ch_vote_pod($this);
