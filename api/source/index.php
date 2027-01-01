@@ -81,21 +81,21 @@ if ($db_con->is_open()) {
         $src = new source($load_usr);
         if ($src_id > 0) {
             $src->load_by_id($src_id, $msg);
-            if ($src->is_readable_by($usr)) {
+            if ($src->is_readable_by($load_usr)) {
                 $result = $src->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('Cannot load source because id, name and code id is missing');
             }
         } elseif ($src_name != '') {
             $src->load_by_name($src_name, $msg);
-            if ($src->is_readable_by($usr)) {
+            if ($src->is_readable_by($load_usr)) {
                 $result = $src->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('Cannot load source because id, name and code id is missing');
             }
         } elseif ($src_code_id != '') {
             $src->load_by_code_id($src_code_id, $msg);
-            if ($src->is_readable_by($usr)) {
+            if ($src->is_readable_by($load_usr)) {
                 $result = $src->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('Cannot load source because id, name and code id is missing');

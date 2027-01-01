@@ -498,14 +498,14 @@ class update_put
         if ($dbo instanceof value) {
             $db_val = new value($msg->usr);
             // the id of a value is the id of its phrase group, which the load keeps also if no row is found
-            if ($dbo->id() != 0 and $dbo->id() != '' and $db_val->load_by_id($dbo->id(), $msg) != 0) {
+            if ($dbo->id() != 0 and $dbo->id() != '' and $db_val->load_by_id($dbo->id(), $msg) != 0 and $db_val->is_readable_by($msg->usr)) {
                 $result = $db_val;
             }
         } else {
             $sim_msg = new user_message($msg->usr); // not reported, because a duplicate message only decides here if the row exists and the save reports it with its own check
             $sim = $dbo->get_similar($sim_msg);
             // e.g. a formula with the name of the word is not the row that the save of the word changes
-            if ($sim instanceof $dbo) {
+            if ($sim instanceof $dbo and $sim->is_readable_by($msg->usr)) {
                 $result = $sim;
             }
         }
@@ -686,6 +686,9 @@ class update_put
         $phr = new phrase($msg->usr);
         if ($id != 0) {
             $phr->load_by_id($id, $msg);
+            if ($phr->id() != 0 and !$phr->is_readable_by($msg->usr)) {
+                $phr = new phrase($msg->usr);
+            }
             if ($phr->id() == 0) {
                 $msg->add(msg_id::OBJECT_NOT_FOUND, [
                     msg_id::VAR_CLASS_NAME => $lib->class_to_name(phrase::class),
@@ -699,6 +702,9 @@ class update_put
                 $phr->load_by_id($phr_id, $msg);
             } else {
                 $phr->load_by_name($name, $msg);
+            }
+            if ($phr->id() != 0 and !$phr->is_readable_by($msg->usr)) {
+                $phr = new phrase($msg->usr);
             }
             if ($phr->id() == 0) {
                 $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);
