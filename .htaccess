@@ -24,9 +24,15 @@ RedirectMatch 404 ^/src/test/
 </FilesMatch>
 
 # the static offline fallback pages and the short urls of the pinned views of config.yaml
-# in the docroot have no file extension, so they are allowed by their exact names
+# in the docroot have no file extension, so they are allowed by their exact names;
+# and sent as html, because apache sends a file without extension without a content type,
+# which a browser shows as text if the pod sends the header "X-Content-Type-Options: nosniff"
+# (e.g. the apache config of the ansible role and of install.sh), so that e.g. /settings
+# showed the code of its forward page instead of the settings; ForceType needs the same
+# override FileInfo as the RedirectMatch rules of this file
 <FilesMatch "^(login|login_activate|logout|signup|settings|find|problems|pv|nnp|akw|nucleaire|nucleare|portfolio_split|company_sheet)$">
     Require all granted
+    ForceType text/html
 </FilesMatch>
 
 # Block dotfiles again after the allow-list, so that e.g. a dotfile ending
