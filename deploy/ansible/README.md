@@ -41,6 +41,11 @@ database with utf8mb4 and a user with all rights on this database only (for `loc
 after `mariadb.service`. The role creates the database and the user as the MariaDB root of
 Debian via `zukunft_mariadb_socket`; the program itself connects with `zukunft_db_user`.
 
+With postgres no MariaDB is installed and `install.sh` asks for no `MYSQL_*` key. The log shows
+the tasks of MariaDB only as skipped, and their names end with "skipped for postgres". Only
+`php-mysql` is installed also for postgres, because the unit tests of the check of the installed
+pod use the classes of mysqli.
+
 Set a `zukunft_manage_*` setting to false for a part that the provider manages itself:
 
 | setting | part | what the provider must do instead |

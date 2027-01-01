@@ -72,8 +72,9 @@ If it finds the `.env` and the program of an installed pod, it asks first:
   [Docker](#docker-installation), and then the check of the pod. All data and settings are kept. A pod whose install has
   stopped needs a `reinstall`
 - `reinstall`: asks all questions of a new install with the values of the `.env` as default, an empty answer also keeps an
-  existing password. Then it starts `uninstall.sh --with-data`, which asks for the name of the database before it removes
-  the pod with all its data, and installs the pod again. The `.env` is kept. Without
+  existing password. Then it starts `uninstall.sh --with-data` and gives it the name of the database as the answer,
+  because the new pod uses the same database. The uninstall saves each database to `/var/backups/zukunft` and removes
+  the pod with all its data, and the install sets up the pod again. The `.env` is kept. Without
   `/var/lib/zukunft/installed_pod` it removes only a dev pod: all files in `WWW_ROOT`, `ZUKUNFT_GIT_DIR` and the
   containers with their data. A postgres database on the server is then only replaced by a dev install with postgres and
   stays after an install with `docker`. A test or prod pod it does not remove
@@ -121,14 +122,18 @@ The install writes from its first step on what may be removed:
 | the docker containers of the pod | removed | removed |
 | the packages of the list | removed, but not the database server | removed, but not the server of another database |
 | the database (in docker its volume), `<name>_old` of `copy_prod_db.sh` and the database users | kept | removed |
+| a dump of each removed database in `/var/backups/zukunft`, not in docker | - | written before the removal |
 | the `.env` and `/etc/zukunft/db_setup.env` | kept | removed |
 
-`--with-data` needs the name of the database as confirmation and cannot be undone without a backup. The next install uses the
-values of a kept `.env` as default; from a dev to a dev pod it recreates the kept database, else it stops because the
-database exists.
+`--with-data` needs the name of the database as confirmation. Before it removes a database it saves it to
+`/var/backups/zukunft/<name>_<date>_<time>.dump` (MariaDB: `.sql`), which only root may read, and it keeps the database if
+the dump fails. `pg_restore -d <name> <dump>` as the user postgres reads a dump into an empty database, and
+`mariadb <name> < <dump>` as root a `.sql` dump of MariaDB. The docker volume is removed without a dump. The next install
+uses the values of a kept `.env` as default; from a dev to a dev pod it recreates the kept database, else it stops because
+the database exists.
 
-Always kept are `sudo`, a web root that is not the program of the install, the copies of a replaced `.env`, the files of the
-import of 0.0.2 and the settings of the removed packages in `/etc`.
+Always kept are `sudo`, a web root that is not the program of the install, the copies of a replaced `.env`, the dumps in
+`/var/backups/zukunft`, the files of the import of 0.0.2 and the settings of the removed packages in `/etc`.
 
 ## Upgrade from 0.0.2
 
