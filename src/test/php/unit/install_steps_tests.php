@@ -81,6 +81,9 @@ class install_steps_tests
     const string ANSIBLE_IMPORT = 'ansible.builtin.import_tasks';
     // the key of the tasks of a block e.g. the one whose rescue names the task that has stopped the install
     const string ANSIBLE_BLOCK = 'block';
+    // the key of the vars of a block e.g. the patterns of the result of the install, and of the name of a task
+    const string ANSIBLE_BLOCK_VARS = 'vars';
+    const string ANSIBLE_NAME = 'name';
     // the key of the command of a task with arguments e.g. the composer install with its folder
     const string ANSIBLE_CMD = 'cmd';
     // the key of the condition of a task and the conditions of an initial install with and without the tests
@@ -132,6 +135,26 @@ class install_steps_tests
     const int SAMPLE_INTERNAL_ERRORS = 2;
     // a line of the output that names a number of errors within the text of an error, so no line of the summary
     const string SAMPLE_ERROR_TEXT = 'ERROR internal the import has stopped after 3 test errors';
+    // the vars of the role with the patterns of the error texts and of the report of each script (report.yml)
+    const string ROLE_ERROR_PATTERN = 'zukunft_error_pattern';
+    const string ROLE_ERROR_LINE_BREAK = 'zukunft_error_line_break';
+    const string ROLE_LINE_SECONDS = 'zukunft_line_seconds';
+    const string ROLE_SUMMARY_BLOCK = 'zukunft_summary_block';
+    // an error as a test writes it, each line after the seconds since the start of the script and followed by the
+    // time of the test, and the same error as one line as the role shows it
+    const string SAMPLE_TIMED_ERROR = "42251.8770 ERROR a read test: \n42251.8770 diff: number 1 != 2, \n"
+        . "42251.8770 actual: 1, \n42251.8770 expected: 2\n42251.8770 , took 0.0444 seconds\n";
+    const array SAMPLE_ERROR_LINES = ['ERROR a read test: diff: number 1 != 2, actual: 1, expected: 2'];
+    // a line of a slow test that names an error, which is no error
+    const string SAMPLE_TIMEOUT_LINE = "42251.9200 timeout: the ERROR page is shown, took 0.0428 of max 0.03 sec\n";
+    // the summary of a test script after its tests (test_base::dsp_result) with the times by section
+    const string SAMPLE_SUMMARY_BLOCK = "120.5 seconds for testing zukunft.com\nload page: 2 sec\n"
+        . "9543 test cases at 03:37:00 2027-01-01\n1 timeouts\n0 test errors\n0 internal errors\n";
+    // a task name with an unquoted " #", which yaml reads as the start of a comment, so that the log shows only the
+    // start of the name e.g. "Check that no secret contains a"
+    const string ROLE_NAME_CUT_PATTERN = '/^\s*- name: [^"\'\n][^\n]* #/m';
+    const string SAMPLE_NAME_CUT = "- name: Check that no secret contains a # or a line break\n";
+    const array SAMPLE_NAMES_CUT = ['- name: Check that no secret contains a #'];
     // the last step of an install that changes the pod, because the reset, the tests and the full load may change the
     // ids of the views
     const string PINNED_PAGES_STEP = 'script/server_admin.sh update-pinned-pages';
@@ -602,6 +625,11 @@ class install_steps_tests
         . 'echo warning >&2; exit 3\'';
     const string SAMPLE_TEST_OUTPUT = "login\nwarning\n";
     const int SAMPLE_TEST_EXIT = 3;
+    // the var of the role that writes the output of a script without a password to a log, the log of the check of the
+    // installed pod, and the output of the sample test without the login
+    const string ROLE_OUTPUT_TO_LOG = 'zukunft_output_to_log';
+    const string ROLE_INSTALLATION_LOG = '/var/log/zukunft/test_installation.log';
+    const string SAMPLE_TEST_OUTPUT_NO_LOGIN = "warning\n";
     // an install with a log: a step, a command with more output than showLogEnd repeats, a question, a php script with
     // errors, a failed command with a password and the last message
     const string INSTALL_LOG = 'log' . DIRECTORY_SEPARATOR . 'install.log';
@@ -982,6 +1010,25 @@ class install_steps_tests
         // e.g. test.php that ends before the first test would else be a successful run
         $test_name = 'the role counts a script without a summary like a stopped one';
         $t->assert_text_contains($test_name, $role_text, self::ROLE_STOPPED);
+        // e.g. the install of 2027-01-01 counted 2 errors, but showed none, because a test writes each line after the
+        // seconds since the start of the script
+        $test_name = 'the role shows each error of a test with its values in one line, also after the line seconds';
+        $t->assert($test_name, $this->role_error_texts(self::SAMPLE_TIMED_ERROR), self::SAMPLE_ERROR_LINES);
+        // negative: a slow test is no error, also if its text names one
+        $test_name = '... but not a timeout that names an error';
+        $t->assert($test_name, $this->role_error_texts(self::SAMPLE_TIMEOUT_LINE), []);
+        // e.g. the times by section show why a check has taken 7.5 hours instead of two minutes
+        $test_name = 'the report of the role shows the summary of a test script with its times by section';
+        $summary_output = self::SAMPLE_TIMED_ERROR . self::SAMPLE_SUMMARY_BLOCK;
+        $t->assert($test_name, $this->role_summary($summary_output), self::SAMPLE_SUMMARY_BLOCK);
+        // negative: for a script without a summary the report shows the end of its output instead
+        $test_name = '... but no summary of a script that has written none';
+        $t->assert($test_name, $this->role_summary(self::SAMPLE_TIMED_ERROR), '');
+        // e.g. the log of 2027-01-01 named the check of the secrets only "Check that no secret contains a"
+        $test_name = 'no task name of the role is cut by a #, which yaml reads as the start of a comment';
+        $t->assert($test_name, $this->cut_task_names($this->role_tasks_text()), []);
+        $test_name = '... but an unquoted task name with a # is found';
+        $t->assert($test_name, $this->cut_task_names(self::SAMPLE_NAME_CUT), self::SAMPLE_NAMES_CUT);
 
         $t->subheader($ts . 'check of an installed pod');
         $t_pin = new test_pinned_ids();
@@ -2150,6 +2197,25 @@ class install_steps_tests
         $t->assert($test_name, (string)file_get_contents($folder . self::ROLE_TEST_LOG), self::SAMPLE_TEST_OUTPUT);
         $test_name = '... that only root can read';
         $t->assert($test_name, fileperms($folder . self::ROLE_TEST_LOG) & 0777, 0600);
+        // e.g. the check of the installed pod took 7.5 hours in the install of 2027-01-01 without a line on the pod
+        $test_name = 'the check of the installed pod writes its output to the log that the name of its task has';
+        $check_task = $this->step_task(test_files::ANSIBLE_MAIN_TASKS, self::INSTALLATION_CHECK_STEP);
+        $check_logs = $this->task_logs($check_task);
+        $t->assert($test_name, $check_logs, [self::ROLE_INSTALLATION_LOG, self::ROLE_INSTALLATION_LOG]);
+        // negative: the check needs no login
+        $test_name = '... but gets no password';
+        $check_stdin = $check_task[self::ANSIBLE_COMMAND][self::ANSIBLE_STDIN] ?? '';
+        $t->assert($test_name, $check_stdin, '');
+        $test_name = 'the role writes the output of a script without a password to its log and keeps the exit code';
+        $role_vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
+        $code = $role_vars[self::ROLE_OUTPUT_TO_LOG] . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $log_text = (string)file_get_contents($folder . self::ROLE_TEST_LOG);
+        $t->assert($test_name, $log_text, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
+        // negative: a password on stdin never reaches the script
+        $test_name = '... and never gives a password to the script';
+        $t->assert($test_name, $output, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
 
         $test_name = 'the program uses the password of its process if the .env has none';
         copy(ROOT_PATH . VERSION_FILE, $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR . VERSION_FILE);
@@ -3164,15 +3230,77 @@ class install_steps_tests
      */
     private function step_condition(string $task_file, string $step): string
     {
+        $task = $this->step_task($task_file, $step);
+        $result = (string)($task[self::ANSIBLE_WHEN] ?? '');
+        return $result;
+    }
+
+    /**
+     * @param string $task_file the path of the task file of the role with the block of the install
+     * @param string $step a script of the program that a task of the block runs e.g. self::INSTALLATION_CHECK_STEP
+     * @return array the task of the block that runs the script, also the import of a task file that runs it, or an
+     *               empty array if no task runs the script
+     */
+    private function step_task(string $task_file, string $step): array
+    {
         $tasks = yaml_parse_file($task_file);
-        $result = '';
+        $result = [];
         foreach ($tasks[0][self::ANSIBLE_BLOCK] ?? [] as $task) {
-            // also the condition of the import of a task file that runs the script
             $steps = $this->tasks_steps([$task], dirname($task_file));
             if (in_array($step, $steps)) {
-                $result = (string)($task[self::ANSIBLE_WHEN] ?? '');
+                $result = $task;
             }
         }
+        return $result;
+    }
+
+    /**
+     * @param array $task a task of the role e.g. the one of the check of the installed pod
+     * @return array the log on the pod that the name of the task has and the one that its command writes, in this order
+     */
+    private function task_logs(array $task): array
+    {
+        preg_match_all(self::ROLE_LOG_PATTERN, (string)($task[self::ANSIBLE_NAME] ?? ''), $named);
+        preg_match_all(self::ROLE_LOG_PATTERN, $this->task_command($task), $written);
+        $result = array_merge($named[0], $written[0]);
+        return $result;
+    }
+
+    /**
+     * @param string $output the output of a php script of the install e.g. of test.php
+     * @return array each error of the output as one line without the seconds of its lines, as the role shows it
+     */
+    private function role_error_texts(string $output): array
+    {
+        $vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
+        preg_match_all('/' . $vars[self::ROLE_ERROR_PATTERN] . '/m', $output, $matches);
+        $one_line = preg_replace('/' . $vars[self::ROLE_ERROR_LINE_BREAK] . '/', ' ', $matches[0]);
+        $result = preg_replace('/' . $vars[self::ROLE_LINE_SECONDS] . '/', '', $one_line);
+        return $result;
+    }
+
+    /**
+     * @param string $output the output of a php script of the install e.g. of test.php
+     * @return string the summary at the end of the output as the report of the role shows it, '' if it has none
+     */
+    private function role_summary(string $output): string
+    {
+        $vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
+        $result = '';
+        if (preg_match('/' . $vars[self::ROLE_SUMMARY_BLOCK] . '/m', $output, $matches) === 1) {
+            $result = $matches[0];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the text of task files of the role
+     * @return array the start of each task name up to an unquoted " #", where yaml cuts the name as a comment
+     */
+    private function cut_task_names(string $text): array
+    {
+        preg_match_all(self::ROLE_NAME_CUT_PATTERN, $text, $matches);
+        $result = $matches[0];
         return $result;
     }
 
