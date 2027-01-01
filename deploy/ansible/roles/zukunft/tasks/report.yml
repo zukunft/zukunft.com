@@ -1,0 +1,26 @@
+---
+# the report of each php script of the install that has run, because ansible shows the output of a script only at its
+# end and only if asked: where its complete output is, its exit code and its time, how many errors, timeouts and lines
+# it has written, and its summary with the times by section and the test cases (test_base::dsp_result), or else the
+# end of its output; for the block and the rescue of main.yml, whose vars it uses
+# only these parts of a result and by the position of the result, because the result of a test has the stdin with the
+# password; never a line that starts with the number of errors, because install.sh counts the errors of such a line
+
+- name: Show the report of each script of the install, the complete output of the tests is on the pod in /var/log/zukunft/
+  vars:
+    zukunft_run: "{{ zukunft_php_runs[item] }}"
+    zukunft_run_out: "{{ zukunft_run.stdout | default('') }}"
+    zukunft_run_log: "{{ zukunft_run.cmd | default([]) | join(' ') | regex_search('/var/log/zukunft/[a-z_]+[.]log') | default('', true) }}"
+    zukunft_run_summary: "{{ zukunft_run_out | regex_search(zukunft_summary_block, multiline=True) | default('', true) }}"
+    zukunft_run_errors: "{{ zukunft_run_out | regex_findall(zukunft_error_pattern, multiline=True) | length }}"
+    zukunft_run_timeouts: "{{ zukunft_run_out | regex_findall(zukunft_timeout_pattern, multiline=True) | length }}"
+    zukunft_run_lines:
+      - "the output is {{ 'in ' ~ zukunft_run_log ~ ' on the pod' if zukunft_run_log != '' else 'only in this report' }}"
+      - "exit code {{ zukunft_run.rc }}, started {{ zukunft_run.start | default('?') }}, ended {{ zukunft_run.end | default('?') }}, took {{ zukunft_run.delta | default('?') }}"
+      - "error texts: {{ zukunft_run_errors }}, timeouts: {{ zukunft_run_timeouts }}, lines of the output: {{ zukunft_run.stdout_lines | default([]) | length }}, lines on stderr: {{ zukunft_run.stderr_lines | default([]) | length }}"
+    zukunft_run_end: "{{ ['the summary of the script:'] + zukunft_run_summary.splitlines() if zukunft_run_summary != '' else ['no summary, the last lines of the output:'] + (zukunft_run.stdout_lines | default([]))[-20:] + (zukunft_run.stderr_lines | default([]))[-20:] }}"
+  ansible.builtin.debug:
+    msg: "{{ zukunft_run_lines + zukunft_run_end }}"
+  loop: "{{ zukunft_php_ran }}"
+  loop_control:
+    label: "{{ zukunft_php_runs[item].cmd | default([]) | join(' ') | regex_search('[^ ]+[.]php') | default('a script', true) }}"
