@@ -15,7 +15,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 
 2467 of 7043 public functions have at least 2 unit test calls; the 4360 functions below do not; the 216 functions of the last section are called nowhere
 
-## 1630 functions of main backend have no test at all
+## 1628 functions of main backend have no test at all
 
 ```
 \-- access_log
@@ -542,13 +542,11 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- preview_of_phrase - 0 unit test calls
 \-- ip_range
     \-- get_similar - 0 unit test calls shared by 14 classes
-    \-- includes - 0 unit test calls shared by 2 classes
     \-- load_by_ip_addresses - 0 unit test calls
     \-- load_sql - 0 unit test calls shared by 46 classes
     \-- load_sql_by_ip_addresses - 0 unit test calls
     \-- sql_insert_key_field - 0 unit test calls shared by 9 classes
 \-- ip_range_list
-    \-- includes - 0 unit test calls shared by 2 classes
     \-- load_sql_obj_vars - 0 unit test calls shared by 3 classes
 \-- job
     \-- change_by_user - 0 unit test calls
