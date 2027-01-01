@@ -3627,11 +3627,13 @@ enum messages: string
     case NAVBAR_IMPORT_USERS = 'navbar_import_users';
     case NAVBAR_LOGIN = 'navbar_login';
     case NAVBAR_SIGNUP = 'navbar_signup';
-    // the switch between the dark and the light mode of the user menu (see html_base::theme_switch)
+    // the switch between the dark, the light and the color mode of the user menu (see html_base::theme_switch)
     case NAVBAR_DARK_MODE = 'navbar_dark_mode';
     case NAVBAR_DARK_MODE_TIP = 'navbar_dark_mode_tip';
     case NAVBAR_LIGHT_MODE = 'navbar_light_mode';
     case NAVBAR_LIGHT_MODE_TIP = 'navbar_light_mode_tip';
+    case NAVBAR_COLOR_MODE = 'navbar_color_mode';
+    case NAVBAR_COLOR_MODE_TIP = 'navbar_color_mode_tip';
     case NAVBAR_SETTINGS = 'navbar_settings';
     // the job dashboard of a logged-in user (views::USER_JOBS, see system_page::user_jobs)
     case NAVBAR_JOBS = 'navbar_jobs';

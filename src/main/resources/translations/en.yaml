@@ -1397,6 +1397,8 @@ messages:
   navbar_dark_mode_tip: "show the pages with light text on a dark background and keep this for your next visits"
   navbar_light_mode: "Light mode"
   navbar_light_mode_tip: "show the pages with dark text on a light background and keep this for your next visits"
+  navbar_color_mode: "Color mode"
+  navbar_color_mode_tip: "show the pages in the blue design and keep this for your next visits"
   navbar_settings: "Settings"
   navbar_jobs: "Jobs"
   navbar_dashboard: "Dashboard"

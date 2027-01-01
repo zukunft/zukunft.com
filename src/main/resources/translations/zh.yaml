@@ -727,6 +727,8 @@ messages:
   navbar_dark_mode_tip: "以深色背景上的浅色文字显示页面，并在您今后访问时保持此设置"
   navbar_light_mode: "浅色模式"
   navbar_light_mode_tip: "以浅色背景上的深色文字显示页面，并在您今后访问时保持此设置"
+  navbar_color_mode: "彩色模式"
+  navbar_color_mode_tip: "以蓝色设计显示页面，并在您今后访问时保持此设置"
   navbar_settings: "设置"
   navbar_jobs: "任务"
   navbar_dashboard: "仪表板"

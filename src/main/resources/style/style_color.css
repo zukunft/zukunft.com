@@ -1,0 +1,134 @@
+/* the design of the color mode of the user (def::MODE_COLOR), based on docs/design_proposal */
+/* only the color mode loads this file, after style_html.css, so no rule changes another mode */
+/* the colours are the css variables of the page head (def::COLOR_MODE_COLOURS), so this file has no colour value */
+
+/* base */
+body {
+    text-align: start; /* one left edge that the eye can follow instead of centred text */
+    line-height: 1.55;
+}
+
+.main-container :is(h1, h2, h3, h4, h5) {
+    color: var(--page-deep);
+}
+
+a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid var(--page-warning);
+    outline-offset: 2px;
+}
+
+/* header */
+.site-header {
+    background: var(--page-white);
+}
+
+:is(.view-menu, .lang-menu, .user-menu) > summary {
+    padding: 0.5rem 0.75rem; /* large enough for a finger */
+    border-radius: 6px;
+}
+
+:is(.view-menu, .lang-menu, .user-menu) > summary:hover {
+    background: var(--page-menu);
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* content: one maximal width; the login and signup pages stay centred and a calculator has its own width */
+.main-container > *:not(.logo-section, .search-section, .cta-section, .use-case) {
+    width: 100%;
+    max-width: 72rem;
+}
+
+.main-container > :is(.logo-section, .search-section, .cta-section) {
+    text-align: center;
+}
+
+.main-container > .text-center {
+    text-align: start !important; /* wins over the bootstrap class */
+    padding-inline: 0; /* the same left edge as the text below */
+}
+
+/* the title of a page and the explanation below it, e.g. of the start page */
+.main-container > .text-center h4 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.main-container > .text-center h4 a {
+    color: inherit;
+}
+
+.main-container > .text-center + p {
+    font-size: 1.1rem;
+    padding-inline-end: max(0px, 100% - 46rem); /* short enough lines to read */
+}
+
+.heading-line {
+    justify-content: flex-start;
+}
+
+/* tables: digits of the same width, so that the numbers of a column can be compared */
+.main-container .table {
+    font-variant-numeric: tabular-nums;
+}
+
+.main-container .table th {
+    border-bottom: 2px solid var(--page-deep);
+    color: var(--page-label);
+    vertical-align: bottom;
+}
+
+.main-container .table tr:hover > td {
+    background-color: var(--page-panel); /* keeps the bar */
+}
+
+.main-container .table .num {
+    text-align: end;
+}
+
+@media (min-width: 768px) {
+    .main-container .table .num {
+        padding-inline-end: 1.5rem; /* a gap to the text of the next column */
+    }
+
+    /* the number as a bar behind it; its length --v is written by value_list::table_html */
+    .main-container .table td.num {
+        background: linear-gradient(to right, var(--page-highlight) calc(var(--v, 0) * 100%), transparent 0) no-repeat 0 50% / calc(100% - 1rem) 62%;
+    }
+}
+
+/* calculators */
+.use-case .panel {
+    border-radius: 10px;
+}
+
+.use-case h2 {
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* only an outline for a preset that is not chosen, so that the chosen one is seen */
+.use-case .panel .btn:not(.active, [type="submit"]) {
+    background: var(--page-white);
+    color: var(--page-link) !important; /* wins over the white text of .btn */
+    box-shadow: inset 0 0 0 1px var(--page-input);
+}
+
+.use-case input[type="range"] {
+    accent-color: var(--btn-main);
+}
+
+.site-footer {
+    background: var(--page-panel);
+    border-top: 1px solid var(--page-border);
+    color: var(--page-label);
+    text-align: center;
+}

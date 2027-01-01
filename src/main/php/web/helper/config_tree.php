@@ -123,6 +123,7 @@ class config_tree
     const array MODE_OPTIONS = [
         def::MODE_LIGHT => msg_id::CONFIG_MODE_LIGHT,
         def::MODE_DARK => msg_id::CONFIG_MODE_DARK,
+        def::MODE_COLOR => msg_id::NAVBAR_COLOR_MODE,
     ];
 
 

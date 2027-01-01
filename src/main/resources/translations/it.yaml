@@ -727,6 +727,8 @@ messages:
   navbar_dark_mode_tip: "mostra le pagine con testo chiaro su sfondo scuro e lo mantiene per le prossime visite"
   navbar_light_mode: "Modalità chiara"
   navbar_light_mode_tip: "mostra le pagine con testo scuro su sfondo chiaro e lo mantiene per le prossime visite"
+  navbar_color_mode: "Modalità a colori"
+  navbar_color_mode_tip: "mostra le pagine con il design blu e lo mantiene per le prossime visite"
   navbar_settings: "Impostazioni"
   navbar_jobs: "Lavori"
   navbar_dashboard: "Cruscotto"

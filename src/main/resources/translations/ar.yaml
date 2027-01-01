@@ -727,6 +727,8 @@ messages:
   navbar_dark_mode_tip: "عرض الصفحات بنص فاتح على خلفية داكنة والاحتفاظ بذلك لزياراتك القادمة"
   navbar_light_mode: "الوضع الفاتح"
   navbar_light_mode_tip: "عرض الصفحات بنص داكن على خلفية فاتحة والاحتفاظ بذلك لزياراتك القادمة"
+  navbar_color_mode: "وضع الألوان"
+  navbar_color_mode_tip: "عرض الصفحات بالتصميم الأزرق والاحتفاظ بذلك لزياراتك القادمة"
   navbar_settings: "الإعدادات"
   navbar_jobs: "المهام"
   navbar_dashboard: "لوحة المعلومات"

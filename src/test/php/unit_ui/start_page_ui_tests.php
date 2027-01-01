@@ -42,6 +42,8 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::SHARED_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'table_forms.php';
@@ -63,13 +65,17 @@ include_once test_paths::CREATE . 'test_phrases.php';
 include_once test_paths::CREATE . 'test_values.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
+use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
@@ -87,6 +93,8 @@ class start_page_ui_tests
 
     // the snapshot name of the default start page, followed by the url vars of a selection
     const string FILE_NAME = 'start_page';
+    // the end of the snapshot name of a page in the color mode (def::MODE_COLOR)
+    const string COLOR_SUFFIX = '_color';
     // an explanation of the start view like the description of the pinned view of config.yaml
     const string INTRO_TEXT = 'This is a priority list of the biggest global issues to solve.';
     // the explanation in German like the description below the code id of German of the pinned view of config.yaml
@@ -138,12 +146,22 @@ class start_page_ui_tests
                     $page_html = $list->start_list($dto_ui, $msg, $url_array);
                     $t->html_start_page_test($html->text_h2($file_name) . $page_html, $file_name, $msg);
                     $this->assert_selection($t, $page_html, $file_name, $size, $tiers, $variance, $form, $problems, $msg);
-                    $files[] = test_paths::RESOURCE . test_paths::HTML . test_paths::START_PAGE . $file_name . test_files::HTML;
+                    $files[] = $this->snapshot_path($file_name);
                     $msg->reset();
                 }
             }
         }
+        $color_file = $this->color_mode_test($t, $dto_ui, $t_val, $msg);
+        $files[] = $this->snapshot_path($color_file);
         $this->delete_unused_snapshots($t, $files);
+
+        // the cleanup of the snapshots keeps the hand made target of a page
+        $test_name = 'the hand made target of a page is kept';
+        $sample_path = $this->snapshot_path($color_file . test_files::SAMPLE_SUFFIX);
+        $t->assert_true($test_name, $t->is_kept_snapshot($sample_path));
+        // negative: the page of a selection that is not offered any more is not kept
+        $test_name = '... but not the page itself';
+        $t->assert_false($test_name, $t->is_kept_snapshot($this->snapshot_path($color_file)));
 
         // the explanation of the start view from the config is below the title of the table and above the table
         $test_name = 'the explanation of the start view is below the title of the table';
@@ -180,6 +198,49 @@ class start_page_ui_tests
         $cfg = $t_val->config_start_intro_de_ui('', self::INTRO_TEXT_DE);
         $intro_none = $list->start_intro_text($cfg, null, self::INTRO_LANGUAGES);
         $t->assert_null($test_name, $intro_none);
+    }
+
+    /**
+     * the start page of a user in the color mode with the major columns, the variance and the explanation, compared
+     * with a snapshot next to its hand made targets start_page_dlc_3_dlv_1_dla_table_color_sample.html and _de_sample.html
+     *
+     * @param test_cleanup $t the test environment
+     * @param data_object $dto_ui the request cache with the ranking
+     * @param test_values $t_val to create the config with the color mode
+     * @param user_message $msg the messages of the rendering, shown in the snapshot
+     * @return string the snapshot name
+     */
+    private function color_mode_test(
+        test_cleanup $t,
+        data_object  $dto_ui,
+        test_values  $t_val,
+        user_message $msg
+    ): string
+    {
+        global $ui_sys;
+
+        $list = new ui_list();
+        $url_array = $this->selection_url(null, value_list_ui::COLUMN_TIERS_EX_MAIN, url_var::TRUE, table_forms::TABLE);
+        $file_name = $this->selection_file($url_array) . self::COLOR_SUFFIX;
+        $intro_html = $list->start_intro(self::INTRO_TEXT);
+        // the mode changes the page head and adds the bars to the table
+        $cfg_keep = $ui_sys->cfg;
+        $cfg_lst = $t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_COLOR);
+        $ui_sys->cfg = new config_ui($cfg_lst->api_json([api_types::INCL_PHRASES]));
+        $page_html = $list->start_list($dto_ui, $msg, $url_array, $intro_html);
+        $t->html_start_page_test($page_html, $file_name, $msg);
+        $ui_sys->cfg = $cfg_keep;
+        $msg->reset();
+        return $file_name;
+    }
+
+    /**
+     * @param string $file_name the snapshot name e.g. "start_page_dls_20_dla_chart"
+     * @return string the path of the snapshot in the start_page resource folder
+     */
+    private function snapshot_path(string $file_name): string
+    {
+        return test_paths::RESOURCE . test_paths::HTML . test_paths::START_PAGE . $file_name . test_files::HTML;
     }
 
     /**

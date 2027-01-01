@@ -727,6 +727,8 @@ messages:
   navbar_dark_mode_tip: "die Seiten mit heller Schrift auf dunklem Hintergrund zeigen und das für die nächsten Besuche behalten"
   navbar_light_mode: "Heller Modus"
   navbar_light_mode_tip: "die Seiten mit dunkler Schrift auf hellem Hintergrund zeigen und das für die nächsten Besuche behalten"
+  navbar_color_mode: "Farbiger Modus"
+  navbar_color_mode_tip: "die Seiten im blauen Design zeigen und das für die nächsten Besuche behalten"
   navbar_settings: "Einstellungen"
   navbar_jobs: "Aufträge"
   navbar_dashboard: "Dashboard"

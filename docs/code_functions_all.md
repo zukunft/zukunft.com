@@ -8687,6 +8687,7 @@
             php
     \-- theme_mode - section for function theme_mode not yet defined that it should be header & footer in /html/html_bas
             e.php
+    \-- is_color_mode - section for function is_color_mode is expected to be info in /html/html_base.php
     \-- theme_colours - section for function theme_colours not yet defined that it should be header & footer in /html/ht
             ml_base.php
     \-- navbar - section for function navbar not yet defined that it should be header & footer in /html/html_base.php
@@ -12740,8 +12741,11 @@
         \-- html_base - the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colou
                 r mode):
     \-- theme_mode
-        \-- html_base - @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.
-                colour mode)
+        \-- html_base - @return int the dark,
+                 light or color mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
+    \-- is_color_mode
+        \-- html_base - @return bool true if the user has chosen the color mode,
+                 whose additional rules are in files::STYLE_COLOR
     \-- theme_colours
         \-- html_base - the css variables of a colour group of config.yaml with a light and a dark colour per variable
     \-- navbar

@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2469 of 7042 public functions have at least 2 unit test calls; the 4357 functions below do not; the 216 functions of the last section are called nowhere
+2469 of 7043 public functions have at least 2 unit test calls; the 4358 functions below do not; the 216 functions of the last section are called nowhere
 
 ## 1628 functions of main backend have no test at all
 
@@ -1849,7 +1849,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- code_id_to_id - 0 unit test calls
 ```
 
-## 841 functions of frontend have no test at all
+## 842 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2121,6 +2121,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_style_code - 0 unit test calls
     \-- icon_link - 0 unit test calls
     \-- input_password - 0 unit test calls
+    \-- is_color_mode - 0 unit test calls
     \-- label_lan - 0 unit test calls
     \-- lf - 0 unit test calls
     \-- logo_big - 0 unit test calls
