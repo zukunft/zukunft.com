@@ -90,7 +90,11 @@ class calculator
     // asks for the same phrases per cell, but the request cache does not change during a page
     private array $cached_by_id = [];
     private array $triples_by_id = [];
+    private ?array $triples_to_by_id = null;
     private array $kinds_by_id = [];
+    private array $acronym_by_id = [];
+    private ?array $repeated_ids = null;
+    private array $properties_by_id = [];
 
     /**
      * @param phrase $phr the phrase of the page e.g. example PV installation
@@ -798,11 +802,11 @@ class calculator
     function row_phrases(phrase $phr, array $seen = []): array
     {
         $below = [];
-        foreach ($this->cac->lst() as $trp) {
+        foreach ($this->triples_to($phr) as $trp) {
             $vrb_code = $trp->is_triple() ? $trp->get_verb()?->get_code_id() : null;
             $from = $trp->is_triple() ? $trp->get_from() : null;
             $is_level = ($vrb_code == verbs::IS or $vrb_code == verbs::PART);
-            if ($is_level and $from != null and $trp->get_to()?->id() == $phr->id() and !in_array($from->id(), $seen)) {
+            if ($is_level and $from != null and !in_array($from->id(), $seen)) {
                 $below[] = $this->cached($from);
             }
         }
@@ -831,8 +835,13 @@ class calculator
      */
     private function is_repeated(?phrase $phr): bool
     {
-        $ids = array_map(fn(phrase $rep) => $rep->id(), $this->repeated_phrases());
-        return $phr != null and in_array($phr->id(), $ids);
+        if ($this->repeated_ids === null) {
+            $this->repeated_ids = [];
+            foreach ($this->repeated_phrases() as $rep) {
+                $this->repeated_ids[$rep->id()] = true;
+            }
+        }
+        return $phr != null and isset($this->repeated_ids[$phr->id()]);
     }
 
     /**
@@ -861,9 +870,9 @@ class calculator
         if (!array_key_exists($phr->id(), $this->kinds_by_id)) {
             $result = [];
             $repeated = $this->is_repeated($phr);
-            foreach ($this->cac->lst() as $trp) {
+            foreach ($this->triples_to($phr) as $trp) {
                 if ($trp->is_triple() and $trp->get_verb()?->get_code_id() == verbs::IS
-                    and $trp->get_to()?->id() == $phr->id() and $trp->get_from() != null) {
+                    and $trp->get_from() != null) {
                     $kind = $this->cached($trp->get_from());
                     if (!$repeated or $this->is_instance($phr, $kind)) {
                         $result[] = $kind;
@@ -996,18 +1005,42 @@ class calculator
 
     /**
      * @param phrase $phr a phrase e.g. January
+     * @return phrase[] the triples pointing to this phrase, indexed once from the request cache
+     */
+    private function triples_to(phrase $phr): array
+    {
+        if ($this->triples_to_by_id === null) {
+            $this->triples_to_by_id = [];
+            foreach ($this->cac->lst() as $trp) {
+                if ($trp->is_triple()) {
+                    $to = $trp->get_to();
+                    if ($to != null) {
+                        $this->triples_to_by_id[$to->id()][] = $trp;
+                    }
+                }
+            }
+        }
+        return $this->triples_to_by_id[$phr->id()] ?? [];
+    }
+
+    /**
+     * @param phrase $phr a phrase e.g. January
      * @return string|null the name of the phrase that is an acronym for it e.g. Jan or null if it has none
      */
     private function acronym(phrase $phr): ?string
     {
-        $result = null;
-        foreach ($this->cac->lst() as $trp) {
-            if ($result == null and $trp->is_triple() and $trp->get_verb()?->get_code_id() == verbs::ACRONYM
-                and $trp->get_to()?->id() == $phr->id() and $trp->get_from() != null) {
-                $result = $this->cached($trp->get_from())->name();
+        $phr_id = $phr->id();
+        if (!array_key_exists($phr_id, $this->acronym_by_id)) {
+            $result = null;
+            foreach ($this->triples_to($phr) as $trp) {
+                if ($result == null and $trp->get_verb()?->get_code_id() == verbs::ACRONYM
+                    and $trp->get_from() != null) {
+                    $result = $this->cached($trp->get_from())->name();
+                }
             }
+            $this->acronym_by_id[$phr_id] = $result;
         }
-        return $result;
+        return $this->acronym_by_id[$phr_id];
     }
 
     /**
@@ -1019,12 +1052,18 @@ class calculator
     {
         $result = null;
         if ($phr != null) {
-            foreach ($this->triples_from($phr) as $trp) {
-                $to = $trp->get_to();
-                if ($result == null and $to != null and $this->cached($to)->name() == $keyword) {
-                    $result = $trp;
+            $phr_id = $phr->id();
+            if (!array_key_exists($phr_id, $this->properties_by_id)) {
+                $map = [];
+                foreach ($this->triples_from($phr) as $trp) {
+                    $to = $trp->get_to();
+                    if ($to != null) {
+                        $map[$this->cached($to)->name()] ??= $trp;
+                    }
                 }
+                $this->properties_by_id[$phr_id] = $map;
             }
+            $result = $this->properties_by_id[$phr_id][$keyword] ?? null;
         }
         return $result;
     }
