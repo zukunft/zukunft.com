@@ -107,4 +107,56 @@ final class ApiTypeListTest extends TestCase
         $this->assertTrue($related_test->test_mode(), $test_name);
     }
 
+    public function test_set_positive_and_negative(): void
+    {
+        $test_name = 'the set types are included';
+        $lst = new api_type_list();
+        $lst->set([api_types::INCL_PHRASES, api_types::INCL_SOURCES]);
+        $this->assertTrue($lst->include_phrases(), $test_name);
+        $this->assertTrue($lst->include_sources(), $test_name);
+
+        $test_name = 'a set removes the types that have been listed before';
+        $lst->set([api_types::INCL_SOURCES]);
+        $this->assertFalse($lst->include_phrases(), $test_name);
+        $this->assertTrue($lst->include_sources(), $test_name);
+
+        $test_name = 'an empty set includes nothing';
+        $lst->set([]);
+        $this->assertSame([], $lst->lst, $test_name);
+        $this->assertFalse($lst->include_sources(), $test_name);
+    }
+
+    public function test_getters_of_similar_types_differ(): void
+    {
+        $test_name = 'the terms do not include the views';
+        $lst = new api_type_list([api_types::INCL_TERMS]);
+        $this->assertTrue($lst->include_terms(), $test_name);
+        $this->assertFalse($lst->include_views(), $test_name);
+
+        $test_name = 'the views do not include the terms';
+        $lst = new api_type_list([api_types::INCL_VIEWS]);
+        $this->assertTrue($lst->include_views(), $test_name);
+        $this->assertFalse($lst->include_terms(), $test_name);
+
+        $test_name = 'the phrase names do not name each phrase once';
+        $lst = new api_type_list([api_types::PHRASE_NAMES]);
+        $this->assertTrue($lst->phrase_names(), $test_name);
+        $this->assertFalse($lst->phrases_once(), $test_name);
+
+        $test_name = 'the phrases named once do not include the phrase names';
+        $lst = new api_type_list([api_types::PHRASES_ONCE]);
+        $this->assertTrue($lst->phrases_once(), $test_name);
+        $this->assertFalse($lst->phrase_names(), $test_name);
+
+        $test_name = 'the excluded objects do not include only their ids';
+        $lst = new api_type_list([api_types::WITH_EXCLUDED]);
+        $this->assertTrue($lst->with_excluded(), $test_name);
+        $this->assertFalse($lst->with_excluded_id(), $test_name);
+
+        $test_name = 'the ids of the excluded objects do not include the excluded objects';
+        $lst = new api_type_list([api_types::WITH_EXCLUDED_ID]);
+        $this->assertTrue($lst->with_excluded_id(), $test_name);
+        $this->assertFalse($lst->with_excluded(), $test_name);
+    }
+
 }

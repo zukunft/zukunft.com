@@ -764,7 +764,7 @@ class convert_wikipedia_table
             if ($tbl_str != '') {
 
                 // jump over the style to the first header row
-                while (substr($tbl_str, 0, 1) != self::COL_MAKER_HEADER) {
+                while ($tbl_str !== '' and substr($tbl_str, 0, 1) != self::COL_MAKER_HEADER) {
                     $tbl_str = $lib->str_right_of($tbl_str, self::ROW_END);
                 }
 
@@ -796,10 +796,11 @@ class convert_wikipedia_table
                         if (str_contains($row_entry, self::COL_MAKER_INNER)) {
                             $row_remaining = $row_entry;
                             while (str_contains($row_remaining, self::COL_MAKER_INNER)) {
-                                $row_entry = $lib->str_left_of($row_entry, self::COL_MAKER_INNER);
-                                $row_in = $this->add_cell($row_in, $row_entry, $spans);
+                                $cell = $lib->str_left_of($row_remaining, self::COL_MAKER_INNER);
+                                $row_in = $this->add_cell($row_in, $cell, $spans);
                                 $row_remaining = $lib->str_right_of($row_remaining, self::COL_MAKER_INNER);
                             }
+                            $row_in = $this->add_cell($row_in, $row_remaining, $spans);
                         } else {
                             $row_in = $this->add_cell($row_in, $row_entry, $spans);
                         }

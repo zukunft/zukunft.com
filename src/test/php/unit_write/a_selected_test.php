@@ -103,6 +103,7 @@ include_once test_paths::UNIT_UI . 'horizontal_ui_tests.php';
 include_once test_paths::UNIT_UI . 'job_ui_tests.php';
 include_once test_paths::UNIT_UI . 'reference_ui_tests.php';
 include_once test_paths::UNIT_UI . 'component_ui_tests.php';
+include_once test_paths::UNIT_UI . 'config_tree_ui_tests.php';
 include_once test_paths::UNIT_UI . 'wikidata_import_ui_tests.php';
 include_once test_paths::UNIT_UI . 'language_ui_tests.php';
 include_once test_paths::UNIT_UI . 'localhost_ui_tests.php';
@@ -245,6 +246,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\horizontal_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\job_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\reference_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\component_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\config_tree_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\wikidata_import_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\language_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\localhost_ui_tests;
@@ -412,7 +414,7 @@ class a_selected_test extends all_unit_tests
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
         //new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
-        //new system_tests()->run($this);
+        new system_tests()->run($this);
         // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
         //new config_tests()->run($this);
         // only an admin or the system saves an ip range, also by the import (security finding 3)
@@ -426,7 +428,7 @@ class a_selected_test extends all_unit_tests
         //new change_link_validation_tests()->run($this);
         // a database reset only in dev and no setup outside dev of a database that has tables
         // and the tests that write test rows only once on a test or prod pod
-        new sql_tests()->run($this);
+        //new sql_tests()->run($this);
         // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
         // that cannot be written is noted once per time window in the text error log and a text error log that cannot
         // be written in the log of php; the status line of a slow api call names the last data step and sql;
@@ -440,22 +442,23 @@ class a_selected_test extends all_unit_tests
         // and the role writes the pages of the pinned views in every initial install
         // and the copy of the prod database to test and the rules of the web application firewall
         // and only the process of the tests gets the password of the admin for the login of the web tests
-        new install_steps_tests()->run($this);
+        //new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
         // title of the start view, and the request that the web application firewall must refuse
-        new pod_check_tests()->run($this);
+        //new pod_check_tests()->run($this);
         // the results of the test groups that run beside the unit tests and the view tests of each group
         // and the timeout limit times the parallel groups
         // and the detail of a calculator step in the progress line, built only if the line is written
         //new test_processes_tests()->run($this);
         // the PHPUnit tests within test.php, so that they count in docs/code_test_coverage.md
+        // and the exchange rates, the images and the invalid texts of a pdf report
         new phpunit_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         // and the delete of a link with another statement name than the add
-        new change_log_tests()->run($this);
+        //new change_log_tests()->run($this);
         // the row_id of a job as text
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         //new job_tests()->run($this);
@@ -468,7 +471,7 @@ class a_selected_test extends all_unit_tests
         //new user_tests()->run($this);
         //new user_list_tests()->run($this);
         // the backend update of a text id object
-        new base_object_tests()->run($this);
+        //new base_object_tests()->run($this);
         // the translation code of sandbox moved to sandbox_translation (group translation wave 1)
         // and a sandbox row of another owner without a warning that the user ids do not match
         //new sandbox_tests()->run($this);
@@ -494,7 +497,7 @@ class a_selected_test extends all_unit_tests
         // and the add form without a from phrase writes no warning
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         // and a list in the url is no from phrase, no to phrase and no plural
-        new triple_tests()->run($this);
+        //new triple_tests()->run($this);
         // a triple with the link of another triple and another name, also if the other triple is added after the first check
         // and the usage check of a delete counts also the triples that the user has excluded (security finding 16)
         //new triple_list_tests()->run($this);
@@ -517,13 +520,13 @@ class a_selected_test extends all_unit_tests
         // the translations of a reference via sandbox_translation (group translation wave 1)
         // and the user row of a reference without the type, the phrase and the source
         //new ref_tests()->run($this);
-        //new wikipedia_tests()->run($this);
+        new wikipedia_tests()->run($this);
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
         // and the source in the changed fields of a value compared with the standard row
         // and the pod settings without a database read
-        //new value_tests()->run($this);
+        new value_tests()->run($this);
         // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
-        //new value_list_tests()->run($this);
+        new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
@@ -531,7 +534,7 @@ class a_selected_test extends all_unit_tests
         // the formulas of a phrase and of a phrase list ordered by their id
         //new formula_list_tests()->run($this);
         // a formula link type with a phrase type is saved by the setup before the phrase types are loaded
-        new formula_link_tests()->run($this);
+        //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);
@@ -539,7 +542,7 @@ class a_selected_test extends all_unit_tests
         //new result_tests()->run($this);
         // the order of the chain of a value update job, also with a variance bound that seems to use itself
         // and with an annual number that is no operand of a formula of the months
-        new result_list_tests()->run($this);
+        //new result_list_tests()->run($this);
         // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
@@ -561,7 +564,7 @@ class a_selected_test extends all_unit_tests
         //new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         // and an answer that cannot be saved is reported without a php warning
-        new wikidata_tests()->run($this);
+        //new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
@@ -856,7 +859,7 @@ class a_selected_test extends all_unit_tests
             //new element_list_read_tests()->run($this);
             // the previous row and the operands of the split walk read from the stored rows and the results that a
             // value update job calculates again
-            new element_group_read_tests()->run($this);
+            //new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
             //new view_read_tests()->run($this);
             //new view_list_read_tests()->run($this);
@@ -887,7 +890,7 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             // and the system formulas of api/typeLists ordered by their id
-            //new api_tests()->run($this);
+            new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
 
@@ -903,6 +906,7 @@ class a_selected_test extends all_unit_tests
             // the digits of a chemical formula as subscript and the end of the status lines with the api answer
             // and the start of a plain page before the setup with the steps of the setup
             // and the escaped name of an object
+            // and the color mode of the page head and the user menu
             //new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
             // the url var of the user to edit, whose view id has moved to url_var::view_id
@@ -912,7 +916,7 @@ class a_selected_test extends all_unit_tests
             // only the change or the delete of a word needs its id (url_is_change_action)
             // the verb edit icon only for an admin (security finding 6)
             // a list in the url is no name, no description and no plural
-            new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
+            //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
@@ -931,8 +935,10 @@ class a_selected_test extends all_unit_tests
             // a value with the source "my estimates" is assumed and lists no source
             // and the name of a source that is not public is not sent to another user
             //new value_ui_tests()->run($this);
+            // the bars behind the numbers of a value table in the color mode
             //new value_list_ui_tests()->run($this);
-            //new start_page_ui_tests()->run($this);
+            // the start page in the color mode and the hand made samples that the cleanup keeps
+            new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
             //new formula_list_ui_tests()->run($this);
             // the conversion of a unit for the script with the id of the other unit, which a converted unit links to
@@ -946,12 +952,12 @@ class a_selected_test extends all_unit_tests
             //new figure_list_ui_tests()->run($this);
             //new term_ui_tests()->run($this);
             //new term_list_ui_tests()->run($this);
-            new view_ui_tests()->run($this, $ui);
+            //new view_ui_tests()->run($this, $ui);
             //new view_list_ui_tests()->run($this);
             // the title of a component page, the name of an object and the cancel button of a confirm page write no warning
             // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
             // and an empty view or component of the url of a component link is not set
-            new component_ui_tests()->run($this);
+            //new component_ui_tests()->run($this);
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
@@ -961,7 +967,7 @@ class a_selected_test extends all_unit_tests
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             // the pdf report of three children is unchanged by its new progress steps
-            //new phrase_data_ui_tests()->run($this);
+            new phrase_data_ui_tests()->run($this);
             // the login from the German start page returns to index_de.html
             //new language_ui_tests()->run($this);
             // task 6: the NPP page in German from the pod within the 30 s of php,
@@ -972,6 +978,7 @@ class a_selected_test extends all_unit_tests
             //new sys_log_ui_tests()->run($this);
             // the job row shows a tag of the user name as text (security finding 4)
             //new job_ui_tests()->run($this);
+            // the color mode in the selection of the settings page
             //new config_tree_ui_tests()->run($this);
             //new localhost_ui_tests()->run($this);
             //new start_ui_tests()->run($this);
@@ -1027,10 +1034,16 @@ class a_selected_test extends all_unit_tests
 
             // run the selected db write tests
             //new value_by_id_write_tests()->run($this);
+            // the private word of another user can neither be linked nor read by an update put message
+            new update_put_write_tests()->run_private($this);
+            // the private value of the owner is hidden from another user and never handed over
+            // after the value that the first user has removed, because its exclusion must not hide the value that is added again
+            new value_write_tests()->run_del_owner_change($this);
+            new value_write_tests()->run_private($this);
             //new update_put_write_tests()->run_use_case($this);
             //new update_put_write_tests()->run_npp_vote($this);
             //new update_put_write_tests()->run_notes_and_sources($this);
-            //new update_put_write_tests()->run_scenarios($this);
+            new update_put_write_tests()->run_scenarios($this);
             //new update_put_write_tests()->run_npp_links($this);
             // the test entries for the write tests like in test.php (all_unit_write_tests)
             //$t_db->create_test_db_entries($this);
@@ -1104,10 +1117,10 @@ class a_selected_test extends all_unit_tests
             //new job_write_tests()->run_list($this);
             // the value update job of a user value as the job runner executes it, with the user results
             // and a job of two values that needs a second run or whose first value is missing
-            new job_write_tests()->run_value_chain($this);
+            //new job_write_tests()->run_value_chain($this);
             // the daily status report with the consistency check, but without sending a mail
             // and no report without a mail server
-            new job_write_tests()->run_status_report($this);
+            //new job_write_tests()->run_status_report($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);

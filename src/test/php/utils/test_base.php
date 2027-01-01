@@ -7574,9 +7574,11 @@ class test_base
      * @param string $url the complete url of the entry point
      * @param string $body the posted body
      * @param string $token the anti csrf token sent in its header, empty to send none
+     * @param int $timeout the seconds to wait for the answer, at least the time limit of the assert, because a request
+     *                     that curl ends has no status and holds the session until the pod has answered it
      * @return array the http status code as text e.g. "403", which an assert compares, and the answer
      */
-    function post_with_session(string $url, string $body, string $token): array
+    function post_with_session(string $url, string $body, string $token, int $timeout = self::TIMEOUT_LIMIT_LONG): array
     {
         global $sys;
 
@@ -7588,7 +7590,7 @@ class test_base
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
-        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        curl_setopt($curl, CURLOPT_TIMEOUT, $timeout);
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
@@ -8488,9 +8490,7 @@ class test_base
      */
     function delete_path_file(string $file_path): void
     {
-        // an exception is kept, because it is not written by a test of this run, but is still
-        // the expected result of a test e.g. the initial test page
-        if (!in_array(basename($file_path), test_files::SNAPSHOT_KEEP)) {
+        if (!$this->is_kept_snapshot($file_path)) {
             if (test_files::AUTO_UPDATE_TEST_FILES) {
                 log_warning('orphaned test snapshot – consider deleting: ' . $file_path);
                 if (test_files::AUTO_UPDATE_TEST_FILES) {
@@ -8498,6 +8498,18 @@ class test_base
                 }
             }
         }
+    }
+
+    /**
+     * @param string $file_path absolute path to the html snapshot file
+     * @return bool true if no test writes the file, but it is still needed: an expected result e.g. the initial test
+     *              page or a hand made target page
+     */
+    function is_kept_snapshot(string $file_path): bool
+    {
+        $is_sample = str_ends_with($file_path, test_files::SAMPLE_SUFFIX . test_files::HTML);
+        $is_kept = ($is_sample or in_array(basename($file_path), test_files::SNAPSHOT_KEEP));
+        return $is_kept;
     }
 
     /**

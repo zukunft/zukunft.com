@@ -28,6 +28,28 @@ final class UrlVarTest extends TestCase
     private const int ROW_CHANGED = 4;
     private const int ROW_DELETED = 5;
     private const int ROW_DELETED_NO_REF = 6;
+    // the system views of a pod whose views are loaded, here only the word edit view
+    private const array LOADED_VIEWS = [views::WORD_EDIT_ID => views::WORD_EDIT];
+
+    // the frontend cache and the system object of the request, which a test replaces by stubs with the loaded views
+    private mixed $ui_sys_before = null;
+    private mixed $sys_before = null;
+
+    protected function setUp(): void
+    {
+        global $ui_sys;
+        global $sys;
+        $this->ui_sys_before = $ui_sys ?? null;
+        $this->sys_before = $sys ?? null;
+    }
+
+    protected function tearDown(): void
+    {
+        global $ui_sys;
+        global $sys;
+        $ui_sys = $this->ui_sys_before;
+        $sys = $this->sys_before;
+    }
 
     public function test_without_secrets_masks_secret_keys_only(): void
     {
@@ -215,5 +237,71 @@ final class UrlVarTest extends TestCase
         $test_name = 'the variance is shown by its flag if hidden by default';
         $variance = url_var::show_variance([url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE], false);
         $this->assertTrue($variance, $test_name);
+    }
+
+    public function test_view_id(): void
+    {
+        $test_name = 'the id of a view that the frontend has loaded is found by its code id';
+        global $ui_sys;
+        global $sys;
+        $sys = null;
+        $ui_sys = (object)['typ_lst_cache' => $this->type_cache(self::LOADED_VIEWS)];
+        $msk_id = url_var::view_id(views::WORD_EDIT);
+        $this->assertSame(views::WORD_EDIT_ID, $msk_id, $test_name);
+
+        $test_name = 'the id of a view that the backend has loaded is found by its code id';
+        $ui_sys = null;
+        $sys = (object)['typ_lst' => $this->type_cache(self::LOADED_VIEWS)];
+        $msk_id = url_var::view_id(views::WORD_EDIT);
+        $this->assertSame(views::WORD_EDIT_ID, $msk_id, $test_name);
+
+        $test_name = 'a view that is not loaded has no id';
+        $msk_id = url_var::view_id(views::WORD_DEL);
+        $this->assertSame(0, $msk_id, $test_name);
+
+        $test_name = 'no view has an id if the views are not loaded';
+        $sys = null;
+        $msk_id = url_var::view_id(views::WORD_EDIT);
+        $this->assertSame(0, $msk_id, $test_name);
+    }
+
+    public function test_is_view_unknown(): void
+    {
+        // without the loaded views an id can be any view
+        $test_name = 'a view id is unknown if the views are not loaded';
+        global $ui_sys;
+        global $sys;
+        $ui_sys = null;
+        $sys = null;
+        $unknown = url_var::is_view_unknown(views::WORD_EDIT_ID);
+        $this->assertTrue($unknown, $test_name);
+
+        $test_name = 'a view id is known if the views are loaded';
+        $ui_sys = (object)['typ_lst_cache' => $this->type_cache(self::LOADED_VIEWS)];
+        $unknown = url_var::is_view_unknown(views::WORD_EDIT_ID);
+        $this->assertFalse($unknown, $test_name);
+
+        $test_name = 'a view code id is no unknown view id';
+        $ui_sys = null;
+        $unknown = url_var::is_view_unknown(views::WORD_EDIT);
+        $this->assertFalse($unknown, $test_name);
+    }
+
+    /**
+     * @param array $msk_code_ids the code id of each system view by its database id
+     * @return object a stub of the type cache that has loaded these system views
+     */
+    private function type_cache(array $msk_code_ids): object
+    {
+        return new class ($msk_code_ids) {
+            public function __construct(private readonly array $msk_code_ids)
+            {
+            }
+
+            public function view_code_ids(): array
+            {
+                return $this->msk_code_ids;
+            }
+        };
     }
 }

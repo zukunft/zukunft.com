@@ -45,6 +45,7 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::EXPORT . 'xml_serializer.php';
 
+use stdClass;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\user_service;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -78,8 +79,11 @@ class xml extends user_service
 
         // create the xml
         $xml_generator = new xml_serializer;
-        $std_class = json_decode(json_encode($export_obj));
-        $result .= $xml_generator->generate_valid_xml_from_obj($std_class);
+        $json = json_encode($export_obj);
+        $std_class = ($json !== false) ? json_decode($json) : null;
+        if ($std_class instanceof stdClass) {
+            $result .= $xml_generator->generate_valid_xml_from_obj($std_class);
+        }
         log_debug($result);
 
         return $result;

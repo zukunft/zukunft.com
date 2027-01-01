@@ -333,7 +333,6 @@ class word_list extends list_named
           $wrd = New word;
           if ($wrd_id > 0) {
             $wrd->id = $wrd_id;
-            $wrd->usr = $this->user();
             $wrd->load();
           }
         }

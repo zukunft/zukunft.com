@@ -125,6 +125,7 @@ class value_time extends value_base
         source_fields::FLD_ID,
         fields::FLD_LAST_UPDATE,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
     // all database field names excluding the id used to identify if there are some user-specific changes

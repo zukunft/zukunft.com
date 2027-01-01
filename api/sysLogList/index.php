@@ -80,12 +80,19 @@ if ($db_con->is_open()) {
     $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
     if ($load_usr->is_admin() or $load_usr->is_system()) {
 
+        $allowed_dsp = [sys_log_list::DSP_ALL, sys_log_list::DSP_MY, sys_log_list::DSP_OTHER];
+        if (!in_array($dsp_type, $allowed_dsp, true)) {
+            $dsp_type = sys_log_list::DSP_ALL;
+        }
+        $page = max(0, $page);
+        $size = max(1, min($size, sys_log_list::MAX_SIZE));
+
         $lst = new sys_log_list();
         $lst->set_user($load_usr);
         $lst->dsp_type = $dsp_type;
         $lst->page = $page;
         $lst->size = $size;
-        $lst->load_all($msg);
+        $lst->load($msg);
         $result = $lst->api_json([api_types::HEADER], $msg, $load_usr);
     } else {
         $msg->add(msg_id::SYS_LOG_LIST_ONLY_ADMIN, []);

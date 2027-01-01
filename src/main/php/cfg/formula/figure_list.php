@@ -237,13 +237,14 @@ class figure_list extends sandbox_list
      * discloses another user's non-public value/result (see figure::is_readable_by)
      *
      * @param user|null $usr the user who has requested to read the list
+     * @param user_message $msg to report a failed read of an own number, because its figure is missing in the list
      * @return figure_list this list with only the figures readable by the given user
      */
-    function filter_readable_by(?user $usr): figure_list
+    function filter_readable_by(?user $usr, user_message $msg): figure_list
     {
         $result = array();
         foreach ($this->lst() as $fig) {
-            if ($fig->is_readable_by($usr)) {
+            if ($fig->reduce_to_readable($usr, $msg)) {
                 $result[] = $fig;
             }
         }

@@ -2073,6 +2073,8 @@
     \-- id - section for function id not yet defined that it should be set and get in /formula/figure.php
     \-- obj_id - section for function obj_id not yet defined that it should be set and get in /formula/figure.php
     \-- is_readable_by - section for function is_readable_by is expected to be info in /formula/figure.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be set and get in /f
+            ormula/figure.php
     \-- number - section for function number not yet defined that it should be set and get in /formula/figure.php
     \-- last_update - section for function last_update not yet defined that it should be set and get in /formula/figure.
             php
@@ -2621,6 +2623,7 @@
     \-- fill_from_api_json - section for function fill_from_api_json not yet defined that it should be load in /helper/t
             ype_lists.php
     \-- load - section for function load not yet defined that it should be load in /helper/type_lists.php
+    \-- empty_lists - section for function empty_lists not yet defined that it should be load in /helper/type_lists.php
     \-- api_json - section for function api_json not yet defined that it should be api in /helper/type_lists.php
     \-- load_dummy - section for function load_dummy is expected to be load in /helper/type_lists.php
 \-- type_object
@@ -3911,6 +3914,8 @@
     \-- share_type_name - section for function share_type_name not yet defined that it should be load types in /sandbox/
             sandbox_multi.php
     \-- is_readable_by - section for function is_readable_by is expected to be info in /sandbox/sandbox_multi.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be load types in /sa
+            ndbox/sandbox_multi.php
     \-- protection_type_code_id - section for function protection_type_code_id not yet defined that it should be load ty
             pes in /sandbox/sandbox_multi.php
     \-- protection_type_name - section for function protection_type_name not yet defined that it should be load types in
@@ -4236,6 +4241,7 @@
             lue.php
     \-- wrd_lst - section for function wrd_lst not yet defined that it should be load in /sandbox/sandbox_value.php
     \-- trp_lst - section for function trp_lst not yet defined that it should be load in /sandbox/sandbox_value.php
+    \-- is_own_only - section for function is_own_only is expected to be info in /sandbox/sandbox_value.php
     \-- log_add_value - section for function log_add_value is expected to be log in /sandbox/sandbox_value.php
     \-- sql_update_value - section for function sql_update_value not yet defined that it should be save in /sandbox/sand
             box_value.php
@@ -4589,6 +4595,9 @@
 \-- value_base
     \-- row_mapper_sandbox_multi - section for function row_mapper_sandbox_multi not yet defined that it should be const
             ruct and map in /value/value_base.php
+    \-- is_own_only - section for function is_own_only is expected to be info in /value/value_base.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be api in /value/val
+            ue_base.php
     \-- id - section for function id not yet defined that it should be set and get in /value/value_base.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /value/value_base.ph
             p
@@ -5450,6 +5459,9 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- empty_lists
+        \-- type_lists - the type lists that have no entry e.g. after a load that has stopped at an empty list,
+                 because a
     \-- load_main_data
         \-- known_phrases - read the main data from the cache file, because reading the json files takes much longer,
                  or else from the json
@@ -7695,6 +7707,8 @@
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
     \-- with_ids - section for function with_ids missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
+    \-- __construct - section for function __construct is expected to be construct and map in /component/execute/calcula
+            tor_report.php
     \-- pdf - section for function pdf missing in /component/execute/calculator_report.php
     \-- report_step - section for function report_step missing in /component/execute/calculator_report.php
     \-- add_footer - section for function add_footer missing in /component/execute/calculator_report.php
@@ -8687,6 +8701,7 @@
             php
     \-- theme_mode - section for function theme_mode not yet defined that it should be header & footer in /html/html_bas
             e.php
+    \-- is_color_mode - section for function is_color_mode is expected to be info in /html/html_base.php
     \-- theme_colours - section for function theme_colours not yet defined that it should be header & footer in /html/ht
             ml_base.php
     \-- navbar - section for function navbar not yet defined that it should be header & footer in /html/html_base.php
@@ -11136,6 +11151,7 @@
 \-- 
     \-- __construct
         \-- calculator - @param phrase $phr the phrase of the page e.g. example PV installation
+        \-- calculator_report - 
         \-- formula_calc - @param array $prior per phrase name of the page the phrase before it in its "is follower of" 
                 chain
         \-- number_format - @param formula_list|null $frm_lst the formulas that convert the units; null for the preloade
@@ -12740,8 +12756,11 @@
         \-- html_base - the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colou
                 r mode):
     \-- theme_mode
-        \-- html_base - @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.
-                colour mode)
+        \-- html_base - @return int the dark,
+                 light or color mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
+    \-- is_color_mode
+        \-- html_base - @return bool true if the user has chosen the color mode,
+                 whose additional rules are in files::STYLE_COLOR
     \-- theme_colours
         \-- html_base - the css variables of a colour group of config.yaml with a light and a dark colour per variable
     \-- navbar

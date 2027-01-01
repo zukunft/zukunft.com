@@ -135,7 +135,8 @@ class import_file
         $store_time_pct = $cfg->get_by([triples::OBJECT_STORING, triples::TIME_PERCENT, words::IMPORT], def::FALLBACK_PERCENT_STEP);
 
         // indicate to the user that the import has started
-        $size = filesize($filename);
+        $raw_size = is_file($filename) ? filesize($filename) : false;
+        $size = ($raw_size !== false) ? $raw_size : 0;
         // the speed is configured in MB per second, so without the conversion the estimate was a million times too long
         $imp->est_time_total = import::est_time_by_size($size, $total_bytes_per_sec);
         $imp->est_time_read = $imp->est_time_total * $read_time_pct / 100;

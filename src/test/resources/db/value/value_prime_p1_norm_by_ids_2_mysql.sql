@@ -7,6 +7,7 @@ PREPARE value_prime_p1_norm_by_ids_2 FROM
                source_id,
                last_update,
                excluded,
+               share_type_id,
                protect_id,
                user_id
           FROM values_prime
@@ -23,6 +24,7 @@ PREPARE value_prime_p1_norm_by_ids_2 FROM
                source_id,
                last_update,
                excluded,
+               share_type_id,
                protect_id,
                user_id
           FROM values_prime

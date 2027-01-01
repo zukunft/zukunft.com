@@ -108,6 +108,8 @@ if ($db_con->is_open()) {
     if ($cac_ready and $result === null) {
         // the snap is taken before the data is read, so a change during the read outdates the entry
         $snap_time = new DateTime();
+        // only an answer that is not cached gets the longer time of a big export (see phrase_data::MAX_TIME_SEC)
+        set_time_limit(phrase_data::MAX_TIME_SEC);
         $phd = new phrase_data();
         $vars = $phd->export_json((int)$phr_id, $walk, $incl_res_text == url_var::TRUE, $msg);
         $result = json_encode($vars);
