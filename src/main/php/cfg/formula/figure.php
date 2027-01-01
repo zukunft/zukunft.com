@@ -247,6 +247,19 @@ class figure extends combine_object
     }
 
     /**
+     * remove what the user may not read from the value of this figure (see value_base::reduce_to_readable)
+     *
+     * @param user|null $usr the user who has requested to read this figure
+     * @param user_message $msg to report a problem of the database read
+     * @return bool true if there is something left that can be shown to the user
+     */
+    function reduce_to_readable(?user $usr, user_message $msg): bool
+    {
+        $obj = $this->obj();
+        return ($obj instanceof sandbox_multi) ? $obj->reduce_to_readable($usr, $msg) : $this->is_readable_by($usr);
+    }
+
+    /**
      * @return float|null with the value either from the formula result or the db value from a user or source
      */
     function number(): ?float

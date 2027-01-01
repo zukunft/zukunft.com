@@ -76,14 +76,14 @@ if ($db_con->is_open()) {
         $cmp = new component($load_usr);
         if ($cmp_id > 0) {
             $cmp->load_by_id($cmp_id, $msg);
-            if ($cmp->is_readable_by($usr)) {
+            if ($cmp->is_readable_by($load_usr)) {
                 $result = $cmp->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('component id or name is missing');
             }
         } elseif ($cmp_name != '') {
             $cmp->load_by_name($cmp_name, $msg);
-            if ($cmp->is_readable_by($usr)) {
+            if ($cmp->is_readable_by($load_usr)) {
                 $result = $cmp->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('component id or name is missing');

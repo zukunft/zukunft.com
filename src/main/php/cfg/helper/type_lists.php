@@ -88,6 +88,7 @@ include_once paths::MODEL_USER . 'user_status_list.php';
 include_once paths::MODEL_USER . 'user_list.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_type_list;
@@ -126,6 +127,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_sys_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_type_list;
 use Zukunft\ZukunftCom\main\php\api\api_message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 
@@ -626,6 +628,23 @@ class type_lists
         }
         */
 
+        return $result;
+    }
+
+    /**
+     * the type lists that have no entry e.g. after a load that has stopped at an empty list, because a
+     * load reports an empty list only by its result, so that the caller can name exactly what is missing
+     *
+     * @return array the class name of each type list of this object without entry e.g. ['phrase_types']
+     */
+    function empty_lists(): array
+    {
+        $result = [];
+        foreach (get_object_vars($this) as $lst) {
+            if ($lst instanceof type_list and $lst->is_empty()) {
+                $result[] = library::class_to_name($lst::class);
+            }
+        }
         return $result;
     }
 

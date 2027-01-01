@@ -74,6 +74,7 @@ include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
@@ -95,6 +96,7 @@ use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
@@ -447,9 +449,16 @@ class update_put
         $class = $dbo::class;
         $saved = new $class($msg->usr);
         $saved->load_by_id($dbo->id(), $msg);
+        // before the api json, because of the private value of another user only the own number is shown
+        $readable = $this->is_shown($saved, $msg);
         // with the excluded objects, because the api json of an excluded object is empty
         $typ_lst = [api_types::WITH_EXCLUDED];
         $after = $saved->api_json_array($typ_lst, $msg);
+        // a row that existing has hidden is not shown after the save either, because the save has filled the
+        // fields that the message does not set e.g. the description from the private row of another user
+        if ($db_obj === null and !$readable) {
+            $after = [];
+        }
         $before = $db_obj?->api_json_array($typ_lst, $msg) ?? [];
         $changes = [];
         foreach (array_keys($obj_json) as $fld) {
@@ -485,6 +494,19 @@ class update_put
     }
 
     /**
+     * @param sandbox|sandbox_multi $obj the object as loaded from the database, which is reduced to the own
+     *                                   number of the user if it is the private value of another user
+     * @param user_message $msg with the requesting user, to report a problem of the database read
+     * @return bool true if the object can be shown to the requesting user
+     */
+    private function is_shown(sandbox|sandbox_multi $obj, user_message $msg): bool
+    {
+        return ($obj instanceof sandbox_multi)
+            ? $obj->reduce_to_readable($msg->usr, $msg)
+            : $obj->is_readable_by($msg->usr);
+    }
+
+    /**
      * the row that the save of an object without id in the message changes, because the save finds
      * an existing row by the name or the linked phrases (get_similar) or a value by its phrase group
      *
@@ -498,14 +520,14 @@ class update_put
         if ($dbo instanceof value) {
             $db_val = new value($msg->usr);
             // the id of a value is the id of its phrase group, which the load keeps also if no row is found
-            if ($dbo->id() != 0 and $dbo->id() != '' and $db_val->load_by_id($dbo->id(), $msg) != 0) {
+            if ($dbo->id() != 0 and $dbo->id() != '' and $db_val->load_by_id($dbo->id(), $msg) != 0 and $this->is_shown($db_val, $msg)) {
                 $result = $db_val;
             }
         } else {
             $sim_msg = new user_message($msg->usr); // not reported, because a duplicate message only decides here if the row exists and the save reports it with its own check
             $sim = $dbo->get_similar($sim_msg);
             // e.g. a formula with the name of the word is not the row that the save of the word changes
-            if ($sim instanceof $dbo) {
+            if ($sim instanceof $dbo and $sim->is_readable_by($msg->usr)) {
                 $result = $sim;
             }
         }
@@ -527,7 +549,7 @@ class update_put
         $class = $dbo::class;
         $db_obj = new $class($msg->usr);
         // the returned id, because a value keeps its id, which is the id of its group, also if no row is found
-        $found = ($db_obj->load_by_id($dbo->id(), $msg) != 0 and $db_obj->is_readable_by($msg->usr));
+        $found = ($db_obj->load_by_id($dbo->id(), $msg) != 0 and $this->is_shown($db_obj, $msg));
         // only if the load has not reported another reason
         if (!$found and $msg->is_ok()) {
             $msg->add(msg_id::OBJECT_NOT_FOUND, [
@@ -566,7 +588,7 @@ class update_put
         $found = false;
         if ($dbo != null and $id != 0) {
             // the returned id, see fill_from_db
-            $found = ($dbo->load_by_id($id, $msg) != 0 and $dbo->is_readable_by($msg->usr));
+            $found = ($dbo->load_by_id($id, $msg) != 0 and $this->is_shown($dbo, $msg));
         }
         // only if the load has not reported another reason
         if (!$found and $msg->is_ok()) {
@@ -686,6 +708,9 @@ class update_put
         $phr = new phrase($msg->usr);
         if ($id != 0) {
             $phr->load_by_id($id, $msg);
+            if ($phr->id() != 0 and !$phr->is_readable_by($msg->usr)) {
+                $phr = new phrase($msg->usr);
+            }
             if ($phr->id() == 0) {
                 $msg->add(msg_id::OBJECT_NOT_FOUND, [
                     msg_id::VAR_CLASS_NAME => $lib->class_to_name(phrase::class),
@@ -699,6 +724,9 @@ class update_put
                 $phr->load_by_id($phr_id, $msg);
             } else {
                 $phr->load_by_name($name, $msg);
+            }
+            if ($phr->id() != 0 and !$phr->is_readable_by($msg->usr)) {
+                $phr = new phrase($msg->usr);
             }
             if ($phr->id() == 0) {
                 $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);

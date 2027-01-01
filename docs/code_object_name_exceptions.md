@@ -26,9 +26,11 @@ Message: $allowMsg, $base, $err, $info_only, $ok
 Translator: $mtr_ch, $mtr_de
 api_status: $fast_sts, $off_sts
 button: $b
+calculator_definition_report: $rpt
+calculator_report: $three_rpt
 change: $chg, $log_new, $log_other
 change_log: $chg, $log
-component: $cmp2, $cmp_added, $cmp_by_id, $cmp_filled, $cmp_frm, $cmp_imp, $cmp_in, $cmp_lnk, $cmp_lnk_cmp, $cmp_map, $cmp_no_exc, $cmp_no_lnk, $cmp_no_ovr, $cmp_obj, $cmp_owned, $cmp_plain, $cmp_reloaded, $cmp_renamed, $cmp_renamed_reloaded, $cmp_tab, $cmp_usr2, $cmp_usr2_reloaded, $cmp_zero, $cmp_zero_imp, $dbo, $msk, $obj
+component: $cmp2, $cmp_added, $cmp_by_id, $cmp_filled, $cmp_frm, $cmp_imp, $cmp_in, $cmp_lnk, $cmp_lnk_cmp, $cmp_map, $cmp_no_exc, $cmp_no_lnk, $cmp_no_ovr, $cmp_obj, $cmp_owned, $cmp_plain, $cmp_reloaded, $cmp_renamed, $cmp_renamed_reloaded, $cmp_tab, $cmp_usr2, $cmp_usr2_reloaded, $cmp_zero, $cmp_zero_imp, $db_cmp, $dbo, $msk, $obj
 convert_csv: $conv, $other_conv
 element: $elm_map, $elm_ui
 figure: $fig_ui
@@ -42,6 +44,7 @@ job_critical_check: $job, $job_off
 job_status_report: $job
 known_phrases: $knw_cac, $knw_files, $knw_txt, $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
+pdf_writer: $pdf_log
 phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_full, $phr_lan, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $same_trp, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
 protection_type_list: $lst
 ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_in, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $ref_url, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
@@ -63,13 +66,13 @@ user_message: $act_msg, $activate_msg, $add_act_msg, $add_msg, $adm_del_msg, $ad
 user_profile_list: $lst
 user_status_list: $lst
 user_type_list: $lst, $typ_lst
-value: $add_val, $add_val2, $add_val_ts, $added_val, $added_val2, $added_val_usr2, $best_val, $best_val2, $chg_val, $chk_val, $cnv_plain, $cnv_ui, $db_val, $dbo, $dbo_ui, $known_val, $lst_val, $mio_val, $mio_val_ui, $named_val, $new_val, $null_val, $obj, $obj_to_add, $own_val, $price, $price_val, $res_canton_ui, $res_city_ui, $result, $src_ui, $std, $std_val, $std_val_missing, $val_added, $val_api, $val_bad, $val_best_guess, $val_by_phr_lst, $val_canton, $val_canton_ui, $val_ch, $val_ch_ui, $val_chk, $val_city, $val_city_ui, $val_db, $val_del, $val_gone, $val_good, $val_grp, $val_id, $val_imported, $val_left, $val_named, $val_no_src, $val_none, $val_phr, $val_pi, $val_plain, $val_pod, $val_protected, $val_req, $val_std, $val_tab, $val_ui, $val_ui_map, $val_unnamed, $val_upd, $val_usr, $val_usr2, $wrd_val
+value: $add_val, $add_val2, $add_val_ts, $added_val, $added_val2, $added_val_usr2, $best_val, $best_val2, $chg_val, $chk_val, $cnv_plain, $cnv_ui, $db_val, $dbo, $dbo_ui, $known_val, $lst_val, $mio_val, $mio_val_ui, $named_val, $new_val, $null_val, $obj, $obj_to_add, $own_val, $price, $price_val, $res_canton_ui, $res_city_ui, $result, $src_ui, $std, $std_val, $std_val_missing, $val_added, $val_api, $val_bad, $val_best_guess, $val_by_phr_lst, $val_canton, $val_canton_ui, $val_ch, $val_ch_ui, $val_chk, $val_city, $val_city_ui, $val_db, $val_del, $val_gone, $val_good, $val_grp, $val_id, $val_imported, $val_left, $val_named, $val_no_src, $val_none, $val_normal, $val_own, $val_phr, $val_pi, $val_plain, $val_pod, $val_protected, $val_req, $val_same, $val_std, $val_tab, $val_ui, $val_ui_map, $val_unnamed, $val_upd, $val_usr, $val_usr2, $wrd_val
 verb: $chk, $dbo, $dbo_ui, $new_vrb, $obj, $result, $vrb_alias, $vrb_empty, $vrb_filled, $vrb_id, $vrb_is, $vrb_map, $vrb_no_frm, $vrb_time_step, $vrb_unused, $vrb_url
 view: $cld, $dbo, $dbo_ui, $msk2, $msk_adm, $msk_alone, $msk_by_name, $msk_calc, $msk_cols, $msk_db, $msk_de, $msk_empty, $msk_en, $msk_filled, $msk_in, $msk_line, $msk_map, $msk_miss, $msk_new, $msk_no_ovr, $msk_old, $msk_owned, $msk_plain, $msk_posted, $msk_reloaded, $msk_renamed, $msk_tab, $msk_terms, $msk_trm, $msk_uc, $msk_ui, $msk_usr2, $msk_usr2_reloaded, $obj, $prt, $result, $single_word, $trp_view, $view_obj, $wrd_view
 view_link_type_list: $lst
 view_relation: $dbo, $dbo_ui, $mrl_del_ui, $mrl_in, $mrl_map, $mrl_new, $mrl_tab, $mrl_url, $obj
 view_type_list: $lst
-word: $ZH, $add_from, $add_to, $add_wrd, $country, $dbo, $dbo_ui, $found_none, $frm_wrd, $from, $inh, $ip_wrd, $max_wrd, $measure_word, $name_wrd, $new, $new_word, $new_wrd, $no_desc, $obj, $old, $par_wrd, $result, $row_wrd, $sug_wrd, $switzerland, $time_wrd, $to, $undo_wrd, $wrd1, $wrd2, $wrd3, $wrd_2014, $wrd_2020, $wrd_2020_ui, $wrd_2021, $wrd_ZH, $wrd_ZH_ui, $wrd_add, $wrd_admin, $wrd_asm, $wrd_auto, $wrd_back, $wrd_by_name, $wrd_canton, $wrd_changer, $wrd_chf, $wrd_chg, $wrd_chk, $wrd_city, $wrd_clr_ui, $wrd_co2, $wrd_col, $wrd_col2, $wrd_company, $wrd_crud, $wrd_db, $wrd_de, $wrd_de2, $wrd_del, $wrd_del_ui, $wrd_dsp, $wrd_empty, $wrd_en, $wrd_err, $wrd_excluded, $wrd_fill, $wrd_frm, $wrd_from, $wrd_hand, $wrd_high, $wrd_imp, $wrd_ip, $wrd_load_ui, $wrd_low, $wrd_map, $wrd_measure, $wrd_minute, $wrd_missing, $wrd_new, $wrd_no_id, $wrd_ok, $wrd_or_trp, $wrd_other, $wrd_owner, $wrd_percent, $wrd_pi, $wrd_plain, $wrd_power, $wrd_read_ui, $wrd_renamed, $wrd_ret, $wrd_scale, $wrd_share_deleted, $wrd_sys, $wrd_tab, $wrd_time, $wrd_time2, $wrd_to, $wrd_to_add, $wrd_ui, $wrd_undo, $wrd_undo_chk, $wrd_usr1_deleted, $wrd_usr2, $wrd_usr2_reloaded, $wrd_views, $wrd_von, $wrd_xss, $wrd_year, $wrd_zh, $wrd_zh_rel
+word: $ZH, $add_from, $add_to, $add_wrd, $country, $dbo, $dbo_ui, $found_none, $frm_wrd, $from, $inh, $ip_wrd, $max_wrd, $measure_word, $name_wrd, $new, $new_word, $new_wrd, $no_desc, $obj, $old, $par_wrd, $result, $row_wrd, $sug_wrd, $switzerland, $time_wrd, $to, $undo_wrd, $wrd1, $wrd2, $wrd3, $wrd_2014, $wrd_2020, $wrd_2020_ui, $wrd_2021, $wrd_ZH, $wrd_ZH_ui, $wrd_add, $wrd_admin, $wrd_asm, $wrd_auto, $wrd_back, $wrd_by_name, $wrd_canton, $wrd_changer, $wrd_chf, $wrd_chg, $wrd_chk, $wrd_city, $wrd_clr_ui, $wrd_co2, $wrd_col, $wrd_col2, $wrd_company, $wrd_crud, $wrd_db, $wrd_de, $wrd_de2, $wrd_del, $wrd_del_ui, $wrd_dsp, $wrd_empty, $wrd_en, $wrd_err, $wrd_excluded, $wrd_fill, $wrd_frm, $wrd_from, $wrd_hand, $wrd_high, $wrd_imp, $wrd_ip, $wrd_load_ui, $wrd_low, $wrd_map, $wrd_measure, $wrd_minute, $wrd_missing, $wrd_new, $wrd_no_id, $wrd_normal, $wrd_ok, $wrd_or_trp, $wrd_other, $wrd_owner, $wrd_percent, $wrd_pi, $wrd_plain, $wrd_power, $wrd_read_ui, $wrd_renamed, $wrd_ret, $wrd_scale, $wrd_share_deleted, $wrd_sys, $wrd_tab, $wrd_time, $wrd_time2, $wrd_to, $wrd_to_add, $wrd_ui, $wrd_undo, $wrd_undo_chk, $wrd_usr1_deleted, $wrd_usr2, $wrd_usr2_reloaded, $wrd_views, $wrd_von, $wrd_xss, $wrd_year, $wrd_zh, $wrd_zh_rel
 
 ## Classes without a suggested var name
 
@@ -85,7 +88,7 @@ RecursiveDirectoryIterator: $dir, $dir_iterator
 RecursiveIteratorIterator: $entries, $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
-ReflectionMethod: $dummy, $json_text, $method
+ReflectionMethod: $dummy, $json_text, $method, $rate
 TextIdObject: $obj, $text_obj
 ZipArchive: $zip
 a_selected_test: $t_sel
@@ -100,8 +103,6 @@ arithmetic: $calc
 button_dsp: $btn
 calc_internal: $calc
 calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_simple, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $num_calc, $one_calc, $ro_calc, $row_calc, $unit_calc, $wrn_calc
-calculator_definition_report: $def_rpt, $rpt
-calculator_report: $rpt, $three_rpt
 change_action: $act, $typ
 change_field: $fld, $tbl, $typ, $type
 change_field_list: $cac_fld_lst, $cng_fld_cac, $cng_fld_lst
@@ -192,7 +193,6 @@ markdown: $md
 math_function_report: $mth
 message: $ui_msg
 number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
-pdf_writer: $pdf, $pdf_log
 phpunit_suite: $phu
 phr_ids: $ids, $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui

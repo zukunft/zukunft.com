@@ -53,3 +53,24 @@ include_once ROOT_PATH . 'src/main/php/shared/helper/api_status.php';
 include_once ROOT_PATH . 'src/main/php/shared/helper/mail_sender.php';
 include_once ROOT_PATH . 'src/main/php/shared/helper/TextIdObject.php';
 include_once ROOT_PATH . 'src/main/php/shared/types/api_type_list.php';
+// the phrase before any other web class, because e.g. the phrase list, value or view as the first one ends in a
+// circular include that declares a class twice
+include_once ROOT_PATH . 'src/main/php/web/phrase/phrase.php';
+
+// the consts of shared/const/env.php and test/test_const.php that the db-free code reads; env.php is not included,
+// because it reads the .env, so the values are its fallbacks
+if (!defined('THIS_URL')) {
+    define('THIS_URL', 'http://localhost/');
+}
+if (!defined('POD_NAME')) {
+    define('POD_NAME', 'zukunft.com');
+}
+if (!defined('POSTGRES')) {
+    define('POSTGRES', \Zukunft\ZukunftCom\main\php\cfg\db\sql_db::POSTGRES);
+}
+if (!defined('MYSQL')) {
+    define('MYSQL', \Zukunft\ZukunftCom\main\php\cfg\db\sql_db::MYSQL);
+}
+if (!defined('TEST_PATH')) {
+    define('TEST_PATH', \Zukunft\ZukunftCom\main\php\cfg\const\paths::SRC . 'test' . DIRECTORY_SEPARATOR);
+}

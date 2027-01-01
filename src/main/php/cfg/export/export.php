@@ -112,7 +112,7 @@ class export
                 $export_obj->version = def::PRG_VERSION;
                 $export_obj->pod = $cfg_sys->get_db(config::SITE_NAME, $db_con, $msg, 'get pod name');
                 $export_obj->time = date("Y-m-d H:i:s");
-                $export_obj->user = $usr->name;
+                $export_obj->user = $usr?->name;
                 $export_obj->selection = $phr_lst->names(); // must be set by before the call TODO Prio 2 not nice better use the $phr_lst->object_exp_lst()
 
                 // 1.5. expand the selection to all triples (and their phrases) connected to the
@@ -151,7 +151,7 @@ class export
                 //    e.g. if carrots are selected get the climate gas emissions per weight percent
                 log_debug('export->get values');
                 $val_lst = $phr_lst->val_lst($msg);
-                $val_lst->filter_readable_by($usr);
+                $val_lst->filter_readable_by($usr, $msg);
 
                 // 3. get all words and triples needed for the values that should be exported
                 //    e.g. carrots, climate gas emission (CO2, methane), weight, percent
@@ -250,7 +250,7 @@ class export
                 if (!$frm_lst->is_empty()) {
                     foreach ($frm_lst->lst() as $frm) {
                         $res_lst = $frm->get_res_lst($msg);
-                        $res_lst->filter_readable_by($usr);
+                        $res_lst->filter_readable_by($usr, $msg);
                         if ($res_lst->lst() != null) {
                             foreach ($res_lst->lst() as $res) {
                                 $exp_res = $res->export_json($msg, []);
@@ -374,7 +374,7 @@ class export
     private function formula_result_rows(formula $frm, user_message $msg): array
     {
         $res_lst = $frm->get_res_lst($msg);
-        $res_lst->filter_readable_by($msg->usr);
+        $res_lst->filter_readable_by($msg->usr, $msg);
         $rows = [];
         foreach ($res_lst->lst() as $res) {
             $rows[] = [$res->name(), (string)$res->number()];

@@ -1216,7 +1216,6 @@ class word_list extends sandbox_list_named
         // loop over the words and add only the scaling words to the result list
         foreach ($this->lst() as $wrd) {
             if ($wrd->is_scaling()) {
-                $wrd->usr = $this->get_user(); // review: should not be needed
                 $result->add_obj($wrd);
                 log_debug('found (' . $wrd->name() . ')');
             } else {
@@ -1616,10 +1615,9 @@ class word_list extends sandbox_list_named
           ar sort($time_lst);
           $time_keys = array_keys($time_lst);
           $wrd_id = $time_keys[0];
-          $wrd = New word_ui;
+          $wrd = new word($this->get_user());
           if ($wrd_id > 0) {
             $wrd->id = $wrd_id;
-            $wrd->usr = $this->get_user();
             $wrd->load();
           }
         }

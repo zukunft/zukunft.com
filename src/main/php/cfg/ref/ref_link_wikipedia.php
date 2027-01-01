@@ -105,12 +105,14 @@ class ref_link_wikipedia
     function refresh_from_url(word|triple $phr_obj, array $url_array, user_message $msg): void
     {
         if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_WIKIPEDIA) {
-            if ($msg->usr?->is_blocked() ?? true) {
+            // the browsing user for a call of the own frontend (see user::data_user)
+            $req_usr = $phr_obj->get_user() ?? $msg->usr;
+            if ($req_usr?->is_blocked() ?? true) {
                 $msg->add(msg_id::CHANGE_BLOCKED_FOR_IP_USER, []);
             } else {
                 $phr_obj->load_references_related($msg);
                 // like the api answer only the references that the user can read, e.g. never a private one of another user
-                $phr_obj->references_related->filter_readable_by($msg->usr);
+                $phr_obj->references_related->filter_readable_by($req_usr);
                 $wiki_ref = $phr_obj->references_related->get_by_type_code_id(ref_types::WIKIPEDIA);
                 if ($wiki_ref == null) {
                     $msg->add(msg_id::WIKIPEDIA_REF_MISSING, [msg_id::VAR_NAME => $phr_obj->name()]);

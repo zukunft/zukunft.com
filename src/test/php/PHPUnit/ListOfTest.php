@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\ListOf;
 use Zukunft\ZukunftCom\main\php\shared\helper\ListOfIdObjects;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 
 final class ListOfTest extends TestCase
@@ -19,6 +22,20 @@ final class ListOfTest extends TestCase
     private const int CHANGES_SET_AND_RESET = 2;
     // the number of entries after an object and its duplicate have been added
     private const int CNT_WITH_DUPLICATE = 2;
+
+    private mixed $previous_sys = null;
+
+    protected function setUp(): void
+    {
+        global $sys;
+        $this->previous_sys = $sys ?? null;
+    }
+
+    protected function tearDown(): void
+    {
+        global $sys;
+        $sys = $this->previous_sys;
+    }
 
     private function makeItem(int $id, string $label = ''): IdObject
     {
@@ -123,5 +140,108 @@ final class ListOfTest extends TestCase
         $this->assertTrue($lst->unset_by_id(word_names::PI_ID), $test_name);
         $this->assertFalse($lst->has_id((string)word_names::PI_ID), $test_name);
         $this->assertSame([word_names::ZH_ID], $lst->ids(), $test_name);
+    }
+
+    public function test_list_of_set_lst_replaces_the_entries(): void
+    {
+        $test_name = 'a set list replaces the previous entries';
+        $lst = new ListOf();
+        $one = $this->makeItem(word_names::PI_ID, word_names::PI);
+        $two = $this->makeItem(word_names::ZH_ID, word_names::ZH);
+        $lst->set_lst([$one]);
+        $lst->set_lst([$two]);
+        $this->assertSame([$two], $lst->lst(), $test_name);
+
+        $test_name = 'a list set to an empty array has no entries';
+        $lst->set_lst([]);
+        $this->assertSame([], $lst->lst(), $test_name);
+        $this->assertTrue($lst->is_empty(), $test_name);
+    }
+
+    public function test_list_of_id_objects_set_lst_and_clone_reset(): void
+    {
+        $test_name = 'the id of an object in a set id list is found';
+        $lst = new ListOfIdObjects();
+        $one = $this->makeItem(word_names::PI_ID, word_names::PI);
+        $two = $this->makeItem(word_names::ZH_ID, word_names::ZH);
+        $msg = new Message();
+        $lst->add_obj($one, false, $msg);
+        $lst->set_lst([$two]);
+        $this->assertTrue($lst->has_id((string)word_names::ZH_ID), $test_name);
+
+        $test_name = 'the id of an object replaced by a set list is not found';
+        $lst->set_lst([$one]);
+        $this->assertFalse($lst->has_id((string)word_names::ZH_ID), $test_name);
+
+        $test_name = 'an object with an id of the original list can be added to the reset clone';
+        $cpy_lst = $lst->clone_reset();
+        $this->assertTrue($cpy_lst->add_obj($one, false, $msg), $test_name);
+        $this->assertTrue($msg->is_ok(), $test_name);
+
+        $test_name = 'a reset clone has no entries and the original keeps its entries';
+        $cpy_lst = $lst->clone_reset();
+        $this->assertSame([], $cpy_lst->ids(), $test_name);
+        $this->assertSame([word_names::PI_ID], $lst->ids(), $test_name);
+    }
+
+    public function test_list_of_id_objects_diff(): void
+    {
+        $test_name = 'the diff has the objects that are only in this list';
+        global $sys;
+        // the miss in the other list is logged, which needs the db consts of env.php, so a busy log writer drops it
+        $sys = (object)['log_writing' => true, 'log_dropped' => 0];
+        $one = $this->makeItem(word_names::PI_ID, word_names::PI);
+        $two = $this->makeItem(word_names::ZH_ID, word_names::ZH);
+        $lst = new ListOfIdObjects([$one, $two]);
+        $dif_lst = $lst->diff(new ListOfIdObjects([$two]));
+        $this->assertSame([word_names::PI_ID], $dif_lst->ids(), $test_name);
+
+        $test_name = 'the diff with the same list is empty';
+        $dif_lst = $lst->diff($lst);
+        $this->assertSame([], $dif_lst->ids(), $test_name);
+    }
+
+    public function test_list_of_id_objects_second_object_and_update_negative(): void
+    {
+        $test_name = 'a list with one object has no second object';
+        $one = $this->makeItem(word_names::PI_ID, word_names::PI);
+        $lst = new ListOfIdObjects([$one]);
+        $this->assertNull($lst->get_second_object(), $test_name);
+
+        $test_name = 'the object replaced by an update is no longer in the list';
+        $two = $this->makeItem(word_names::ZH_ID, word_names::ZH);
+        $upd = $this->makeItem(word_names::PI_ID, word_names::PI_SYMBOL);
+        $lst = new ListOfIdObjects([$one, $two]);
+        $lst->update_object($upd);
+        $has_old = in_array($one, $lst->lst(), true);
+        $this->assertFalse($has_old, $test_name);
+        $this->assertSame([word_names::ZH_ID, word_names::PI_ID], $lst->ids(), $test_name);
+    }
+
+    public function test_list_of_id_objects_add_by_key_and_link_not_overwritten(): void
+    {
+        $test_name = 'the base id list reports that add by key is not overwritten';
+        $lst = new ListOfIdObjects();
+        $obj = new TextIdObject();
+        // the missing overwrite is the expected error of this test and no error of the run
+        $msg = new Message();
+        $msg->log_test_only = true;
+        $lst->add_by_key($obj, false, $msg);
+        $err_id = $msg->msg_var_lst[0][0];
+        $this->assertSame(msg_id::MISSING_FUNCTION_OVERWRITE, $err_id, $test_name);
+
+        $test_name = 'the base id list adds no object by its key';
+        $this->assertFalse($lst->add_by_key($obj, false, $msg), $test_name);
+        $this->assertTrue($lst->is_empty(), $test_name);
+
+        $test_name = 'the base id list reports that add by link is not overwritten';
+        $msg->reset();
+        $lst->add_by_link(new db_object_seq_id(), $msg);
+        $err_id = $msg->msg_var_lst[0][0];
+        $this->assertSame(msg_id::MISSING_FUNCTION_OVERWRITE, $err_id, $test_name);
+
+        $test_name = 'the base id list adds no object by its link';
+        $this->assertFalse($lst->add_by_link(new db_object_seq_id(), $msg), $test_name);
+        $this->assertTrue($lst->is_empty(), $test_name);
     }
 }

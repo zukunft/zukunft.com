@@ -983,7 +983,7 @@ class triple extends sandbox_link_named
                     // triple (idor); see sandbox_multi::is_readable_by, same gate as api/valueList;
                     // dropped before the empty check, else a list of only unreadable values is
                     // emitted as an empty json list, which says the list has been asked
-                    $this->values_related?->filter_readable_by($usr);
+                    $this->values_related?->filter_readable_by($usr, $msg);
                     if ($this->values_related != null and !$this->values_related->is_empty()) {
                         // with the group phrases and the source of each value (api_type_list::VALUES_RELATED)
                         $vars[json_fields::VALUES] = $this->values_related->api_json_array(

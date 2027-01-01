@@ -308,6 +308,8 @@ if ($db_con->is_open()) {
                     }
                     $page_html = $ui->report_end_html($url_array, $msg_ui);
                 } else {
+                    // the page of a big calculator takes longer than the php limit of a request, like the report
+                    set_time_limit(frontend::MAX_PAGE_TIME_SEC);
                     // a download sends no page, so the header of the file must be the first output
                     if (!$loading_sent and !$is_csv and !$is_export) {
                         $ui->send_loading_start($msg_ui, $start_time);

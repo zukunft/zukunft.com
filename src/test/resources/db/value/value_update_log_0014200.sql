@@ -39,7 +39,7 @@ SELECT value_update_log_0014200
         'The International System of Units'::text,
         1::bigint,
         null::text,
-        0::bigint,
+        null::bigint,
         287::smallint,
         1::smallint,
         null::smallint,

@@ -5,7 +5,7 @@
     web/component/execute/calculator_report.php - the pdf report of a calculator page
     -------------------------------------------
 
-    the suggested var name is $rpt
+    $rpt is the suggested var name
     the top of the report are the target positions per portfolio, read from the columns of a
     detail table that are filtered by the split count; everything below comes from the html
     tables of the page, so that the report shows the same numbers as the page; each portfolio and each
@@ -68,6 +68,7 @@ use DateTime;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
+use WeakMap;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -149,11 +150,19 @@ class calculator_report
     private bool $wide_on_landscape = false;
     // the parts of each table of the html that is added, by the path of the table within the html (see table_parts)
     private array $tables = [];
+    // per value list its exchange rates by currency code (see rate); by the list and not by its object id, because
+    // php uses the id of a deleted list again
+    private WeakMap $rate_cache;
     // the html wrapper to read a part of a page as utf-8
     const string DOM_PREFIX = '<?xml encoding="UTF-8"><div>';
     const string DOM_SUFFIX = '</div>';
     // the name of the pod in the footer of each page
     public string $pod_name = POD_NAME;
+
+    function __construct()
+    {
+        $this->rate_cache = new WeakMap();
+    }
 
     /**
      * @param word|triple|null $dbo the phrase of the page
@@ -231,7 +240,7 @@ class calculator_report
      */
     static function attachment_header(string $name, string $extension = pdf_writer::FILE_EXTENSION): string
     {
-        $file = preg_replace(self::FILE_NAME_UNSAFE, '_', $name) . $extension;
+        $file = preg_replace(self::FILE_NAME_UNSAFE, '_', $name) . preg_replace(self::FILE_NAME_UNSAFE, '_', $extension);
         return 'Content-Disposition: attachment; filename="' . $file . '"';
     }
 
@@ -263,7 +272,10 @@ class calculator_report
     function add_logo(pdf_writer $pdf): void
     {
         if (!$pdf->image($this->user_logo())) {
-            $pdf->image(file_get_contents(files::REPORT_LOGO_DEFAULT));
+            $logo = is_file(files::REPORT_LOGO_DEFAULT) ? file_get_contents(files::REPORT_LOGO_DEFAULT) : false;
+            if ($logo !== false) {
+                $pdf->image($logo);
+            }
         }
     }
 
@@ -278,7 +290,10 @@ class calculator_report
         $path = files::IMAGE_PATH . basename($name);
         $result = '';
         if ($name != '' and is_file($path)) {
-            $result = file_get_contents($path);
+            $data = file_get_contents($path);
+            if ($data !== false) {
+                $result = $data;
+            }
         } elseif ($name != '') {
             log_warning('the report logo ' . $name . ' of the user config does not exist');
         }
@@ -410,15 +425,24 @@ class calculator_report
      */
     private function rate(string $currency, value_list $lst): ?float
     {
-        $names = [self::EXCHANGE_RATE, self::RATE_UNIT_PREFIX . $currency];
-        $result = $currency == self::BASE_CURRENCY ? 1.0 : null;
-        foreach ($lst->lst() as $val) {
-            // exactly these phrases, because the calculation uses this rate and not e.g. a dated rate of another source
-            if ($val instanceof value and count($val->phr_lst()->names()) == count($names) and $val->match_all($names)) {
-                $result = $val->number();
+        if (!isset($this->rate_cache[$lst])) {
+            $rates = [];
+            foreach ($lst->lst() as $val) {
+                // exactly these phrases, because the calculation uses this rate and not e.g. a dated rate of another source
+                if ($val instanceof value) {
+                    $phr_names = $val->phr_lst()->names();
+                    if (count($phr_names) == 2 and in_array(self::EXCHANGE_RATE, $phr_names, true)) {
+                        foreach ($phr_names as $phr_name) {
+                            if (str_starts_with($phr_name, self::RATE_UNIT_PREFIX)) {
+                                $rates[substr($phr_name, strlen(self::RATE_UNIT_PREFIX))] = $val->number();
+                            }
+                        }
+                    }
+                }
             }
+            $this->rate_cache[$lst] = $rates;
         }
-        return $result;
+        return $currency == self::BASE_CURRENCY ? 1.0 : ($this->rate_cache[$lst][$currency] ?? null);
     }
 
     /**
@@ -731,7 +755,7 @@ class calculator_report
      */
     private function plain(string $text): string
     {
-        return trim(preg_replace('/\s+/u', ' ', $text));
+        return trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
     }
 
     /**
@@ -826,7 +850,7 @@ class calculator_report
                 $span->parentNode->insertBefore($cell->ownerDocument->createTextNode(' '), $span);
             }
         }
-        return trim(preg_replace('/\s+/u', ' ', $cell->textContent));
+        return trim(preg_replace('/\s+/u', ' ', $cell->textContent) ?? $cell->textContent);
     }
 
 }
