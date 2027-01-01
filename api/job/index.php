@@ -73,7 +73,7 @@ if ($db_con->is_open()) {
     $action = '';
     $chg_usr_id = 0;
     if ($method === rest_ctrl::PUT) {
-        $json_body = $ctrl->request_json();
+        $json_body = $ctrl->request_json($msg);
         $job_id = $json_body[json_fields::ID] ?? 0;
         $action = $json_body[json_fields::ACTION] ?? '';
         $chg_usr_id = $json_body[json_fields::USER_ID] ?? 0;

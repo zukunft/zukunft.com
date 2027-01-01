@@ -1,5 +1,26 @@
 # pending - list of planned llm prompts with prio 1
 
+## show the changes only to users who may read the object
+
+`api/changeLogList` and `api/changeLogLinkList` send the changes of any user or object without a read check, e.g. the
+numbers of a private value, and the user page names the standard value (`change_log_list::load_changed_objects`).
+Decided: only who may read the object sees its changes, the entries of all other objects are dropped.
+
+- llm: by object: send no changes if the user may not read the object; of a private value of another user with an own
+  number, never the numbers of the owner (see "A private object is hidden, an own number is not" in `architecture.md`)
+- llm: by user: drop the entries of the objects that the requesting user may not read, before the list is cut to the
+  limit, and name neither the standard value nor the values of other users of a private value
+- llm: the deprecated call by word id in `api/changeLogList` hands over the field name as the message parameter of
+  `change_log_list::load_by_fld_of_wrd`
+- llm: replace the comment "the change log is public" in `api/changeLogList`
+- llm: PHPUnit tests for the owner, another user, an admin and a deleted object
+
+## the load of time values by phrase
+
+`value_list::load_sql_by_phr` with `value_types::TIME` selects `time_value` twice for the tables with user rows and once
+for the standard tables, so the parts of the union do not match; to be fixed before time values are loaded by phrase, and
+`CfgValueListTest::test_load_sql_share_type` can then include the time values.
+
 ## open issues of the install log
 
 from `docs/llm/exe-log/2026-12-30_install_log.txt`, which ends with "installation finished successfully"; the tasks do not

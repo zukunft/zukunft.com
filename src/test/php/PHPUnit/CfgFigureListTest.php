@@ -60,7 +60,7 @@ final class CfgFigureListTest extends TestCase
         $other = $this->partner_user();
         $fig_lst = new figure_list($this->usr);
         $fig_lst->add($this->word_value(word_names::PI_ID, word_names::PI)->figure(), $msg);
-        $fig_lst->filter_readable_by($other);
+        $fig_lst->filter_readable_by($other, $msg);
         $fig_cnt = $fig_lst->count();
         $this->assertSame(1, $fig_cnt, $test_name);
 
@@ -71,7 +71,7 @@ final class CfgFigureListTest extends TestCase
         $val->set_share_id($sys->typ_lst->shr_typ->id(share_types::PRIVATE));
         $fig_lst = new figure_list($this->usr);
         $fig_lst->add($val->figure(), $msg);
-        $fig_lst->filter_readable_by($other);
+        $fig_lst->filter_readable_by($other, $msg);
         $fig_cnt = $fig_lst->count();
         $this->assertSame(0, $fig_cnt, $test_name);
     }

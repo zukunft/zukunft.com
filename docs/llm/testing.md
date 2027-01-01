@@ -23,11 +23,24 @@ The negative test asserts the *reported* outcome (the `user_message`/`msg_id`,
 the empty result, the `false` return), never merely "no exception was thrown" —
 silent failure is itself a defect ("Best guess" principle).
 
+### PHPUnit is the preferred way of testing
+
+A new test is a PHPUnit test in `src/test/php/PHPUnit/` whenever it needs no database and no api of a pod,
+because PHPUnit needs no deployment: ci runs it for each pull request and each push to `develop`, `release` and
+`master`, and an LLM can run it and report the result.
+
+- A function that mixes a decision with a database or api call gets its decision in a function of its own, which
+  PHPUnit tests e.g. `controller::body_to_json`.
+- A new case of a topic that has a group in `src/test/php/unit/` is a PHPUnit test too; the existing groups stay.
+- The other tiers are for what PHPUnit cannot test: `unit_read` and `unit_write` for the database, `unit_ui` and
+  `unit_workflow` for the page snapshots.
+
+How to run it: "The PHPUnit tests run with `phpunit.xml.dist`" below.
+
 ### Functions that cannot be unit-tested need a db read or db write test
 
-Some functions can't be exercised by a pure unit test in
-`src/test/php/unit/` because they reach beyond their parameters — hit the DB,
-trigger a REST roundtrip, depend on the seeded type cache. **Skipping isn't an
+Some functions can't be exercised by a PHPUnit test because they reach beyond
+their parameters — hit the DB or trigger a REST roundtrip. **Skipping isn't an
 option**; the test lives one tier up:
 
 - **DB read test** in `src/test/php/unit_read/<topic>_read_tests.php` — for
@@ -47,8 +60,7 @@ The positive/negative discipline carries over:
   reported outcome, never on "no exception was thrown".
 
 Pick the tier by what the function does: read-only → `unit_read`; mutating →
-`unit_write`; pure (no DB, no REST, no global cache lookup) → keep it in
-`src/test/php/unit/`. Functions touching both (e.g. a `save()` that first loads
+`unit_write`; pure (no DB, no REST) → PHPUnit. Functions touching both (e.g. a `save()` that first loads
 to merge) belong in `unit_write` because the write side dominates cleanup needs.
 
 ## No ad-hoc database writes — only the standard interface and the `/test` scripts

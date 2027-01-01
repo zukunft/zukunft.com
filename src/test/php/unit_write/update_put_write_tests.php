@@ -68,6 +68,7 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_TYPES . 'share_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -105,6 +106,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
@@ -404,6 +406,7 @@ class update_put_write_tests
         $t->cleanup_change_log($trp, [triple_names::SYSTEM_TEST_ADD, triple_names::SYSTEM_TEST_RENAMED]);
         $t->cleanup_change_log($wrd, [word_names::TEST_ADD, word_names::TEST_ADD_TO]);
 
+        $this->run_private($t);
         $this->run_use_case($t);
         $this->run_formula($t);
         $this->run_source($t);
@@ -413,6 +416,95 @@ class update_put_write_tests
         $this->run_notes_and_sources($t);
         $this->run_language($t);
         $this->run_language_form($t);
+    }
+
+    /**
+     * the private word of a user is for another user like a word that does not exist: a message can neither link
+     * it nor read its description
+     * public to run the check also alone from the selected tests
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_private(test_cleanup $t): void
+    {
+        $t_db = new test_db_load($t);
+        $lib = new library();
+        $upd = new update_put();
+        $t->subheader('db write update put with a private word of another user');
+        $msg = new user_message($t->usr1);
+        // a user without admin or test profile, because these may read every object (see sandbox::is_readable_by)
+        $msg_normal = new user_message($t->usr_normal);
+        $wrd = $t_db->add_word($msg, word_names::TEST_ADD);
+        $wrd->set_description(word_names::TEST_ADD_COM);
+        $wrd->set_share(share_types::PRIVATE);
+        $wrd->save($msg);
+        $private_missing = $this->expected_text(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => word_names::TEST_ADD]);
+
+        $test_name = 'a triple cannot link the private word of another user by its name';
+        $trp_json = [
+            json_fields::EX_FROM => word_names::TEST_ADD,
+            json_fields::EX_VERB => verbs::IS_NAME,
+            json_fields::EX_TO => word_names::MATH
+        ];
+        $upd->put($this->section_message(json_fields::TRIPLES, $trp_json), $msg_normal);
+        $t->assert_msg_false($test_name, $msg_normal, $private_missing, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $test_name = '... nor by its id';
+        $id_json = [
+            json_fields::FROM => $wrd->id(),
+            json_fields::EX_VERB => verbs::IS_NAME,
+            json_fields::EX_TO => word_names::MATH
+        ];
+        $upd->put($this->section_message(json_fields::TRIPLES, $id_json), $msg_normal);
+        $expected = $this->expected_text(msg_id::OBJECT_NOT_FOUND, [
+            msg_id::VAR_CLASS_NAME => $lib->class_to_name(phrase::class),
+            msg_id::VAR_ID => (string)$wrd->id()
+        ]);
+        $t->assert_msg_false($test_name, $msg_normal, $expected, test_base::TIMEOUT_LIMIT_DB_MULTI);
+
+        // the to word does not exist, so that the owner adds no triple
+        $test_name = '... but the owner finds it, so only the other word is missing';
+        $own_json = array_merge($trp_json, [json_fields::EX_TO => word_names::TEST_ADD_TO]);
+        $upd->put($this->section_message(json_fields::TRIPLES, $own_json), $msg);
+        $own_txt = $msg->all_message_text();
+        $expected = $this->expected_text(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => word_names::TEST_ADD_TO]);
+        $t->assert_text_contains($test_name, $own_txt, $expected, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert_text_not_contains($test_name, $own_txt, $private_missing);
+        $msg->reset();
+
+        // null is "not changed", so the save takes the description from the database
+        $test_name = 'the answer of a word with the same name does not show the private description';
+        $wrd_json = [json_fields::NAME => word_names::TEST_ADD, json_fields::DESCRIPTION => null];
+        $put_body = $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg_normal);
+        $t->assert_text_not_contains($test_name, json_encode($put_body), word_names::TEST_ADD_COM, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_normal->reset();
+        $test_name = '... but for the owner it is the own word, which the message does not change';
+        $put_body = $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg);
+        $own_action = $put_body[json_fields::WORDS][0][json_fields::ACTION] ?? '';
+        $t->assert($test_name, $own_action, update_put::UNCHANGED, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg->reset();
+
+        // private again at the end, so that the delete below is the delete of a private word
+        $wrd_id = $wrd->id();
+        foreach ([share_types::PUBLIC, share_types::PRIVATE] as $share) {
+            $test_name = 'the owner changes the share type of the word to ' . $share;
+            $wrd->set_share($share);
+            $wrd->save($msg);
+            $wrd_normal = new word($t->usr_normal);
+            $wrd_normal->load_by_id($wrd_id, $msg_normal);
+            $t->assert($test_name, $wrd_normal->is_readable_by($t->usr_normal), $share == share_types::PUBLIC);
+        }
+
+        // the word is not handed over to a user who may not read it, even if the other user has a user row
+        $test_name = 'the delete by the owner removes the private word with the user row of the other user';
+        $wrd->del($msg);
+        $t->assert_msg($test_name, $msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $wrd_del = new word($t->usr1);
+        $wrd_del->load_by_id($wrd_id, $msg);
+        $t->assert($test_name, $wrd_del->id(), 0, test_base::TIMEOUT_LIMIT_DB);
+        $t->cleanup_change_log_of_deleted([$wrd]);
+        // only needed if the delete has failed, so that the next tests can add the word
+        $t->write_named_cleanup($wrd, word_names::TEST_ADD);
     }
 
     /**

@@ -850,6 +850,7 @@ messages:
   all_user_overwrites_none: "Dieser Benutzer hat nichts geändert."
   change_blocked_for_ip_user: "Dieser Pod erlaubt keine Änderungen ohne Anmeldung. Bitte melden Sie sich an, um Daten zu erfassen oder zu ändern."
   request_not_permitted: "Diese Anfrage ist nicht erlaubt, daher wurde nichts geändert. Bitte melden Sie sich an und senden Sie die Änderungen als Post-Anfrage."
+  request_body_too_big: "Die Änderungen sind größer als die Grenze von z$VarValueCheck$z MB, daher wurde nichts gespeichert. Bitte speichern Sie sie in kleineren Teilen."
   url_user_not_session_user: "Dieser Link wurde für den Benutzer mit der ID z$VarObjId$z erstellt, daher wird die Seite so angezeigt, wie sie für Sie aussieht."
   change_blocked_cross_origin: "Diese Änderungsanfrage wurde blockiert, weil sie nicht von dieser Website stammt. Bitte versuchen Sie es erneut aus der zukunft.com-Anwendung."
   change_blocked_session_token: "Diese Änderungsanfrage wurde blockiert, weil sie das Sicherheitstoken Ihrer Sitzung nicht enthielt, z. B. weil die Sitzung abgelaufen ist. Bitte laden Sie die Seite neu und versuchen Sie es erneut."

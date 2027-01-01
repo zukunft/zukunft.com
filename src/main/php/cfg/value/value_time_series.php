@@ -110,14 +110,12 @@ class value_time_series extends sandbox_value
     const array FLD_NAMES_NUM_USR = array(
         source_fields::FLD_ID,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
 
-    // list of field names that are only on the user sandbox row
-    // e.g. the standard value does not need the share type, because it is by definition public (even if share types within a group of users needs to be defined, the value for the user group are also user sandbox table)
-    const array FLD_NAMES_USR_ONLY = array(
-        fields::FLD_SHARE
-    );
+    // list of field names that are only on the user sandbox row, which has like value_db no share type of its own
+    const array FLD_NAMES_USR_ONLY = array();
 
     // list of fixed tables for the time series header
     const array TBL_LIST = array(

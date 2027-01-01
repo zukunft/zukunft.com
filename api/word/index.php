@@ -79,7 +79,7 @@ if ($db_con->is_open()) {
         // only a write (post/put/delete) carries a json body; a GET has none, so reading php://input
         // for a GET would be pointless (and used to be unreachable while the method detection was broken)
         if ($method !== rest_ctrl::GET) {
-            $json_body = $ctrl->request_json();
+            $json_body = $ctrl->request_json($msg);
         } else {
             $json_body = [];
         }

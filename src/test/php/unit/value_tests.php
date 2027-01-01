@@ -1232,7 +1232,7 @@ class value_tests
         $val_lst_read = new value_list($t->usr2);
         $val_lst_read->add($val_priv, true);
         $val_lst_read->add($val_pub, true);
-        $val_lst_read->filter_readable_by($t->usr2);
+        $val_lst_read->filter_readable_by($t->usr2, $msg);
         $test_name = 'the readable filter keeps only the public value for another user';
         $t->assert($test_name, count($val_lst_read->lst()), 1);
 

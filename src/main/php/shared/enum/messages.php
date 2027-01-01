@@ -3234,6 +3234,8 @@ enum messages: string
     case URL_USER_NOT_SESSION_USER = 'url_user_not_session_user';
     // shown if an api request is refused without a more specific reason e.g. a get to an api that only saves a post
     case REQUEST_NOT_PERMITTED = 'request_not_permitted';
+    // shown if the json body of an api write is bigger than controller::MAX_REQUEST_MB
+    case REQUEST_BODY_TOO_BIG = 'request_body_too_big';
     // shown if an api write is rejected because it comes from a different origin (suspected csrf)
     case CHANGE_BLOCKED_CROSS_ORIGIN = 'change_blocked_cross_origin';
     // shown if an api write is rejected because it does not carry the anti csrf token of the session e.g. after the session has expired

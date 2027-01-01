@@ -414,14 +414,14 @@ class a_selected_test extends all_unit_tests
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
         //new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
-        //new system_tests()->run($this);
+        new system_tests()->run($this);
         // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
         //new config_tests()->run($this);
         // only an admin or the system saves an ip range, also by the import (security finding 3)
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the refused database reset
         // and the coverage report with the PHPUnit tests
-        //new coding_rule_tests()->run($this);
+        new coding_rule_tests()->run($this);
         // a page cut by the time limit of the pod does not replace the snapshot of the complete page
         // and the last loading step of a cut page names where the pod has stopped (log 2026-12-18_npp_page_loading.md)
         //new coding_rule_tests()->html_cut_page_tests($this);
@@ -453,7 +453,8 @@ class a_selected_test extends all_unit_tests
         // and the detail of a calculator step in the progress line, built only if the line is written
         //new test_processes_tests()->run($this);
         // the PHPUnit tests within test.php, so that they count in docs/code_test_coverage.md
-        //new phpunit_tests()->run($this);
+        // and the exchange rates, the images and the invalid texts of a pdf report
+        new phpunit_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         // and the delete of a link with another statement name than the add
@@ -519,13 +520,13 @@ class a_selected_test extends all_unit_tests
         // the translations of a reference via sandbox_translation (group translation wave 1)
         // and the user row of a reference without the type, the phrase and the source
         //new ref_tests()->run($this);
-        //new wikipedia_tests()->run($this);
+        new wikipedia_tests()->run($this);
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
         // and the source in the changed fields of a value compared with the standard row
         // and the pod settings without a database read
-        //new value_tests()->run($this);
+        new value_tests()->run($this);
         // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
-        //new value_list_tests()->run($this);
+        new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
@@ -889,7 +890,7 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             // and the system formulas of api/typeLists ordered by their id
-            //new api_tests()->run($this);
+            new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
 
@@ -966,7 +967,7 @@ class a_selected_test extends all_unit_tests
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             // the pdf report of three children is unchanged by its new progress steps
-            //new phrase_data_ui_tests()->run($this);
+            new phrase_data_ui_tests()->run($this);
             // the login from the German start page returns to index_de.html
             //new language_ui_tests()->run($this);
             // task 6: the NPP page in German from the pod within the 30 s of php,
@@ -1033,10 +1034,16 @@ class a_selected_test extends all_unit_tests
 
             // run the selected db write tests
             //new value_by_id_write_tests()->run($this);
+            // the private word of another user can neither be linked nor read by an update put message
+            new update_put_write_tests()->run_private($this);
+            // the private value of the owner is hidden from another user and never handed over
+            // after the value that the first user has removed, because its exclusion must not hide the value that is added again
+            new value_write_tests()->run_del_owner_change($this);
+            new value_write_tests()->run_private($this);
             //new update_put_write_tests()->run_use_case($this);
             //new update_put_write_tests()->run_npp_vote($this);
             //new update_put_write_tests()->run_notes_and_sources($this);
-            //new update_put_write_tests()->run_scenarios($this);
+            new update_put_write_tests()->run_scenarios($this);
             //new update_put_write_tests()->run_npp_links($this);
             // the test entries for the write tests like in test.php (all_unit_write_tests)
             //$t_db->create_test_db_entries($this);

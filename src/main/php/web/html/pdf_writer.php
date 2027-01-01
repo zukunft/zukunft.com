@@ -241,7 +241,7 @@ class pdf_writer
     {
         $width = $this->width - 2 * self::MARGIN;
         $line = '';
-        foreach ((preg_split('/\s+/u', trim($text)) ?: []) as $word) {
+        foreach ($this->words($text) as $word) {
             $next = $line == '' ? $word : $line . ' ' . $word;
             if ($line != '' and $this->text_width($next, $size, $bold) > $width) {
                 $this->text_line($line, $size, $bold);
@@ -465,7 +465,7 @@ class pdf_writer
         if ($this->text_width($text, $size, false) > $width) {
             $result = '';
             $fits = true;
-            foreach ((preg_split('/\s+/u', trim($text)) ?: []) as $word) {
+            foreach ($this->words($text) as $word) {
                 $next = $result == '' ? $word : $result . ' ' . $word;
                 $fits = ($fits and $this->text_width($next . self::FOOTER_CUT, $size, false) <= $width);
                 if ($fits) {
@@ -475,6 +475,16 @@ class pdf_writer
             $result .= self::FOOTER_CUT;
         }
         return $result;
+    }
+
+    /**
+     * @param string $text the text in utf-8
+     * @return array the words of the text, an invalid byte replaced by a question mark (see codes), because else
+     *               preg_split refuses the complete text
+     */
+    private function words(string $text): array
+    {
+        return preg_split('/\s+/u', trim(mb_scrub($text, pdf_font::TEXT_ENCODING)));
     }
 
     /**

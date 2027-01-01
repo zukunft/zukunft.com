@@ -96,7 +96,8 @@ The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all)
 `test.php` runs on a prod or test pod only once, as part of the initial `script/install.sh`, and is refused after it
 (`test_app::is_allowed`), so that no test changes the data of a live pod; a live pod is checked with e.g.
 `test_installation.php` or `test_unit.php`. All tests with their environment and impact: `docs/test_overview.md`.
-The db-free PHPUnit tests of `src/test/php/PHPUnit/` run only with `phpunit.xml.dist`, never with
+**PHPUnit is the preferred way of testing**: a new test that needs no database and no api is a PHPUnit test in
+`src/test/php/PHPUnit/`, which an LLM may run by `vendor/bin/phpunit`. It runs only with `phpunit.xml.dist`, never with
 `--no-configuration`. → `docs/llm/testing.md`
 
 **An LLM never runs the predefined test scripts in `/test/*` — especially not
@@ -111,6 +112,9 @@ reference issues, e.g. `fix auth flow as part of fix #232`.
 by a human first, so the LLM leaves the changes in the working tree, may suggest a commit
 message, and the developer reviews and commits. This also excludes `git commit --amend`,
 `git push`, a merge and a rebase.
+
+The request `check pull requests #<number>, #<number>` means: review each one, apply it to the working tree if there is
+no blocker, and fix and test it. → `docs/llm/check-pull-requests.md`
 
 ## Always-on rules
 
@@ -290,7 +294,7 @@ Detail and worked examples: `docs/llm/testing.md`.
 
 - Write the tests first — before the function body — for *every* function (including new ones). Cover *every* feature (each behaviour / branch / meaningful input), each with a positive *and* a negative test; one happy-path test, or testing only some features, counts as untested. → `docs/llm/testing.md`
 - The negative test asserts the *reported* outcome (`msg_id` / empty / `false`), never merely "no exception thrown".
-- Pick the tier by what the function does: pure → `unit/`; DB read → `unit_read/`; DB write/REST/cache → `unit_write/`.
+- Pick the tier by what the function does: pure → `PHPUnit/` (preferred); DB read → `unit_read/`; DB write/REST/cache → `unit_write/`.
 - Reading the local test database is allowed for every table, e.g. a `SELECT` for a diagnosis, but only while no test runs (see the next rules); writing to it is never allowed (no `INSERT`, `UPDATE`, `DELETE` or DDL, no `psql` or ad-hoc PHP probe that writes), because the program code always creates and fills the local test database completely, so every write goes through the standard model interface and the existing scripts in `/test`. → `docs/llm/testing.md`
 - When a cleanup deletes a test row it first deletes the row's change log entries via the `test_base` `cleanup_change_log*` helpers (core: `delete_change_log_of_obj`); a change log entry must never point to a deleted test row. → `docs/llm/testing.md`
 - Each change is tested upfront with `test/test_part.php`, because a full `test/test.php` run takes almost an hour on a normal pc: the report of a change always suggests `test/test_part.php` as the next run, after `test/reset_db.php` and `test/test_re_pin.php` if the change may shift an id, and the final run before a commit is always an error free `test/test.php`; activate the tests that are likely to break by the change in `a_selected_test::run`, one switchable line per test, so that every potential fail of the uncommitted changes is covered, and deactivate the tests of committed changes. → `docs/llm/testing.md`

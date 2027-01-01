@@ -72,6 +72,9 @@ class controller
 
     // the warning of an api answer that is neither a message with header nor a known answer without header
     const string HEADER_MISSING = 'message header missing in api message';
+    // the biggest json body of a write request
+    const int MAX_REQUEST_MB = 10;
+    const int MAX_REQUEST_BYTES = self::MAX_REQUEST_MB * 1024 * 1024;
 
     /*
      * interface functions used by api
@@ -92,14 +95,29 @@ class controller
     /**
      * read the json body of the current write request (post/put/delete)
      *
-     * @return array the decoded json body or an empty array for a missing or malformed body
+     * @param user_message $msg to report a body that is too big
+     * @return array the decoded json body or an empty array for a missing, malformed or too big body
      */
-    // upper bound for JSON request bodies read from php://input (10 MiB)
-    const int MAX_REQUEST_BYTES = 10 * 1024 * 1024;
-
-    function request_json(): array
+    function request_json(user_message $msg): array
     {
-        $result = json_decode($this->request_text(self::MAX_REQUEST_BYTES), true);
+        // one byte more than the limit is enough to refuse a body, so a huge body is never read completely
+        return $this->body_to_json($this->request_text(self::MAX_REQUEST_BYTES + 1), $msg);
+    }
+
+    /**
+     * public, because it decides if the changes of a request are used, so it is unit tested
+     * @param string $json_str the request body, read up to one byte more than the limit
+     * @param user_message $msg to report a body that is too big, because a part of it would be dropped as malformed
+     * @return array the decoded json body or an empty array for a missing, malformed or too big body
+     */
+    function body_to_json(string $json_str, user_message $msg): array
+    {
+        $result = null;
+        if (strlen($json_str) > self::MAX_REQUEST_BYTES) {
+            $msg->add(msg_id::REQUEST_BODY_TOO_BIG, [msg_id::VAR_VALUE_CHK => self::MAX_REQUEST_MB]);
+        } else {
+            $result = json_decode($json_str, true);
+        }
         // an empty or malformed body decodes to null; return an empty array so the : array return
         // type never fatals and the caller (a write with no/invalid body) maps nothing
         return is_array($result) ? $result : [];
