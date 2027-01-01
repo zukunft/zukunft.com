@@ -727,6 +727,8 @@ messages:
   navbar_dark_mode_tip: "afficher les pages avec un texte clair sur un fond sombre et conserver ce choix pour vos prochaines visites"
   navbar_light_mode: "Mode clair"
   navbar_light_mode_tip: "afficher les pages avec un texte sombre sur un fond clair et conserver ce choix pour vos prochaines visites"
+  navbar_color_mode: "Mode couleur"
+  navbar_color_mode_tip: "afficher les pages avec le design bleu et conserver ce choix pour vos prochaines visites"
   navbar_settings: "Paramètres"
   navbar_jobs: "Tâches"
   navbar_dashboard: "Tableau de bord"

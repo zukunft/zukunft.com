@@ -530,7 +530,7 @@ group_id,user_id,group_name,description
 1C-C+1W+2I+3f+4K+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre times the factor of a structural number of the range table"
 1D-1V+2Z+3l+3n+3p+4K+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre divided by the factor of a structural number of the range table"
 1D-C+1W+2I+3f+4K+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre divided by the factor of a structural number of the range table"
-1E-14-2a+2c+AP+Am+Ct+,1,,"1 to show the pages always light, which is the default, 2 always dark and 0 light or dark like the setting of the browser; the user menu switches between light and dark"
+1E-14-2a+2c+AP+Am+Ct+,1,,"1 to show the pages always light, which is the default, 2 always dark, 3 in the color design and 0 light or dark like the setting of the browser; the user menu switches between light, dark and color"
 1.F-1.4-0zZ-4K+,1,,"the 1600 kg of the average footprint per person of the Umweltbundesamt minus the 729 kg of the nine foods of the German supermarket, rounded"
 1.F-1.4-1X+4K+4O+,1,,own judgement: the difference of two sources with different system boundaries
 1.F-1.5-0zZ-4K+,1,,"the goal of the author's forum comments, about half of the German average"

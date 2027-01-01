@@ -8490,9 +8490,7 @@ class test_base
      */
     function delete_path_file(string $file_path): void
     {
-        // an exception is kept, because it is not written by a test of this run, but is still
-        // the expected result of a test e.g. the initial test page
-        if (!in_array(basename($file_path), test_files::SNAPSHOT_KEEP)) {
+        if (!$this->is_kept_snapshot($file_path)) {
             if (test_files::AUTO_UPDATE_TEST_FILES) {
                 log_warning('orphaned test snapshot – consider deleting: ' . $file_path);
                 if (test_files::AUTO_UPDATE_TEST_FILES) {
@@ -8500,6 +8498,18 @@ class test_base
                 }
             }
         }
+    }
+
+    /**
+     * @param string $file_path absolute path to the html snapshot file
+     * @return bool true if no test writes the file, but it is still needed: an expected result e.g. the initial test
+     *              page or a hand made target page
+     */
+    function is_kept_snapshot(string $file_path): bool
+    {
+        $is_sample = str_ends_with($file_path, test_files::SAMPLE_SUFFIX . test_files::HTML);
+        $is_kept = ($is_sample or in_array(basename($file_path), test_files::SNAPSHOT_KEEP));
+        return $is_kept;
     }
 
     /**
