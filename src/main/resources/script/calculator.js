@@ -95,6 +95,10 @@
         return;
     }
     const data = JSON.parse(element.textContent);
+    const chemicalNames = data.format.chemical_formulas || [];
+    const chemicalPattern = chemicalNames.length > 0
+        ? new RegExp(CHEMICAL_FORMULA_PATTERN.replace('%s', chemicalNames.map((name) => name.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|')), 'gu')
+        : null;
 
     /**
      * evaluate the tokens of one calculation with the grammar of shared/calc/arithmetic.php:
@@ -442,19 +446,17 @@
      * @param root the element whose texts the script has written
      */
     function lowerChemicalDigits(root) {
-        const names = data.format.chemical_formulas || [];
-        if (names.length > 0) {
-            const quoted = names.map((name) => name.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'));
-            const pattern = new RegExp(CHEMICAL_FORMULA_PATTERN.replace('%s', quoted.join('|')), 'gu');
+        if (chemicalPattern !== null) {
             const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
             const nodes = [];
             while (walker.nextNode()) {
                 nodes.push(walker.currentNode);
             }
             nodes.filter((node) => node.parentElement !== null && node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null).forEach((node) => {
-                const parts = node.nodeValue.split(pattern);
-                const found = node.nodeValue.match(pattern) || [];
-                if (found.length > 0) {
+                chemicalPattern.lastIndex = 0;
+                const found = node.nodeValue.match(chemicalPattern);
+                if (found !== null && found.length > 0) {
+                    const parts = node.nodeValue.split(chemicalPattern);
                     node.replaceWith(...parts.flatMap((part, i) => i < found.length ? [part, subscriptDigits(found[i])] : [part]));
                 }
             });

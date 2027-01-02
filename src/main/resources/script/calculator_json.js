@@ -237,6 +237,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     // operand, because they depend only on the phrases, the numbers of the page and the walked order, not on the
     // number of a value, so that a changed number calculates the results without a search (forgetFound)
     const foundOperands = new Map();
+    let followerLinksCache = null;
+    const kindsCache = new Map();
     // the values and results with all phrases of a cell and the fewest other phrases by the phrases of the cell, of
     // which a cell shows the number only if they have the same number, because the numbers change with each edit
     // (cellEntry)
@@ -334,6 +336,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function forgetFound() {
         foundOperands.clear();
         cellCandidates.clear();
+        followerLinksCache = null;
+        kindsCache.clear();
     }
 
     /* the values or results of an operand of the result as found before or else as the search finds them */
@@ -1176,6 +1180,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const LIST_ARGUMENTS_PLAIN = /\b(?:sum|count|mean|largest|smallest)\s*\(\s*(?:x|-?\d+(?:\.\d+)?)\s*(?:;\s*(?:x|-?\d+(?:\.\d+)?)\s*)*\)/g;
     const LIST_FUNCTION = /\b(?:sum|count|mean|largest|smallest)\s*\(/;
     const LIST_EXCLUDED = ['variance low (system)', 'variance high (system)', 'confidence'];
+    const LIST_EXCLUDED_SET = new Set(LIST_EXCLUDED);
     // round and floor take their argument without the float noise below these decimals like arithmetic::ROUND_NOISE_DECIMALS,
     // the same decimals as an operand of a calculation; toFixed rounds the exact binary value like the php round
     const ROUND_NOISE_DECIMALS = 12;
@@ -1275,17 +1280,20 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the triples of the follower chains, for a phrase with an alternative follower triple the one of the order that the page walks */
     function followerLinks() {
-        const chainVerbs = [VERB.follow, VERB.alternative];
-        const froms = new Set(Array.from(phrases.values()).filter(function (p) {
-            return p.from !== undefined && chainVerbs.indexOf(p.verb) >= 0;
-        }).map(function (p) {
-            return p.from;
-        }));
-        let result = [];
-        froms.forEach(function (name) {
-            result = result.concat(followTriples(name));
-        });
-        return result;
+        if (followerLinksCache === null) {
+            const chainVerbs = new Set([VERB.follow, VERB.alternative]);
+            const froms = new Set(Array.from(phrases.values()).filter(function (p) {
+                return p.from !== undefined && chainVerbs.has(p.verb);
+            }).map(function (p) {
+                return p.from;
+            }));
+            let result = [];
+            froms.forEach(function (name) {
+                result = result.concat(followTriples(name));
+            });
+            followerLinksCache = result;
+        }
+        return followerLinksCache;
     }
 
     /* the names and the context that select the number of an operand (prior_operand::select) */
@@ -1326,15 +1334,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const selected = priorSelect(names, res.context);
         const wanted = selected.names.concat(selected.context);
         const result = [];
+        const seen = new Set();
         pool.forEach(function (e) {
             const isExcluded = e.words.some(function (w) {
-                return LIST_EXCLUDED.indexOf(w) >= 0;
+                return LIST_EXCLUDED_SET.has(w);
             });
             const isOwn = e.result === true && e.formula === res.formula;
-            const isKnown = result.some(function (r) {
-                return r.id === e.id;
-            });
-            if (!isExcluded && !isOwn && !isKnown && hasAllKinds(e, wanted)) {
+            if (!isExcluded && !isOwn && !seen.has(e.id) && hasAllKinds(e, wanted)) {
+                seen.add(e.id);
                 result.push(e);
             }
         });
@@ -1357,24 +1364,33 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function hasAllKinds(entry, wanted) {
         const known = withKinds(entry.words);
         const result = wanted.every(function (w) {
-            return known.indexOf(w) >= 0;
+            return known.has(w);
         });
         return result;
     }
 
     /* the names and every phrase that they are a kind of over all levels, each once, so that a loop of links ends
-       e.g. LISP, stock and holding (phrase_kinds::with_kinds) */
+       e.g. LISP, stock and holding (phrase_kinds::with_kinds); cached per name until forgetFound() */
     function withKinds(names) {
-        const result = names.slice();
-        const open = names.slice();
-        while (open.length > 0) {
-            (children.get(open.shift()) || []).forEach(function (t) {
-                if (t.verb === VERB.is && result.indexOf(t.to) < 0) {
-                    result.push(t.to);
-                    open.push(t.to);
+        const result = new Set();
+        names.forEach(function (name) {
+            if (!kindsCache.has(name)) {
+                const one = new Set([name]);
+                const open = [name];
+                while (open.length > 0) {
+                    (children.get(open.shift()) || []).forEach(function (t) {
+                        if (t.verb === VERB.is && !one.has(t.to)) {
+                            one.add(t.to);
+                            open.push(t.to);
+                        }
+                    });
                 }
+                kindsCache.set(name, one);
+            }
+            kindsCache.get(name).forEach(function (k) {
+                result.add(k);
             });
-        }
+        });
         return result;
     }
 
