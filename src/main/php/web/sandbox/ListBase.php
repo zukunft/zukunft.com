@@ -484,10 +484,7 @@ class ListBase extends ListOfIdObjects
     {
         $result = false;
         if ($to_add != null) {
-            $add_msg = new user_message(); // add_obj returns is_ok(), so the double check must judge only this add
-            $this->add_obj($to_add, false, $add_msg);
-            $msg->merge($add_msg);
-            $result = true;
+            $result = $this->add_obj($to_add, false, $msg);
         }
         return $result;
     }
