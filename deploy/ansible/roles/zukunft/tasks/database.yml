@@ -109,8 +109,10 @@
     encoding: UTF8
   when: zukunft_db == 'postgres'
 
-# as root via the socket, because the mariadb root of Debian logs in by the unix user without a password
-- name: Ensure the zukunft mariadb database exists
+# as root via the socket, because the mariadb root of Debian logs in by the unix user without a password; the name of
+# each task of mariadb says that it is skipped for postgres, so that the log of a postgres install, which shows the
+# skipped tasks, does not look like an install of mariadb
+- name: Ensure the zukunft mariadb database exists, skipped for postgres
   community.mysql.mysql_db:
     name: "{{ zukunft_db_name }}"
     encoding: utf8mb4
@@ -119,7 +121,7 @@
   when: zukunft_db == 'mariadb'
 
 # for localhost and 127.0.0.1, because php connects via the socket for localhost and else via tcp
-- name: Ensure the zukunft mariadb user exists with all rights on the zukunft database only
+- name: Ensure the zukunft mariadb user exists with all rights on the zukunft database only, skipped for postgres
   community.mysql.mysql_user:
     name: "{{ zukunft_db_user }}"
     host: "{{ item }}"

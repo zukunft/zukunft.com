@@ -2680,6 +2680,8 @@
             nt process for continuous timestamp reporting in /import/import.php
     \-- put_permitted - section for function put_permitted not yet defined that it should be use to apply the time of th
             e parent process for continuous timestamp reporting in /import/import.php
+    \-- put_refused - section for function put_refused not yet defined that it should be use to apply the time of the pa
+            rent process for continuous timestamp reporting in /import/import.php
     \-- limit_mb - section for function limit_mb not yet defined that it should be use to apply the time of the parent p
             rocess for continuous timestamp reporting in /import/import.php
     \-- limit_bytes - section for function limit_bytes not yet defined that it should be use to apply the time of the pa
@@ -7191,6 +7193,9 @@
                  like the put of
     \-- put_permitted
         \-- import - public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
+    \-- put_refused
+        \-- import - public, because it decides if api/json PUT imports the json of the requesting user,
+                 so it is unit tested
     \-- limit_mb
         \-- import - @return float the import limit of this pod in MB,
                  the same for an uploaded file and the json of api/json PUT

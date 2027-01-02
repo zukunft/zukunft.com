@@ -288,6 +288,8 @@ enum messages: string
     case IMPORT_UPLOAD_EMPTY = 'import_upload_empty';
     case IMPORT_UPLOAD_TOO_BIG = 'import_upload_too_big';
     case IMPORT_UPLOAD_DONE = 'import_upload_done';
+    // api/json PUT from a request whose user is unknown e.g. because its ip is blocked (import::put_refused)
+    case IMPORT_PUT_NO_USER = 'import_put_no_user';
     // the json of api/json PUT is read only up to the import limit (import::body_refused)
     case IMPORT_BODY_TOO_BIG = 'The json to import is bigger than the import limit of '
         . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END

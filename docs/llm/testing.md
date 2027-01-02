@@ -908,6 +908,13 @@ edit the file:
 An LLM patching the generated line by hand masks the signal, and the next run
 overwrites the edit anyway.
 
+### A silent update only if requested and documented
+
+An update by `AUTO_UPDATE_TEST_FILES` without a reported error is acceptable only for an internal file
+that is no code, and only if the developer has explicitly requested it and the file is listed here:
+
+- `docs/code_user_message_exceptions.md`: only if nothing but the line numbers has moved
+
 ### `type_lists.json` and `ui_config.json` are for the test run, never a source of a pod
 
 The main use of `src/test/resources/api/type_lists/type_lists.json` is the prepared frontend
@@ -1147,7 +1154,8 @@ Both flags are in `src/test/php/const/files.php`.
    it is not the run to find the errors of one change.
 6. Once all errors are fixed, do the final run with the full `test/test.php`, which must be error
    free and also shows that no test case is volatile; `AUTO_UPDATE_TEST_FILES` may still be `true`,
-   because each update of an expected file is reported as an error. If it is fine, set
+   because each update of an expected file is reported as an error (except the files listed in
+   *A silent update only if requested and documented*). If it is fine, set
    `AUTO_UPDATE_TEST_FILES` to `false`, do a final code review, which an LLM may support, and
    commit with a matching commit message.
 

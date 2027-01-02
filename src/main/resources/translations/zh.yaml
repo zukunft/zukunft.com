@@ -1648,6 +1648,7 @@ messages:
   import_preview_confirm: "导入"
   import_preview_changed: "自预览以来 Wikidata 的数值已发生变化，因此不会导入任何内容；请检查新的预览并再次确认。"
   import_preview_show: "显示将要导入的内容"
+  import_put_no_user: "无法识别此请求的用户，因此未导入该 JSON。"
   import_upload_not_permitted: "只有已登录的用户才能导入文件，因此 z$VarFileName$z 未被导入；请登录后重新导入。"
   import_upload_missing: "上传时未收到文件 z$VarFileName$z，因此未导入任何内容；请重新选择 JSON 文件并再次点击导入。"
   import_upload_no_json: "文件 z$VarFileName$z 不是 JSON 文件，因此未导入任何内容；请选择以 .json 结尾的文件。"
