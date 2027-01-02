@@ -90,7 +90,13 @@ class json_io
         foreach ($phr_names as $phr_name) {
             $this->phr_lst->add_name($phr_name, $msg);
         }
-        $result = $path . implode('_', $phr_names) . files::JSON;
+        $raw_name = implode('_', $phr_names);
+        $safe_name = preg_replace('/[^A-Za-z0-9._-]+/', '_', $raw_name) ?? '';
+        $safe_name = ltrim(str_replace('..', '_', $safe_name), '._');
+        if ($safe_name === '') {
+            $safe_name = 'export';
+        }
+        $result = $path . $safe_name . files::JSON;
         if (file_put_contents($result, $this->export($msg)) === false) {
             log_err_msg('Failed to write export file ' . $result, $msg);
             $result = '';

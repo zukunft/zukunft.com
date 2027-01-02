@@ -356,6 +356,11 @@ class import_wikidata
         return $this->missing_host;
     }
 
+    private static function is_valid_id(string $id): bool
+    {
+        return preg_match('/^[QP][1-9][0-9]*$/', $id) === 1;
+    }
+
     /**
      * retrieve the json from the wikidata EntityData endpoint for the given entity or property id
      * @param string $id the wikidata entity or property id e.g. "Q167" or "P2284"
@@ -364,6 +369,10 @@ class import_wikidata
     private function request_json(string $id): string
     {
         $result = '';
+        if (!self::is_valid_id($id)) {
+            log_warning('invalid wikidata id "' . $id . '" ignored', 'import_wikidata->request_json');
+            return $result;
+        }
         $url = self::ENTITY_DATA_URL . $id . self::JSON_EXTENSION;
         $context = self::request_context($this->timeout);
         // the @ suppresses the php warning of a failed http request (e.g. a http 403 or no network)
@@ -414,6 +423,10 @@ class import_wikidata
     function live_or_saved_json(string $id, string|false $json): string
     {
         $result = '';
+        if (!self::is_valid_id($id)) {
+            log_warning('invalid wikidata id "' . $id . '" ignored', 'import_wikidata->live_or_saved_json');
+            return $result;
+        }
         if ($json !== false) {
             $result = $json;
             if ($this->fallback_path != '') {
@@ -462,7 +475,9 @@ class import_wikidata
     function store_text(string $wikidata_id, string $json, string $path): user_message
     {
         $msg = new user_message(); // the message IS the return value, so the caller merges it
-        if ($json == '') {
+        if (!self::is_valid_id($wikidata_id)) {
+            $msg->add(msg_id::IMPORT_FAILED, [msg_id::VAR_SUMMARY => 'invalid wikidata id ' . $wikidata_id]);
+        } elseif ($json == '') {
             $msg->add(msg_id::IMPORT_FAILED, [msg_id::VAR_SUMMARY => 'no data received from wikidata for ' . $wikidata_id]);
         } else {
             $filename = $path . $wikidata_id . self::JSON_EXTENSION;
@@ -1386,6 +1401,10 @@ class import_wikidata
     private function fixture_json(string $id, user_message $msg): string
     {
         $result = '';
+        if (!self::is_valid_id($id)) {
+            $msg->add(msg_id::WIKIDATA_FIXTURE_MISSING, [msg_id::VAR_ID => $id, msg_id::VAR_FILE_NAME => '']);
+            return $result;
+        }
         $file = $this->fixture_path . $id . self::JSON_EXTENSION;
         if (file_exists($file)) {
             $result = file_get_contents($file);

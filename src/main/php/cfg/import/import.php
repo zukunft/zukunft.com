@@ -721,12 +721,19 @@ class import
     {
         $file_name = $upload[rest_ctrl::UPLOAD_NAME] ?? '';
         $size = (int)($upload[rest_ctrl::UPLOAD_SIZE] ?? 0);
+        $err = $upload['error'] ?? UPLOAD_ERR_OK;
         $limit_mb = $this->limit_mb();
         $is_json = str_ends_with(strtolower($file_name), files::JSON);
         $vars = [msg_id::VAR_FILE_NAME => $file_name];
         $refused = true;
         if (!$this->put_permitted($msg)) {
             $msg->add(msg_id::IMPORT_UPLOAD_NOT_PERMITTED, $vars);
+        } elseif ($err === UPLOAD_ERR_INI_SIZE or $err === UPLOAD_ERR_FORM_SIZE) {
+            $vars[msg_id::VAR_VALUE] = $size;
+            $vars[msg_id::VAR_VALUE_CHK] = $limit_mb;
+            $msg->add(msg_id::IMPORT_UPLOAD_TOO_BIG, $vars);
+        } elseif ($err !== UPLOAD_ERR_OK) {
+            $msg->add(msg_id::IMPORT_UPLOAD_MISSING, $vars);
         } elseif (!$is_uploaded) {
             $msg->add(msg_id::IMPORT_UPLOAD_MISSING, $vars);
         } elseif (!$is_json) {
