@@ -204,7 +204,7 @@ class sandbox_link_list extends sandbox_list
         $msg->merge($this->add_user_check($obj_to_add));
 
         // if a sandbox object has the names of the objects to link, but not (yet) an id, add it nevertheless to the list
-        if (!in_array($obj_to_add->get_key(), array_keys($this->key_pos_list())) or $allow_duplicates) {
+        if (!array_key_exists($obj_to_add->get_key(), $this->key_pos_list()) or $allow_duplicates) {
             $rdy_msg = new user_message(); // can_be_ready returns $msg->is_ok(), so it must judge only this link
             if ($obj_to_add->can_be_ready($rdy_msg)) {
                 $this->add_direct($obj_to_add);
