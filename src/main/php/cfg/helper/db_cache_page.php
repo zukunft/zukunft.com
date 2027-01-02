@@ -390,7 +390,7 @@ class db_cache_page extends db_object_seq_id
         // content and run over the content up to the message before the placeholder
         $pattern = '#<div class="[^"]*' . api::USER_MSG_CLASS . '[^"]*">(?:(?!<div).)*?</div>\s*'
             . '(?=' . preg_quote(api::USER_MSG_PLACEHOLDER, '#') . ')#s';
-        return preg_replace($pattern, '', $html);
+        return (preg_replace($pattern, '', $html) ?? $html);
     }
 
     /**

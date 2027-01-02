@@ -52,12 +52,15 @@ class export_type_list
 
     public function set(array $lst): void
     {
+        $result = [];
         foreach ($lst as $typ) {
-            if (!($typ instanceof export_type)) {
-                log_err($typ . ' is expected to be an export type');
+            if ($typ instanceof export_type) {
+                $result[] = $typ;
+            } else {
+                log_err(get_debug_type($typ) . ' is expected to be an export type');
             }
         }
-        $this->lst = $lst;
+        $this->lst = $result;
     }
 
 

@@ -189,15 +189,15 @@ class list_db_write extends list_db_read
                 // check always user sandbox and normal name, because reading from database for check would take longer
                 $sc_par_lst = new sql_type_list([sql_type::CALL_AND_PAR_ONLY]);
                 $sc_par_lst->add(sql_type::LOG);
-                $ins_usr_msg = new user_message(); // a per item buffer, merged into $msg on failure
+                $ins_usr_msg = new user_message($msg->usr); // a per item buffer, merged into $msg on failure
                 $qp = $sbx->sql_insert($sc, $ins_usr_msg, $sc_par_lst);
-                if ($ins_usr_msg->is_ok()) {
+                if ($ins_usr_msg->is_ok() and $qp !== null) {
                     // e.g. an element loaded from the database has no term object and with that no name loaded
-                $qp->obj_name = $sbx->name() ?? '';
+                    $qp->obj_name = $sbx->name() ?? '';
                     $sql_list->add($qp);
                 } else {
                     $msg->merge($ins_usr_msg);
-                    log_err_msg('Internal import error: ' . $msg->all_message_text(), $msg);
+                    log_err_msg('Internal import error: ' . $ins_usr_msg->all_message_text(), $msg);
                 }
             }
         }
@@ -218,15 +218,15 @@ class list_db_write extends list_db_read
             if ($sbx->db_ready($msg)) {
                 // check always user sandbox and normal name, because reading from database for check would take longer
                 $sc_par_lst = new sql_type_list();
-                $ins_usr_msg = new user_message(); // a per item buffer, merged into $msg on failure
+                $ins_usr_msg = new user_message($msg->usr); // a per item buffer, merged into $msg on failure
                 $qp = $sbx->sql_insert($sc, $ins_usr_msg, $sc_par_lst);
-                if ($ins_usr_msg->is_ok()) {
+                if ($ins_usr_msg->is_ok() and $qp !== null) {
                     // e.g. an element loaded from the database has no term object and with that no name loaded
-                $qp->obj_name = $sbx->name() ?? '';
+                    $qp->obj_name = $sbx->name() ?? '';
                     $sql_list->add($qp);
                 } else {
                     $msg->merge($ins_usr_msg);
-                    log_err_msg('Internal import error: ' . $msg->all_message_text(), $msg);
+                    log_err_msg('Internal import error: ' . $ins_usr_msg->all_message_text(), $msg);
                 }
             }
         }
@@ -252,15 +252,15 @@ class list_db_write extends list_db_read
             // check always user sandbox and normal name, because reading from database for check would take longer
             $sc_par_lst = new sql_type_list([sql_type::CALL_AND_PAR_ONLY]);
             $sc_par_lst->add(sql_type::LOG);
-            $ins_usr_msg = new user_message(); // a per item buffer, merged into $msg on failure
+            $ins_usr_msg = new user_message($msg->usr); // a per item buffer, merged into $msg on failure
             $qp = $sbx->sql_delete($sc, $ins_usr_msg, $sc_par_lst);
-            if ($ins_usr_msg->is_ok()) {
+            if ($ins_usr_msg->is_ok() and $qp !== null) {
                 // e.g. an element loaded from the database has no term object and with that no name loaded
                 $qp->obj_name = $sbx->name() ?? '';
                 $sql_list->add($qp);
             } else {
                 $msg->merge($ins_usr_msg);
-                log_err_msg('Internal import error: ' . $msg->all_message_text(), $msg);
+                log_err_msg('Internal import error: ' . $ins_usr_msg->all_message_text(), $msg);
             }
         }
         return $sql_list;
@@ -284,15 +284,15 @@ class list_db_write extends list_db_read
         foreach ($this->lst() as $sbx) {
             // check always user sandbox and normal name, because reading from database for check would take longer
             $sc_par_lst = new sql_type_list();
-            $ins_usr_msg = new user_message(); // a per item buffer, merged into $msg on failure
+            $ins_usr_msg = new user_message($msg->usr); // a per item buffer, merged into $msg on failure
             $qp = $sbx->sql_delete($sc, $ins_usr_msg, $sc_par_lst);
-            if ($ins_usr_msg->is_ok()) {
+            if ($ins_usr_msg->is_ok() and $qp !== null) {
                 // e.g. an element loaded from the database has no term object and with that no name loaded
                 $qp->obj_name = $sbx->name() ?? '';
                 $sql_list->add($qp);
             } else {
                 $msg->merge($ins_usr_msg);
-                log_err_msg('Internal import error: ' . $msg->all_message_text(), $msg);
+                log_err_msg('Internal import error: ' . $ins_usr_msg->all_message_text(), $msg);
             }
         }
         return $sql_list;
@@ -318,14 +318,15 @@ class list_db_write extends list_db_read
             log_warning('Phrases to delete are missing.', 'word_list->filter');
         }
 
+        $name_map = array_flip($names);
         foreach ($this->lst() as $obj) {
             // for links the linked objects are the priority to detect duplicates
             if (in_array($obj::class, def::LINK_CLASSES)) {
-                if (in_array($obj->name(), $names)) {
+                if (isset($name_map[$obj->name()])) {
                     $result->add_by_link($obj, $msg);
                 }
             } elseif (in_array($obj::class, def::NAME_CLASSES)) {
-                if (in_array($obj->name(), $names)) {
+                if (isset($name_map[$obj->name()])) {
                     $result->add_by_key($obj, false, $msg);
                 }
             }
