@@ -1882,12 +1882,12 @@ function buildOutput() {
             fresh.push(e);
         }
     });
-    const finalTriples = [];
+    const unmanagedTriples = [];
     // the unchanged triples, which are removed and added again if they name a triple with another link
     const unchanged = [];
     T.forEach(function (t, i) {
         if (!MANAGED.triples.has(i)) {
-            finalTriples.push(t);
+            unmanagedTriples.push(t);
         } else if (bySrc.has(i)) {
             const e = bySrc.get(i);
             const merged = mergeObj(t, e.obj, e.textManaged);
@@ -1896,16 +1896,27 @@ function buildOutput() {
             } else {
                 unchanged.push({src: i, before: t, after: t});
             }
-            finalTriples.push(merged);
         } else {
             changes.del.push({src: i, t: t});
         }
     });
     fresh.forEach(function (e) {
-        finalTriples.push(e.obj);
         changes.add.push(e.obj);
     });
     relinkLinks(changes, unchanged);
+    const relinkedDelSrc = new Set(changes.del.map(function (d) {
+        return d.src;
+    }));
+    const finalTriples = unmanagedTriples
+        .concat(unchanged.filter(function (u) {
+            return !relinkedDelSrc.has(u.src);
+        }).map(function (u) {
+            return u.after;
+        }))
+        .concat(changes.mod.map(function (m) {
+            return m.after;
+        }))
+        .concat(changes.add);
 
     /* values: the limits of the fields and the edited shown numbers */
     const V = DOC.values || [];
@@ -1986,8 +1997,9 @@ function buildOutput() {
     /* words: every phrase that is not in the database yet is added as a word */
     const knownNow = new Set(IDX.known);
     finalTriples.forEach(function (t) {
-        if (t.name) {
-            knownNow.add(t.name);
+        const tripleName = t.name || generatedName(t);
+        if (tripleName) {
+            knownNow.add(tripleName);
         }
     });
     finalTriples.forEach(function (t) {
@@ -3290,17 +3302,24 @@ async function createPdf() {
                 const bytes = await apiStatus.answerBytes(resp, function (status) {
                     notice(txtHtml(TXT.pdfCreating) + " " + esc(status), "");
                 });
-                const name = selectionName(DOC).replace(EXPORT_NAME_CHAR, EXPORT_NAME_REPLACE) + PDF_EXT;
-                const url = URL.createObjectURL(new Blob([bytes], {type: PDF_TYPE}));
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = name;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                URL.revokeObjectURL(url);
-                notice("", "");
-                toast(txt(TXT.pdfCreated, {[VAR.name]: name}));
+                const isPdf = bytes.length >= 5
+                    && bytes[0] === 0x25 && bytes[1] === 0x50
+                    && bytes[2] === 0x44 && bytes[3] === 0x46 && bytes[4] === 0x2D;
+                if (isPdf) {
+                    const name = selectionName(DOC).replace(EXPORT_NAME_CHAR, EXPORT_NAME_REPLACE) + PDF_EXT;
+                    const url = URL.createObjectURL(new Blob([bytes], {type: PDF_TYPE}));
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = name;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    URL.revokeObjectURL(url);
+                    notice("", "");
+                    toast(txt(TXT.pdfCreated, {[VAR.name]: name}));
+                } else {
+                    problem = new TextDecoder().decode(bytes).trim() || String(resp.status);
+                }
             } else {
                 problem = (await resp.text()) || String(resp.status);
             }
@@ -3909,7 +3928,7 @@ function tripleJson(t, id) {
     if (t.name) {
         json.name = t.name;
     }
-    if (t.description) {
+    if (t.description !== undefined && t.description !== null) {
         json.description = t.description;
     }
     addRef(json, "from_id", "from", SOURCE.phraseIds.get(t.from), t.from);
@@ -4020,21 +4039,24 @@ async function save() {
     if (SOURCE.mode === "api" && out.changed > 0 && !saving) {
         saving = true;
         refreshStatus();
-        const r = await apiCall("POST", UPDATE_PUT_ROUTE, {}, putMessage(out.changes));
-        saving = false;
-        if (r.ok) {
-            clearDraft();
-            const loaded = await reload();
-            /* after the reload, which clears the notice, and with the reason of a failed reload */
-            const report = savedReport(unwrap(r.json) || {});
-            const failed = loaded ? "" : "<br>" + esc(document.getElementById("noticeHost").textContent);
-            notice(report.html + failed, report.warn || !loaded ? "err" : "");
-            if (!report.warn && loaded) {
-                toast(txtCount(TXT.savedChange, TXT.savedChanges, out.changed));
+        try {
+            const r = await apiCall("POST", UPDATE_PUT_ROUTE, {}, putMessage(out.changes));
+            if (r.ok) {
+                clearDraft();
+                const loaded = await reload();
+                /* after the reload, which clears the notice, and with the reason of a failed reload */
+                const report = savedReport(unwrap(r.json) || {});
+                const failed = loaded ? "" : "<br>" + esc(document.getElementById("noticeHost").textContent);
+                notice(report.html + failed, report.warn || !loaded ? "err" : "");
+                if (!report.warn && loaded) {
+                    toast(txtCount(TXT.savedChange, TXT.savedChanges, out.changed));
+                }
+            } else {
+                notice(txtHtml(TXT.saveRefused, {[VAR.value]: r.message || txt(TXT.noAnswer)}) + reloginHtml(r), "err");
             }
-        } else {
+        } finally {
+            saving = false;
             refreshStatus();
-            notice(txtHtml(TXT.saveRefused, {[VAR.value]: r.message || txt(TXT.noAnswer)}) + reloginHtml(r), "err");
         }
     }
 }
