@@ -320,7 +320,9 @@ class sandbox_list extends list_db_write
         } else {
             $qp = $this->load_sql_names($db_con->sql_creator(), $sbx, $pattern, $limit, $offset);
             $db_lst = $db_con->get($qp, $msg, 'sandbox list');
-            $result = $this->rows_mapper($db_lst, $msg);
+            if ($db_lst !== false) {
+                $result = $this->rows_mapper($db_lst, $msg);
+            }
         }
         return $result;
     }
@@ -344,6 +346,7 @@ class sandbox_list extends list_db_write
     {
 
         global $db_con;
+        $result = false;
 
         // check the all minimal input parameters are set
         if ($this->get_user()->id <= 0) {
@@ -351,9 +354,11 @@ class sandbox_list extends list_db_write
         } else {
             $qp = $this->load_sql_user_changes($db_con->sql_creator(), $sbx, $usr, $msg, $limit, $offset);
             $db_lst = $db_con->get($qp, $msg, 'sandbox list');
-            $result = $this->rows_mapper($db_lst, $msg);
+            if ($db_lst !== false) {
+                $result = $this->rows_mapper($db_lst, $msg);
+            }
         }
-        return $msg->is_ok();
+        return $result;
     }
 
     /**
@@ -633,7 +638,7 @@ class sandbox_list extends list_db_write
                     $result .= $id_field . ' ' . $id;
                 }
             }
-            $pos = max($this->count(), $min_names);
+            $pos = min($this->count(), $min_names);
             $result .= $this->dsp_id_remaining($pos);
         }
         return $result;
@@ -683,7 +688,7 @@ class sandbox_list extends list_db_write
         $result = [];
         $pos = 0;
         foreach ($this->lst() as $sbx_obj) {
-            if ($pos <= $limit or $limit == null) {
+            if ($limit === null or $pos < $limit) {
                 $result[] = $sbx_obj->name($ignore_excluded);
                 $pos++;
             }

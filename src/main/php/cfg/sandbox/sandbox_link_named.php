@@ -165,7 +165,7 @@ class sandbox_link_named extends sandbox_link
                 $this->type_id = $db_row[$type_fld];
             }
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
     /**
@@ -179,7 +179,9 @@ class sandbox_link_named extends sandbox_link
         parent::api_mapper($api_json, $msg);
 
         if (array_key_exists(json_fields::NAME, $api_json)) {
-            $this->set_name($api_json[json_fields::NAME]);
+            if ($api_json[json_fields::NAME] !== null) {
+                $this->set_name($api_json[json_fields::NAME]);
+            }
         }
         // also an empty description, which a user sends to clear the description, like sandbox_named::api_mapper
         if (array_key_exists(json_fields::DESCRIPTION, $api_json)) {
@@ -212,12 +214,14 @@ class sandbox_link_named extends sandbox_link
         ?data_object $dto = null
     ): bool
     {
-        parent::import_mapper($in_ex_json, $msg, $dto);;
+        parent::import_mapper($in_ex_json, $msg, $dto);
 
         // reset of object not needed, because the calling function has just created the object
         // name is not mandatory because might be generated based on the link
         if (key_exists(json_fields::NAME, $in_ex_json)) {
-            $this->set_name($in_ex_json[json_fields::NAME]);
+            if ($in_ex_json[json_fields::NAME] !== null) {
+                $this->set_name($in_ex_json[json_fields::NAME]);
+            }
         }
 
         // fill up the object if it has only the name, so that the id is not lost on import
@@ -543,7 +547,6 @@ class sandbox_link_named extends sandbox_link
                     $result = $trm;
                 }
             }
-            $trm->load_by_name($name, $msg);
         }
         return $result;
     }
@@ -639,17 +642,17 @@ class sandbox_link_named extends sandbox_link
     function needs_db_update(sandbox_link_named|sandbox_link|CombineObject|IdObject $db_obj, user_message $msg): bool
     {
         $result = parent::needs_db_update($db_obj, $msg);
-        if ($this->name != null) {
+        if ($this->name !== null) {
             if ($this->name != $db_obj->name) {
                 $result = true;
             }
         }
-        if ($this->description != null) {
+        if ($this->description !== null) {
             if ($this->description != $db_obj->description) {
                 $result = true;
             }
         }
-        if ($this->type_id != null) {
+        if ($this->type_id !== null) {
             if ($this->type_id != $db_obj->type_id) {
                 $result = true;
             }
@@ -678,7 +681,7 @@ class sandbox_link_named extends sandbox_link
     {
         $result = parent::is_similar($obj_to_check);
 
-        if ($this::class == $obj_to_check::class) {
+        if ($obj_to_check !== null and $this::class == $obj_to_check::class) {
             if ($this->name() == $obj_to_check->name()) {
                 $result = true;
             }
@@ -697,7 +700,7 @@ class sandbox_link_named extends sandbox_link
     {
         $result = parent::is_same($obj_to_check);
 
-        if ($this::class == $obj_to_check::class) {
+        if ($obj_to_check !== null and $this::class == $obj_to_check::class) {
             if ($this->name() != $obj_to_check->name()) {
                 $result = false;
             }
@@ -731,10 +734,10 @@ class sandbox_link_named extends sandbox_link
             $obj = $obj->obj();
         }
         // a given type is the change e.g. of the update put, so it is kept like the given name
-        if ($this->type_id === null and $obj->type_id != null) {
+        if ($this->type_id === null and $obj->type_id !== null) {
             $this->type_id = $obj->type_id;
         }
-        if ($this->name === null and $obj->name != null) {
+        if ($this->name === null and $obj->name !== null) {
             $this->name = $obj->name;
         }
         // also an empty description, because it can be the overwrite of a user that clears the standard description

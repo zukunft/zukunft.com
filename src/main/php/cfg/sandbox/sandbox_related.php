@@ -200,12 +200,19 @@ class sandbox_related
     {
         $vars = [];
         if (!$typ_lst->test_mode()) {
-            $ovr_msg = new user_message($usr); // a buffer for the api user, merged back below
-            $usr_ovr = $this->user_overwrites($sbx, $ovr_msg);
+            $ovr_msg = new user_message($usr ?? $sbx->get_user()); // a buffer for the api user, merged back below
+            $std = null;
+            if ($sbx->has_usr_cfg()) {
+                $std = clone $sbx;
+                if (!$std->load_standard($sbx->id(), $ovr_msg)) {
+                    $std = null;
+                }
+            }
+            $usr_ovr = $this->user_overwrites($sbx, $ovr_msg, $std);
             if ($usr_ovr != []) {
                 $vars[json_fields::USER_OVERWRITES] = $usr_ovr;
             }
-            $oth_ovr = $this->other_overwrites($sbx, $ovr_msg);
+            $oth_ovr = $this->other_overwrites($sbx, $ovr_msg, $std);
             if ($oth_ovr != []) {
                 $vars[json_fields::OTHER_OVERWRITES] = $oth_ovr;
             }
@@ -221,16 +228,27 @@ class sandbox_related
      *
      * @param sandbox|sandbox_multi $sbx the object whose overwrites should be shown
      * @param user_message $msg to collect the error messages for the calling user
+     * @param sandbox|sandbox_multi|null $std the standard object if already loaded, to avoid a second query
      * @return array one entry per overwritten field with the db field name, the user value
      *               and the standard value
      */
-    function user_overwrites(sandbox|sandbox_multi $sbx, user_message $msg): array
+    function user_overwrites(
+        sandbox|sandbox_multi      $sbx,
+        user_message               $msg,
+        sandbox|sandbox_multi|null $std = null
+    ): array
     {
         $result = [];
         if ($sbx->has_usr_cfg()) {
-            $std = clone $sbx;
-            $std->load_standard($sbx->id(), $msg);
-            $result = $this->overwrite_rows($sbx, $std, $msg);
+            if ($std === null) {
+                $std = clone $sbx;
+                if (!$std->load_standard($sbx->id(), $msg)) {
+                    $std = null;
+                }
+            }
+            if ($std !== null) {
+                $result = $this->overwrite_rows($sbx, $std, $msg);
+            }
         }
         return $result;
     }
@@ -273,15 +291,18 @@ class sandbox_related
                 if ($other_obj->share_id() != null) {
                     $shr = $other_obj->share_type_code_id();
                 }
-                if ($other_obj->has_usr_cfg()
-                    and $shr != share_type_shared::PERSONAL and $shr != share_type_shared::PRIVATE) {
-                    if ($std == null) {
+                if ($other_obj->has_usr_cfg() and $shr === share_type_shared::PUBLIC) {
+                    if ($std === null) {
                         $std = clone $sbx;
-                        $std->load_standard($sbx->id(), $msg);
+                        if (!$std->load_standard($sbx->id(), $msg)) {
+                            $std = null;
+                        }
                     }
-                    foreach ($this->overwrite_rows($other_obj, $std, $msg) as $row) {
-                        $row[json_fields::USER_NAME] = $other->name();
-                        $result[] = $row;
+                    if ($std !== null) {
+                        foreach ($this->overwrite_rows($other_obj, $std, $msg) as $row) {
+                            $row[json_fields::USER_NAME] = $other->name();
+                            $result[] = $row;
+                        }
                     }
                 }
             }
