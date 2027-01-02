@@ -173,7 +173,13 @@ class value_text extends value_base
 
         if (array_key_exists(json_fields::TEXT_VALUE, $api_json)) {
             $value = $api_json[json_fields::TEXT_VALUE];
-            $this->set_text_value($value);
+            if ($value === null or is_string($value)) {
+                $this->set_text_value($value);
+            } else {
+                $msg->add(msg_id::IMPORT_VALUE_FORMAT_NOT_KNOWN, [
+                    msg_id::VAR_JSON_TEXT => json_fields::TEXT_VALUE . ' (' . gettype($value) . ')'
+                ]);
+            }
         }
 
         return $msg->is_ok();

@@ -179,11 +179,11 @@ class value_time extends value_base
 
         if (array_key_exists(json_fields::TIME_VALUE, $api_json)) {
             $value = $api_json[json_fields::TIME_VALUE];
-            if (strtotime($value)) {
+            if (is_string($value) and strtotime($value) !== false) {
                 $this->set_time_value($lib->get_datetime($value, $this->dsp_id(), 'api mapper'));
             } else {
                 $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
-                    msg_id::VAR_VALUE => $value,
+                    msg_id::VAR_VALUE => is_scalar($value) ? (string)$value : gettype($value),
                     msg_id::VAR_GROUP => $this->grp()->dsp_id()
                 ]);
             }
