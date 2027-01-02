@@ -140,9 +140,9 @@ class ListOfIdNamedCodeObjects extends ListOfIdNamedObjects
             $result = array();
             $pos = 0;
             foreach ($this->lst() as $sbx_obj) {
-                if ($pos <= $limit or $limit == null) {
-                    // use only valid ids
-                    if ($sbx_obj->code_id <> 0) {
+                if ($limit == null or $pos < $limit) {
+                    // use only valid code ids
+                    if ($sbx_obj->code_id <> '') {
                         $result[] = $sbx_obj->code_id;
                         $pos++;
                     }
@@ -209,7 +209,7 @@ class ListOfIdNamedCodeObjects extends ListOfIdNamedObjects
     {
         $result = $this->clone_reset();
         foreach ($this->lst() as $obj) {
-            if (!$lst->get_by_code_id($obj->code_id)) {
+            if (!$lst->has_code_id($obj->code_id)) {
                 $result->add_obj($obj);
             }
         }
@@ -236,13 +236,14 @@ class ListOfIdNamedCodeObjects extends ListOfIdNamedObjects
     ): bool
     {
         $added = false;
-        // an entry is a double if the code id or, for a named entry, the name is already in the list
-        $is_double = $this->has_code_id($obj_to_add->code_id)
-            || ($obj_to_add->name != '' && $this->has_name($obj_to_add->name));
-        // check boolean first because in_array might take longer
+        $is_double = false;
+        if (!$allow_duplicates) {
+            // an entry is a double if the code id or, for a named entry, the name is already in the list
+            $is_double = ($this->has_code_id($obj_to_add->code_id)
+                or ($obj_to_add->name != '' and $this->has_name($obj_to_add->name)));
+        }
         if ($allow_duplicates or !$is_double) {
             $this->add_direct($obj_to_add);
-            $this->set_hash_dirty();
             $added = true;
         } else {
             $msg->add(msg_id::LIST_DOUBLE_ENTRY, [
@@ -265,7 +266,7 @@ class ListOfIdNamedCodeObjects extends ListOfIdNamedObjects
     {
         parent::add_direct($obj_to_add);
         // the key of the appended entry and not the count, which is lower after an unset left a gap
-        if (!$this->lst_code_id_dirty) {
+        if (!$this->lst_code_id_dirty and !array_key_exists($obj_to_add->code_id, $this->code_id_pos_lst)) {
             $this->code_id_pos_lst[$obj_to_add->code_id] = array_key_last($this->lst());
         }
     }

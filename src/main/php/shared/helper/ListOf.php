@@ -225,8 +225,7 @@ class ListOf
     protected function unset(int|string $key): bool
     {
         $result = false;
-        $key_lst = array_keys($this->lst);
-        if (in_array($key, $key_lst)) {
+        if (array_key_exists($key, $this->lst)) {
             unset ($this->lst[$key]);
             $this->changes++;
             $result = true;

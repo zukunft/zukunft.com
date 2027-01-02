@@ -139,9 +139,9 @@ class ListOfIdNamedObjects extends ListOfIdObjects
             $result = array();
             $pos = 0;
             foreach ($this->lst() as $sbx_obj) {
-                if ($pos <= $limit or $limit == null) {
-                    // use only valid ids
-                    if ($sbx_obj->name() <> 0) {
+                if ($limit == null or $pos < $limit) {
+                    // use only valid names
+                    if ($sbx_obj->name() <> '') {
                         $result[] = $sbx_obj->name();
                         $pos++;
                     }
@@ -211,7 +211,7 @@ class ListOfIdNamedObjects extends ListOfIdObjects
     {
         $result = $this->clone_reset();
         foreach ($this->lst() as $obj) {
-            if (!$lst->get_by_name($obj->name())) {
+            if (!$lst->has_name($obj->name())) {
                 $result->add_obj($obj);
             }
         }
@@ -241,7 +241,6 @@ class ListOfIdNamedObjects extends ListOfIdObjects
         // check boolean first because in_array might take longer
         if ($allow_duplicates or !$this->has_name($obj_to_add->name())) {
             $this->add_direct($obj_to_add);
-            $this->set_hash_dirty();
             $added = true;
         } else {
             $msg->add(msg_id::LIST_DOUBLE_ENTRY, [
@@ -264,7 +263,7 @@ class ListOfIdNamedObjects extends ListOfIdObjects
     {
         parent::add_direct($obj_to_add);
         // the key of the appended entry and not the count, which is lower after an unset left a gap
-        if (!$this->lst_name_dirty) {
+        if (!$this->lst_name_dirty and !array_key_exists($obj_to_add->name(), $this->name_pos_lst)) {
             $this->name_pos_lst[$obj_to_add->name()] = array_key_last($this->lst());
         }
     }
