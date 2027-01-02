@@ -126,7 +126,7 @@ class element_group extends ListBase
 
         foreach ($this->lst() as $frm_elm) {
             // display the formula element name
-            $result[] .= $frm_elm->name();
+            $result[] = $frm_elm->name();
         }
 
         return $result;

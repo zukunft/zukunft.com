@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once test_paths::CONST . 'workflows.php';
+include_once test_paths::CREATE . 'test_users.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -51,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as backend_user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -484,18 +486,32 @@ class url_test_base
             // a fixed id a replacement would erase a real id with a zero; a negative id is the
             // phrase id of a triple (see phrase_norm_ids)
             if ($db_id != 0 and $fixed_id != 0 and $db_id != $fixed_id) {
-                $content = $this->normalize_url_id($content, $db_id, $fixed_id);
-                $content = str_replace('"' . $db_id . '"', '"' . $fixed_id . '"', $content);
-                // ... and the id in the plain text of a user message e.g. 'the triple with id 809
-                // cannot be found' (msg_id::OBJECT_NOT_FOUND); the word boundary prevents that
-                // e.g. the id 809 corrupts an unrelated 8091 on the page
-                $content = preg_replace(
-                    '/\bid ' . $db_id . '\b/',
-                    'id ' . $fixed_id,
-                    $content);
+                $content = $this->normalize_id($content, $db_id, $fixed_id);
             }
         }
         return $content;
+    }
+
+    /**
+     * replace one db id by its fixed test id in the url, the json and the message form
+     * public only so that the unit tests can check it (see coding_rule_tests)
+     *
+     * @param string $content the url lines or the html of a workflow step
+     * @param int $db_id the volatile db id that is replaced
+     * @param int $fixed_id the fixed test id that the snapshot shows instead
+     * @return string the content with the fixed test id
+     */
+    function normalize_id(string $content, int $db_id, int $fixed_id): string
+    {
+        $content = $this->normalize_url_id($content, $db_id, $fixed_id);
+        $content = str_replace('"' . $db_id . '"', '"' . $fixed_id . '"', $content);
+        // ... and the id in the plain text of a user message e.g. 'the triple with id 809
+        // cannot be found' (msg_id::OBJECT_NOT_FOUND); the word boundary prevents that
+        // e.g. the id 809 corrupts an unrelated 8091 on the page
+        return preg_replace(
+            '/\bid ' . $db_id . '\b/',
+            'id ' . $fixed_id,
+            $content);
     }
 
     /**
@@ -759,13 +775,13 @@ class url_test_base
     }
 
     /**
-     * make sure the user with the given name can log in with the fixed test password
-     * (users::TEST_USER_PASSWORD) without rewriting an already matching hash on every run;
+     * make sure the user with the given name has the password of this test run
+     * (test_users::run_password) without rewriting an already matching hash;
      * the user is loaded fresh by name - the same key user::login uses - so the check and the
      * login always read the same database row, independent of the shared test user objects
      *
      * @param test_cleanup $t the test environment
-     * @param string $usr_name the name of the test user that needs the fixed test password
+     * @param string $usr_name the name of the test user that needs the test password
      * @return void
      */
     protected function ensure_test_password(test_cleanup $t, string $usr_name): void
@@ -774,9 +790,9 @@ class url_test_base
         $db_usr = new user();
         $db_usr->load_by_name($usr_name, $msg);
         $pw_hash = $db_usr->get_password();
-        if ($pw_hash == null or !password_verify(users::TEST_USER_PASSWORD, $pw_hash)) {
+        if ($pw_hash == null or !password_verify(test_users::run_password(), $pw_hash)) {
             $pw_msg = new backend_user_message($db_usr);
-            $db_usr->set_password(users::TEST_USER_PASSWORD, $pw_msg);
+            $db_usr->set_password(test_users::run_password(), $pw_msg);
             $db_usr->save($pw_msg);
             $test_name = 'the test password is set for ' . $usr_name;
             $t->assert_msg($test_name, $pw_msg);
@@ -785,7 +801,7 @@ class url_test_base
         // can be separated into a setup problem (this fails too) or a change in between
         $chk_usr = new user();
         $chk_usr->load_by_name($usr_name, $msg);
-        $pw_ok = password_verify(users::TEST_USER_PASSWORD, $chk_usr->get_password() ?? '');
+        $pw_ok = password_verify(test_users::run_password(), $chk_usr->get_password() ?? '');
         // the bcrypt hash checks and creation are intentionally slow,
         // so they are not charged to the assert timing
         $t->reset_section_timer();

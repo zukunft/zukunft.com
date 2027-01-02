@@ -289,7 +289,7 @@ class phrase_type extends type_object
         if ($this->scale !== null) {
             $vars[json_fields::SCALE] = $this->scale;
         }
-        if ($this->scale !== null) {
+        if ($this->symbol !== null) {
             $vars[json_fields::SYMBOL] = $this->symbol;
         }
         return $vars;

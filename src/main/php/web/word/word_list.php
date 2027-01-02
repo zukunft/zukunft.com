@@ -220,12 +220,13 @@ class word_list extends list_named
             foreach ($time_phr_lst->lst() as $time_wrd) {
                 if (is_null($phr)) {
                     $phr = $time_wrd;
-                    $phr->set_user();
                 } else {
                     log_warning("The word list contains more time word than supported by the program.", "word_list->assume_time");
                 }
             }
-            log_debug('time ' . $phr->name() . ' assumed for ' . $this->name_tip());
+            if ($phr !== null) {
+                log_debug('time ' . $phr->name() . ' assumed for ' . $this->name_tip());
+            }
         } else {
             // get the time of the last "real" (reported) value for the word list
             $wrd_max_time = $this->max_val_time($msg, $trm_lst);
@@ -234,7 +235,7 @@ class word_list extends list_named
 
         if ($phr != null) {
             log_debug('time used "' . $phr->name() . '" (' . $phr->id() . ')');
-            if (get_class($phr) == word::class or get_class($phr) == word::class) {
+            if (get_class($phr) == word::class or get_class($phr) == triple::class) {
                 $result = $phr->phrase();
             } else {
                 $result = $phr;
@@ -332,7 +333,6 @@ class word_list extends list_named
           $wrd = New word;
           if ($wrd_id > 0) {
             $wrd->id = $wrd_id;
-            $wrd->usr = $this->user();
             $wrd->load();
           }
         }

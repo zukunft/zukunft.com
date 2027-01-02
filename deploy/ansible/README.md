@@ -41,6 +41,11 @@ database with utf8mb4 and a user with all rights on this database only (for `loc
 after `mariadb.service`. The role creates the database and the user as the MariaDB root of
 Debian via `zukunft_mariadb_socket`; the program itself connects with `zukunft_db_user`.
 
+With postgres no MariaDB is installed and `install.sh` asks for no `MYSQL_*` key. The log shows
+the tasks of MariaDB only as skipped, and their names end with "skipped for postgres". Only
+`php-mysql` is installed also for postgres, because the unit tests of the check of the installed
+pod use the classes of mysqli.
+
 Set a `zukunft_manage_*` setting to false for a part that the provider manages itself:
 
 | setting | part | what the provider must do instead |
@@ -93,7 +98,8 @@ systemd `certbot.timer` of the Debian package.
 
 ## preparation
 
-1. install the collections: `ansible-galaxy collection install -r requirements.yml`
+1. install the collections: `ansible-galaxy collection install -r requirements.yml`, which downloads nothing with the
+   ansible of Debian 13
 2. copy `inventory.example.ini` to `inventory.ini` and set the hosts, `zukunft_this_url` and `zukunft_pod_name`
 3. copy `group_vars/vault.yml.example` to `group_vars/zukunft_test/vault.yml` and
    `group_vars/zukunft_prod/vault.yml`, set other secrets for each pod and encrypt them:
@@ -109,10 +115,11 @@ systemd `certbot.timer` of the Debian package.
 not exist (without a host the folder of an earlier install is moved to e.g. `zukunft.com.2026-12-31_235959`), installs ansible and the collections, asks for the settings of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
 `install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
 `ENV=prod`) as a first install, which recreates an existing database only with `ENV=dev` and else stops if the database
-has tables, with the tests and the full load except on prod.
+has tables, with the tests and, except on prod, the full load.
 Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
 The passwords are only in `zukunft.com/.env` and `install_vault.yml` (mode 0600), never in the inventory. After an install
 without error both keep no login password, only the hash of the server admin password.
+If a needed collection cannot be loaded in three tries, it stops before the playbook and names the reason.
 
 ## uninstall
 
@@ -147,7 +154,8 @@ import.
 With `zukunft_initial_install`, also on prod, `test/test_installation.php` checks the installed pod without a change of
 its database: the pinned ids and the rows with a code id, the unit tests and the database read tests that need no test
 row. It runs before the full load, the import of 0.0.2 and the start of the job scheduler and not in a later run,
-because it expects the rows of the setup. Every run ends
+because it expects the rows of the setup. While it runs, its output is written on the pod to
+`/var/log/zukunft/test_installation.log`, which only root can read. Every run ends
 with `bin/pod_check.php` of `zukunft_this_url`, which calls the pages of the pod by http GET without a form and names
 each wrong page: the views by their code id and by their id, the start pages and the short urls of the pinned views.
 With `zukunft_manage_jobs` the last step is `bin/job_check.php`, which creates a job and waits up to five minutes until
@@ -157,7 +165,14 @@ update via the server admin page.
 The run ends with the result of the install: "zukunft.com installation finished successfully", "finished with x
 error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php`,
 `test_full_load.php`, `test_installation.php`, `pod_check.php` and `job_check.php`, or, if a task fails, "stopped with x
-error(s)" with the name of the failed task, e.g. the check of the installed pod if the admin is missing.
+error(s)" with the name of the failed task, e.g. the check of the installed pod if the admin is missing. A script that has
+stopped or that ends without this summary is one error. The task before the result shows the lines with ERROR, each
+error with its diff, its actual and its expected value in one line.
+
+Before it, the log has a report of each script that has run: where its complete output is, its exit code, its start,
+its end and its duration, how many error texts, timeouts and lines it has written, and its summary with the times by
+section, the test cases, the timeouts and the errors, or for a script without a summary the last lines of its output.
+The start of the log shows the settings of the install and the commit of the program that is installed.
 
 ## later runs
 
@@ -172,11 +187,20 @@ itself is updated via the server admin page (`script/update.sh`), which also upg
 
 ## tests
 
-`-e zukunft_run_tests=true` runs `test/test.php` on a test pod. It writes test rows, recreates
-the database only in dev and takes about an hour; `prod.yml` never runs it. Together with
-`zukunft_initial_install` the role then runs `test/test_full_load.php`, which runs the tests without the
-database read and write tests again and imports the full initial setup data, which takes about another hour, before it
-writes the pages of the pinned views.
+`-e zukunft_run_tests=true` together with `zukunft_initial_install` runs `test/test.php`, also on prod. It writes test
+rows, recreates the database only in dev and takes about an hour. Except on prod the role then runs
+`test/test_full_load.php`, which runs the tests without the database read and write tests again and imports the full
+initial setup data, which takes about another hour, before it writes the pages of the pinned views. Ansible stops each of
+the two after four hours.
+
+While they run, their output is written on the pod to `/var/log/zukunft/test.log` and `test_full_load.log`, which only root
+can read: `sudo tail -f /var/log/zukunft/test.log`. `systemd-inhibit` keeps the pod awake while these two and
+`test_installation.php` run, because after a sleep php has removed the session of the web tests; without it, e.g. in a
+container, the report of the script has a line on stderr that the pod may sleep.
+
+A test or prod pod allows these tests only once: the role gives its processes the id of the install
+(`INITIAL_TESTS_ID`), which the first test saves in the row `initial_tests` of the `config` table. Each other start is
+refused.
 
 ## not included
 

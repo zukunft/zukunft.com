@@ -2,17 +2,17 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test never compares the report, but writes it again only if a number of the page load or of the edits has changed by more than a factor of 10 or another text except the parts has changed; the previous generated is the number of the generated page in the written report and the change factor of a row the biggest one of its numbers against it, with ! if the row has changed by more or is new.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
 | html size (kB) | 109 | 242 | 242 | 1.0 |
-| load until the test script (ms) | 48.20 | 51.66 | 35.28 | 1.5 |
-| test call of the page load (ms) | 68.67 | 68.42 | 49.85 | 1.4 |
-| test call of the edits (ms) | 387.73 | 434.99 | 358.66 | 1.2 |
-| test call of the parts of an edit (ms) | 102.76 | 125.50 | 87.00 | 1.4 |
+| load until the test script (ms) | 50.08 | 44.18 | 44.60 | 1.2 |
+| test call of the page load (ms) | 70.09 | 69.66 | 92.29 | 1.3 |
+| test call of the edits (ms) | 462.32 | 407.92 | 364.08 | 1.3 |
+| test call of the parts of an edit (ms) | 98.70 | 93.21 | 76.25 | 1.4 |
 | fields measured | 10 | 10 | 10 | 1.0 |
 | fields not measured | 24 | 24 | 24 | 1.0 |
 
@@ -20,22 +20,22 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| Level shown | 8.08 | 8.44 | 1.0 | 5.21 | 1.6 |
-| Row limit | 6.89 | 8.34 | 1.2 | 3.59 | 2.3 |
-| Direction | 5.86 | 7.94 | 1.4 | 3.84 | 2.1 |
-| Row verb | 5.54 | 7.71 | 1.4 | 5.95 | 1.5 |
-| Empty rows | 5.31 | 7.62 | 1.4 | 4.09 | 1.9 |
-| Frozen columns | 6.19 | 7.59 | 1.2 | 4.08 | 1.9 |
-| Page size | 5.61 | 7.59 | 1.4 | 3.75 | 2.0 |
-| Header label | 8.65 | 7.31 | 0.8 | 4.65 | 2.3 |
-| Row label | 5.01 | 7.19 | 1.4 | 4.62 | 1.6 |
-| Order rule | 6.06 | 7.15 | 1.2 | 4.11 | 1.7 |
+| Level shown | 7.90 | 8.98 | 1.1 | 4.80 | 1.9 |
+| Header label | 5.45 | 7.75 | 1.4 | 4.54 | 1.7 |
+| Order rule | 5.57 | 7.74 | 1.4 | 4.10 | 1.9 |
+| Frozen columns | 5.79 | 7.63 | 1.3 | 4.27 | 1.8 |
+| Row verb | 5.34 | 7.25 | 1.4 | 4.50 | 1.6 |
+| Direction | 5.29 | 7.07 | 1.3 | 4.00 | 1.8 |
+| Row limit | 5.06 | 6.07 | 1.2 | 3.72 | 1.6 |
+| Row label | 5.44 | 5.57 | 1.0 | 3.97 | 1.5 |
+| Empty rows | 5.16 | 5.52 | 1.1 | 3.93 | 1.4 |
+| Page size | 5.35 | 5.47 | 1.0 | 3.81 | 1.4 |
 
 ## Mean time of an edit of these fields
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| mean | 6.32 | 7.69 | 1.2 | | ! |
+| mean | 5.64 | 6.91 | 1.2 | 4.16 | 1.7 |
 
 ## Most time consuming parts of the generated page by an edit of Level shown
 
@@ -43,32 +43,32 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 174.00 | 7.24 |
-| set innerHTML | html | 10.00 | 2.84 |
-| groupOf | function | 290.00 | 0.52 |
-| escapeHtml | function | 336.00 | 0.40 |
-| cellHtml | function | 84.00 | 0.38 |
-| yearValue | function | 152.00 | 0.34 |
-| paintTable | function | 2.00 | 0.30 |
-| fieldsWith | function | 8.00 | 0.28 |
-| isChanged | function | 536.00 | 0.28 |
-| childrenOf | function | 184.00 | 0.24 |
+| fmtNumber | function | 145.00 | 3.40 |
+| set innerHTML | html | 10.00 | 0.73 |
+| groupOf | function | 288.00 | 0.46 |
+| isChanged | function | 536.00 | 0.40 |
+| escapeHtml | function | 331.00 | 0.27 |
+| fieldsWith | function | 8.00 | 0.24 |
+| txt | function | 171.00 | 0.22 |
+| cellHtml | function | 70.00 | 0.18 |
+| paintTable | function | 2.00 | 0.15 |
+| childrenOf | function | 146.00 | 0.14 |
 
-## Most time consuming parts of the sample by an edit of Header label
+## Most time consuming parts of the sample by an edit of Level shown
 
-The functions and the html by their own time without the functions that they call (10 of 100):
+The functions and the html by their own time without the functions that they call (10 of 101):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 92.00 | 1.69 |
-| set innerHTML | html | 10.00 | 0.64 |
-| groupOf | function | 288.67 | 0.33 |
+| fmtNumber | function | 156.00 | 3.11 |
+| set innerHTML | html | 10.00 | 0.65 |
+| groupOf | function | 288.67 | 0.36 |
 | isChanged | function | 536.00 | 0.29 |
+| cellHtml | function | 80.00 | 0.25 |
 | fieldsWith | function | 8.00 | 0.23 |
-| cellHtml | function | 48.00 | 0.19 |
-| escapeHtml | function | 308.67 | 0.13 |
-| putBody | function | 2.00 | 0.13 |
-| txt | function | 156.67 | 0.12 |
-| paintTable | function | 2.00 | 0.09 |
+| escapeHtml | function | 334.00 | 0.21 |
+| numberHtml | function | 60.00 | 0.19 |
+| paintTable | function | 2.00 | 0.16 |
+| cellText | function | 80.00 | 0.15 |
 
 ## Measured fields of only one page (0)

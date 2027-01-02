@@ -654,6 +654,17 @@ class lib_tests
         $page = '<title>logout - ' . self::POD_OTHER . '</title>';
         $t->assert_true($test_name, $t->pod_neutral($page, self::POD_OTHER) !== $expected);
 
+        // the id of a user depends on the number of users of the .env
+        $test_name = 'the link to the user of a change has the expected id';
+        $link = '<a href="view.php?m=123&amp;ue=%s" title="x">%s</a>';
+        $usr_ids = [users::TEST_USER_NAME => 14];
+        $result = $t->user_id_neutral(sprintf($link, '12', users::TEST_USER_NAME), $usr_ids);
+        $t->assert($test_name, $result, sprintf($link, '14', users::TEST_USER_NAME));
+        // negative: a link to a user that the expected file does not have is still reported
+        $test_name = '... but the link to an unknown user is not changed';
+        $page = sprintf($link, '12', self::POD_OTHER);
+        $t->assert($test_name, $t->user_id_neutral($page, $usr_ids), $page);
+
         // the user of an installed pod cannot change the program, so the tests write no file there
         $test_name = 'a new file in a new folder can be written';
         $file = tempnam(sys_get_temp_dir(), self::FILE_PREFIX);
@@ -706,6 +717,12 @@ class lib_tests
         $browser_name = $brw->start([
             self::BROWSER_FAILING => headless_browser::MARIONETTE, self::BROWSER_NEXT => headless_browser::DUMP_DOM]);
         $t->assert($test_name, $browser_name, self::BROWSER_NEXT);
+        // the profile is removed only after the last process that uses it, e.g. this test run as a running process
+        $test_name = 'a running process is found by its command line';
+        $t->assert_true($test_name, $brw->is_in_command_line(file_get_contents('/proc/self/cmdline')));
+        // negative: the profile of a browser that has ended
+        $test_name = '... but not a path that no process uses';
+        $t->assert_false($test_name, $brw->is_in_command_line(uniqid('headless_browser_')));
 
         // replace volatile CSRF token with a fixed dummy value for snapshot tests
         $token = test_const::DUMMY_SESSION_TOKEN;
@@ -2378,6 +2395,11 @@ class lib_tests
         $json_with_log_fnc = [json_fields::LIST_SYS_LOG_FUNCTIONS => [['id' => 1]], 'a' => 1];
         $result = $t->json_remove_volatile($json_with_log_fnc);
         $t->assert("json remove volatile log function list", $result, ['a' => 1]);
+
+        // the sandbox usage of a user depends on the tests before, but the other fields are compared
+        $test_name = 'json remove volatile sandbox usage';
+        $result = $t->json_remove_volatile([json_fields::ID => 1, json_fields::USES_SANDBOX => true]);
+        $t->assert($test_name, $result, [json_fields::ID => 1]);
 
         // the auto update writes the api answer with the fields that only the frontend gets, because the ui tests
         // read e.g. the type list cache from the expected file (test_api::assert_api_compare)

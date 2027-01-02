@@ -273,7 +273,7 @@ class term extends combine_named
             }
         } else {
             log_err('object is null when trying to construct a term');
-            parent::__construct(new word($obj));
+            parent::__construct(new word(new user()));
         }
     }
 
@@ -621,20 +621,28 @@ class term extends combine_named
 
     function is_similar(phrase|term|type_object|sandbox|null $obj_to_check): bool
     {
-        if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
-            return $this->obj()->is_similar($obj_to_check->obj());
-        } else {
-            return $this->obj()->is_similar($obj_to_check);
+        $result = false;
+        if ($obj_to_check !== null) {
+            if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
+                $result = $this->obj()->is_similar($obj_to_check->obj());
+            } else {
+                $result = $this->obj()->is_similar($obj_to_check);
+            }
         }
+        return $result;
     }
 
     function is_same(phrase|term|type_object|sandbox|null $obj_to_check): bool
     {
-        if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
-            return $this->obj()->is_same($obj_to_check->obj());
-        } else {
-            return $this->obj()->is_same($obj_to_check);
+        $result = false;
+        if ($obj_to_check !== null) {
+            if ($obj_to_check::class == phrase::class or $obj_to_check::class == term::class) {
+                $result = $this->obj()->is_same($obj_to_check->obj());
+            } else {
+                $result = $this->obj()->is_same($obj_to_check);
+            }
         }
+        return $result;
     }
 
     /**
@@ -808,11 +816,11 @@ class term extends combine_named
         } elseif ($this->is_verb() and $obj::class == verb::class) {
             $this->obj()->fill($obj, $this->get_user());
         } elseif ($this->is_verb() and $obj::class == term::class and $obj->is_verb()) {
-            $this->obj()->fill($obj->get_triple(), $this->get_user());
+            $this->obj()->fill($obj->get_verb(), $this->get_user());
         } elseif ($this->is_formula() and $obj::class == formula::class) {
             $this->obj()->fill($obj, $this->get_user());
         } elseif ($this->is_formula() and $obj::class == term::class and $obj->is_formula()) {
-            $this->obj()->fill($obj->get_triple(), $this->get_user());
+            $this->obj()->fill($obj->get_formula(), $this->get_user());
         }
     }
 

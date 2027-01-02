@@ -84,6 +84,17 @@ class formula_list_ui_tests
         $api_json = [[json_fields::NAME => formula_names::SCALE_TO_SEC]];
         $t->assert_false($test_name, $lst->api_mapper($api_json)->is_ok());
 
+        $t->subheader($ts . 'load by ids');
+        $msg->reset();
+        $test_name = 'a load without ids keeps the formulas of the list';
+        $lst = new formula_list_ui($t_frm->formula_list_short()->api_json());
+        $t->assert_true($test_name, $lst->load_by_ids([], $msg));
+        $test_name = '... and loads nothing into an empty list';
+        $lst = new formula_list_ui();
+        $t->assert_false($test_name, $lst->load_by_ids([], $msg));
+        $test_name = '... without a message, because the api is not called';
+        $t->assert_true($test_name, $msg->is_ok());
+
         $t->subheader($ts . 'order');
         // the name of the later formula starts with a capital letter, so by name it would be the first
         $test_name = 'a base formula is shown before a similar formula that a user has added later';

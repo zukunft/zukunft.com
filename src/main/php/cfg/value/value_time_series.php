@@ -110,14 +110,12 @@ class value_time_series extends sandbox_value
     const array FLD_NAMES_NUM_USR = array(
         source_fields::FLD_ID,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
 
-    // list of field names that are only on the user sandbox row
-    // e.g. the standard value does not need the share type, because it is by definition public (even if share types within a group of users needs to be defined, the value for the user group are also user sandbox table)
-    const array FLD_NAMES_USR_ONLY = array(
-        fields::FLD_SHARE
-    );
+    // list of field names that are only on the user sandbox row, which has like value_db no share type of its own
+    const array FLD_NAMES_USR_ONLY = array();
 
     // list of fixed tables for the time series header
     const array TBL_LIST = array(
@@ -223,7 +221,9 @@ class value_time_series extends sandbox_value
                 $this->source = new source($this->get_user());
                 $this->source->id = $db_row[source_fields::FLD_ID];
             }
-            $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE], $this->dsp_id()));
+            if (array_key_exists(fields::FLD_LAST_UPDATE, $db_row) and $db_row[fields::FLD_LAST_UPDATE] !== null) {
+                $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE], $this->dsp_id()));
+            }
         }
         return $msg->is_ok();
     }
@@ -325,12 +325,12 @@ class value_time_series extends sandbox_value
      * TODO Prio 2 load the related time series data
      * @param int|string $id the id of the reference
      * @param ?sql_type $typ if known the value data type to preselect the table
-     * @return int the id of the object found and zero if nothing is found
+     * @return int|string the id of the object found and zero if nothing is found
      */
     function load_by_id(
         int|string $id,
         user_message $msg, ?sql_type  $typ = null
-    ): int
+    ): int|string
     {
         return parent::load_by_id($id, $msg);
     }

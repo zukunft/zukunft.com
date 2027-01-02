@@ -2433,7 +2433,7 @@ class ui_list extends ui_base
         foreach ($this->phrase_values($dbo, $msg, $dto) as $val) {
             $label = implode(' ', array_diff($val->phr_lst()->names(), [$dbo->phrase()->name()]));
             $fields[$label . $val->id()] = $html->form_input(
-                html_base::INPUT_NUMBER, url_var::NUMERIC_VALUE . $val->id(), (string)$val->number(), $label);
+                html_base::INPUT_NUMBER, url_var::NUMERIC_VALUE . $val->id(), (string)$val->number(), $html->esc($label));
         }
         ksort($fields);
         return implode('', $fields);
@@ -2701,7 +2701,7 @@ class ui_list extends ui_base
             $this->field_shown($this->field_property($phr, triples::FIELD_STEP, $dto), $val, $msg), $form_name);
         $unit = $this->field_unit_text($val, $msg);
         if ($unit != '') {
-            $input .= $html->span($unit, styles::INPUT_UNIT);
+            $input .= $html->span($html->esc($unit), styles::INPUT_UNIT);
         }
         return $html->div($html->label($html->esc($phr->name()), $name) . $input, styles::INPUT_FIELD);
     }
@@ -3110,17 +3110,17 @@ class ui_list extends ui_base
         $html = new html_base();
         $name = url_var::NUMERIC_VALUE . $val->id();
         $num = array_key_exists($name, $url_arr) ? (float)$url_arr[$name] : $this->field_shown($val->number(), $val, $msg);
-        $text = $label . ' ' . $html->span($this->assumption_tag($val, $dto, $msg), styles::INPUT_TAG);
+        $text = $html->esc($label) . ' ' . $html->span($this->assumption_tag($val, $dto, $msg), styles::INPUT_TAG);
         $unit = $this->field_unit($val, $msg);
         $input = $html->input_number($name, $num, null, null, null, $form_name)
             . $this->calculator_save_vars((string)$val->id(), $val, $label, $unit, $form_name);
         $unit_text = $this->field_unit_text($val, $msg);
         if ($unit_text != '') {
-            $input .= $html->span($unit_text, styles::INPUT_UNIT);
+            $input .= $html->span($html->esc($unit_text), styles::INPUT_UNIT);
         }
         $hint = $val->has_external_source() ? ($val->src->name() ?? '') : '';
         if ($hint != '') {
-            $input .= $html->span($hint, styles::INPUT_HINT);
+            $input .= $html->span($html->esc($hint), styles::INPUT_HINT);
         }
         return $html->div($html->label($text, $name) . $input, styles::INPUT_FIELD);
     }
@@ -3371,7 +3371,7 @@ class ui_list extends ui_base
         }
         $unit_text = $val == null ? '' : $this->field_unit_text($val, $msg);
         if ($unit_text != '') {
-            $input .= $html->span($unit_text, styles::INPUT_UNIT);
+            $input .= $html->span($html->esc($unit_text), styles::INPUT_UNIT);
         }
         $input .= $this->calculator_remove_button($calc, $phr, $instance);
         $refs = $this->field_source_refs($phr, $val, $dto, $src_ids, $msg);

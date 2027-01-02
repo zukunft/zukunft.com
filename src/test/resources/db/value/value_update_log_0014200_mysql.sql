@@ -36,7 +36,7 @@ SELECT value_update_log_0014200
         'The International System of Units',
         1,
         null,
-        0,
+        null,
         287,
         1,
         null,

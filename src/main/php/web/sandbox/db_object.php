@@ -201,6 +201,72 @@ class db_object extends TextIdObject
     }
 
     /**
+     * check a field before it is mapped to a number and report a value that is not a number
+     * @param array $fields the url or api json array
+     * @param string|int $key the key of the field to check e.g. url_var::PHRASE
+     * @param user_message $msg to report a rejected value; a missing or empty value is not reported
+     * @return bool true if the field can be mapped to a number
+     */
+    protected function has_number(array $fields, string|int $key, user_message $msg): bool
+    {
+        $val = $fields[$key] ?? null;
+        $result = is_numeric($val);
+        if (!$result) {
+            $this->report_rejected(msg_id::URL_VALUE_NOT_NUMERIC, $key, $val, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * check a field before it is mapped to a text and report a value that is not a text e.g. a list
+     * @param array $fields the url or api json array
+     * @param string|int $key the key of the field to check e.g. url_var::DESCRIPTION
+     * @param user_message $msg to report a rejected value; a missing or empty value is not reported
+     * @return bool true if the field can be mapped to a text
+     */
+    protected function has_text(array $fields, string|int $key, user_message $msg): bool
+    {
+        $val = $fields[$key] ?? null;
+        $result = is_scalar($val);
+        if (!$result) {
+            $this->report_rejected(msg_id::URL_VALUE_FORMAT_UNEXPECTED, $key, $val, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * check a field before it is mapped to an object and report a value that is not an array
+     * @param array $fields the url or api json array
+     * @param string|int $key the key of the field to check e.g. json_fields::PHRASE
+     * @param user_message $msg to report a rejected value; a missing or empty value is not reported
+     * @return bool true if the field can be mapped to an object or a list
+     */
+    protected function has_array(array $fields, string|int $key, user_message $msg): bool
+    {
+        $val = $fields[$key] ?? null;
+        $result = is_array($val);
+        if (!$result) {
+            $this->report_rejected(msg_id::URL_VALUE_FORMAT_UNEXPECTED, $key, $val, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param msg_id $msg_id the reason of the rejection
+     * @param string|int $key the key of the rejected field
+     * @param mixed $val the rejected value
+     * @param user_message $msg to add the reason, but only if the value is not empty
+     * @return void
+     */
+    private function report_rejected(msg_id $msg_id, string|int $key, mixed $val, user_message $msg): void
+    {
+        if ($val != null) {
+            $val_txt = is_array($val) ? json_encode($val) : (string)$val;
+            $msg->add($msg_id, [msg_id::VAR_VALUE => $val_txt, msg_id::VAR_FIELD_NAME => $key]);
+        }
+    }
+
+    /**
      * the '8'-prefixed opening db value of a field captured from the url on url_mapper, used by the
      * selectors to re-emit the original db snapshot when the edit view is re-rendered after a save error
      *
@@ -354,7 +420,8 @@ class db_object extends TextIdObject
             $url_pars = $url_array;
             unset($url_pars[$fld_var]);
             unset($url_pars[url_var::PRE . $fld_var]);
-            $url_pars = array_merge($url_pars, [
+            // array_merge would renumber the keys with only digits e.g. the old value of excluded
+            $url_pars = array_replace($url_pars, [
                 url_var::MASK => html_base::view_for_url($this::VIEW_EDIT),
                 url_var::ID => $this->id(),
                 $fld_var => $new_val,

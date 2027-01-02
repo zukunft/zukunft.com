@@ -1123,6 +1123,19 @@ class word_ui_tests
         $test_name = '... and takes the description of the partial url';
         $t->assert($test_name, $wrd_map->get_description() ?? '', 'partial url description');
 
+        $test_name = 'a list in the url e.g. k[]=x keeps the object name';
+        $wrd_map->url_mapper([
+            url_var::ID => word_names::MATH_ID,
+            url_var::NAME => [word_names::TEST_ADD],
+            url_var::DESCRIPTION => [word_names::TEST_ADD],
+            url_var::PLURAL => [word_names::TEST_ADD_PLURAL]
+        ], $map_msg);
+        $t->assert($test_name, $wrd_map->name(), word_names::MATH);
+        $test_name = '... and the description';
+        $t->assert($test_name, $wrd_map->get_description() ?? '', 'partial url description');
+        $test_name = '... and is no plural';
+        $t->assert_true($test_name, $wrd_map->plural === null);
+
         $test_name = 'a url without an id and without a name clears the name';
         $wrd_map->url_mapper([url_var::DESCRIPTION => 'partial url description'], $map_msg);
         $t->assert($test_name, $wrd_map->name(), '');

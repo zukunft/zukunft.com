@@ -895,7 +895,7 @@ zukunft.com:
                 tooltip-comment: "the home page that the logo links to e.g. /index.html for the static start page or /http/view.php for the start view; if it is empty the logo links to the static start page"
             colour mode:
               sys-conf-value: 1
-              tooltip-comment: "1 to show the pages always light, which is the default, 2 always dark and 0 light or dark like the setting of the browser; the user menu switches between light and dark"
+              tooltip-comment: "1 to show the pages always light, which is the default, 2 always dark, 3 in the color design and 0 light or dark like the setting of the browser; the user menu switches between light, dark and color"
             table:
               tooltip-comment: "the look of the tables"
               design:

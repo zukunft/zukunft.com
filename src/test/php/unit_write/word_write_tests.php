@@ -752,7 +752,6 @@ class word_write_tests
         // main word from url
         /*
         $wrd = new word($t->usr1);
-        $wrd->usr = $t->usr1;
         $wrd->main_wrd_from_txt($wrd_read->id() . ',' . $wrd_read->id);
         $target = word::TEST_NAME_READ;
         $result = $wrd_by_name->name();

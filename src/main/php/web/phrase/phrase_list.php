@@ -140,6 +140,7 @@ class phrase_list extends sandbox_list_named
     // the number of changes of this list (ListOf::changes) and the triples by the id of their from phrase at that time
     private ?array $from_index = null;
     // the number of changes of this list with the id of the symbol verb and the symbol triples at that time
+    // by the id of the symbol and by the id of the phrase that it stands for
     private ?array $symbol_index = null;
 
     /*
@@ -1573,9 +1574,9 @@ class phrase_list extends sandbox_list_named
     function stands_for(phrase $symbol): ?phrase
     {
         $result = null;
-        foreach ($this->symbol_triples() as $trp) {
+        foreach ($this->symbol_triples($symbol) as $trp) {
             // the symbol is the from side, so the phrase it stands for is the to side
-            if ($result == null and $trp->get_from()?->id() == $symbol->id()) {
+            if ($result == null) {
                 $result = $trp->get_to();
             }
         }
@@ -1592,9 +1593,9 @@ class phrase_list extends sandbox_list_named
     function symbols_of(phrase $phr): phrase_list
     {
         $result = new phrase_list();
-        foreach ($this->symbol_triples() as $trp) {
+        foreach ($this->symbol_triples($phr, false) as $trp) {
             $symbol = $trp->get_from();
-            if ($symbol != null and $trp->get_to()?->id() == $phr->id()) {
+            if ($symbol != null) {
                 // the cached phrase, because the side of a triple may carry no type
                 $result->add_phrase($this->cached_phrase($symbol));
             }
@@ -1641,9 +1642,9 @@ class phrase_list extends sandbox_list_named
     private function symbol_taken(phrase $symbol, phrase $phr, ?phrase_list $page_lst): bool
     {
         $result = false;
-        foreach ($this->symbol_triples() as $trp) {
+        foreach ($this->symbol_triples($symbol) as $trp) {
             $other = $trp->get_to();
-            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id()
+            $is_other = ($other != null and $other->id() != $phr->id()
                 and !$this->is_qualifier_of($other, $phr, $page_lst) and !$this->is_qualifier_of($phr, $other, $page_lst));
             if ($is_other and $page_lst?->has_id((string)$other->id()) and $this->shortens_more($other, $phr)) {
                 $result = true;
@@ -1719,8 +1720,8 @@ class phrase_list extends sandbox_list_named
         $default_id = $ui_sys?->typ_lst_cache?->phr_typ?->default_id();
         $typ_id = $symbol->type_id($msg);
         $result = ($typ_id != null and $typ_id != $default_id and $typ_id != $phr->type_id($msg));
-        foreach ($this->symbol_triples() as $trp) {
-            if ($trp->get_from()?->id() == $symbol->id() and $trp->get_to()?->id() != $phr->id()) {
+        foreach ($this->symbol_triples($symbol) as $trp) {
+            if ($trp->get_to()?->id() != $phr->id()) {
                 $result = true;
             }
         }
@@ -1728,9 +1729,14 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * @return array the triples of this list with the verb "is symbol for"; searched again if the list has changed since
+     * by an index, because each number of a page searches the symbols of its phrases several times
+     *
+     * @param phrase $phr the symbol or the phrase that it stands for
+     * @param bool $is_symbol false if the phrase is not the symbol, but the phrase that a symbol stands for
+     * @return array the triples of the phrase with the verb "is symbol for"; the index is built again if the list has
+     *               changed since
      */
-    private function symbol_triples(): array
+    private function symbol_triples(phrase $phr, bool $is_symbol = true): array
     {
         global $ui_sys;
 
@@ -1739,15 +1745,19 @@ class phrase_list extends sandbox_list_named
         if ($vrb != null) {
             $state = [$this->changes(), $vrb->id()];
             if ($this->symbol_index === null or $this->symbol_index[0] != $state) {
-                $triples = [];
+                $by_symbol = [];
+                $by_meaning = [];
                 foreach ($this->lst() as $cac_phr) {
                     if ($cac_phr->is_triple() and $cac_phr->obj()->get_verb()?->id() == $vrb->id()) {
-                        $triples[] = $cac_phr->obj();
+                        $trp = $cac_phr->obj();
+                        $by_symbol[$trp->get_from()?->id() ?? 0][] = $trp;
+                        $by_meaning[$trp->get_to()?->id() ?? 0][] = $trp;
                     }
                 }
-                $this->symbol_index = [$state, $triples];
+                $this->symbol_index = [$state, $by_symbol, $by_meaning];
             }
-            $result = $this->symbol_index[1];
+            $index = $is_symbol ? $this->symbol_index[1] : $this->symbol_index[2];
+            $result = $index[$phr->id()] ?? [];
         }
         return $result;
     }
@@ -2512,9 +2522,10 @@ class phrase_list extends sandbox_list_named
         if (!$del_lst->is_empty()) {
             // next line would work if array_intersect could handle objects
             // $this->lst = array_intersect($this->lst, $new_lst->lst());
+            $del_ids = array_flip($del_lst->id_lst());
             $remain_lst = new phrase_list();
             foreach ($this->lst() as $phr) {
-                if (!in_array($phr->id(), $del_lst->id_lst())) {
+                if (!isset($del_ids[$phr->id()])) {
                     $remain_lst->add_phrase($phr);
                 }
             }

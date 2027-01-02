@@ -201,15 +201,17 @@ class triple extends sandbox_code_id
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
         if ($map_msg->is_ok()) {
             if (array_key_exists(url_var::PHRASE_FROM, $url_array)) {
-                if ($url_array[url_var::PHRASE_FROM] != null) {
+                if (!is_array($url_array[url_var::PHRASE_FROM]) and $url_array[url_var::PHRASE_FROM] != null) {
                     $this->set_from_by_id($url_array[url_var::PHRASE_FROM], $msg, $dto);
                 }
             }
             if (array_key_exists(url_var::VERB, $url_array)) {
-                $this->set_verb_by_id($url_array[url_var::VERB]);
+                if (is_numeric($url_array[url_var::VERB])) {
+                    $this->set_verb_by_id((int)$url_array[url_var::VERB]);
+                }
             }
             if (array_key_exists(url_var::PHRASE_TO, $url_array)) {
-                if ($url_array[url_var::PHRASE_TO] != null) {
+                if (!is_array($url_array[url_var::PHRASE_TO]) and $url_array[url_var::PHRASE_TO] != null) {
                     $this->set_to_by_id($url_array[url_var::PHRASE_TO], $msg, $dto);
                 }
             }
@@ -222,21 +224,21 @@ class triple extends sandbox_code_id
                 }
             }
             // TODO Prio 2 use the languages forms
-            if (array_key_exists(url_var::PLURAL, $url_array)) {
+            if (array_key_exists(url_var::PLURAL, $url_array) and !is_array($url_array[url_var::PLURAL])) {
                 $this->plural = $url_array[url_var::PLURAL];
             } else {
                 $this->plural = null;
             }
             if (array_key_exists(url_var::IMPACT, $url_array)) {
-                if ($url_array[url_var::IMPACT] != null) {
-                    $this->impact = $url_array[url_var::IMPACT];
+                if (is_numeric($url_array[url_var::IMPACT])) {
+                    $this->impact = (float)$url_array[url_var::IMPACT];
                 }
             }
             // the phrase type field is posted as url_var::PHRASE_TYPE ('py'); url_var::TYPE ('y') is the
             // triple predicate, so capture the phrase type here to persist a phrase type change
             if (array_key_exists(url_var::PHRASE_TYPE, $url_array)) {
-                if ($url_array[url_var::PHRASE_TYPE] != null) {
-                    $this->set_type_id($url_array[url_var::PHRASE_TYPE]);
+                if (is_numeric($url_array[url_var::PHRASE_TYPE])) {
+                    $this->set_type_id((int)$url_array[url_var::PHRASE_TYPE]);
                 }
             }
         }
@@ -409,10 +411,12 @@ class triple extends sandbox_code_id
         if (array_key_exists(json_fields::VIEW, $json_array)) {
             $this->view_id = $json_array[json_fields::VIEW];
         }
-        if (array_key_exists(json_fields::CONDITION, $json_array)) {
+        if (array_key_exists(json_fields::CONDITION, $json_array) and is_array($json_array[json_fields::CONDITION])) {
             $frm = new formula();
             $frm->api_mapper($json_array[json_fields::CONDITION], $msg);
             $this->condition = $frm;
+        } else {
+            $this->condition = null;
         }
         if (array_key_exists(json_fields::PLURAL, $json_array)) {
             $this->plural = $json_array[json_fields::PLURAL];
@@ -724,11 +728,7 @@ class triple extends sandbox_code_id
 
     function has_verb(verb $vrb): bool
     {
-        if ($this->verb->id() == $vrb->id()) {
-            return true;
-        } else {
-            return false;
-        }
+        return $this->verb != null and $this->verb->id() == $vrb->id();
     }
 
     /*
@@ -1145,13 +1145,13 @@ class triple extends sandbox_code_id
         $lnk_phr = null;
 
         // only act when this triple actually uses the requested verb and side
-        if ($this->get_verb()->id() === $vrb->id()) {
+        if ($this->get_verb()?->id() === $vrb->id()) {
             if ($dir == foaf_direction::DOWN) {
-                if ($this->get_from()->id() == $phr->id()) {
+                if ($this->get_from()?->id() == $phr->id()) {
                     $lnk_phr = $this->get_to();
                 }
             } else {
-                if ($this->get_to()->id() == $phr->id()) {
+                if ($this->get_to()?->id() == $phr->id()) {
                     $lnk_phr = $this->get_from();
                 }
             }

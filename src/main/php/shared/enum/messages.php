@@ -288,6 +288,8 @@ enum messages: string
     case IMPORT_UPLOAD_EMPTY = 'import_upload_empty';
     case IMPORT_UPLOAD_TOO_BIG = 'import_upload_too_big';
     case IMPORT_UPLOAD_DONE = 'import_upload_done';
+    // api/json PUT from a request whose user is unknown e.g. because its ip is blocked (import::put_refused)
+    case IMPORT_PUT_NO_USER = 'import_put_no_user';
     // the json of api/json PUT is read only up to the import limit (import::body_refused)
     case IMPORT_BODY_TOO_BIG = 'The json to import is bigger than the import limit of '
         . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END
@@ -2083,6 +2085,8 @@ enum messages: string
     case INFO_NO_PHRASE_FOR_PATTERN = 'info_no_phrase_for_pattern';
     // shown if a url field that expects a number e.g. the number of a new value gets a text
     case URL_VALUE_NOT_NUMERIC = 'url_value_not_numeric';
+    // shown if a url or api field that expects a text gets a list or a field that expects an object gets a text
+    case URL_VALUE_FORMAT_UNEXPECTED = 'url_value_format_unexpected';
     // shown instead of the formula selector of a phrase page if no formula can be offered
     case INFO_NO_FORMULA_TO_LINK = 'info_no_formula_to_link';
     // shown instead of the category selector of a phrase page if no category can be offered
@@ -3232,6 +3236,8 @@ enum messages: string
     case URL_USER_NOT_SESSION_USER = 'url_user_not_session_user';
     // shown if an api request is refused without a more specific reason e.g. a get to an api that only saves a post
     case REQUEST_NOT_PERMITTED = 'request_not_permitted';
+    // shown if the json body of an api write is bigger than controller::MAX_REQUEST_MB
+    case REQUEST_BODY_TOO_BIG = 'request_body_too_big';
     // shown if an api write is rejected because it comes from a different origin (suspected csrf)
     case CHANGE_BLOCKED_CROSS_ORIGIN = 'change_blocked_cross_origin';
     // shown if an api write is rejected because it does not carry the anti csrf token of the session e.g. after the session has expired
@@ -3625,11 +3631,13 @@ enum messages: string
     case NAVBAR_IMPORT_USERS = 'navbar_import_users';
     case NAVBAR_LOGIN = 'navbar_login';
     case NAVBAR_SIGNUP = 'navbar_signup';
-    // the switch between the dark and the light mode of the user menu (see html_base::theme_switch)
+    // the switch between the dark, the light and the color mode of the user menu (see html_base::theme_switch)
     case NAVBAR_DARK_MODE = 'navbar_dark_mode';
     case NAVBAR_DARK_MODE_TIP = 'navbar_dark_mode_tip';
     case NAVBAR_LIGHT_MODE = 'navbar_light_mode';
     case NAVBAR_LIGHT_MODE_TIP = 'navbar_light_mode_tip';
+    case NAVBAR_COLOR_MODE = 'navbar_color_mode';
+    case NAVBAR_COLOR_MODE_TIP = 'navbar_color_mode_tip';
     case NAVBAR_SETTINGS = 'navbar_settings';
     // the job dashboard of a logged-in user (views::USER_JOBS, see system_page::user_jobs)
     case NAVBAR_JOBS = 'navbar_jobs';

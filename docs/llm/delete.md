@@ -29,6 +29,11 @@ Valid for word, triple, formula, view, component, source, ref and the link objec
    The user row of the new owner is removed (`del_usr_cfg_exe`), because it no longer
    differs. The object is then excluded for the deleting user as in 4 and never deleted.
    If the hand-over fails, nothing is excluded or deleted.
+   A non-public object only goes to a user who may read it (`is_readable_by`): the changed user rows are
+   checked one by one, and the row of a user who may not read the object is removed with its log entry, until
+   the first reader is found, who gets the object (`del_unreadable_usr_rows`). The rows that are not checked
+   stay, and the object is still hidden from their users. Without a reader no changed row is left, and the
+   object is deleted as in 1. If a user row cannot be removed, nothing is handed over or deleted.
 4. **Used by someone else → exclude only for the requesting user** (`exclude_exe`): the user row gets
    `excluded = 1` with its change log entry, and the user gets the notice
    `DELETE_EXCLUDED_IN_USE` with `ok = true`. If the user already sees the object as
@@ -87,7 +92,8 @@ value, triple, formula or link never deletes a word, triple or formula it refers
 - With `NO_USER_SANDBOX` (the value is deleted because a phrase of its group is deleted) a
   value still used by another user is refused with an error instead of excluded, because
   without the phrase no user could select it any more.
-- `del_exe` removes the excluded user rows of the value and then the value with log.
+- `del_exe` removes the excluded user rows of the value for all users and sources, because the key of a value is its
+  phrases, so an exclusion that is left would hide a value that is added again, and then the value with log.
 - The group row of the value is not removed by the value delete.
 
 ## 7. Rows deleted without log

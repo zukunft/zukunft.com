@@ -1741,6 +1741,9 @@ class test_db_load
             $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_PASSWORD);
             $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_ACTIVATION_TIMEOUT);
             $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_USES_SANDBOX);
+            // the last ip of a login depends on the requests before e.g. none after reset_db.php and ::1 after the api
+            // tests of test.php, so only the fixed ip of the local admin is compared
+            $csv_db = $lib->csv_clear_col($csv_db, user_db::FLD_IP_ADDR, SYSTEM_ADMIN_IP);
             // a guest user is created on demand by a call from localhost with the next free id,
             // so its id depends on the calls before e.g. 13 after reset_db.php and 14 after
             // test_part.php, and it is no fixed row
@@ -1859,7 +1862,7 @@ class test_db_load
      * @param string $value_col the name of the column with the value e.g. user_id
      * @return array the value of each user by the key
      */
-    private function csv_user_col(array $csv, string $key_col, string $value_col): array
+    function csv_user_col(array $csv, string $key_col, string $value_col): array
     {
         $lib = new library();
         $rows = array_map($lib->csv_line_to_array(...), $csv);

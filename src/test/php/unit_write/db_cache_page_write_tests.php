@@ -33,6 +33,7 @@
 namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
@@ -45,6 +46,8 @@ include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::WEB . 'frontend.php';
+include_once html_paths::HELPER . 'config.php';
+include_once html_paths::USER . 'user_message.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UNIT . 'db_cache_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
@@ -61,6 +64,8 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\frontend;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\unit\db_cache_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
@@ -186,8 +191,10 @@ class db_cache_page_write_tests
 
         // an import changes the standard data, so the answers of the data apis are dropped
         $test_name = 'an import removes the cached answer of a data api';
-        $data_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], users::SYSTEM_TEST_ID, languages::DEFAULT_ID);
-        $other_key = db_cache_page::api_key(user::class, [url_var::ID => word_names::TEST_ADD_ID], users::SYSTEM_TEST_ID, languages::DEFAULT_ID);
+        $data_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID],
+            users::SYSTEM_TEST_ID, languages::DEFAULT_ID);
+        $other_key = db_cache_page::api_key(user::class, [url_var::ID => word_names::TEST_ADD_ID],
+            users::SYSTEM_TEST_ID, languages::DEFAULT_ID);
         $cac_page->save_json($data_key, self::TV_API_JSON, new DateTime(), $msg);
         $cac_page->save_json($other_key, self::TV_API_JSON, new DateTime(), $msg);
         $cac_page->del_data_answers($msg);
@@ -198,7 +205,8 @@ class db_cache_page_write_tests
 
         // the value update job of a user value changes only the results of this user (job::drop_cached_data)
         $test_name = 'the job of a user value removes the cached data answer of the user';
-        $usr_key_other = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], $t->usr2->id(), languages::DEFAULT_ID);
+        $usr_key_other = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID],
+            $t->usr2->id(), languages::DEFAULT_ID);
         $cac_page->save_json($data_key, self::TV_API_JSON, new DateTime(), $msg);
         $cac_page->save_json($usr_key_other, self::TV_API_JSON, new DateTime(), $msg);
         $cac_page->del_data_answers($msg, users::SYSTEM_TEST_ID);
@@ -215,6 +223,45 @@ class db_cache_page_write_tests
         $t->assert_true($test_name, $cac_check->html_by_url($usr_url_other, $msg) === null);
         $test_name = '... and the pages of the tests above';
         $t->assert_true($test_name, $cac_check->html_by_url(self::TV_URL, $msg) === null);
+
+        // a page is rendered with the types and views of the pod like in http/view.php, so the frontend cache is
+        // loaded via the api first, else url_to_html returns only its error; the renderers read the global request
+        // cache with an empty config that returns the shared defaults (like the workflow tests, see url_test_base)
+        global $ui_sys;
+        $ui_sys_keep = $ui_sys;
+        $test_name = 'the frontend cache to render the pages of the cache tests is loaded via the api';
+        $cache_msg = new user_message_ui();
+        $ui->load_cache($cache_msg);
+        $t->assert_msg($test_name, $cache_msg);
+        if ($cache_msg->is_ok()) {
+            $ui_sys = $ui->dto;
+            $ui_sys->cfg = new config_ui();
+            // a rendered page is remembered for the next request (frontend::url_to_html_cached), after the drop of
+            // the complete cache above, so that no page of an earlier test is found; the light about page without a
+            // user, so that it is the standard page of the users without login
+            $test_name = 'a page rendered without a problem is cached for the next request';
+            $url_arr = [url_var::MASK => views::ABOUT_ID];
+            $ok_msg = new user_message_ui();
+            $url_key = $ui->url_cache_key(frontend::url_with_page_language($url_arr, $ok_msg));
+            // with the loaded request cache like http/view.php, because the components read their types from it
+            $ui->url_to_html_cached($url_arr, $ok_msg, false, $ui->dto);
+            $t->assert_true($test_name, $cac_check->html_by_url($url_key, $msg) !== null);
+            // negative: a page whose rendering has reported a problem e.g. a data api answer that ran out of time
+            // lacks its data, so it is not cached; the problem is simulated by the status only, because add_err
+            // would write an error to the log
+            $test_name = '... but not a page whose rendering has reported a problem';
+            $cac_page->del_all($msg);
+            $fail_msg = new user_message_ui();
+            $fail_msg->set_not_ok();
+            $ui->url_to_html_cached($url_arr, $fail_msg, false, $ui->dto);
+            $t->assert_true($test_name, $cac_check->html_by_url($url_key, $msg) === null);
+            // the next tests render their pages again
+            $cac_page->del_all($msg);
+        } else {
+            $t->dsp_warning('the cache of a rendered page is not tested, because the frontend cache is not loaded');
+        }
+        // the next tests use the request cache of before
+        $ui_sys = $ui_sys_keep;
 
     }
 

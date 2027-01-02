@@ -283,14 +283,19 @@ class sys_log extends db_object_seq_id
 
         $fnc = $sys->typ_lst->sys_log_fnc->get_by_name($func_name);
         if ($fnc == null) {
-            $fnc = new sys_log_function($func_name, $func_name, '', 0);
             // a system action with the virtual system user, which needs no database read, so that an error is
             // logged also on a pod without loaded system users (log 2026-12-12_log_function_user.md)
             $sys_msg = new user_message(user::system()); // merged below
-            $is_saved = $fnc->save($sys_msg);
+            $fnc = new sys_log_function();
+            // another request can have added the function since the types have been cached
+            $has_fnc = ($fnc->load_by_name($func_name, $sys_msg) > 0);
+            if (!$has_fnc) {
+                $fnc = new sys_log_function($func_name, $func_name, '', 0);
+                $has_fnc = $fnc->save($sys_msg);
+            }
             // the insert of the entry does not read the message, so the entry is still written
             $msg->merge($sys_msg);
-            if ($is_saved) {
+            if ($has_fnc) {
                 $sys->typ_lst->sys_log_fnc->add($fnc);
                 // TODO Prio 2 trigger update of the types in frontend
                 $this->function_id = $fnc->id;
@@ -458,9 +463,9 @@ class sys_log extends db_object_seq_id
         $vars = parent::api_json_array($typ_lst, $msg, $usr);
 
         $vars[json_fields::ID] = $this->id();
-        $vars[json_fields::TIME] = $this->log_time->format(DateTimeInterface::ATOM);
-        $vars[json_fields::USER_ID] = $this->usr->id();
-        $vars[json_fields::USER_NAME] = $this->usr->name();
+        $vars[json_fields::TIME] = $this->log_time?->format(DateTimeInterface::ATOM);
+        $vars[json_fields::USER_ID] = $this->usr?->id();
+        $vars[json_fields::USER_NAME] = $this->usr?->name();
         $vars[json_fields::FUNCTION_ID] = $this->function_id;
         $vars[json_fields::TRACE] = $this->log_trace;
         $vars[json_fields::TYPE] = $this->level_id;
@@ -690,14 +695,14 @@ class sys_log extends db_object_seq_id
         }
 
         // the unique issue text is expected to be changed only in rare cases by an admin
-        if ($do_log) {
-            $lst->add_field(
-                sql::FLD_LOG_FIELD_PREFIX . sys_log_db::FLD_TEXT,
-                $sys->typ_lst->cng_fld->id($table_id . sys_log_db::FLD_TEXT),
-                change::FLD_FIELD_ID_SQL_TYP
-            );
-        }
         if ($obj->log_text !== $this->log_text) {
+            if ($do_log) {
+                $lst->add_field(
+                    sql::FLD_LOG_FIELD_PREFIX . sys_log_db::FLD_TEXT,
+                    $sys->typ_lst->cng_fld->id($table_id . sys_log_db::FLD_TEXT),
+                    change::FLD_FIELD_ID_SQL_TYP
+                );
+            }
             $lst->add_field(
                 sys_log_db::FLD_TEXT,
                 $this->log_text,

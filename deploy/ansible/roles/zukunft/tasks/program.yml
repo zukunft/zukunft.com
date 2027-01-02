@@ -1,5 +1,6 @@
 ---
-- name: Check that no secret contains a # or a line break, because the .env reads everything from a # as a comment
+# quoted, because else yaml reads the name from the " #" as a comment and the log shows only "... contains a"
+- name: "Check that no secret contains a # or a line break, because the .env reads everything from a # as a comment"
   ansible.builtin.assert:
     that:
       - vars[item] is defined
@@ -53,6 +54,12 @@
     separate_git_dir: "{{ zukunft_git_dir }}"
     version: "{{ zukunft_branch }}"
     update: false
+  register: zukunft_clone
+
+# so that an error of the install can be found in the code that has been installed
+- name: Show the commit of the installed program
+  ansible.builtin.debug:
+    msg: "the branch {{ zukunft_branch }} of {{ zukunft_repo }} at the commit {{ zukunft_clone.after | default('?') }}"
 
 # above the docroot, so that it can never be served; written only on the first run, because the
 # role blanks the login passwords in it after the initial install

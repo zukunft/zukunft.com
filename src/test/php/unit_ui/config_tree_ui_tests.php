@@ -243,7 +243,9 @@ class config_tree_ui_tests
         $test_name = 'the colour mode is selected as light or dark colours';
         $t->assert_text_contains($test_name, $page_edit, '>' . $mtr->txt(msg_id::CONFIG_MODE_LIGHT) . '<');
         $t->assert_text_contains($test_name, $page_edit, '>' . $mtr->txt(msg_id::CONFIG_MODE_DARK) . '<');
-        $test_name = '... which saves 1 or 2 as the number of the setting';
+        $test_name = '... or as the color mode';
+        $t->assert_text_contains($test_name, $page_edit, '>' . $mtr->txt(msg_id::NAVBAR_COLOR_MODE) . '<');
+        $test_name = '... which saves 1, 2 or 3 as the number of the setting';
         $t->assert_text_contains($test_name, $page_edit, html_base::VALUE . '="' . def::MODE_DARK . '"  selected');
         // negative: the mode has no free number input, so no mode is saved that the pages do not know
         $test_name = '... and not entered as number';

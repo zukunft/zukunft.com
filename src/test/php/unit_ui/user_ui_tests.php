@@ -47,6 +47,7 @@ include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_log_sum_list.php';
+include_once html_paths::USER . 'user_type_list.php';
 include_once html_paths::WEB . 'frontend.php';
 include_once paths::SHARED . 'api.php';
 include_once paths::SHARED_CONST . 'components.php';
@@ -80,6 +81,7 @@ use Zukunft\ZukunftCom\main\php\web\log\change_log_list as change_log_list_ui;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_named as change_log_named_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_log_sum_list as user_log_sum_list_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_type_list;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
@@ -848,6 +850,13 @@ class user_ui_tests
         $sum_ui = $t_usr->log_sum_ui();
         $added = $sum_lst->add($sum_ui);
         $t->assert_true($test_name, $added);
+
+        $t->subheader('user type list');
+        $typ_lst = new user_type_list();
+        $sel_html = $typ_lst->selector('test_form');
+        $test_name = 'user type list selector renders a select field named ut';
+        $t->assert_text_contains($test_name, $sel_html, '<select');
+        $t->assert_text_contains($test_name, $sel_html, 'name="' . url_var::USER_TYPE . '"');
     }
 
     /**

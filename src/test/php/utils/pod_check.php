@@ -105,6 +105,9 @@ class pod_check
     // the status of a page that the pod has created and of a request that has got no answer
     const int HTTP_OK = 200;
     const int NO_ANSWER = 0;
+    // the answer header with the type of a page and the type of an html page, which may have a charset after it
+    const string CONTENT_TYPE_HEADER = 'Content-Type:';
+    const string HTML_TYPE = 'text/html';
     // longer than the first call of a page on zukunft.com (32 s), so that only a page that never ends is named
     const int PAGE_TIMEOUT = 60;
     // the separator of the path of a page below the url of the pod e.g. /index_de.html
@@ -130,11 +133,17 @@ class pod_check
     const string ISSUE_NO_TITLE = 'has no title';
     const string ISSUE_TITLE = 'has the title "%s", which does not name "%s"';
     const string ISSUE_NO_FORWARD = 'is no forward page';
+    // a short url is a file without extension, which a browser shows as text if the pod sends it without the html type,
+    // because the pod sends "X-Content-Type-Options: nosniff" (the apache config of the ansible role and of install.sh)
+    const string ISSUE_NO_TYPE = 'is sent without a content type, so a browser shows its html as text';
+    const string ISSUE_TYPE = 'is sent as %s instead of ' . self::HTML_TYPE . ', so a browser shows its html as text';
     const string ISSUE_FORWARD = 'forwards to %s, which %s';
     const string ISSUE_NO_NAME = 'has no row in %s, so the title of its pages is not checked';
     // the first line of the check and the line of the checked pages
     const string START = 'check the pages of ';
     const string PAGES_CHECKED = ' pages checked of ';
+    // the start of the line of a wrong page, which script/install.sh and the ansible role show, like job_check::ERROR
+    const string ERROR = 'ERROR ';
     // the last line of the check, which script/install.sh and the ansible role count, the same text as
     // test_base::SUMMARY_TEST_ERRORS, which is not loaded by bin/pod_check.php
     const string SUMMARY_ERRORS = ' test errors';
@@ -246,6 +255,21 @@ class pod_check
         return $result;
     }
 
+    /**
+     * @param string $name the url of the page or the code id of a view
+     * @param string $issue what is wrong, '' if it is fine
+     * @return int 1 if something is wrong, which is shown at once, else 0
+     */
+    function report(string $name, string $issue): int
+    {
+        $result = 0;
+        if ($issue != '') {
+            $this->line(self::ERROR . $name . ': ' . $issue);
+            $result = 1;
+        }
+        return $result;
+    }
+
 
     /*
      * check
@@ -281,6 +305,42 @@ class pod_check
         if ($status != self::NO_ANSWER) {
             $issues = [$result, $this->error_issue($html), $this->title_issue($html, $title)];
             $result = implode(self::ISSUE_SEP, array_filter($issues));
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $content_type the content type of the answer of a short url e.g. "text/html; charset=UTF-8", ''
+     *                             if the answer has none
+     * @return string what is wrong with the type, '' if a browser shows the answer as html
+     */
+    function type_issue(string $content_type): string
+    {
+        $result = '';
+        if ($content_type == '') {
+            $result = self::ISSUE_NO_TYPE;
+        } elseif (stripos($content_type, self::HTML_TYPE) !== 0) {
+            $result = sprintf(self::ISSUE_TYPE, $content_type);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array|null $headers the http answer header lines of a request including those of a redirect, null
+     *                            without answer
+     * @return string the content type of the last answer e.g. "text/html; charset=UTF-8", which is the one of the page
+     *                after a redirect, '' if the last answer has none or without answer
+     */
+    function content_type(?array $headers): string
+    {
+        $result = '';
+        foreach ($headers ?? [] as $header) {
+            // each answer e.g. of a redirect starts with its status, so that only the type of the last one counts
+            if (preg_match(import_wikidata::HTTP_STATUS_PATTERN, $header) === 1) {
+                $result = '';
+            } elseif (stripos($header, self::CONTENT_TYPE_HEADER) === 0) {
+                $result = trim(substr($header, strlen(self::CONTENT_TYPE_HEADER)));
+            }
         }
         return $result;
     }
@@ -450,16 +510,22 @@ class pod_check
      */
     private function forward_check(string $pod_url, string $url, string $title): string
     {
-        [$status, $html] = $this->get($url);
+        [$status, $html, $content_type] = $this->get($url);
         $target = $this->forward_url($html);
         $result = $this->status_issue($status);
-        if ($result == '' and $target == '') {
-            $result = self::ISSUE_NO_FORWARD;
-        } elseif ($result == '') {
-            $issue = $this->page_check($this->url($pod_url, $target), $title);
-            if ($issue != '') {
-                $result = sprintf(self::ISSUE_FORWARD, $target, $issue);
+        if ($result == '') {
+            // also with a right target, because a browser shows a short url without the html type as text, which curl
+            // reads like html
+            $issues = [$this->type_issue($content_type)];
+            if ($target == '') {
+                $issues[] = self::ISSUE_NO_FORWARD;
+            } else {
+                $issue = $this->page_check($this->url($pod_url, $target), $title);
+                if ($issue != '') {
+                    $issues[] = sprintf(self::ISSUE_FORWARD, $target, $issue);
+                }
             }
+            $result = implode(self::ISSUE_SEP, array_filter($issues));
         }
         return $result;
     }
@@ -467,7 +533,7 @@ class pod_check
     /**
      * @param string $url the url of a page of the pod
      * @param array $request_headers the additional http headers of the request
-     * @return array the http status (self::NO_ANSWER without answer) and the html code of the answer
+     * @return array the http status (self::NO_ANSWER without answer), the html code and the content type of the answer
      */
     private function get(string $url, array $request_headers = []): array
     {
@@ -494,23 +560,10 @@ class pod_check
         });
         $html = curl_exec($curl);
         curl_close($curl);
-        $status = $this->status($html === false ? null : $headers);
-        return [$status, (string)$html];
-    }
-
-    /**
-     * @param string $name the url of the page or the code id of a view
-     * @param string $issue what is wrong, '' if it is fine
-     * @return int 1 if something is wrong, which is shown at once, else 0
-     */
-    private function report(string $name, string $issue): int
-    {
-        $result = 0;
-        if ($issue != '') {
-            $this->line($name . ': ' . $issue);
-            $result = 1;
-        }
-        return $result;
+        $answer_headers = $html === false ? null : $headers;
+        $status = $this->status($answer_headers);
+        $content_type = $this->content_type($answer_headers);
+        return [$status, (string)$html, $content_type];
     }
 
     /**

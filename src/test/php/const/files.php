@@ -422,6 +422,9 @@ class files
     // the setup of the sudo rule by hand
     CONST string SERVER_ADMIN_README = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'server_admin'
         . DIRECTORY_SEPARATOR . 'README.md';
+    // the collections that the role needs
+    CONST string ANSIBLE_REQUIREMENTS = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
+        . 'ansible' . DIRECTORY_SEPARATOR . 'requirements.yml';
     CONST string ANSIBLE_MAIN_TASKS = test_paths::ANSIBLE_TASKS . 'main.yml';
     // the tasks of the role that install the program with the sudoers entry of the web user
     CONST string ANSIBLE_PROGRAM_TASKS = test_paths::ANSIBLE_TASKS . 'program.yml';
@@ -450,6 +453,7 @@ class files
     CONST string JOB_SERVICE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
         . 'systemd' . DIRECTORY_SEPARATOR . 'zukunft-jobs.service';
     CONST string DOCKER_COMPOSE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker-compose.yaml';
+    CONST string DOCKER_APACHE_CONF = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'apache-config.conf';
     CONST string DOCKERFILE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'Dockerfile';
 
     // the snapshots that no test of a run writes, but that must never be removed by the
@@ -858,10 +862,6 @@ class files
         self::IMPORT_PORTFOLIO_REPORT,
         self::IMPORT_PORTFOLIO_SPLIT_PARAMETERS_SAMPLE,
         self::IMPORT_TRUE_COST_BURGER,
-    ];
-
-    const array TEST_DATA_FILES_DIRECT = [
-        self::IMPORT_TRAVEL_SCORING_VALUE_LIST,
     ];
 
     const array TEST_DATA_FILES_NOT_REVIEWED = [

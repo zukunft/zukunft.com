@@ -1411,21 +1411,21 @@ class data_object
     {
         $failures = 0;
         // the phrase names of each number are created once, because each operand of each result
-        // is searched in all numbers of the file
-        $val_names = $this->numbers_with_name_sets($this->value_list()->lst());
-        // a result that has been reproduced can be the operand of a later result, so that a
-        // chain like "target value, then its probability range" is checked step by step; only a
-        // reproduced result is an operand, else a wrong number would confirm the next one
-        $checked = [];
-        // the previous rows are created once for the same reason
+        // is searched in all numbers of the file; values first so a value wins over a checked result
+        $numbers = $this->numbers_with_name_sets($this->value_list()->lst());
+        // the previous rows, phrase kinds, and excluded list words are created once for the same reason
         $pri = new prior_operand($this->prior_names());
+        $knd = new phrase_kinds($this->kind_names());
+        $excluded = array_flip(words::LIST_FUNCTION_EXCLUDED);
         foreach ($this->res_chk_lst->lst() as $res_chk) {
             $usr_msg = new user_message(); // a per item buffer to count the failures, merged below
-            $this->validate_result($res_chk, $val_names, $checked, $pri, $usr_msg);
+            $this->validate_result($res_chk, $numbers, $pri, $knd, $excluded, $usr_msg);
             if (!$usr_msg->is_ok()) {
                 $failures++;
             } else {
-                $checked = array_merge($checked, $this->numbers_with_name_sets([$res_chk]));
+                foreach ($this->numbers_with_name_sets([$res_chk]) as $entry) {
+                    $numbers[] = $entry;
+                }
             }
             $msg->merge($usr_msg);
         }
@@ -1437,13 +1437,14 @@ class data_object
      * based on the values and formulas of this data object
      *
      * @param result $res_chk the imported result with the expected number
-     * @param array $val_names the values of this file with their phrase names (see numbers_with_name_sets)
-     * @param array $checked the results of this file that have already been reproduced with their phrase names
+     * @param array $numbers the values and reproduced results of this file with their phrase names
      * @param prior_operand $pri the previous rows of the follower chains of this file
+     * @param phrase_kinds $knd the is a links of this file
+     * @param array $excluded the excluded phrase names for list functions as keys of a set
      * @param user_message $msg to collect the problems that the user should fix in the import file
      * @return void
      */
-    private function validate_result(result $res_chk, array $val_names, array $checked, prior_operand $pri, user_message $msg): void
+    private function validate_result(result $res_chk, array $numbers, prior_operand $pri, phrase_kinds $knd, array $excluded, user_message $msg): void
     {
         // use the formula of this data object because the result may only know the formula name
         $frm = null;
@@ -1460,7 +1461,7 @@ class data_object
             // select the values by the context phrases e.g. "apple", "price", "quantity" and "CHF"
             $ctx_names = $res_chk->src_grp?->phrase_list()->names() ?? $res_chk->grp()->phrase_list()->names();
             // replace the phrase names in the source part of the expression with the imported values
-            $r_part = $this->expression_with_values($frm, $val_names, $checked, $ctx_names, $res_chk, $pri, $msg);
+            $r_part = $this->expression_with_values($frm, $numbers, $ctx_names, $res_chk, $pri, $knd, $excluded, $msg);
             // calculate and compare the result if all values have been found
             if ($msg->is_ok()) {
                 $calc = new calc_internal();
@@ -1493,29 +1494,29 @@ class data_object
      * value that neither the operand nor the checked result names (see number_by_names)
      *
      * @param formula $frm the formula whose expression should be filled with the numbers
-     * @param array $val_names the values of this file with their phrase names (see numbers_with_name_sets)
-     * @param array $checked the results of this file that have already been reproduced with their phrase names
+     * @param array $numbers the values and reproduced results of this file with their phrase names
      * @param array $ctx_names the phrase names that limit the value selection
      * @param result $res_chk the checked result, whose phrases select the operand and whose name reports a missing value
      * @param prior_operand $pri the previous rows of the follower chains of this file
+     * @param phrase_kinds $knd the is a links of this file
+     * @param array $excluded the excluded phrase names for list functions as keys of a set
      * @param user_message $msg to collect the values that the import file does not contain
      * @return string the source part of the expression with a number instead of each operand
      */
     private function expression_with_values(
         formula       $frm,
-        array         $val_names,
-        array         $checked,
+        array         $numbers,
         array         $ctx_names,
         result        $res_chk,
         prior_operand $pri,
+        phrase_kinds  $knd,
+        array         $excluded,
         user_message  $msg
     ): string
     {
         $lib = new library();
         $res_name = $res_chk->grp()->phrase_list()->dsp_name();
         $res_set = array_flip($res_chk->grp()->phrase_list()->names());
-        // the values of the file first, so that a value wins over a checked result with as few foreign phrases
-        $numbers = array_merge($val_names, $checked);
         $result = $lib->str_right_of($frm->usr_text, chars::CHAR_CALC);
         [$groups, $plain_txt] = $this->operand_groups(explode(chars::TERM_DELIMITER, $result));
         // the operands in and outside a list, because the numbers of a list replace every use of its operand
@@ -1528,7 +1529,7 @@ class data_object
             } else {
                 $one_keys[] = implode(chars::SEPARATOR, $phr_names);
             }
-            $num = $this->operand_text($phr_names, $is_list, $numbers, $ctx_names, $res_set, $frm, $pri);
+            $num = $this->operand_text($phr_names, $is_list, $numbers, $ctx_names, $res_set, $frm, $pri, $knd, $excluded);
             if ($num === null) {
                 $msg->add(msg_id::CALC_VALIDATION_VALUE_MISSING, [
                     msg_id::VAR_WORD_NAME => implode(chars::SEPARATOR, $phr_names),
@@ -1594,12 +1595,14 @@ class data_object
         array         $ctx_names,
         array         $res_set,
         formula       $frm,
-        prior_operand $pri
+        prior_operand $pri,
+        phrase_kinds  $knd,
+        array         $excluded
     ): ?string
     {
         [$sel_names, $sel_ctx] = $pri->select($phr_names, $ctx_names);
         if ($is_list) {
-            $nums = $this->list_numbers($numbers, [...$sel_names, ...$sel_ctx], $frm);
+            $nums = $this->list_numbers($numbers, [...$sel_names, ...$sel_ctx], $frm, $knd, $excluded);
             // with all digits that a float keeps, because the text of a float has only 14 (calc_internal::number_text)
             $nums_txt = array_map(fn($num) => calc_internal::number_text($num ?? ''), $nums);
             $result = $nums == [] ? null : implode(chars::FUNC_ARG_SEPARATOR, $nums_txt);
@@ -1622,19 +1625,19 @@ class data_object
      * @param formula $frm the formula that is checked, whose results are never a number of its own list
      * @return array the numbers of the list, a checked result of the phrases of a value only once by the value
      */
-    private function list_numbers(array $numbers, array $wanted, formula $frm): array
+    private function list_numbers(array $numbers, array $wanted, formula $frm, phrase_kinds $knd, array $excluded): array
     {
         $nums = [];
         $keys = [];
         $phrase_sets = [];
-        // e.g. the walk rows of LISP for the stocks, because LISP is a stock
-        $knd = new phrase_kinds($this->kind_names());
         foreach ($numbers as [$num, $names]) {
-            $key = $this->name_set_key($names);
-            if ($this->is_list_number($num, $names, $wanted, $knd, $frm) and !in_array($key, $keys)) {
-                $nums[] = $num->number();
-                $keys[] = $key;
-                $phrase_sets[] = array_map('strval', array_keys($names));
+            if ($this->is_list_number($num, $names, $wanted, $knd, $excluded, $frm)) {
+                $key = $this->name_set_key($names);
+                if (!isset($keys[$key])) {
+                    $nums[] = $num->number();
+                    $keys[$key] = true;
+                    $phrase_sets[] = array_map('strval', array_keys($names));
+                }
             }
         }
         // e.g. without the expected count of the split agreement next to the count of the walk
@@ -1646,13 +1649,14 @@ class data_object
      * @param array $names the phrase names of the number as the keys of a set
      * @param array $wanted the phrase names of the operand and the context, of which the number has each or a kind of it
      * @param phrase_kinds $knd the is a links of this file
+     * @param array $excluded the excluded phrase names for list functions as keys of a set
      * @param formula $frm the formula that is checked
      * @return bool true if the list function takes the number (see list_numbers)
      */
-    private function is_list_number(value|result $num, array $names, array $wanted, phrase_kinds $knd, formula $frm): bool
+    private function is_list_number(value|result $num, array $names, array $wanted, phrase_kinds $knd, array $excluded, formula $frm): bool
     {
         $has_all = $knd->has_all(array_map('strval', array_keys($names)), $wanted);
-        $is_excluded = array_intersect_key($names, array_flip(words::LIST_FUNCTION_EXCLUDED)) != [];
+        $is_excluded = array_intersect_key($names, $excluded) != [];
         $is_own = ($num instanceof result and isset($num->frm) and $num->frm->name() == $frm->name());
         return ($has_all and !$is_excluded and !$is_own);
     }
@@ -1738,10 +1742,12 @@ class data_object
         $phr_set = array_flip($phr_names);
         foreach ($numbers as [$num, $names]) {
             $matches = (array_diff_key($phr_set, $names) == [] and array_diff_key($names, $ctx_set) == []);
-            $foreign = count(array_diff_key($names, $phr_set, $res_set));
-            if ($matches and $foreign < $fewest_foreign) {
-                $result = $num;
-                $fewest_foreign = $foreign;
+            if ($matches) {
+                $foreign = count(array_diff_key($names, $phr_set, $res_set));
+                if ($foreign < $fewest_foreign) {
+                    $result = $num;
+                    $fewest_foreign = $foreign;
+                }
             }
         }
         return $result;

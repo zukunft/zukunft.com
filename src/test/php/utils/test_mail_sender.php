@@ -49,6 +49,16 @@ class test_mail_sender extends mail_sender
     public array $subjects = [];
     // false to test what a job does if the mail server refuses the mail
     public bool $accepted = true;
+    // false to test a pod whose smtp host is a placeholder; not read from the .env, which differs between the pods
+    public bool $server = true;
+
+    /**
+     * @return bool true if the job should see a mail server
+     */
+    function has_server(): bool
+    {
+        return $this->server;
+    }
 
     /**
      * @param string $to the email address of the receiver

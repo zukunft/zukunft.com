@@ -351,7 +351,7 @@ class source extends sandbox_code_id
                 // another user's private value of this source (idor), the same gate that
                 // word::api_json_array uses for the values of a word; dropped before the empty
                 // check, else a list of only unreadable values is emitted as an empty json list
-                $this->values_related?->filter_readable_by($usr);
+                $this->values_related?->filter_readable_by($usr, $msg);
                 if ($this->values_related != null and !$this->values_related->is_empty()) {
                     // INCL_PHRASES so each value carries its group phrases, which the frontend
                     // needs for the value name
@@ -760,8 +760,8 @@ class source extends sandbox_code_id
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            $change_user_id = $db_row[user_db::FLD_ID];
-            if ($change_user_id > 0) {
+            // after a failed read the object may be used
+            if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
                 $result = false;
             }
         }

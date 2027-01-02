@@ -1747,15 +1747,14 @@ class phrase_list extends sandbox_list_named
     function del(phrase $phr_to_del, user_message $msg): void
     {
         log_debug($phr_to_del->dsp_id());
-        $phr_ids = $this->id_lst();
-        if (count($phr_ids) > 0) {
-            if (in_array($phr_to_del->id(), $phr_ids)) {
-                $del_pos = array_search($phr_to_del->id(), $phr_ids);
-                if ($this->get_by_key($del_pos, $msg)->id() == $phr_to_del->id()) {
-                    unset($this->lst()[$del_pos]);
-                } else {
-                    log_err('Remove of ' . $phr_to_del->dsp_id() . ' failed');
-                }
+        $pos_lst = $this->id_pos_lst();
+        // without an id another phrase that is also not yet saved would be removed
+        if ($phr_to_del->id() != 0 and array_key_exists($phr_to_del->id(), $pos_lst)) {
+            $del_pos = $pos_lst[$phr_to_del->id()];
+            if ($this->get_by_key($del_pos, $msg)->id() == $phr_to_del->id()) {
+                $this->unset($del_pos);
+            } else {
+                log_err('Remove of ' . $phr_to_del->dsp_id() . ' failed');
             }
         }
     }
@@ -1963,13 +1962,12 @@ class phrase_list extends sandbox_list_named
      */
     function diff_by_ids($del_phr_ids): void
     {
-        $this->id_lst();
         foreach ($del_phr_ids as $del_phr_id) {
-            if ($del_phr_id > 0) {
+            if ($del_phr_id != 0) {
                 log_debug('phrase_list->diff_by_ids ' . $del_phr_id);
-                if ($del_phr_id > 0 and in_array($del_phr_id, $this->id_lst())) {
-                    $del_pos = array_search($del_phr_id, $this->id_lst());
-                    unset($this->lst()[$del_pos]);
+                $pos_lst = $this->id_pos_lst();
+                if (array_key_exists($del_phr_id, $pos_lst)) {
+                    $this->unset($pos_lst[$del_phr_id]);
                 }
             }
         }
@@ -2431,9 +2429,7 @@ class phrase_list extends sandbox_list_named
         $lib = new library();
         $result = clone $this;
         foreach ($join_phr_lst->lst() as $phr) {
-            if (!in_array($phr, $result->lst())) {
-                $result->add_by_key($phr);
-            }
+            $result->add_by_key($phr);
         }
         log_debug($lib->dsp_count($result->lst()));
         return $result;

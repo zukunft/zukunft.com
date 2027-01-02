@@ -230,8 +230,12 @@ class wikidata_write_tests
         // get the property json via the general property getter and store it in the same way as the entities
         $test_name = 'store the wikidata property json for ' . self::PRICE_PROPERTY;
         $json = $imp->get_property_json(self::PRICE_PROPERTY);
-        $msg = $imp->store_text(self::PRICE_PROPERTY, $json, test_paths::IMPORT_WIKIDATA_CACHE);
-        $t->assert_true($test_name . ' ' . $msg->all_message_text(), $msg->is_ok());
+        $file = test_paths::IMPORT_WIKIDATA_CACHE . self::PRICE_PROPERTY . import_wikidata::JSON_EXTENSION;
+        $msg = new user_message();
+        if ($this->can_write($t, $file)) {
+            $msg = $imp->store_text(self::PRICE_PROPERTY, $json, test_paths::IMPORT_WIKIDATA_CACHE);
+            $t->assert_true($test_name . ' ' . $msg->all_message_text(), $msg->is_ok());
+        }
 
         $test_name = 'store of an empty wikidata json fails';
         $bad_msg = $imp->store_text(self::UNKNOWN_PROPERTY, '', test_paths::IMPORT_WIKIDATA_CACHE);
@@ -241,7 +245,6 @@ class wikidata_write_tests
         // only checked if wikidata could be reached so that an offline test run continues with a warning
         if ($msg->is_ok()) {
             $test_name = 'the captured wikidata property json for ' . self::PRICE_PROPERTY . ' contains the property id';
-            $file = test_paths::IMPORT_WIKIDATA_CACHE . self::PRICE_PROPERTY . import_wikidata::JSON_EXTENSION;
             $t->assert_text_contains($test_name, file_get_contents($file), self::PRICE_PROPERTY);
 
             // negative: offline every property returns no json, so only a reached wikidata tells an unknown one
@@ -270,8 +273,17 @@ class wikidata_write_tests
         $msg = new user_message();
         // with the listed pair "EUR per USD" of the seed, so that the euro prices are values of the pair
         $pairs = wikidata_tests::PAIRS_EUR_PER_USD;
-        $file = $imp->convert_to_file(self::USD_KEY, $entity_json, $property_json, [], $pairs, $msg, test_paths::IMPORT_WIKIDATA_TO_IMPORT);
-        $t->assert_text_contains($test_name, $file, test_paths::IMPORT_WIKIDATA_TO_IMPORT . import_wikidata::IMPORT_PREFIX . self::USD_KEY);
+        $target = test_paths::IMPORT_WIKIDATA_TO_IMPORT . import_wikidata::IMPORT_PREFIX . self::USD_KEY;
+        $json = '';
+        if ($this->can_write($t, $target . import_wikidata::JSON_EXTENSION)) {
+            $file = $imp->convert_to_file(self::USD_KEY, $entity_json, $property_json, [], $pairs, $msg, test_paths::IMPORT_WIKIDATA_TO_IMPORT);
+            $t->assert_text_contains($test_name, $file, $target);
+            if ($file != '') {
+                $json = file_get_contents($file);
+            }
+        } else {
+            $json = json_encode($imp->convert($entity_json, $property_json, [], $pairs, $msg));
+        }
 
         // only the unit, because the live claims may be reported for another reason e.g. the qualifier P31
         $test_name = 'the name of the unit of every US dollar price can be read from wikidata';
@@ -279,9 +291,8 @@ class wikidata_write_tests
         $t->assert_text_not_contains($test_name, $msg_txt, $this->unit_missing_start(self::USD_NAME));
         $msg->reset();
 
-        // the written import file contains the price word and the values of the currency pair
-        if ($file != '') {
-            $json = file_get_contents($file);
+        // the import json contains the price word and the values of the currency pair
+        if ($json != '') {
             $test_name = 'the import file contains the "' . self::PRICE_NAME . '" word';
             $t->assert_text_contains($test_name, $json, self::PRICE_NAME);
             $test_name = 'the import file contains the values of the currency pair "' . wikidata_tests::EUR_PER_USD . '"';
@@ -292,6 +303,20 @@ class wikidata_write_tests
 
         // the cleanup is switched off for the test so that the converted import file can be inspected
         // (in an import pipeline call $imp->cleanup_file($file) after the import to remove the file)
+    }
+
+    /**
+     * @param test_cleanup $t the test environment to report a file that is not written
+     * @param string $file the full path of the file that the test wants to write
+     * @return bool false e.g. on an installed pod, whose program belongs to root, so that the web user cannot change it
+     */
+    private function can_write(test_cleanup $t, string $file): bool
+    {
+        $result = $t->can_write($file);
+        if (!$result) {
+            $t->step('not written ' . $file . ', because this user may not change it');
+        }
+        return $result;
     }
 
     /**

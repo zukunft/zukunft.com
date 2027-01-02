@@ -57,6 +57,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_definition_report;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_report;
@@ -66,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\web\html\pdf_writer;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 
 global $mtr;
+$mtr = new Translator();
 global $sys;
 global $ui_sys;
 

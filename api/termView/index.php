@@ -78,7 +78,7 @@ if ($db_con->is_open()) {
         $lnk = new term_view($load_usr);
         if ($lnk_id > 0) {
             $lnk->load_by_id($lnk_id, $msg);
-            if ($lnk->is_readable_by($usr)) {
+            if ($lnk->is_readable_by($load_usr)) {
                 $result = $lnk->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('term view id is missing');

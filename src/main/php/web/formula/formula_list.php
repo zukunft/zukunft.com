@@ -87,9 +87,11 @@ class formula_list extends ListBase
      */
     function load_by_ids(array $ids, user_message $msg, string $step_name = ''): bool
     {
-        $rest = new rest_call();
-        $json_body = $rest->api_get(self::class, [url_var::ID_LST => implode(',', $ids)], $msg, $step_name);
-        $this->api_mapper($json_body);
+        if ($ids != []) {
+            $rest = new rest_call();
+            $json_body = $rest->api_get(self::class, [url_var::ID_LST => implode(',', $ids)], $msg, $step_name);
+            $this->api_mapper($json_body);
+        }
         return !$this->is_empty();
     }
 
@@ -220,10 +222,8 @@ class formula_list extends ListBase
     private function names_link(array $url_arr = [], int $limit = config::LIMIT_NAME_LIST): array
     {
         $result = array();
-        foreach ($this->lst() as $frm) {
-            if (count($result) < $limit) {
-                $result[] = $frm->name_link($url_arr);
-            }
+        foreach (array_slice($this->lst(), 0, max($limit, 0)) as $frm) {
+            $result[] = $frm->name_link($url_arr);
         }
         return $result;
     }

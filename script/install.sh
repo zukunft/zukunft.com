@@ -57,6 +57,8 @@ ENV_COPY=""
 # the .env of this install and its folder that only root can read
 ENV_FILE=""
 ENV_DIR=""
+# the login of the web tests, which blankLogins removes from the .env (withAdminLogin); never exported, shown or logged
+TEST_ADMIN_PW=""
 # the copy of the json files of 0.0.2 for the web user
 IMPORT_DIR=""
 # the answers and the created passwords for the last message (set_env.sh)
@@ -76,6 +78,7 @@ PACKAGES_BEFORE=""
 # ------------------------------------------
 main() {
     rootCheck
+    addSbinPath
 
     # Set current directory
     CURRENT_DIR=$(pwd)
@@ -151,6 +154,18 @@ rootCheck() {
     fi
 }
 
+# the sbin folders of root in the path, because e.g. su without "-" on Debian keeps the path of the user, in which
+# runuser, a2disconf and apache2ctl are not found, so that the database was not removed; the same function as in
+# uninstall.sh
+addSbinPath() {
+    local folder
+    for folder in /usr/local/sbin /usr/sbin /sbin; do
+        if [[ ":$PATH:" != *":$folder:"* ]]; then
+            PATH="$PATH:$folder"
+        fi
+    done
+}
+
 displayIntro() {
     if [[ -t 1 ]]; then
         clear > "$(tty)"
@@ -195,7 +210,8 @@ startLog() {
 # from now on the progress on the terminal, until the next message or question
 startProgress() {
     if [[ "$TERMINAL" == 3 ]]; then
-        showProgress &
+        # else bash may write "wait_for: No record of process" to the log if the progress is stopped directly after its start
+        { showProgress & } 2> /dev/null
         PROGRESS_PID=$!
     fi
 }
@@ -210,14 +226,28 @@ stopProgress() {
     fi
 }
 
-# the time since the last message and the last line of the log, which each update overwrites
+# the last lines of the output: of the log or, while the ansible role runs a test, of the log on the pod that the name of
+# its task has, because ansible writes the output of a script only at its end
+outputEnd() {
+    local test_log on_pod=()
+    test_log=$(tail -n "+$((SHOWN_LINES + 1))" "$LOG_FILE" | grep '^TASK \[' | tail -n 1 \
+        | grep -o "$(dirname "$LOG_FILE")/[a-z_]*\.log")
+    if [[ -n "$TARGET_HOST" ]]; then
+        on_pod=(ssh -n -o BatchMode=yes -o ConnectTimeout=5 "$TARGET_HOST")
+    fi
+    if [[ -z "$test_log" ]] || ! "${on_pod[@]}" tail -n 5 "$test_log" 2> /dev/null; then
+        tail -n 5 "$LOG_FILE"
+    fi
+}
+
+# the time since the last message and the last line of the output, which each update overwrites
 showProgress() {
     local start=$SECONDS took line
     # not longer than install.sh; the sleep without the terminal, because it ends later than a stop
     while command sleep "$PROGRESS_SECONDS" 3>&- && kill -0 $$ 2> /dev/null; do
         took=$((SECONDS - start))
         # the \r e.g. of the progress of apt as a line and without the colors
-        line=$(tail -n 5 "$LOG_FILE" | tr '\r' '\n' | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | tr -d '\000-\011\013-\037' \
+        line=$(outputEnd 3>&- | tr '\r' '\n' | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | tr -d '\000-\011\013-\037' \
             | grep . | tail -n 1)
         # ?7l cuts the line at the width of the terminal, because only one line can be overwritten
         printf '\r\033[K\033[?7l%d:%02d %s\033[?7h' $((took / 60)) $((took % 60)) "${line:0:200}" >&3
@@ -256,6 +286,17 @@ showLogEnd() {
     fi
 }
 
+# the last line since the last step on the terminal that names an error, or else the last line, with its number in the
+# log, so that the last message has the reason of an error
+errorReason() {
+    if [[ "$TERMINAL" == 3 ]]; then
+        awk -v shown="$SHOWN_LINES" '{sub(/^ +/, "")}
+            NR > shown && NF {last = "line " NR ": " $0}
+            NR > shown && tolower($0) ~ /^["[]*(error|fatal|failed)|error:|^e: / {error = "line " NR ": " $0}
+            END {print substr(error ? error : last, 1, 500)}' "$LOG_FILE" | tr -d '\r' | sed 's/\\/\\\\/g'
+    fi
+}
+
 # a failed command is counted once: if it is the last command of a step, bash reports the same command again for the
 # call of the step one level higher, which is not counted again
 countFailedCommand() {
@@ -272,24 +313,25 @@ countFailedCommand() {
             place+=" called in line ${BASH_LINENO[1]}"
         fi
         # the command as in the script, so with the name of a password variable and never its value
-        showError "$place: ${BASH_COMMAND//\\/\\\\}"
+        showError "$place: ${BASH_COMMAND//\\/\\\\}" 1 "$(errorReason)"
     fi
     FAILED_COMMAND=$BASH_COMMAND
     FAILED_DEPTH=$depth
 }
 
 # $1 a red message after which the install goes on, so the result counts and repeats it, $2 the number of errors if more
-# than one
+# than one, $3 the reason for the result (errorReason)
 showError() {
     show "${RED}$1${NC}"
-    FAILURES+="- ${1#\\n}\n"
+    FAILURES+="- ${1#\\n}\n${3:+  $3\n}"
     ERRORS=$((ERRORS + ${2:-1}))
 }
 
-# a red message for an error without which the next steps cannot work; showResult counts the stop
+# $1 a red message for an error without which the next steps cannot work, $2 the reason for the result (errorReason);
+# showResult counts the stop
 stopInstall() {
     show "${RED}$1${NC}"
-    FAILURES+="- ${1#\\n}\n"
+    FAILURES+="- ${1#\\n}\n${2:+  $2\n}"
     exit 1
 }
 
@@ -301,21 +343,28 @@ runAndCountErrors() {
     "$@" | tee "$php_log"
     # the exit code of the script and not of tee, e.g. 1 if the full load cannot open the database
     LAST_EXIT_CODE=${PIPESTATUS[0]}
+    local reported reason
+    reason=$(errorReason)
     if [[ "$LAST_EXIT_CODE" -ne 0 ]]; then
         showLogEnd
-        showError "exit code $LAST_EXIT_CODE of $*"
+        showError "exit code $LAST_EXIT_CODE of $*" 1 "$reason"
     fi
-    local reported
     # [[:space:]] also for the \r of the terminal of docker compose exec; the result of the ansible role e.g.
-    # "zukunft.com installation finished with 3 error(s)" has the errors of the php scripts that the role has run
+    # "zukunft.com installation finished with 3 error(s)" has the errors of the php scripts that the role has run;
+    # empty without a summary
     reported=$(awk '/^[0-9]+ (test|internal) errors[[:space:]]*$/ {sum += $1}
-        /installation finished with [0-9]+ error/ {sum += $(NF - 1)} END {print sum + 0}' "$php_log")
-    if [[ "$reported" -gt 0 ]]; then
+        /installation finished with [0-9]+ error/ {sum += $(NF - 1)} END {print sum}' "$php_log")
+    # like the role; the other commands e.g. the import of 0.0.2 have only an exit code
+    if [[ -z "$reported" && "$LAST_EXIT_CODE" -eq 0 && "$*" =~ (test/[a-z_]+|_check)\.php ]]; then
+        showLogEnd
+        showError "no summary of the errors in the output of $*" 1 "$reason"
+    elif [[ "$reported" -gt 0 ]]; then
         if [[ "$TERMINAL" == 3 ]]; then
             stopProgress
-            grep -m 10 '^ERROR' "$php_log" >&3 || true
+            # with the quote of the list of the ansible role
+            grep -m 10 '^[ "]*ERROR' "$php_log" >&3 || true
         fi
-        showError "$reported error(s) in the output of $*" "$reported"
+        showError "$reported error(s) in the output of $*" "$reported" "$reason"
     fi
     rm -f "$php_log"
 }
@@ -324,6 +373,28 @@ runAndCountErrors() {
 # follow a link of the web user (like run_php of server_admin.sh)
 runPhp() {
     runuser -u "$WEB_USER" -- php "$@"
+}
+
+# $@ a command that runs the tests, whose process alone gets the password of the admin for the login of the web tests;
+# by its environment, because a parameter is visible in ps
+withAdminLogin() {
+    ADMIN_PW="$TEST_ADMIN_PW" "$@"
+}
+
+# $@ a command that runs tests, during which the pod must not sleep, because after a sleep php has removed the session
+# of the web tests (like zukunft_keep_awake of the ansible role); the lock is held in the background, because the
+# command is a function, until the process of this shell ends, e.g. the subshell of the pipe of runAndCountErrors or
+# the install; without the login manager of systemd, e.g. in a container, the command runs anyway and says so
+keepAwake() {
+    local shell_pid=$BASHPID
+    if systemd-inhibit --list > /dev/null 2>&1; then
+        systemd-inhibit --what=sleep:idle --who=zukunft.com --why="the tests of the install" \
+            tail --pid="$shell_pid" -f /dev/null > /dev/null 2>&1 &
+    else
+        echo "the pod may sleep during $*, because systemd-inhibit cannot be used" >&2
+    fi
+    # the last command, so that the ERR trap names the failed command of the test and counts it once
+    "$@"
 }
 
 # the selected settings with the created passwords in clear text, because the .env has only the hash of the server admin
@@ -354,6 +425,10 @@ showSettings() {
 
 # the last message of the install, also after a stop, so that the admin knows whether to look for an error above
 showResult() {
+    # the process of showProgress inherits the trap and runs it if it is stopped directly after its start
+    if [[ "$BASHPID" != "$$" ]]; then
+        return 0
+    fi
     stopProgress
     if [[ -n "$ENV_DIR" ]]; then
         rm -rf "$ENV_DIR"
@@ -429,7 +504,7 @@ aptGet() {
     if ! LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive apt-get -o APT::Get::HideAutoRemove=1 \
         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "$@"; then
         showLogEnd
-        showError "install.sh line ${BASH_LINENO[0]}: apt-get $*"
+        showError "install.sh line ${BASH_LINENO[0]}: apt-get $*" 1 "$(errorReason)"
     fi
 }
 
@@ -609,8 +684,8 @@ stopAfterFailedUpgrade() {
     fi
 }
 
-# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh asks for the name of the
-# database before it removes the data
+# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh saves the database
+# before it removes the data
 removeExistingPod() {
     local database="" is_dev=false answer
     if [[ -n "$TARGET_HOST" ]]; then
@@ -670,15 +745,19 @@ copyEnv() {
     fi
 }
 
-# $1 the name of the database, empty if the install has stopped before
+# $1 the name of the database, empty if the install has stopped before; gives the answer to the question of
+# uninstall.sh, also the name of the database, because the admin has confirmed the reinstall already and the new pod
+# uses the same database; by stdin, because an uninstall.sh of an older pod knows no parameter for it
 runUninstall() {
-    local parameters=()
+    local parameters=() answer="yes"
+    local stopped="uninstall.sh has stopped with the error above, so the pod is not reinstalled"
     if [[ -n "$1" ]]; then
         parameters=(--with-data)
+        answer="$1"
     fi
-    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}"; then
+    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}" <<< "$answer"; then
         restoreEnv
-        stopInstall "the pod is not or not completely removed, see the message above, so it is not reinstalled"
+        stopInstall "$stopped; start install.sh again after the cause is fixed"
     fi
 }
 
@@ -774,7 +853,7 @@ askSettings() {
 # the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
 # the web root of its host
 downloadProgram() {
-    echo -e "\nExcept on prod each run of the tests and the load of the data take about an hour."
+    echo -e "\nEach run of the tests and, except on prod, the load of the data can take several hours."
     startLog
     PACKAGES_BEFORE=$(installedPackages)
     aptGet update
@@ -819,7 +898,7 @@ cloneCheckout() {
             # so that the next install finds its .env
             mv -T "$moved" "$checkout"
         fi
-        stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned, see the message of git above"
+        stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned, see the message of git above" "$(errorReason)"
     fi
 }
 
@@ -966,7 +1045,8 @@ updateDebian() {
     # not by aptGet, because its error would not be counted within $( )
     if ! plan=$(LC_ALL=C.UTF-8 apt-get -s upgrade); then
         showLogEnd
-        showError "apt-get -s upgrade cannot list the upgrades, so the installed packages of debian are not upgraded"
+        showError "apt-get -s upgrade cannot list the upgrades, so the installed packages of debian are not upgraded" \
+            1 "$(errorReason)"
         return
     fi
     upgrades=$(awk '/^Inst / {sum++} END {print sum + 0}' <<< "$plan")
@@ -1108,7 +1188,8 @@ installAndConfigureApache() {
 installAndConfigurePhp() {
     show "\n${GREEN}Installing PHP ...${NC}"
 
-    # the php packages of the ansible role (zukunft_packages)
+    # the php packages of the ansible role (zukunft_packages); php-mysql also for postgres, because the unit tests of
+    # the check of the installed pod use the classes of mysqli, but no mariadb
     aptGet install -y libapache2-mod-php php-cli php-pgsql php-mysql php-yaml php-curl php-xml php-mbstring php-zip
     rememberPackages
 
@@ -1136,7 +1217,8 @@ cloneZukunft() {
     # still works
     if ! LC_ALL=C.UTF-8 git clone -b "$BRANCH" --separate-git-dir="$ZUKUNFT_GIT_DIR" "$REPO_URL" "$WWW_ROOT/"; then
         showLogEnd
-        stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned to $WWW_ROOT, see the message of git above"
+        stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned to $WWW_ROOT, see the message of git above" \
+            "$(errorReason)"
     fi
 }
 
@@ -1154,6 +1236,7 @@ stopAfterFailedReset() {
 # ZUKUNFT_ALLOW_SETUP is blanked too so that http/setup.php refuses after the initial setup and DB_SETUP is switched off,
 # because the setup of the web user cannot do it: only root writes the folder of the .env
 blankLogins() {
+    TEST_ADMIN_PW=$(envValue "$1" ADMIN_PW)
     local blanked
     blanked=$(sed -E -e 's/^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*/\1=/' \
         -e 's/^DB_SETUP=.*/DB_SETUP=false/' "$1")
@@ -1281,15 +1364,18 @@ configureServerAdmin() {
 testZukunft() {
     show "\n${GREEN}Test zukunft.com ...${NC}"
 
-    # like the ansible role never on prod, because the tests write test rows
-    if [[ "$ENV" != "prod" ]]; then
+    # only the processes of this install get the id, with which a test or prod pod allows the tests that write test rows
+    # once (test_app::claim_initial_tests); removed after the full load
+    INITIAL_TESTS_ID=$(openssl rand -hex 16)
+    export INITIAL_TESTS_ID
+
+    if [[ "$ENV" == "dev" ]]; then
         # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has
         # errors, but an exit code other than 0 is, by the ERR trap
-        runPhp "$WWW_ROOT/test/test.php"
-
-        # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
-        runAndCountErrors runPhp "$WWW_ROOT/test/test.php"
+        # TODO Prio 2 remove the first run by fixing its errors
+        withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test.php"
     fi
+    runAndCountErrors withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
 
@@ -1306,7 +1392,7 @@ testDatabase() {
     if [[ "$OS" == "docker" ]]; then
         runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
     else
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
+        runAndCountErrors keepAwake runPhp "$WWW_ROOT/test/test_installation.php"
     fi
 }
 
@@ -1327,8 +1413,9 @@ loadZukunft() {
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_full_load.php"
+        runAndCountErrors withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
+    unset INITIAL_TESTS_ID
 
     # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (docs/install.md), also on prod and
     # additional to the sample of the full load; the web user cannot read the folder of the files, so it gets a copy
@@ -1447,9 +1534,11 @@ installZukunftInDocker() {
 
     testDatabase
 
-    # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
+    # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change;
+    # with the id of the install like testZukunft
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors docker compose exec -u www-data app php test/test_full_load.php
+        # the password without its value, because docker takes it from its own environment
+        runAndCountErrors withAdminLogin docker compose exec -e INITIAL_TESTS_ID="$(openssl rand -hex 16)" -e ADMIN_PW -u www-data app php test/test_full_load.php
     fi
     docker compose exec app bash script/server_admin.sh update-pinned-pages
 
@@ -1457,14 +1546,29 @@ installZukunftInDocker() {
     docker compose up -d jobs
 }
 
-# the ansible of Debian with the collections in the versions that the role needs (deploy/ansible/requirements.yml)
-# and php for the hash of the server admin password of set_env.sh
+# the ansible of Debian with the collections in the versions that the role needs and php for the hash of the server admin
+# password of set_env.sh
 installAnsible() {
     show "\n${GREEN}Installing ansible ...${NC}"
 
     aptGet install -y ansible php-cli
     rememberPackages
-    ansible-galaxy collection install -r deploy/ansible/requirements.yml
+    installCollections
+}
+
+# the collections that the installed ansible does not have; repeated, because the galaxy server may be down for a moment,
+# and without them stopped before the playbook, because the role would else run with untested versions
+installCollections() {
+    local try=1 reason
+    until ansible-galaxy collection install -r deploy/ansible/requirements.yml; do
+        reason=$(errorReason)
+        if [[ "$try" -eq 3 ]]; then
+            stopInstall "the ansible collections cannot be loaded: $reason"
+        fi
+        show "try $try of 3 to load the ansible collections failed: $reason"
+        sleep $((try * 30))
+        try=$((try + 1))
+    done
 }
 
 # the ansible role installs the pod with the values of the .env: on this server without a host parameter, else from
@@ -1480,6 +1584,8 @@ runAnsible() {
     writeAnsibleInventory "$ANSIBLE_INVENTORY" "$playbook" "$TARGET_HOST"
     writeAnsibleVars .env "$ANSIBLE_VARS"
     writeVault .env "$ANSIBLE_VAULT"
+    # the time of each task; not in ansible.cfg, because ansible reads only the one of the start folder
+    export ANSIBLE_CALLBACKS_ENABLED=ansible.posix.profile_tasks
     # the folder of 0.0.2 as json, because the path may have a blank
     runAndCountErrors ansible-playbook -i "$ANSIBLE_INVENTORY" -e "@$ANSIBLE_VARS" -e "@$ANSIBLE_VAULT" \
         -e "{\"zukunft_v002_dir\": \"$(dataFolderV002)\"}" "$ANSIBLE_DIR/$playbook.yml"

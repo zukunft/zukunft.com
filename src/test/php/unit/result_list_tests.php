@@ -34,6 +34,7 @@ namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
@@ -178,6 +179,33 @@ class result_list_tests
         $uses = ['low' => ['low' => 'low', 'loss' => 'loss'], 'loss' => []];
         $order = result_list::dependency_order($uses);
         $t->assert($test_name, $order, ['loss', 'low']);
+
+        $test_name = 'the loop is found without the results that only depend on it';
+        $uses = [
+            'dev' => ['lisn' => 'lisn'],
+            'lisn' => ['unit' => 'unit', 'lisp' => 'lisp'],
+            'lisp' => ['lisp' => 'lisp', 'lisn' => 'lisn'],
+            'unit' => []
+        ];
+        $loop = result_list::dependency_loop($uses, ['dev', 'lisn', 'lisp']);
+        $t->assert($test_name, $loop, ['lisn', 'lisp']);
+        // negative: a result that uses only itself is no loop
+        $test_name = '... but not in a chain without a loop';
+        $loop = result_list::dependency_loop(['low' => ['low' => 'low']], ['low']);
+        $t->assert($test_name, $loop, []);
+
+        // the PV-weighted consumption mix reads the mix of each month and gives the annual mix (pv_lifetime_balance.json)
+        $test_name = 'a formula reads a number that has all phrases of one operand';
+        $operands = [['delivered electricity', 'January'], ['consumption mix', 'January']];
+        $is_read = formula_cache::has_operand($operands, ['consumption mix', 'January', 'Switzerland']);
+        $t->assert_true($test_name, $is_read);
+        // negative: else the PV-weighted and the annual mix would seem to use each other
+        $test_name = '... but not a number with only a part of them';
+        $is_read = formula_cache::has_operand($operands, ['consumption mix', 'annual', 'example PV installation']);
+        $t->assert_false($test_name, $is_read);
+        $test_name = '... and a formula without an operand reads no number';
+        $is_read = formula_cache::has_operand([], ['consumption mix', 'January']);
+        $t->assert_false($test_name, $is_read);
 
 
         $t->subheader($ts . 'im- and export');

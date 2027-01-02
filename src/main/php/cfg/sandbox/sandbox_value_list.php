@@ -954,15 +954,11 @@ class sandbox_value_list extends sandbox_list
         if ($val_to_add != null) {
             if ($allow_duplicates) {
                 parent::add_obj($val_to_add, $allow_duplicates);
+                $result = true;
             } else {
                 if ($val_to_add->is_id_set() or $val_to_add->grp()->name() != '') {
                     $id = $val_to_add->id();
-                    if (count($this->id_lst()) > 0) {
-                        if (!in_array($id, $this->id_lst())) {
-                            parent::add_obj($val_to_add);
-                            $result = true;
-                        }
-                    } else {
+                    if (!$this->has_id($id)) {
                         parent::add_obj($val_to_add);
                         $result = true;
                     }
@@ -979,13 +975,14 @@ class sandbox_value_list extends sandbox_list
      * user could read it by listing the id. shared by value_list and result_list
      *
      * @param user|null $usr the user who has requested to read the list
+     * @param user_message $msg to report a failed read of an own number, because its value is missing in the list
      * @return sandbox_value_list this list with only the entries readable by the given user
      */
-    function filter_readable_by(?user $usr): sandbox_value_list
+    function filter_readable_by(?user $usr, user_message $msg): sandbox_value_list
     {
         $result = array();
         foreach ($this->lst() as $val) {
-            if ($val->is_readable_by($usr)) {
+            if ($val->reduce_to_readable($usr, $msg)) {
                 $result[] = $val;
             }
         }

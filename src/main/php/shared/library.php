@@ -2874,7 +2874,7 @@ class library
         } elseif (is_string($target) and is_string($result)) {
             $msg = $this->str_diff_msg($result, $target);
         } else {
-            $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($target) . ' are not expected.';
+            $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($result) . ' are not expected.';
         }
         return $msg;
     }
@@ -3235,9 +3235,10 @@ class library
      *
      * @param array $csv array of newline-terminated strings, first element is the header
      * @param string $col column name as it appears in the header
+     * @param string $keep the only value that is not cleared e.g. the fixed ip of the local admin
      * @return array the CSV with the named column blanked in every data row
      */
-    function csv_clear_col(array $csv, string $col): array
+    function csv_clear_col(array $csv, string $col, string $keep = ''): array
     {
         if (count($csv) < 2) {
             return $csv;
@@ -3250,7 +3251,9 @@ class library
         $result = [$csv[0]];
         for ($i = 1; $i < count($csv); $i++) {
             $fields = $this->csv_line_to_array($csv[$i]);
-            $fields[$idx] = '';
+            if (($fields[$idx] ?? '') !== $keep) {
+                $fields[$idx] = '';
+            }
             $result[] = $this->csv_line($fields) . "\n";
         }
         return $result;

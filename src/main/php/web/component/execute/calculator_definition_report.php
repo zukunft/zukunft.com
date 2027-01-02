@@ -5,7 +5,7 @@
     web/component/execute/calculator_definition_report.php - the pdf of the definition of a calculator
     ------------------------------------------------------
 
-    the suggested var name is $def_rpt
+    $def_rpt is the suggested var name
     the pdf of the calculator editor (script/calculator_editor.js): the data of the page as the editor
     exports it, with the unsaved changes, in the layout of the calculator page and named by the fields
     of the editor: the page title and the lead text, then the arguments, the input fields with their
