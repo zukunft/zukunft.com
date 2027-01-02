@@ -88,7 +88,7 @@ RecursiveDirectoryIterator: $dir, $dir_iterator
 RecursiveIteratorIterator: $entries, $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
-ReflectionMethod: $dummy, $json_text, $method, $rate
+ReflectionMethod: $dummy, $field, $json_text, $method, $rate
 TextIdObject: $obj, $text_obj
 ZipArchive: $zip
 a_selected_test: $t_sel

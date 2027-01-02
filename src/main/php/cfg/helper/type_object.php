@@ -1108,7 +1108,8 @@ class type_object extends db_object_seq_id
                     ]);
                 }
             } else {
-                $can_del = true;
+                // the parent, because e.g. a language can only be deleted by an admin
+                $can_del = parent::can_delete($msg);
             }
         } else {
             // for the system user it should be possible to delete a type
