@@ -539,7 +539,7 @@ class sandbox_named extends sandbox
         if (($std_obj->get_description() ?? '') !== ($this->get_description() ?? '')) {
             $result->set_description($this->get_description());
         }
-        if ($std_obj->get_usage() != $this->get_usage()) {
+        if ($std_obj->get_usage() !== $this->get_usage()) {
             $result->set_usage($this->get_usage());
         }
         return $result;
@@ -562,14 +562,14 @@ class sandbox_named extends sandbox
     function fill(sandbox_named|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->name_or_null() === null and $obj->name_or_null() != null) {
+        if ($this->name_or_null() === null and $obj->name_or_null() !== null) {
             $this->set_name($obj->name());
         }
         // also an empty description, because it can be the overwrite of a user that clears the standard description
         if ($this->get_description() === null and $obj->get_description() !== null) {
             $this->set_description($obj->get_description());
         }
-        if ($this->get_usage() === null and $obj->get_usage() != null) {
+        if ($this->get_usage() === null and $obj->get_usage() !== null) {
             $this->set_usage($obj->get_usage());
         }
         return $msg;
@@ -807,17 +807,17 @@ class sandbox_named extends sandbox
     function needs_db_update(sandbox_named|CombineObject|IdObject $db_obj, user_message $msg): bool
     {
         $result = parent::needs_db_update($db_obj, $msg);
-        if ($this->name != null) {
+        if ($this->name !== null) {
             if ($this->name != $db_obj->name) {
                 $result = true;
             }
         }
-        if ($this->description != null) {
+        if ($this->description !== null) {
             if ($this->description != $db_obj->description) {
                 $result = true;
             }
         }
-        if ($this->usage != null) {
+        if ($this->usage !== null) {
             if ($this->usage != $db_obj->usage) {
                 $result = true;
             }
