@@ -165,7 +165,7 @@ class code_user_message_exceptions
      * @param string $md_txt the markdown report with the line numbers
      * @return string the markdown report without the line numbers
      */
-    function without_line_numbers(string $md_txt): string
+    static function without_line_numbers(string $md_txt): string
     {
         return preg_replace(self::LINE_NUMBER_PATTERN, '$1 - ', $md_txt);
     }
