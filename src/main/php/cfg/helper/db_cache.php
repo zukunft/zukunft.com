@@ -164,7 +164,10 @@ class db_cache extends db_object_seq_id_user
                 $this->type_id = $db_row[db_cache_db::FLD_TYPE];
             }
             if (array_key_exists(db_cache_db::FLD_DATA, $db_row)) {
-                $this->data = json_decode($db_row[db_cache_db::FLD_DATA], true);
+                $this->data = null;
+                if ($db_row[db_cache_db::FLD_DATA] !== null) {
+                    $this->data = json_decode($db_row[db_cache_db::FLD_DATA], true);
+                }
             }
             if (array_key_exists(user_db::FLD_ID, $db_row)) {
                 if ($this->usr === null) {
@@ -193,7 +196,7 @@ class db_cache extends db_object_seq_id_user
     {
         global $sys;
         $lst = $sys->typ_lst->cac_typ;
-        $this->type_id = $lst->get_by_code_id($code_id);
+        $this->type_id = $lst->id_by_code_id($code_id);
     }
 
     /**
@@ -568,7 +571,7 @@ class db_cache extends db_object_seq_id_user
                 $obj->status_id,
                 $sys->typ_lst->cac_sta);
         }
-        if ($obj->usr !== $this->usr) {
+        if ($obj->usr?->id !== $this->usr?->id) {
             $lst->add_field(
                 user_db::FLD_ID,
                 $this->usr?->name,
