@@ -412,7 +412,7 @@ class a_selected_test extends all_unit_tests
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
         //new lib_tests()->run($this);
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
-        //new math_tests()->run($this);
+        new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
         new system_tests()->run($this);
         // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
@@ -428,7 +428,7 @@ class a_selected_test extends all_unit_tests
         //new change_link_validation_tests()->run($this);
         // a database reset only in dev and no setup outside dev of a database that has tables
         // and the tests that write test rows only once on a test or prod pod
-        //new sql_tests()->run($this);
+        new sql_tests()->run($this);
         // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
         // that cannot be written is noted once per time window in the text error log and a text error log that cannot
         // be written in the log of php; the status line of a slow api call names the last data step and sql;
@@ -442,7 +442,8 @@ class a_selected_test extends all_unit_tests
         // and the role writes the pages of the pinned views in every initial install
         // and the copy of the prod database to test and the rules of the web application firewall
         // and only the process of the tests gets the password of the admin for the login of the web tests
-        //new install_steps_tests()->run($this);
+        // and the role and install.sh keep the pod awake while a test script runs (install of 2027-01-02)
+        new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
@@ -890,6 +891,7 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             // and the system formulas of api/typeLists ordered by their id
+            // and the session renewed before the calculator pdf and the session check (install of 2027-01-02)
             new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);

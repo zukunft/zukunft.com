@@ -381,6 +381,22 @@ withAdminLogin() {
     ADMIN_PW="$TEST_ADMIN_PW" "$@"
 }
 
+# $@ a command that runs tests, during which the pod must not sleep, because after a sleep php has removed the session
+# of the web tests (like zukunft_keep_awake of the ansible role); the lock is held in the background, because the
+# command is a function, until the process of this shell ends, e.g. the subshell of the pipe of runAndCountErrors or
+# the install; without the login manager of systemd, e.g. in a container, the command runs anyway and says so
+keepAwake() {
+    local shell_pid=$BASHPID
+    if systemd-inhibit --list > /dev/null 2>&1; then
+        systemd-inhibit --what=sleep:idle --who=zukunft.com --why="the tests of the install" \
+            tail --pid="$shell_pid" -f /dev/null > /dev/null 2>&1 &
+    else
+        echo "the pod may sleep during $*, because systemd-inhibit cannot be used" >&2
+    fi
+    # the last command, so that the ERR trap names the failed command of the test and counts it once
+    "$@"
+}
+
 # the selected settings with the created passwords in clear text, because the .env has only the hash of the server admin
 # password and, after the setup of the database, none of the other logins; also after a stop, because the logins may exist
 showSettings() {
@@ -837,7 +853,7 @@ askSettings() {
 # the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
 # the web root of its host
 downloadProgram() {
-    echo -e "\nEach run of the tests and, except on prod, the load of the data take about an hour."
+    echo -e "\nEach run of the tests and, except on prod, the load of the data can take several hours."
     startLog
     PACKAGES_BEFORE=$(installedPackages)
     aptGet update
@@ -1357,9 +1373,9 @@ testZukunft() {
         # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has
         # errors, but an exit code other than 0 is, by the ERR trap
         # TODO Prio 2 remove the first run by fixing its errors
-        withAdminLogin runPhp "$WWW_ROOT/test/test.php"
+        withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test.php"
     fi
-    runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test.php"
+    runAndCountErrors withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
 
@@ -1376,7 +1392,7 @@ testDatabase() {
     if [[ "$OS" == "docker" ]]; then
         runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
     else
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
+        runAndCountErrors keepAwake runPhp "$WWW_ROOT/test/test_installation.php"
     fi
 }
 
@@ -1397,7 +1413,7 @@ loadZukunft() {
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test_full_load.php"
+        runAndCountErrors withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
     unset INITIAL_TESTS_ID
 

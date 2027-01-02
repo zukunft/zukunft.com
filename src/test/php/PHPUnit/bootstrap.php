@@ -65,6 +65,12 @@ if (!defined('THIS_URL')) {
 if (!defined('POD_NAME')) {
     define('POD_NAME', 'zukunft.com');
 }
+if (!defined('ENV_DB_UPGRADE')) {
+    define('ENV_DB_UPGRADE', 'DB_UPGRADE');
+}
+if (!defined('ENV_DB_UPGRADE_ON')) {
+    define('ENV_DB_UPGRADE_ON', 'true');
+}
 if (!defined('POSTGRES')) {
     define('POSTGRES', \Zukunft\ZukunftCom\main\php\cfg\db\sql_db::POSTGRES);
 }
