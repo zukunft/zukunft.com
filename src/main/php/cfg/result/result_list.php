@@ -845,8 +845,10 @@ class result_list extends sandbox_value_list
             $by_key[(string)$res->id()] = $res;
             $uses[(string)$res->id()] = [];
         }
-        while ($queue != []) {
-            $res = array_shift($queue);
+        $head = 0;
+        while ($head < count($queue)) {
+            $res = $queue[$head];
+            $head++;
             $key = (string)$res->id();
             foreach ($res->res_lst_depending($frm_cac, $msg)->lst() as $dep) {
                 $dep_key = (string)$dep->id();
@@ -918,9 +920,10 @@ class result_list extends sandbox_value_list
      */
     function filter_within_phrases(array $ctx_ids): void
     {
+        $ctx_set = array_flip($ctx_ids);
         $result = [];
         foreach ($this->lst() as $res) {
-            if (array_diff($res->id_lst(), $ctx_ids) == []) {
+            if (array_diff_key(array_flip($res->id_lst()), $ctx_set) == []) {
                 $result[] = $res;
             }
         }

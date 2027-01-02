@@ -841,12 +841,14 @@ class value_list extends sandbox_value_list
     private function phrase_id_list_unique(array $ids): array
     {
         $grp_id = new group_id();
-        $phr_id_lst = array();
+        $phr_id_set = array();
         foreach ($ids as $id) {
-            $phr_id_lst = array_merge($phr_id_lst, $grp_id->get_array($id));
+            foreach ($grp_id->get_array($id) as $phr_id) {
+                $phr_id_set[$phr_id] = true;
+            }
         }
 
-        return array_unique($phr_id_lst);
+        return array_keys($phr_id_set);
     }
 
     /**
@@ -1004,7 +1006,7 @@ class value_list extends sandbox_value_list
                 $qp_tbl->sql = $sc->sql($par_offset, true, false);
                 $qp_tbl->par = $sc->get_par();
                 $par_offset = $par_offset + count($qp_tbl->par);
-                $par_types = array_merge($par_types, $sc->get_par_types());
+                array_push($par_types, ...$sc->get_par_types());
 
                 $qp->merge($qp_tbl, false, $sc_par_lst);
             }
@@ -1058,7 +1060,7 @@ class value_list extends sandbox_value_list
             $qp_tbl->sql = $sc->sql($par_offset, true, false);
             $qp_tbl->par = $sc->get_par();
             $par_offset = $par_offset + count($qp_tbl->par);
-            $par_types = array_merge($par_types, $sc->get_par_types());
+            array_push($par_types, ...$sc->get_par_types());
 
             $qp->merge($qp_tbl, false, $sc_par_lst);
         }
@@ -1117,7 +1119,7 @@ class value_list extends sandbox_value_list
                 $qp_tbl->sql = $sc->sql($par_offset, true, false);
                 $qp_tbl->par = $sc->get_par();
                 $par_offset = $par_offset + count($qp_tbl->par);
-                $par_types = array_merge($par_types, $sc->get_par_types());
+                array_push($par_types, ...$sc->get_par_types());
 
                 $qp->merge($qp_tbl);
             }
@@ -1521,10 +1523,8 @@ class value_list extends sandbox_value_list
         $phr_lst = new phrase_list($this->get_user());
         $lib = new library();
 
+        $this->load_phrases($msg);
         foreach ($this->lst() as $val) {
-            if (!isset($val->phr_lst)) {
-                $val->load_phrases($msg);
-            }
             $phr_lst->merge($val->phr_lst());
         }
 
@@ -1669,21 +1669,27 @@ class value_list extends sandbox_value_list
         log_debug();
         $lib = new library();
         $val_lst = array();
-        foreach ($this->lst() as $val) {
-            // only include time specific value
-            $time_list = $val->phrase_list()->time_list($msg);
-            if ($time_list->count() > 0) {
-                foreach ($time_list->lst() as $phr) {
-                    // only include values within the specific time periods
-                    if (in_array($phr->id(), $time_lst->ids())) {
-                        $val_lst[] = $val;
-                        log_debug('include ' . $val->name());
-                    } else {
-                        log_debug('excluded ' . $val->name() . ' because outside the specified time periods');
+        if ($time_lst != null) {
+            foreach ($this->lst() as $val) {
+                // only include time specific value
+                $time_list = $val->phrase_list()->time_list($msg);
+                if ($time_list->count() > 0) {
+                    $matched = false;
+                    foreach ($time_list->lst() as $phr) {
+                        // only include values within the specific time periods
+                        if ($time_lst->has_id((string)$phr->id())) {
+                            $matched = true;
+                            log_debug('include ' . $val->name());
+                        } else {
+                            log_debug('excluded ' . $val->name() . ' because outside the specified time periods');
+                        }
                     }
+                    if ($matched) {
+                        $val_lst[] = $val;
+                    }
+                } else {
+                    log_debug('excluded ' . $val->name() . ' because this is not time specific');
                 }
-            } else {
-                log_debug('excluded ' . $val->name() . ' because this is not time specific');
             }
         }
         $result = clone $this;
@@ -1703,7 +1709,7 @@ class value_list extends sandbox_value_list
         $result = array();
         foreach ($this->lst() as $val) {
             //$val->load_phrases();
-            $val_phr_lst = $val->phr_lst;
+            $val_phr_lst = $val->phr_lst();
             if (isset($val_phr_lst)) {
                 log_debug('val phrase list ' . $val_phr_lst->name());
             } else {
@@ -1712,7 +1718,7 @@ class value_list extends sandbox_value_list
             $found = false;
             foreach ($val_phr_lst->lst() as $phr) {
                 //zu_debug('value_list->filter_by_phrase_lst val is '.$phr->name().' in '.$phr_lst->name());
-                if (in_array($phr->name(), $phr_lst->names())) {
+                if ($phr_lst->has_name($phr->name())) {
                     if (isset($val_phr_lst)) {
                         log_debug('val phrase list ' . $val_phr_lst->name() . ' is found in ' . $phr_lst->name());
                     } else {
@@ -1788,18 +1794,18 @@ class value_list extends sandbox_value_list
      */
     function get_by_grp(group $grp)
     {
-
-        $found = false;
         $result = null;
-        foreach ($this->lst() as $val) {
-            if (!$found) {
-                if ($val->grp()->id() == $grp->id()) {
+        if ($grp->is_id_set() and $this->has_id((string)$grp->id())) {
+            $result = $this->get($grp->id());
+        } elseif (!$grp->is_id_set()) {
+            $found = false;
+            foreach ($this->lst() as $val) {
+                if (!$found and $val->grp()->id() == $grp->id()) {
                     $found = true;
                     $result = $val;
                 }
             }
         }
-
         return $result;
     }
 
