@@ -207,7 +207,10 @@ class term_view_list extends sandbox_link_list
     {
         $msk_lst = new view_list($this->get_user());
         foreach ($this->lst() as $lnk) {
-            $msk_lst->add($lnk->get_view());
+            $msk = $lnk->get_view();
+            if ($msk !== null) {
+                $msk_lst->add($msk);
+            }
         }
         return $msk_lst;
     }
@@ -220,7 +223,10 @@ class term_view_list extends sandbox_link_list
     {
         $trm_lst = new term_list($this->get_user());
         foreach ($this->lst() as $lnk) {
-            $trm_lst->add($lnk->term());
+            $trm = $lnk->term();
+            if ($trm !== null) {
+                $trm_lst->add($trm);
+            }
         }
         return $trm_lst;
     }
