@@ -2024,6 +2024,8 @@
     \-- add - section for function add not yet defined that it should be modify in /export/export_type_list.php
     \-- remove - section for function remove not yet defined that it should be modify in /export/export_type_list.php
 \-- phrase_data
+    \-- requested_id - section for function requested_id not yet defined that it should be export in /export/phrase_data
+            .php
     \-- export_json - section for function export_json is expected to be im- and export in /export/phrase_data.php
 \-- expression
     \-- term_id_list - section for function term_id_list not yet defined that it should be id lists in /formula/expressi
@@ -2073,6 +2075,8 @@
     \-- id - section for function id not yet defined that it should be set and get in /formula/figure.php
     \-- obj_id - section for function obj_id not yet defined that it should be set and get in /formula/figure.php
     \-- is_readable_by - section for function is_readable_by is expected to be info in /formula/figure.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be set and get in /f
+            ormula/figure.php
     \-- number - section for function number not yet defined that it should be set and get in /formula/figure.php
     \-- last_update - section for function last_update not yet defined that it should be set and get in /formula/figure.
             php
@@ -2621,6 +2625,7 @@
     \-- fill_from_api_json - section for function fill_from_api_json not yet defined that it should be load in /helper/t
             ype_lists.php
     \-- load - section for function load not yet defined that it should be load in /helper/type_lists.php
+    \-- empty_lists - section for function empty_lists not yet defined that it should be load in /helper/type_lists.php
     \-- api_json - section for function api_json not yet defined that it should be api in /helper/type_lists.php
     \-- load_dummy - section for function load_dummy is expected to be load in /helper/type_lists.php
 \-- type_object
@@ -2677,12 +2682,16 @@
             nt process for continuous timestamp reporting in /import/import.php
     \-- put_permitted - section for function put_permitted not yet defined that it should be use to apply the time of th
             e parent process for continuous timestamp reporting in /import/import.php
+    \-- put_refused - section for function put_refused not yet defined that it should be use to apply the time of the pa
+            rent process for continuous timestamp reporting in /import/import.php
     \-- limit_mb - section for function limit_mb not yet defined that it should be use to apply the time of the parent p
             rocess for continuous timestamp reporting in /import/import.php
     \-- limit_bytes - section for function limit_bytes not yet defined that it should be use to apply the time of the pa
             rent process for continuous timestamp reporting in /import/import.php
     \-- body_refused - section for function body_refused not yet defined that it should be use to apply the time of the 
             parent process for continuous timestamp reporting in /import/import.php
+    \-- fields_refused - section for function fields_refused not yet defined that it should be use to apply the time of 
+            the parent process for continuous timestamp reporting in /import/import.php
     \-- put_json_direct - section for function put_json_direct not yet defined that it should be use to apply the time o
             f the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object - section for function get_data_object is expected to be set and get in /import/import.php
@@ -3909,6 +3918,8 @@
     \-- share_type_name - section for function share_type_name not yet defined that it should be load types in /sandbox/
             sandbox_multi.php
     \-- is_readable_by - section for function is_readable_by is expected to be info in /sandbox/sandbox_multi.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be load types in /sa
+            ndbox/sandbox_multi.php
     \-- protection_type_code_id - section for function protection_type_code_id not yet defined that it should be load ty
             pes in /sandbox/sandbox_multi.php
     \-- protection_type_name - section for function protection_type_name not yet defined that it should be load types in
@@ -4234,6 +4245,7 @@
             lue.php
     \-- wrd_lst - section for function wrd_lst not yet defined that it should be load in /sandbox/sandbox_value.php
     \-- trp_lst - section for function trp_lst not yet defined that it should be load in /sandbox/sandbox_value.php
+    \-- is_own_only - section for function is_own_only is expected to be info in /sandbox/sandbox_value.php
     \-- log_add_value - section for function log_add_value is expected to be log in /sandbox/sandbox_value.php
     \-- sql_update_value - section for function sql_update_value not yet defined that it should be save in /sandbox/sand
             box_value.php
@@ -4587,6 +4599,9 @@
 \-- value_base
     \-- row_mapper_sandbox_multi - section for function row_mapper_sandbox_multi not yet defined that it should be const
             ruct and map in /value/value_base.php
+    \-- is_own_only - section for function is_own_only is expected to be info in /value/value_base.php
+    \-- reduce_to_readable - section for function reduce_to_readable not yet defined that it should be api in /value/val
+            ue_base.php
     \-- id - section for function id not yet defined that it should be set and get in /value/value_base.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /value/value_base.ph
             p
@@ -5448,6 +5463,9 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- empty_lists
+        \-- type_lists - the type lists that have no entry e.g. after a load that has stopped at an empty list,
+                 because a
     \-- load_main_data
         \-- known_phrases - read the main data from the cache file, because reading the json files takes much longer,
                  or else from the json
@@ -6797,6 +6815,9 @@
         \-- sandbox_link_list - drop the links the requesting user may not read,
                  so a list returned by the api never discloses
 \-- export
+    \-- requested_id
+        \-- phrase_data - the phrase that a request selects by the id or, without an id,
+                 by the name in the language of the request,
     \-- 1
         \-- translation_list - add the translation of each language that a user sees: the own row of the user,
                  else the standard
@@ -7177,6 +7198,9 @@
                  like the put of
     \-- put_permitted
         \-- import - public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
+    \-- put_refused
+        \-- import - public, because it decides if api/json PUT imports the json of the requesting user,
+                 so it is unit tested
     \-- limit_mb
         \-- import - @return float the import limit of this pod in MB,
                  the same for an uploaded file and the json of api/json PUT
@@ -7184,6 +7208,8 @@
         \-- import - @param float $limit_mb the import limit e.g. of limit_mb()
     \-- body_refused
         \-- import - public, because it decides if the json of api/json PUT is imported, so it is unit tested
+    \-- fields_refused
+        \-- import - public, because it decides if the json of a user is imported, so it is unit tested
     \-- put_json_direct
         \-- import - drop a zukunft.com json message direct to the database
     \-- get_data_object
@@ -7691,6 +7717,8 @@
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
     \-- with_ids - section for function with_ids missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
+    \-- __construct - section for function __construct is expected to be construct and map in /component/execute/calcula
+            tor_report.php
     \-- pdf - section for function pdf missing in /component/execute/calculator_report.php
     \-- report_step - section for function report_step missing in /component/execute/calculator_report.php
     \-- add_footer - section for function add_footer missing in /component/execute/calculator_report.php
@@ -8683,6 +8711,7 @@
             php
     \-- theme_mode - section for function theme_mode not yet defined that it should be header & footer in /html/html_bas
             e.php
+    \-- is_color_mode - section for function is_color_mode is expected to be info in /html/html_base.php
     \-- theme_colours - section for function theme_colours not yet defined that it should be header & footer in /html/ht
             ml_base.php
     \-- navbar - section for function navbar not yet defined that it should be header & footer in /html/html_base.php
@@ -11132,6 +11161,7 @@
 \-- 
     \-- __construct
         \-- calculator - @param phrase $phr the phrase of the page e.g. example PV installation
+        \-- calculator_report - 
         \-- formula_calc - @param array $prior per phrase name of the page the phrase before it in its "is follower of" 
                 chain
         \-- number_format - @param formula_list|null $frm_lst the formulas that convert the units; null for the preloade
@@ -11759,7 +11789,8 @@
         \-- phrase_data - fill the request cache of a page from one answer of the phraseData api, so that the page
     \-- 1
         \-- view_link_type_list - @return int the database id of the default view link type
-        \-- user_type_list - 
+        \-- user_type_list - prepared for user-specific types and not used yet; keep this class so it is not deleted as 
+                unused code
     \-- selector
         \-- component_link_type_list - create the HTML code to select a component link type
         \-- component_type_list - create the HTML code to select a component type
@@ -12735,8 +12766,11 @@
         \-- html_base - the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colou
                 r mode):
     \-- theme_mode
-        \-- html_base - @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.
-                colour mode)
+        \-- html_base - @return int the dark,
+                 light or color mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
+    \-- is_color_mode
+        \-- html_base - @return bool true if the user has chosen the color mode,
+                 whose additional rules are in files::STYLE_COLOR
     \-- theme_colours
         \-- html_base - the css variables of a colour group of config.yaml with a light and a dark colour per variable
     \-- navbar

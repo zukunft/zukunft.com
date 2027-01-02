@@ -1943,7 +1943,8 @@ class component extends sandbox_code_id
             }
             $lst->add_field(
                 formula_fields::FLD_ID,
-                $this->get_formula_id(),
+                // null and not zero, because no formula has the id zero (see value_base::db_fields_changed)
+                $this->get_formula()?->id(),
                 formula_db::FLD_ID_SQL_TYP,
                 $old_val
             );

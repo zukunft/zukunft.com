@@ -226,7 +226,7 @@ class signup_url_tests extends url_test_base
         $test_name = '... and has used up the key';
         $t->assert_false($test_name, $cfm_usr->has_active_activation_key());
         $test_name = '... but kept the password of the signup, because no new password has been entered';
-        $pw_ok = password_verify(users::TEST_USER_PASSWORD, $cfm_usr->get_password() ?? '');
+        $pw_ok = password_verify(test_users::run_password(), $cfm_usr->get_password() ?? '');
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_true($test_name, $pw_ok);

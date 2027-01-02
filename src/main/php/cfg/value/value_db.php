@@ -97,6 +97,7 @@ class value_db
     // list of the user-specific numeric database field names
     const array FLD_NAMES_NUM_USR_EX_STD = array(
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
     // list of the user-specific datetime database field names
@@ -119,6 +120,7 @@ class value_db
         source_fields::FLD_ID,
         fields::FLD_LAST_UPDATE,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
     // list of the user-specific numeric database field names for text tables and queries
@@ -126,6 +128,7 @@ class value_db
         source_fields::FLD_ID,
         fields::FLD_LAST_UPDATE,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
     // list of the user-specific numeric database field names for timetables and queries
@@ -134,6 +137,7 @@ class value_db
         source_fields::FLD_ID,
         fields::FLD_LAST_UPDATE,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
     // list of the user-specific numeric database field names for geo point tables and queries
@@ -141,14 +145,14 @@ class value_db
         source_fields::FLD_ID,
         fields::FLD_LAST_UPDATE,
         fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
         fields::FLD_PROTECT
     );
     // the ordered field names used to detect user-specific changes are defined in value_fields::ALL_NAMES
     // list of field names that are only on the user sandbox row
-    // e.g. the standard value does not need the share type, because it is by definition public (even if share types within a group of users needs to be defined, the value for the user group are also user sandbox table)
+    // without the share type, because the owner saves it in the standard row, where it must hide the value from other users
     const array FLD_NAMES_USR_ONLY = array(
-        sandbox::FLD_CHANGE_USER,
-        fields::FLD_SHARE
+        sandbox::FLD_CHANGE_USER
     );
     // list of fixed tables where a value might be stored
     const array TBL_LIST = array(

@@ -377,15 +377,15 @@ class value_write_url_tests extends value_url_tests
         $test_name = '... and the job of the save calculates the potential loss of usr1 again';
         $t->assert($test_name, $this->run_recalc_job($t, $val), '', $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... which moves poverty to the first row of the global problems of usr1';
-        $t->assert_text_order($test_name, $this->global_problems_html($t->usr1), $poverty, $populism);
+        $t->assert_text_order($test_name, $this->global_problems_html($t, $t->usr1), $poverty, $populism);
         // negative: usr2 still gets the standard loss, so poverty stays behind populism
         $test_name = '... but not of usr2';
-        $t->assert_text_order($test_name, $this->global_problems_html($t->usr2), $populism, $poverty);
+        $t->assert_text_order($test_name, $this->global_problems_html($t, $t->usr2), $populism, $poverty);
 
         $this->restore_poverty_gdp_share($t);
         // negative: without the own share usr1 gets the standard loss again
         $test_name = 'the restored share gives usr1 the order of before';
-        $t->assert_text_order($test_name, $this->global_problems_html($t->usr1), $populism, $poverty);
+        $t->assert_text_order($test_name, $this->global_problems_html($t, $t->usr1), $populism, $poverty);
     }
 
     /**
@@ -424,17 +424,18 @@ class value_write_url_tests extends value_url_tests
     }
 
     /**
+     * @param test_cleanup $t the test environment with the admin session, which would give the numbers of the admin
      * @param user $usr the user whose numbers the api sends
      * @return string the table of the global problems of the start page as the user sees it
      */
-    private function global_problems_html(user $usr): string
+    private function global_problems_html(test_cleanup $t, user $usr): string
     {
         $msg_ui = new user_message_ui(); // not reported: the caller checks only the order of the rows
         $msg_ui->usr = new user_ui($usr->api_json());
         // a cache of its own, because the cache of the workflows holds the numbers of usr1
         $dto = new data_object();
         $dto->typ_lst_cache = $this->ui->dto->typ_lst_cache;
-        return new ui_list()->start_list($dto, $msg_ui);
+        return $t->html_without_session(fn() => new ui_list()->start_list($dto, $msg_ui));
     }
 
     /**

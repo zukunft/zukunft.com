@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
+include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_REF . 'source_type.php';
 include_once paths::MODEL_RESULT . 'result_two.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
@@ -80,6 +81,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_type;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_two;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
@@ -187,7 +189,7 @@ class db_check
         $sys_msg = new user_message(user::system()); // merged below: the system user adds a missing config row
         $db_env = (string)new config()->get_db(config::ENVIRONMENT, $db_con, $sys_msg, 'get database environment');
         $msg->merge($sys_msg);
-        // after a failed read get_db returns the default, which is the value of the .env, so it proves nothing
+        // a failed read is reported on $sys_msg, so it never allows a reset
         $result = ($sys_msg->is_ok() and $this->reset_allowed($env, $db_env));
         if (!$result) {
             $msg->add(msg_id::DB_RESET_REFUSED, []);
@@ -404,9 +406,20 @@ class db_check
             $result .= $db_con->exe_try('Finally add the new views', $sql);
         }
         if ($db_con->db_type == sql_db::POSTGRES) {
-            $sql = file_get_contents(files::DB_UPGRADE_V003_PATH . files::DB_UPGRADE_POSTGRES);
-            //src/main/resources/db/upgrade/v0.0.3/upgrade_postgres.sql
-            //$result .= $db_con->exe_try('Finally add the new views', $sql);
+            $sc = $db_con->sql_creator();
+            $usr = new user();
+            $phr = new phrase($usr);
+            $tbl_name = $lib->class_to_name(phrase::class);
+            foreach (phrase::TBL_LIST as $sc_par_lst) {
+                $sql = $phr->sql_create_view($sc, $tbl_name, $sc_par_lst);
+                $result .= $db_con->exe_try('Finally add the new views', $sql);
+            }
+            $trm = new term($usr);
+            $tbl_name = $lib->class_to_name(term::class);
+            foreach (term::TBL_LIST as $sc_par_lst) {
+                $sql = $trm->sql_create_view($sc, $tbl_name, $sc_par_lst);
+                $result .= $db_con->exe_try('Finally add the new views', $sql);
+            }
         }
         $result .= $db_con->add_foreign_key('users_fk_2', 'user', 'user_profile_id', 'user_profile', 'user_profile_id', $msg);
         // TODO Prio 2 change prime key for postgres user_sources, user_values, user_view, user_components and user_component_links
@@ -600,7 +613,12 @@ class db_check
 
         // get the db version and start the upgrade process if needed
         $db_version = $cfg->get_db(config::VERSION_DB, $db_con, $msg, 'get database version');
-        if ($db_version == '') {
+        // a failed read is no empty version, which would be overwritten with the first version
+        if ($db_version === null) {
+            log_err_msg('The database version cannot be read, so the version check is stopped', $msg);
+            return;
+        }
+        if ($db_version === '') {
             $cfg->set(config::VERSION_DB, def::FIRST_VERSION, $db_con, $msg);
         } elseif ($db_version != def::PRG_VERSION) {
             if ($lib->prg_version_is_newer($db_version)) {

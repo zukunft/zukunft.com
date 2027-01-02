@@ -477,6 +477,16 @@ class component_ui_tests
         $url_html = $sfm->title_link($lnk_url, $msg);
         $t->assert_text_contains($test_name, $url_html, views::START_NAME);
         $t->assert_text_contains($test_name . ' and the component', $url_html, components::WORD_NAME);
+        $test_name = 'an empty view of the url is no view';
+        $lnk_url = new component_link_ui();
+        $lnk_url->url_mapper([
+            url_var::ID => test_const::LINK_ID,
+            url_var::VIEW => '',
+            url_var::COMPONENT => components::WORD_NAME
+        ], $msg, $ui_sys);
+        $t->assert($test_name, $lnk_url->get_view()?->id(), 0);
+        $test_name = '... and a text is no component';
+        $t->assert($test_name, $lnk_url->get_component()?->id(), 0);
 
         // a fresh component link of an add form shows no empty subtitle brackets and has an
         // empty name, never a 'objects not set' placeholder as the page title

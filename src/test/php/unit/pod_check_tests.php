@@ -81,6 +81,14 @@ class pod_check_tests
     // the answer headers of a page that is redirected e.g. from http to https before it answers
     const array HEADERS_REDIRECT = [
         'HTTP/1.1 301 Moved Permanently', 'Location: https://localhost/', 'HTTP/1.1 200 OK'];
+    // the answer headers of a short url that is redirected to https, with the type of each answer, and the same without
+    // the type of the page, as apache sends a file without extension, and the type of an html page and of a text
+    const array HEADERS_TYPED = ['HTTP/1.1 301 Moved Permanently', 'Content-Type: text/html; charset=iso-8859-1',
+        'Location: https://localhost/settings', 'HTTP/1.1 200 OK', 'Content-Type: text/html; charset=UTF-8'];
+    const array HEADERS_UNTYPED = ['HTTP/1.1 301 Moved Permanently', 'Content-Type: text/html; charset=iso-8859-1',
+        'Location: https://localhost/settings', 'HTTP/1.1 200 OK', 'X-Content-Type-Options: nosniff'];
+    const string TYPE_HTML = 'text/html; charset=UTF-8';
+    const string TYPE_TEXT = 'text/plain';
     // the delay of the loading text and the seconds since the request start of the part of a slow page that is sent
     // before the page
     const float LOADING_DELAY = 1.5;
@@ -187,6 +195,24 @@ class pod_check_tests
         $test_name = '... and a request without answer has none';
         $status = $pod_chk->status(null);
         $t->assert($test_name, $status, pod_check::NO_ANSWER);
+        // e.g. the short url /settings after a redirect to https
+        $test_name = 'the content type of the last answer after a redirect counts';
+        $content_type = $pod_chk->content_type(self::HEADERS_TYPED);
+        $t->assert($test_name, $content_type, self::TYPE_HTML);
+        // negative: the type of the redirect is not the one of the page, e.g. of a file without extension
+        $test_name = '... and not the one of the redirect if the page has none';
+        $content_type = $pod_chk->content_type(self::HEADERS_UNTYPED);
+        $t->assert($test_name, $content_type, '');
+        $test_name = 'a short url sent as html is fine';
+        $issue = $pod_chk->type_issue(self::TYPE_HTML);
+        $t->assert($test_name, $issue, '');
+        // negative: e.g. /settings showed the code of its forward page on a pod with the nosniff header of the role
+        $test_name = '... but one without a content type is named';
+        $issue = $pod_chk->type_issue('');
+        $t->assert($test_name, $issue, pod_check::ISSUE_NO_TYPE);
+        $test_name = '... and one with another type';
+        $issue = $pod_chk->type_issue(self::TYPE_TEXT);
+        $t->assert($test_name, $issue, sprintf(pod_check::ISSUE_TYPE, self::TYPE_TEXT));
         // e.g. a page that is not cached and is created by the pod for some seconds
         $test_name = 'a page called longer than the response time target shows its progress';
         $start = 100.0;
@@ -295,6 +321,20 @@ class pod_check_tests
         // e.g. a renamed summary line would else let every install end with "finished successfully"
         $test_name = 'the install counts the errors of the pod check like the ones of the test scripts';
         $t->assert($test_name, pod_check::SUMMARY_ERRORS, test_base::SUMMARY_TEST_ERRORS);
+        // e.g. the result of the install would else have only the number of the wrong pages
+        $test_name = 'a wrong page is one error, whose line starts with the keyword that the install shows';
+        ob_start();
+        $errors = $pod_chk->report(self::POD_PAGE, pod_check::ISSUE_NO_TITLE);
+        $line = (string)ob_get_clean();
+        $t->assert_true($test_name, $errors == 1);
+        $t->assert($test_name, $line, 'ERROR ' . self::POD_PAGE . ': ' . pod_check::ISSUE_NO_TITLE . "\n");
+        // negative: a page without an issue is not named
+        $test_name = '... but a correct page has no line';
+        ob_start();
+        $errors = $pod_chk->report(self::POD_PAGE, '');
+        $line = (string)ob_get_clean();
+        $t->assert_true($test_name, $errors == 0);
+        $t->assert($test_name, $line, '');
     }
 
 }

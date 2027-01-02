@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once test_paths::UTILS . 'test_lib.php';
@@ -50,6 +51,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\create\test_refs;
 use Zukunft\ZukunftCom\test\php\create\test_words;
@@ -108,6 +110,15 @@ class reference_list_ui_tests
         $ref_lst = new ref_list();
         $ref_lst->api_mapper(json_decode($t_ref->ref_list_math()->api_json(), true));
         $t->assert($test_name, $ref_lst->count(), $t_ref->ref_list_math()->count());
+
+        $test_name = 'a reference is found by its type';
+        $ref_found = $ref_lst->get_by_type_id(ref_types::WIKIDATA_ID);
+        $t->assert($test_name, $ref_found?->predicate_id(), ref_types::WIKIDATA_ID);
+        // negative: the type id 0 means not set, so it must not find a reference without a type
+        $test_name = '... but a reference without a type is not found by the type id 0';
+        $ref_no_typ = new ref_list();
+        $ref_no_typ->api_mapper([[json_fields::ID => refs::PI_ID, json_fields::EXTERNAL_KEY => refs::PI_KEY]]);
+        $t->assert_null($test_name, $ref_no_typ->get_by_type_id(0));
 
         // a list entry without an id is reported, so the caller can show the problem
         $test_name = 'a reference list entry without an id is reported';

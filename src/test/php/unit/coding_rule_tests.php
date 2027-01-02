@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_LOG . 'change_field.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -85,6 +86,7 @@ include_once test_paths::UTILS . 'test_object_overview.php';
 include_once test_paths::UTILS . 'test_timing.php';
 include_once test_paths::UTILS . 'wikidata_ref_check.php';
 include_once test_paths::UNIT_WORKFLOW . 'url_test_base.php';
+include_once test_paths::UNIT_WORKFLOW . 'ref_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'signup_url_tests.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 include_once test_paths::CONST . 'files.php';
@@ -94,6 +96,7 @@ include_once test_paths::CONST . 'triple_names.php';
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as files_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
@@ -140,6 +143,7 @@ use Zukunft\ZukunftCom\test\php\utils\test_timing;
 use Zukunft\ZukunftCom\test\php\utils\wikidata_ref_check;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\unit_workflow\ref_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\signup_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\url_test_base;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -845,6 +849,20 @@ class coding_rule_tests
         $test_name = '... but not in a view id, a list size or another user id';
         $content = '?m=85&amp;id=14&amp;dls=14&amp;u=142" <input name="m" value="14">';
         $t->assert($test_name, $sgn->normalize_id($content, 14, users::TEST_SIGNUP_ID), $content);
+
+        // the id of the reference that a confirmed row adds can be the same number as the id of a triple of the page
+        $ref_wf = new ref_url_tests();
+        $links = 'view.php?m=' . views::JOB_ASYNC_ID . '&amp;id=%1$s" view.php?m=' . views::REF_EDIT_ID . '&amp;id=%1$s"';
+        $test_name = 'the id of an added reference is replaced in the links to the reference';
+        $result = $ref_wf->normalize_id(sprintf($links, 1030), 1030, refs::SYSTEM_TEST_ROW_ADD_ID);
+        $t->assert($test_name, $result, sprintf($links, refs::SYSTEM_TEST_ROW_ADD_ID));
+        // negative: also not a part of another reference id
+        $test_name = '... but not in the link to a triple or to another reference';
+        $content = 'view.php?m=' . views::TRIPLE_ID . '&amp;id=1030" view.php?m=' . views::REF_EDIT_ID . '&amp;id=10301"';
+        $t->assert($test_name, $ref_wf->normalize_id($content, 1030, refs::SYSTEM_TEST_ROW_ADD_ID), $content);
+        $test_name = '... and the id of the object of a reference workflow is still replaced in each object field';
+        $result = $ref_wf->normalize_id('id=1030&9id=1030', 1030, refs::SYSTEM_TEST_ADD_ID);
+        $t->assert($test_name, $result, 'id=' . refs::SYSTEM_TEST_ADD_ID . '&9id=' . refs::SYSTEM_TEST_ADD_ID);
 
         // the group id of a new value is built from the db ids of its test words, so the add value workflows
         // map it to the group id of the fixed test ids (value_url_tests::set_value_norm_id)
@@ -2642,6 +2660,13 @@ class coding_rule_tests
 
         $test_name = 'every import section has a mapper class in ' . json_validation::class;
         $t->assert($test_name, implode(', ', $names), '');
+
+        // the json of a user is refused if a field is not in this list, only the direct import reads "refs"
+        $test_name = 'a user may send every field that the import reads';
+        $read_lst = array_merge(json_validation::TOP_LEVEL_FIELDS, array_keys(json_validation::SECTION_MAPPER));
+        $t->assert($test_name, array_values(array_diff($read_lst, import::FIELDS)), [json_fields::REFS]);
+        $test_name = '... and no other field';
+        $t->assert($test_name, array_values(array_diff(import::FIELDS, $read_lst)), []);
     }
 
     /**
@@ -4520,7 +4545,8 @@ class coding_rule_tests
      * positive (test fires when it should): a new unexplained '$msg = new user_message()' in cfg/
      *     adds a line to the report, so the generated markdown no longer matches the committed doc
      * negative (test tolerates good code): a creation with a comment above it counts as explained,
-     *     and the entry points (http/, api/) are outside the scanned trees
+     *     and the entry points (http/, api/) are outside the scanned trees; a moved line number is
+     *     ignored and can be refreshed with bin/code_user_message_exceptions.php
      *
      * @param test_cleanup $t the test harness used for the assertion
      * @return void
@@ -4531,7 +4557,26 @@ class coding_rule_tests
         // so a generous timeout is used to avoid a false timeout as the codebase grows
         $test_name = 'check that the docs with the user_message creations is updated';
         $md_txt = new code_user_message_exceptions()->md();
-        $t->assert_file($test_name, $md_txt, test_files::DOCS_MSG_EXCEPTIONS, '', '', $t::TIMEOUT_LIMIT_LONG);
+        $md_file = $t->path_file(test_files::DOCS_MSG_EXCEPTIONS);
+        $actual = code_user_message_exceptions::without_line_numbers($md_txt);
+        $expected = code_user_message_exceptions::without_line_numbers($md_file);
+        $t->assert($test_name, $actual, $expected, $t::TIMEOUT_LIMIT_LONG);
+        // the auto update also refreshes the line numbers, which are no reason for an error
+        if ($md_txt != $md_file and test_files::AUTO_UPDATE_TEST_FILES) {
+            $t->update_path_file(test_files::DOCS_MSG_EXCEPTIONS, $md_txt);
+            $t->step('updated ' . test_files::DOCS_MSG_EXCEPTIONS);
+        }
+
+        $test_name = 'a creation that only moved to another line is no difference of the report';
+        $row = 'frontend: /value/value.php - $msg = new user_message();';
+        $moved = 'frontend: /value/value.php:607 - $msg = new user_message();';
+        $result = code_user_message_exceptions::without_line_numbers($moved);
+        $t->assert($test_name, $result, $row);
+
+        $test_name = '... but a creation in another file is';
+        $other = 'frontend: /value/figure.php:607 - $msg = new user_message();';
+        $result = code_user_message_exceptions::without_line_numbers($other);
+        $t->assert_not($test_name, $result, $row);
     }
 
     /**

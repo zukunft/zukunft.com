@@ -1,0 +1,227 @@
+name: DB Tests (PostgreSQL)
+
+on:
+  push:
+    branches: [develop, release]
+  pull_request:
+    branches: [develop, release, master]
+  workflow_dispatch:
+  # full-tests.yml runs the full test with the setup of this file
+  workflow_call:
+    inputs:
+      full_test:
+        description: run test/test.php instead of the unit tests and the coding rule checks
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-tests:
+    # the branch settings of release and master use this name (docs/build_process.md)
+    name: ${{ inputs.full_test && 'PostgreSQL 17 Full Test' || 'PostgreSQL 17 DB Unit & Coding Rules' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.full_test && 120 || 30 }}
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: zukunft
+          POSTGRES_USER: zukunft
+          POSTGRES_PASSWORD: ci_test_pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U zukunft -d zukunft"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # with true the tests update the expected files, so e.g. the users of the .env of the runner are reported as an error,
+      # or rewrite the pinned ids, or test.php runs only the selected tests
+      - name: Check that the auto update of the test files and the pinned ids and the quick test are off
+        run: |
+          failed=0
+          check_off() {
+            if ! grep -qE "$2 *= *false;" "$1"; then
+              echo "::error file=$1::$2 must be false in a commit"
+              failed=1
+            fi
+          }
+          check_off src/test/php/const/files.php AUTO_UPDATE_TEST_FILES
+          check_off src/test/php/const/files.php AUTO_RE_PIN_OBJECT_ID
+          check_off src/test/php/utils/all_tests.php QUICK_TEST_ONLY
+          exit $failed
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pgsql, pdo_pgsql, yaml, mysqli, curl, zip, mbstring, pcntl
+          coverage: none
+
+      - name: Create .env for CI
+        run: |
+          POD_SECRET="$(openssl rand -hex 32)"
+          python3 - <<PY
+          import pathlib
+
+          overrides = {
+              "WWW_ROOT": "${{ github.workspace }}",
+              "ENV": "dev",
+              "DB": "postgres",
+              "DB_SETUP": "true",
+              "PGSQL_HOST": "127.0.0.1",
+              "PGSQL_PORT": "5432",
+              "PGSQL_DATABASE": "zukunft",
+              "PGSQL_USERNAME": "zukunft",
+              "PGSQL_PASSWORD": "ci_test_pw",
+              "THIS_URL": "http://localhost/",
+              "POD_SECRET": "${POD_SECRET}",
+              "ADMIN_USER": "admin",
+              "ADMIN_PW": "CiAdminTest123!",
+              "USER_NAME": "vr",
+              "USER_PW": "CiUserTest123!",
+              "CO_ADMIN_USER": "deputy",
+              "CO_ADMIN_PW": "CiDeputyTest123!",
+              "CO_USER_NAME": "management",
+              "CO_USER_PW": "CiCoUserTest123!",
+              "ZUKUNFT_ALLOW_SETUP": "1",
+          }
+
+          lines = pathlib.Path(".env.example").read_text(encoding="utf-8").splitlines()
+          seen = set()
+          out = []
+          for line in lines:
+              if "=" in line and not line.lstrip().startswith("#"):
+                  key = line.split("=", 1)[0].strip()
+                  if key in overrides:
+                      out.append(f"{key}={overrides[key]}")
+                      seen.add(key)
+                      continue
+              out.append(line)
+          for key, value in overrides.items():
+              if key not in seen:
+                  out.append(f"{key}={value}")
+          pathlib.Path(".env").write_text("\n".join(out) + "\n", encoding="utf-8")
+          PY
+
+      - name: Start local PHP server
+        run: |
+          PHP_BIN="$(readlink -f "$(which php)")"
+          sudo setcap 'cap_net_bind_service=+ep' "$PHP_BIN"
+          PHP_CLI_SERVER_WORKERS=4 nohup "$PHP_BIN" -S 127.0.0.1:80 >/tmp/php-server.log 2>&1 &
+          echo $! > /tmp/php-server.pid
+          for i in $(seq 1 30); do
+            if python3 -c "import socket; s = socket.create_connection(('localhost', 80), 1); s.close()" 2>/dev/null; then
+              echo "PHP server listening on localhost:80 (workers=4)"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "PHP server failed to start"
+          cat /tmp/php-server.log || true
+          exit 1
+
+      - name: Helper to verify test summary counters
+        run: |
+          cat <<'PY' > /tmp/check_test_summary.py
+          import pathlib, re, sys
+
+          log_path = sys.argv[1]
+          label = sys.argv[2]
+          text = pathlib.Path(log_path).read_text(encoding="utf-8", errors="replace")
+
+          patterns = {
+              "timeouts": re.compile(r"^(\d+) timeouts\s*$", re.MULTILINE),
+              "test errors": re.compile(r"^(\d+) test errors\s*$", re.MULTILINE),
+              "internal errors": re.compile(r"^(\d+) internal errors\s*$", re.MULTILINE),
+          }
+
+          failed = False
+          summary = {}
+          for key, pat in patterns.items():
+              matches = pat.findall(text)
+              if not matches:
+                  print(f"::error::{label}: missing '{key}' summary line in {log_path}")
+                  failed = True
+              else:
+                  count = int(matches[-1])
+                  summary[key] = count
+                  if count != 0:
+                      # a slow server is no error, so the timeouts are only shown
+                      if key == "timeouts":
+                          print(f"::warning::{label}: reported {count} {key}")
+                      else:
+                          print(f"::error::{label}: reported {count} {key}")
+                          failed = True
+
+          print(f"{label} summary: {summary}")
+          if failed:
+              sys.exit(1)
+          PY
+
+      - name: Reset and seed database
+        id: reset
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 1200 php -d output_buffering=0 -d implicit_flush=1 test/reset_db.php 2>&1 | tee /tmp/reset_db.log
+          python3 /tmp/check_test_summary.py /tmp/reset_db.log "reset_db.php"
+
+      - name: Run internal unit tests
+        id: unit
+        if: steps.reset.outcome == 'success' && !inputs.full_test
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 300 php -d output_buffering=0 -d implicit_flush=1 test/test_unit.php 2>&1 | tee /tmp/test_unit.log
+          python3 /tmp/check_test_summary.py /tmp/test_unit.log "test_unit.php"
+
+      - name: Run coding rule checks
+        id: coding_rules
+        if: always() && steps.reset.outcome == 'success' && !inputs.full_test
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 300 php -d output_buffering=0 -d implicit_flush=1 test/test_coding_rules.php 2>&1 | tee /tmp/test_coding_rules.log
+          python3 /tmp/check_test_summary.py /tmp/test_coding_rules.log "test_coding_rules.php"
+
+      # stopped before the time limit of the job, so that the log is still saved
+      - name: Run the full test
+        if: steps.reset.outcome == 'success' && inputs.full_test
+        run: |
+          set -o pipefail
+          timeout --kill-after=15 5400 php -d output_buffering=0 -d implicit_flush=1 test/test.php 2>&1 | tee /tmp/test_full.log
+          python3 /tmp/check_test_summary.py /tmp/test_full.log "test.php"
+
+      - name: Save the test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: |
+            /tmp/reset_db.log
+            /tmp/test_*.log
+
+      - name: Show PHP server log on failure
+        if: failure()
+        run: |
+          if [ -s /tmp/php-server.log ]; then
+            echo "--- /tmp/php-server.log ---"
+            tail -n 100 /tmp/php-server.log
+          fi
+
+      - name: Stop local PHP server
+        if: always()
+        run: |
+          if [ -f /tmp/php-server.pid ]; then
+            kill "$(cat /tmp/php-server.pid)" 2>/dev/null || true
+          fi

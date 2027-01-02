@@ -924,6 +924,21 @@ class triple_tests
         ], $map_msg, $dto_ui);
         $t->assert_true($test_name, $map_msg->has_msg_id(msg_id::PHRASE_NAME_NOT_FOUND));
 
+        $test_name = 'a list in the url is no from phrase';
+        $trp_ui = new triple_ui();
+        $trp_ui->url_mapper([
+            url_var::ID => 1,
+            url_var::NAME => triple_names::SYSTEM_TEST_ADD,
+            url_var::PHRASE_FROM => [$phr_name],
+            url_var::PHRASE_TO => [$phr_name],
+            url_var::PLURAL => [triple_names::MATH_CONST_PLURAL]
+        ], new user_message_ui(), $dto_ui);
+        $t->assert_true($test_name, $trp_ui->get_from() === null);
+        $test_name = '... and no to phrase';
+        $t->assert_true($test_name, $trp_ui->get_to() === null);
+        $test_name = '... and no plural';
+        $t->assert_true($test_name, $trp_ui->plural === null);
+
         $test_name = 'a triple with only one linked phrase is rejected';
         $trp_ui = new triple_ui();
         $trp_ui->set_name(triple_names::SYSTEM_TEST_ADD);

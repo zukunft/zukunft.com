@@ -523,7 +523,7 @@ class test_base
     const float TIMEOUT_LIMIT_DB = 0.2;  // time limit for database modification functions
     const float TIMEOUT_LIMIT_DB_MULTI = 0.9;  // time limit for many database modifications
     const int TIMEOUT_LIMIT_LONG = 3;    // time limit for complex functions
-    const int TIMEOUT_LIMIT_LOGIN = 1;    // time limit for the admin login curl; kept short because a login that the pod does not accept (e.g. no session support in the test env) should fail fast instead of blocking every dependent test for the full curl timeout
+    const int TIMEOUT_LIMIT_LOGIN = 30;    // time limit for the admin login curl; the first page of a new pod takes up to 18 seconds and a login that the pod does not accept is answered without waiting for the limit
     const int TIMEOUT_LIMIT_IMPORT = 12;    // time limit for complex import tests in seconds
     const float TIMEOUT_TEST_INIT = 0.7;  // time limit to switch to a new test (maily to reset the timer)
     // the test name of the timeout of a section switch, which test_timing::timeouts reads back
@@ -7393,7 +7393,7 @@ class test_base
         $result = '';
         $cookie_file = $this->login_admin_cookie();
         if ($cookie_file != '') {
-            $result = $this->web_page_curl(THIS_URL . $url_path, $cookie_file);
+            $result = $this->web_page_curl(THIS_URL . $url_path, $cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
             unlink($cookie_file);
         }
         return $result;
@@ -7436,16 +7436,32 @@ class test_base
     function api_login(): bool
     {
         $result = false;
-        $cookie_file = $this->login_admin_cookie();
+        $token = '';
+        $cookie_file = $this->login_admin_cookie($token);
         if ($cookie_file != '') {
             // the cookie file is kept for the whole test run so that every
             // api call of this process is done with the admin session
             $this->api_login_cookie_file = $cookie_file;
+            // only here, because each other login of a test has a session and a token of its own
+            $this->api_login_token = $token;
             rest_call::set_session_cookie_file($cookie_file);
             rest_call::set_session_token($this->api_login_token);
             $result = true;
         }
         return $result;
+    }
+
+    /**
+     * replace the admin session of api_login by a new one, because the pod removes a session that has had no request
+     * for the session lifetime of php (session.gc_maxlifetime, 1440 s on Debian), e.g. while the pod is asleep during a
+     * full run, and then answers a change of the old session as one of a user without login
+     *
+     * @return bool true if the new login has been possible and the session is set
+     */
+    function api_login_renew(): bool
+    {
+        $this->api_logout();
+        return $this->api_login();
     }
 
     /**
@@ -7458,8 +7474,8 @@ class test_base
     {
         if ($this->api_login_cookie_file != '') {
             // invalidate the session on the pod like a user clicking logout
-            $this->web_page_curl(
-                THIS_URL . api::LOGOUT_SCRIPT, $this->api_login_cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
+            $logout_url = rtrim(THIS_URL, '/') . api::LOGOUT_SCRIPT;
+            $this->web_page_curl($logout_url, $this->api_login_cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
             // stop using the session for the api calls of this process
             rest_call::set_session_cookie_file('');
             rest_call::set_session_token('');
@@ -7474,11 +7490,12 @@ class test_base
      * the admin user is used, because on a fresh setup this is the only user
      * with a password (see sql_db->add_admin_users_from_env)
      *
+     * @param string $token set to the anti csrf token of the session, which the api write calls of this session send
      * @return string the path of the session cookie file, or '' if the login is
      *                not possible (missing curl or admin credentials); the caller
      *                must unlink the returned file after use
      */
-    private function login_admin_cookie(): string
+    private function login_admin_cookie(string &$token = ''): string
     {
         $cookie_file = '';
         if (!function_exists('curl_init')) {
@@ -7492,8 +7509,8 @@ class test_base
             // like a real browser first load the login form, which starts the session and creates
             // the anti-csrf token that must be sent back with the login post,
             // because a login post without the token is rejected (see frontend::request_token_valid)
-            $form_page = $this->web_page_curl(
-                THIS_URL . api::LOGIN_SCRIPT, $cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
+            $form_url = rtrim(THIS_URL, '/') . api::LOGIN_SCRIPT;
+            $form_page = $this->web_page_curl($form_url, $cookie_file, [], self::TIMEOUT_LIMIT_LOGIN);
             $token = '';
             if (preg_match('/name="' . url_var::SESSION_TOKEN . '" value="([0-9a-f]+)"/', $form_page, $matches)) {
                 $token = $matches[1];
@@ -7506,7 +7523,7 @@ class test_base
 
                 // after the login the start view is requested, because showing the login view again
                 // would reset the logged flag of the session
-                $login_url = THIS_URL . api::LOGIN_SCRIPT
+                $login_url = $form_url
                     . url_var::ADD . url_var::BACK . url_var::MASK . url_var::EQ . views::START_ID;
                 $login_form = [
                     url_var::USERNAME => ADMIN_USER,
@@ -7514,20 +7531,16 @@ class test_base
                     url_var::SESSION_TOKEN => $token,
                     url_var::POST_SUBMIT => 1
                 ];
-                // use the short login timeout: a login that the pod does not accept
-                // should fail fast instead of blocking the test for the full curl limit
-                $login_page = $this->web_page_curl($login_url, $cookie_file, $login_form, self::TIMEOUT_LIMIT_LOGIN);
+                $next_url = '';
+                $this->web_page_curl($login_url, $cookie_file, $login_form, self::TIMEOUT_LIMIT_LOGIN, $next_url);
 
-                // a rejected login shows the login form again, so the username field is the fail signal
-                if ($login_page == ''
-                    or str_contains($login_page, 'name="' . url_var::USERNAME_HUMAN . '"')) {
+                // a login is answered with a redirect without a page (POST-Redirect-GET),
+                // whose url names the user only if the login has been accepted (see frontend::redirect_url)
+                parse_str((string)parse_url($next_url, PHP_URL_QUERY), $next_par);
+                if (!array_key_exists(url_var::USER, $next_par)) {
                     $this->dsp_warning('the login of the admin user for the web tests has failed');
                     unlink($cookie_file);
                     $cookie_file = '';
-                } else {
-                    // remember the anti csrf token of the session so that it can be sent
-                    // with the api write calls of this session (see api_login)
-                    $this->api_login_token = $token;
                 }
             }
         }
@@ -7574,9 +7587,11 @@ class test_base
      * @param string $url the complete url of the entry point
      * @param string $body the posted body
      * @param string $token the anti csrf token sent in its header, empty to send none
+     * @param int $timeout the seconds to wait for the answer, at least the time limit of the assert, because a request
+     *                     that curl ends has no status and holds the session until the pod has answered it
      * @return array the http status code as text e.g. "403", which an assert compares, and the answer
      */
-    function post_with_session(string $url, string $body, string $token): array
+    function post_with_session(string $url, string $body, string $token, int $timeout = self::TIMEOUT_LIMIT_LONG): array
     {
         global $sys;
 
@@ -7588,7 +7603,7 @@ class test_base
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
-        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        curl_setopt($curl, CURLOPT_TIMEOUT, $timeout);
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
@@ -7610,9 +7625,16 @@ class test_base
      * @param string $cookie_file the file to read and write the session cookie
      * @param array $post_form the form fields to post or an empty array for a simple get request
      * @param int $timeout the max seconds to wait for the response before giving up
+     * @param string $next_url set to the url of the next page if the answer is a redirect, else to an empty string
      * @return string the html page or an empty string if the page cannot be requested
      */
-    private function web_page_curl(string $url, string $cookie_file, array $post_form = [], int $timeout = self::TIMEOUT_LIMIT_LONG): string
+    private function web_page_curl(
+        string $url,
+        string $cookie_file,
+        array  $post_form = [],
+        int    $timeout = self::TIMEOUT_LIMIT_LONG,
+        string &$next_url = ''
+    ): string
     {
         global $sys;
 
@@ -7628,6 +7650,7 @@ class test_base
             curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($post_form));
         }
         $page = curl_exec($curl);
+        $next_url = (string)curl_getinfo($curl, CURLINFO_REDIRECT_URL);
         if ($page === false) {
             $this->dsp_warning('requesting ' . $url . ' failed due to ' . curl_error($curl));
             $page = '';
@@ -7740,10 +7763,31 @@ class test_base
     }
 
     /**
+     * create a page part without the admin session of api_login, because the api answers a call with a session for the
+     * user of the session and not for the visitor whom the frontend names (user::get)
+     *
+     * @param callable $create the function that creates the html code with api calls of the frontend
+     * @return string the html code as the visitor sees it
+     */
+    function html_without_session(callable $create): string
+    {
+        rest_call::set_session_cookie_file('');
+        rest_call::set_session_token('');
+        try {
+            $result = $create();
+        } finally {
+            // also after an exception, because the next tests need the session
+            rest_call::set_session_cookie_file($this->api_login_cookie_file);
+            rest_call::set_session_token($this->api_login_token);
+        }
+        return $result;
+    }
+
+    /**
      * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
      * another page or program that has no session of this pod, to test the session check of a change
      *
-     * @param string $url the complete url of the entry point with the id e.g. api/word/0
+     * @param string $url the complete url of the entry point with the id e.g. api/word/?id=0
      * @param string $token the anti csrf token sent in its header, empty to send none
      * @param bool $with_session false to send the request without the session cookie
      * @param array $extra_headers e.g. the headers of the own frontend (rest_call::frontend_headers)
@@ -8459,9 +8503,7 @@ class test_base
      */
     function delete_path_file(string $file_path): void
     {
-        // an exception is kept, because it is not written by a test of this run, but is still
-        // the expected result of a test e.g. the initial test page
-        if (!in_array(basename($file_path), test_files::SNAPSHOT_KEEP)) {
+        if (!$this->is_kept_snapshot($file_path)) {
             if (test_files::AUTO_UPDATE_TEST_FILES) {
                 log_warning('orphaned test snapshot – consider deleting: ' . $file_path);
                 if (test_files::AUTO_UPDATE_TEST_FILES) {
@@ -8469,6 +8511,18 @@ class test_base
                 }
             }
         }
+    }
+
+    /**
+     * @param string $file_path absolute path to the html snapshot file
+     * @return bool true if no test writes the file, but it is still needed: an expected result e.g. the initial test
+     *              page or a hand made target page
+     */
+    function is_kept_snapshot(string $file_path): bool
+    {
+        $is_sample = str_ends_with($file_path, test_files::SAMPLE_SUFFIX . test_files::HTML);
+        $is_kept = ($is_sample or in_array(basename($file_path), test_files::SNAPSHOT_KEEP));
+        return $is_kept;
     }
 
     /**

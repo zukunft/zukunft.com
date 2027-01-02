@@ -36,6 +36,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::SANDBOX . 'combine_named.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
@@ -44,6 +45,7 @@ include_once html_paths::USER . 'user_message.php';
 
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
@@ -61,7 +63,7 @@ class ui_rank
     function system_phrases(db_object $phr): string
     {
         // TODO Prio 2 review
-        return $phr->name() . ' is ranked by time of discovery';
+        return new html_base()->esc($phr->name()) . ' is ranked by time of discovery';
     }
 
     /**

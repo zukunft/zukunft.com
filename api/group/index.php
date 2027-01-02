@@ -77,7 +77,7 @@ if ($db_con->is_open()) {
         if ($grp_id != 0 and $grp_id != '') {
             $grp = new group($load_usr);
             $grp->load_by_id($grp_id, $msg);
-            if ($grp->is_readable_by($usr)) {
+            if ($grp->is_readable_by($load_usr)) {
                 $result = $grp->api_json([], $msg);
             } else {
                 $msg->add_message_text('group id is missing');

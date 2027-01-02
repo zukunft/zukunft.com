@@ -5,6 +5,8 @@
     model/formula/fig_ids.php - helper class for figure id lists
     -------------------------
 
+    $ids is the suggested var name
+
 
     This file is part of zukunft.com - calc with words
 
@@ -52,7 +54,7 @@ class fig_ids
 
     function set_by_txt(string $cst): void
     {
-        $this->lst = explode(",", $cst);
+        $this->lst = ($cst === '') ? [] : explode(",", $cst);
     }
 
     function count(): int

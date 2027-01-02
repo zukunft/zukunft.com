@@ -621,6 +621,7 @@ class value_list_ui_tests
 
         $this->table_own_columns_tests($t);
         $this->table_design_tests($t);
+        $this->table_bar_tests($t);
         $this->table_csv_tests($t);
         $this->table_language_tests($t);
 
@@ -1743,6 +1744,56 @@ class value_list_ui_tests
         $tbl_plural = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $ctx_en, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
         $t->assert($test_name, $tbl_plural, $tbl_head);
+    }
+
+    /**
+     * in the color mode a value table shows each number as a bar compared with the biggest number of the same unit
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function table_bar_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+
+        $msg_ui = new user_message_ui();
+        $t_val = new test_values($t);
+        $t_phr = new test_phrases($t);
+        $loss_lst = $t_phr->list_columns_loss_ui();
+        $bar = html_base::STYLE . '="' . html_base::BAR_LENGTH;
+        $cfg_keep = $ui_sys->cfg;
+
+        // negative: the html of another mode is not changed
+        $test_name = 'the light mode shows no bar';
+        $light_lst = $t_val->value_list_unit_majority_ui();
+        $tbl_light = $light_lst->table_by_related_columns(
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
+        $t->assert_text_not_contains($test_name, $tbl_light, $bar);
+        $test_name = '... and does not mark the numbers';
+        $t->assert_text_not_contains($test_name, $tbl_light, styles::NUMBER . '">');
+
+        // 2.2 and 4 trillion EUR and a single number in HTP
+        $cfg_lst = $t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_COLOR);
+        $ui_sys->cfg = new config($cfg_lst->api_json([api_types::INCL_PHRASES]));
+        $test_name = 'the color mode shows a number as the share of the biggest number of its unit';
+        $color_lst = $t_val->value_list_unit_majority_ui();
+        $tbl_color = $color_lst->table_by_related_columns(
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
+        $t->assert_text_contains($test_name, $tbl_color, $bar . '0.550"');
+        $test_name = '... and the biggest number of each unit as the full bar';
+        $t->assert($test_name, substr_count($tbl_color, $bar . '1.000"'), 2);
+        $test_name = '... but no bar in a cell without a number';
+        $t->assert($test_name, substr_count($tbl_color, $bar), 3);
+        $test_name = '... and marks the numbers';
+        $t->assert_text_contains($test_name, $tbl_color, styles::NUMBER . '">');
+
+        // negative: 2.2 trillion EUR has a bar, but the negative percent has none
+        $test_name = 'a negative number has no bar';
+        $tbl_negative = $t_val->value_list_two_units_ui()->table_by_related_columns(
+            $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst);
+        $t->assert($test_name, substr_count($tbl_negative, $bar), 1);
+
+        $ui_sys->cfg = $cfg_keep;
     }
 
     /**

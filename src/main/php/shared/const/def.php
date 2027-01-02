@@ -118,12 +118,38 @@ class def
     // head sets as --font-page (html_base::theme_style); overridden by config.yaml entry frontend.layout.font
     const string FALLBACK_FONT = 'sans-serif';
     // the dark or light mode of a user (config.yaml frontend.layout.colour mode): the pages follow the
-    // setting of the browser, are always light or always dark (see html_base::theme_css);
+    // setting of the browser, are always light, always dark or have the color design (see html_base::theme_css);
     // light by default, so that a page looks the same for every user until the user switches
     const int MODE_BROWSER = 0;
     const int MODE_LIGHT = 1;
     const int MODE_DARK = 2;
+    const int MODE_COLOR = 3;
+    const array MODES = [self::MODE_BROWSER, self::MODE_LIGHT, self::MODE_DARK, self::MODE_COLOR];
     const int FALLBACK_MODE = self::MODE_LIGHT;
+    // the css variables of the color mode that differ from the light mode (html_base::theme_style);
+    // not in config.yaml, because they belong to the rules of files::STYLE_COLOR
+    const array COLOR_MODE_COLOURS = [
+        '--page-grey: #38445c;', // the text with a contrast of 9.8 on white
+        '--page-label: #5b6780;',
+        '--page-faint: #8792a8;',
+        '--page-link: #2f56b0;',
+        '--page-deep: #1b2f5c;',
+        '--page-border: #d5dce8;',
+        '--page-rule: #e3e8f0;',
+        '--page-input: #8a96ad;',
+        '--page-panel: #f5f7fb;',
+        '--page-hover: #1b3870;',
+        '--page-menu: #eef2f9;',
+        '--page-shadow: rgba(27, 47, 92, 0.16);',
+        '--btn-main: #274b8f;', // blue, because a grey button looks inactive
+        // the preview of the calculator editor looks like the page
+        '--pv-text: var(--page-deep);',
+        '--pv-label: var(--page-grey);',
+        '--pv-muted: var(--page-label);',
+        '--pv-panel: var(--page-white);',
+        '--pv-border: var(--page-border);',
+        '--pv-rule: var(--page-rule);',
+    ];
     // the table designs of config.yaml frontend.layout.table.designs: the design name => the colour of the
     // text, of the lines and of every second row as the name of a colour of frontend.layout.colours.page,
     // each with the same value as in config.yaml

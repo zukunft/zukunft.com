@@ -886,7 +886,7 @@ class table_chart
         if ($centre != null) {
             $result = $centre->value($msg);
             // an assumed number carries its mark like in the table (see sandbox_value::quality_mark)
-            if (in_array(words::ASSUMED, $centre->grp->phr_lst()->names())) {
+            if (in_array(words::ASSUMED, ($centre->grp?->phr_lst()?->names() ?? []))) {
                 $result .= sandbox_value::QUALITY_MARK_ASSUMED;
             }
             $unit = $this->unit_text($model, $col_id);
@@ -977,11 +977,13 @@ class table_chart
         $result = null;
         foreach ($model->phrase_col_ids() as $phr_col_id) {
             foreach ($model->shown_keys as $row_key) {
-                $phr = $model->phr_cells[$row_key][$phr_col_id] ?? null;
-                [$centre, , ,] = $model->cell_numbers($row_key, $col_id);
-                if ($result === null and $phr != null
-                    and in_array($phr->name(), $centre?->grp->phr_lst()->names() ?? [])) {
-                    $result = $phr_col_id;
+                if ($result === null) {
+                    $phr = $model->phr_cells[$row_key][$phr_col_id] ?? null;
+                    [$centre, , ,] = $model->cell_numbers($row_key, $col_id);
+                    if ($phr != null
+                        and in_array($phr->name(), ($centre?->grp?->phr_lst()?->names() ?? []))) {
+                        $result = $phr_col_id;
+                    }
                 }
             }
         }

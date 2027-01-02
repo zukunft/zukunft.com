@@ -234,6 +234,12 @@ class base_ui_tests
     const string DUMMY_TOKEN = 'dummy token of the unit test';
     // no real password; with quotes that must not end the value attribute
     const string DUMMY_PASSWORD = 'dummy "password"';
+    // the block of the .htaccess that allows the files without extension by their names, the type that it gives them
+    // and the type of an html page; a block without the type for the negative test
+    const string HTACCESS_NAMES_BLOCK = '/<FilesMatch "\^\([^)]*\)\$">(.*?)<\/FilesMatch>/s';
+    const string HTACCESS_FORCE_TYPE = '/^\s*ForceType\s+(\S+)/m';
+    const string HTML_TYPE = 'text/html';
+    const string SAMPLE_HTACCESS_NO_TYPE = "<FilesMatch \"^(settings)$\">\n    Require all granted\n</FilesMatch>\n";
 
     function run(test_cleanup $t): void
     {
@@ -1070,6 +1076,13 @@ class base_ui_tests
         $test_name = '... but not of an inactive pinned view';
         $pin_inactive = array_keys($pin_pag->pinned_views_inactive());
         $t->assert($test_name, array_values(array_intersect($pin_inactive, $allow_lst)), []);
+        // e.g. /settings showed the code of its forward page after an install by ansible, because apache sends a file
+        // without extension without a type, which a browser shows as text with the nosniff header of the pod
+        $test_name = 'the .htaccess sends each file without extension as html';
+        $t->assert($test_name, $this->forward_page_type($htaccess), self::HTML_TYPE);
+        // negative: without the type in the block of the names apache sends none
+        $test_name = '... but not without the type in the block of their names';
+        $t->assert($test_name, $this->forward_page_type(self::SAMPLE_HTACCESS_NO_TYPE), '');
 
         // the login link forwards a '9'-prefixed back target of the current page (the logout
         // page carries the original page as back target, see frontend::action_logout), so after
@@ -1492,6 +1505,12 @@ class base_ui_tests
         $test_name = '... and an url without one as it is';
         $blk_txt = $html->blocked_link_text(self::LOGO_URL_SCRIPT);
         $t->assert($test_name, $blk_txt, self::BLOCKED_LINK_TEXT);
+        // a forward page with a blocked link opens the start page instead of reloading itself endlessly
+        $test_name = 'a forward page with a blocked link opens the start page';
+        $fwd_blk = $html->forward_url_page(self::LOGO_URL_SCRIPT);
+        $t->assert_text_contains($test_name, $fwd_blk, 'content="0; url=/"');
+        $t->assert_text_not_contains($test_name, $fwd_blk, self::LOGO_URL_SCRIPT);
+        $t->close_log($html->blocked_link_text(self::LOGO_URL_SCRIPT), $msg_adm);
         // negative: a web, a relative and a mail url stay a link
         foreach (self::LINK_URLS_ALLOWED as $url) {
             $test_name = '... but a link to ' . $url . ' stays a link';
@@ -1546,6 +1565,29 @@ class base_ui_tests
         $test_name = '... and the switch to the dark mode in the user menu';
         $t->assert_text_contains($test_name, $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME),
             $html->esc(msg_id::NAVBAR_DARK_MODE->text()));
+        $test_name = '... and to the color mode';
+        $t->assert_text_contains($test_name, $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME),
+            $html->esc(msg_id::NAVBAR_COLOR_MODE->text()));
+        // negative: the rules of the color mode never change a page of another mode
+        $test_name = '... but not the style of the color mode';
+        $t->assert_text_not_contains($test_name, $head, files_shared::STYLE_COLOR);
+        // a user who has chosen the color mode gets its colours and its style
+        $ui_sys->cfg = new config_ui($t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_COLOR)->api_json([api_types::INCL_PHRASES]));
+        $head = $html->header_html(views::START_NAME, POD_NAME, new user_message_ui());
+        $test_name = 'a user in the color mode gets the style of the color mode';
+        $t->assert_text_contains($test_name, $head, files_shared::STYLE_COLOR);
+        $test_name = '... and its colours behind the light colours, so that they are used';
+        $light_grey = '--page-grey: ' . def::FALLBACK_PAGE_COLOURS['--page-grey'][1] . ';';
+        $t->assert_text_contains($test_name, strstr($head, $light_grey) ?: '', implode(' ', def::COLOR_MODE_COLOURS));
+        $test_name = '... without asking the browser';
+        $t->assert_text_not_contains($test_name, $head, $dark_query);
+        $nav = $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME);
+        $test_name = '... and the switch to the light mode in the user menu';
+        $t->assert_text_contains($test_name, $nav, $html->esc(msg_id::NAVBAR_LIGHT_MODE->text()));
+        $test_name = '... and to the dark mode';
+        $t->assert_text_contains($test_name, $nav, $html->esc(msg_id::NAVBAR_DARK_MODE->text()));
+        $test_name = '... but not to the color mode';
+        $t->assert_text_not_contains($test_name, $nav, $html->esc(msg_id::NAVBAR_COLOR_MODE->text()));
         // a user who follows the browser gets both switches, of which the css shows the one to the other mode
         $ui_sys->cfg = new config_ui($t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_BROWSER)->api_json([api_types::INCL_PHRASES]));
         $nav = $html->navbar(views::WORD_ID, $nav_url, users::SYSTEM_TEST_NAME);
@@ -2623,7 +2665,7 @@ class base_ui_tests
 
         $url = $html->url_back(views::WORD_ADD_DETAIL_ID);
         $target = '<h6>YesNo test</h6><a href="/http/view.php&confirm=1" title="Yes">Yes</a>/<a href="/http/view.php&confirm=-1" title="No">No</a>';
-        $target = '<h6></h6><a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=1">yes</a>/<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=-1">no</a>';
+        $target = '<h6></h6><a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=1">Yes</a>/<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ADD_DETAIL_ID . '&amp;confirm=-1">No</a>';
         $result = (new button($url, $url_arr))->yes_no();
         $t->assert(", btn_yesno", $result, $target);
 
@@ -3569,6 +3611,22 @@ class base_ui_tests
         $url_map->standard_url_to_pod($no_map_url, $pod_msg);
         $t->assert_true($test_name, $pod_msg->has_msg_id(msg_id::URL_MAP_MISSING));
 
+    }
+
+    /**
+     * @param string $htaccess the text of a .htaccess e.g. of the docroot
+     * @return string the type that the .htaccess gives to the files without extension that it allows by their names
+     *                e.g. text/html, '' if it gives them none, so that apache sends them without a type
+     */
+    private function forward_page_type(string $htaccess): string
+    {
+        $result = '';
+        if (preg_match(self::HTACCESS_NAMES_BLOCK, $htaccess, $block) === 1) {
+            if (preg_match(self::HTACCESS_FORCE_TYPE, $block[1], $type) === 1) {
+                $result = $type[1];
+            }
+        }
+        return $result;
     }
 
     /**

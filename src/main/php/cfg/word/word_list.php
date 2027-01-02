@@ -991,8 +991,10 @@ class word_list extends sandbox_list_named
         $lib = new library();
         foreach ($del_wrd_ids as $del_wrd_id) {
             if ($del_wrd_id > 0) {
-                if (in_array($del_wrd_id, $this->ids())) {
-                    $del_pos = array_search($del_wrd_id, $this->ids());
+                // the key and not the position, which differ after the first word has been removed
+                $pos_lst = $this->id_pos_lst();
+                if (array_key_exists($del_wrd_id, $pos_lst)) {
+                    $del_pos = $pos_lst[$del_wrd_id];
                     log_debug('exclude (' . $this->get_by_key($del_pos, $msg)?->name() . ')');
                     $this->unset($del_pos);
                 }
@@ -1216,7 +1218,6 @@ class word_list extends sandbox_list_named
         // loop over the words and add only the scaling words to the result list
         foreach ($this->lst() as $wrd) {
             if ($wrd->is_scaling()) {
-                $wrd->usr = $this->get_user(); // review: should not be needed
                 $result->add_obj($wrd);
                 log_debug('found (' . $wrd->name() . ')');
             } else {
@@ -1616,10 +1617,9 @@ class word_list extends sandbox_list_named
           ar sort($time_lst);
           $time_keys = array_keys($time_lst);
           $wrd_id = $time_keys[0];
-          $wrd = New word_ui;
+          $wrd = new word($this->get_user());
           if ($wrd_id > 0) {
             $wrd->id = $wrd_id;
-            $wrd->usr = $this->get_user();
             $wrd->load();
           }
         }

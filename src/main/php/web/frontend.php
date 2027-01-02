@@ -268,6 +268,10 @@ class frontend
     const string PAR_VIEW_ID = 'view'; // if the user has selected a special view, use it
     // the php errors that end a request e.g. the time or the memory limit
     const array FATAL_ERRORS = [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_PARSE];
+    // the seconds of php time for a page (http/view.php): the server page of a big calculator calculates the page
+    // again for each cell of its sensitivity table like its pdf report, which can take more than the 30 seconds of
+    // max_execution_time; set only by the entry script, because a limit would also end a long test run
+    const int MAX_PAGE_TIME_SEC = calculator_report::MAX_TIME_SEC;
 
     // the lists whose api answers are cached (see db_cache_page::api_key)
     const array API_CACHED_LISTS = [phrase_list_ui::class, value_list_ui::class, result_list_ui::class];
@@ -1371,7 +1375,8 @@ class frontend
      *
      * @param array $url_array the parsed url as an array
      * @param user_message_ui $msg_ui to enrich with potential errors; carries the requesting user
-     * @param data_object $dto the frontend cache used to reduce the backend loading
+     * @param data_object $dto the frontend cache used to reduce the backend loading, with the types (typ_lst_cache)
+     *                         that the components read, else the page is only an error
      * @param bool $test_mode true to render a reproducible page without backend calls
      * @return string the html code to show the page to the user
      */
@@ -1445,9 +1450,17 @@ class frontend
         // use the default start view if neither a view nor an object is set
         $view = self::default_view_id($view, $id);
 
-        // the view cache must be loaded (via load_cache or load_dummy_cache_from_test_resources) before rendering
+        // the view cache must be loaded (via load_cache or load_dummy_cache_from_test_resources) before rendering,
+        // because the view is selected by it, and the request cache of the page must have the types, because the
+        // components read them from it, e.g. $ui->dto like http/view.php; the page is then only the error text, so the
+        // message is not ok and url_to_html_cached does not cache it
         if ($this->dto?->typ_lst_cache == null) {
+            $msg_ui->set_not_ok();
             return log_err('frontend view cache not loaded before url_to_html for view "' . $view . '"',
+                'frontend->url_to_html');
+        } elseif ($dto->typ_lst_cache == null) {
+            $msg_ui->set_not_ok();
+            return log_err('request cache without types given to url_to_html for view "' . $view . '"',
                 'frontend->url_to_html');
         }
 
@@ -2133,12 +2146,14 @@ class frontend
      * - a request that changes data is always rendered live
      * - for a user without own data changes (uses_sandbox is false)
      *   the cached html page is served if available and created if it is missing
+     *   and its rendering has reported no problem
      * - for a user with own data changes (uses_sandbox is true)
      *   the cached html page is served immediately with a refresh flag
      *   and the rendering of the user specific page is requested as a backend job
      *
      * @param array $url_array the parsed url as an array
-     * @param user_message_ui $msg_ui to enrich with potential errors; carries the requesting user with the uses_sandbox flag loaded
+     * @param user_message_ui $msg_ui to enrich with potential errors; carries the requesting user with the uses_sandbox
+     *                                flag loaded
      * @param bool $is_action true if the request has changed data so the result must be rendered live
      * @param data_object $dto the frontend cache used to reduce the backend loading for the html code creation
      * @return string the html code to show the page to the user
@@ -2201,7 +2216,15 @@ class frontend
                 $result = $this->url_to_html($url_array, $msg_ui, $dto);
                 // the time of this message is the rendering, so that the next one is only the cache write
                 log_debug('page rendered for ' . $url_key, url_var::DEBUG_LEVEL_MAIN_STEP);
-                $this->save_html_page($cac_page, $url_key, $result, $usr_id);
+                // a page with a problem e.g. a data api answer that ran out of time lacks its data, so it is shown
+                // with its message, but not cached, because the cache would show it without the message to every
+                // later request (like the api answer of a failed request, see db_cache_page)
+                if ($msg_ui->is_ok()) {
+                    $this->save_html_page($cac_page, $url_key, $result, $usr_id);
+                } else {
+                    log_debug('page not cached for ' . $url_key . ' because of its message',
+                        url_var::DEBUG_LEVEL_MAIN_STEP);
+                }
             }
         } else {
             if ($cached_html !== null) {
@@ -3497,8 +3520,8 @@ class frontend
             // no database row, so the following page cannot show the object by its id (an add has
             // none and a test render never loads by id); the posted field values are kept in the
             // url instead, so that the page shows the object as it would have been written rather
-            // than an empty object
-            $back_url = array_merge($this->url_object_values($url_array), $back_url);
+            // than an empty object; array_merge would renumber the keys with only digits e.g. the exclusion
+            $back_url = array_replace($this->url_object_values($url_array), $back_url);
         }
         return $back_url;
     }
@@ -3963,10 +3986,15 @@ class frontend
             $msg_db = new backend_user_message($usr_db); // a buffer of the backend import that is merged back into the message of the page
             $imp = new import();
             $imp->usr = $usr_db;
-            // the import writes its progress for the console, which is no part of the page
-            ob_start();
-            $imp->put_json(json_encode($json), $msg_db);
-            ob_end_clean();
+            if ($imp->put_permitted($msg_db)) {
+                // the import writes its progress for the console, which is no part of the page
+                ob_start();
+                $imp->put_json(json_encode($json), $msg_db);
+                ob_end_clean();
+            } else {
+                // without a message the refused import would be shown as done
+                $msg_db->add(msg_id::REQUEST_NOT_PERMITTED, []);
+            }
             $msg_ui->merge($map->convertMsgToUi($msg_db));
             if ($msg_db->is_ok()) {
                 $msg_ui->add(msg_id::WIKIDATA_IMPORTED, [], true);

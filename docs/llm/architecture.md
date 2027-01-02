@@ -48,7 +48,7 @@ src/test/php/
   unit_read/    ← DB read tests
   unit_write/   ← DB read+write tests
   unit_ui/      ← page-based UI snapshot tests
-  PHPUnit/      ← PHPUnit-compatible tests (nascent)
+  PHPUnit/      ← PHPUnit tests (no DB), the preferred way of testing
   utils/        ← test infrastructure (test_base, test_cleanup, all_tests)
   create/       ← test object factories (test_words, test_verbs, etc.)
   const/        ← test path constants
@@ -126,6 +126,13 @@ its link cannot.
 **User Sandbox**: Every main object (`word`, `triple`, `value`, `formula`,
 `view`, `component`) extends the `sandbox` hierarchy. Changes by one user never
 overwrite shared data; user-specific overrides are stored in `*_user` tables.
+
+**A private object is hidden, an own number is not**: only the owner, an admin and
+a system user may read a non-public object (`is_readable_by`). A value exists only
+once per phrase group, so another user can have an own number for a private value
+and sees only the fields of the own user row (`value_base::reduce_to_readable`,
+which every read of a value for a user must call instead of `is_readable_by`).
+Only the owner can make the object public: the user row never stores `public` for it.
 
 **Admin protection does not block user changes**: an object protected at admin
 level (or higher) can still be changed by a normal user — the change creates

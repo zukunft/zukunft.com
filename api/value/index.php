@@ -88,7 +88,7 @@ if ($db_con->is_open()) {
             $val->load_objects($msg);
             // do not disclose another user's private/personal value loaded by id (idor); the same
             // neutral message as a missing id, so the response does not confirm the value exists
-            if (!$val->is_readable_by($usr)) {
+            if (!$val->reduce_to_readable($load_usr, $msg)) {
                 $msg->add_message_text('value id is missing');
             } else {
                 $result = $val->api_json($typ_lst, $msg, $load_usr);

@@ -251,6 +251,8 @@ class view_exe extends view_base
         $result = '';
         if ($this->cmp_lst->is_empty()) {
             $this->log_debug('no components for ' . $this->dsp_id());
+        } elseif ($cfg == null) {
+            $this->log_err('frontend data object is missing');
         } else {
             $row = '';
             // the standard is that each component has its own row
@@ -317,9 +319,6 @@ class view_exe extends view_base
                         $result .= $html->add_style($row, $style_id);
                         $row = '';
                     }
-                }
-                if ($cfg == null) {
-                    $this->log_err('frontend data object is missing');
                 }
                 // if a row contains something else than standard form components
                 // it needs to be grouped into a row by explicit components

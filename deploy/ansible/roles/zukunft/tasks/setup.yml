@@ -8,7 +8,9 @@
   register: zukunft_pg_tables
   when: zukunft_initial_install | bool and zukunft_db == 'postgres'
 
-- name: Count the tables of the zukunft mariadb database before the initial install
+# the name of each task of mariadb says that it is skipped for postgres, so that the log of a postgres install does not
+# look like an install of mariadb
+- name: Count the tables of the zukunft mariadb database before the initial install, skipped for postgres
   community.mysql.mysql_query:
     login_db: "{{ zukunft_db_name }}"
     login_unix_socket: "{{ zukunft_mariadb_socket }}"
@@ -40,14 +42,14 @@
     query: "DROP SCHEMA public CASCADE; CREATE SCHEMA public AUTHORIZATION {{ zukunft_db_user }}"
   when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'postgres'
 
-- name: Remove the mariadb database that is to be recreated
+- name: Remove the mariadb database that is to be recreated, skipped for postgres
   community.mysql.mysql_db:
     name: "{{ zukunft_db_name }}"
     state: absent
     login_unix_socket: "{{ zukunft_mariadb_socket }}"
   when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'mariadb'
 
-- name: Create the empty mariadb database again
+- name: Create the empty mariadb database again, skipped for postgres
   community.mysql.mysql_db:
     name: "{{ zukunft_db_name }}"
     encoding: utf8mb4

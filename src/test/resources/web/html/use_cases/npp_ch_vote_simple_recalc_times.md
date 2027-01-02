@@ -9,11 +9,11 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
 | html size (kB) | 20 | 636 | 636 | 1.0 |
-| load until the test script (ms) | 26.18 | 61.82 | 188.96 | 3.2 |
-| - calc page build (ms) | | 34.06 | 78.70 | 2.3 |
-| test call of the page load (ms) | 45.31 | 75.71 | 275.77 | 3.6 |
-| test call of the edits (ms) | 129.11 | 203.40 | 432.56 | 2.1 |
-| test call of the parts of an edit (ms) | 63.42 | 138.47 | 211.29 | 2.4 |
+| load until the test script (ms) | 30.66 | 63.04 | 48.36 | 1.3 |
+| - calc page build (ms) | | 32.70 | 21.12 | 1.5 |
+| test call of the page load (ms) | 53.27 | 87.15 | 63.72 | 1.4 |
+| test call of the edits (ms) | 111.64 | 148.15 | 149.00 | 1.1 |
+| test call of the parts of an edit (ms) | 61.29 | 156.54 | 117.32 | 1.3 |
 | fields measured | 3 | 3 | 3 | 1.0 |
 | fields not measured | 0 | 0 | 0 | 1.0 |
 
@@ -21,15 +21,15 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| Construction cost | 0.50 | 5.73 | 11.5 | 27.06 | 4.7 |
-| Interest rate | 0.48 | 4.34 | 9.0 | 8.67 | 2.0 |
-| Capacity | 0.49 | 4.17 | 8.5 | 7.95 | 1.9 |
+| Construction cost | 0.46 | 4.37 | 9.4 | 5.16 | 2.2 |
+| Interest rate | 0.47 | 3.73 | 7.9 | 2.91 | 1.7 |
+| Capacity | 0.42 | 3.54 | 8.4 | 2.64 | 1.6 |
 
 ## Mean time of an edit of these fields
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| mean | 0.49 | 4.75 | 9.7 | | ! |
+| mean | 0.45 | 3.88 | 8.6 | 3.57 | 1.7 |
 
 ## Most time consuming parts of the generated page by an edit of Construction cost
 
@@ -37,25 +37,25 @@ The steps that the page measures, each with the parts that it calls (2):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 5.74 |
-| calc recalculate | step | 2.00 | 2.92 |
+| calc result panel | step | 2.00 | 6.60 |
+| calc recalculate | step | 2.00 | 3.08 |
 
 The functions and the html by their own time without the functions that they call (10 of 107):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| searchCellCandidates | function | 74.00 | 6.42 |
-| hasAll | function | 27296.00 | 3.82 |
-| allKinds | function | 24.00 | 0.88 |
-| calculated | function | 148.00 | 0.84 |
-| sorted | function | 236.00 | 0.56 |
-| redrawSimplePage | function | 2.00 | 0.38 |
-| property | function | 714.00 | 0.36 |
-| cellEntry | function | 338.00 | 0.36 |
-| decimalsOf | function | 10.00 | 0.34 |
-| signed | function | 548.00 | 0.34 |
+| searchCellCandidates | function | 74.00 | 6.90 |
+| hasAll | function | 27296.00 | 3.78 |
+| allKinds | function | 24.00 | 0.96 |
+| property | function | 714.00 | 0.78 |
+| calculated | function | 148.00 | 0.72 |
+| sorted | function | 236.00 | 0.64 |
+| cellEntry | function | 338.00 | 0.54 |
+| decimalsOf | function | 10.00 | 0.50 |
+| redrawSimplePage | function | 2.00 | 0.42 |
+| product | function | 430.00 | 0.30 |
 
-## Most time consuming parts of the sample by an edit of Construction cost
+## Most time consuming parts of the sample by an edit of Interest rate
 
 The functions and the html by their own time without the functions that they call (0 of 0):
 

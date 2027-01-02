@@ -1693,6 +1693,25 @@
             return result;
         }
 
+        /* the json of the answer; an error status shows the message of the pod, e.g. the name that is not found,
+           and only without a message the status */
+        function answerJson(response, onStatus) {
+            return apiStatus.answerText(response, onStatus).then(function (text) {
+                let json = null;
+                try {
+                    json = JSON.parse(text);
+                } catch (e) {
+                    if (response.ok) {
+                        throw e;
+                    }
+                }
+                if (!response.ok) {
+                    throw new Error((json && json.message) ? String(json.message) : txt(TXT.podAnswered, {[VAR.value]: response.status}));
+                }
+                return json;
+            });
+        }
+
         function save() {
             const btn = document.getElementById('btnSave');
             const message = putMessage();
@@ -1703,16 +1722,10 @@
                 headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()}),
                 body: JSON.stringify(message)
             }).then(function (response) {
-                let result = null;
-                if (response.ok) {
-                    /* the step of a slow save on the button until the answer */
-                    result = apiStatus.answerText(response, function (status) {
-                        btn.textContent = txt(TXT.saving) + ' ' + status;
-                    }).then(JSON.parse);
-                } else {
-                    throw new Error(txt(TXT.podAnswered, {[VAR.value]: response.status}));
-                }
-                return result;
+                /* the step of a slow save on the button until the answer */
+                return answerJson(response, function (status) {
+                    btn.textContent = txt(TXT.saving) + ' ' + status;
+                });
             }).then(function (json) {
                 if (!json || json.body === undefined || (json.message && String(json.message) !== '')) {
                     throw new Error((json && json.message) ? String(json.message) : txt(TXT.podAnswered, {[VAR.value]: 'invalid response'}));
@@ -1911,18 +1924,17 @@
 
         /* read another page phrase from the pod with one phraseData call */
         function loadPhrase(name) {
-            const url = API_PHRASE_DATA + '?name=' + encodeURIComponent(name) + '&pw=pwf&is=1';
+            /* k is url_var::NAME */
+            const url = API_PHRASE_DATA + '?k=' + encodeURIComponent(name) + '&pw=pwf&is=1';
             fetch(url, {headers: apiStatus.headers()}).then(function (response) {
-                let result = null;
-                if (response.ok) {
-                    /* the step of a slow load as a toast until the answer */
-                    result = apiStatus.answerText(response, toast).then(JSON.parse);
-                } else {
-                    throw new Error(txt(TXT.podAnswered, {[VAR.value]: response.status}));
-                }
-                return result;
+                /* the step of a slow load as a toast until the answer */
+                return answerJson(response, toast);
             }).then(function (doc) {
-                boot(doc);
+                if (doc && typeof doc.message === 'string' && doc.message !== '' && !doc.body && !doc.words) {
+                    throw new Error(doc.message);
+                }
+                const payload = (doc && doc.body) ? doc.body : doc;
+                boot(payload);
                 toast(txt(TXT.loaded, {[VAR.phrase]: model.page || name}));
             }).catch(function (e) {
                 toast(txt(TXT.loadFailed, {[VAR.phrase]: name, [VAR.value]: e.message}));

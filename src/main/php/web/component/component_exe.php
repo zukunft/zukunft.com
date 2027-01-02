@@ -52,6 +52,7 @@ include_once html_paths::EXECUTE . 'ui_im_export.php';
 include_once html_paths::EXECUTE . 'ui_link.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::SANDBOX . 'combine_named.php';
@@ -83,6 +84,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\ui_im_export;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_link;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
@@ -171,28 +173,6 @@ class component_exe extends component
 
         $result = '';
 
-        // get the default values
-        // TODO Prio 2 call only when needed
-        $phr_lst = new phrase_list();
-        $phr_lst->load_fallback($msg);
-        if ($cfg != null) {
-            if ($cfg->has_phrases()) {
-                $phr_lst = $cfg->phrase_list();
-            }
-        }
-        $log_lst = new change_log_list();
-        $log_lst->load_fallback();
-        if ($cfg != null) {
-            if ($cfg->has_changes()) {
-                $log_lst = $cfg->change_log();
-            }
-        }
-        $err_lst = new sys_log_list();
-        if ($cfg != null) {
-            if ($cfg->has_sys_log()) {
-                $err_lst = $cfg->sys_log_list();
-            }
-        }
         // the given data of the admin dashboard columns and the views of the process catch, which are empty without a context
         $adm_dto = $cfg ?? new data_object();
 
@@ -209,13 +189,10 @@ class component_exe extends component
         $log = new ui_log();
 
         // list of all possible view components
-        $t_id = $this->type_id($msg);
-        if ($t_id == 17) {
-            log_info('');
-        }
-        $tc_id = $this->type_code_id($cfg->typ_lst_cache, $msg);
+        $typ_lst = $cfg?->typ_lst_cache;
+        $tc_id = $this->type_code_id($typ_lst, $msg);
         // get the style code id from the component
-        $style = $this->style_code_id($cfg->typ_lst_cache, $msg);
+        $style = $this->style_code_id($typ_lst);
         // a component styled "all rows" shows every row of its list, e.g. the result chain of a
         // use case page, unless the url of the page names a list size (docs/llm/frontend.md)
         if ($style == view_styles::ALL_ROWS and !array_key_exists(url_var::DISPLAY_LIST_SIZE, $url_arr)) {
@@ -250,8 +227,8 @@ class component_exe extends component
             component_types::FORM_FIELD_UI_MSG => $form->form_field_ui_msg($dbo),
 
             // select object fields
-            component_types::FORM_SELECT_PHRASE => $form->form_phrase($dbo, $form_name, $msg, $this->code_id, $phr_lst, $test_mode),
-            component_types::FORM_SELECT_PHRASES => $form->form_phrases($dbo, $form_name, $this->code_id, $phr_lst, $test_mode),
+            component_types::FORM_SELECT_PHRASE => $form->form_phrase($dbo, $form_name, $msg, $this->code_id, $this->phrase_list_or_fallback($cfg, $msg), $test_mode),
+            component_types::FORM_SELECT_PHRASES => $form->form_phrases($dbo, $form_name, $this->code_id, $this->phrase_list_or_fallback($cfg, $msg), $test_mode),
             component_types::FORM_SELECT_VERB => $form->form_verb($dbo, $form_name, $msg, $cfg->typ_lst_cache),
             component_types::FORM_SELECT_VERBS => $form->form_verbs($dbo, $form_name, $msg, $cfg->typ_lst_cache),
             component_types::FORM_SELECT_SOURCE => $form->form_source($dbo, $form_name, $msg, $cfg->source_list(), $pattern, $test_mode),
@@ -264,8 +241,8 @@ class component_exe extends component
             component_types::FORM_SELECT_VALUES => $form->form_values($dbo, $form_name, $cfg->value_list()),
             component_types::FORM_SELECT_FORMULA => $form->form_formula($dbo, $form_name, $cfg->formula_list()),
             component_types::FORM_SELECT_FORMULAS => $form->form_formulas($dbo, $form_name, $cfg->formula_list()),
-            component_types::FORM_SELECT_TERM => $form->form_term($dbo, $form_name, $this->code_id, $phr_lst, $test_mode),
-            component_types::FORM_SELECT_TERMS => $form->form_terms($dbo, $form_name, $this->code_id, $phr_lst, $test_mode),
+            component_types::FORM_SELECT_TERM => $form->form_term($dbo, $form_name, $this->code_id, $this->phrase_list_or_fallback($cfg, $msg), $test_mode),
+            component_types::FORM_SELECT_TERMS => $form->form_terms($dbo, $form_name, $this->code_id, $this->phrase_list_or_fallback($cfg, $msg), $test_mode),
             component_types::FORM_SELECT_RESULT => $form->form_result($dbo, $form_name, $cfg->result_list()),
             component_types::FORM_SELECT_RESULTS => $form->form_results($dbo, $form_name, $cfg->result_list()),
             component_types::FORM_SELECT_VIEW => $form->form_view($dbo, $form_name, $msg, $select->view_list_for($dbo, $msg, $cfg)),
@@ -469,7 +446,7 @@ class component_exe extends component
             component_types::SYSTEM_BODY_VALUE_DETAIL => $page->value_details($dbo, $msg, $cfg, $test_mode, $url_arr),
             component_types::SYSTEM_BODY_RESULT_EXPLAIN => $page->result_explain(),
             component_types::SYSTEM_BODY_FORMULA_TEST => $page->formula_test(),
-            component_types::SYSTEM_BODY_SANDBOX => $page->sandbox($msg, $log_lst, $test_mode, $url_arr),
+            component_types::SYSTEM_BODY_SANDBOX => $page->sandbox($msg, $this->change_log_or_fallback($cfg), $test_mode, $url_arr),
             component_types::SYSTEM_BODY_UNDO => $page->undo(),
             component_types::SYSTEM_BODY_USER_SETTINGS => $page->user_setting(),
             component_types::SYSTEM_BODY_PROCESS => $page->process(),
@@ -487,7 +464,7 @@ class component_exe extends component
             // components for user views
 
             // select
-            component_types::SELECT_PHRASE => $select->phrase_select($dbo, $form_name, $phr_lst),
+            component_types::SELECT_PHRASE => $select->phrase_select($dbo, $form_name, $this->phrase_list_or_fallback($cfg, $msg)),
             component_types::SELECT_VIEW => $select->view_select($dbo, $form_name, $msg, $cfg),
 
             // related
@@ -577,10 +554,10 @@ class component_exe extends component
             component_types::RESULTS_RELATED => $list->results_related($dbo, $msg, $cfg, $url_arr),
             component_types::PHRASES_RELATED => $list->phrases_related($msg, $this->list_phrase($dbo, $cfg, $msg, $test_mode), $cfg),
             component_types::BUTTON_REQUEST => $form->button_request($msg),
-            component_types::SYSTEM_CHANGE_LOG => $log->system_change_log($dbo, $log_lst, $msg, $url_arr, $test_mode),
-            component_types::CHANGE_LOG_TABLE_PURE => $log->change_log_table_pure($dbo, $log_lst, $msg, $test_mode),
-            component_types::USER_SYSTEM_ERRORS => $log->user_system_errors($err_lst, $msg, $this->ui_msg_code_id),
-            component_types::ALL_USER_OVERWRITES => $log->all_user_overwrites($dbo, $log_lst, $msg, $test_mode, $this->ui_msg_code_id, $url_arr),
+            component_types::SYSTEM_CHANGE_LOG => $log->system_change_log($dbo, $this->change_log_or_fallback($cfg), $msg, $url_arr, $test_mode),
+            component_types::CHANGE_LOG_TABLE_PURE => $log->change_log_table_pure($dbo, $this->change_log_or_fallback($cfg), $msg, $test_mode),
+            component_types::USER_SYSTEM_ERRORS => $log->user_system_errors($this->sys_log_or_fallback($cfg), $msg, $this->ui_msg_code_id),
+            component_types::ALL_USER_OVERWRITES => $log->all_user_overwrites($dbo, $this->change_log_or_fallback($cfg), $msg, $test_mode, $this->ui_msg_code_id, $url_arr),
 
             // view relation only -
             component_types::SYSTEM_FIELD_PARENT_VIEW => $form->show_parent_view($dbo),
@@ -634,13 +611,13 @@ class component_exe extends component
 
             component_types::TEXT => $this->text(),
 
-            default => 'program code for component ' . $this->dsp_id() . ' of component type "' . $this->type_code_id($cfg->typ_lst_cache, $msg) . '" (id ' . $this->type_id($msg) . ') missing<br>'
+            default => 'program code for component ' . new html_base()->esc($this->dsp_id()) . ' of component type "' . new html_base()->esc($tc_id) . '" (id ' . $this->type_id($msg) . ') missing<br>'
         };
         $this->log_debug($this->dsp_id() . ' created');
 
         // TODO Prio 2 review
         if (str_starts_with($result, 'program code for component')) {
-            $this->log_err($result);
+            $this->log_err('program code for component ' . $this->dsp_id() . ' of component type "' . $tc_id . '" (id ' . $this->type_id($msg) . ') missing');
         }
 
         // a test page may stack many form parts that never share a real page; suffix this
@@ -757,6 +734,47 @@ class component_exe extends component
                 $result = $id < 0 ? new triple() : new word();
                 $result->load_by_id_with_related(abs($id), $msg);
             }
+        }
+        return $result;
+    }
+
+    /**
+     * @return phrase_list the request phrase list or the fallback list if the request cache has none
+     */
+    private function phrase_list_or_fallback(?data_object $cfg, user_message $msg): phrase_list
+    {
+        if ($cfg != null and $cfg->has_phrases()) {
+            $result = $cfg->phrase_list();
+        } else {
+            $result = new phrase_list();
+            $result->load_fallback($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @return change_log_list the request change log or the fallback list if the request cache has none
+     */
+    private function change_log_or_fallback(?data_object $cfg): change_log_list
+    {
+        if ($cfg != null and $cfg->has_changes()) {
+            $result = $cfg->change_log();
+        } else {
+            $result = new change_log_list();
+            $result->load_fallback();
+        }
+        return $result;
+    }
+
+    /**
+     * @return sys_log_list the request system log or an empty list if the request cache has none
+     */
+    private function sys_log_or_fallback(?data_object $cfg): sys_log_list
+    {
+        if ($cfg != null and $cfg->has_sys_log()) {
+            $result = $cfg->sys_log_list();
+        } else {
+            $result = new sys_log_list();
         }
         return $result;
     }

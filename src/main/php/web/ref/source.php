@@ -131,26 +131,24 @@ class source extends sandbox_code_id
         $msg->merge($map_msg);
         // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
         if ($map_msg->is_ok()) {
-            if (array_key_exists(url_var::URL, $url_array)) {
+            if ($this->has_text($url_array, url_var::URL, $msg)) {
                 $this->url = $url_array[url_var::URL];
             } else {
                 $this->url = null;
             }
-            if (array_key_exists(url_var::DOI, $url_array)) {
+            if ($this->has_text($url_array, url_var::DOI, $msg)) {
                 $this->doi = $url_array[url_var::DOI];
             } else {
                 $this->doi = null;
             }
-            if (($url_array[url_var::VIEW] ?? null) != null) {
-                $this->view_id = $url_array[url_var::VIEW];
+            if ($this->has_number($url_array, url_var::VIEW, $msg)) {
+                $this->view_id = (int)$url_array[url_var::VIEW];
             }
             // the source type field is posted as url_var::SOURCE_TYPE ('st'), not the generic
             // url_var::TYPE the parent reads, so capture it here to persist the type of the add form
             // (like the phrase type of a word)
-            if (array_key_exists(url_var::SOURCE_TYPE, $url_array)) {
-                if ($url_array[url_var::SOURCE_TYPE] != null) {
-                    $this->set_type_id($url_array[url_var::SOURCE_TYPE]);
-                }
+            if ($this->has_number($url_array, url_var::SOURCE_TYPE, $msg)) {
+                $this->set_type_id((int)$url_array[url_var::SOURCE_TYPE]);
             }
         }
         return $msg;
@@ -307,6 +305,10 @@ class source extends sandbox_code_id
     function to_url_array(user_message $msg): array
     {
         $url_array = parent::to_url_array($msg);
+        unset($url_array[url_var::TYPE]);
+        $url_array[url_var::SOURCE_TYPE] = $this->type_id($msg);
+        $url_array[url_var::URL] = $this->url;
+        $url_array[url_var::DOI] = $this->doi;
         $url_array[url_var::VIEW] = $this->view_id;
         return array_filter($url_array, fn($val) => !is_null($val) && $val !== '');
     }

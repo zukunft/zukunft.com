@@ -241,28 +241,30 @@ class result_list extends sandbox_list_value
     ): result_list
     {
         $res_lst = new result_list();
-        if ($dbo::class == formula::class) {
-            foreach ($this->lst() as $res) {
-                if ($res->calculated_by_formula($dbo)) {
-                    $res_lst->add_result($res);
+        if ($dbo !== null) {
+            if ($dbo::class == formula::class) {
+                foreach ($this->lst() as $res) {
+                    if ($res->calculated_by_formula($dbo)) {
+                        $res_lst->add_result($res);
+                    }
                 }
             }
-        }
-        if ($dbo::class == word::class or $dbo::class == triple::class) {
-            foreach ($this->lst() as $res) {
-                if ($res->has_phrase($dbo->phrase(), $msg)) {
-                    $res_lst->add_result($res);
+            if ($dbo::class == word::class or $dbo::class == triple::class) {
+                foreach ($this->lst() as $res) {
+                    if ($res->has_phrase($dbo->phrase(), $msg)) {
+                        $res_lst->add_result($res);
+                    }
                 }
             }
-        }
-        if ($dbo::class == value::class) {
-            // the results of a value are the results based on all its phrases, because the
-            // backend result_list::load_by_val selects them with 'and' (the default of
-            // load_by_phrase_list), unlike the similar values which share only one phrase
-            $phr_names = $dbo->grp->phr_lst()->names();
-            foreach ($this->lst() as $res) {
-                if (array_diff($phr_names, $res->grp->phr_lst()->names()) == []) {
-                    $res_lst->add_result($res);
+            if ($dbo::class == value::class) {
+                // the results of a value are the results based on all its phrases, because the
+                // backend result_list::load_by_val selects them with 'and' (the default of
+                // load_by_phrase_list), unlike the similar values which share only one phrase
+                $phr_names = $dbo->grp->phr_lst()->names();
+                foreach ($this->lst() as $res) {
+                    if (array_diff($phr_names, $res->grp->phr_lst()->names()) == []) {
+                        $res_lst->add_result($res);
+                    }
                 }
             }
         }

@@ -1621,20 +1621,29 @@ class import_convert_xbrl
     {
         $result = '';
         $folder_path = rtrim($folder, DIRECTORY_SEPARATOR);
-        $path = $folder_path . DIRECTORY_SEPARATOR . $file_name;
-        if (!is_file($path)) {
+        $safe_name = basename($file_name);
+        $path = $folder_path . DIRECTORY_SEPARATOR . $safe_name;
+        if ($safe_name !== $file_name or str_contains($file_name, "\0") or !is_file($path)) {
             $msg->add(msg_id::IMPORT_READ_ERROR, [
                 msg_id::VAR_FILE_TYPE => xbrl::FACTS_FILE_TYPE,
-                msg_id::VAR_FILE_NAME => $path,
+                msg_id::VAR_FILE_NAME => $folder_path . DIRECTORY_SEPARATOR . $file_name,
             ]);
         } else {
-            $json = $this->convert_facts(file_get_contents($path), $time, $msg);
-            $target = $folder_path . DIRECTORY_SEPARATOR
-                . basename($file_name, files::XML) . xbrl::FACTS_JSON_SUFFIX . files::JSON;
-            if (file_put_contents($target, $json . "\n") === false) {
-                $msg->add(msg_id::FILE_WRITE_FAILED, [msg_id::VAR_FILE_NAME => $target]);
+            $xml = file_get_contents($path);
+            if ($xml === false) {
+                $msg->add(msg_id::IMPORT_READ_ERROR, [
+                    msg_id::VAR_FILE_TYPE => xbrl::FACTS_FILE_TYPE,
+                    msg_id::VAR_FILE_NAME => $path,
+                ]);
             } else {
-                $result = $target;
+                $json = $this->convert_facts($xml, $time, $msg);
+                $target = $folder_path . DIRECTORY_SEPARATOR
+                    . basename($safe_name, files::XML) . xbrl::FACTS_JSON_SUFFIX . files::JSON;
+                if (file_put_contents($target, $json . "\n") === false) {
+                    $msg->add(msg_id::FILE_WRITE_FAILED, [msg_id::VAR_FILE_NAME => $target]);
+                } else {
+                    $result = $target;
+                }
             }
         }
         return $result;

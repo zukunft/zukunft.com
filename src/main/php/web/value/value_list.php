@@ -1662,6 +1662,9 @@ class value_list extends ListBase
             $row_head = $model->row_col->name_link() . $this->sort_icons($url_array, $model, $model->row_col->id(), false);
         }
         $header = $html->th($row_head);
+        // only the color mode shows a bar behind each number, so the html of the other modes has none
+        $is_color = $html->is_color_mode();
+        $bar_max = $is_color ? $this->bar_scales($model, $msg) : [];
         // the tier of a defined column says on which screens it is shown
         $col_style = [];
         foreach ($model->col_ids as $col_id) {
@@ -1670,6 +1673,9 @@ class value_list extends ListBase
             $unit_lst = $model->col_unit[$col_id] ?? new phrase_list();
             $tier = $this->column_tier($col_id, $phr->id(), $rel_lst, $unit_lst->ids());
             $col_style[$col_id] = $this->column_style($tier);
+            if ($is_color and array_key_exists($col_id, $model->col_phr)) {
+                $col_style[$col_id] = trim($col_style[$col_id] . ' ' . styles::NUMBER);
+            }
             $head_phr = $this->column_head($phr, $model->tbl_phr);
             $col_head = $this->column_header($model, $head_phr, $unit_lst);
             // a further column of the same phrase in another unit has no icons, because the
@@ -1692,8 +1698,10 @@ class value_list extends ListBase
             foreach ($model->col_ids as $col_id) {
                 // a phrase column names a phrase of the row, a value column its values
                 if (array_key_exists($col_id, $model->col_phr)) {
-                    $row .= $this->cell($model->cells[$row_key][$col_id] ?? [],
-                        $msg, $url_array, $col_style[$col_id], $with_variance, $calc_refines);
+                    $val_lst = $model->cells[$row_key][$col_id] ?? [];
+                    $bar = $this->bar_length($val_lst, $bar_max[$col_id] ?? 0.0, $msg);
+                    $row .= $this->cell($val_lst,
+                        $msg, $url_array, $col_style[$col_id], $with_variance, $calc_refines, $bar);
                 } else {
                     $row .= $html->td($this->phrase_cell($model, $row_key, $col_id, $url_array, $rel_lst), $col_style[$col_id]);
                 }
@@ -1713,6 +1721,68 @@ class value_list extends ListBase
             $rows .= $this->tr_more($model->rows_behind, $context_phr_lst, $pad_styles, $more_url);
         }
         return $with_border ? $html->tbl_design($rows, $url_array, $msg) : $html->tbl($rows, styles::TABLE_PUR);
+    }
+
+    /**
+     * the number of the longest bar per column: the biggest shown number of all columns with the same unit,
+     * so that e.g. the bar of a gain can be compared with the bar of a loss
+     *
+     * @param table_model $model the rows and columns of the table
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return array per value column id the biggest number, without the columns that have no common unit
+     */
+    private function bar_scales(table_model $model, user_message $msg): array
+    {
+        $unit_max = [];
+        $col_unit = [];
+        foreach ($model->value_col_ids() as $col_id) {
+            $unit_lst = $model->col_unit[$col_id] ?? new phrase_list();
+            $unit_ids = $unit_lst->ids();
+            // numbers without a common unit cannot be compared
+            if ($unit_ids != []) {
+                sort($unit_ids);
+                $unit = implode(',', $unit_ids);
+                $col_unit[$col_id] = $unit;
+                foreach ($model->shown_keys as $row_key) {
+                    $nbr = $this->bar_number($model->cells[$row_key][$col_id] ?? [], $msg);
+                    $unit_max[$unit] = max($unit_max[$unit] ?? 0.0, $nbr);
+                }
+            }
+        }
+        return array_map(fn($unit) => $unit_max[$unit] ?? 0.0, $col_unit);
+    }
+
+    /**
+     * @param array $val_lst the values of the cell
+     * @param float $max the number of the longest bar (see bar_scales), 0 for a column without bars
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return float|null the length of the bar from 0 to 1 or null if the cell has none
+     */
+    private function bar_length(array $val_lst, float $max, user_message $msg): ?float
+    {
+        $result = null;
+        if ($max > 0) {
+            $nbr = $this->bar_number($val_lst, $msg);
+            if ($nbr > 0) {
+                $result = $nbr / $max;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $val_lst the values of the cell
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return float the number that the bar of the cell shows, 0 for a negative number, a text or several numbers
+     */
+    private function bar_number(array $val_lst, user_message $msg): float
+    {
+        $result = 0.0;
+        [$centre_lst] = $this->sort_cell_values($val_lst, $msg);
+        if (count($centre_lst) == 1) {
+            $result = max(0.0, (float)$centre_lst[0]->number());
+        }
+        return $result;
     }
 
     /**
@@ -2182,6 +2252,7 @@ class value_list extends ListBase
      * @param string $style the css class of the column, which hides it on the screens its tier excludes
      * @param bool $with_variance false to leave out the variance bounds of the simple table
      * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines, so that each number opens the calculator that explains it best
+     * @param float|null $bar the length of the bar behind the number from 0 to 1, null for no bar
      * @return string the html of the cell, the centre values separated by a comma
      */
     private function cell(
@@ -2190,7 +2261,8 @@ class value_list extends ListBase
         array        $url_arr,
         string       $style,
         bool         $with_variance = true,
-        array        $calc_refines = []
+        array        $calc_refines = [],
+        ?float       $bar = null
     ): string
     {
         $html = new html_base();
@@ -2232,7 +2304,7 @@ class value_list extends ListBase
             }
         }
         $title = implode(', ', array_unique($title_lst));
-        return $html->td(implode(', ', $txt_lst), $style, 0, $title);
+        return $html->td(implode(', ', $txt_lst), $style, 0, $title, $bar);
     }
 
     /**
@@ -4228,8 +4300,7 @@ class value_list extends ListBase
                 }
 
                 // display the row differentiators
-                $sub_wrd->usr = $usr; // to be fixed in the lines before
-                log_debug("... get differentiator for " . $sub_wrd->id() . " and user " . $sub_wrd->usr->name . ".");
+                log_debug("... get differentiator for " . $sub_wrd->id() . " and user " . $usr->name . ".");
                 // get all potential differentiator words
                 $sub_wrd_lst = $sub_wrd->lst();
                 $differentiator_words = $sub_wrd_lst->differentiators_filtered($phr_lst_all);

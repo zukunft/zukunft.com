@@ -211,7 +211,7 @@ class value extends sandbox_value
         }
         // the nested source with the name is sent for a page request,
         // so the value default page can link the source
-        if (array_key_exists(json_fields::SOURCE, $json_array)) {
+        if (array_key_exists(json_fields::SOURCE, $json_array) and is_array($json_array[json_fields::SOURCE])) {
             $src = new source();
             $src->api_mapper($json_array[json_fields::SOURCE], $msg);
             $this->src = $src;
