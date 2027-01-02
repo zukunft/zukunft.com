@@ -87,6 +87,18 @@ final class WebUiListTest extends TestCase
         $test_name = '... but a page without values has no field';
         $fld_html = $list->value_input_fields($this->word(), $msg, $this->request_cache());
         $this->assertSame('', $fld_html, $test_name);
+
+        $test_name = 'a phrase name with html code is shown as text in the label';
+        $name = '<script>';
+        $val = new value();
+        $val->grp->add($wrd->phrase());
+        $val->grp->add(WebPhraseFixture::word_phrase(word_names::INHABITANT_ID, $name));
+        $val->number = self::INHABITANTS;
+        $wrd->val_lst = new value_list();
+        $wrd->val_lst->add($val, $msg);
+        $fld_html = $list->value_input_fields($wrd, $msg, $this->request_cache());
+        $this->assertStringContainsString(htmlspecialchars($name), $fld_html, $test_name);
+        $this->assertStringNotContainsString($name, $fld_html, $test_name);
     }
 
     public function test_sources_used(): void

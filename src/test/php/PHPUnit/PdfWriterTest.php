@@ -34,6 +34,60 @@ final class PdfWriterTest extends TestCase
     private const string TABLE_ROW = word_names::MATH . pdf_writer::TEXT_CELL_SEP . word_names::PI . "\n";
     private const string PAGE_TABLE = self::TABLE_HEAD . self::TABLE_ROW . "\n";
     private const string PAGE_TABLE_NO_HEAD = self::TABLE_ROW . "\n";
+    // a jpeg with only a frame header: after the start the length 11 and 8 bit, then the height and the width
+    // in two bytes each, one color component and the end of the image
+    private const string JPEG_HEAD = pdf_writer::JPEG_START . "\xC0\x00\x0B\x08";
+    private const string JPEG_END = "\x01\x01\x11\x00\xFF\xD9";
+    private const string PIXEL_ONE = "\x00\x01";
+    private const string PIXEL_NONE = "\x00\x00";
+    // a byte that is never part of an utf-8 text
+    private const string TEXT_INVALID = word_names::MATH . "\xFF ";
+    // the same text as the pdf shows it
+    private const string TEXT_SCRUBBED = word_names::MATH . '?';
+    // enough repeats for a text that is wider than the footer line
+    private const int FOOTER_LONG_REPEAT = 100;
+
+    public function test_image(): void
+    {
+        $test_name = 'a jpeg with a size is added';
+        $msg = new user_message();
+        $pdf = new pdf_writer($msg);
+        $is_added = $pdf->image(self::JPEG_HEAD . self::PIXEL_ONE . self::PIXEL_ONE . self::JPEG_END);
+        $this->assertTrue($is_added, $test_name);
+
+        $test_name = 'a jpeg without a width is refused, because the height is scaled by the width';
+        $msg = new user_message();
+        $pdf = new pdf_writer($msg);
+        $is_added = $pdf->image(self::JPEG_HEAD . self::PIXEL_ONE . self::PIXEL_NONE . self::JPEG_END);
+        $this->assertFalse($is_added, $test_name);
+
+        $test_name = 'a jpeg without a height is refused';
+        $msg = new user_message();
+        $pdf = new pdf_writer($msg);
+        $is_added = $pdf->image(self::JPEG_HEAD . self::PIXEL_NONE . self::PIXEL_ONE . self::JPEG_END);
+        $this->assertFalse($is_added, $test_name);
+    }
+
+    public function test_invalid_text(): void
+    {
+        $test_name = 'a text with an invalid byte is shown with a question mark and the text after it is unchanged';
+        $msg = new user_message();
+        $pdf = new pdf_writer($msg);
+        $pdf->text(self::TEXT_INVALID);
+        $pdf->text(self::TEXT_A);
+        $pdf->output();
+        $txt = $pdf->plain_text();
+        $this->assertSame(self::TEXT_SCRUBBED . "\n" . self::PAGE_A, $txt, $test_name);
+
+        $test_name = 'a long footer text with an invalid byte is cut behind the words that fit';
+        $msg = new user_message();
+        $pdf = new pdf_writer($msg);
+        $footer = str_repeat(self::TEXT_INVALID, self::FOOTER_LONG_REPEAT);
+        $pdf->set_footer($footer, '', fn(int $page, int $count): string => self::TEXT_A);
+        $pdf->output();
+        $txt = $pdf->plain_text();
+        $this->assertStringContainsString(self::TEXT_SCRUBBED . pdf_writer::FOOTER_CUT, $txt, $test_name);
+    }
 
     public function test_text_code(): void
     {

@@ -247,4 +247,11 @@ final class ArithmeticTest extends TestCase
         $this->assertNan($num, $test_name);
     }
 
+    public function test_mean_empty_and_sec_functions(): void
+    {
+        $this->assertTrue(is_nan(arithmetic::list_number('mean', [])));
+        $this->assertEqualsWithDelta(3.0, arithmetic::list_number('mean', [2.0, 4.0]), 1e-9);
+        $this->assertEqualsWithDelta(1.0, arithmetic::one_number('sec', 0.0), 1e-9);
+    }
+
 }

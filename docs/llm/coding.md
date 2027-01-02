@@ -96,7 +96,8 @@ The test scripts are in `test/`: `test_unit.php` (unit, no DB), `test.php` (all)
 `test.php` runs on a prod or test pod only once, as part of the initial `script/install.sh`, and is refused after it
 (`test_app::is_allowed`), so that no test changes the data of a live pod; a live pod is checked with e.g.
 `test_installation.php` or `test_unit.php`. All tests with their environment and impact: `docs/test_overview.md`.
-The db-free PHPUnit tests of `src/test/php/PHPUnit/` run only with `phpunit.xml.dist`, never with
+**PHPUnit is the preferred way of testing**: a new test that needs no database and no api is a PHPUnit test in
+`src/test/php/PHPUnit/`, which an LLM may run by `vendor/bin/phpunit`. It runs only with `phpunit.xml.dist`, never with
 `--no-configuration`. → `docs/llm/testing.md`
 
 **An LLM never runs the predefined test scripts in `/test/*` — especially not
@@ -111,6 +112,9 @@ reference issues, e.g. `fix auth flow as part of fix #232`.
 by a human first, so the LLM leaves the changes in the working tree, may suggest a commit
 message, and the developer reviews and commits. This also excludes `git commit --amend`,
 `git push`, a merge and a rebase.
+
+The request `check pull requests #<number>, #<number>` means: review each one, apply it to the working tree if there is
+no blocker, and fix and test it. → `docs/llm/check-pull-requests.md`
 
 ## Always-on rules
 
@@ -290,7 +294,7 @@ Detail and worked examples: `docs/llm/testing.md`.
 
 - Write the tests first — before the function body — for *every* function (including new ones). Cover *every* feature (each behaviour / branch / meaningful input), each with a positive *and* a negative test; one happy-path test, or testing only some features, counts as untested. → `docs/llm/testing.md`
 - The negative test asserts the *reported* outcome (`msg_id` / empty / `false`), never merely "no exception thrown".
-- Pick the tier by what the function does: pure → `unit/`; DB read → `unit_read/`; DB write/REST/cache → `unit_write/`.
+- Pick the tier by what the function does: pure → `PHPUnit/` (preferred); DB read → `unit_read/`; DB write/REST/cache → `unit_write/`.
 - Reading the local test database is allowed for every table, e.g. a `SELECT` for a diagnosis, but only while no test runs (see the next rules); writing to it is never allowed (no `INSERT`, `UPDATE`, `DELETE` or DDL, no `psql` or ad-hoc PHP probe that writes), because the program code always creates and fills the local test database completely, so every write goes through the standard model interface and the existing scripts in `/test`. → `docs/llm/testing.md`
 - When a cleanup deletes a test row it first deletes the row's change log entries via the `test_base` `cleanup_change_log*` helpers (core: `delete_change_log_of_obj`); a change log entry must never point to a deleted test row. → `docs/llm/testing.md`
 - Each change is tested upfront with `test/test_part.php`, because a full `test/test.php` run takes almost an hour on a normal pc: the report of a change always suggests `test/test_part.php` as the next run, after `test/reset_db.php` and `test/test_re_pin.php` if the change may shift an id, and the final run before a commit is always an error free `test/test.php`; activate the tests that are likely to break by the change in `a_selected_test::run`, one switchable line per test, so that every potential fail of the uncommitted changes is covered, and deactivate the tests of committed changes. → `docs/llm/testing.md`
@@ -342,6 +346,6 @@ What the LLM checks before it hands the changes over for the human review and co
 - Do **not** raise the micro version yet: raising the fourth part of `CODE_VERSION` / `UI_VERSION` in `version.txt` with every commit starts only after the next production release, which has not happened yet — until then `version.txt` stays unchanged. → `docs/llm/versions.md`
 - Raise the **minor** version (`0.0.3` → `0.0.4`, micro back to `.0`) whenever the json format or the database structure changes, because the minor version is the version of the exports and of the database (`def::PRG_VERSION` = `SYSTEM_MINOR_VERSION`); a raised minor version needs a matching database upgrade script in `db_check`. → `docs/llm/versions.md`
 - `version.txt` is the single source of the program version — never write a version literal anywhere else in the code; the database version at runtime comes from the config table, never from `config.yaml` or the config numbers. → `docs/llm/versions.md`
-- Never change `files::AUTO_UPDATE_TEST_FILES` (`src/test/php/const/files.php`); it must be `false` before every commit. An error free `test/test.php` with `true` is a valid final run, because each update of an expected file is reported as an error. → `docs/llm/testing.md`
+- Never change `files::AUTO_UPDATE_TEST_FILES` (`src/test/php/const/files.php`); it must be `false` before every commit. An error free `test/test.php` with `true` is a valid final run, because each update of an expected file is reported as an error; a silent update is acceptable only for an internal non-code file, if explicitly requested and listed in `docs/llm/testing.md`. → `docs/llm/testing.md`
 - No real secrets anywhere (source, fixtures, config, commit messages). Dummy passwords must be explicitly labelled; remove an accidentally-staged secret before committing, not in a follow-up.
 - `test/test_coding_rules.php` and `test/test.php` must run without error before committing, and the error free `test/test.php` is the final run before the commit; the developer runs them and the LLM fixes what they report.

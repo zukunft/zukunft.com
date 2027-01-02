@@ -301,27 +301,26 @@ class table_model
      */
     function sort_rows(?phrase_list $rel_lst): void
     {
-        usort($this->shown_keys, fn($a, $b) => $this->compare_rows((string)$a, (string)$b, $this->orders, $rel_lst));
-    }
-
-    /**
-     * @param string $row_key the key of the first row
-     * @param string $other_key the key of the second row
-     * @param array $orders per order the phrase id of the column and the condition, the prime order first
-     * @param phrase_list|null $rel_lst the phrases related to the page phrase, which link the phrases to their parents
-     * @return int negative if the first row comes first, positive if the second, 0 if every order leaves them equal
-     */
-    private function compare_rows(string $row_key, string $other_key, array $orders, ?phrase_list $rel_lst): int
-    {
-        $result = 0;
-        foreach ($orders as [$phr_id, $cond]) {
-            if ($result == 0) {
-                $result = $cond->compare(
-                    $this->sort_key($row_key, $phr_id, $cond, $rel_lst),
-                    $this->sort_key($other_key, $phr_id, $cond, $rel_lst));
+        $keys_by_row = [];
+        foreach ($this->shown_keys as $row_key) {
+            $key_str = (string)$row_key;
+            $row_keys = [];
+            foreach ($this->orders as [$phr_id, $cond]) {
+                $row_keys[] = $this->sort_key($key_str, $phr_id, $cond, $rel_lst);
             }
+            $keys_by_row[$key_str] = $row_keys;
         }
-        return $result;
+        usort($this->shown_keys, function ($a, $b) use ($keys_by_row): int {
+            $result = 0;
+            $a_keys = $keys_by_row[(string)$a];
+            $b_keys = $keys_by_row[(string)$b];
+            foreach ($this->orders as $i => [, $cond]) {
+                if ($result == 0) {
+                    $result = $cond->compare($a_keys[$i], $b_keys[$i]);
+                }
+            }
+            return $result;
+        });
     }
 
     /**

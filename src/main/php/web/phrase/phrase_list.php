@@ -2522,9 +2522,10 @@ class phrase_list extends sandbox_list_named
         if (!$del_lst->is_empty()) {
             // next line would work if array_intersect could handle objects
             // $this->lst = array_intersect($this->lst, $new_lst->lst());
+            $del_ids = array_flip($del_lst->id_lst());
             $remain_lst = new phrase_list();
             foreach ($this->lst() as $phr) {
-                if (!in_array($phr->id(), $del_lst->id_lst())) {
+                if (!isset($del_ids[$phr->id()])) {
                     $remain_lst->add_phrase($phr);
                 }
             }

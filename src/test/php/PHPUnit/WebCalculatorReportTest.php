@@ -5,13 +5,17 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_report;
 use Zukunft\ZukunftCom\main\php\web\html\pdf_writer;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value;
+use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 
 /**
- * the footer and the logo that the calculator report adds to its pdf
+ * the footer and the logo that the calculator report adds to its pdf and the exchange rates of its positions
  */
 final class WebCalculatorReportTest extends TestCase
 {
@@ -22,6 +26,13 @@ final class WebCalculatorReportTest extends TestCase
     private const string IMAGE_DRAW = '/' . pdf_writer::IMAGE_NAME . ' Do';
     // a logo file that the images of the pod do not have
     private const string LOGO_MISSING = word_names::MATH . '.jpg';
+    // the exchange rates of a page, of another page and of another source
+    private const float RATE_EUR = 0.9;
+    private const float RATE_EUR_OTHER = 0.95;
+    private const float RATE_EUR_DATED = 0.83;
+    private const float RATE_USD = 0.8;
+    // the id of the phrase "exchange rate", which only needs to differ from the ids of the other phrases
+    private const int EXCHANGE_RATE_ID = 1;
 
     private mixed $previousUiSys = null;
     private mixed $previousSys = null;
@@ -91,6 +102,105 @@ final class WebCalculatorReportTest extends TestCase
         $rpt->add_logo($pdf);
         $dropped = $sys->log_dropped;
         $this->assertSame(1, $dropped, $test_name);
+    }
+
+    public function test_rate(): void
+    {
+        $year = WebPhraseFixture::word_phrase(word_names::YEAR_2024_ID, word_names::YEAR_2024);
+        $eur = $this->rate_value(1, word_names::EUR_ID, word_names::EUR, self::RATE_EUR);
+        $usd = $this->rate_value(2, word_names::USD_ID, word_names::USD, self::RATE_USD);
+        $dated = $this->rate_value(3, word_names::EUR_ID, word_names::EUR, self::RATE_EUR_DATED, $year);
+        $eur_other = $this->rate_value(1, word_names::EUR_ID, word_names::EUR, self::RATE_EUR_OTHER);
+        $rpt = new calculator_report();
+        $rate = new ReflectionMethod($rpt, 'rate');
+
+        // the dated rate is the last value, so it would win if it was used
+        $test_name = 'the rate of a currency is the one without a date';
+        $lst = $this->counting_list([$eur, $usd, $dated]);
+        $eur_rate = $rate->invoke($rpt, calculator_report::EUR, $lst);
+        $this->assertSame(self::RATE_EUR, $eur_rate, $test_name);
+
+        $test_name = 'each currency has its own rate';
+        $usd_rate = $rate->invoke($rpt, word_names::USD, $lst);
+        $this->assertSame(self::RATE_USD, $usd_rate, $test_name);
+
+        $test_name = 'the base currency has the rate one without a value';
+        $base_rate = $rate->invoke($rpt, calculator_report::BASE_CURRENCY, $lst);
+        $this->assertSame(1.0, $base_rate, $test_name);
+
+        $test_name = 'the values are read only once for all positions of a page';
+        $reads = $lst->reads;
+        $this->assertSame(1, $reads, $test_name);
+
+        $test_name = 'another page has its own rates';
+        $lst_other = $this->counting_list([$eur_other]);
+        $other_rate = $rate->invoke($rpt, calculator_report::EUR, $lst_other);
+        $this->assertSame(self::RATE_EUR_OTHER, $other_rate, $test_name);
+
+        $test_name = 'a currency without a rate has none, also if another page has it';
+        $no_rate = $rate->invoke($rpt, word_names::USD, $lst_other);
+        $this->assertNull($no_rate, $test_name);
+
+        $test_name = 'a dated rate alone is not used';
+        $lst_dated = $this->counting_list([$dated]);
+        $dated_rate = $rate->invoke($rpt, calculator_report::EUR, $lst_dated);
+        $this->assertNull($dated_rate, $test_name);
+
+        // a clone, because it is the only new object, so php gives it the object id of the deleted page
+        $test_name = 'a page with the object id of a deleted page has its own rates';
+        $lst_deleted = clone $lst;
+        $deleted_id = spl_object_id($lst_deleted);
+        $rate->invoke($rpt, calculator_report::EUR, $lst_deleted);
+        unset($lst_deleted);
+        $lst_next = clone $lst_other;
+        $next_id = spl_object_id($lst_next);
+        $next_rate = $rate->invoke($rpt, calculator_report::EUR, $lst_next);
+        $this->assertSame($deleted_id, $next_id, $test_name);
+        $this->assertSame(self::RATE_EUR_OTHER, $next_rate, $test_name);
+    }
+
+    /**
+     * @param int $id the group id of the value
+     * @param int $currency_id the id of the phrase with the unit of the rate
+     * @param string $currency the code of the currency e.g. EUR
+     * @param float $number the value of one unit of the currency in the base currency
+     * @param phrase|null $date the date of a rate that the calculation does not use
+     * @return value the exchange rate as the api sends it
+     */
+    private function rate_value(int $id, int $currency_id, string $currency, float $number, ?phrase $date = null): value
+    {
+        $val = new value();
+        $val->set_id($id);
+        $val->number = $number;
+        $val->grp->add(WebPhraseFixture::word_phrase(self::EXCHANGE_RATE_ID, calculator_report::EXCHANGE_RATE));
+        $val->grp->add(WebPhraseFixture::word_phrase($currency_id, calculator_report::RATE_UNIT_PREFIX . $currency));
+        if ($date != null) {
+            $val->grp->add($date);
+        }
+        return $val;
+    }
+
+    /**
+     * @param value[] $values the values of the page
+     * @return value_list the values, which counts how often they are read
+     */
+    private function counting_list(array $values): value_list
+    {
+        $msg = new user_message(); // not reported: a fixture, whose values the asserts read
+        $result = new class extends value_list {
+            public int $reads = 0;
+
+            public function lst(): array
+            {
+                $this->reads++;
+                return parent::lst();
+            }
+        };
+        foreach ($values as $val) {
+            $result->add($val, $msg);
+        }
+        $result->reads = 0;
+        return $result;
     }
 
     /**

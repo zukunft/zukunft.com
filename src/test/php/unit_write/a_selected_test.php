@@ -412,23 +412,23 @@ class a_selected_test extends all_unit_tests
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
         //new lib_tests()->run($this);
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
-        //new math_tests()->run($this);
+        new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
-        //new system_tests()->run($this);
+        new system_tests()->run($this);
         // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
         //new config_tests()->run($this);
         // only an admin or the system saves an ip range, also by the import (security finding 3)
         //new ip_range_tests()->run($this);
         // every translation file has a text for every message e.g. the refused database reset
         // and the coverage report with the PHPUnit tests
-        //new coding_rule_tests()->run($this);
+        new coding_rule_tests()->run($this);
         // a page cut by the time limit of the pod does not replace the snapshot of the complete page
         // and the last loading step of a cut page names where the pod has stopped (log 2026-12-18_npp_page_loading.md)
         //new coding_rule_tests()->html_cut_page_tests($this);
         //new change_link_validation_tests()->run($this);
         // a database reset only in dev and no setup outside dev of a database that has tables
         // and the tests that write test rows only once on a test or prod pod
-        //new sql_tests()->run($this);
+        new sql_tests()->run($this);
         // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
         // that cannot be written is noted once per time window in the text error log and a text error log that cannot
         // be written in the log of php; the status line of a slow api call names the last data step and sql;
@@ -442,7 +442,8 @@ class a_selected_test extends all_unit_tests
         // and the role writes the pages of the pinned views in every initial install
         // and the copy of the prod database to test and the rules of the web application firewall
         // and only the process of the tests gets the password of the admin for the login of the web tests
-        //new install_steps_tests()->run($this);
+        // and the role and install.sh keep the pod awake while a test script runs (install of 2027-01-02)
+        new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
@@ -453,7 +454,8 @@ class a_selected_test extends all_unit_tests
         // and the detail of a calculator step in the progress line, built only if the line is written
         //new test_processes_tests()->run($this);
         // the PHPUnit tests within test.php, so that they count in docs/code_test_coverage.md
-        //new phpunit_tests()->run($this);
+        // and the exchange rates, the images and the invalid texts of a pdf report
+        new phpunit_tests()->run($this);
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         // and the delete of a link with another statement name than the add
@@ -519,13 +521,13 @@ class a_selected_test extends all_unit_tests
         // the translations of a reference via sandbox_translation (group translation wave 1)
         // and the user row of a reference without the type, the phrase and the source
         //new ref_tests()->run($this);
-        //new wikipedia_tests()->run($this);
+        new wikipedia_tests()->run($this);
         // the logged writes of sandbox_multi with the language of a translation (group translation wave 1)
         // and the source in the changed fields of a value compared with the standard row
         // and the pod settings without a database read
-        //new value_tests()->run($this);
+        new value_tests()->run($this);
         // the select of one table of the union of a value list by phrases names its table once e.g. value_list_big_by_phr
-        //new value_list_tests()->run($this);
+        new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
@@ -889,7 +891,8 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             // and the system formulas of api/typeLists ordered by their id
-            //new api_tests()->run($this);
+            // and the session renewed before the calculator pdf and the session check (install of 2027-01-02)
+            new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
 
@@ -906,7 +909,8 @@ class a_selected_test extends all_unit_tests
             // and the start of a plain page before the setup with the steps of the setup
             // and the escaped name of an object
             // and the color mode of the page head and the user menu
-            //new base_ui_tests()->run($this);
+            // and the back target of the login and signup form (#593)
+            new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
             // the url var of the user to edit, whose view id has moved to url_var::view_id
             //new user_ui_tests()->run($this);
@@ -915,7 +919,8 @@ class a_selected_test extends all_unit_tests
             // only the change or the delete of a word needs its id (url_is_change_action)
             // the verb edit icon only for an admin (security finding 6)
             // a list in the url is no name, no description and no plural
-            //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
+            // the back target, the link vars and the exclusion in the hidden fields of the confirm form (#593)
+            new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
@@ -927,7 +932,7 @@ class a_selected_test extends all_unit_tests
             //new phrase_list_ui_tests()->run($this);
             // a page url without id reports no missing id, only a change of a source without id does
             //new source_ui_tests()->run($this);
-            //new reference_ui_tests()->run($this);
+            new reference_ui_tests()->run($this);
             //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
@@ -962,13 +967,15 @@ class a_selected_test extends all_unit_tests
             // the operands of the frontend calculation found by the index of formula_calc
             // the verdict undecided that the editor preview of the NPP vote shows by default
             // and the phrase data seed of a guest compared without its user id and name
-            //new use_case_ui_tests()->run($this);
+            // and the escaped label of the value input fields
+            new use_case_ui_tests()->run($this);
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             // the pdf report of three children is unchanged by its new progress steps
-            //new phrase_data_ui_tests()->run($this);
+            new phrase_data_ui_tests()->run($this);
             // the login from the German start page returns to index_de.html
-            //new language_ui_tests()->run($this);
+            // and the confirm url of an undo
+            new language_ui_tests()->run($this);
             // task 6: the NPP page in German from the pod within the 30 s of php,
             // whose status line names the union of the values that runs e.g. value_list_by_phr_lst_all_p538
             //new language_ui_tests()->run_npp_ch_vote_pod($this);
@@ -1033,10 +1040,16 @@ class a_selected_test extends all_unit_tests
 
             // run the selected db write tests
             //new value_by_id_write_tests()->run($this);
+            // the private word of another user can neither be linked nor read by an update put message
+            new update_put_write_tests()->run_private($this);
+            // the private value of the owner is hidden from another user and never handed over
+            // after the value that the first user has removed, because its exclusion must not hide the value that is added again
+            new value_write_tests()->run_del_owner_change($this);
+            new value_write_tests()->run_private($this);
             //new update_put_write_tests()->run_use_case($this);
             //new update_put_write_tests()->run_npp_vote($this);
             //new update_put_write_tests()->run_notes_and_sources($this);
-            //new update_put_write_tests()->run_scenarios($this);
+            new update_put_write_tests()->run_scenarios($this);
             //new update_put_write_tests()->run_npp_links($this);
             // the test entries for the write tests like in test.php (all_unit_write_tests)
             //$t_db->create_test_db_entries($this);
@@ -1090,7 +1103,8 @@ class a_selected_test extends all_unit_tests
             //new export_write_tests()->run($this);
             // a user without login may not upload a json, a normal user may (log 2026-12-22_import_menu.md)
             //new import_upload_write_tests()->run($this);
-            //new ref_write_tests()->run($this);
+            // the references of an import are added only once (#574)
+            new ref_write_tests()->run($this);
             //new value_write_tests()->run($this);
             //new value_list_write_tests()->run($t);
             //new expression_write_tests()->run($this);
@@ -1129,7 +1143,7 @@ class a_selected_test extends all_unit_tests
             // and an update of the cached config writes no warning that the user ids do not match
             // and the import of a verb list with an existing verb
             // and the save refuses the ip range and the users of a normal user (log 2026-12-22_import_menu.md)
-            //new import_write_tests()->run($this);
+            new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor,
             // which needs the import right and a body within the import limit (security findings 3 and 17)
             //new import_write_tests()->run_api_json($this);

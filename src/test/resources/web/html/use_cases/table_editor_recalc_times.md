@@ -9,10 +9,10 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
 | html size (kB) | 109 | 242 | 242 | 1.0 |
-| load until the test script (ms) | 163.52 | 192.94 | 63.40 | 3.0 |
-| test call of the page load (ms) | 232.84 | 466.42 | 86.91 | 5.4 |
-| test call of the edits (ms) | 720.20 | 658.00 | 477.46 | 1.5 |
-| test call of the parts of an edit (ms) | 263.35 | 164.04 | 174.38 | 1.8 |
+| load until the test script (ms) | 50.08 | 44.18 | 44.60 | 1.2 |
+| test call of the page load (ms) | 70.09 | 69.66 | 92.29 | 1.3 |
+| test call of the edits (ms) | 462.32 | 407.92 | 364.08 | 1.3 |
+| test call of the parts of an edit (ms) | 98.70 | 93.21 | 76.25 | 1.4 |
 | fields measured | 10 | 10 | 10 | 1.0 |
 | fields not measured | 24 | 24 | 24 | 1.0 |
 
@@ -20,55 +20,55 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| Order rule | 7.91 | 25.08 | 3.2 | 10.27 | 2.4 |
-| Header label | 9.89 | 17.03 | 1.7 | 9.13 | 1.9 |
-| Level shown | 12.39 | 13.07 | 1.1 | 12.20 | 1.5 |
-| Direction | 7.95 | 12.88 | 1.6 | 9.82 | 1.5 |
-| Page size | 14.73 | 11.62 | 0.8 | 13.30 | 3.1 |
-| Row limit | 16.27 | 11.44 | 0.7 | 11.09 | 3.1 |
-| Row verb | 22.71 | 10.53 | 0.5 | 10.27 | 3.8 |
-| Frozen columns | 8.01 | 9.74 | 1.2 | 8.47 | 1.1 |
-| Empty rows | 10.36 | 9.26 | 0.9 | 11.23 | 2.0 |
-| Row label | 8.34 | 9.07 | 1.1 | 11.30 | 1.6 |
+| Level shown | 7.90 | 8.98 | 1.1 | 4.80 | 1.9 |
+| Header label | 5.45 | 7.75 | 1.4 | 4.54 | 1.7 |
+| Order rule | 5.57 | 7.74 | 1.4 | 4.10 | 1.9 |
+| Frozen columns | 5.79 | 7.63 | 1.3 | 4.27 | 1.8 |
+| Row verb | 5.34 | 7.25 | 1.4 | 4.50 | 1.6 |
+| Direction | 5.29 | 7.07 | 1.3 | 4.00 | 1.8 |
+| Row limit | 5.06 | 6.07 | 1.2 | 3.72 | 1.6 |
+| Row label | 5.44 | 5.57 | 1.0 | 3.97 | 1.5 |
+| Empty rows | 5.16 | 5.52 | 1.1 | 3.93 | 1.4 |
+| Page size | 5.35 | 5.47 | 1.0 | 3.81 | 1.4 |
 
 ## Mean time of an edit of these fields
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| mean | 11.86 | 12.97 | 1.1 | 10.71 | 1.9 |
+| mean | 5.64 | 6.91 | 1.2 | 4.16 | 1.7 |
 
-## Most time consuming parts of the generated page by an edit of Order rule
+## Most time consuming parts of the generated page by an edit of Level shown
 
-The functions and the html by their own time without the functions that they call (10 of 99):
-
-| part | kind | calls per edit | ms per edit |
-|---|---|---:|---:|
-| fmtNumber | function | 116.00 | 2.99 |
-| txt | function | 172.00 | 1.68 |
-| set innerHTML | html | 10.00 | 0.92 |
-| groupOf | function | 288.00 | 0.44 |
-| isChanged | function | 536.00 | 0.43 |
-| cellHtml | function | 56.00 | 0.33 |
-| fieldsWith | function | 8.00 | 0.28 |
-| escapeHtml | function | 327.00 | 0.18 |
-| childrenOf | function | 108.00 | 0.17 |
-| bodyRow | function | 28.00 | 0.14 |
-
-## Most time consuming parts of the sample by an edit of Row verb
-
-The functions and the html by their own time without the functions that they call (10 of 86):
+The functions and the html by their own time without the functions that they call (10 of 100):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 92.00 | 4.62 |
-| fieldsWith | function | 8.00 | 3.46 |
-| set innerHTML | html | 10.00 | 0.90 |
-| groupOf | function | 288.00 | 0.54 |
-| isChanged | function | 536.00 | 0.41 |
-| escapeHtml | function | 302.00 | 0.29 |
-| yearValue | function | 68.00 | 0.28 |
-| cellHtml | function | 48.00 | 0.25 |
-| txt | function | 153.00 | 0.22 |
-| cellsHtml | function | 26.00 | 0.20 |
+| fmtNumber | function | 145.00 | 3.40 |
+| set innerHTML | html | 10.00 | 0.73 |
+| groupOf | function | 288.00 | 0.46 |
+| isChanged | function | 536.00 | 0.40 |
+| escapeHtml | function | 331.00 | 0.27 |
+| fieldsWith | function | 8.00 | 0.24 |
+| txt | function | 171.00 | 0.22 |
+| cellHtml | function | 70.00 | 0.18 |
+| paintTable | function | 2.00 | 0.15 |
+| childrenOf | function | 146.00 | 0.14 |
+
+## Most time consuming parts of the sample by an edit of Level shown
+
+The functions and the html by their own time without the functions that they call (10 of 101):
+
+| part | kind | calls per edit | ms per edit |
+|---|---|---:|---:|
+| fmtNumber | function | 156.00 | 3.11 |
+| set innerHTML | html | 10.00 | 0.65 |
+| groupOf | function | 288.67 | 0.36 |
+| isChanged | function | 536.00 | 0.29 |
+| cellHtml | function | 80.00 | 0.25 |
+| fieldsWith | function | 8.00 | 0.23 |
+| escapeHtml | function | 334.00 | 0.21 |
+| numberHtml | function | 60.00 | 0.19 |
+| paintTable | function | 2.00 | 0.16 |
+| cellText | function | 80.00 | 0.15 |
 
 ## Measured fields of only one page (0)

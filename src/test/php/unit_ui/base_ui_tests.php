@@ -234,6 +234,12 @@ class base_ui_tests
     const string DUMMY_TOKEN = 'dummy token of the unit test';
     // no real password; with quotes that must not end the value attribute
     const string DUMMY_PASSWORD = 'dummy "password"';
+    // the block of the .htaccess that allows the files without extension by their names, the type that it gives them
+    // and the type of an html page; a block without the type for the negative test
+    const string HTACCESS_NAMES_BLOCK = '/<FilesMatch "\^\([^)]*\)\$">(.*?)<\/FilesMatch>/s';
+    const string HTACCESS_FORCE_TYPE = '/^\s*ForceType\s+(\S+)/m';
+    const string HTML_TYPE = 'text/html';
+    const string SAMPLE_HTACCESS_NO_TYPE = "<FilesMatch \"^(settings)$\">\n    Require all granted\n</FilesMatch>\n";
 
     function run(test_cleanup $t): void
     {
@@ -1070,6 +1076,13 @@ class base_ui_tests
         $test_name = '... but not of an inactive pinned view';
         $pin_inactive = array_keys($pin_pag->pinned_views_inactive());
         $t->assert($test_name, array_values(array_intersect($pin_inactive, $allow_lst)), []);
+        // e.g. /settings showed the code of its forward page after an install by ansible, because apache sends a file
+        // without extension without a type, which a browser shows as text with the nosniff header of the pod
+        $test_name = 'the .htaccess sends each file without extension as html';
+        $t->assert($test_name, $this->forward_page_type($htaccess), self::HTML_TYPE);
+        // negative: without the type in the block of the names apache sends none
+        $test_name = '... but not without the type in the block of their names';
+        $t->assert($test_name, $this->forward_page_type(self::SAMPLE_HTACCESS_NO_TYPE), '');
 
         // the login link forwards a '9'-prefixed back target of the current page (the logout
         // page carries the original page as back target, see frontend::action_logout), so after
@@ -3598,6 +3611,22 @@ class base_ui_tests
         $url_map->standard_url_to_pod($no_map_url, $pod_msg);
         $t->assert_true($test_name, $pod_msg->has_msg_id(msg_id::URL_MAP_MISSING));
 
+    }
+
+    /**
+     * @param string $htaccess the text of a .htaccess e.g. of the docroot
+     * @return string the type that the .htaccess gives to the files without extension that it allows by their names
+     *                e.g. text/html, '' if it gives them none, so that apache sends them without a type
+     */
+    private function forward_page_type(string $htaccess): string
+    {
+        $result = '';
+        if (preg_match(self::HTACCESS_NAMES_BLOCK, $htaccess, $block) === 1) {
+            if (preg_match(self::HTACCESS_FORCE_TYPE, $block[1], $type) === 1) {
+                $result = $type[1];
+            }
+        }
+        return $result;
     }
 
     /**

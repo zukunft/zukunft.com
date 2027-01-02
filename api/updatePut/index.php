@@ -67,7 +67,7 @@ if ($db_con->is_open()) {
     if ($usr->id > 0 and $method === rest_ctrl::POST) {
         if ($ctrl->change_permitted($msg)) {
             $upd = new update_put();
-            $ctrl->get_json($upd->api_json($ctrl->request_json(), $msg), $msg);
+            $ctrl->get_json($upd->api_json($ctrl->request_json($msg), $msg), $msg);
         }
     } else {
         $ctrl->not_permitted($msg);

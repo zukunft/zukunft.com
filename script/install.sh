@@ -78,6 +78,7 @@ PACKAGES_BEFORE=""
 # ------------------------------------------
 main() {
     rootCheck
+    addSbinPath
 
     # Set current directory
     CURRENT_DIR=$(pwd)
@@ -151,6 +152,18 @@ rootCheck() {
         echo "Sorry must be in root to run this script"
         exit 65
     fi
+}
+
+# the sbin folders of root in the path, because e.g. su without "-" on Debian keeps the path of the user, in which
+# runuser, a2disconf and apache2ctl are not found, so that the database was not removed; the same function as in
+# uninstall.sh
+addSbinPath() {
+    local folder
+    for folder in /usr/local/sbin /usr/sbin /sbin; do
+        if [[ ":$PATH:" != *":$folder:"* ]]; then
+            PATH="$PATH:$folder"
+        fi
+    done
 }
 
 displayIntro() {
@@ -366,6 +379,22 @@ runPhp() {
 # by its environment, because a parameter is visible in ps
 withAdminLogin() {
     ADMIN_PW="$TEST_ADMIN_PW" "$@"
+}
+
+# $@ a command that runs tests, during which the pod must not sleep, because after a sleep php has removed the session
+# of the web tests (like zukunft_keep_awake of the ansible role); the lock is held in the background, because the
+# command is a function, until the process of this shell ends, e.g. the subshell of the pipe of runAndCountErrors or
+# the install; without the login manager of systemd, e.g. in a container, the command runs anyway and says so
+keepAwake() {
+    local shell_pid=$BASHPID
+    if systemd-inhibit --list > /dev/null 2>&1; then
+        systemd-inhibit --what=sleep:idle --who=zukunft.com --why="the tests of the install" \
+            tail --pid="$shell_pid" -f /dev/null > /dev/null 2>&1 &
+    else
+        echo "the pod may sleep during $*, because systemd-inhibit cannot be used" >&2
+    fi
+    # the last command, so that the ERR trap names the failed command of the test and counts it once
+    "$@"
 }
 
 # the selected settings with the created passwords in clear text, because the .env has only the hash of the server admin
@@ -655,8 +684,8 @@ stopAfterFailedUpgrade() {
     fi
 }
 
-# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh asks for the name of the
-# database before it removes the data
+# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh saves the database
+# before it removes the data
 removeExistingPod() {
     local database="" is_dev=false answer
     if [[ -n "$TARGET_HOST" ]]; then
@@ -716,15 +745,19 @@ copyEnv() {
     fi
 }
 
-# $1 the name of the database, empty if the install has stopped before
+# $1 the name of the database, empty if the install has stopped before; gives the answer to the question of
+# uninstall.sh, also the name of the database, because the admin has confirmed the reinstall already and the new pod
+# uses the same database; by stdin, because an uninstall.sh of an older pod knows no parameter for it
 runUninstall() {
-    local parameters=()
+    local parameters=() answer="yes"
+    local stopped="uninstall.sh has stopped with the error above, so the pod is not reinstalled"
     if [[ -n "$1" ]]; then
         parameters=(--with-data)
+        answer="$1"
     fi
-    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}"; then
+    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}" <<< "$answer"; then
         restoreEnv
-        stopInstall "the pod is not or not completely removed, see the message above, so it is not reinstalled"
+        stopInstall "$stopped; start install.sh again after the cause is fixed"
     fi
 }
 
@@ -820,7 +853,7 @@ askSettings() {
 # the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
 # the web root of its host
 downloadProgram() {
-    echo -e "\nEach run of the tests and, except on prod, the load of the data take about an hour."
+    echo -e "\nEach run of the tests and, except on prod, the load of the data can take several hours."
     startLog
     PACKAGES_BEFORE=$(installedPackages)
     aptGet update
@@ -1155,7 +1188,8 @@ installAndConfigureApache() {
 installAndConfigurePhp() {
     show "\n${GREEN}Installing PHP ...${NC}"
 
-    # the php packages of the ansible role (zukunft_packages)
+    # the php packages of the ansible role (zukunft_packages); php-mysql also for postgres, because the unit tests of
+    # the check of the installed pod use the classes of mysqli, but no mariadb
     aptGet install -y libapache2-mod-php php-cli php-pgsql php-mysql php-yaml php-curl php-xml php-mbstring php-zip
     rememberPackages
 
@@ -1339,9 +1373,9 @@ testZukunft() {
         # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has
         # errors, but an exit code other than 0 is, by the ERR trap
         # TODO Prio 2 remove the first run by fixing its errors
-        withAdminLogin runPhp "$WWW_ROOT/test/test.php"
+        withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test.php"
     fi
-    runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test.php"
+    runAndCountErrors withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
 
@@ -1358,7 +1392,7 @@ testDatabase() {
     if [[ "$OS" == "docker" ]]; then
         runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
     else
-        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
+        runAndCountErrors keepAwake runPhp "$WWW_ROOT/test/test_installation.php"
     fi
 }
 
@@ -1379,7 +1413,7 @@ loadZukunft() {
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors withAdminLogin runPhp "$WWW_ROOT/test/test_full_load.php"
+        runAndCountErrors withAdminLogin keepAwake runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
     unset INITIAL_TESTS_ID
 

@@ -983,7 +983,7 @@ class triple extends sandbox_link_named
                     // triple (idor); see sandbox_multi::is_readable_by, same gate as api/valueList;
                     // dropped before the empty check, else a list of only unreadable values is
                     // emitted as an empty json list, which says the list has been asked
-                    $this->values_related?->filter_readable_by($usr);
+                    $this->values_related?->filter_readable_by($usr, $msg);
                     if ($this->values_related != null and !$this->values_related->is_empty()) {
                         // with the group phrases and the source of each value (api_type_list::VALUES_RELATED)
                         $vars[json_fields::VALUES] = $this->values_related->api_json_array(
@@ -3306,10 +3306,9 @@ class triple extends sandbox_link_named
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            if (is_array($db_row) and key_exists(user_db::FLD_ID, $db_row)) {
-                if ($db_row[user_db::FLD_ID] > 0) {
-                    $result = false;
-                }
+            // after a failed read the object may be used
+            if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
+                $result = false;
             }
         }
         log_debug('triple->not_changed for ' . $this->id() . ' is ' . $lib->dsp_bool($result));

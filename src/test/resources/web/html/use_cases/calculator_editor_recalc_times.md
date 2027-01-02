@@ -9,40 +9,40 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
 | html size (kB) | 550 | 834 | 835 | 1.0 |
-| load until the test script (ms) | 100.56 | 205.52 | 301.66 | 1.5 |
-| test call of the page load (ms) | 120.24 | 241.69 | 339.65 | 1.4 |
-| test call of the edits (ms) | 90.11 | 848.91 | 1214.74 | 1.5 |
-| test call of the parts of an edit (ms) | | 422.25 | 468.63 | 1.1 |
+| load until the test script (ms) | 108.86 | 183.62 | 132.00 | 1.4 |
+| test call of the page load (ms) | 139.23 | 199.15 | 150.05 | 1.3 |
+| test call of the edits (ms) | 85.03 | 804.18 | 540.37 | 1.5 |
+| test call of the parts of an edit (ms) | | 384.37 | 270.22 | 1.4 |
 | fields measured | 0 | 10 | 10 | 1.0 |
 | fields not measured | 0 | 6 | 6 | 1.0 |
 
 ## Time of an edit (0 fields of both pages)
 
-## Most time consuming parts of the generated page by an edit of System size
+## Most time consuming parts of the generated page by an edit of Orientation
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 60.34 |
-| calc recalculate | step | 2.00 | 8.80 |
-| calc read only fields | step | 2.00 | 0.32 |
+| calc result panel | step | 2.00 | 60.42 |
+| calc recalculate | step | 2.00 | 8.40 |
+| calc read only fields | step | 2.00 | 0.30 |
 | calc warnings | step | 2.00 | 0.14 |
 
-The functions and the html by their own time without the functions that they call (10 of 143):
+The functions and the html by their own time without the functions that they call (10 of 142):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 520.00 | 7.54 |
-| allKinds | function | 240.00 | 6.26 |
-| hasType | function | 21194.00 | 3.38 |
-| isPercent | function | 8608.00 | 3.12 |
-| unitOf | function | 1152.00 | 3.00 |
-| sorted | function | 1740.00 | 2.76 |
-| generalEntry | function | 24.00 | 2.44 |
-| scaledUnit | function | 1328.00 | 2.28 |
-| property | function | 4980.00 | 2.02 |
-| calculated | function | 890.00 | 1.92 |
+| decimalsOf | function | 520.00 | 7.64 |
+| allKinds | function | 240.00 | 6.74 |
+| unitOf | function | 1152.00 | 3.64 |
+| hasType | function | 21186.00 | 3.26 |
+| isPercent | function | 8600.00 | 2.72 |
+| sorted | function | 1740.00 | 2.48 |
+| calculated | function | 890.00 | 2.32 |
+| scaledUnit | function | 1328.00 | 2.26 |
+| property | function | 4980.00 | 2.24 |
+| generalEntry | function | 24.00 | 2.06 |
 
 ## Most time consuming parts of the sample
 

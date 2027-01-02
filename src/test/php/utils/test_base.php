@@ -7452,6 +7452,19 @@ class test_base
     }
 
     /**
+     * replace the admin session of api_login by a new one, because the pod removes a session that has had no request
+     * for the session lifetime of php (session.gc_maxlifetime, 1440 s on Debian), e.g. while the pod is asleep during a
+     * full run, and then answers a change of the old session as one of a user without login
+     *
+     * @return bool true if the new login has been possible and the session is set
+     */
+    function api_login_renew(): bool
+    {
+        $this->api_logout();
+        return $this->api_login();
+    }
+
+    /**
      * end the admin session of api_login: log out on the pod, stop using the session
      * for the api calls and remove the session cookie file
      *

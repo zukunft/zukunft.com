@@ -53,6 +53,33 @@ final class LibraryTest extends TestCase
         $this->assertFalse($is_lnk, $test_name);
     }
 
+    public function test_explain_missing(): void
+    {
+        $test_name = 'the message about different types names the type of the target and of the result';
+        $lib = new library();
+        $msg = $lib->explain_missing([], self::FILE_TEXT);
+        $this->assertStringContainsString(gettype(self::FILE_TEXT) . ' and ' . gettype([]), $msg, $test_name);
+
+        $test_name = '... but the same text has no message';
+        $msg = $lib->explain_missing(self::FILE_TEXT, self::FILE_TEXT);
+        $this->assertSame('', $msg, $test_name);
+    }
+
+    public function test_csv_clear_col(): void
+    {
+        $test_name = 'the last ip of a login is cleared, but not the fixed ip of the local admin';
+        $lib = new library();
+        $csv = ["user_id,user_name,ip_address\n", "2,local admin,localhost\n", "10,admin,::1\n", "11,julian,\n"];
+        $result = $lib->csv_clear_col($csv, 'ip_address', 'localhost');
+        $target = ["user_id,user_name,ip_address\n", "2,local admin,localhost\n", "10,admin,\n", "11,julian,\n"];
+        $this->assertSame($target, $result, $test_name);
+
+        $test_name = '... and without a value to keep all values are cleared';
+        $result = $lib->csv_clear_col($csv, 'ip_address');
+        $target = ["user_id,user_name,ip_address\n", "2,local admin,\n", "10,admin,\n", "11,julian,\n"];
+        $this->assertSame($target, $result, $test_name);
+    }
+
     /**
      * @return string the temp folder of the dir_remove tests, per process, so that two parallel test runs never meet
      */

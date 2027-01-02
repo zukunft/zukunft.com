@@ -41,6 +41,9 @@ final class WebSystemPageTest extends TestCase
     private const string CLEAR_CACHE_FIELD = html_base::NAME . '="' . url_var::ACTION . '" '
         . html_base::VALUE . '="' . url_var::ACTION_CLEAR_CACHE . '"';
 
+    // a url key that would end the html attribute and add a script
+    private const string KEY_QUOTE = '"><script>';
+
     private mixed $previousUiSys = null;
     private mixed $previousMtr = null;
 
@@ -140,6 +143,22 @@ final class WebSystemPageTest extends TestCase
         $this->assertSame('', $host_html, $test_name);
     }
 
+    public function test_login_body(): void
+    {
+        $test_name = 'the login form carries the back target';
+        $session = $_SESSION ?? null;
+        $page_html = new system_page()->login_body($this->back_url());
+        $_SESSION = $session;
+        $this->assert_back_fields($page_html, $test_name);
+    }
+
+    public function test_signup_body(): void
+    {
+        $test_name = 'the signup form carries the back target';
+        $page_html = new system_page()->signup_body($this->back_url());
+        $this->assert_back_fields($page_html, $test_name);
+    }
+
     public function test_wikidata_key_form(): void
     {
         $test_name = 'the admin enters the wikidata id of the entity to import';
@@ -201,6 +220,37 @@ final class WebSystemPageTest extends TestCase
         $page_html = $sys_page->config_tree($msg, [], true, $this->user_tree());
         $this->assertStringNotContainsString(self::MARK_START, $page_html, $test_name);
         $this->assertStringNotContainsString(self::CLEAR_CACHE_FIELD, $page_html, $test_name);
+    }
+
+    /**
+     * @return array a url with a back var that has a text as key, a number, html code and a list as value
+     */
+    private function back_url(): array
+    {
+        return [
+            url_var::BACK . url_var::MASK => views::WORD_ID,
+            url_var::BACK . url_var::EXCLUDED => url_var::TRUE,
+            url_var::BACK . self::KEY_QUOTE => '',
+            url_var::BACK . url_var::ID => [word_names::MATH_ID],
+        ];
+    }
+
+    /**
+     * @param string $page_html the html code of the form that has been created with back_url
+     * @param string $test_name what the form should do
+     */
+    private function assert_back_fields(string $page_html, string $test_name): void
+    {
+        $html = new html_base();
+        $field = $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::WORD_ID);
+        $this->assertStringContainsString($field, $page_html, $test_name);
+        $field = $html->form_hidden(url_var::BACK . url_var::EXCLUDED, url_var::TRUE);
+        $this->assertStringContainsString($field, $page_html, $test_name . ' with a number as key');
+        $this->assertStringNotContainsString(self::KEY_QUOTE, $page_html, $test_name . ' without html code');
+        $this->assertStringNotContainsString(
+            htmlspecialchars(self::KEY_QUOTE), $page_html, $test_name . ' without a key that is no url var');
+        $list_name = html_base::NAME . '="' . url_var::BACK . url_var::ID . '"';
+        $this->assertStringNotContainsString($list_name, $page_html, $test_name . ' without a list');
     }
 
     /**

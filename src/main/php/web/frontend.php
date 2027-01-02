@@ -3520,8 +3520,8 @@ class frontend
             // no database row, so the following page cannot show the object by its id (an add has
             // none and a test render never loads by id); the posted field values are kept in the
             // url instead, so that the page shows the object as it would have been written rather
-            // than an empty object
-            $back_url = array_merge($this->url_object_values($url_array), $back_url);
+            // than an empty object; array_merge would renumber the keys with only digits e.g. the exclusion
+            $back_url = array_replace($this->url_object_values($url_array), $back_url);
         }
         return $back_url;
     }
@@ -3986,10 +3986,15 @@ class frontend
             $msg_db = new backend_user_message($usr_db); // a buffer of the backend import that is merged back into the message of the page
             $imp = new import();
             $imp->usr = $usr_db;
-            // the import writes its progress for the console, which is no part of the page
-            ob_start();
-            $imp->put_json(json_encode($json), $msg_db);
-            ob_end_clean();
+            if ($imp->put_permitted($msg_db)) {
+                // the import writes its progress for the console, which is no part of the page
+                ob_start();
+                $imp->put_json(json_encode($json), $msg_db);
+                ob_end_clean();
+            } else {
+                // without a message the refused import would be shown as done
+                $msg_db->add(msg_id::REQUEST_NOT_PERMITTED, []);
+            }
             $msg_ui->merge($map->convertMsgToUi($msg_db));
             if ($msg_db->is_ok()) {
                 $msg_ui->add(msg_id::WIKIDATA_IMPORTED, [], true);

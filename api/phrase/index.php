@@ -70,18 +70,20 @@ if ($db_con->is_open()) {
         $phr = new phrase($usr);
         if ($phr_id > 0) {
             $phr->load_by_id($phr_id, $msg);
-            $result = $phr->api_json([api_types::HEADER], $msg, $usr);
         } elseif ($phr_name != '') {
             $phr->load_by_name($phr_name, $msg);
-            $result = $phr->api_json([api_types::HEADER], $msg, $usr);
         } else {
             $msg->add_message_text('phrase id or name is missing');
         }
 
-        // do not disclose another user's private phrase loaded by id/name (idor); neutral message
-        if ($result != '' and !$phr->is_readable_by($usr)) {
-            $result = '';
-            $msg->add_message_text('phrase id or name is missing');
+        // do not serialize or disclose another user's private phrase loaded by id/name (idor); neutral message
+        if ($phr_id > 0 or $phr_name != '') {
+            if ($phr->is_readable_by($usr)) {
+                $result = $phr->api_json([api_types::HEADER], $msg, $usr);
+            } else {
+                $result = '';
+                $msg->add_message_text('phrase id or name is missing');
+            }
         }
 
         // add, update or delete the phrase

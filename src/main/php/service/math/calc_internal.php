@@ -851,33 +851,35 @@ class calc_internal
         if ($inner_start_pos >= 0) {
             // ... and a closing bracket ...
             $inner_end_pos = $this->pos_separator($result, chars::BRACKET_CLOSE, $inner_start_pos + 1);
+            if ($inner_end_pos > $inner_start_pos) {
+                // ... separate the formula
 
-            // ... separate the formula
+                // get the left part, but don't get the result of the left part because this can cause loops
+                $left_part = substr($result, 0, $inner_start_pos);
+                log_debug("left_part " . $left_part);
 
-            // get the left part, but don't get the result of the left part because this can cause loops
-            $left_part = substr($result, 0, $inner_start_pos);
-            log_debug("left_part " . $left_part);
+                $inner_part = substr($result, $inner_start_pos + 1, $inner_end_pos - $inner_start_pos - 1);
+                log_debug("inner_part " . $inner_part);
 
-            $inner_part = substr($result, $inner_start_pos + 1, $inner_end_pos - $inner_start_pos - 1);
-            log_debug("inner_part " . $inner_part);
+                // get the right part, but don't get the result of the right part because will be done by the calling function
+                $right_part = $lib->str_right_of($result, $left_part . chars::BRACKET_OPEN . $inner_part . chars::BRACKET_CLOSE);
+                log_debug("right_part " . $right_part);
 
-            // get the right part, but don't get the result of the right part because will be done by the calling function
-            $right_part = $lib->str_right_of($result, $left_part . chars::BRACKET_OPEN . $inner_part . chars::BRACKET_CLOSE);
-            log_debug("right_part " . $right_part);
+                // ... and something needs to be calculated e.g. also the min function of "(min(1;2)) * 3"
+                // or a number needs its brackets removed e.g. a value in "(-3) ^ 2" or "((2))"
+                $inner_trimmed = trim($inner_part);
+                $is_num = (is_numeric($inner_trimmed) or $this->has_bracket($inner_trimmed));
+                if ($this->has_operator($inner_part) or $this->has_function_pos($inner_part) or $is_num) {
 
-            // ... and something needs to be calculated e.g. also the min function of "(min(1;2)) * 3"
-            // or a number needs its brackets removed e.g. a value in "(-3) ^ 2"
-            $is_num = is_numeric(trim($inner_part));
-            if ($this->has_operator($inner_part) or $this->has_function_pos($inner_part) or $is_num) {
+                    // calculate the inner part
+                    $inner_part = $this->parse($inner_part, $msg);
+                    log_debug("inner_part result " . $inner_part);
 
-                // calculate the inner part
-                $inner_part = $this->parse($inner_part, $msg);
-                log_debug("inner_part result " . $inner_part);
-
-                // combine the result
-                $result = $left_part . $this->number_text($inner_part ?? self::NO_NUMBER) . $right_part;
-                if ($inner_part === null) {
-                    $result = self::NO_NUMBER;
+                    // combine the result
+                    $result = $left_part . $this->number_text($inner_part ?? self::NO_NUMBER) . $right_part;
+                    if ($inner_part === null) {
+                        $result = self::NO_NUMBER;
+                    }
                 }
             }
         }

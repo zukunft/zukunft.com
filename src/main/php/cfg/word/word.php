@@ -616,7 +616,7 @@ class word extends sandbox_code_id
                     // drop the values the requester may not read so the related-value list
                     // cannot disclose another user's private/personal value attached to this
                     // word (idor); see sandbox_multi::is_readable_by, same gate as api/valueList
-                    $this->values_related?->filter_readable_by($usr);
+                    $this->values_related?->filter_readable_by($usr, $msg);
                     if ($this->values_related != null and !$this->values_related->is_empty()) {
                         // with the group phrases and the source of each value (api_type_list::VALUES_RELATED)
                         $vars[json_fields::VALUES] = $this->values_related->api_json_array(
@@ -2052,9 +2052,10 @@ class word extends sandbox_code_id
         if ($this->id() == 0) {
             log_err('The id must be set to check if the triple has been changed');
         } else {
-            $qp = $this->not_changed_sql($db_con);
+            $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            if ($db_row[user_db::FLD_ID] > 0) {
+            // after a failed read the object may be used
+            if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
                 $result = false;
             }
         }
