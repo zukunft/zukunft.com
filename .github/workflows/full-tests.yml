@@ -1,0 +1,59 @@
+name: Full Tests (PostgreSQL)
+
+on:
+  # the pushed commit is the head of the next pull request, so this test counts for it
+  push:
+    branches: [develop, release]
+  pull_request:
+    branches: [develop, release, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # without a concurrency group, because db-tests.yml uses the name of this workflow for its group,
+  # so the same group here would cancel the run
+  full-test:
+    name: Full test
+    uses: ./.github/workflows/db-tests.yml
+    with:
+      full_test: true
+
+  pull-request-to-release:
+    name: Pull request to release
+    needs: full-test
+    if: github.event_name == 'push' && github.ref_name == 'develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the pull request if none is open
+        run: |
+          open=$(gh pr list --head develop --base release --json number --jq length)
+          if [ "$open" -eq 0 ]; then
+            gh pr create --head develop --base release --title "develop to release" --body "The full test of $GITHUB_SHA is fine."
+          fi
+
+  # at once and not after the full test, whose check on this commit blocks only the merge
+  pull-request-to-master:
+    name: Pull request to master
+    if: github.event_name == 'push' && github.ref_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the pull request if none is open
+        run: |
+          open=$(gh pr list --head release --base master --json number --jq length)
+          if [ "$open" -eq 0 ]; then
+            gh pr create --head release --base master --title "release to master" --body "The merge is possible after the tests of $GITHUB_SHA."
+          fi

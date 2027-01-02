@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\test\php\unit_write;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_SYSTEM . 'job_runner.php';
 include_once paths::MODEL_SYSTEM . 'job_status_report.php';
 include_once paths::SERVICE . 'config.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
@@ -46,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_status_report;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -74,6 +76,8 @@ class job_write_tests
     // the standard deviation of the later walk row SCHP (src/test/resources/unit/result/list.csv)
     const float SCHP_DEVIATION_STD = -115;
     const float LISN_DEVIATION_USER = 5000;
+    // a group id of a phrase that does not exist, so no value has ever had it
+    const int ROW_ID_MISSING = 32767;
     // the time of a status report that has been sent long ago
     const string REPORT_TIME_OLD = '2023-01-03T20:59:59+00:00';
 
@@ -195,6 +199,51 @@ class job_write_tests
         $test_name = '... and not the standard deviation of a later row';
         $schp_dev = $this->user_number($t->usr1, $schp_dev_grp, $msg);
         $t->assert($test_name, $schp_dev, self::SCHP_DEVIATION_STD);
+
+        // the job of an import whose time is over after the first of its two values
+        $test_name = 'a job of two values without time left calculates the first without a message';
+        $job_id = $this->add_rows_job($t, $price_grp, $msg);
+        $job = $this->load_job($t, $job_id, $msg);
+        $row_ids = $job->row_ids;
+        $job_text = $job->exe(microtime(true))->all_message_text();
+        $t->assert($test_name, $job_text, '', $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and keeps the second for the next run';
+        $job = $this->load_job($t, $job_id, $msg);
+        $t->assert($test_name, $job->row_ids, array_slice($row_ids, 1));
+        $test_name = '... so it has no end yet';
+        $t->assert_true($test_name, $job->end_time === null);
+        // negative: within the time nothing is left
+        $test_name = '... but the next run calculates the second without a message';
+        $job_text = $job->exe(microtime(true) + job_runner::RUN_BUDGET_SEC)->all_message_text();
+        $t->assert($test_name, $job_text, '', $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and ends the job';
+        $job = $this->load_job($t, $job_id, $msg);
+        $t->assert_false($test_name, $job->end_time === null);
+        $job->del($msg);
+
+        // negative: an error of the first value is not lost if the second is calculated later
+        $test_name = 'a job without time left reports that its first value does not exist';
+        $job_id = $this->add_rows_job($t, $price_grp, $msg, self::ROW_ID_MISSING);
+        $job = $this->load_job($t, $job_id, $msg);
+        $job_text = $job->exe(microtime(true))->all_message_text();
+        $t->assert_text_contains($test_name, $job_text, (string)self::ROW_ID_MISSING, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and ends with this value';
+        $t->assert_false($test_name, $job->has_rest);
+        $t->assert($test_name, $job->row_ids, [self::ROW_ID_MISSING]);
+        $test_name = '... because the second value has its own job';
+        $jobs = new job_list($t->usr2);
+        $jobs->load_by_user($msg);
+        $rest_job = array_find($jobs->lst(), fn(job $usr_job) => $usr_job->id() > $job_id);
+        $t->assert($test_name, $rest_job?->row_ids, array_slice($row_ids, 1));
+        $rest_job?->del($msg);
+        $job->del($msg);
+        // negative: the results of the second value would be reported too if they had seen the error of the first
+        $test_name = 'a job with time left reports only the missing first value and calculates the second';
+        $job_id = $this->add_rows_job($t, $price_grp, $msg, self::ROW_ID_MISSING);
+        $job = $this->load_job($t, $job_id, $msg);
+        $all_text = $job->exe(microtime(true) + job_runner::RUN_BUDGET_SEC)->all_message_text();
+        $t->assert($test_name, $all_text, $job_text, $t::TIMEOUT_LIMIT_IMPORT);
+        $job->del($msg);
         $msg->reset();
 
         // the standard price of the user removes the user value, and its job the user results
@@ -255,6 +304,14 @@ class job_write_tests
         $test_name = 'a second report at the same day is not sent';
         $conf->set(config::LAST_REPORT_TRY, self::REPORT_TIME_OLD, $db_con, $msg);
         $t->assert($test_name, $job->execute($msg), 0, $t::TIMEOUT_LIMIT_DB);
+        // negative: e.g. a dev pod whose .env has still the smtp host of .env.example
+        $test_name = 'without a mail server a report that is due is not sent';
+        $conf->set(config::LAST_STATUS_REPORT, self::REPORT_TIME_OLD, $db_con, $msg);
+        $snd->server = false;
+        $t->assert($test_name, $job->execute($msg), 0, $t::TIMEOUT_LIMIT_DB);
+        $test_name = '... and is not seen as a try';
+        $try = $conf->get_db(config::LAST_REPORT_TRY, $db_con, $msg);
+        $t->assert($test_name, $try, self::REPORT_TIME_OLD, $t::TIMEOUT_LIMIT_DB);
         $test_name = 'the mail server got the refused and the accepted report';
         $t->assert($test_name, count($snd->subjects), 2);
         $test_name = 'without a problem';
@@ -295,13 +352,45 @@ class job_write_tests
         $job->set_type(job_types::VALUE_UPDATE, $t->usr2);
         $job->row_id = $price_val->id();
         $job->save($msg);
-        $job_db = new job($t->usr2);
-        $job_db->load_by_id($job->id(), $msg);
+        $job_db = $this->load_job($t, $job->id(), $msg);
         $job_msg = $job_db->exe();
         $result = $job_msg->all_message_text();
         // a job row carries no user history (job::del)
         $job_db->del($msg);
         return $result;
+    }
+
+    /**
+     * add a value update job like the one of an import (value_list::save_recalc_job), but with twice the same value
+     *
+     * @param test_cleanup $t the test env with the user
+     * @param group $price_grp the group of the value
+     * @param user_message $msg to report a problem of the save
+     * @param int|null $first_id the row id that replaces the first value, null for twice the same value
+     * @return int the database id of the job
+     */
+    private function add_rows_job(test_cleanup $t, group $price_grp, user_message $msg, ?int $first_id = null): int
+    {
+        $price_val = new value($t->usr2);
+        $price_val->load_by_grp($price_grp, $msg);
+        $job = new job($t->usr2);
+        $job->set_type(job_types::VALUE_UPDATE, $t->usr2);
+        $job->row_ids = [$first_id ?? $price_val->id(), $price_val->id()];
+        $job->save($msg);
+        return $job->id();
+    }
+
+    /**
+     * @param test_cleanup $t the test env with the user
+     * @param int $job_id the database id of the job
+     * @param user_message $msg to report a problem of the load
+     * @return job the job as the job runner loads it
+     */
+    private function load_job(test_cleanup $t, int $job_id, user_message $msg): job
+    {
+        $job = new job($t->usr2);
+        $job->load_by_id($job_id, $msg);
+        return $job;
     }
 
     /**

@@ -57,11 +57,13 @@ class xml_serializer
         string $node_name = 'node'
     ): string
     {
+        $safe_block = self::sanitize_tag_name($node_block, 'nodes');
+        $safe_node = self::sanitize_tag_name($node_name, 'node');
         $xml = '<?xml version="1.0" encoding="UTF-8" ?>';
 
-        $xml .= '<' . $node_block . '>';
-        $xml .= self::generate_xml_from_array($array, $node_name);
-        $xml .= '</' . $node_block . '>';
+        $xml .= '<' . $safe_block . '>';
+        $xml .= self::generate_xml_from_array($array, $safe_node);
+        $xml .= '</' . $safe_block . '>';
 
         return $xml;
     }
@@ -72,17 +74,28 @@ class xml_serializer
 
         if (is_array($array) || is_object($array)) {
             foreach ($array as $key => $value) {
-                if (is_numeric($key)) {
-                    $key = $node_name;
-                }
+                $tag = is_numeric($key)
+                    ? $node_name
+                    : self::sanitize_tag_name((string)$key, $node_name);
 
-                $xml .= '<' . $key . '>' . self::generate_xml_from_array($value, $node_name) . '</' . $key . '>';
+                $xml .= '<' . $tag . '>' . self::generate_xml_from_array($value, $node_name) . '</' . $tag . '>';
             }
         } else {
-            $xml = htmlspecialchars($array, ENT_QUOTES);
+            $xml = htmlspecialchars((string)($array ?? ''), ENT_XML1 | ENT_QUOTES, 'UTF-8');
         }
 
         return $xml;
+    }
+
+    private static function sanitize_tag_name(string $name, string $fallback): string
+    {
+        $result = $fallback;
+        if (preg_match('/^[A-Za-z_][A-Za-z0-9._-]*$/', $name) === 1) {
+            $result = $name;
+        } elseif (preg_match('/^[A-Za-z_][A-Za-z0-9._-]*$/', $fallback) !== 1) {
+            $result = 'node';
+        }
+        return $result;
     }
 
 }

@@ -56,6 +56,7 @@ include_once test_paths::UNIT . 'base_object_tests.php';
 include_once test_paths::UNIT . 'change_link_validation_tests.php';
 include_once test_paths::UNIT . 'coding_rule_tests.php';
 include_once test_paths::UNIT . 'permission_tests.php';
+include_once test_paths::UNIT . 'phpunit_tests.php';
 include_once test_paths::UNIT . 'pod_check_tests.php';
 include_once test_paths::UNIT . 'status_mail_tests.php';
 include_once test_paths::UNIT . 'test_processes_tests.php';
@@ -136,6 +137,7 @@ class all_unit_tests extends test_cleanup
         new server_admin_tests()->run($this);
         new pod_check_tests()->run($this);
         new test_processes_tests()->run($this);
+        new phpunit_tests()->run($this);
         new change_log_tests()->run($this); // TODO Prio 2 add assert_api_to_ui  // TODO Prio 2 for version 0.0.6 add import test
         new job_tests()->run($this); // TODO Prio 2 add assert_api_to_ui
         new status_mail_tests()->run($this);

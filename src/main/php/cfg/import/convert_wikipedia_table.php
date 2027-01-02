@@ -241,10 +241,15 @@ class convert_wikipedia_table
         $ignore_names = []; // list of phrase names that indicate a columns should not be included in the result
         $phr_lst = new phrase_list($msg->usr);
         if ($context != '') {
-            $phr_lst->import_context(json_decode($context, true), $msg);
-            $list_of_symbols = $phr_lst->get_names_by_type(phrase_types::SYMBOL);
-            $rank_names = $phr_lst->get_names_by_type(phrase_types::RANK);
-            $ignore_names = $phr_lst->get_names_by_type(phrase_types::IGNORE);
+            $context_json = json_decode($context, true);
+            if (is_array($context_json)) {
+                $phr_lst->import_context($context_json, $msg);
+                $list_of_symbols = $phr_lst->get_names_by_type(phrase_types::SYMBOL);
+                $rank_names = $phr_lst->get_names_by_type(phrase_types::RANK);
+                $ignore_names = $phr_lst->get_names_by_type(phrase_types::IGNORE);
+            } else {
+                log_err_msg('Invalid context JSON in wikipedia table converter', $msg);
+            }
         }
         $exclude_col_names = array_merge($rank_names, $ignore_names);
 
@@ -759,7 +764,7 @@ class convert_wikipedia_table
             if ($tbl_str != '') {
 
                 // jump over the style to the first header row
-                while (substr($tbl_str, 0, 1) != self::COL_MAKER_HEADER) {
+                while ($tbl_str !== '' and substr($tbl_str, 0, 1) != self::COL_MAKER_HEADER) {
                     $tbl_str = $lib->str_right_of($tbl_str, self::ROW_END);
                 }
 
@@ -791,10 +796,11 @@ class convert_wikipedia_table
                         if (str_contains($row_entry, self::COL_MAKER_INNER)) {
                             $row_remaining = $row_entry;
                             while (str_contains($row_remaining, self::COL_MAKER_INNER)) {
-                                $row_entry = $lib->str_left_of($row_entry, self::COL_MAKER_INNER);
-                                $row_in = $this->add_cell($row_in, $row_entry, $spans);
+                                $cell = $lib->str_left_of($row_remaining, self::COL_MAKER_INNER);
+                                $row_in = $this->add_cell($row_in, $cell, $spans);
                                 $row_remaining = $lib->str_right_of($row_remaining, self::COL_MAKER_INNER);
                             }
+                            $row_in = $this->add_cell($row_in, $row_remaining, $spans);
                         } else {
                             $row_in = $this->add_cell($row_in, $row_entry, $spans);
                         }

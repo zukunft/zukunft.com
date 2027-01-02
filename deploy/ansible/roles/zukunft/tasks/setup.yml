@@ -8,7 +8,9 @@
   register: zukunft_pg_tables
   when: zukunft_initial_install | bool and zukunft_db == 'postgres'
 
-- name: Count the tables of the zukunft mariadb database before the initial install
+# the name of each task of mariadb says that it is skipped for postgres, so that the log of a postgres install does not
+# look like an install of mariadb
+- name: Count the tables of the zukunft mariadb database before the initial install, skipped for postgres
   community.mysql.mysql_query:
     login_db: "{{ zukunft_db_name }}"
     login_unix_socket: "{{ zukunft_mariadb_socket }}"
@@ -26,6 +28,12 @@
 
 # reset_db.php recreates the database only in the dev environment; in the others the db check sets up a database
 # that has no config table, so the tables have to be removed here for a real reset
+- name: Validate postgres role name before DDL
+  ansible.builtin.assert:
+    that: zukunft_db_user is match('^[a-z_][a-z0-9_]*$')
+    fail_msg: "zukunft_db_user must match ^[a-z_][a-z0-9_]*$"
+  when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'postgres'
+
 - name: Remove all tables of the postgres database that is to be recreated
   become: true
   become_user: postgres
@@ -34,14 +42,14 @@
     query: "DROP SCHEMA public CASCADE; CREATE SCHEMA public AUTHORIZATION {{ zukunft_db_user }}"
   when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'postgres'
 
-- name: Remove the mariadb database that is to be recreated
+- name: Remove the mariadb database that is to be recreated, skipped for postgres
   community.mysql.mysql_db:
     name: "{{ zukunft_db_name }}"
     state: absent
     login_unix_socket: "{{ zukunft_mariadb_socket }}"
   when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'mariadb'
 
-- name: Create the empty mariadb database again
+- name: Create the empty mariadb database again, skipped for postgres
   community.mysql.mysql_db:
     name: "{{ zukunft_db_name }}"
     encoding: utf8mb4
@@ -52,7 +60,8 @@
 - name: Create the database tables and the initial users, which the db check fills with the system data
   # as the web user like the php scripts of main.yml; only this script gets the login of the owner of the tables
   ansible.builtin.command: >-
-    bash -c 'if [ -f {{ zukunft_db_setup_env }} ]; then set -a; . {{ zukunft_db_setup_env }}; fi; exec "$@"' bash
+    bash -c 'if [ -f "$1" ]; then set -a; . "$1"; fi; shift; exec "$@"' bash
+    {{ zukunft_db_setup_env | quote }}
     runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/reset_db.php
   # the errors of its summary are counted at the end of the install (main.yml)
   register: zukunft_reset_db_run

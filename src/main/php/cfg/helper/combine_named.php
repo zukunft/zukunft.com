@@ -223,7 +223,7 @@ class combine_named extends combine_object
      */
     function is_excluded(): bool
     {
-        return $this->obj()?->is_excluded();
+        return ($this->obj()?->is_excluded() ?? false);
     }
 
     /**
@@ -231,7 +231,7 @@ class combine_named extends combine_object
      */
     function is_exclusion_set(): bool
     {
-        return $this->obj()->is_exclusion_set();
+        return ($this->obj()?->is_exclusion_set() ?? false);
     }
 
     /**
@@ -240,7 +240,9 @@ class combine_named extends combine_object
      */
     function set_plural(?string $plural): void
     {
-        $this->obj()->plural = $plural;
+        if ($this->obj() !== null) {
+            $this->obj()->plural = $plural;
+        }
     }
 
 
@@ -284,7 +286,9 @@ class combine_named extends combine_object
         $sql_tbl = '';
         foreach ($this::TBL_FLD_LST_VIEW as $tbl) {
             if ($sql_tbl != '') {
-                $sql_tbl .= ' ' . sql::UNION . ' ';
+                // branch IDs are disjoint by sign/parity (words/triples/formulas/verbs), so UNION ALL skips
+                // full-view deduplication (and on PostgreSQL, casting v.verb_id::bigint lets term_id filters push down)
+                $sql_tbl .= ' ' . sql::UNION_ALL . ' ';
             }
             $sub_class = $tbl[0];
             $fld_lst = $tbl[1];
@@ -317,6 +321,9 @@ class combine_named extends combine_object
                                 $sql_fld .= "''";
                             } else {
                                 $sql_fld .= $tbl_chr . '.' . $sc->name_sql_esc($fld_name);
+                                if ($sc->db_type == sql_db::POSTGRES and $sub_class == verb::class and $fld_name == verb::FLD_ID) {
+                                    $sql_fld .= '::bigint';
+                                }
                             }
                         }
                     } else {

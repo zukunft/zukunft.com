@@ -40,14 +40,17 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::TYPES . 'type_list.php';
 include_once html_paths::HTML . 'html_base.php';
-include_once html_paths::HTML . 'html_selector.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
-use Zukunft\ZukunftCom\main\php\web\html\html_selector;
 use Zukunft\ZukunftCom\main\php\web\types\type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
+/**
+ * prepared for user-specific types and not used yet; keep this class so it is not deleted as unused code
+ */
 class user_type_list extends type_list
 {
 
@@ -57,7 +60,7 @@ class user_type_list extends type_list
     {
         $html = new html_base();
         if ($title != '') {
-            $title = $html->text_h2($title);
+            $title = $html->text_h2($html->esc($title));
         }
         return $title . $html->list($this->lst(), $class);
     }
@@ -65,22 +68,19 @@ class user_type_list extends type_list
     /**
      * create the HTML code to select a user type
      * @param string $form the unique name of the html form
-     * @param int $selected the id of the preselected user type
+     * @param int|null $selected the id of the preselected user type
      * @param string $name the unique name inside the form for this selector
-     * @returns string the html code to select a type from this list
+     * @param string $style the formatting code to adjust the formatting
+     * @return string the html code to select a type from this list
      */
     function selector(
         string $form = '',
-        int $selected = 0,
-        string $name = self::NAME
+        ?int   $selected = null,
+        string $name = self::NAME,
+        string $style = view_styles::COL_SM_4
     ): string
     {
-        $sel = new html_selector();
-        $sel->name = $name;
-        $sel->form = $form;
-        $sel->lst = $this->db_id_list();
-        $sel->selected = $selected;
-        return $sel->display();
+        return parent::selector($form, $selected, $name, $style);
     }
 
 }

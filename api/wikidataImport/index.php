@@ -75,22 +75,26 @@ if ($db_con->is_open()) {
     if ($usr->id > 0) {
         // the preview is for the browsing user, because a conflict depends on the own values of the user
         $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
-        $preview = new import_wikidata_preview($load_usr);
-        $phr_id = (int)($_GET[url_var::PHRASE] ?? 0);
-        $key = (string)($_GET[url_var::EXTERNAL_KEY] ?? '');
-        $vars = [];
-        if ($phr_id != 0) {
-            $vars = $preview->preview_of_phrase($phr_id, $msg);
-        } elseif ($key != '') {
-            $vars = $preview->preview_of_key($key, $key, $msg);
+        if ($load_usr->is_blocked()) {
+            $ctrl->not_permitted($msg);
         } else {
-            $msg->add_message_text('phrase id or wikidata id is missing');
+            $preview = new import_wikidata_preview($load_usr);
+            $phr_id = (int)($_GET[url_var::PHRASE] ?? 0);
+            $key = (string)($_GET[url_var::EXTERNAL_KEY] ?? '');
+            $vars = [];
+            if ($phr_id != 0) {
+                $vars = $preview->preview_of_phrase($phr_id, $msg);
+            } elseif ($key != '') {
+                $vars = $preview->preview_of_key($key, $key, $msg);
+            } else {
+                $msg->add_message_text('phrase id or wikidata id is missing');
+            }
+            // with the message header like the other api answers, so that the frontend finds the body
+            $api_msg = new api_message();
+            $site = $api_msg->api_site_name($db_con);
+            $result = json_encode($api_msg->api_header_array($site, import_wikidata_preview::class, $load_usr, $vars));
+            $ctrl->get_json($result, $msg);
         }
-        // with the message header like the other api answers, so that the frontend finds the body
-        $api_msg = new api_message();
-        $site = $api_msg->api_site_name($db_con);
-        $result = json_encode($api_msg->api_header_array($site, import_wikidata_preview::class, $load_usr, $vars));
-        $ctrl->get_json($result, $msg);
     } else {
         $ctrl->not_permitted($msg);
     }

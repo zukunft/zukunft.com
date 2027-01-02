@@ -563,7 +563,7 @@ class result extends sandbox_value
                 if ($this->frm->name() == '' and !$typ_lst->test_mode()) {
                     $this->frm->load_by_id($this->formula_id(), $msg);
                 }
-                if ($this->frm->name() != '') {
+                if ($this->frm->name() != '' and $this->frm->is_readable_by($usr)) {
                     // with the terms of the latex, which the page shows with a link per term
                     $vars[json_fields::FORMULA] = array_merge(
                         $this->frm->api_json_array([], $msg, $usr),
@@ -610,7 +610,7 @@ class result extends sandbox_value
         if ($this->values_used == null and !$typ_lst->test_mode() and $this->id() != 0) {
             $this->load_values_used($msg);
         }
-        $this->values_used?->filter_readable_by($usr);
+        $this->values_used?->filter_readable_by($usr, $msg);
         if ($this->values_used != null) {
             // INCL_PHRASES so each value carries its group phrases, which the frontend
             // needs for the value name
@@ -620,7 +620,7 @@ class result extends sandbox_value
         if ($this->results_used == null and !$typ_lst->test_mode() and $this->id() != 0) {
             $this->load_results_used($msg);
         }
-        $this->results_used?->filter_readable_by($usr);
+        $this->results_used?->filter_readable_by($usr, $msg);
         if ($this->results_used != null) {
             $vars[json_fields::RESULTS] = $this->results_used->api_json_array(
                 new api_type_list([api_types::INCL_PHRASES]), $msg, $usr);
@@ -2322,8 +2322,9 @@ class result extends sandbox_value
             $this->outdated = true;
         } else {
             $msg->add(msg_id::RESULT_RECALC_NOT_ONE_NUMBER, [
-                msg_id::VAR_NAME => $this->name(),
-                msg_id::VAR_COUNTER => count($with_number)
+                msg_id::VAR_NAME => $this->name() . ' (' . $this->frm->name() . ')',
+                // with the number of built results e.g. 0/0 if the formula finds no phrases and 0/3 if it finds no numbers
+                msg_id::VAR_COUNTER => count($with_number) . '/' . $res_lst->count()
             ]);
         }
         return $result;

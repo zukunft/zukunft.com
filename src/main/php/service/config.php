@@ -95,6 +95,7 @@ class config extends db_object_seq_id
     const string LAST_STATUS_REPORT = 'last_status_report';         // datetime of the last status report that has been sent
     const string LAST_REPORT_TRY = 'last_status_report_try';        // datetime of the last try to send the status report
     const string ENVIRONMENT = 'environment';                       // the ENV of the setup; a reset needs dev (db_check)
+    const string INITIAL_TESTS = 'initial_tests';                   // the id of the install that has run the tests once (test_app)
     const string AVG_CALC_TIME = 'average_calculation_time';        // the average time to calculate and update all results of one formula in milliseconds
     const string TEST_YEARS = 'test_years';                         // the number of years around the current year created automatically
     const float MIN_PCT_OF_PHRASES_TO_PRESELECT = 0.3;             // if 30% or more of the phrases of a list are the same to probability is high that the next phrase is the same
@@ -269,13 +270,16 @@ class config extends db_object_seq_id
         global $debug;
 
         // init
-        $db_value = '';
+        $db_value = null;
 
         // the config table is existing since 0.0.2, so it does not need to be checked, if the config table itself exists
         $qp = $this->get_sql($db_con, $code_id);
         // trace the read at '&debug=7' with a readable text instead of the raw sql
         $db_row = $db_con->get1($qp, $msg, $debug_txt != '' ? $debug_txt : 'get config ' . $code_id);
-        if ($db_row == null) {
+        if ($db_row === false) {
+            // read error is already reported on $msg; do not auto-insert a default row
+            $db_value = null;
+        } elseif ($db_row === null or $db_row === []) {
             // TODO Prio 1 review
             // automatically create the config entry
             // and return the created default, because a configuration value should never be empty
@@ -291,7 +295,7 @@ class config extends db_object_seq_id
             }
         }
 
-        log_debug('"' . $code_id . '": ' . $db_value);
+        log_debug('"' . $code_id . '": ' . ($db_value ?? 'null'));
         return $db_value;
     }
 
@@ -340,7 +344,10 @@ class config extends db_object_seq_id
         // trace the read at '&debug=7' with a readable text instead of the raw sql
         $db_row = $db_con->get1($qp, $msg, $debug_txt != '' ? $debug_txt : 'check config ' . $code_id);
 
-        if ($db_row == null) {
+        if ($db_row === false) {
+            // read error is already reported on $msg; do not attempt to insert a duplicate row
+            $result = false;
+        } elseif ($db_row === null or $db_row === []) {
             // automatically add the config entry
             $sys->typ_lst->load_log_if_empty($db_con, $msg);
             $result = $cfg->db_add($msg, $db_con, $sc_par_lst);
@@ -385,7 +392,7 @@ class config extends db_object_seq_id
         $result = false;
 
         $cfg_value = $this->get_db($code_id, $db_con, $msg, $debug_txt);
-        if ($cfg_value != $target_value) {
+        if ($cfg_value !== null and $cfg_value != $target_value) {
             $result = $this->set($code_id, $target_value, $db_con, $msg, $description, [], $debug_txt);
         }
         return $result;
@@ -447,6 +454,9 @@ class config extends db_object_seq_id
                 break;
             case self::ENVIRONMENT:
                 $result = 'the environment for which the database has been set up; only a dev database can be reset';
+                break;
+            case self::INITIAL_TESTS:
+                $result = 'the id of the install that has run the tests; once set, no other run can write test data';
                 break;
         }
 

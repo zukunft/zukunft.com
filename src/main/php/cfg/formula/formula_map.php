@@ -410,7 +410,7 @@ class formula_map extends sandbox_code_id
 
         if (key_exists(json_fields::TYPE_NAME, $in_ex_json)) {
             $this->type_id = $sys->typ_lst->frm_typ->id($in_ex_json[json_fields::TYPE_NAME]);
-        } else {
+        } elseif ($this->type_id <= 0) {
             $this->type_id = $sys->typ_lst->frm_typ->default_id();
         }
 
@@ -1638,10 +1638,9 @@ class formula_map extends sandbox_code_id
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            if ($db_row !== false and $db_row !== null and $db_row !== []) {
-                if ($db_row[user_db::FLD_ID] > 0) {
-                    $result = false;
-                }
+            // after a failed read the object may be used
+            if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
+                $result = false;
             }
         }
         log_debug('->not_changed for ' . $this->id() . ' is ' . $lib->dsp_bool($result));

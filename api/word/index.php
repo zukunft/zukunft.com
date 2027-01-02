@@ -76,11 +76,10 @@ if ($db_con->is_open()) {
     // writes. the else branch stays the cli / test default where $_SERVER has no REQUEST_METHOD
     if (array_key_exists(rest_ctrl::REQUEST_METHOD, $_SERVER)) {
         $method = $_SERVER[rest_ctrl::REQUEST_METHOD];
-        $uri = $_SERVER[rest_ctrl::REQUEST_URI] ?? '';
         // only a write (post/put/delete) carries a json body; a GET has none, so reading php://input
         // for a GET would be pointless (and used to be unreachable while the method detection was broken)
         if ($method !== rest_ctrl::GET) {
-            $json_body = $ctrl->request_json();
+            $json_body = $ctrl->request_json($msg);
         } else {
             $json_body = [];
         }
@@ -88,16 +87,14 @@ if ($db_con->is_open()) {
         // cli / test default (no REQUEST_METHOD in $_SERVER)
         $method = rest_ctrl::GET;
         $json_body = [];
-        $uri = '/api/word';
         //$method = rest_ctrl::POST;
         //$json_body = json_decode('{"id":0,"share":3,"protection":2,"name":"System Test Word","description":"Mathematics is an area of knowledge that includes the topics of numbers and formulas","type_id":7,"code_id":"mathematics","plural":"mathematics"}', true);
-        //$uri = '/api/word/';
         //$method = rest_ctrl::PUT;
         //$json_body = json_decode('{"id":1295,"share":3,"protection":2,"name":"System Test Word","description":"Mathematics Updated Description"}', true);
-        //$uri = '/api/word/1298';
+        //$_GET[url_var::ID] = 1295;
         //$method = rest_ctrl::DELETE;
         //$json_body = [];
-        //$uri = '/api/word/1298';
+        //$_GET[url_var::ID] = 1298;
     }
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
@@ -112,9 +109,11 @@ if ($db_con->is_open()) {
 
         $wrd = new word($load_usr);
 
+        // only a number is an id, because a cast would turn e.g. the list of id[]=5 into the id 1
+        $wrd_id = (int)filter_var($_GET[url_var::ID] ?? 0, FILTER_VALIDATE_INT);
+
         if ($method === rest_ctrl::GET) {
             // get the parameters
-            $wrd_id = $_GET[url_var::ID] ?? 0;
             $wrd_name = $_GET[url_var::NAME] ?? '';
             // INCL_RELATED is opt-in via the ?incl_related=1 url param so the default
             // single-word fetch stays cheap (no extra triple_list query); callers that
@@ -123,27 +122,26 @@ if ($db_con->is_open()) {
 
             if ($wrd_id > 0) {
                 $wrd->load_by_id($wrd_id, $msg);
-                // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
-                new ref_link_wikipedia()->refresh_from_url($wrd, $_GET, $msg);
-                // a failed refresh is answered with its message only (see controller::get_json)
-                if ($msg->is_ok()) {
-                    $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                if ($wrd->is_readable_by($load_usr)) {
+                    // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
+                    new ref_link_wikipedia()->refresh_from_url($wrd, $_GET, $msg);
+                    // a failed refresh is answered with its message only (see controller::get_json)
+                    if ($msg->is_ok()) {
+                        $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                    }
+                } else {
+                    $msg->add_message_text('word id or name is missing');
                 }
             } elseif ($wrd_name != '') {
                 $wrd->load_by_name($wrd_name, $msg);
                 // the add word button of a search asks for the suggestions of a word that does not exist yet
                 new ref_link_wikipedia()->suggest_from_url($wrd, $wrd_name, $_GET, $msg);
-                $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                if ($wrd->is_readable_by($load_usr)) {
+                    $result = $wrd->api_json($typ_lst, $msg, $load_usr);
+                } else {
+                    $msg->add_message_text('word id or name is missing');
+                }
             } else {
-                $msg->add_message_text('word id or name is missing');
-            }
-
-            // do not disclose another user's private word loaded by id/name (idor); the same
-            // neutral message as a missing id so the response does not confirm the word exists;
-            // checked against the data user, because for a trusted pod call the data user is
-            // the browsing user who must be able to see the own private words
-            if ($result != '' and !$wrd->is_readable_by($load_usr)) {
-                $result = '';
                 $msg->add_message_text('word id or name is missing');
             }
 
@@ -153,9 +151,9 @@ if ($db_con->is_open()) {
         } elseif ($method === rest_ctrl::POST) {
             $ctrl->post_json($json_body, $wrd, $msg);
         } elseif ($method === rest_ctrl::PUT) {
-            $ctrl->put_json(basename($uri), $json_body, $wrd, $msg);
+            $ctrl->put_json($wrd_id, $json_body, $wrd, $msg);
         } elseif ($method === rest_ctrl::DELETE) {
-            $ctrl->delete(basename($uri), $wrd, $msg);
+            $ctrl->delete($wrd_id, $wrd, $msg);
         }
 
     } else {

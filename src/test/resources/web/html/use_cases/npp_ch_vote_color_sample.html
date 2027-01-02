@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            new NPP vote 2027 - Simple calculator - zukunft.com
+        </title>
+        <link rel="stylesheet" href="../../../../../../external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="../../../../../../external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="../../../../../../src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
+        <meta name="robots" content="noindex">
+        <link rel="stylesheet" href="../../../../../../docs/design_proposal/theme.css">
+    </head>
+    <body>
+        <nav  class="navbar site-header fixed-top">
+            <a href="../intro_page/index_color_sample.html" title="zukunft.com" class="navbar-brand">
+                <img src="../../../../../../src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+            </a>
+            <form action="#" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                <input type="hidden" name="m" value="107">
+                <label for="kp" class="visually-hidden">
+                    Search
+                </label>
+                <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+                <button class="btn btn-outline-primary" type="submit">
+                    Get numbers
+                </button>
+            </form>
+            <div class="col-md-2">
+                <ul class="nav navbar-nav">
+                    <li class="active">
+                        <details class="view-menu">
+                            <summary>
+                                <i class="fas fa-edit">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="#?view=more" title="show more views">
+                                        ... more
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    customize
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=85&amp;id=1" title="call the view editor to customize this view">
+                                        change this view
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=84" title="create a new named view editor">
+                                        add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="lang-menu">
+                            <summary>
+                                <i class="fas fa-globe">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="npp_ch_vote_color_sample.html">
+                                        English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=1&amp;q=en_us">
+                                        US English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="npp_ch_vote_color_de_sample.html" title="German">
+                                        Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=1&amp;q=fr" title="French">
+                                        Français
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=1&amp;q=es" title="Spanish">
+                                        Español
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=1&amp;q=zh" title="Chinese">
+                                        漢語
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=1&amp;q=ar" title="Arabic">
+                                        العربية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=language_select">
+                                        ... more
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="user-menu">
+                            <summary>
+                                <i class="fas fa-user-circle">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="#/http/view.php?m=11">
+                                        Log in
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/http/view.php?m=13">
+                                        Signup
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#/settings">
+                                        Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="main-container">
+            <div class="use-case simple">
+                <header>
+                    <h4>
+                        New nuclear power plants in Switzerland?
+                    </h4>
+                    <p>
+                        Vote of 28 February 2027: should the construction ban be lifted?
+                    </p>
+                    <div class="arguments">
+                        <section class="panel pro">
+                            <h2>
+                                For
+                            </h2>
+                            <ul class="argument-list">
+                                <li>
+                                    <b>
+                                        More electricity in winter
+                                    </b>
+                                    A new nuclear power plant reduces the electricity imports in winter.
+                                </li>
+                            </ul>
+                        </section>
+                        <section class="panel contra">
+                            <h2>
+                                Against
+                            </h2>
+                            <ul class="argument-list">
+                                <li>
+                                    <b>
+                                        Too expensive
+                                    </b>
+                                    A new nuclear power plant does not pay off without state aid.
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                </header>
+                <div class="grid">
+                    <aside class="panel">
+                        <h2>
+                            Your assumptions
+                        </h2>
+                        <div class="presets">
+                            <a href="#/http/view.php?m=202&amp;id=-4109&amp;sc=0&amp;n-4119=8826&amp;n2509=5&amp;n-4049=10&amp;n-4051=85&amp;n-4122=60&amp;n-4062=39.3&amp;n1231=1.63&amp;n-4180=9&amp;n-4181=0.3&amp;n-4182=4.4&amp;n-4183=11.9&amp;n-4072=40&amp;n-4103=12.4" class="btn btn-outline-primary btn-sm active">
+                                economiesuisse
+                            </a>
+                            <a href="#/http/view.php?m=202&amp;id=-4109&amp;sc=0&amp;n-4119=12000&amp;n2509=5&amp;n-4049=12&amp;n1231=1.63&amp;n-4180=9&amp;n-4181=0.3&amp;n-4182=4.4&amp;n-4183=11.9&amp;n-4072=40&amp;n-4103=12.4" class="btn btn-outline-primary btn-sm">
+                                Recent projects
+                            </a>
+                            <a href="#/http/view.php?m=202&amp;id=-4109&amp;sc=0&amp;n-4119=19500&amp;n2509=5&amp;n-4049=17&amp;n1231=1.63&amp;n-4180=9&amp;n-4181=0.3&amp;n-4182=4.4&amp;n-4183=11.9&amp;n-4072=40&amp;n-4103=12.4" class="btn btn-outline-primary btn-sm">
+                                Academies
+                            </a>
+                        </div>
+                        <form action="#" id="simple_calculator">
+                            <input type="hidden" name="m" value="202">
+                            <input type="hidden" name="id" value="-4109">
+                            <input type="hidden" name="sc" value="0">
+                            <div class="inputs sliders">
+                                <div class="field">
+                                    <label for="n-4119">
+                                        Construction cost
+                                        <output class="num">
+                                            8'826 CHF/kW
+                                        </output>
+                                    </label>
+                                    <div class="row">
+                                        <input type="range" name="n-4119" id="n-4119" value="8826" min="3026" max="20000" step="100">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="n2509">
+                                        Interest rate
+                                        <output class="num">
+                                            5.0 %
+                                        </output>
+                                    </label>
+                                    <div class="row">
+                                        <input type="range" name="n2509" id="n2509" value="5" min="1" max="12" step="0.5">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="n1231">
+                                        Capacity
+                                        <output class="num">
+                                            1.63 GW
+                                        </output>
+                                    </label>
+                                    <div class="row">
+                                        <input type="range" name="n1231" id="n1231" value="1.63" min="0.5" max="5" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-outline-primary btn-space">
+                                Calculate
+                            </button>
+                        </form>
+                        <div class="notes">
+                            <p>
+                                Construction cost and interest rate: BAK Economics for economiesuisse 2026. Other assumptions of this page: construction time 10 years; in CHF/MWh: storage and grid for renewables 25.6, reserve for nuclear power 12.4, value of the winter security 40.
+                            </p>
+                        </div>
+                    </aside>
+                    <section class="panel">
+                        <h2>
+                            Result for 2050 with a new nuclear power plant
+                        </h2>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        Investment
+                                    </td>
+                                    <td class="n num">
+                                        17.3 billion CHF
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Electricity imports in winter
+                                    </td>
+                                    <td class="n num">
+                                        4.5 instead of 7.5 TWh
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Electricity bill per household and year
+                                    </td>
+                                    <td class="n num">
+                                        1'255 instead of 1'247 CHF/a
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="verdict open">
+                            <p>
+                                Decision based on cost only
+                            </p>
+                            <p class="headline">
+                                Undecided
+                            </p>
+                        </div>
+                        <p class="text-center">
+                            <a href="#/http/view.php?m=16&amp;id=-4109&amp;sc=0">
+                                ... more
+                            </a>
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <!--usr_msg-->
+        <footer class="site-footer">
+            <p>
+                <a href="#/http/about.php">
+                    About
+                </a>
+                &middot;
+                <a href="#/http/docs.php?doc=privacy_policy">
+                    Privacy Policy
+                </a>
+                &middot; 
+All structured data is available under the
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">
+                    Creative Commons CC0
+                </a>
+                Licence unless otherwise stated and the
+                <a href="https://github.com/zukunft/zukunft.com">
+                    program code
+                </a>
+                of this version 0.0.3
+under the
+                <a href="https://www.gnu.org/licenses/agpl.html">
+                    AGPL3
+                </a>
+                Licence.
+            </p>
+        </footer>
+    </body>
+</html>

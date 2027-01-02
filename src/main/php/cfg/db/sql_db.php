@@ -888,7 +888,7 @@ class sql_db
     function retry_delay(): int
     {
         global $cfg;
-        if ($this->reconnect_delay = 0) {
+        if ($this->reconnect_delay == 0) {
             $this->reconnect_delay = $cfg->get_by([words::DATABASE, words::RETRY, triples::START_DELAY], def::FALLBACK_RETRY);
         } else {
             $max_delay = $cfg->get_by([words::DATABASE, words::RETRY, triples::MAX_DELAY], def::FALLBACK_RETRY);
@@ -1486,6 +1486,8 @@ class sql_db
         $log_txt = $sys->log_txt;
         // the log entries of the setup go to the text error log until the sys_log has its code links and users
         $sys->sys_log_ready = false;
+        // the new database has no log entry yet, so each text is written again (see log_msg_repeated)
+        $sys->log_msg_lst = [];
 
         // remove all tables, views and sql functions remaining from an outdated or incomplete setup
         // to avoid conflicts with the index and constraint creation of the setup script
@@ -1557,54 +1559,28 @@ class sql_db
             $log_txt->echo_text_log('Create the code links');
             $this->db_fill_code_links($sys_msg);
             $cac = new data_object($usr);
-            $sys->load_type_lists($db_con, $sys_msg);
+            // the types with their own message, because a type row is mapped only with an ok message, so an error of
+            // a code link row above would leave every type list empty (see docs/llm/dependent-errors.md)
+            $typ_msg = new user_message($usr);
+            $typ_ok = $sys->load_type_lists($db_con, $typ_msg);
+            if (!$typ_ok) {
+                log_err_msg('the type lists ' . implode(', ', $sys->typ_lst->empty_lists())
+                    . ' are empty after the code links of the database setup', $typ_msg);
+            }
+            $sys_msg->merge($typ_msg);
 
             // update the sql sequences
             $this->check_sequences();
             // after the reload of the functions, whose id an entry takes, and the sequence of a new function
             $sys->sys_log_ready = true;
 
-            // reload the base configuration
-            // TODO Prio 3 review
-            $job = new job($usr);
-            $job->set_type(job_types::BASE_IMPORT, $usr);
-            $job->priority = job_statuum::PRIO_HIGHEST;
-            $job->save($sys_msg);
-
-            $import = new import_file();
-            $this->import_verbs($usr, $sys_msg);
-            $import->import_system_data($usr, $sys_msg);
-            $this->create_internal_words($usr, $sys_msg);
-            $import->import_config_yaml($usr, $sys_msg);
-            // load the view unit-test sample data once the system config it references is in place
-            $import->import_sample_view_data($usr, $sys_msg);
-            $import->import_pod_config($usr, $sys_msg);
-            // the use cases come last, because they build on the phrases of the start page
-            $import->import_use_case_data($usr, $sys_msg);
-            // followed only by the system data added after the test ids have been pinned
-            $import->import_system_data_appended($usr, $sys_msg);
-            // and the use cases that build on the appended system data e.g. the calculator keywords
-            $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_APPENDED);
-            // the XBRL fileset of a company as the last big import, because it adds about 700 words and
-            // 2900 triples, which would shift every later id
-            $import->import_xbrl_data($usr, $sys_msg);
-            // followed only by the use cases added after it, whose phrases get the next free ids, so that no id of
-            // the XBRL fileset moves e.g. the format of the bank csv
-            $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_AFTER_XBRL);
-            // a types api call during the imports may have cached the system phrases without the
-            // symbol triples imported after it e.g. "g/kWh is symbol for gram per kWh"
-            new db_cache(user::system())->del_types($sys_msg);
-
-            // add the admin users if defined in the env file
-            $this->add_admin_users_from_env($sys_msg, $usr);
-
-            $this->db_check_missing_owner($sys_msg);
-
-            $msg->merge($sys_msg);
-
-            $msk_lnk = new term_view($usr);
-            $msk_lnk->set_math_start();
-            $msk_lnk->save($msg);
+            // with incomplete type lists each import would repeat the error above for every row e.g. of a phrase type
+            if ($typ_ok) {
+                $this->setup_db_data($usr, $sys_msg, $msg);
+            } else {
+                $sys_msg->add(msg_id::IMPORT_STEP_SKIPPED, [msg_id::VAR_NAME => job_types::BASE_IMPORT], true);
+                $msg->merge($sys_msg);
+            }
 
             // remove the test dataset for a clean database
             // TODO Prio 2 use the user message object instead of a string
@@ -1630,6 +1606,67 @@ class sql_db
             $msg->merge($sys_msg);
         }
         return $msg->is_ok();
+    }
+
+    /**
+     * import the data of a new database within the base import job: the system data, the config, the use cases,
+     * the XBRL fileset, the admin users of the env file and the math start view; each step names its types
+     * e.g. the phrase type of a word, so it is called only with complete type lists (see setup_db_empty)
+     *
+     * @param user $usr the system user who owns the imported data
+     * @param user_message $sys_msg the setup message with the system user to collect the problems of all steps
+     * @param user_message $msg the message of the caller, which gets the setup message and saves the math start view
+     * @return void
+     */
+    private function setup_db_data(user $usr, user_message $sys_msg, user_message $msg): void
+    {
+        // reload the base configuration
+        // TODO Prio 3 review
+        $job = new job($usr);
+        $job->set_type(job_types::BASE_IMPORT, $usr);
+        $job->priority = job_statuum::PRIO_HIGHEST;
+        $job->set_working($usr);
+        $job->save($sys_msg);
+
+        $import = new import_file();
+        $this->import_verbs($usr, $sys_msg);
+        $import->import_system_data($usr, $sys_msg);
+        $this->create_internal_words($usr, $sys_msg);
+        $import->import_config_yaml($usr, $sys_msg);
+        // load the view unit-test sample data once the system config it references is in place
+        $import->import_sample_view_data($usr, $sys_msg);
+        $import->import_pod_config($usr, $sys_msg);
+        // the use cases come last, because they build on the phrases of the start page
+        $import->import_use_case_data($usr, $sys_msg);
+        // followed only by the system data added after the test ids have been pinned
+        $import->import_system_data_appended($usr, $sys_msg);
+        // and the use cases that build on the appended system data e.g. the calculator keywords
+        $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_APPENDED);
+        // the XBRL fileset of a company as the last big import, because it adds about 700 words and
+        // 2900 triples, which would shift every later id
+        $import->import_xbrl_data($usr, $sys_msg);
+        // followed only by the use cases added after it, whose phrases get the next free ids, so that no id of
+        // the XBRL fileset moves e.g. the format of the bank csv
+        $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_AFTER_XBRL);
+        // with its own message, because after a message of an import the job would not be saved
+        $job_msg = new user_message($usr);
+        $job->set_done($usr);
+        $job->save($job_msg);
+        $sys_msg->merge($job_msg);
+        // a types api call during the imports may have cached the system phrases without the
+        // symbol triples imported after it e.g. "g/kWh is symbol for gram per kWh"
+        new db_cache(user::system())->del_types($sys_msg);
+
+        // add the admin users if defined in the env file
+        $this->add_admin_users_from_env($sys_msg, $usr);
+
+        $this->db_check_missing_owner($sys_msg);
+
+        $msg->merge($sys_msg);
+
+        $msk_lnk = new term_view($usr);
+        $msk_lnk->set_math_start();
+        $msk_lnk->save($msg);
     }
 
     /**
@@ -3214,7 +3251,7 @@ class sql_db
             if (str_starts_with($qp->sql, sql::PREPARE)) {
                 $result = pg_query($this->postgres_link, $qp->sql);
             } else {
-                $result = pg_prepare($this->postgres_link, $qp->sql);
+                $result = pg_prepare($this->postgres_link, $qp->name, $qp->sql);
                 log_warning('SQL ' . $qp->sql . ' is expected to start with ' . sql::PREPARE);
             }
 
@@ -3403,9 +3440,10 @@ class sql_db
         string $sql_call_name = '',
         int    $log_level = sys_log_levels::ERROR_ID,
         string $debug_txt = ''
-    ): \PgSql\Result|mysqli_result|null
+    ): \PgSql\Result|mysqli_result|bool|null
     {
         global $debug;
+        global $sys;
 
         // trace the caller description at its named db level, so '&debug=6' shows all writes and
         // '&debug=7' all reads; the raw sql itself is only shown in the depth range from '&debug=11'
@@ -3425,6 +3463,7 @@ class sql_db
         }
 
         // sql db selector
+        $start = microtime(true);
         if ($this->db_type == sql_db::POSTGRES) {
             // Postgres part
             $this->use_role_for($sql);
@@ -3443,6 +3482,8 @@ class sql_db
         } else {
             throw new Exception('Unknown database type "' . $this->db_type . '"');
         }
+        // for the slowest statements of a job (job_runner); not yet set e.g. at the start of the program
+        $sys?->times->add_sql($sql_name, microtime(true) - $start);
 
         return $result;
     }
@@ -3684,7 +3725,7 @@ class sql_db
                             $trace_link = $this->log_db_exception('create prepared call query', $e, $sql_call, $log_level);
                         }
                         if ($result === false) {
-                            throw new Exception('Database error ' . pg_last_error($this->postgres_link) . ' when preparing ' . $sql);
+                            throw new Exception('Database error ' . pg_last_error($this->postgres_link) . ' when preparing ' . $sql_call);
                         } else {
                             $this->prepared_sql_names[] = $sql_call_name;
                         }
@@ -3797,7 +3838,7 @@ class sql_db
         string $sql_name = '',
         array  $sql_array = array(),
         string $sql_call = '',
-        int    $log_level = sys_log_levels::ERROR_ID): mysqli_result
+        int    $log_level = sys_log_levels::ERROR_ID): mysqli_result|bool
     {
         $result = null;
 
@@ -3828,17 +3869,23 @@ class sql_db
                     $stmt = $this->prepared_stmt[$sql_name];
                 } else {
                     $stmt = mysqli_prepare($this->mysql, $sql);
-                    $this->prepared_sql_names[] = $sql_name;
-                    $this->prepared_stmt[$sql_name] = $stmt;
+                    if ($stmt !== false and $stmt !== null) {
+                        $this->prepared_sql_names[] = $sql_name;
+                        $this->prepared_stmt[$sql_name] = $stmt;
+                    }
                 }
-                if ($stmt == null) {
+                if ($stmt == null or $stmt === false) {
                     throw new Exception('Database error ' . mysqli_error($this->mysql) . ' when executing ' . $sql);
                 } else {
                     if (!$this->mysql_bind_values($stmt, $sql_array)) {
                         throw new Exception('Unexpected number of parameters in ' . $sql);
                     }
-                    $stmt->execute();
+                    $done = $stmt->execute();
                     $result = $stmt->get_result();
+                    // a successful write has no result set, so get_result is false without an error
+                    if ($result === false and $done and $stmt->errno == 0) {
+                        $result = true;
+                    }
                 }
             }
             if ($result === false) {
@@ -4148,13 +4195,15 @@ class sql_db
                 } else {
                     try {
                         $exe_result = $this->exe($sql, $sql_name, $sql_array, '', '', sys_log_levels::ERROR_ID, $debug_txt);
-                        if ($fetch_all) {
-                            while ($sql_row = mysqli_fetch_array($exe_result, MYSQLI_BOTH)) {
-                                $result[] = $sql_row;
+                        if ($exe_result instanceof mysqli_result) {
+                            if ($fetch_all) {
+                                while ($sql_row = mysqli_fetch_array($exe_result, MYSQLI_BOTH)) {
+                                    $result[] = $sql_row;
+                                }
+                            } else {
+                                // null if no row is found, which is an empty array like with postgres
+                                $result = $exe_result->fetch_array(MYSQLI_BOTH) ?? [];
                             }
-                        } else {
-                            // null if no row is found, which is an empty array like with postgres
-                            $result = $exe_result->fetch_array(MYSQLI_BOTH) ?? [];
                         }
                     } catch (Exception $e) {
                         $msg = 'Select';
@@ -5464,7 +5513,12 @@ class sql_db
                 }
             } else {
                 if (!$usr_tbl) {
-                    $db_id = mysqli_fetch_array($sql_result, MYSQLI_BOTH);
+                    if ($sql_result instanceof mysqli_result) {
+                        $row = mysqli_fetch_array($sql_result, MYSQLI_BOTH);
+                        $db_id = is_array($row) ? ($row[0] ?? 0) : 0;
+                    } elseif ($sql_result === true) {
+                        $db_id = mysqli_insert_id($this->mysql);
+                    }
                 }
             }
             if (!$usr_tbl) {
@@ -5689,11 +5743,10 @@ class sql_db
             } elseif ($forced_format == sql_db::FLD_FORMAT_TEXT or !is_numeric($result)) {
 
                 // escape the text value for MySQL
-                if (!isset($this->mysql)) {
+                if (!($this->mysql instanceof mysqli)) {
                     $result = $this->sql_escape($result);
                 } else {
-                    //$result = mysqli_real_escape_string($this->mysql, $result);
-                    $result = str_replace("'", "\'", $result);
+                    $result = mysqli_real_escape_string($this->mysql, (string)$result);
                 }
 
                 // undo the double high quote escape char, because this is not needed if the string is capsuled by single high quote
@@ -5785,9 +5838,8 @@ class sql_db
             $sql_check = 'SELECT' . " TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '"
                 . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "';";
         } else {
-            $msg = 'Unknown database type "' . $this->db_type . '"';
-            log_err($msg, 'sql_db->has_column');
-            $result .= $msg;
+            $err_msg = 'Unknown database type "' . $this->db_type . '"';
+            log_err($err_msg, 'sql_db->has_column');
         }
         if ($sql_check != '') {
             $sql_result = $this->get1_internal($sql_check, $msg, $debug_txt);
@@ -5831,9 +5883,8 @@ class sql_db
         } elseif ($this->db_type == sql_db::MYSQL) {
             $sql_check = "SELECT TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "' AND COLUMN_NAME = '" . $column_name . "';";
         } else {
-            $msg = 'Unknown database type "' . $this->db_type . '"';
-            log_err($msg, 'sql_db->has_column');
-            $result .= $msg;
+            $err_msg = 'Unknown database type "' . $this->db_type . '"';
+            log_err($err_msg, 'sql_db->has_column');
         }
         if ($sql_check != '') {
             $sql_result = $this->get1_internal($sql_check, $msg);
@@ -5854,7 +5905,7 @@ class sql_db
         if ($this->db_type == sql_db::POSTGRES) {
             $sql = "select table_name from information_schema.tables where table_schema not in ('pg_catalog', 'information_schema') and table_schema not like 'pg_toast%'";
         } else {
-            $sql = 'SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS;';
+            $sql = "SELECT DISTINCT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "';";
         }
         $sql_result = $this->get_internal($sql, $msg);
         foreach ($sql_result as $row) {
@@ -5873,9 +5924,9 @@ class sql_db
         if ($this->db_type == sql_db::POSTGRES) {
             $sql = "SELECT column_name FROM information_schema.columns WHERE table_name   = '" . $tbl_name . "';";
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $sql = "SELECT TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
+            $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
         } else {
-            $sql = "SELECT TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
+            $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
         }
         $sql_result = $this->get_internal($sql, $msg);
         foreach ($sql_result as $row) {

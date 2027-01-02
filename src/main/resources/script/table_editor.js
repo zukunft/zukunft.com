@@ -1719,7 +1719,8 @@
 
     function fmtNumber(n, decimalsOverride) {
         const format = numberFormat();
-        const dec = decimalsOverride !== undefined ? decimalsOverride : format.decimals;
+        const rawDec = decimalsOverride !== undefined ? decimalsOverride : format.decimals;
+        const dec = Math.min(20, Math.max(0, Math.trunc(Number(rawDec) || 0)));
         const opts = {minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: format.grouping};
         const result = new Intl.NumberFormat(localeFor(view.context.language), opts).format(n);
         return result;
@@ -2070,8 +2071,8 @@
                 const cls = diff > 0 ? "up" : (diff < 0 ? "down" : "");
                 const sign = diff > 0 ? "+" : "";
                 let text = sign + fmtNumber(scaled(diff));
-                if (mode === "percent" && a !== 0) {
-                    text = sign + fmtPercent(diff / a);
+                if (mode === "percent") {
+                    text = a !== 0 ? sign + fmtPercent(diff / a) : missingText();
                 }
                 result = '<span class="delta ' + cls + '">' + text + "</span>";
             }
@@ -2208,8 +2209,8 @@
     /* ---------- build matrix and render ---------- */
     /* the rows of the current page or up to the row limit, and the number of pages */
     function pageRows(allRows) {
-        const limit = Number(view.row_details.row_limit) || 50;
-        const pageSize = Number(view.row_details.row_page_size) || 10;
+        const limit = Math.max(1, Number(view.row_details.row_limit) || 50);
+        const pageSize = Math.max(1, Number(view.row_details.row_page_size) || 10);
         let result = {rows: allRows.slice(0, limit), pageCount: 1};
         if (view.row_details.row_show_all) {
             const pageCount = Math.max(1, Math.ceil(allRows.length / pageSize));
@@ -2458,7 +2459,11 @@
     function paintTable(m) {
         const box = document.getElementById("tableBox");
         const frozen = Number(view.column_details.column_frozen) || 0;
-        const classes = ["density-" + view.layout.density, "borders-" + view.layout.borders];
+        const allowedDensity = ["compact", "normal", "comfortable"];
+        const allowedBorders = ["none", "horizontal", "grid"];
+        const density = allowedDensity.includes(view.layout.density) ? view.layout.density : "normal";
+        const borders = allowedBorders.includes(view.layout.borders) ? view.layout.borders : "horizontal";
+        const classes = ["density-" + escapeHtml(density), "borders-" + escapeHtml(borders)];
         box.style.maxWidth = view.layout.max_width || "100%";
         if (m.body.length === 0) {
             box.innerHTML = '<div class="empty">' + txtHtml(TXT.noRows) + "</div>";

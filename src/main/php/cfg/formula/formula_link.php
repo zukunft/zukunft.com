@@ -1034,10 +1034,9 @@ class formula_link extends sandbox_link
         $qp = $this->not_changed_sql($db_con->sql_creator());
         $db_con->usr_id = $this->get_user()->id;
         $db_row = $db_con->get1($qp, $msg);
-        if ($db_row !== false and $db_row !== null and $db_row !== []) {
-            if ($db_row[user_db::FLD_ID] > 0) {
-                $result = false;
-            }
+        // after a failed read the object may be used
+        if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
+            $result = false;
         }
         log_debug('for ' . $this->dsp_id() . ' is ' . $lib->dsp_bool($result));
         return $result;

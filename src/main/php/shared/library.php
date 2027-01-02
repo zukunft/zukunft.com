@@ -2874,7 +2874,7 @@ class library
         } elseif (is_string($target) and is_string($result)) {
             $msg = $this->str_diff_msg($result, $target);
         } else {
-            $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($target) . ' are not expected.';
+            $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($result) . ' are not expected.';
         }
         return $msg;
     }
@@ -3097,17 +3097,24 @@ class library
     function dir_remove(string $dir): bool
     {
         $result = true;
-        if (is_dir($dir)) {
-            $entries = array_diff(scandir($dir), ['.', '..']);
-            foreach ($entries as $entry) {
-                $path = $dir . DIRECTORY_SEPARATOR . $entry;
-                if (is_dir($path)) {
-                    $this->dir_remove($path);
-                } else {
-                    unlink($path);
+        if (is_link($dir)) {
+            $result = unlink($dir);
+        } elseif (is_dir($dir)) {
+            $scanned = scandir($dir);
+            if ($scanned === false) {
+                $result = false;
+            } else {
+                $entries = array_diff($scanned, ['.', '..']);
+                foreach ($entries as $entry) {
+                    $path = $dir . DIRECTORY_SEPARATOR . $entry;
+                    if (is_dir($path) and !is_link($path)) {
+                        $this->dir_remove($path);
+                    } else {
+                        unlink($path);
+                    }
                 }
+                $result = rmdir($dir);
             }
-            $result = rmdir($dir);
         }
         return $result;
     }
@@ -3228,9 +3235,10 @@ class library
      *
      * @param array $csv array of newline-terminated strings, first element is the header
      * @param string $col column name as it appears in the header
+     * @param string $keep the only value that is not cleared e.g. the fixed ip of the local admin
      * @return array the CSV with the named column blanked in every data row
      */
-    function csv_clear_col(array $csv, string $col): array
+    function csv_clear_col(array $csv, string $col, string $keep = ''): array
     {
         if (count($csv) < 2) {
             return $csv;
@@ -3243,7 +3251,9 @@ class library
         $result = [$csv[0]];
         for ($i = 1; $i < count($csv); $i++) {
             $fields = $this->csv_line_to_array($csv[$i]);
-            $fields[$idx] = '';
+            if (($fields[$idx] ?? '') !== $keep) {
+                $fields[$idx] = '';
+            }
             $result[] = $this->csv_line($fields) . "\n";
         }
         return $result;
@@ -4314,11 +4324,13 @@ class library
      */
     function json_merge_str(string $target_json, string $json_to_merge, string $node_name): string
     {
-        return json_encode($this->json_merge(
-            json_decode($target_json, true),
-            json_decode($json_to_merge, true),
-            $node_name
-        ));
+        $target = json_decode($target_json, true);
+        $to_merge = json_decode($json_to_merge, true);
+        $result = '';
+        if (is_array($target) and is_array($to_merge)) {
+            $result = (string)json_encode($this->json_merge($target, $to_merge, $node_name));
+        }
+        return $result;
     }
 
 

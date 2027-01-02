@@ -108,7 +108,7 @@ class user_log_display
         $lst = new change_log_list();
         $lst->load_by_object_field($class, $msg, $id, '', null, $size, $page);
         $result = $lst->tbl($url_arr, $this->condensed);
-        return '';
+        return $result;
     }
 
     // display change of links

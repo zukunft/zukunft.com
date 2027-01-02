@@ -166,6 +166,8 @@ class html_base
     const string SRC = 'src';
     const string ALT = 'alt';
     const string STYLE = 'style';
+    // the css variable of style_color.css with the length of the bar behind a number
+    const string BAR_LENGTH = '--v:';
     // the config.yaml keys of the layout settings font, mode and colours (see theme_style), top down
     // as the confirmation of the mode switch names them
     const array LAYOUT_PATH = [words::USER, words::DEFAULT, words::FRONTEND, words::LAYOUT];
@@ -466,7 +468,13 @@ class html_base
      */
     function forward_url_page(string $url): string
     {
-        return sprintf(self::FORWARD_URL_PAGE, htmlspecialchars($url, ENT_QUOTES));
+        $safe_url = $url;
+        if (!$this->url_scheme_allowed($url)) {
+            // open the start page, because an empty url would reload the forward page endlessly
+            log_warning($this->blocked_link_text($url));
+            $safe_url = '/';
+        }
+        return sprintf(self::FORWARD_URL_PAGE, htmlspecialchars($safe_url, ENT_QUOTES));
     }
 
     /**
@@ -885,9 +893,14 @@ class html_base
             '/^[A-Za-z0-9 ,"\'_-]+$/', msg_id::CONFIG_FONT_INVALID, $msg);
         [$page_light, $page_dark] = $this->theme_colours(def::FALLBACK_PAGE_COLOURS, [words::PAGE, ...html_base::COLOUR_PATH], $msg);
         [$edit_light, $edit_dark] = $this->theme_colours(def::FALLBACK_EDITOR_COLOURS, [words::EDITOR, ...html_base::COLOUR_PATH], $msg);
+        $light = $page_light . ' ' . $edit_light;
+        if ($this->is_color_mode()) {
+            // behind the light colours, because the last definition of a css variable is used
+            $light .= ' ' . implode(' ', def::COLOR_MODE_COLOURS);
+        }
         return '<' . self::STYLE . '>' . "\n"
             . ':root { --font-page: ' . $font . '; }' . "\n"
-            . $this->theme_css($page_light . ' ' . $edit_light, $page_dark . ' ' . $edit_dark)
+            . $this->theme_css($light, $page_dark . ' ' . $edit_dark)
             . '</' . self::STYLE . '>' . "\n";
     }
 
@@ -895,7 +908,7 @@ class html_base
      * the css of the colours for the dark or light mode of the user (config.yaml frontend.layout.colour mode):
      * the light colours and if the browser asks for it the dark colours, always the light colours or
      * always the dark colours; with the colour scheme, so that the browser shows its form elements
-     * and scroll bars in the same mode
+     * and scroll bars in the same mode; the color mode is based on the light colours
      *
      * @param string $light the css variable definitions of the light mode e.g. "--bg: #eef2f8; ..."
      * @param string $dark the css variable definitions of the dark mode e.g. "--bg: #0e1524; ..."
@@ -906,14 +919,14 @@ class html_base
         $light_css = ':root { ' . $light . ' color-scheme: light; }' . "\n";
         $dark_css = ':root { ' . $dark . ' color-scheme: dark; }' . "\n";
         return match ($this->theme_mode()) {
-            def::MODE_LIGHT => $light_css,
+            def::MODE_LIGHT, def::MODE_COLOR => $light_css,
             def::MODE_DARK => $dark_css,
             default => $light_css . '@media (prefers-color-scheme: dark) { ' . $dark_css . '}' . "\n",
         };
     }
 
     /**
-     * @return int the dark or light mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
+     * @return int the dark, light or color mode of the user e.g. def::MODE_DARK (config.yaml frontend.layout.colour mode)
      */
     function theme_mode(): int
     {
@@ -921,10 +934,18 @@ class html_base
 
         $mode = (int)($ui_sys?->cfg?->value_by(html_base::MODE_PATH)?->number()
             ?? def::FALLBACK_MODE);
-        if (!in_array($mode, [def::MODE_BROWSER, def::MODE_LIGHT, def::MODE_DARK])) {
+        if (!in_array($mode, def::MODES)) {
             $mode = def::FALLBACK_MODE;
         }
         return $mode;
+    }
+
+    /**
+     * @return bool true if the user has chosen the color mode, whose additional rules are in files::STYLE_COLOR
+     */
+    function is_color_mode(): bool
+    {
+        return $this->theme_mode() == def::MODE_COLOR;
     }
 
     /**
@@ -1251,10 +1272,10 @@ class html_base
     }
 
     /**
-     * the entry of the user menu that switches to the other mode, saved as the overwrite of the user of the
+     * the entries of the user menu that switch to the other modes, saved as the overwrite of the user of the
      * config value frontend.layout.colour mode through the value edit mask like a setting (see config_tree::edit_form),
-     * so that the next visits keep it; if the user follows the browser, both entries are in the menu and
-     * the css shows only the one to the other mode than the browser (theme-to-dark and theme-to-light)
+     * so that the next visits keep it; if the user follows the browser, the dark and the light entry are in the menu
+     * and the css shows only the one to the other mode than the browser (theme-to-dark and theme-to-light)
      *
      * @param array $url_array the calling url, which is shown again after the switch
      * @return string the html list items of the switch or '' if the config has no mode value to overwrite
@@ -1274,6 +1295,11 @@ class html_base
             if ($mode != def::MODE_LIGHT) {
                 $result .= $this->theme_switch_item($val->id(), $mode, def::MODE_LIGHT,
                     msg_id::NAVBAR_LIGHT_MODE, msg_id::NAVBAR_LIGHT_MODE_TIP, styles::THEME_TO_LIGHT, $url_array);
+            }
+            if ($mode != def::MODE_COLOR) {
+                // without a class that hides it, because no browser asks for the color mode
+                $result .= $this->theme_switch_item($val->id(), $mode, def::MODE_COLOR,
+                    msg_id::NAVBAR_COLOR_MODE, msg_id::NAVBAR_COLOR_MODE_TIP, '', $url_array);
             }
         }
         return $result;
@@ -1468,8 +1494,14 @@ class html_base
      */
     function ref_to_frame(string $url, string $name, string $frame, string $css_class, string $icon, string $title): string
     {
-        return '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '" ' . self::TARGET . '="' . $frame . '" '
-            . self::CLASS_HTML . '="' . $css_class . '"' . $this->title_attr($title) . '>' . $this->icon_and_text($icon, $name) . '</' . self::A . '>';
+        $result = $this->icon_and_text($icon, $name);
+        if (!$this->url_scheme_allowed($url)) {
+            log_warning($this->blocked_link_text($url));
+        } else {
+            $result = '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '" ' . self::TARGET . '="' . $frame . '" '
+                . self::CLASS_HTML . '="' . $css_class . '"' . $this->title_attr($title) . '>' . $result . '</' . self::A . '>';
+        }
+        return $result;
     }
 
     /**
@@ -1488,7 +1520,13 @@ class html_base
      */
     function refresh(string $url): string
     {
-        return '<' . self::META . ' http-equiv="refresh" content="0; url=' . htmlspecialchars($url, ENT_QUOTES) . '">';
+        $result = '';
+        if (!$this->url_scheme_allowed($url)) {
+            log_warning($this->blocked_link_text($url));
+        } else {
+            $result = '<' . self::META . ' http-equiv="refresh" content="0; url=' . htmlspecialchars($url, ENT_QUOTES) . '">';
+        }
+        return $result;
     }
 
     /**
@@ -1573,6 +1611,7 @@ class html_base
         bool   $with_user = true
     ): string
     {
+        $raw_name = $name;
         if (!$name_is_html) {
             $name = $this->esc($name);
         }
@@ -1586,7 +1625,7 @@ class html_base
                 $url = $this->url_with_user($url);
             }
             $result = '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '"';
-            if ($title != '' && $title != $name) {
+            if ($title != '' and $title != $raw_name) {
                 $result .= ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
             }
             if ($css_class != '') {
@@ -1639,10 +1678,7 @@ class html_base
     function ref_view(int|string $msk, int $id, string $name, string $par = ''): string
     {
         $msk_id = self::view_for_url($msk);
-        // $name is always the plain object name shown as the link text, so
-        // escape it here to stop a name like '<img src=x onerror=...>' from
-        // running when another user browses or searches for the object
-        $name = $this->esc($name);
+        // ref() escapes $name once when $name_is_html is false
         if ($par == '') {
             return $this->ref(api::MAIN_SCRIPT
                 . '?' . url_var::MASK . '=' . $msk_id
@@ -1657,13 +1693,18 @@ class html_base
 
     function img(string $img_path, string $alt, string $class = ''): string
     {
-        $result = '<' . self::IMG
-            . ' ' . self::SRC . '="' . $img_path . '"'
-            . ' ' . self::ALT . '="' . htmlspecialchars($alt, ENT_QUOTES) . '"';
-        if ($class !== '') {
-            $result .= ' ' . self::CLASS_HTML . '="' . $class . '"';
+        $result = '';
+        if (!$this->url_scheme_allowed($img_path)) {
+            log_warning($this->blocked_link_text($img_path));
+        } else {
+            $result = '<' . self::IMG
+                . ' ' . self::SRC . '="' . htmlspecialchars($img_path, ENT_QUOTES) . '"'
+                . ' ' . self::ALT . '="' . htmlspecialchars($alt, ENT_QUOTES) . '"';
+            if ($class !== '') {
+                $result .= ' ' . self::CLASS_HTML . '="' . $class . '"';
+            }
+            $result .= '>';
         }
-        $result .= '>';
         return $result;
     }
 
@@ -2514,7 +2555,8 @@ class html_base
      */
     static function url_par_from_back_part(array $url_array): array
     {
-        $back_vars = url_var::prefixed_vars($url_array, url_var::BACK);
+        // back_par drops e.g. a list, which is no valid back target
+        $back_vars = url_var::prefixed_vars(url_var::back_par($url_array), url_var::BACK);
         return array_map(fn($val) => rawurldecode((string)$val), $back_vars);
     }
 
@@ -2747,9 +2789,16 @@ class html_base
      * @param string $style the bootstrap formatting class
      * @param int $intent the number of spaces on the left (or right e.g. for arabic) inside the table cell
      * @param string $title the mouseover popup text of the cell, e.g. the full text of a shortened cell
+     * @param float|null $bar the length of the bar behind the number from 0 to 1 (style_color.css), null for no bar
      * @return string the html code of the table cell
      */
-    function td(?string $cell_text = '', string $style = '', int $intent = 0, string $title = ''): string
+    function td(
+        ?string $cell_text = '',
+        string  $style = '',
+        int     $intent = 0,
+        string  $title = '',
+        ?float  $bar = null
+    ): string
     {
         // just for formatting the html code
         while ($intent > 0) {
@@ -2763,6 +2812,9 @@ class html_base
         // the title is user settable (e.g. the full change text of a shortened cell), so escape it
         if ($title != '') {
             $attributes .= ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
+        }
+        if ($bar !== null) {
+            $attributes .= ' ' . self::STYLE . '="' . self::BAR_LENGTH . number_format($bar, 3, '.', '') . '"';
         }
         return '<' . self::TD . $attributes . '>' . $cell_text . '</' . self::TD . '>';
     }
@@ -3031,7 +3083,7 @@ class html_base
             $form = ' ' . self::FORM . '="' . $form_name . '"';
         }
         return '<' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_HIDDEN .
-            '" ' . self::NAME . '="' . $name .
+            '" ' . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) .
             '" ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"' . $form . '>';
     }
 
@@ -3097,10 +3149,11 @@ class html_base
         $id = '';
         if ($label != '') {
             // the label is linked to the field by the id (like form_field), so a click on the label focuses the field
-            $id = $this->field_id($name, $label);
+            $id = htmlspecialchars($this->field_id($name, $label), ENT_QUOTES);
             $txt .= $this->label($label, $id) . $this->br();
         }
-        $txt .= '<' . self::INPUT . ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name . '"';
+        $txt .= '<' . self::INPUT . ' ' . self::TYPE . '="' . $type . '" '
+            . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) . '"';
         if ($value != '') {
             $txt .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"';
         }
@@ -3876,7 +3929,8 @@ class html_base
      */
     function input_checkbox(string $name, bool $checked, string $form_name, string $value = '1'): string
     {
-        $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
         $form = ' ' . html_names::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         $state = $checked ? ' checked' : '';
         return '<' . self::INPUT . $attr . $form . $state . '>';
@@ -4035,9 +4089,10 @@ class html_base
     {
         $name = '';
         if ($url_id != '') {
-            $name = ' name="' . $url_id . '"';
+            $name = ' name="' . htmlspecialchars($url_id, ENT_QUOTES) . '"';
         }
-        $id = $this->form_field_id($url_id, $msg_id) . $id_ext;
+        // the id may contain a part of the url id
+        $id = htmlspecialchars($this->form_field_id($url_id, $msg_id) . $id_ext, ENT_QUOTES);
         if ($value != '') {
             // escape the value so a name/description with " < > & cannot break out of the
             // attribute; the browser decodes it back so the resubmitted value is unchanged
@@ -4051,7 +4106,7 @@ class html_base
         }
         $class = ' class="' . self::BS_FORM . $class_add . '"';
         if ($placeholder != '') {
-            $placeholder = ' placeholder="' . $placeholder . '"';
+            $placeholder = ' placeholder="' . htmlspecialchars($placeholder, ENT_QUOTES) . '"';
         }
         $id = ' id="' . $id . '"';
         $form = '';
@@ -4086,7 +4141,8 @@ class html_base
         string $type = self::INPUT_NUMERIC
     ): string
     {
-        $attr = ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
         foreach (['value' => $value, 'min' => $min, 'max' => $max, 'step' => $step] as $key => $num) {
             if ($num !== null) {
                 // only the shown number gets the decimals e.g. 0.90 for a share
@@ -4838,9 +4894,9 @@ class html_base
         $type = ' ' . self::TYPE . '="' . $type . '"';
         // a named submit button posts its name as a url key (e.g. POST_SUBMIT) so the entry point can
         // tell a data-changing submit apart from a plain navigation and run url_to_action
-        $name = $name == '' ? '' : ' ' . self::NAME . '="' . $name . '"';
+        $name = $name == '' ? '' : ' ' . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) . '"';
         if ($value != '') {
-            $name .= ' ' . self::VALUE . '="' . $value . '"';
+            $name .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"';
         }
         // a screen reader has no text to read on an icon, so the label names the action
         $label_attr = '';
@@ -5128,11 +5184,15 @@ class html_base
     }
 
     /**
-     * @return string use a simple stylesheet without JavaScript
+     * @return string use a simple stylesheet without JavaScript, in the color mode with its additional rules
      */
     private function stylesheet(string $base_url = ''): string
     {
-        return $this->link_style(files::STYLE_HTML, $base_url);
+        $result = $this->link_style(files::STYLE_HTML, $base_url);
+        if ($this->is_color_mode()) {
+            $result .= "\n" . $this->link_style(files::STYLE_COLOR, $base_url);
+        }
+        return $result;
     }
 
     /**

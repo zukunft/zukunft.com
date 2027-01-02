@@ -2172,11 +2172,11 @@ class test_mappers
         if ($msk_id == views::SIGNUP_ID) {
             $url_array[] = [url_var::USERNAME, $usr->name];
             $url_array[] = [url_var::EMAIL, $usr->email];
-            $url_array[] = [url_var::USER_PASSWORD, users::TEST_USER_PASSWORD];
-            $url_array[] = [url_var::USER_PASSWORD_RETYPE, users::TEST_USER_PASSWORD];
+            $url_array[] = [url_var::USER_PASSWORD, test_users::run_password()];
+            $url_array[] = [url_var::USER_PASSWORD_RETYPE, test_users::run_password()];
         } elseif ($msk_id == views::LOGIN_ID) {
             $url_array[] = [url_var::USERNAME, $usr->name];
-            $url_array[] = [url_var::USER_PASSWORD, users::TEST_USER_PASSWORD];
+            $url_array[] = [url_var::USER_PASSWORD, test_users::run_password()];
         } elseif ($msk_id == views::LOGIN_ACTIVATE_ID) {
             $url_array[] = [url_var::ID, $usr->id()];
         } elseif ($msk_id == views::LOGIN_RESET_ID) {

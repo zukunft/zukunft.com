@@ -466,7 +466,9 @@ class import_wikidata
             $msg->add(msg_id::IMPORT_FAILED, [msg_id::VAR_SUMMARY => 'no data received from wikidata for ' . $wikidata_id]);
         } else {
             $filename = $path . $wikidata_id . self::JSON_EXTENSION;
-            if (file_put_contents($filename, $this->pretty_json($json)) === false) {
+            // checked before the write, because a refused write e.g. on an installed pod adds a php warning to the log
+            $target = file_exists($filename) ? $filename : $path;
+            if (!is_writable($target) or file_put_contents($filename, $this->pretty_json($json)) === false) {
                 $msg->add(msg_id::FILE_WRITE_FAILED, [msg_id::VAR_FILE_NAME => $filename]);
             }
         }
@@ -827,9 +829,9 @@ class import_wikidata
     {
         $result = '';
         $import = $this->convert($entity_json, $property_json, $pod_phrases, $currency_pairs, $msg);
-        if ($import != []) {
+        if ($import != [] and preg_match('/^Q[1-9][0-9]*$/', $entity_id) === 1) {
             if (!is_dir($path)) {
-                mkdir($path, 0777, true);
+                mkdir($path, 0750, true);
             }
             $filename = $path . self::IMPORT_PREFIX . $entity_id . self::JSON_EXTENSION;
             if (file_put_contents($filename, $this->pretty_json(json_encode($import))) !== false) {

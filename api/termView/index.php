@@ -78,17 +78,14 @@ if ($db_con->is_open()) {
         $lnk = new term_view($load_usr);
         if ($lnk_id > 0) {
             $lnk->load_by_id($lnk_id, $msg);
-            $result = $lnk->api_json($typ_lst, $msg, $load_usr);
+            if ($lnk->is_readable_by($load_usr)) {
+                $result = $lnk->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('term view id is missing');
+            }
         } else {
             $msg->add_message_text('term view id is missing');
         }
-    }
-
-    // do not disclose another user's private term view loaded by id (idor); the same neutral
-    // message as a missing id, so the response does not confirm the link exists
-    if ($result != '' and !$lnk->is_readable_by($usr)) {
-        $result = '';
-        $msg->add_message_text('term view id is missing');
     }
 
     $ctrl = new controller();

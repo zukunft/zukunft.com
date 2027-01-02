@@ -488,6 +488,15 @@ class triple_tests
         $trp_lnk->set_from($t_trp->triple_pi()->phrase());
         $test_name = 'a changed from phrase changes the database row identity of a triple';
         $t->assert_true($test_name, $trp_lnk->is_id_key_updated($trp_db));
+        // e.g. an import by another user of a triple without a given name
+        $test_name = 'a triple with another generated name does not block its own update';
+        $t->assert_false($test_name, $trp_ren->is_other_row($trp_db));
+        $test_name = '... but another triple does';
+        $t->assert_true($test_name, $trp_ren->is_other_row($t_trp->triple_pi()));
+        $test_name = '... and a word with the same id';
+        $wrd = new test_words($t)->word();
+        $wrd->id = $trp_ren->id();
+        $t->assert_true($test_name, $trp_ren->is_other_row($wrd));
 
         $t->subheader($ts . 'no update diff treats an unset link end as empty');
         // under ex_def (the no_upd import mode) an unset from (id 0) is empty,
@@ -914,6 +923,21 @@ class triple_tests
             url_var::PHRASE_FROM => test_const::PHRASE_NOT_EXISTING
         ], $map_msg, $dto_ui);
         $t->assert_true($test_name, $map_msg->has_msg_id(msg_id::PHRASE_NAME_NOT_FOUND));
+
+        $test_name = 'a list in the url is no from phrase';
+        $trp_ui = new triple_ui();
+        $trp_ui->url_mapper([
+            url_var::ID => 1,
+            url_var::NAME => triple_names::SYSTEM_TEST_ADD,
+            url_var::PHRASE_FROM => [$phr_name],
+            url_var::PHRASE_TO => [$phr_name],
+            url_var::PLURAL => [triple_names::MATH_CONST_PLURAL]
+        ], new user_message_ui(), $dto_ui);
+        $t->assert_true($test_name, $trp_ui->get_from() === null);
+        $test_name = '... and no to phrase';
+        $t->assert_true($test_name, $trp_ui->get_to() === null);
+        $test_name = '... and no plural';
+        $t->assert_true($test_name, $trp_ui->plural === null);
 
         $test_name = 'a triple with only one linked phrase is rejected';
         $trp_ui = new triple_ui();

@@ -88,11 +88,19 @@ abstract class job_mail implements job_exe
      */
 
     /**
-     * @return bool true if the admin of the pod has an email address
+     * @return bool true if the admin of the pod has an email address and the pod has a mail server
      */
-    protected function has_receiver(): bool
+    protected function can_send(): bool
     {
-        return $this->to != '';
+        return ($this->to != '' and $this->mail->has_server());
+    }
+
+    /**
+     * @return bool true if the admin should get the mails, but the pod has no mail server
+     */
+    function is_server_missing(): bool
+    {
+        return ($this->to != '' and !$this->mail->has_server());
     }
 
 

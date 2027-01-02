@@ -12,7 +12,7 @@ info:
     TODO: add the missing types
     TODO: add the missing lists e.g. sysLogList
     TODO: add list saving functions
-  version: "0.0.2.7"
+  version: "0.0.3.0"
   contact:
     name: Timon Zielonka
     email: timon@zukunft.com
@@ -23,9 +23,9 @@ info:
     url: https://www.gnu.org/licenses/agpl-3.0
 externalDocs:
   description: The main Idea of zukunft.com "calc with words"
-  url: https://gitlab.com/zukunft.com/zukunft-com/-/wikis/home
+  url: https://github.com/zukunft/zukunft.com
 servers:
-  - url: https://zukunft.com/
+  - url: https://zukunft.com/api
 tags:
   - name: word
     description: the base element select values or create triples
@@ -120,6 +120,63 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    put:
+      tags:
+        - word
+      summary: Update an existing word
+      description: Update an existing word by Id
+      operationId: updateWord
+      parameters:
+        - name: id
+          in: query
+          description: ID of word to update
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Update an existent word in the database
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Word'
+        required: true
+      responses:
+        '200':
+          description: Successful updates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '400':
+          description: ID missing or invalid, word not found or change not possible
+    delete:
+      tags:
+        - word
+      summary: exclude or delete word for the requesting user
+      description: deletes a single word based on the ID supplied
+      operationId: deleteWord
+      parameters:
+        - name: id
+          in: query
+          description: ID of word to delete
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: word deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /word/{id}:
     get:
       tags:
@@ -148,66 +205,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Word'
-        default:
-          description: unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-    put:
-      tags:
-        - word
-      summary: Update an existing word
-      description: Update an existing word by Id
-      operationId: updateWord
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to update
-          required: true
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        description: Update an existent word in the database
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Word'
-        required: true
-      responses:
-        '200':
-          description: Successful updates
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Word'
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/Word'
-        '400':
-          description: Invalid ID supplied
-        '404':
-          description: Word not found
-        '405':
-          description: Validation exception
-    delete:
-      tags:
-        - word
-      summary: exclude or delete word for the requesting user
-      description: deletes a single word based on the ID supplied
-      operationId: deleteWord
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to delete
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '204':
-          description: word deleted
         default:
           description: unexpected error
           content:
@@ -572,10 +569,16 @@ paths:
       parameters:
         - name: id
           in: query
-          description: the phrase id, negative for a triple
-          required: true
+          description: the phrase id, negative for a triple; required if the name is not given
+          required: false
           schema:
             type: integer
+        - name: k
+          in: query
+          description: the name of the phrase in the language of the request, used if the id is not given
+          required: false
+          schema:
+            type: string
         - name: pw
           in: query
           description: the walk, pwv for the values of the phrase (default) or pwf for the triples on its from side
@@ -1491,6 +1494,7 @@ paths:
           the json contains the complete business logic of on business case including the self consistency check
           but everything just for one user, so the import should not change data of other user 
           if not explicitly requested
+          a json with a top level field that the import does not read is refused and nothing is imported
         required: true
         content:
           application/json:
@@ -1548,50 +1552,14 @@ paths:
                 type: string
                 description: Error message
   /job:
-    post:
+    put:
       tags:
         - job
-      description: request to start a job process
-      operationId: JobAdd
+      description: change the priority of a job or cancel it
+      operationId: JobUpdate
       responses:
         "200":
-          description: Ok
-          content:
-            application/json:
-              schema:
-                type: string
-                example: ""
-        "500":
-          description: internal server error
-          content:
-            application/json:
-              schema:
-                type: string
-                description: Error message
-      requestBody:
-        description: the batch job that should be added
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Job'
-  /job/{id}:
-    get:
-      tags:
-        - job
-      description: get the status of a batch job
-      operationId: JobGet
-      parameters:
-        - name: id
-          in: path
-          description: ID of reference to fetch
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        "200":
-          description: the status and the times of a given batch job
+          description: the updated batch job
           content:
             application/json:
               schema:
@@ -1603,27 +1571,52 @@ paths:
               schema:
                 type: string
                 description: Error message
-  /changeLog/{id}:
+      requestBody:
+        description: 'job update action e.g. {"id": 1, "action": "ajc"}'
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - action
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                action:
+                  type: string
+                  enum:
+                    - aju
+                    - ajd
+                    - ajc
+                  description: 'action code from url_var: aju (increase priority, admin only), ajd (reduce priority), ajc (cancel the job)'
+                  example: ajc
+                user_id:
+                  type: integer
+                  format: int64
+  /job/{id}:
     get:
       tags:
-        - log
-      description: get a single log entry with all details by id
-      operationId: changeLog
+        - job
+      description: get the status of a batch job
+      operationId: JobGet
       parameters:
         - name: id
           in: path
-          description: ID of reference to fetch
+          description: ID of job to fetch
           required: true
           schema:
             type: integer
             format: int64
       responses:
         "200":
-          description: the user change with all details either of a name change or a link change
+          description: the status and the times of a given batch job
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChangeLog'
+                $ref: '#/components/schemas/Job'
         "500":
           description: internal server error
           content:
@@ -2258,7 +2251,7 @@ paths:
       summary: get the system settings
       description: |-
         a value list with the backend, frontend and user settings
-      operationId: allTypeLists
+      operationId: getConfig
       responses:
         '200':
           description: all code linked object types
@@ -2278,6 +2271,168 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /changeLogLinkList/:
+    get:
+      tags:
+        - log
+      summary: get link change log entries for an object
+      operationId: getChangeLogLinkList
+      responses:
+        '200':
+          description: JSON list of link change log entries
+  /componentLink/:
+    get:
+      tags:
+        - component
+      summary: get a component link by query id
+      operationId: getComponentLink
+      responses:
+        '200':
+          description: component link JSON
+  /componentList/:
+    get:
+      tags:
+        - component
+      summary: get a list of view components
+      operationId: getComponentList
+      responses:
+        '200':
+          description: component list JSON
+  /figure/:
+    get:
+      tags:
+        - figure
+      summary: get a figure (value or result) by query parameters
+      operationId: getFigure
+      responses:
+        '200':
+          description: figure JSON
+  /formulaLink/:
+    get:
+      tags:
+        - formula
+      summary: get a formula link by query id
+      operationId: getFormulaLink
+      responses:
+        '200':
+          description: formula link JSON
+  /formulaLinkList/:
+    get:
+      tags:
+        - formula
+      summary: get a list of formula links
+      operationId: getFormulaLinkList
+      responses:
+        '200':
+          description: formula link list JSON
+  /group/:
+    get:
+      tags:
+        - phrase
+      summary: get a phrase group by query id
+      operationId: getGroup
+      responses:
+        '200':
+          description: group JSON
+  /jobList/:
+    get:
+      tags:
+        - job
+      summary: get a list of background jobs
+      operationId: getJobList
+      responses:
+        '200':
+          description: job list JSON
+  /result/:
+    get:
+      tags:
+        - value
+      summary: get a calculated result by query id
+      operationId: getResult
+      responses:
+        '200':
+          description: result JSON
+  /resultList/:
+    get:
+      tags:
+        - value
+      summary: get a list of calculated results
+      operationId: getResultList
+      responses:
+        '200':
+          description: result list JSON
+  /systemTimeList/:
+    get:
+      tags:
+        - log
+      summary: get recorded system timing entries (admin/system only)
+      operationId: getSystemTimeList
+      responses:
+        '200':
+          description: system time list JSON
+  /termView/:
+    get:
+      tags:
+        - view
+      summary: get a term-to-view link by query id
+      operationId: getTermView
+      responses:
+        '200':
+          description: term view link JSON
+  /userLogSumList/:
+    get:
+      tags:
+        - log
+      summary: get summarized user session logs (admin/system only)
+      operationId: getUserLogSumList
+      responses:
+        '200':
+          description: user log summary list JSON
+  /valueList/:
+    get:
+      tags:
+        - value
+      summary: get a list of values
+      operationId: getValueList
+      responses:
+        '200':
+          description: value list JSON
+  /viewList/:
+    get:
+      tags:
+        - view
+      summary: get a list of views
+      operationId: getViewList
+      responses:
+        '200':
+          description: view list JSON
+  /viewRelation/:
+    get:
+      tags:
+        - view
+      summary: get a view relation by query id
+      operationId: getViewRelation
+      responses:
+        '200':
+          description: view relation JSON
+  /wikidataImport/:
+    get:
+      tags:
+        - import
+      summary: preview a Wikidata import for a phrase or Wikidata item ID
+      operationId: getWikidataImportPreview
+      responses:
+        '200':
+          description: import preview JSON
+  /wordList/:
+    get:
+      tags:
+        - word
+      summary: get a list of words
+      operationId: getWordList
+      responses:
+        '200':
+          description: word list JSON
 
 components:
   schemas:

@@ -32,13 +32,14 @@
 - name: Get the certificate and set up https
   ansible.builtin.command: >-
     certbot --apache --non-interactive --agree-tos
+    --keep-until-expiring --expand
     --cert-name {{ zukunft_certbot_domains[0] }}
     {% for d in zukunft_certbot_domains %}-d {{ d }} {% endfor %}
     --email {{ zukunft_certbot_email }}
     --no-redirect
     {% if zukunft_certbot_staging | bool %}--test-cert{% endif %}
-  args:
-    creates: "/etc/letsencrypt/live/{{ zukunft_certbot_domains[0] }}/fullchain.pem"
+  register: zukunft_certbot_run
+  changed_when: "'Successfully received certificate' in zukunft_certbot_run.stdout"
 
 # the redirect is written into the existing http vhost after certbot has run, because certbot would add a
 # second *:80 vhost to the le-ssl file, which apache loads after 000-default.conf and so never uses;

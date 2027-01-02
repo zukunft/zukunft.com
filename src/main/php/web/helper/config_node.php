@@ -105,10 +105,13 @@ class config_node
         $this->phr_ids = array_values($int_ids);
         $this->tooltip = (string)($json[json_fields::DESCRIPTION] ?? '');
         $this->children = [];
-        foreach ($json[json_fields::CONFIG_CHILDREN] ?? [] as $child_json) {
-            // skipped like a malformed top level node (see config_tree::api_mapper), so a broken api message never stops the page
-            if (is_array($child_json)) {
-                $this->children[] = new config_node($child_json);
+        $children = $json[json_fields::CONFIG_CHILDREN] ?? [];
+        if (is_array($children)) {
+            foreach ($children as $child_json) {
+                // skipped like a malformed top level node (see config_tree::api_mapper), so a broken api message never stops the page
+                if (is_array($child_json)) {
+                    $this->children[] = new config_node($child_json);
+                }
             }
         }
     }

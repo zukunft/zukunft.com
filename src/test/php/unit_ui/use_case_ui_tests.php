@@ -3054,8 +3054,13 @@ class use_case_ui_tests
         $brw = new headless_browser();
         $browser_name = $brw->start();
         $t->subheader($ts . 'calculator editor scenario in ' . $browser_name);
+        $test_name = 'the calculator editor snapshot of the scenarios has the data of its page';
+        $has_data = $this->has_page_data(test_files::CALCULATOR_EDITOR);
+        $t->assert_true($test_name, $has_data);
         if ($browser_name == '') {
             $t->dsp_warning('no headless browser found, so the calculator editor scenario tests are skipped');
+        } elseif (!$has_data) {
+            $t->dsp_warning('the calculator editor scenario tests are skipped, because its snapshot has no page data');
         } else {
             $page = $this->scenario_page($brw, test_files::CALCULATOR_EDITOR, test_files::CALCULATOR_EDITOR_SCENARIOS);
             // the scenarios that save a change by the description of the test
@@ -3170,6 +3175,9 @@ class use_case_ui_tests
         $t->subheader($ts . 'calculator editor import in ' . $browser_name);
         if ($browser_name == '') {
             $t->dsp_warning('no headless browser found, so the calculator editor import tests are skipped');
+        } elseif (!$this->has_page_data(test_files::CALCULATOR_EDITOR)) {
+            // the snapshot without data is reported once by the scenario tests above
+            $t->dsp_warning('the calculator editor import tests are skipped, because its snapshot has no page data');
         } else {
             $file = cfg_files::CLIMATE_CHANGE_COSTS_FILE;
             $page = $this->scenario_page($brw, test_files::CALCULATOR_EDITOR, test_files::CALCULATOR_EDITOR_SCENARIOS, $file);
@@ -3255,8 +3263,13 @@ class use_case_ui_tests
         $brw = new headless_browser();
         $browser_name = $brw->start();
         $t->subheader($ts . 'calculator editor arguments in ' . $browser_name);
+        $test_name = 'the NPP vote editor snapshot of the argument tests has the data of its page';
+        $has_data = $this->has_page_data(test_files::NPP_CH_VOTE_EDITOR);
+        $t->assert_true($test_name, $has_data);
         if ($browser_name == '') {
             $t->dsp_warning('no headless browser found, so the calculator editor argument tests are skipped');
+        } elseif (!$has_data) {
+            $t->dsp_warning('the calculator editor argument tests are skipped, because its snapshot has no page data');
         } else {
             $page = $this->scenario_page($brw, test_files::NPP_CH_VOTE_EDITOR, test_files::CALCULATOR_EDITOR_SCENARIOS);
             $lists = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_ARGUMENTS_COLLAPSED), true) ?? [];
@@ -3404,8 +3417,13 @@ class use_case_ui_tests
         $brw = new headless_browser();
         $browser_name = $brw->start();
         $t->subheader($ts . 'table editor scenario in ' . $browser_name);
+        $test_name = 'the table editor snapshot of the scenarios has the data of its page';
+        $has_data = $this->has_page_data(test_files::TABLE_EDITOR);
+        $t->assert_true($test_name, $has_data);
         if ($browser_name == '') {
             $t->dsp_warning('no headless browser found, so the table editor scenario tests are skipped');
+        } elseif (!$has_data) {
+            $t->dsp_warning('the table editor scenario tests are skipped, because its snapshot has no page data');
         } else {
             $page = $this->scenario_page($brw, test_files::TABLE_EDITOR, test_files::TABLE_EDITOR_SCENARIOS);
             $res_path = test_paths::WEB_RES . test_files::TABLE_EDITOR . DIRECTORY_SEPARATOR;
@@ -3472,12 +3490,44 @@ class use_case_ui_tests
      */
     private function scenario_page(headless_browser $brw, string $page, string $scenarios, string $import_file = ''): string
     {
-        $html = file_get_contents(test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES
-            . $page . test_files::HTML);
+        $html = file_get_contents($this->use_case_file($page));
         if ($import_file != '') {
             $html = str_replace('</body>', $this->import_file_element($import_file) . '</body>', $html);
         }
         return $brw->page_copy($html, $scenarios);
+    }
+
+    /**
+     * @param string $page the name of the snapshot in the use case folder e.g. test_files::TABLE_EDITOR
+     * @return string the path of the snapshot
+     */
+    private function use_case_file(string $page): string
+    {
+        return test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . $page . test_files::HTML;
+    }
+
+    /**
+     * the scenarios act on the data of an editor snapshot, which a page lacks whose data api has failed, e.g. by its
+     * time limit; such a page has an empty seed and stops each scenario, so that the scenarios are skipped instead
+     *
+     * @param string $page the name of the snapshot in the use case folder e.g. test_files::TABLE_EDITOR
+     * @return bool true if the seed of the snapshot (system_page::CALC_EDITOR_SEED_ID) has the data of the page
+     */
+    private function has_page_data(string $page): bool
+    {
+        $seed_start = 'id="' . system_page::CALC_EDITOR_SEED_ID . '">';
+        $seed_end = '</' . html_base::SCRIPT . '>';
+        $html = (string)file_get_contents($this->use_case_file($page));
+        $seed = [];
+        $pos = strpos($html, $seed_start);
+        if ($pos !== false) {
+            $json_start = $pos + strlen($seed_start);
+            $json_end = strpos($html, $seed_end, $json_start);
+            if ($json_end !== false) {
+                $seed = json_decode(substr($html, $json_start, $json_end - $json_start), true) ?? [];
+            }
+        }
+        return $seed != [];
     }
 
     /**

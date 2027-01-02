@@ -115,13 +115,27 @@ class expression extends shared_expression
     private function element_by_symbol(string $obj_sym, user_message $msg, ?term_list $trm_lst = null): element
     {
         $elm = new element();
+        if ($obj_sym == '') {
+            log_err('Empty formula element symbol');
+            return $elm;
+        }
         $class = match ($obj_sym[0]) {
             chars::WORD_SYMBOL => word::class,
             chars::VERB_SYMBOL => verb::class,
             chars::TRIPLE_SYMBOL => triple::class,
             chars::FORMULA_SYMBOL => formula::class,
+            default => '',
         };
+        if ($class == '') {
+            log_err('Unknown formula element symbol prefix in "' . $obj_sym . '"');
+            return $elm;
+        }
         $id = substr($obj_sym, 1);
+        if (!ctype_digit($id) or (int)$id <= 0) {
+            log_err('Invalid formula element symbol id in "' . $obj_sym . '"');
+            return $elm;
+        }
+        $id = (int)$id;
         $trm = $trm_lst?->term_by_obj_id($id, $class);
         if ($trm == null) {
             $trm = new term();

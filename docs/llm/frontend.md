@@ -42,10 +42,13 @@ them for the whole page), each with a `dark` group for the dark mode. The entry
 `mode` alone is too generic to select the setting) decides which colours a page gets (`html_base::theme_css`): 1 is always light,
 which is the default (`def::FALLBACK_MODE`), so that a page looks the same for every user
 until the user switches, 2 is always dark, which also switches the bootstrap components by
-`data-bs-theme`, and 0 follows the setting of the browser by a media query. The user menu of a logged-in user offers the
-switch to the other mode with a tooltip (`html_base::theme_switch`); it saves the mode as
+`data-bs-theme`, 3 is the color mode, and 0 follows the setting of the browser by a media query. The color mode is
+the light mode with the colours of `def::COLOR_MODE_COLOURS`, which are not in config.yaml, and with the
+rules of `style_color.css`, which only this mode loads; a value table shows each number with a bar that compares
+it with the biggest shown number of the same unit (`value_list::bar_scales`). The user menu of a logged-in user offers the
+switches to the other modes with a tooltip (`html_base::theme_switch`); they save the mode as
 the own overwrite of the config value like the settings page, and if the user follows the
-browser, both entries are in the menu and the css shows only the one to the other mode
+browser, the dark and the light entry are in the menu and the css shows only the one to the other mode
 than the browser. The page head sets the colours as css variables
 (`html_base::theme_style`), so the css files hold no font and no colour value; a value
 that css could misread is reported and the fallback of `def::FALLBACK_FONT`,
@@ -1058,9 +1061,9 @@ because fontawesome has only icon fonts and bootstrap no font file, so the
 selection offers the generic families sans-serif, serif and monospace and the
 bootstrap lists of fonts installed on the device (`config_tree::FONT_OPTIONS`);
 a font of `config.yaml` that is not in the list is offered too. The setting of the
-triple with `triples::COLOUR_MODE_CODE_ID` is a selection of "light color" and "dark
-color" (`config_tree::mode_select`, `config_tree::MODE_OPTIONS`), which saves 1 or 2
-(`def::MODE_LIGHT`, `def::MODE_DARK`) as the number of the setting; a mode of
+triple with `triples::COLOUR_MODE_CODE_ID` is a selection of "light color", "dark
+color" and "Color mode" (`config_tree::mode_select`, `config_tree::MODE_OPTIONS`), which saves 1, 2 or 3
+(`def::MODE_LIGHT`, `def::MODE_DARK`, `def::MODE_COLOR`) as the number of the setting; a mode of
 `config.yaml` that is not in the list is offered too.
 
 ## "… more" is always a link that shows more

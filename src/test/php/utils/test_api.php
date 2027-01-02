@@ -53,6 +53,7 @@ include_once paths::MODEL_SYSTEM . 'job.php';
 include_once paths::MODEL_SYSTEM . 'job_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_list.php';
+include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::LOG . 'change_log_list.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once test_paths::UTILS . 'test_base.php';
@@ -67,6 +68,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
@@ -77,6 +79,7 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\api\controller;
 use Zukunft\ZukunftCom\main\php\web\helper\url_mapper;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list as change_log_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -118,6 +121,8 @@ class test_api extends test_base
     const string HEADER_FORWARDED = 'X-Forwarded-For: 203.0.113.7';
     // the number of chars shown of the start and of the end of an api response that is no valid json
     const int API_RESPONSE_SHOW_CHARS = 500;
+    // the job of the api fixture job.json, which the system test user has requested
+    const int JOB_ID = 1;
 
     /**
      * check if the HTML frontend object can be set based on the api json message
@@ -481,6 +486,10 @@ class test_api extends test_base
         if ($class == value::class) {
             $data[url_var::WITH_PHRASES] = url_var::TRUE;
         }
+        // only the owner and an admin get a job
+        if ($class == job::class) {
+            $data[url_var::USER] = users::SYSTEM_TEST_ADMIN_ID;
+        }
         // TODO Prio 2 check why for formula a double call is needed
         if ($class == formula::class) {
             $actual = json_decode($this->api_call_timed(rest_ctrl::GET, $url, $data), true);
@@ -525,6 +534,10 @@ class test_api extends test_base
         }
         if ($class == user::class) {
             $filename = 'user_via_api';
+        }
+        // the first job of the database is the completed import of the setup
+        if ($class == job::class) {
+            $filename = 'job_setup';
         }
         if ($levels > 0) {
             $filename = $class_api . '_with_component_id';
@@ -599,13 +612,15 @@ class test_api extends test_base
      */
     function assert_api_get_not_permitted(string $field, int|string $value, string $name, string $secret): bool
     {
-        $url = $this->class_to_url(user::class);
-        $data = array($field => $value);
+        // without the session of api_login, because an admin may read every user;
+        // the trailing slash avoids the Apache DirectorySlash redirect on api/user
+        $url = $this->class_to_url(user::class) . '/' . url_var::PAR . http_build_query([$field => $value]);
+        $headers = rest_call::frontend_headers($url, POD_SECRET, 0);
 
         // the anonymous call of the own pod gets the core data for the user page title
         // but never the personal fields like the email
         // the response comes from a real http REST call, so a REST timeout is used to avoid a false timeout
-        $response = $this->api_call_timed(rest_ctrl::GET, $url, $data);
+        [, $response] = $this->get_without_session($url, $headers);
         $test_name = 'anonymous own pod api/user by ' . $field . ' returns the user name';
         $core = $this->assert_text_contains($test_name, $response, $name, self::TIMEOUT_LIMIT_REST);
         $test_name = 'anonymous own pod api/user by ' . $field . ' does not leak the email';
@@ -613,7 +628,7 @@ class test_api extends test_base
 
         // the same call of a user that does not match the session user and does not come
         // from the own pod (marked by the forward header) is rejected with 'not permitted'
-        $response = $this->api_call_timed(rest_ctrl::GET, $url, $data, [self::HEADER_FORWARDED]);
+        [, $response] = $this->get_without_session($url, [...$headers, self::HEADER_FORWARDED]);
         $test_name = 'external anonymous api/user by ' . $field . ' is rejected with not permitted';
         $rejected = $this->assert_text_contains($test_name, $response, self::USER_NOT_PERMITTED_MSG, self::TIMEOUT_LIMIT_REST);
         $test_name = 'external anonymous api/user by ' . $field . ' does not leak the user name';
@@ -624,6 +639,23 @@ class test_api extends test_base
             $result = true;
         }
         return $result;
+    }
+
+    /**
+     * check that the own html frontend gets no job for a normal user who has not requested it (see api/job)
+     *
+     * @return bool true if the normal user gets only the message that the job is missing
+     */
+    function assert_api_get_job_not_permitted(): bool
+    {
+        global $mtr;
+        $lib = new library();
+        $url = $this->class_to_url(job::class);
+        $data = [url_var::ID => self::JOB_ID, url_var::USER => users::SYSTEM_TEST_NORMAL_ID];
+        $answer = json_decode($this->api_call_timed(rest_ctrl::GET, $url, $data), true);
+        $missing = $lib->msg_var_text([[msg_id::JOB_ROW_MISSING, [msg_id::VAR_NAME => (string)self::JOB_ID]]], $mtr);
+        $test_name = 'the own frontend gets no job for a normal user who has not requested it';
+        return $this->assert($test_name, $answer, [json_fields::MSG => $missing], self::TIMEOUT_LIMIT_REST);
     }
 
     /**
@@ -1422,6 +1454,9 @@ class test_api extends test_base
         // the log writer adds a log function for every script and error location that logs,
         // so the list depends on the errors of the run and can never match a stored fixture
         $json = $this->json_remove_volatile_unset_field($json, json_fields::LIST_SYS_LOG_FUNCTIONS);
+
+        // true as soon as an earlier test has changed data as this user, so it depends on the tests before
+        $json = $this->json_remove_volatile_unset_field($json, json_fields::USES_SANDBOX);
 
         // remove the id fields if requested
         // for tests with base load dataset the id fields should not be ignored

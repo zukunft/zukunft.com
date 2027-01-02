@@ -527,10 +527,25 @@
             return result;
         }
 
+        /* index of the first '=' outside double-quoted phrase names */
+        function findCalcEqual(text) {
+            let result = -1;
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i = i + 1) {
+                const ch = text[i];
+                if (ch === TERM_DELIMITER) {
+                    inQuotes = !inQuotes;
+                } else if (result < 0 && !inQuotes && ch === CHAR_CALC) {
+                    result = i;
+                }
+            }
+            return result;
+        }
+
         /* the parsed expression: the result phrases left of the = and the calculation right of it */
         function parseExpression(text) {
             const result = {ok: true, error: '', left: null, right: []};
-            const pos = String(text).indexOf(CHAR_CALC);
+            const pos = findCalcEqual(String(text));
             if (pos < 0) {
                 result.ok = false;
                 result.error = txt(TXT.errNoEqual);
@@ -623,6 +638,9 @@
                     } else {
                         result = result - right;
                     }
+                    if (!Number.isFinite(result)) {
+                        noNumber = true;
+                    }
                 }
                 return result;
             }
@@ -635,6 +653,9 @@
                     const right = power();
                     if (op === '*') {
                         result = result * right;
+                        if (!Number.isFinite(result)) {
+                            noNumber = true;
+                        }
                     } else if (right === 0) {
                         noNumber = true;
                     } else {
@@ -727,10 +748,11 @@
             /* two sums compared by = or a sum that is true if it is not zero */
             function compare() {
                 const left = sum();
-                let result = left !== 0;
+                let result = Number.isFinite(left) && left !== 0;
                 if (valid && isChar(['='])) {
                     pos = pos + 1;
-                    result = left === sum();
+                    const right = sum();
+                    result = Number.isFinite(left) && Number.isFinite(right) && left === right;
                 }
                 return result;
             }
@@ -1671,6 +1693,25 @@
             return result;
         }
 
+        /* the json of the answer; an error status shows the message of the pod, e.g. the name that is not found,
+           and only without a message the status */
+        function answerJson(response, onStatus) {
+            return apiStatus.answerText(response, onStatus).then(function (text) {
+                let json = null;
+                try {
+                    json = JSON.parse(text);
+                } catch (e) {
+                    if (response.ok) {
+                        throw e;
+                    }
+                }
+                if (!response.ok) {
+                    throw new Error((json && json.message) ? String(json.message) : txt(TXT.podAnswered, {[VAR.value]: response.status}));
+                }
+                return json;
+            });
+        }
+
         function save() {
             const btn = document.getElementById('btnSave');
             const message = putMessage();
@@ -1681,17 +1722,14 @@
                 headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()}),
                 body: JSON.stringify(message)
             }).then(function (response) {
-                let result = null;
-                if (response.ok) {
-                    /* the step of a slow save on the button until the answer */
-                    result = apiStatus.answerText(response, function (status) {
-                        btn.textContent = txt(TXT.saving) + ' ' + status;
-                    }).then(JSON.parse);
-                } else {
-                    throw new Error(txt(TXT.podAnswered, {[VAR.value]: response.status}));
+                /* the step of a slow save on the button until the answer */
+                return answerJson(response, function (status) {
+                    btn.textContent = txt(TXT.saving) + ' ' + status;
+                });
+            }).then(function (json) {
+                if (!json || json.body === undefined || (json.message && String(json.message) !== '')) {
+                    throw new Error((json && json.message) ? String(json.message) : txt(TXT.podAnswered, {[VAR.value]: 'invalid response'}));
                 }
-                return result;
-            }).then(function () {
                 applySaved();
                 toast(txt(TXT.saved));
             }).catch(function (e) {
@@ -1886,18 +1924,17 @@
 
         /* read another page phrase from the pod with one phraseData call */
         function loadPhrase(name) {
-            const url = API_PHRASE_DATA + '?name=' + encodeURIComponent(name) + '&pw=pwf&is=1';
+            /* k is url_var::NAME */
+            const url = API_PHRASE_DATA + '?k=' + encodeURIComponent(name) + '&pw=pwf&is=1';
             fetch(url, {headers: apiStatus.headers()}).then(function (response) {
-                let result = null;
-                if (response.ok) {
-                    /* the step of a slow load as a toast until the answer */
-                    result = apiStatus.answerText(response, toast).then(JSON.parse);
-                } else {
-                    throw new Error(txt(TXT.podAnswered, {[VAR.value]: response.status}));
-                }
-                return result;
+                /* the step of a slow load as a toast until the answer */
+                return answerJson(response, toast);
             }).then(function (doc) {
-                boot(doc);
+                if (doc && typeof doc.message === 'string' && doc.message !== '' && !doc.body && !doc.words) {
+                    throw new Error(doc.message);
+                }
+                const payload = (doc && doc.body) ? doc.body : doc;
+                boot(payload);
                 toast(txt(TXT.loaded, {[VAR.phrase]: model.page || name}));
             }).catch(function (e) {
                 toast(txt(TXT.loadFailed, {[VAR.phrase]: name, [VAR.value]: e.message}));
@@ -1988,12 +2025,14 @@
             } else if (e.target.id === 'pickerIn') {
                 pickerFilter = e.target.value;
                 const list = document.getElementById('pickerList');
-                const tok = selectedToken(currentParsed(f));
-                if (tok !== null) {
-                    const html = pickerHtml(f, tok);
-                    const tmp = document.createElement('div');
-                    tmp.innerHTML = html;
-                    list.innerHTML = tmp.querySelector('#pickerList').innerHTML;
+                if (f !== null && list !== null) {
+                    const tok = selectedToken(currentParsed(f));
+                    if (tok !== null) {
+                        const html = pickerHtml(f, tok);
+                        const tmp = document.createElement('div');
+                        tmp.innerHTML = html;
+                        list.innerHTML = tmp.querySelector('#pickerList').innerHTML;
+                    }
                 }
             } else if (e.target.id === 'numIn') {
                 const num = Number(e.target.value);

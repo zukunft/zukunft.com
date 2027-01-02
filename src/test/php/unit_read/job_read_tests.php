@@ -32,6 +32,7 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit_read;
 
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -66,11 +67,19 @@ class job_read_tests
         $job_lst->load_by_type(job_types::BASE_IMPORT, $msg);
         $first_job = $job_lst->lst()[0];
         $t->assert($test_name, $first_job->type_id($msg), job_types::BASE_IMPORT_ID);
+        $test_name = 'the setup has completed its import job';
+        $t->assert_true($test_name, $first_job->end_time !== null);
+        // negative: no code executes an import job, so the job runner would report it as an error
+        $test_name = '... so the job runner has no import job to start';
+        $jobs = new job_list($sys_usr);
+        $jobs->load_next($msg);
+        $next_types = array_map(fn(job $job) => $job->type_code_id(), $jobs->lst());
+        $t->assert_false($test_name, in_array(job_types::BASE_IMPORT, $next_types));
 
 
         $t->subheader($ts . 'api');
 
-        $t->assert_api($job_lst);
+        $t->assert_api($job_lst, 'job_list_setup');
 
     }
 

@@ -83,25 +83,26 @@ if ($db_con->is_open()) {
         $trp = new triple($load_usr);
         if ($trp_id > 0) {
             $trp->load_by_id($trp_id, $msg);
-            // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
-            new ref_link_wikipedia()->refresh_from_url($trp, $_GET, $msg);
-            // a failed refresh is answered with its message only (see controller::get_json)
-            if ($msg->is_ok()) {
-                $result = $trp->api_json($typ_lst, $msg, $load_usr);
+            if ($trp->is_readable_by($load_usr)) {
+                // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
+                new ref_link_wikipedia()->refresh_from_url($trp, $_GET, $msg);
+                // a failed refresh is answered with its message only (see controller::get_json)
+                if ($msg->is_ok()) {
+                    $result = $trp->api_json($typ_lst, $msg, $load_usr);
+                }
+            } else {
+                $msg->add_message_text('triple id or name is missing');
             }
-        } elseif ($trp_name > 0) {
+        } elseif ($trp_name != '') {
             $trp->load_by_name($trp_name, $msg);
-            $result = $trp->api_json($typ_lst, $msg, $load_usr);
+            if ($trp->is_readable_by($load_usr)) {
+                $result = $trp->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('triple id or name is missing');
+            }
         } else {
             $msg->add_message_text('triple id or name is missing');
         }
-    }
-
-    // do not disclose another user's private triple loaded by id/name (idor); the same neutral
-    // message as a missing id so the response does not confirm the object exists
-    if ($result != '' and !$trp->is_readable_by($usr)) {
-        $result = '';
-        $msg->add_message_text('triple id or name is missing');
     }
 
     $ctrl = new controller();

@@ -272,6 +272,18 @@ class value_tests
         // negative: the plain api message stays small
         $test_name = '... but not if the sources are not asked';
         $t->assert_key_not_exists($test_name, json_fields::SOURCE, $val_src->api_json_array([api_types::TEST_MODE], $msg));
+        // a source that is not public is sent only to a user who may read it, so the api passes its user
+        $test_name = 'the api json of a value nests a private source for its owner';
+        $src_priv = new test_sources($t)->source_reserved();
+        $src_priv->set_owner_id($t->usr1->id);
+        $src_priv->set_share_id($sys->typ_lst->shr_typ->id(share_types::PRIVATE));
+        $val_src->set_source($src_priv);
+        $priv_json = $val_src->api_json_array([api_types::INCL_SOURCES, api_types::TEST_MODE], $msg, $t->usr1);
+        $t->assert_key_exists($test_name, json_fields::SOURCE, $priv_json);
+        // negative: another user does not see the private source
+        $test_name = '... but not for another user';
+        $priv_json = $val_src->api_json_array([api_types::INCL_SOURCES, api_types::TEST_MODE], $msg, $t->usr2);
+        $t->assert_key_not_exists($test_name, json_fields::SOURCE, $priv_json);
         $test_name = 'the values related to a word ask for the sources and keep the test mode';
         $rel_typ = new api_type_list([api_types::TEST_MODE])->values_related();
         $t->assert_true($test_name, $rel_typ->include_sources() and $rel_typ->test_mode());
@@ -1180,12 +1192,7 @@ class value_tests
         $test_name = 'an admin can change a setting of the pod';
         $val_pod->set_user($t->usr_admin);
         $t->assert_false($test_name, $val_pod->is_pod_setting_denied($msg));
-        // negative: a user setting is not below system, so each logged-in user can overwrite it
-        $test_name = 'a normal user can change a user setting';
-        $usr_names = array_diff($pod_names, [shared_words::SYSTEM]);
-        $val_usr = $t_val->config_switch_value($usr_names, false);
-        $val_usr->set_user($t->usr_normal);
-        $t->assert_false($test_name, $val_usr->is_pod_setting_denied($msg));
+        // the user setting, which needs the phrases of the database, is in value_read_tests
         // an empty text would be sent without a text field, so e.g. the config could not be read at all
         $test_name = 'an empty text value is not saved';
         // an own var, because $val_txt is the text value of the sql delete tests below
@@ -1198,7 +1205,7 @@ class value_tests
         $t->assert_false($test_name, $val_empty->is_empty_text());
         // negative: a number is never an empty text
         $test_name = '... and a number too';
-        $t->assert_false($test_name, $val_usr->is_empty_text());
+        $t->assert_false($test_name, $val_pod->is_empty_text());
 
         $t->subheader($ts . 'read access (share)');
         // a non-public value must not be disclosed to another user loaded by id (idor);
@@ -1225,7 +1232,7 @@ class value_tests
         $val_lst_read = new value_list($t->usr2);
         $val_lst_read->add($val_priv, true);
         $val_lst_read->add($val_pub, true);
-        $val_lst_read->filter_readable_by($t->usr2);
+        $val_lst_read->filter_readable_by($t->usr2, $msg);
         $test_name = 'the readable filter keeps only the public value for another user';
         $t->assert($test_name, count($val_lst_read->lst()), 1);
 

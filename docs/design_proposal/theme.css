@@ -1,0 +1,1060 @@
+/* design proposal: loaded after bootstrap.css and style_html.css, so it changes the look of every   */
+/* page without a change of the html. No javascript and no external server.                         */
+/* the colours below are the values that would move to config.yaml frontend > layout > colours       */
+
+@font-face {
+    font-family: "Titillium Web"; /* close to the lettering of the logo */
+    font-weight: 600;
+    font-display: swap;
+    src: url("font/titillium-web-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Titillium Web";
+    font-weight: 600;
+    font-display: swap;
+    src: url("font/titillium-web-latin-ext-600-normal.woff2") format("woff2");
+    unicode-range: U+0100-02AF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* only the light mode: the dark colours of config.yaml stay as they are */
+:root:not([data-bs-theme="dark"]) {
+    --font-page: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --page-grey: #38445c;      /* text: was #9ea09e, a contrast of 2.6 on white, now 9.7 */
+    --page-label: #5b6780;
+    --page-faint: #8792a8;
+    --page-link: #2f56b0;
+    --page-deep: #1b2f5c;
+    --page-border: #d5dce8;
+    --page-rule: #e3e8f0;
+    --page-input: #8a96ad;
+    --page-panel: #f5f7fb;
+    --page-white: #ffffff;
+    --page-hover: #1b3870;
+    --page-menu: #eef2f9;
+    --page-shadow: rgba(27, 47, 92, 0.16);
+    --btn-main: #274b8f;       /* the grey buttons looked inactive */
+    --btn-main-hover: #1b3870;
+    --pv-text: #1b2f5c;
+    --pv-label: #38445c;
+    --pv-muted: #5b6780;
+    --pv-panel: #ffffff;
+    --pv-border: #d5dce8;
+    --pv-rule: #e3e8f0;
+}
+
+/* ---- base ---- */
+*, *::before, *::after {
+    box-sizing: border-box; /* like bootstrap, which the start page does not load */
+}
+body {
+    text-align: start;
+    line-height: 1.55;
+    font-size: 1rem;
+}
+h1, h2, h3, h4, h5, .brand, .figure {
+    font-family: "Titillium Web", var(--font-page);
+    font-weight: 600;
+    line-height: 1.15;
+}
+.main-container h1, .main-container h2, .main-container h3, .main-container h4, .main-container h5 {
+    color: var(--page-deep);
+}
+a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+:focus-visible {
+    outline: 3px solid #ffc107;
+    outline-offset: 2px;
+}
+
+/* ---- header of the inner pages ---- */
+.site-header {
+    background: var(--page-white);
+    border-bottom: 1px solid var(--page-border);
+    padding: 0.4rem max(1rem, calc((100vw - 72rem) / 2));
+}
+.logo-nav {
+    height: 4.5rem;
+}
+.site-header .form-control {
+    min-height: 2.75rem;
+    border-color: var(--page-input);
+}
+.site-header .col-md-2 {
+    width: auto;
+}
+.view-menu > summary, .lang-menu > summary, .user-menu > summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 6px;
+    font-size: 1.15rem;
+    color: var(--page-grey);
+}
+.view-menu > summary:hover, .lang-menu > summary:hover, .user-menu > summary:hover {
+    background: var(--page-menu);
+}
+.site-header .nav li {
+    display: flex;
+}
+.site-header .nav li li {
+    display: block;
+}
+.btn {
+    border-radius: 6px;
+    font-family: inherit;
+    font-weight: 600;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn:hover {
+    text-decoration: none;
+}
+
+/* ---- content: one left edge and one maximal width instead of centred text ---- */
+.main-container > *:not(.logo-section, .search-section, .cta-section) {
+    width: 100%;
+    max-width: 72rem;
+}
+/* the login and signup pages stay centred */
+.main-container > .search-section, .main-container > .cta-section {
+    text-align: center;
+}
+.main-container > .container {
+    padding-inline: 0;
+}
+.main-container > .text-center {
+    text-align: start !important; /* wins over the bootstrap class */
+}
+.main-container > .text-center h4 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+.main-container > .text-center h4 a {
+    color: inherit;
+}
+
+/* ---- tables: names left, numbers right with digits of the same width ---- */
+.main-container > .table {
+    margin-bottom: 2.5rem;
+    font-variant-numeric: tabular-nums;
+}
+.main-container > .table th {
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--page-deep);
+    color: var(--page-label);
+    font-weight: 600;
+}
+.main-container > .table th a:not(.sort-icon) {
+    color: var(--page-deep);
+}
+.main-container > .table td {
+    padding-block: 0.7rem;
+}
+.main-container > .table tr:hover > td {
+    background: var(--page-panel);
+}
+/* without a change of the html; the class "num" of the sample global_problems_proposal.html also adds the bar */
+.table td small {
+    color: var(--page-label);
+    font-weight: 400;
+    white-space: nowrap;
+}
+.main-container > .table th.num,
+.main-container > .table th:has(a[href*="numeric"]),
+.main-container > .table td:has(> sup) {
+    text-align: end;
+    padding-inline-end: 3rem;
+}
+.main-container > .table td:has(> sup) {
+    font-weight: 600;
+}
+.main-container > .chart-row, .main-container > svg {
+    max-width: 48rem;
+    align-self: flex-start;
+    margin-inline: calc((100% - min(100%, 72rem)) / 2);
+}
+
+@media (min-width: 768px) {
+.main-container > .table td.num {
+    /* the number as a bar behind it, like the data bars of a spreadsheet; --v is written by table.php */
+    background: linear-gradient(to right, #dbe4f5 calc(var(--v) * 100%), transparent 0) no-repeat 0 50% / calc(100% - 2.5rem) 62%;
+    min-width: 7rem;
+}
+}
+.lead-text {
+    font-size: 1.1rem;
+    padding-inline-end: max(0px, 100% - 46rem);
+    margin-bottom: 1.5rem;
+}
+.legend h2 {
+    font-size: 1.4rem;
+}
+.legend dl {
+    max-width: 46rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+}
+.legend dt {
+    color: var(--page-deep);
+}
+.legend dd {
+    margin: 0;
+}
+
+/* ---- the calculators ---- */
+/* the simple calculator: the results beside the assumptions, so that the effect of a change is seen at once */
+@media (min-width: 1000px) {
+    .use-case.simple {
+        max-width: 72rem;
+    }
+    .use-case.simple .grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: stretch;
+    }
+    .use-case.simple .sliders {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+    .use-case.simple section.panel {
+        align-content: space-between;
+    }
+}
+.use-case.simple section.panel td {
+    padding-block: 0.8rem;
+    font-size: 1.05rem;
+}
+.use-case.simple section.panel td.n {
+    font-size: 1.25rem;
+}
+.use-case header h4 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+.use-case header p {
+    font-size: 1.1rem;
+    color: var(--page-label);
+}
+.use-case .panel {
+    border-radius: 10px;
+}
+.use-case h2 {
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--page-deep);
+}
+.use-case .panel .btn:not(.active, [type="submit"]) {
+    background: var(--page-white);
+    color: var(--page-link) !important; /* wins over the white text of .btn */
+    box-shadow: inset 0 0 0 1px var(--page-input);
+}
+.use-case .panel .btn:not(.active, [type="submit"]):hover {
+    background: var(--page-menu);
+}
+.use-case input[type="range"] {
+    accent-color: var(--btn-main);
+}
+.use-case .field output {
+    color: var(--page-deep);
+}
+.use-case .verdict .headline {
+    font-family: "Titillium Web", var(--font-page);
+    font-size: 1.75rem;
+}
+.use-case .verdict.open {
+    background: #fff6da;
+}
+
+.site-footer {
+    background: var(--page-panel);
+    border-top: 1px solid var(--page-border);
+    color: var(--page-label);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+.site-footer a {
+    text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+    .main-container {
+        overflow-wrap: anywhere; /* a long name wraps instead of widening the page */
+    }
+    .main-container table {
+        overflow-wrap: normal; /* a wide table scrolls as before */
+    }
+    .main-container > .table th:has(a[href*="numeric"]),
+    .main-container > .table td:has(> sup) {
+        padding-inline-end: 0.75rem;
+    }
+    .main-container > .table {
+        font-size: 0.9rem;
+    }
+    .main-container > .table > tbody > tr > * {
+        padding-inline: 0.4rem;
+    }
+    .main-container > .text-center h4 {
+        font-size: 1.75rem;
+    }
+    .use-case td.n {
+        white-space: normal;
+    }
+}
+
+/* ==== the start page (start_page_proposal.html), all rules below .start ==== */
+.start {
+    --band: max(1.25rem, calc((100vw - 72rem) / 2));
+}
+.start .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding: 0.75rem var(--band);
+}
+.start .brand {
+    margin-inline-end: auto;
+}
+.start .brand img {
+    display: block;
+    height: 6.5rem; /* the current logo without a change */
+    margin-block: -0.25rem;
+}
+.start .top nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.start .top nav a:not(.btn) {
+    padding-block: 0.6rem;
+    color: var(--page-deep);
+}
+.start .story {
+    background: #1f3f80;
+    color: #ffffff;
+}
+.start h1 {
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    line-height: 1.02;
+    margin: 0 0 1rem;
+}
+.start .intro {
+    padding: clamp(2.5rem, 6vw, 5rem) var(--band) 2rem;
+}
+.start .intro > * {
+    max-width: 34rem;
+}
+.start .intro p {
+    font-size: 1.15rem;
+    margin: 0 0 1.75rem;
+}
+.start .intro .hint {
+    font-size: 1rem;
+    margin: 0;
+    display: none; /* only shown with the animation */
+}
+.start .find {
+    display: flex;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 0.35rem;
+    margin-bottom: 0.75rem;
+}
+.start .find:focus-within {
+    outline: 3px solid #ffc107;
+}
+.start .find input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    padding: 0 0.9rem;
+    font: inherit;
+    color: var(--page-deep);
+    background: none;
+}
+.start .find input::placeholder {
+    color: var(--page-label);
+}
+
+/* the first example and the five biggest problems; without the animation two normal blocks below the intro */
+.start .vote, .start .brackets {
+    padding: 1rem var(--band) 3rem;
+}
+.start .vote h2, .start .brackets h2 {
+    color: #ffffff;
+}
+.start .vote h2 a, .start .brackets span {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 1.5rem 0.5em;
+    font-family: "Titillium Web", var(--font-page);
+    font-size: clamp(1.4rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    font-kerning: none; /* the letters land on the places calculated without kerning */
+    font-variant-ligatures: none;
+    line-height: 1.15;
+    white-space: nowrap;
+    color: #ffffff;
+    text-decoration: none;
+}
+.start .vote h2 span {
+    display: block;
+}
+/* the brackets */
+.start .vote h2 a::before, .start .vote h2 a::after,
+.start .brackets span::before, .start .brackets span::after {
+    content: "";
+    position: absolute;
+    top: -0.2em;
+    bottom: -0.28em;
+    width: 0.28em;
+    border: 0.09em solid #ffc107;
+}
+.start .vote h2 a::before, .start .brackets span::before {
+    inset-inline-start: -0.5em;
+    border-inline-end: 0;
+}
+.start .vote h2 a::after, .start .brackets span::after {
+    inset-inline-end: -0.5em;
+    border-inline-start: 0;
+}
+.start .facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem 3rem;
+    align-items: start;
+}
+.start .facts p {
+    margin: 0;
+    font-size: 1.05em;
+}
+.start .facts .when, .start .facts table {
+    grid-column: 1 / -1;
+}
+.start .facts .when {
+    font-size: 1.25em;
+}
+.start .facts b {
+    display: block;
+}
+.start .facts table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.start .facts th, .start .facts td {
+    padding: 0.55rem 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: end;
+    vertical-align: bottom;
+}
+.start .facts th {
+    border: 0;
+    font-weight: 400;
+    color: #dbe4f5;
+}
+.start .facts td {
+    font-size: 1.15em;
+    font-weight: 600;
+}
+.start .facts tr > :first-child {
+    text-align: start;
+    padding-inline-start: 0;
+    font-weight: 400;
+}
+.start .facts .note {
+    font-size: 0.95em;
+    color: #dbe4f5;
+}
+.start .facts .btn {
+    justify-self: end;
+    background: #ffc107;
+    color: #1b2f5c !important; /* wins over the white text of .btn */
+}
+.start .brackets .head {
+    margin-bottom: 1.5rem;
+}
+.start .brackets .head p {
+    margin: 0;
+    color: #dbe4f5;
+}
+.start .brackets a {
+    display: block;
+    padding-block: 0.4rem;
+    color: #ffffff;
+}
+.start .brackets a:hover {
+    text-decoration: none;
+}
+.start .brackets a:hover small {
+    text-decoration: underline;
+}
+.start .brackets span {
+    margin-bottom: 0.9rem;
+}
+.start .brackets small {
+    display: block;
+    font-size: 1rem;
+}
+.start .brackets small b {
+    margin-inline-end: 0.4rem;
+    font-family: "Titillium Web", var(--font-page);
+    font-size: 1.5em;
+    color: #ffc107;
+}
+.start .brackets small i {
+    display: block;
+    height: 0.6rem;
+    width: calc(var(--v) * 100%); /* the number as a bar */
+    border-radius: 3px;
+    background: #ffc107;
+}
+.start .letters {
+    display: none;
+}
+
+/* the animation: css only, driven by the scroll position. A browser that cannot do it, a user who */
+/* prefers less motion and a very low screen get the blocks above                                  */
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    .start .story {
+        position: relative;
+        height: 700vh; /* the length of the way to scroll */
+        view-timeline: --story block;
+    }
+    /* the targets of the menu: the share of the way, where the part is shown, of the 600vh to scroll */
+    .start #vote, .start #problems {
+        position: absolute;
+        top: 312vh;
+    }
+    .start #problems {
+        top: 576vh;
+    }
+    .start .stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        container-type: size;
+    }
+    .start .intro, .start .vote, .start .brackets, .start .letters {
+        /* the sizes are a number times the unit --u, so that a letter only needs to be scaled */
+        --u: min(1cqw, 1.75cqh);
+        --S: 9.5;  /* the slogan */
+        --N: 2.7;  /* a number */
+        --T: 5;    /* the title of the vote */
+        --L: 3;    /* the label of a problem */
+        --rx: 52cqw; --rw: 46cqw; --ry: 5cqh; --rh: 80cqh; /* the area of the numbers */
+        --lx: max(var(--band), 3.5cqw);
+        --ty: 8cqh;
+        --ly: 28cqh;
+        --row: 13.5cqh;
+    }
+    .start .intro {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 1;
+        animation: leave linear both;
+        animation-timeline: --story;
+        animation-range: contain 2% contain 10%;
+    }
+    .start .intro > * {
+        max-width: min(34rem, 42cqw);
+    }
+    .start .intro .hint {
+        display: block;
+    }
+
+    /* the vote */
+    .start .vote, .start .brackets {
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        pointer-events: none;
+    }
+    .start .vote {
+        animation: leave linear both;
+        animation-timeline: --story;
+        animation-range: contain 62% contain 65%;
+    }
+    .start .vote h2 a {
+        position: absolute;
+        left: var(--lx);
+        top: var(--ty);
+        margin: 0;
+        font-size: calc(var(--T) * var(--u));
+        color: transparent; /* the letters that have landed are the text */
+    }
+    .start .vote h2 a::before, .start .vote h2 a::after {
+        animation: open cubic-bezier(0.2, 0.8, 0.3, 1) both;
+        animation-timeline: --story;
+        animation-range: contain 36% contain 43%;
+    }
+    .start .facts {
+        position: absolute;
+        top: calc(var(--ty) + 2.95 * var(--T) * var(--u));
+        inset-inline: calc(var(--lx) - 0.5 * var(--T) * var(--u)) var(--lx);
+        font-size: max(1rem, 1.9cqh);
+        animation: appear linear both;
+        animation-timeline: --story;
+        animation-range: contain 45% contain 50%;
+    }
+    .start .vote a {
+        animation: usable step-end both;
+        animation-timeline: --story;
+        animation-range: contain 40% contain 46%;
+    }
+
+    /* the problems */
+    .start .brackets .head {
+        position: absolute;
+        top: 7cqh;
+        inset-inline: calc(var(--lx) - 0.5 * var(--L) * var(--u)) var(--lx);
+        margin: 0;
+        animation: appear linear both;
+        animation-timeline: --story;
+        animation-range: contain 66% contain 71%;
+    }
+    .start .brackets a {
+        position: absolute;
+        inset-inline: calc(var(--lx) - 0.6 * var(--L) * var(--u)) var(--lx);
+        top: calc(var(--ly) + var(--r) * var(--row) - 0.4 * var(--L) * var(--u));
+        height: calc(1.9 * var(--L) * var(--u));
+        padding: 0;
+        animation: usable step-end both;
+        animation-timeline: --story;
+        animation-range: contain 66% contain 80%;
+    }
+    .start .brackets span {
+        position: absolute;
+        top: 0.4em;
+        left: 0.6em;
+        margin: 0;
+        font-size: calc(var(--L) * var(--u));
+        line-height: 1;
+        color: transparent;
+    }
+    .start .brackets span::before, .start .brackets span::after {
+        animation: open cubic-bezier(0.2, 0.8, 0.3, 1) both;
+        animation-timeline: --story;
+        animation-range: contain calc(65% + var(--r) * 1%) contain calc(71% + var(--r) * 1%);
+    }
+    .start .brackets small {
+        position: absolute;
+        inset-inline: calc(12.5 * var(--L) * var(--u)) 0; /* behind the longest label */
+        top: 0;
+        font-size: clamp(1rem, 1.9cqh, 1.4rem);
+        animation: appear linear both;
+        animation-timeline: --story;
+        animation-range: contain calc(80% + var(--r) * 1.5%) contain calc(84% + var(--r) * 1.5%);
+    }
+    .start .brackets small i {
+        transform-origin: 0 50%;
+        animation: grow ease-out both;
+        animation-timeline: --story;
+        animation-range: contain calc(80% + var(--r) * 1.5%) contain calc(88% + var(--r) * 1.5%);
+    }
+    .start .stage a:focus-visible, .start .stage a:focus-visible small, .start .facts:focus-within {
+        opacity: 1 !important; /* a link reached by the keyboard is always readable */
+    }
+
+    .start .letters {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        font-family: "Titillium Web", var(--font-page);
+        font-weight: 600;
+        line-height: 1;
+        font-kerning: none;
+        direction: ltr;
+    }
+    .start .letters span {
+        /* place 0: in a number, 1: in or around the slogan, 2: in the title of the vote, 3: in a problem */
+        --x0: calc(var(--rx) + var(--a) * var(--rw) + var(--o) * var(--N) * var(--k) * var(--u));
+        --y0: calc(var(--ry) + var(--b) * var(--rh));
+        --x1: calc(var(--f) * 1cqw);
+        --y1: calc(var(--g) * 1cqh);
+        --m: 0.32;
+        --glow: 0.45;
+        /* a letter that is not needed waits above the screen or falls out of it */
+        --x2: 50cqw; --y2: -15cqh; --in2: 0;
+        --x3: 50cqw; --y3: 110cqh; --in3: 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-size: calc(var(--S) * var(--u));
+        transform-origin: 0 0;
+        animation: fly linear both;
+        animation-timeline: --story;
+        animation-range: contain calc(3% + var(--d) * 3%) contain calc(88% + var(--d) * 3%);
+    }
+    .start .letters .s {
+        --x1: calc(50cqw + (var(--s) - var(--half)) * var(--S) * var(--u));
+        --y1: calc(46cqh - 0.5 * var(--S) * var(--u));
+        --m: 1;
+        --glow: 1;
+    }
+    .start .letters .t {
+        --x2: calc(var(--lx) + var(--p) * var(--T) * var(--u));
+        --y2: calc(var(--ty) + (var(--q) * 1.15 + 0.075) * var(--T) * var(--u));
+        --in2: 1;
+    }
+    .start .letters .l {
+        --x3: calc(var(--lx) + var(--e) * var(--L) * var(--u));
+        --y3: calc(var(--ly) + var(--r) * var(--row));
+        --in3: 1;
+    }
+    .start .letters .t:not(.l) {
+        --x3: var(--x2);
+    }
+    .start .letters .l:not(.t) {
+        --x2: var(--x3);
+    }
+    .start .letters i, .start .letters b {
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-style: normal;
+        font-weight: inherit;
+        white-space: pre;
+        transform-origin: 50% 50%;
+        animation: fold-out ease-in both;
+        animation-timeline: --story;
+        animation-range: contain calc(10% + var(--d) * 6%) contain calc(13% + var(--d) * 6%);
+    }
+    .start .letters i {
+        color: #ffc107;
+    }
+    .start .letters b {
+        animation-name: fold-in;
+        animation-timing-function: ease-out;
+        animation-range: contain calc(13% + var(--d) * 6%) contain calc(16% + var(--d) * 6%);
+    }
+    @keyframes leave {
+        to { opacity: 0; translate: 0 -3rem; visibility: hidden; }
+    }
+    @keyframes usable {
+        from { pointer-events: none; }
+        to { pointer-events: auto; }
+    }
+    @keyframes appear {
+        from { opacity: 0; }
+    }
+    @keyframes grow {
+        from { scale: 0 1; }
+    }
+    @keyframes open {
+        from { scale: 1 0; opacity: 0; }
+    }
+    @keyframes fold-out {
+        to { scale: 1 0; visibility: hidden; }
+    }
+    @keyframes fold-in {
+        from { scale: 1 0; visibility: hidden; }
+    }
+    @keyframes fly {
+        0% {
+            translate: var(--x0) var(--y0);
+            scale: calc(var(--N) * var(--k) / var(--S));
+            opacity: 0.9;
+            animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+        }
+        24%, 35% {
+            translate: var(--x1) var(--y1);
+            scale: var(--m);
+            opacity: var(--glow);
+            animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+        }
+        47%, 70% {
+            translate: var(--x2) var(--y2);
+            scale: calc(var(--T) / var(--S));
+            opacity: var(--in2);
+            animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); /* falls */
+        }
+        86% {
+            translate: var(--x3) var(--y3);
+            scale: calc(var(--L) / var(--S));
+            opacity: var(--in3);
+            animation-timing-function: ease-out;
+        }
+        89% {
+            translate: var(--x3) calc(var(--y3) - 0.02em); /* and bounces a little */
+            animation-timing-function: ease-in;
+        }
+        92%, 100% {
+            translate: var(--x3) var(--y3);
+            scale: calc(var(--L) / var(--S));
+            opacity: var(--in3);
+        }
+    }
+
+    @media (max-width: 860px) {
+        .start .intro, .start .vote, .start .brackets, .start .letters {
+            --u: min(1cqw, 0.8cqh);
+            --S: 12.5;
+            --N: 4;
+            --T: 6.6;
+            --L: 6;
+            --rx: 5cqw; --rw: 92cqw; --ry: 60cqh; --rh: 27cqh;
+            --lx: 8cqw;
+            --ty: 5cqh;
+            --ly: 25cqh;
+            --row: 14.5cqh;
+        }
+        .start .intro {
+            padding-top: 1.75rem;
+        }
+        .start .intro > * {
+            max-width: 34rem;
+        }
+        .start .intro p {
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+        }
+        .start:lang(de) .letters {
+            --S: 10.4; /* the German slogan is longer */
+        }
+        .start .brackets .head {
+            top: 4cqh;
+        }
+        .start .facts, .start .brackets small {
+            font-size: 1rem;
+        }
+        .start .brackets small {
+            inset-inline: calc(0.6 * var(--L) * var(--u)) 0;
+            top: calc(2 * var(--L) * var(--u));
+        }
+    }
+}
+}
+@media (max-width: 860px) {
+    .start .brackets h2 {
+        font-size: 1.5rem;
+    }
+    .start .brackets .head p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    .start .facts {
+        gap: 0.75rem 1rem;
+    }
+    .start .facts p, .start .facts .when {
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+    .start .facts .when {
+        font-size: 1.05rem;
+    }
+    .start .facts th {
+        font-size: 0.8rem;
+        line-height: 1.25;
+    }
+    .start .facts td {
+        font-size: 0.9rem;
+    }
+    .start .facts th, .start .facts td {
+        padding-inline: 0.25rem;
+    }
+    .start .facts .note {
+        font-size: 0.8rem;
+    }
+}
+@media (max-width: 380px) {
+    .start .facts th, .start .facts td {
+        font-size: 0.78rem;
+        padding-inline: 0.15rem;
+    }
+}
+
+/* the calculation with words of docs/idea_and_intro.md */
+.start .calc {
+    margin: 1.5rem 0 0;
+    background: #ffffff;
+    color: var(--page-deep);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0.5rem 2rem rgba(27, 47, 92, 0.18);
+}
+.start .calc p {
+    max-width: none;
+    margin: 0;
+    padding: 1.1rem 1.5rem 0.4rem;
+    font-size: 1rem;
+}
+.start .calc b {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 6px;
+    background: #dbe4f5;
+    font-weight: 600;
+}
+.start .calc div {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+}
+.start .calc .figure {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    text-align: end;
+}
+.start .calc i {
+    font-style: normal;
+    font-size: 1.5rem;
+    color: var(--page-label);
+}
+.start .calc .result {
+    background: #ffc107;
+    padding-block: 1.1rem;
+}
+.start .calc .result b {
+    background: #ffffff;
+}
+.start .calc .result .figure {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+}
+.start .calc .result i {
+    color: inherit;
+}
+.start .calc figcaption {
+    padding: 0.9rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--page-grey);
+}
+
+.start .body {
+    padding: clamp(2.5rem, 5vw, 4.5rem) var(--band);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+}
+.start h2 {
+    font-size: 2rem;
+    color: var(--page-deep);
+    margin: 0 0 0.5rem;
+}
+.start .tools {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--page-border);
+}
+.start .tools a {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: start;
+    padding: 1.05rem 0.5rem;
+    border-bottom: 1px solid var(--page-border);
+    color: var(--page-grey);
+}
+.start .tools a:hover {
+    background: var(--page-panel);
+    text-decoration: none;
+}
+.start .tools i {
+    font-size: 1.3rem;
+    padding-top: 0.2rem;
+    color: var(--page-link);
+}
+.start .tools b {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--page-link);
+}
+.start .early {
+    background: #fff6da;
+    padding: clamp(2rem, 4vw, 3.5rem) var(--band);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+}
+.start .early p {
+    margin: 0;
+    max-width: 42rem;
+}
+.start .early .btn {
+    margin-inline-end: 0.5rem;
+}
+.start .btn.plain {
+    background: none;
+    color: var(--page-deep) !important; /* wins over the white text of .btn */
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+.start .site-footer {
+    margin-top: 0;
+    padding: 2rem var(--band);
+}
+.start .site-footer nav {
+    margin-bottom: 0.75rem;
+    line-height: 2;
+}
+.start .site-footer nav > * {
+    margin-inline: 0.5rem;
+    display: inline-block;
+}
+.start .site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 860px) {
+    .start .body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .start .top nav a:not(.keep) {
+        display: none;
+    }
+    .start .top, .start .top nav {
+        gap: 0.75rem;
+    }
+    .start .brand img {
+        height: 5rem;
+    }
+    .start .top .btn {
+        padding-inline: 0.8rem;
+    }
+    .start .calc p, .start .calc div, .start .calc figcaption {
+        padding-inline: 1rem;
+    }
+}
+
+/* the problems on a phone: two lines per problem, the loss beside the problem and the gain beside the solution */
+@media (max-width: 767px) {
+    .main-container > .table:has(td.num), .main-container > .table:has(td.num) > tbody {
+        display: block;
+    }
+    .main-container > .table:has(td.num) tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid var(--page-rule);
+    }
+    .main-container > .table:has(td.num) th, .main-container > .table:has(td.num) td {
+        border: 0;
+        padding: 0.15rem 0;
+    }
+    .main-container > .table:has(td.num) td:first-child {
+        font-weight: 600;
+    }
+}
+/* the German words of the vote are longer */
+@media (max-width: 500px) {
+    .start:lang(de) .facts th, .start:lang(de) .facts td {
+        font-size: 0.7rem;
+        padding-inline: 0.1rem;
+    }
+    .start:lang(de) .facts td {
+        white-space: nowrap;
+    }
+}

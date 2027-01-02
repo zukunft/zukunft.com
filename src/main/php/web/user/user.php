@@ -697,11 +697,11 @@ class user extends db_object
     function profile_name(): ?string
     {
         global $ui_sys;
-        if ($this->profile_id > 0) {
-            return $ui_sys->typ_lst_cache->usr_pro->name($this->profile_id);
-        } else {
-            return null;
+        $result = null;
+        if ($this->is_profile_valid()) {
+            $result = $ui_sys->typ_lst_cache->usr_pro->name($this->profile_id);
         }
+        return $result;
     }
 
     /**
@@ -713,20 +713,23 @@ class user extends db_object
     function navbar_role(): ?string
     {
         global $ui_sys;
-        $elevated = [
-            user_profiles::SYS_LINK,
-            user_profiles::ADMIN,
-            user_profiles::DEV,
-            user_profiles::TEST,
-            user_profiles::LOG,
-            user_profiles::SYSTEM,
-        ];
-        foreach ($elevated as $prf) {
-            if ($this->profile_id == $ui_sys->typ_lst_cache->usr_pro->id($prf)) {
-                return $this->profile_name();
+        $result = null;
+        if ($this->is_profile_valid()) {
+            $elevated = [
+                user_profiles::SYS_LINK,
+                user_profiles::ADMIN,
+                user_profiles::DEV,
+                user_profiles::TEST,
+                user_profiles::LOG,
+                user_profiles::SYSTEM,
+            ];
+            foreach ($elevated as $prf) {
+                if ($result === null and $this->profile_id == $ui_sys->typ_lst_cache->usr_pro->id($prf)) {
+                    $result = $this->profile_name();
+                }
             }
         }
-        return null;
+        return $result;
     }
 
     /**
@@ -734,11 +737,8 @@ class user extends db_object
      */
     private function is_profile_valid(): bool
     {
-        if ($this->profile_id > 0) {
-            return true;
-        } else {
-            return false;
-        }
+        global $ui_sys;
+        return ($this->profile_id > 0 and $ui_sys?->typ_lst_cache?->usr_pro != null);
     }
 
 

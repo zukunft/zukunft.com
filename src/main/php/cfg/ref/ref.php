@@ -287,7 +287,11 @@ class ref extends sandbox_link
             }
             if (array_key_exists(fields::FLD_LAST_UPDATE, $db_row)
                 and $db_row[fields::FLD_LAST_UPDATE] != null) {
-                $this->set_last_update(new DateTime($db_row[fields::FLD_LAST_UPDATE]));
+                try {
+                    $this->set_last_update(new DateTime((string)$db_row[fields::FLD_LAST_UPDATE]));
+                } catch (\Throwable $exc) {
+                    log_err_msg('Invalid last_update "' . $db_row[fields::FLD_LAST_UPDATE] . '" for ' . $this->dsp_id() . ': ' . $exc->getMessage(), $msg);
+                }
             }
             if ($this->reload_objects($msg)) {
                 $result = true;
@@ -345,8 +349,13 @@ class ref extends sandbox_link
             $this->impact = $api_json[json_fields::IMPACT];
         }
         if (array_key_exists(json_fields::LAST_UPDATE, $api_json)) {
-            if ($api_json[json_fields::LAST_UPDATE] != '') {
-                $this->set_last_update(new DateTime($api_json[json_fields::LAST_UPDATE]));
+            $last_upd = $api_json[json_fields::LAST_UPDATE];
+            if ($last_upd !== null and $last_upd != '') {
+                try {
+                    $this->set_last_update(new DateTime((string)$last_upd));
+                } catch (\Throwable $exc) {
+                    log_err_msg('Invalid last_update "' . $last_upd . '" for ' . $this->dsp_id() . ': ' . $exc->getMessage(), $msg);
+                }
             }
         }
 
@@ -486,21 +495,25 @@ class ref extends sandbox_link
             $vars[json_fields::URL] = $this->get_url();
             $vars[json_fields::EXTERNAL_KEY] = $this->external_key;
             // the phrase name is included for a page request (incl_related), so the ref
-            // default page can link the phrase this reference belongs to
-            if ($this->phrase()->id() != 0) {
-                if ($typ_lst->include_phrases() or $typ_lst->incl_related()) {
-                    $vars[json_fields::PHRASES] = [$this->phrase()->api_json_array($typ_lst, $msg)];
+            // default page can link the phrase this reference belongs to;
+            // a phrase that the user may not read is sent only by its id like the source below
+            $phr = $this->phrase();
+            if ($phr->id() != 0) {
+                if (($typ_lst->include_phrases() or $typ_lst->incl_related()) and $phr->is_readable_by($usr)) {
+                    $vars[json_fields::PHRASES] = [$phr->api_json_array($typ_lst, $msg)];
                 } else {
-                    $vars[json_fields::PHRASE_ID] = $this->phrase()->id();
+                    $vars[json_fields::PHRASE_ID] = $phr->id();
                 }
             }
             if ($this->get_source()?->id() != null) {
                 $vars[json_fields::SOURCE_ID] = $this->get_source()?->id();
                 // the source is nested with its name for a page request, so the ref default
                 // page can link the source without an extra api call; unlike the value the
-                // source needs no load here, because set_source_by_id already loads it fully
-                if ($typ_lst->incl_related() and $this->get_source()?->name() != '') {
-                    $vars[json_fields::SOURCE] = $this->get_source()->api_json_array([], $msg, $usr);
+                // source needs no load here, because set_source_by_id already loads it fully;
+                // a source that the user may not read is sent only by its id (see value::api_json_array)
+                $src = $this->get_source();
+                if ($typ_lst->incl_related() and $src->name() != '' and $src->is_readable_by($usr)) {
+                    $vars[json_fields::SOURCE] = $src->api_json_array([], $msg, $usr);
                 }
             }
             $vars[json_fields::DESCRIPTION] = $this->description;
@@ -690,14 +703,10 @@ class ref extends sandbox_link
         $this->name = $name;
     }
 
-    // TODO Prio 1 check why >= and not >
     function has_type(): bool
     {
-        if ($this->predicate_id() >= 0) {
-            return true;
-        } else {
-            return false;
-        }
+        $result = $this->predicate_id() > 0;
+        return $result;
     }
 
     function type_name(): string

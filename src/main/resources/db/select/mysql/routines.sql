@@ -4,6 +4,6 @@ SELECT
   FROM
     information_schema.routines
  WHERE
-    routines.specific_schema = 'public'
+    routines.routine_schema = DATABASE()
 ORDER BY
     routines.routine_name;

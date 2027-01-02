@@ -323,21 +323,21 @@ class import_convert_xbrl
         if (!is_file($zip_path)) {
             throw new RuntimeException("XBRL zip file not found: $zip_path");
         }
-        if (!is_dir($target_root) && !mkdir($target_root, 0777, true) && !is_dir($target_root)) {
+        if (!is_dir($target_root) && !mkdir($target_root, 0750, true) && !is_dir($target_root)) {
             throw new RuntimeException("cannot create XBRL target root: $target_root");
         }
 
         // build a unique folder name from the zip basename + uniqueness token
-        $basename = pathinfo($zip_path, PATHINFO_FILENAME);
+        $basename = basename(pathinfo($zip_path, PATHINFO_FILENAME));
         $suffix = $unique_suffix ?? uniqid();
         if ($suffix != '') {
-            $basename = $basename . '_' . $suffix;
+            $basename = $basename . '_' . basename($suffix);
         }
         $folder = rtrim($target_root, DIRECTORY_SEPARATOR)
             . DIRECTORY_SEPARATOR . $basename . DIRECTORY_SEPARATOR;
         // the folder of a fixed name (empty suffix) exists from the run before, so it is created
         // only if missing, because else mkdir warns "File exists"; the extract overwrites the files
-        if (!is_dir($folder) && !mkdir($folder, 0777, true) && !is_dir($folder)) {
+        if (!is_dir($folder) && !mkdir($folder, 0750, true) && !is_dir($folder)) {
             throw new RuntimeException("cannot create XBRL extraction folder: $folder");
         }
 
@@ -353,10 +353,14 @@ class import_convert_xbrl
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $entry = $zip->getNameIndex($i);
             if ($entry === false
+                or str_contains($entry, "\0")
+                or $entry === '..'
                 or str_starts_with($entry, '/')
                 or str_starts_with($entry, '\\')
                 or str_contains($entry, '../')
                 or str_contains($entry, '..\\')
+                or str_ends_with($entry, '/..')
+                or str_ends_with($entry, '\\..')
                 or preg_match('#^[A-Za-z]:#', $entry) === 1) {
                 $zip->close();
                 throw new RuntimeException("unsafe entry in XBRL zip $zip_path: $entry");
@@ -403,12 +407,15 @@ class import_convert_xbrl
     function read_instance_xml_from_folder(string $folder, string $file_name): string
     {
         $result = '';
-        $instance_path = rtrim($folder, DIRECTORY_SEPARATOR)
-            . DIRECTORY_SEPARATOR . $file_name;
-        if (is_file($instance_path)) {
-            $xml = file_get_contents($instance_path);
-            if ($xml !== false) {
-                $result = $xml;
+        $safe_name = basename($file_name);
+        if ($safe_name === $file_name and !str_contains($file_name, "\0")) {
+            $instance_path = rtrim($folder, DIRECTORY_SEPARATOR)
+                . DIRECTORY_SEPARATOR . $safe_name;
+            if (is_file($instance_path)) {
+                $xml = file_get_contents($instance_path);
+                if ($xml !== false) {
+                    $result = $xml;
+                }
             }
         }
         return $result;
@@ -1614,20 +1621,29 @@ class import_convert_xbrl
     {
         $result = '';
         $folder_path = rtrim($folder, DIRECTORY_SEPARATOR);
-        $path = $folder_path . DIRECTORY_SEPARATOR . $file_name;
-        if (!is_file($path)) {
+        $safe_name = basename($file_name);
+        $path = $folder_path . DIRECTORY_SEPARATOR . $safe_name;
+        if ($safe_name !== $file_name or str_contains($file_name, "\0") or !is_file($path)) {
             $msg->add(msg_id::IMPORT_READ_ERROR, [
                 msg_id::VAR_FILE_TYPE => xbrl::FACTS_FILE_TYPE,
-                msg_id::VAR_FILE_NAME => $path,
+                msg_id::VAR_FILE_NAME => $folder_path . DIRECTORY_SEPARATOR . $file_name,
             ]);
         } else {
-            $json = $this->convert_facts(file_get_contents($path), $time, $msg);
-            $target = $folder_path . DIRECTORY_SEPARATOR
-                . basename($file_name, files::XML) . xbrl::FACTS_JSON_SUFFIX . files::JSON;
-            if (file_put_contents($target, $json . "\n") === false) {
-                $msg->add(msg_id::FILE_WRITE_FAILED, [msg_id::VAR_FILE_NAME => $target]);
+            $xml = file_get_contents($path);
+            if ($xml === false) {
+                $msg->add(msg_id::IMPORT_READ_ERROR, [
+                    msg_id::VAR_FILE_TYPE => xbrl::FACTS_FILE_TYPE,
+                    msg_id::VAR_FILE_NAME => $path,
+                ]);
             } else {
-                $result = $target;
+                $json = $this->convert_facts($xml, $time, $msg);
+                $target = $folder_path . DIRECTORY_SEPARATOR
+                    . basename($safe_name, files::XML) . xbrl::FACTS_JSON_SUFFIX . files::JSON;
+                if (file_put_contents($target, $json . "\n") === false) {
+                    $msg->add(msg_id::FILE_WRITE_FAILED, [msg_id::VAR_FILE_NAME => $target]);
+                } else {
+                    $result = $target;
+                }
             }
         }
         return $result;

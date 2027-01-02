@@ -590,6 +590,7 @@ class type_tests
         $log_fuc = new sys_log_function('');
         $t->assert_sql_table_create($log_fuc);
         $t->assert_sql_index_create($log_fuc);
+        $t->assert_sql_foreign_key_create($log_fuc);
 
         $t->subheader($ts . 'job status sql setup');
         $job_sta = new job_status('');

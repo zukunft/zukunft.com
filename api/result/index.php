@@ -84,7 +84,7 @@ if ($db_con->is_open()) {
             $res->load_phrases($msg);
             // do not disclose another user's private/personal result loaded by id (idor); the same
             // neutral message as a missing id, so the response does not confirm the result exists
-            if (!$res->is_readable_by($usr)) {
+            if (!$res->is_readable_by($load_usr)) {
                 $msg->add_message_text('result id is missing');
             } else {
                 $result = $res->api_json($typ_lst, $msg, $load_usr);

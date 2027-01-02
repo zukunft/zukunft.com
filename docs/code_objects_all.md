@@ -33,7 +33,7 @@ the object structure is:
 ├── export_type_list - a list of parameters to configure the export message
 ├── phrase_data - $phd - all data of one phrase in the import format with the database ids
 ├── xml_serializer - turning an array or object into XML using PHP
-├── fig_ids - helper class for figure id lists
+├── fig_ids - $ids - helper class for figure id lists
 ├── formula_cache - $frm_cac - what a value update job reads of the formulas once for all results of its chain
 ├── formula_db - the database const for formula tables
 ├── group_db - the database const for group tables
@@ -426,8 +426,8 @@ the object structure is:
 ├── view_typesShared - db based ENUM of the view types
 ├── url_varShared - all names used for the url and the form field names
 ├── calculatorUi - read the calculator triples of a page phrase
-├── calculator_definition_reportUi - the pdf of the definition of a calculator
-├── calculator_reportUi - the pdf report of a calculator page
+├── calculator_definition_reportUi - $def_rpt - the pdf of the definition of a calculator
+├── calculator_reportUi - $rpt - the pdf report of a calculator page
 ├── ui_baseUi
 │   ├── ui_im_exportUi - html user interface components for im- and export
 │   ├── ui_listUi - create the html for listed related to an object
@@ -458,8 +458,8 @@ the object structure is:
 ├── html_selectorUi - $sel - to select a word (or formula or verb)
 ├── list_sortUi - deprecated placeholder of the fixed start page spreadsheet
 ├── markdownUi - show a markdown document of /docs/ as html
-├── pdf_fontUi - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
-├── pdf_writerUi - a minimal writer for a pdf with text, tables and one jpeg image
+├── pdf_fontUi - $fnt - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
+├── pdf_writerUi - $pdf - a minimal writer for a pdf with text, tables and one jpeg image
 ├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of the configuration in the docroot
 ├── rest_callUi - functions used by the frontend to call the backend api of zukunft.com
 ├── scopesUi - scope constants used for html frontend

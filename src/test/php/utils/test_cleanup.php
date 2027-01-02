@@ -796,6 +796,49 @@ class test_cleanup extends test_api
     }
 
     /**
+     * the facts that show in the run output why a page has written no warning for a name without translation
+     *
+     * @param int $log_id_before the id of the newest open entry before the tests have loaded names in a language
+     * @param int $suppressed the number of entries that the insert limit of the system log has suppressed
+     * @param user_message $msg with the admin who may see the system log
+     * @return string the new warnings, the new entries per function id and the open warnings that hide a new one
+     */
+    function missing_facts(int $log_id_before, int $suppressed, user_message $msg): string
+    {
+        $log_lst = new sys_log_list();
+        $log_lst->set_user($msg->usr);
+        $log_lst->size = self::LOG_PAGE_SIZE;
+        $log_lst->load_all($msg);
+        // a warning with another function id is not found by open_missing_since
+        $new_lst = array_filter($log_lst->lst(), fn(sys_log $log) => $log->id() > $log_id_before);
+        $fnc_cnt = array_count_values(array_map(fn(sys_log $log) => (int)$log->function_id, $new_lst));
+        $all = $this->open_missing_since(0, $msg);
+        // translation::log_missing writes no second entry while a warning with the same text is open
+        $old_lst = array_filter($all, fn(sys_log $log) => $log->id() <= $log_id_before);
+        $result = (count($all) - count($old_lst)) . ' new warnings of names without translation after entry '
+            . $log_id_before . '; new entries by function id: ' . json_encode($fnc_cnt)
+            . '; suppressed by the insert limit: ' . $suppressed
+            . '; older open warnings: ' . count($old_lst) . ' ' . implode(', ', array_column($old_lst, 'log_text'));
+        return $result;
+    }
+
+    /**
+     * @param string $filename the path of the imported file
+     * @param user_message $imp_msg the messages of only this file
+     * @return string the name of the file with its messages if it is imported with a warning, which nobody else reports,
+     *                or an empty text e.g. for a failed file, because import_file::json_file logs it with its name
+     */
+    function import_warning_text(string $filename, user_message $imp_msg): string
+    {
+        $result = '';
+        $txt = $imp_msg->all_message_text();
+        if ($imp_msg->is_ok() and !$imp_msg->is_hint() and $txt != '') {
+            $result = 'import of ' . $filename . ' with the warning ' . $txt;
+        }
+        return $result;
+    }
+
+    /**
      * close the warnings of the names without translation that the tests have written, like an admin on
      * the page of the system log, because a row of the system log is never deleted
      *

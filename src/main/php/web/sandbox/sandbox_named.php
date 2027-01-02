@@ -273,7 +273,8 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
     function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
         parent::url_mapper($url_array, $msg, $dto);
-        if (array_key_exists(url_var::NAME, $url_array)) {
+        // a list in the url e.g. k[]=x is no text, so it is ignored like a missing field
+        if (array_key_exists(url_var::NAME, $url_array) and !is_array($url_array[url_var::NAME])) {
             $this->set_name($url_array[url_var::NAME]);
         } else {
             // the name may arrive under NAME_GIVEN ('kg') instead of NAME ('k'), or the object may be
@@ -291,7 +292,7 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
                 log_warning('Mandatory field name missing in form array ' . $url_txt);
             }
         }
-        if (array_key_exists(url_var::DESCRIPTION, $url_array)) {
+        if (array_key_exists(url_var::DESCRIPTION, $url_array) and !is_array($url_array[url_var::DESCRIPTION])) {
             $this->set_description($url_array[url_var::DESCRIPTION]);
         }
         if (array_key_exists(url_var::USAGE, $url_array)) {

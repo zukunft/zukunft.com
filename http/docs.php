@@ -42,17 +42,20 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 include_once WEB . 'frontend.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 
+global $mtr;
+$mtr = new Translator();
 global $ui_sys;
 global $debug;
 
 // the url, read once here and passed on as a parameter, with the requested document
 $url_arr = $_GET;
-$doc = (string)($url_arr[url_var::DOC] ?? markdown::DOC_DEFAULT);
+$doc = is_string($url_arr[url_var::DOC] ?? null) ? $url_arr[url_var::DOC] : markdown::DOC_DEFAULT;
 
 // open database
 $app = new frontend();

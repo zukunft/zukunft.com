@@ -4293,7 +4293,7 @@ SELECT w.word_id AS phrase_id,
        w.protect_id
 FROM words AS w
 WHERE w.word_id < 32767
-UNION
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -4327,7 +4327,7 @@ SELECT w.word_id AS phrase_id,
        w.share_type_id,
        w.protect_id
 FROM words AS w
-UNION
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -4362,7 +4362,7 @@ SELECT w.word_id AS phrase_id,
 FROM user_words AS w
 WHERE w.word_id < 32767
   AND w.language_id = 1
-UNION
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -4398,7 +4398,7 @@ SELECT w.word_id AS phrase_id,
        w.protect_id
 FROM user_words AS w
 WHERE w.language_id = 1
-UNION
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -4439,7 +4439,7 @@ CREATE OR REPLACE VIEW prime_terms AS
       FROM words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
-UNION
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -4459,7 +4459,7 @@ UNION
            ''                   AS latex
       FROM triples AS t
      WHERE t.triple_id < 32767
-UNION
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
@@ -4475,7 +4475,7 @@ UNION
            f.latex
       FROM formulas AS f
      WHERE f.formula_id < 32767
-UNION
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
@@ -4512,7 +4512,7 @@ CREATE OR REPLACE VIEW terms AS
            ''                AS latex
       FROM words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
-UNION
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -4531,7 +4531,7 @@ UNION
            ''                   AS resolved_text,
            ''                   AS latex
       FROM triples AS t
-UNION
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
@@ -4546,7 +4546,7 @@ UNION
            f.resolved_text,
            f.latex
       FROM formulas AS f
-UNION
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
@@ -4584,7 +4584,7 @@ CREATE OR REPLACE VIEW user_prime_terms AS
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
        AND w.language_id = 1
-UNION
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -4605,7 +4605,7 @@ UNION
       FROM user_triples AS t
      WHERE t.triple_id < 32767
        AND t.language_id = 1
-UNION
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
@@ -4622,7 +4622,7 @@ UNION
       FROM user_formulas AS f
      WHERE f.formula_id < 32767
        AND f.language_id = 1
-UNION
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
@@ -4660,7 +4660,7 @@ CREATE OR REPLACE VIEW user_terms AS
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.language_id = 1
-UNION
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -4680,7 +4680,7 @@ UNION
            ''                   AS latex
       FROM user_triples AS t
      WHERE t.language_id = 1
-UNION
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
@@ -4696,7 +4696,7 @@ UNION
            f.latex
       FROM user_formulas AS f
      WHERE f.language_id = 1
-UNION
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
@@ -6597,6 +6597,14 @@ ALTER TABLE user_component_links
 -- foreign key constraints and auto_increment for tables
 --
 -- --------------------------------------------------------
+
+--
+-- constraints for table sys_log_functions
+--
+
+ALTER TABLE sys_log_functions
+    ADD CONSTRAINT sys_log_functions_sys_log_function_name_uk UNIQUE (sys_log_function_name),
+    ADD CONSTRAINT sys_log_functions_code_id_uk UNIQUE (code_id);
 
 --
 -- constraints for table system_times
