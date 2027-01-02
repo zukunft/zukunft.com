@@ -50,6 +50,12 @@ final class CfgImportTest extends TestCase
     private const string NOTE_TEXT = files::UNITS_FILE . ' start ' . self::NOTE_STEP . ' 8000 triples';
     // what the note timer adds to a step note that the throttle has skipped
     private const string NOTE_RUNNING = self::NOTE_TEXT . ' (running since ';
+    // a user without login whom the pod knows only by the ip of the request, e.g. after the session has expired
+    private const int IP_USER_ID = 7;
+    private const string IP_USER_NAME = '192.0.2.1';
+    // the reasons of a refused import by api/json PUT, as the text of their message id without translator
+    private const string REASON_NO_LOGIN = msg_id::CHANGE_BLOCKED_FOR_IP_USER->value;
+    private const string REASON_NO_USER = msg_id::IMPORT_PUT_NO_USER->value;
 
     private mixed $previous_sys = null;
     private mixed $previous_cfg = null;
@@ -107,6 +113,53 @@ final class CfgImportTest extends TestCase
         $imp = new import();
         $bytes = $imp->limit_bytes(0);
         $this->assertSame(0, $bytes, $test_name);
+    }
+
+    public function test_put_refused(): void
+    {
+        global $cfg;
+
+        $test_name = 'a logged in user may import a json by the api';
+        $cfg = $this->ip_change_stub(false);
+        $msg = new user_message(CfgSandboxFixture::user());
+        $refused = new import()->put_refused($msg);
+        $this->assertFalse($refused, $test_name);
+
+        $test_name = '... without a reason of a refusal';
+        $is_ok = $msg->is_ok();
+        $this->assertTrue($is_ok, $test_name);
+
+        $test_name = 'a user without login may import while the pod permits the changes of an ip user';
+        $cfg = $this->ip_change_stub(true);
+        $msg = new user_message($this->ip_user());
+        $refused = new import()->put_refused($msg);
+        $this->assertFalse($refused, $test_name);
+
+        // negative: e.g. the session of the login has expired, after which the api had named no reason
+        $test_name = '... but not while the pod blocks them';
+        $cfg = $this->ip_change_stub(false);
+        $msg = new user_message($this->ip_user());
+        $refused = new import()->put_refused($msg);
+        $this->assertTrue($refused, $test_name);
+
+        $test_name = '... which names that the pod needs a login';
+        $reason = $msg->all_message_text();
+        $this->assertSame(self::REASON_NO_LOGIN, $reason, $test_name);
+
+        // negative: e.g. a request from a blocked ip, whose reason user::ip_check has added already
+        $test_name = 'a request whose user is unknown is refused';
+        $cfg = $this->ip_change_stub(true);
+        $msg = new user_message(new user());
+        $refused = new import()->put_refused($msg);
+        $this->assertTrue($refused, $test_name);
+
+        $test_name = '... which names that its user is unknown';
+        $reason = $msg->all_message_text();
+        $this->assertSame(self::REASON_NO_USER, $reason, $test_name);
+
+        $test_name = '... as put_permitted decides';
+        $permitted = new import()->put_permitted(new user_message(new user()));
+        $this->assertFalse($permitted, $test_name);
     }
 
     public function test_save_per_sec(): void
@@ -383,6 +436,35 @@ final class CfgImportTest extends TestCase
         $imp->display_progress(self::STEP_OBJECTS);
         $line = ob_get_clean();
         $this->assertSame('', $line, $test_name);
+    }
+
+    /**
+     * @param bool $can_change true if the pod permits the changes of a user without login (config.yaml)
+     * @return object the config of the pod as user::is_blocked reads it
+     */
+    private function ip_change_stub(bool $can_change): object
+    {
+        return new class ($can_change) {
+            public function __construct(private bool $can_change)
+            {
+            }
+
+            public function ip_user_can_change(): bool
+            {
+                return $this->can_change;
+            }
+        };
+    }
+
+    /**
+     * needs the profiles of the system of setUp
+     * @return user a user without login with an id, whom the pod knows only by the ip of the request
+     */
+    private function ip_user(): user
+    {
+        $usr = CfgSandboxFixture::user_ip_only();
+        $usr->set(self::IP_USER_ID, self::IP_USER_NAME);
+        return $usr;
     }
 
     /**

@@ -77,6 +77,8 @@
           - "{{ zukunft_env }} pod with the branch {{ zukunft_branch }} of {{ zukunft_repo }}"
           - "{{ 'initial install' if zukunft_initial_install | bool else 'update of an installed pod' }}, {{ 'with' if zukunft_run_tests | bool else 'without' }} the tests, {{ 'recreates' if zukunft_reset_existing_db | bool else 'keeps' }} an existing database"
           - "the {{ zukunft_db }} database {{ zukunft_db_name }} for {{ zukunft_this_url }} in {{ zukunft_www_root }} of the web user {{ zukunft_web_user }}"
+          # the log shows the skipped tasks of the other database, which would else look like an install of it
+          - "{{ 'no mariadb is installed and its tasks are skipped, only php-mysql is installed also for postgres, because the unit tests of the check of the installed pod use the classes of mysqli' if zukunft_db == 'postgres' else 'no postgres is installed and its tasks are skipped' }}"
           - "the role manages the packages: {{ zukunft_manage_packages | bool | ternary('yes', 'no') }}, the database: {{ zukunft_manage_database | bool | ternary('yes', 'no') }}, apache: {{ zukunft_manage_apache | bool | ternary('yes', 'no') }}, certbot: {{ zukunft_manage_certbot | bool | ternary('yes', 'no') }}, the job scheduler: {{ zukunft_manage_jobs | bool | ternary('yes', 'no') }}"
       tags: [zukunft]
 
