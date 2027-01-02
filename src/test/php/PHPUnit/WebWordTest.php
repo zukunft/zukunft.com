@@ -9,7 +9,9 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
@@ -193,6 +195,26 @@ final class WebWordTest extends TestCase
         $test_name = '... but not the system views';
         $sel_html = $wrd->view_selector(views::WORD_EDIT, $msk_lst, $msg);
         $this->assertStringNotContainsString(views::START_NAME, $sel_html, $test_name);
+    }
+
+    public function test_url_with_suggestions(): void
+    {
+        $test_name = 'the suggestions keep the url keys that are numbers for php';
+        global $ui_sys;
+        $msg = new user_message();
+        $ui_sys = WebPhraseFixture::request_cache();
+        $ui_sys->typ_lst_cache->set_ref_types([
+            WebSmallFixture::type_json(ref_types::WIKIDATA_ID, ref_types::WIKIDATA, ref_types::WIKIDATA_NAME)
+            + [json_fields::DESCRIPTION => null],
+        ], $msg);
+        $wrd = new word();
+        $url_arr = [url_var::NAME => word_names::ZH, url_var::PRE . url_var::EXCLUDED => url_var::TRUE];
+        $url = $wrd->url_with_suggestions($url_arr, $msg);
+        $this->assertSame($url_arr, $url, $test_name);
+
+        $test_name = '... but not the process step, because the add view is shown first';
+        $url = $wrd->url_with_suggestions($url_arr + [url_var::STEP => url_var::STEP_CONFIRM], $msg);
+        $this->assertSame($url_arr, $url, $test_name);
     }
 
     /**

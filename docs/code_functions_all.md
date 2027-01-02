@@ -2024,6 +2024,8 @@
     \-- add - section for function add not yet defined that it should be modify in /export/export_type_list.php
     \-- remove - section for function remove not yet defined that it should be modify in /export/export_type_list.php
 \-- phrase_data
+    \-- requested_id - section for function requested_id not yet defined that it should be export in /export/phrase_data
+            .php
     \-- export_json - section for function export_json is expected to be im- and export in /export/phrase_data.php
 \-- expression
     \-- term_id_list - section for function term_id_list not yet defined that it should be id lists in /formula/expressi
@@ -2680,6 +2682,8 @@
             nt process for continuous timestamp reporting in /import/import.php
     \-- put_permitted - section for function put_permitted not yet defined that it should be use to apply the time of th
             e parent process for continuous timestamp reporting in /import/import.php
+    \-- put_refused - section for function put_refused not yet defined that it should be use to apply the time of the pa
+            rent process for continuous timestamp reporting in /import/import.php
     \-- limit_mb - section for function limit_mb not yet defined that it should be use to apply the time of the parent p
             rocess for continuous timestamp reporting in /import/import.php
     \-- limit_bytes - section for function limit_bytes not yet defined that it should be use to apply the time of the pa
@@ -6811,6 +6815,9 @@
         \-- sandbox_link_list - drop the links the requesting user may not read,
                  so a list returned by the api never discloses
 \-- export
+    \-- requested_id
+        \-- phrase_data - the phrase that a request selects by the id or, without an id,
+                 by the name in the language of the request,
     \-- 1
         \-- translation_list - add the translation of each language that a user sees: the own row of the user,
                  else the standard
@@ -7191,6 +7198,9 @@
                  like the put of
     \-- put_permitted
         \-- import - public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
+    \-- put_refused
+        \-- import - public, because it decides if api/json PUT imports the json of the requesting user,
+                 so it is unit tested
     \-- limit_mb
         \-- import - @return float the import limit of this pod in MB,
                  the same for an uploaded file and the json of api/json PUT

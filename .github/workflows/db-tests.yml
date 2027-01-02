@@ -2,7 +2,7 @@ name: DB Tests (PostgreSQL)
 
 on:
   push:
-    branches: [develop]
+    branches: [develop, release]
   pull_request:
     branches: [develop, release, master]
   workflow_dispatch:

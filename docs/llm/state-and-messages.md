@@ -158,6 +158,7 @@ entry points sit outside them) and regenerates
 `docs/code_user_message_exceptions.md` with every still-unexplained creation and
 every parameter default. The doc is the work list: it must shrink with each
 threading pass and a new unexplained creation fails the test by changing it.
+A moved line number is ignored; `php bin/code_user_message_exceptions.php` refreshes it.
 
 A block of buffers that belong together (the per-level messages of an import
 loop) is declared on consecutive lines and shares one comment above the block —

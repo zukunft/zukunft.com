@@ -1648,6 +1648,7 @@ messages:
   import_preview_confirm: "استيراد"
   import_preview_changed: "تغيّرت قيم Wikidata منذ المعاينة، لذا لا يُستورد شيء؛ يرجى التحقق من المعاينة الجديدة وتأكيدها مرة أخرى."
   import_preview_show: "إظهار ما سيُستورد"
+  import_put_no_user: "تعذّر التعرّف على مستخدم هذا الطلب، لذا لم يُستورد ملف JSON."
   import_upload_not_permitted: "لا يحق استيراد ملف إلا لمستخدم مسجّل الدخول، لذا لم يُستورد z$VarFileName$z؛ يرجى تسجيل الدخول واستيراده مرة أخرى."
   import_upload_missing: "لم يصل الملف z$VarFileName$z عبر الرفع، لذا لم يُستورد شيء؛ يرجى اختيار ملف JSON والضغط على استيراد مرة أخرى."
   import_upload_no_json: "الملف z$VarFileName$z ليس ملف JSON، لذا لم يُستورد شيء؛ يرجى اختيار ملف ينتهي بـ .json."

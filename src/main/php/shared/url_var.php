@@ -1165,13 +1165,30 @@ class url_var
     /**
      * return only the back-navigation entries from a url array
      * i.e. entries whose key starts with the BACK prefix character '9'
+     * without the entries that a hidden field cannot carry, e.g. 9m[]=1
      *
      * @param array $url_array the full url parameter array
      * @return array the subset of $url_array whose keys are prefixed with BACK
      */
     static function back_par(array $url_array): array
     {
-        return array_filter($url_array, fn($k) => str_starts_with($k, self::BACK), ARRAY_FILTER_USE_KEY);
+        return array_filter(
+            $url_array,
+            fn($v, $k) => str_starts_with((string)$k, self::BACK)
+                and self::is_url_key($k)
+                and (is_scalar($v) or $v === null),
+            ARRAY_FILTER_USE_BOTH
+        );
+    }
+
+    /**
+     * @param int|string $key the key of a url array; an int for a key with only digits e.g. EXCLUDED, because php
+     *                        converts it
+     * @return bool true if the key can be a url var, so that a key with e.g. a quote is never added to a page
+     */
+    static function is_url_key(int|string $key): bool
+    {
+        return preg_match('/^[A-Za-z0-9_+-]+$/D', (string)$key) === 1;
     }
 
     /**
@@ -1182,7 +1199,9 @@ class url_var
      */
     static function without_back(array $url_array): array
     {
-        return array_diff_key($url_array, self::back_par($url_array));
+        // by the prefix only, so that a back part that back_par drops does not stay in the url of the page
+        return array_filter(
+            $url_array, fn($k) => !str_starts_with((string)$k, self::BACK), ARRAY_FILTER_USE_KEY);
     }
 
     /**

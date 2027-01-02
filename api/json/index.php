@@ -78,7 +78,7 @@ if ($db_con->is_open()) {
         // e.g. the file of the import button of the calculator editor
         // only a user who may import a file e.g. an admin, because an import can e.g. block every request
         $imp = new import();
-        if ($imp->put_permitted($msg)) {
+        if (!$imp->put_refused($msg)) {
             if ($ctrl->change_permitted($msg)) {
                 $imp->usr = $usr;
                 // one byte more than the limit is enough to refuse a body, so a huge body is never read completely
@@ -93,6 +93,7 @@ if ($db_con->is_open()) {
                 $ctrl->get_json(json_encode([]), $msg);
             }
         } else {
+            // with the reason of put_refused, because the text without a reason asks wrongly for a post request
             $ctrl->not_permitted($msg);
         }
     } else {

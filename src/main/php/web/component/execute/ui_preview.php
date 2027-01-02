@@ -290,7 +290,8 @@ class ui_preview extends ui_base
         $skip = [url_var::MASK, url_var::ID, url_var::STEP, url_var::ORIGIN_MASK];
         $hidden = '';
         foreach ($url_array as $key => $val) {
-            if (!in_array($key, $skip)
+            if (url_var::is_url_key($key)
+                and !in_array($key, $skip)
                 and !str_starts_with($key, url_var::LINK)
                 and !str_starts_with($key, url_var::REF_ROW)
                 and !str_starts_with($key, url_var::TRIPLE_ROW)
@@ -565,7 +566,7 @@ class ui_preview extends ui_base
         $old = $url_array[url_var::PRE . $url_key] ?? '';
         if ($new != $old) {
             $to_text = $this->field_value($db_fld, (string)$new, $msg, $url_key, $test_mode);
-            $cells = $html->td($label);
+            $cells = $html->td(htmlspecialchars($label, ENT_QUOTES));
             if (!$ex_from) {
                 $from_text = $this->field_value($db_fld, (string)$old, $msg, $url_key, $test_mode);
                 $cells .= $html->td('<span class="' . styles::STYLE_GREY . '">' . htmlspecialchars($from_text) . '</span>');

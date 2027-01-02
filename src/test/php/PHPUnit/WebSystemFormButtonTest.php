@@ -59,6 +59,30 @@ final class WebSystemFormButtonTest extends TestCase
         $mtr = $this->previousMtr;
     }
 
+    public function test_form_back(): void
+    {
+        $test_name = 'the back target is carried by the form, but not a key that would end the html attribute';
+        $html = new html_base();
+        $back_key = url_var::BACK . url_var::MASK;
+        $num_key = url_var::BACK . url_var::EXCLUDED;
+        $list_key = url_var::BACK . url_var::ID;
+        $url = [
+            $back_key => views::WORD_ID,
+            $num_key => url_var::TRUE,
+            url_var::BACK . '"><script>' => '',
+            $list_key => [word_names::MATH_ID],
+        ];
+        $form = new system_form()->form_back(views::WORD_EDIT_ID, word_names::MATH_ID, $url);
+        $this->assertStringContainsString($html->form_hidden($back_key, (string)views::WORD_ID), $form, $test_name);
+        $this->assertStringNotContainsString('script', $form, $test_name);
+
+        $test_name = '... also if the url key is a number for php';
+        $this->assertStringContainsString($html->form_hidden($num_key, url_var::TRUE), $form, $test_name);
+
+        $test_name = '... but not a list';
+        $this->assertStringNotContainsString(html_base::NAME . '="' . $list_key . '"', $form, $test_name);
+    }
+
     public function test_button_save(): void
     {
         $test_name = 'the save button submits the form';

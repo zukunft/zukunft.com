@@ -5,14 +5,20 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 use Zukunft\ZukunftCom\main\php\cfg\helper\system_object;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\ref\source;
@@ -39,6 +45,8 @@ final class WebUiListCalculatorTest extends TestCase
     private const float INHABITANTS_BE = 140000.0;
     private const float INHABITANTS_GE = 200000.0;
     private const float NO_EXCESS = 0.0;
+    // a name that would run a script if it is not escaped
+    private const string NAME_SCRIPT = '<script>';
 
     // the id of the next triple, counted down like the calculator triples of test_triples
     private int $trp_id = triple_names::CALC_FIRST_ID;
@@ -89,6 +97,60 @@ final class WebUiListCalculatorTest extends TestCase
         $test_name = '... but a list without items has no field';
         $fld_html = $list->calculator_fields($calc, [], $this->word(), $msg, $dto, views::CALCULATOR, []);
         $this->assertSame('', $fld_html, $test_name);
+
+        $test_name = 'a unit with html code in the name is shown as text';
+        $dto = $this->request_cache($phr_lst);
+        $phrases = [$this->zh(), $this->inhabitants(), $this->unit(self::NAME_SCRIPT)];
+        $dto->val_lst->add($this->value($phrases, self::INHABITANTS), $msg);
+        $fld_html = $list->calculator_fields($calc, $items, $this->word(), $msg, $dto, views::CALCULATOR, []);
+        $unit_html = new html_base()->span(htmlspecialchars(self::NAME_SCRIPT), styles::INPUT_UNIT);
+        $this->assertStringContainsString($unit_html, $fld_html, $test_name);
+        $this->assertStringNotContainsString(self::NAME_SCRIPT, $fld_html, $test_name);
+    }
+
+    public function test_assumption_field(): void
+    {
+        $test_name = 'the label, the unit and the source of an assumption with html code in the name are shown as text';
+        $msg = new user_message();
+        $html = new html_base();
+        $name = htmlspecialchars(self::NAME_SCRIPT);
+        $val = $this->value([$this->inhabitants(), $this->unit(self::NAME_SCRIPT)], self::INHABITANTS);
+        $val->src = new source();
+        $val->src->set_id(sources::SIB_ID);
+        $val->src->set_name(self::NAME_SCRIPT);
+        $field = new ReflectionMethod(ui_list::class, 'assumption_field');
+        $dto = $this->request_cache(new phrase_list());
+        $fld_html = $field->invoke(new ui_list(), $val, self::NAME_SCRIPT, $dto, views::CALCULATOR, [], $msg);
+        $this->assertStringContainsString('>' . $name . ' <', $fld_html, $test_name);
+        $this->assertStringContainsString($html->span($name, styles::INPUT_UNIT), $fld_html, $test_name);
+        $this->assertStringContainsString($html->span($name, styles::INPUT_HINT), $fld_html, $test_name);
+        $this->assertStringNotContainsString(self::NAME_SCRIPT, $fld_html, $test_name);
+
+        $test_name = '... and a name without html code is not changed';
+        $val->src->set_name(sources::SIB);
+        $fld_html = $field->invoke(new ui_list(), $val, word_names::INHABITANTS, $dto, views::CALCULATOR, [], $msg);
+        $this->assertStringContainsString('>' . word_names::INHABITANTS . ' <', $fld_html, $test_name);
+        $this->assertStringContainsString($html->span(sources::SIB, styles::INPUT_HINT), $fld_html, $test_name);
+    }
+
+    public function test_number_field(): void
+    {
+        $test_name = 'the unit of a number field with html code in the name is shown as text';
+        $msg = new user_message();
+        $html = new html_base();
+        $field = new ReflectionMethod(ui_list::class, 'number_field');
+        $dto = $this->request_cache(new phrase_list());
+        $phr = $this->inhabitants();
+        $val = $this->value([$this->zh(), $phr, $this->unit(self::NAME_SCRIPT)], self::INHABITANTS);
+        $fld_html = $field->invoke(new ui_list(), $phr, $val, $dto, views::CALCULATOR, [], $msg);
+        $unit_html = $html->span(htmlspecialchars(self::NAME_SCRIPT), styles::INPUT_UNIT);
+        $this->assertStringContainsString($unit_html, $fld_html, $test_name);
+        $this->assertStringNotContainsString(self::NAME_SCRIPT, $fld_html, $test_name);
+
+        $test_name = '... and a unit without html code is not changed';
+        $val = $this->value([$this->zh(), $phr, $this->unit(words::CHF)], self::INHABITANTS);
+        $fld_html = $field->invoke(new ui_list(), $phr, $val, $dto, views::CALCULATOR, [], $msg);
+        $this->assertStringContainsString($html->span(words::CHF, styles::INPUT_UNIT), $fld_html, $test_name);
     }
 
     public function test_calculator_more(): void
@@ -352,6 +414,15 @@ final class WebUiListCalculatorTest extends TestCase
     private function inhabitants(): phrase
     {
         return WebPhraseFixture::word_phrase(word_names::INHABITANT_ID, word_names::INHABITANTS);
+    }
+
+    /**
+     * @param string $name the name of the unit
+     * @return phrase a measure word, which a number field shows as the unit of the number
+     */
+    private function unit(string $name): phrase
+    {
+        return WebPhraseFixture::word_phrase(words::CHF_ID, $name, phrase_types::MEASURE_ID);
     }
 
     /**

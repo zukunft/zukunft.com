@@ -907,7 +907,8 @@ class a_selected_test extends all_unit_tests
             // and the start of a plain page before the setup with the steps of the setup
             // and the escaped name of an object
             // and the color mode of the page head and the user menu
-            //new base_ui_tests()->run($this);
+            // and the back target of the login and signup form (#593)
+            new base_ui_tests()->run($this);
             // the error of a user form without id names no typed password and no session token
             // the url var of the user to edit, whose view id has moved to url_var::view_id
             //new user_ui_tests()->run($this);
@@ -916,7 +917,8 @@ class a_selected_test extends all_unit_tests
             // only the change or the delete of a word needs its id (url_is_change_action)
             // the verb edit icon only for an admin (security finding 6)
             // a list in the url is no name, no description and no plural
-            //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
+            // the back target, the link vars and the exclusion in the hidden fields of the confirm form (#593)
+            new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
             //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
@@ -928,7 +930,7 @@ class a_selected_test extends all_unit_tests
             //new phrase_list_ui_tests()->run($this);
             // a page url without id reports no missing id, only a change of a source without id does
             //new source_ui_tests()->run($this);
-            //new reference_ui_tests()->run($this);
+            new reference_ui_tests()->run($this);
             //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
@@ -963,13 +965,15 @@ class a_selected_test extends all_unit_tests
             // the operands of the frontend calculation found by the index of formula_calc
             // the verdict undecided that the editor preview of the NPP vote shows by default
             // and the phrase data seed of a guest compared without its user id and name
-            //new use_case_ui_tests()->run($this);
+            // and the escaped label of the value input fields
+            new use_case_ui_tests()->run($this);
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             // the pdf report of three children is unchanged by its new progress steps
             new phrase_data_ui_tests()->run($this);
             // the login from the German start page returns to index_de.html
-            //new language_ui_tests()->run($this);
+            // and the confirm url of an undo
+            new language_ui_tests()->run($this);
             // task 6: the NPP page in German from the pod within the 30 s of php,
             // whose status line names the union of the values that runs e.g. value_list_by_phr_lst_all_p538
             //new language_ui_tests()->run_npp_ch_vote_pod($this);
@@ -1097,7 +1101,8 @@ class a_selected_test extends all_unit_tests
             //new export_write_tests()->run($this);
             // a user without login may not upload a json, a normal user may (log 2026-12-22_import_menu.md)
             //new import_upload_write_tests()->run($this);
-            //new ref_write_tests()->run($this);
+            // the references of an import are added only once (#574)
+            new ref_write_tests()->run($this);
             //new value_write_tests()->run($this);
             //new value_list_write_tests()->run($t);
             //new expression_write_tests()->run($this);
@@ -1136,7 +1141,7 @@ class a_selected_test extends all_unit_tests
             // and an update of the cached config writes no warning that the user ids do not match
             // and the import of a verb list with an existing verb
             // and the save refuses the ip range and the users of a normal user (log 2026-12-22_import_menu.md)
-            //new import_write_tests()->run($this);
+            new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor,
             // which needs the import right and a body within the import limit (security findings 3 and 17)
             //new import_write_tests()->run_api_json($this);
