@@ -250,6 +250,28 @@ final class TableModelTest extends TestCase
         $model->sort_rows(null);
         $row_keys = $model->shown_keys;
         $this->assertSame([word_names::POPULISM, word_names::HEALTH], $row_keys, $test_name);
+
+        $test_name = 'rows that are equal in the first order are sorted by the second order';
+        $model = $this->model_with_cells();
+        $model->cells[word_names::HEALTH] = $model->cells[word_names::POPULISM];
+        $model->orders = [
+            [word_names::LOSS_ID, table_orders::NUMERIC_ASC],
+            [-triple_names::GLOBAL_PROBLEM_ID, table_orders::ALPHA_ASC],
+        ];
+        $model->sort_rows(null);
+        $row_keys = $model->shown_keys;
+        $this->assertSame([word_names::HEALTH, word_names::POPULISM], $row_keys, $test_name);
+
+        $test_name = 'rows that are equal in all orders keep their order';
+        $model = $this->model_with_cells();
+        $model->cells[word_names::HEALTH] = $model->cells[word_names::POPULISM];
+        $model->orders = [
+            [word_names::LOSS_ID, table_orders::NUMERIC_ASC],
+            [word_names::GAIN_ID, table_orders::NUMERIC_DESC],
+        ];
+        $model->sort_rows(null);
+        $row_keys = $model->shown_keys;
+        $this->assertSame([word_names::POPULISM, word_names::HEALTH], $row_keys, $test_name);
     }
 
     /**

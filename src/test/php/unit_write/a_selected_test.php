@@ -550,7 +550,7 @@ class a_selected_test extends all_unit_tests
         // the file of the import in the warning of a term assigned to a view that is not in the database (task 9)
         //new view_tests()->run($this);
         // the views inserted in the order of system_views.json also without any sql function in the database
-        //new view_list_tests()->run($this);
+        new view_list_tests()->run($this);
         //new term_view_tests()->run($this);
         // the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         //new component_tests()->run($this);
@@ -853,7 +853,7 @@ class a_selected_test extends all_unit_tests
             //new value_read_tests()->run($this);
             // the inhabitants of all years, which needs the seed values without an exclusion of the test user
             // and the next page of a paged load decided by the rows read from the database
-            //new value_list_read_tests()->run($this);
+            new value_list_read_tests()->run($this);
             //new formula_read_tests()->run($this);
             //new formula_list_read_tests()->run($this);
             //new expression_read_tests()->run($this);
