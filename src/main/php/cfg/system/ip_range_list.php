@@ -116,14 +116,16 @@ class ip_range_list extends list_db_write
 
         $qp = $this->load_sql_obj_vars($db_con);
         $ip_lst = $db_con->get($qp, $msg, 'ip range list');
-        foreach ($ip_lst as $db_row) {
-            $ip = new ip_range();
-            $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
-            if ($ip->row_mapper($db_row, $row_msg)) {
-                $this->add($ip, $row_msg);
-                $result = true;
+        if (is_array($ip_lst)) {
+            foreach ($ip_lst as $db_row) {
+                $ip = new ip_range();
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($ip->row_mapper($db_row, $row_msg)) {
+                    $this->add($ip, $row_msg);
+                    $result = true;
+                }
+                $msg->merge($row_msg);
             }
-            $msg->merge($row_msg);
         }
 
         return $result;
