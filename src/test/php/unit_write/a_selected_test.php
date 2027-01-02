@@ -412,7 +412,7 @@ class a_selected_test extends all_unit_tests
         // and the type list cache of the ui tests keeps the usage and the ref text, which the compare leaves out
         //new lib_tests()->run($this);
         // the calculator keeps 15 digits of a number e.g. the excess wealth of the wealth cap calculator
-        //new math_tests()->run($this);
+        new math_tests()->run($this);
         // the error answer of an api without header is its body for the caller (task 9)
         new system_tests()->run($this);
         // the delete, user, verb and element speeds and the max levels of config.yaml (task 9)
@@ -428,7 +428,7 @@ class a_selected_test extends all_unit_tests
         //new change_link_validation_tests()->run($this);
         // a database reset only in dev and no setup outside dev of a database that has tables
         // and the tests that write test rows only once on a test or prod pod
-        //new sql_tests()->run($this);
+        new sql_tests()->run($this);
         // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
         // that cannot be written is noted once per time window in the text error log and a text error log that cannot
         // be written in the log of php; the status line of a slow api call names the last data step and sql;

@@ -189,7 +189,7 @@ class db_check
         $sys_msg = new user_message(user::system()); // merged below: the system user adds a missing config row
         $db_env = (string)new config()->get_db(config::ENVIRONMENT, $db_con, $sys_msg, 'get database environment');
         $msg->merge($sys_msg);
-        // after a failed read get_db returns the default, which is the value of the .env, so it proves nothing
+        // a failed read is reported on $sys_msg, so it never allows a reset
         $result = ($sys_msg->is_ok() and $this->reset_allowed($env, $db_env));
         if (!$result) {
             $msg->add(msg_id::DB_RESET_REFUSED, []);
@@ -613,7 +613,12 @@ class db_check
 
         // get the db version and start the upgrade process if needed
         $db_version = $cfg->get_db(config::VERSION_DB, $db_con, $msg, 'get database version');
-        if ($db_version == '') {
+        // a failed read is no empty version, which would be overwritten with the first version
+        if ($db_version === null) {
+            log_err_msg('The database version cannot be read, so the version check is stopped', $msg);
+            return;
+        }
+        if ($db_version === '') {
             $cfg->set(config::VERSION_DB, def::FIRST_VERSION, $db_con, $msg);
         } elseif ($db_version != def::PRG_VERSION) {
             if ($lib->prg_version_is_newer($db_version)) {

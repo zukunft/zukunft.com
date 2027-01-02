@@ -853,7 +853,7 @@ askSettings() {
 # the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
 # the web root of its host
 downloadProgram() {
-    echo -e "\nEach run of the tests and, except on prod, the load of the data take about an hour."
+    echo -e "\nEach run of the tests and, except on prod, the load of the data can take several hours."
     startLog
     PACKAGES_BEFORE=$(installedPackages)
     aptGet update

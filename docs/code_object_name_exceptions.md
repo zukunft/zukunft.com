@@ -76,6 +76,7 @@ word: $ZH, $add_from, $add_to, $add_wrd, $country, $dbo, $dbo_ui, $found_none, $
 
 ## Classes without a suggested var name
 
+CfgDbFixture: $con, $db_con
 CombineObject: $combined
 DOMDocument: $doc, $dom
 DOMXPath: $result
@@ -88,7 +89,7 @@ RecursiveDirectoryIterator: $dir, $dir_iterator
 RecursiveIteratorIterator: $entries, $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
-ReflectionMethod: $dummy, $field, $json_text, $method, $rate
+ReflectionMethod: $check, $dummy, $field, $json_text, $method, $rate
 TextIdObject: $obj, $text_obj
 ZipArchive: $zip
 a_selected_test: $t_sel
