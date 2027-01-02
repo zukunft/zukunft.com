@@ -1518,10 +1518,12 @@ class sandbox extends db_object_seq_id_user
         }
         $qp = $this->load_sql_standard_by_ids($db_con->sql_creator(), $ids);
         $db_rows = $db_con->get($qp, $msg, 'standard by ids');
-        foreach ($db_rows as $db_row) {
-            $id = $db_row[$this->id_field()] ?? 0;
-            if ($id != 0) {
-                $result[$id] = $db_row;
+        if (is_array($db_rows)) {
+            foreach ($db_rows as $db_row) {
+                $id = $db_row[$this->id_field()] ?? 0;
+                if ($id != 0) {
+                    $result[$id] = $db_row;
+                }
             }
         }
         return $result;
@@ -2013,9 +2015,11 @@ class sandbox extends db_object_seq_id_user
         //$usr_id_lst[] = $this->owner_id();
         $qp = $this->load_sql_of_users_that_changed($db_con->sql_creator());
         $db_usr_lst = $db_con->get($qp, $msg, 'sandbox user list');
-        foreach ($db_usr_lst as $db_usr) {
-            if ($db_usr[user_db::FLD_ID] > 0) {
-                $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+        if (is_array($db_usr_lst)) {
+            foreach ($db_usr_lst as $db_usr) {
+                if ($db_usr[user_db::FLD_ID] > 0) {
+                    $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+                }
             }
         }
         $result->load_by_ids($db_con, $usr_id_lst, $msg);
@@ -2117,12 +2121,14 @@ class sandbox extends db_object_seq_id_user
         $db_rows = $db_con->get($qp, $msg, 'sandbox user list by ids');
         $usr_ids = [];
         $usr_ids_by_row = [];
-        foreach ($db_rows as $db_row) {
-            $usr_id = $db_row[user_db::FLD_ID] ?? 0;
-            $row_id = $db_row[$this->id_field()] ?? 0;
-            if ($usr_id > 0 and $row_id != 0) {
-                $usr_ids[] = $usr_id;
-                $usr_ids_by_row[$row_id][] = $usr_id;
+        if (is_array($db_rows)) {
+            foreach ($db_rows as $db_row) {
+                $usr_id = $db_row[user_db::FLD_ID] ?? 0;
+                $row_id = $db_row[$this->id_field()] ?? 0;
+                if ($usr_id > 0 and $row_id != 0) {
+                    $usr_ids[] = $usr_id;
+                    $usr_ids_by_row[$row_id][] = $usr_id;
+                }
             }
         }
         // load the users of all objects with one query instead of one query per object

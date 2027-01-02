@@ -194,7 +194,9 @@ initial setup data, which takes about another hour, before it writes the pages o
 the two after four hours.
 
 While they run, their output is written on the pod to `/var/log/zukunft/test.log` and `test_full_load.log`, which only root
-can read: `sudo tail -f /var/log/zukunft/test.log`.
+can read: `sudo tail -f /var/log/zukunft/test.log`. `systemd-inhibit` keeps the pod awake while these two and
+`test_installation.php` run, because after a sleep php has removed the session of the web tests; without it, e.g. in a
+container, the report of the script has a line on stderr that the pod may sleep.
 
 A test or prod pod allows these tests only once: the role gives its processes the id of the install
 (`INITIAL_TESTS_ID`), which the first test saves in the row `initial_tests` of the `config` table. Each other start is

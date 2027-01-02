@@ -2265,9 +2265,11 @@ class sandbox_multi extends db_object_multi_user
         }
         $qp = $this->load_sql_of_users_that_changed($db_con->sql_creator());
         $db_usr_lst = $db_con->get($qp, $msg, 'sandbox user list');
-        foreach ($db_usr_lst as $db_usr) {
-            if ($db_usr[user_db::FLD_ID] > 0) {
-                $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+        if (is_array($db_usr_lst)) {
+            foreach ($db_usr_lst as $db_usr) {
+                if ($db_usr[user_db::FLD_ID] > 0) {
+                    $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+                }
             }
         }
         $result->load_by_ids($db_con, $usr_id_lst, $msg);

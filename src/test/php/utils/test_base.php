@@ -7453,8 +7453,8 @@ class test_base
 
     /**
      * replace the admin session of api_login by a new one, because the pod removes a session that has had no request
-     * for the session lifetime of php (session.gc_maxlifetime, 1440 s on Debian), e.g. during a test of a full run that
-     * takes longer, and then answers a change of the old session as one of a user without login
+     * for the session lifetime of php (session.gc_maxlifetime, 1440 s on Debian), e.g. while the pod is asleep during a
+     * full run, and then answers a change of the old session as one of a user without login
      *
      * @return bool true if the new login has been possible and the session is set
      */
