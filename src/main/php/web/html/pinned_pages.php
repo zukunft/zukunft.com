@@ -246,6 +246,12 @@ class pinned_pages
                 $url_array[url_var::ID] = $pin[json_fields::PHRASE_ID] ?? $this->phrase_id($phr_name, $msg);
             }
             $url = new html_base()->page_url($url_array);
+        } elseif (!(
+            (str_starts_with($url, '/') and !str_starts_with($url, '//'))
+            or preg_match('/^https?:\/\//i', $url) === 1
+        )) {
+            log_warning('pinned view url has an unsupported scheme: ' . $url);
+            $url = '';
         }
         return $url;
     }
@@ -584,9 +590,12 @@ class pinned_pages
     {
         $result = $this->startup;
         if ($result === null) {
+            $result = [];
             $yaml = yaml_parse_file(files::CONFIG_YAML);
-            $system = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM] ?? [];
-            $result = $system[words::VIEW][words::STARTUP] ?? [];
+            if (is_array($yaml)) {
+                $system = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM] ?? [];
+                $result = $system[words::VIEW][words::STARTUP] ?? [];
+            }
         }
         return $result;
     }

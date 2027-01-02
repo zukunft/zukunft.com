@@ -60,4 +60,40 @@ final class TranslatorTest extends TestCase
         $this->assertFalse($has_txt, $test_name);
     }
 
+    public function test_has_language_file_valid_and_variant(): void
+    {
+        $this->assertTrue(Translator::has_language_file('en'));
+        $this->assertTrue(Translator::has_language_file('de'));
+        $this->assertFalse(Translator::has_language_file('de_ch'));
+        $this->assertFalse(Translator::has_language_file('xx'));
+    }
+
+    public function test_has_language_file_rejects_path_traversal(): void
+    {
+        $this->assertFalse(Translator::has_language_file('../config'));
+        $this->assertFalse(Translator::has_language_file('../../etc/passwd'));
+        $this->assertFalse(Translator::has_language_file('en/../../de'));
+        $this->assertFalse(Translator::has_language_file('DE'));
+        $this->assertFalse(Translator::has_language_file('en.yaml'));
+        $this->assertFalse(Translator::has_language_file(''));
+    }
+
+    public function test_has_texts_rejects_path_traversal(): void
+    {
+        $this->assertTrue(Translator::has_texts('en'));
+        $this->assertTrue(Translator::has_texts('de_ch'));
+        $this->assertFalse(Translator::has_texts('../config'));
+    }
+
+    public function test_read_translations_when_yaml_available(): void
+    {
+        if (function_exists('yaml_parse_file')) {
+            $mtr = new Translator('en');
+            $this->assertTrue($mtr->has(msg_id::YES));
+            $this->assertNotSame('', $mtr->txt(msg_id::YES));
+        } else {
+            $this->assertTrue(Translator::has_language_file('en'));
+        }
+    }
+
 }

@@ -140,7 +140,7 @@ class button
     private function set_ui_msg(msg_id $ui_msg_id, string $explain = ''): void
     {
         global $mtr;
-        if ($ui_msg_id != '') {
+        if ($ui_msg_id !== msg_id::NONE) {
             $this->title = $mtr->txt($ui_msg_id);
         }
         if ($explain != '') {
@@ -243,7 +243,7 @@ class button
         $html = new html_base();
         //zu_debug("button->yes_no ".$this->title.".", 10);
 
-        if ($ui_msg_id != '') {
+        if ($ui_msg_id !== msg_id::NONE) {
             // TODO Prio 2 review
             //$ui_msg = new message();
             //$this->title = $ui_msg->txt($ui_msg_id);
@@ -254,7 +254,7 @@ class button
         }
 
         global $mtr;
-        $result = $html->dsp_text_h3($this->title);
+        $result = $html->dsp_text_h3($html->esc($this->title));
         $result .= $html->ref($this->call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CONFIRM, $mtr->txt(msg_id::YES))
             . '/'
             . $html->ref($this->call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CANCEL, $mtr->txt(msg_id::NO));
@@ -374,7 +374,7 @@ class button
     {
         log_debug($phr_lst->name() . ",v" . $group_id);
 
-        if (!empty($phr_lst->ids)) {
+        if (!empty($phr_lst->id_lst())) {
             $this->title = "change the value for " . $phr_lst->name();
         } else {
             $this->title = "change this value";
@@ -392,7 +392,7 @@ class button
     {
         log_debug($phr_lst->name() . ",v" . $group_id);
 
-        if (!empty($phr_lst->ids)) {
+        if (!empty($phr_lst->id_lst())) {
             $this->title = "delete the value for " . $phr_lst->name();
         } else {
             $this->title = "delete this value";

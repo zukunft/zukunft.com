@@ -137,11 +137,15 @@ class html_selector
         // unique, human-readable dom id: name + label enum case
         // keeps multiple selectors of the same form field name on one page from colliding on id / list attributes
         $dom_id = $this->name . '_' . strtolower($this->label_id->name);
+        $esc_style = htmlspecialchars($this->style, ENT_QUOTES);
+        $esc_name = htmlspecialchars($this->name, ENT_QUOTES);
+        $esc_form = htmlspecialchars($this->form, ENT_QUOTES);
+        $esc_dom_id = htmlspecialchars($dom_id, ENT_QUOTES);
 
         $tip = $this->tooltip_attribute();
         if (html_base::UI_USE_BOOTSTRAP) {
             if ($this->with_group) {
-                $result .= '<div class="form-group ' . $this->style . '">';
+                $result .= '<div class="form-group ' . $esc_style . '">';
             }
             if ($label != "" and $this->with_label) {
                 $result .= $html->label($label, $dom_id);
@@ -153,26 +157,26 @@ class html_selector
             }
             */
             if ($this->type == self::TYPE_DATALIST) {
-                $result .= '<' . html_names::INPUT . ' type="' . html_base::INPUT_TEXT . '" list="' . $dom_id . '_list" class="' . $bs_class . '" name="' . $this->name . '" form="' . $this->form . '" id="' . $dom_id . '" ' . $this->attribute . $tip;
+                $result .= '<' . html_names::INPUT . ' type="' . html_base::INPUT_TEXT . '" list="' . $esc_dom_id . '_list" class="' . $bs_class . '" name="' . $esc_name . '" form="' . $esc_form . '" id="' . $esc_dom_id . '" ' . $this->attribute . $tip;
                 if ($this->lst !== null and $this->selected !== null and array_key_exists($this->selected, $this->lst)) {
                     // the pre-filled value is the submitted field value (e.g. a phrase name)
                     // so escape it like every other form field value (see html_base::input)
                     $result .= ' ' . html_names::VALUE . '="' . htmlspecialchars($this->lst[$this->selected], ENT_QUOTES) . '"';
                 }
                 $result .= '>';
-                $result .= '<datalist id="' . $dom_id . '_list">';
+                $result .= '<datalist id="' . $esc_dom_id . '_list">';
             } else {
                 if ($this->form != "") {
-                    $result .= '<select class="' . $bs_class . '" name="' . $this->name . '" form="' . $this->form . '" id="' . $dom_id . '" ' . $this->attribute . $tip . '>';
+                    $result .= '<select class="' . $bs_class . '" name="' . $esc_name . '" form="' . $esc_form . '" id="' . $esc_dom_id . '" ' . $this->attribute . $tip . '>';
                 } else {
-                    $result .= '<select class="' . $bs_class . '" name="' . $this->name . '" id="' . $dom_id . '" ' . $this->attribute . $tip . '>';
+                    $result .= '<select class="' . $bs_class . '" name="' . $esc_name . '" id="' . $esc_dom_id . '" ' . $this->attribute . $tip . '>';
                 }
             }
         } else {
             if (!$this->with_label) {
                 $label = '';
             }
-            $result .= $label . ' <select name="' . $this->name . '" form="' . $this->form . '"' . $tip . '>';
+            $result .= $label . ' <select name="' . $esc_name . '" form="' . $esc_form . '"' . $tip . '>';
         }
         return $result;
     }
