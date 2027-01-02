@@ -138,7 +138,7 @@ class result_id extends id
             and $res_only->count() <= self::MAIN_RESULT_PHRASES
             and $all_lst->prime_only()) {
             $key_lst = $this->two_int_group_id($both_lst, $src_only, $res_only, $frm);
-            $db_key = implode($key_lst);
+            $db_key = implode('-', $key_lst);
         } elseif ($phr_lst->count() <= self::STANDARD_PHRASES) {
             $db_key = $this->alpha_num_result($both_lst, $src_only, $res_only, $frm);
         } else {
@@ -187,7 +187,7 @@ class result_id extends id
         }
         // fill the unused phrase id places with zero
         // to have the result only and source only phrases always staring at the same place
-        $total_length = self::FORMULA_IDS + self::PRIME_PHRASES_STD;
+        $total_length = self::FORMULA_IDS + self::MAIN_PHRASES_STD;
         while (count($id_lst) < $total_length) {
             $id_lst[] = 0;
         }
@@ -214,8 +214,8 @@ class result_id extends id
             $lst_txt = $lib->dsp_array($both_lst->lst());
             log_err('Wrong id array size in two_int_group_id based on ' . $lst_txt);
         } else {
-            $keys[] = $this->id_lst_to_int(array_slice($id_lst, 0, 3));
-            $keys[] = $this->id_lst_to_int(array_slice($id_lst, 4, 7));
+            $keys[] = $this->id_lst_to_int(array_slice($id_lst, 0, 4));
+            $keys[] = $this->id_lst_to_int(array_slice($id_lst, 4, 4));
         }
         return $keys;
     }
