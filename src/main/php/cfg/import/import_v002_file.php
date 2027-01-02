@@ -170,8 +170,12 @@ class import_v002_file extends import_file
         $trp_lst = [];
         foreach ($json[json_fields::TRIPLES] ?? [] as $trp) {
             $old_name = $this->triple_name($trp);
-            $trp[json_fields::EX_FROM] = $names[$trp[json_fields::EX_FROM]] ?? $trp[json_fields::EX_FROM];
-            $trp[json_fields::EX_TO] = $names[$trp[json_fields::EX_TO]] ?? $trp[json_fields::EX_TO];
+            if (array_key_exists(json_fields::EX_FROM, $trp)) {
+                $trp[json_fields::EX_FROM] = $names[$trp[json_fields::EX_FROM]] ?? $trp[json_fields::EX_FROM];
+            }
+            if (array_key_exists(json_fields::EX_TO, $trp)) {
+                $trp[json_fields::EX_TO] = $names[$trp[json_fields::EX_TO]] ?? $trp[json_fields::EX_TO];
+            }
             if (array_key_exists(json_fields::NAME, $trp)) {
                 $trp[json_fields::NAME] = $names[$old_name];
             }

@@ -106,7 +106,7 @@ class user_message extends Message
     // e.g. if a triple has been added more word or triples needs to be added
     private bool $added_depending = false;
     // to trace to progress
-    private string $url;
+    private string $url = '';
 
     // a list of solutions suggested by the program
     //private user_actions $actions;

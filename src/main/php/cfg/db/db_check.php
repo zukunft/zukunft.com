@@ -393,7 +393,7 @@ class db_check
 
         // TODO Prio 2 set default profile_id in users to 1
         if ($db_con->db_type == sql_db::MYSQL) {
-            $sql = 'UPDATE' . ' `users` SET `user_profile_id` = 1 WHERE `user_profile_id`= NULL';
+            $sql = 'UPDATE' . ' `users` SET `user_profile_id` = 1 WHERE `user_profile_id` IS NULL';
             $result .= $db_con->exe_try('Setting missing user profiles', $sql);
             $sql = 'UPDATE' . ' `users` SET `dt` = CURRENT_TIMESTAMP WHERE `users`.`dt` = 0';
             $result .= $db_con->exe_try('Filling missing timestamps for users', $sql);
