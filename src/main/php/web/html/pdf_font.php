@@ -5,7 +5,7 @@
     web/html/pdf_font.php - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
     ---------------------
 
-    the suggested var name is $fnt
+    $fnt is the suggested var name
     reads the glyph of each char and its width from the font file and writes the pdf objects of the
     font with only the glyphs that the pdf uses; the code of a char in the pdf is its glyph id in the
     font (Identity-H), so any char of the font can be shown, and the ToUnicode map lets a reader copy

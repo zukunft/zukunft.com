@@ -75,7 +75,7 @@ class arithmetic
             chars::FUNC_LN => log($num),
             chars::FUNC_LOG => log10($num),
             chars::FUNC_ROUND => round(round($num, self::ROUND_NOISE_DECIMALS)),
-            chars::FUNC_SEC => 1 / cos($num),
+            chars::FUNC_SEC => cos($num) == 0.0 ? NAN : 1 / cos($num),
             chars::FUNC_SIN => sin($num),
             chars::FUNC_SQRT => sqrt($num),
             default => NAN,
@@ -111,7 +111,7 @@ class arithmetic
         return match ($name) {
             chars::FUNC_SUM => array_sum($nums),
             chars::FUNC_COUNT => count($nums),
-            chars::FUNC_MEAN => array_sum($nums) / count($nums),
+            chars::FUNC_MEAN => $nums == [] ? NAN : array_sum($nums) / count($nums),
             chars::FUNC_LARGEST => $nums == [] ? NAN : max($nums),
             chars::FUNC_SMALLEST => $nums == [] ? NAN : min($nums),
             default => NAN,
@@ -270,16 +270,14 @@ class arithmetic
         } elseif ($this->next_function([chars::FUNC_LOG]) != '') {
             $this->take_function(chars::FUNC_LOG);
             $result = $this->finite(self::log_number($this->list_arguments()));
-        } elseif ($this->next_function(chars::FUNC_ONE_NUMBER) != '') {
-            $name = $this->next_function(chars::FUNC_ONE_NUMBER);
-            $this->take_function($name);
+        } elseif (($one_name = $this->next_function(chars::FUNC_ONE_NUMBER)) != '') {
+            $this->take_function($one_name);
             $arg = $this->sum();
             $this->take_bracket_close();
-            $result = $this->finite(self::one_number($name, $arg));
-        } elseif ($this->next_function(chars::FUNC_LIST) != '') {
-            $name = $this->next_function(chars::FUNC_LIST);
-            $this->take_function($name);
-            $result = $this->finite(self::list_number($name, $this->list_arguments()));
+            $result = $this->finite(self::one_number($one_name, $arg));
+        } elseif (($list_name = $this->next_function(chars::FUNC_LIST)) != '') {
+            $this->take_function($list_name);
+            $result = $this->finite(self::list_number($list_name, $this->list_arguments()));
         } elseif (preg_match('/\G\s*(\d+(\.\d+)?)/', $this->txt, $found, 0, $this->pos)) {
             $this->pos += strlen($found[0]);
             $result = (float)$found[1];

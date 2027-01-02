@@ -2459,7 +2459,11 @@
     function paintTable(m) {
         const box = document.getElementById("tableBox");
         const frozen = Number(view.column_details.column_frozen) || 0;
-        const classes = ["density-" + view.layout.density, "borders-" + view.layout.borders];
+        const allowedDensity = ["compact", "normal", "comfortable"];
+        const allowedBorders = ["none", "horizontal", "grid"];
+        const density = allowedDensity.includes(view.layout.density) ? view.layout.density : "normal";
+        const borders = allowedBorders.includes(view.layout.borders) ? view.layout.borders : "horizontal";
+        const classes = ["density-" + escapeHtml(density), "borders-" + escapeHtml(borders)];
         box.style.maxWidth = view.layout.max_width || "100%";
         if (m.body.length === 0) {
             box.innerHTML = '<div class="empty">' + txtHtml(TXT.noRows) + "</div>";

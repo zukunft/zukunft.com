@@ -1192,12 +1192,7 @@ class value_tests
         $test_name = 'an admin can change a setting of the pod';
         $val_pod->set_user($t->usr_admin);
         $t->assert_false($test_name, $val_pod->is_pod_setting_denied($msg));
-        // negative: a user setting is not below system, so each logged-in user can overwrite it
-        $test_name = 'a normal user can change a user setting';
-        $usr_names = array_diff($pod_names, [shared_words::SYSTEM]);
-        $val_usr = $t_val->config_switch_value($usr_names, false);
-        $val_usr->set_user($t->usr_normal);
-        $t->assert_false($test_name, $val_usr->is_pod_setting_denied($msg));
+        // the user setting, which needs the phrases of the database, is in value_read_tests
         // an empty text would be sent without a text field, so e.g. the config could not be read at all
         $test_name = 'an empty text value is not saved';
         // an own var, because $val_txt is the text value of the sql delete tests below
@@ -1210,7 +1205,7 @@ class value_tests
         $t->assert_false($test_name, $val_empty->is_empty_text());
         // negative: a number is never an empty text
         $test_name = '... and a number too';
-        $t->assert_false($test_name, $val_usr->is_empty_text());
+        $t->assert_false($test_name, $val_pod->is_empty_text());
 
         $t->subheader($ts . 'read access (share)');
         // a non-public value must not be disclosed to another user loaded by id (idor);
@@ -1237,7 +1232,7 @@ class value_tests
         $val_lst_read = new value_list($t->usr2);
         $val_lst_read->add($val_priv, true);
         $val_lst_read->add($val_pub, true);
-        $val_lst_read->filter_readable_by($t->usr2);
+        $val_lst_read->filter_readable_by($t->usr2, $msg);
         $test_name = 'the readable filter keeps only the public value for another user';
         $t->assert($test_name, count($val_lst_read->lst()), 1);
 

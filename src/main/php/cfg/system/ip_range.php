@@ -23,7 +23,7 @@
     To contact the authors write to:
     Timon Zielonka <timon@zukunft.com>
 
-    Copyright (c) 1995-2026 zukunft.com AG, Zurich
+    Copyright (c) 1995-2027 zukunft.com AG, Zurich
     Heang Lor <heang@zukunft.com>
 
     http://zukunft.com
@@ -364,12 +364,26 @@ class ip_range extends db_object_seq_id
     function includes(string $ip_addr): bool
     {
         $result = false;
-        if (ip2long(trim($this->from)) <= ip2long(trim($ip_addr))
-            && ip2long(trim($ip_addr)) <= ip2long(trim($this->to))) {
-            log_debug(' ip ' . $ip_addr . ' (' . ip2long(trim($ip_addr)) . ') is in range between ' .
-                $this->from . ' (' . ip2long(trim($this->from)) . ') and  ' .
-                $this->to . ' (' . ip2long(trim($this->to)) . ')');
-            $result = true;
+        $from_bin = inet_pton(trim((string)$this->from));
+        $to_bin = inet_pton(trim((string)$this->to));
+        $ip_bin = inet_pton(trim($ip_addr));
+        if ($from_bin !== false and $to_bin !== false and $ip_bin !== false) {
+            // unwrap IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) so IPv4 ranges match dual-stack sockets
+            $v4_mapped_prefix = "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff";
+            if (strlen($from_bin) === 16 and str_starts_with($from_bin, $v4_mapped_prefix)) {
+                $from_bin = substr($from_bin, 12);
+            }
+            if (strlen($to_bin) === 16 and str_starts_with($to_bin, $v4_mapped_prefix)) {
+                $to_bin = substr($to_bin, 12);
+            }
+            if (strlen($ip_bin) === 16 and str_starts_with($ip_bin, $v4_mapped_prefix)) {
+                $ip_bin = substr($ip_bin, 12);
+            }
+            $same_family = (strlen($from_bin) === strlen($ip_bin) and strlen($to_bin) === strlen($ip_bin));
+            if ($same_family and strcmp($from_bin, $ip_bin) <= 0 and strcmp($ip_bin, $to_bin) <= 0) {
+                log_debug('ip ' . $ip_addr . ' is in range between ' . $this->from . ' and ' . $this->to);
+                $result = true;
+            }
         }
         return $result;
     }
@@ -490,7 +504,7 @@ class ip_range extends db_object_seq_id
         }
 
         // build the database object because this is needed anyway
-        $db_con->set_usr($this->get_user()->id);
+        $db_con->set_usr($this->get_user()?->id ?? $msg->usr?->id ?? 0);
         $db_con->set_class($this::class);
 
         // check if the external reference is supposed to be added

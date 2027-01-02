@@ -4,7 +4,9 @@
          bootstrap="src/test/php/PHPUnit/bootstrap.php"
          colors="true"
          failOnWarning="true"
-         failOnRisky="true">
+         failOnRisky="true"
+         failOnDeprecation="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true">
     <testsuites>
         <testsuite name="standalone">
             <directory>src/test/php/PHPUnit</directory>

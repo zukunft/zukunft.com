@@ -1107,6 +1107,9 @@ class type_object extends db_object_seq_id
                         msg_id::VAR_NAME => $this->name(),
                     ]);
                 }
+            } else {
+                // the parent, because e.g. a language can only be deleted by an admin
+                $can_del = parent::can_delete($msg);
             }
         } else {
             // for the system user it should be possible to delete a type

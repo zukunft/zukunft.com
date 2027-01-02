@@ -131,6 +131,11 @@ class expression extends shared_expression
             return $elm;
         }
         $id = substr($obj_sym, 1);
+        if (!ctype_digit($id) or (int)$id <= 0) {
+            log_err('Invalid formula element symbol id in "' . $obj_sym . '"');
+            return $elm;
+        }
+        $id = (int)$id;
         $trm = $trm_lst?->term_by_obj_id($id, $class);
         if ($trm == null) {
             $trm = new term();

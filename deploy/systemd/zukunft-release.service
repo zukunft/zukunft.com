@@ -1,0 +1,10 @@
+# only for a test pod and set up by hand (docs/deployment.md)
+
+[Unit]
+Description=zukunft.com update and check of the test pod with the release branch
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/var/www/html/script/test_release.sh

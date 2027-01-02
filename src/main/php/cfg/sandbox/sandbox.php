@@ -410,6 +410,8 @@ class sandbox extends db_object_seq_id_user
                 $this->row_mapper_usr($db_row, $msg);
             } else {
                 $this->row_mapper_std($msg);
+                // the share type of the owner, because else the change from private back to public is never saved
+                $this->share_id = $db_row[fields::FLD_SHARE] ?? $this->share_id;
             }
             // e.g. the list of names does not include the field excluded
             // TODO Prio 2 instead the excluded rows are filtered out on SQL level
@@ -1516,10 +1518,12 @@ class sandbox extends db_object_seq_id_user
         }
         $qp = $this->load_sql_standard_by_ids($db_con->sql_creator(), $ids);
         $db_rows = $db_con->get($qp, $msg, 'standard by ids');
-        foreach ($db_rows as $db_row) {
-            $id = $db_row[$this->id_field()] ?? 0;
-            if ($id != 0) {
-                $result[$id] = $db_row;
+        if (is_array($db_rows)) {
+            foreach ($db_rows as $db_row) {
+                $id = $db_row[$this->id_field()] ?? 0;
+                if ($id != 0) {
+                    $result[$id] = $db_row;
+                }
             }
         }
         return $result;
@@ -2011,9 +2015,11 @@ class sandbox extends db_object_seq_id_user
         //$usr_id_lst[] = $this->owner_id();
         $qp = $this->load_sql_of_users_that_changed($db_con->sql_creator());
         $db_usr_lst = $db_con->get($qp, $msg, 'sandbox user list');
-        foreach ($db_usr_lst as $db_usr) {
-            if ($db_usr[user_db::FLD_ID] > 0) {
-                $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+        if (is_array($db_usr_lst)) {
+            foreach ($db_usr_lst as $db_usr) {
+                if ($db_usr[user_db::FLD_ID] > 0) {
+                    $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+                }
             }
         }
         $result->load_by_ids($db_con, $usr_id_lst, $msg);
@@ -2115,12 +2121,14 @@ class sandbox extends db_object_seq_id_user
         $db_rows = $db_con->get($qp, $msg, 'sandbox user list by ids');
         $usr_ids = [];
         $usr_ids_by_row = [];
-        foreach ($db_rows as $db_row) {
-            $usr_id = $db_row[user_db::FLD_ID] ?? 0;
-            $row_id = $db_row[$this->id_field()] ?? 0;
-            if ($usr_id > 0 and $row_id != 0) {
-                $usr_ids[] = $usr_id;
-                $usr_ids_by_row[$row_id][] = $usr_id;
+        if (is_array($db_rows)) {
+            foreach ($db_rows as $db_row) {
+                $usr_id = $db_row[user_db::FLD_ID] ?? 0;
+                $row_id = $db_row[$this->id_field()] ?? 0;
+                if ($usr_id > 0 and $row_id != 0) {
+                    $usr_ids[] = $usr_id;
+                    $usr_ids_by_row[$row_id][] = $usr_id;
+                }
             }
         }
         // load the users of all objects with one query instead of one query per object
@@ -2669,6 +2677,10 @@ class sandbox extends db_object_seq_id_user
         $obj_name = new library()->class_to_name($this::class);
         $usr_par_lst = clone $sc_par_lst;
         $usr_par_lst->add(sql_type::USER);
+        // the share type of the user row is used before the one of the owner, so else the user could unlock a private object
+        if (!$std_rec->is_readable_by($this->get_user()) and $this->is_readable_by(null)) {
+            $this->set_share_id(null);
+        }
         $this->sync_code_ids($std_rec);
         // TODO Prio 2 check why $this seems to be here updated but not in the sandbox multi object
         if ($this->has_usr_cfg()) {
@@ -3943,6 +3955,64 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * remove the user rows of the users who may not read this object before the owner deletes it, so that a non-public
+     * object is never handed over to a user who could not read it
+     *
+     * @param user_message $msg with the owner as the requesting user and to report a failed write
+     * @return bool false if a user row could not be removed, so the object must neither be handed over nor deleted
+     */
+    private function del_unreadable_usr_rows(user_message $msg): bool
+    {
+        $result = true;
+        // without a user only a public object is readable, and a public object can go to any user
+        if ($this->owner_id() == $this->get_user()->id and !$this->is_readable_by(null)) {
+            $last_id = 0;
+            $usr_id = $this->changer($msg);
+            while ($result and $usr_id > 0) {
+                $usr = new user();
+                // the same user again means that the row is still there, which would never end the loop
+                $result = ($usr_id != $last_id and $usr->load_by_id($usr_id, $msg) != 0);
+                $last_id = $usr_id;
+                $usr_id = 0;
+                if ($result and !$this->is_readable_by($usr)) {
+                    $obj = $this->clone_reset();
+                    $obj->set_user($usr);
+                    $result = ($obj->load_by_id($this->id(), $msg) != 0);
+                    if ($result and $obj->is_link_obj()) {
+                        $result = $obj->reload_objects($msg);
+                    }
+                    $result = ($result and $this->del_usr_row_of($obj, $msg));
+                    $usr_id = $this->changer($msg);
+                }
+            }
+            if (!$result) {
+                $class_name = new library()->class_to_name($this::class);
+                $msg_txt = 'Removing the user rows while deleting ' . $class_name . ' failed';
+                $msg->add_message_text($msg_txt);
+                log_err_reported($msg_txt, $class_name . '->del');
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox $obj this object as loaded for the user whose user row is removed with its change log entry
+     * @param user_message $msg with the requesting user and to report a failed delete
+     * @return bool true if the user row has been removed
+     */
+    private function del_usr_row_of(sandbox $obj, user_message $msg): bool
+    {
+        global $db_con;
+        $row_msg = new user_message($msg->usr); // the verdict of this delete only, because del_usr_cfg_exe fails with any message
+        $result = $obj->del_usr_cfg_exe($db_con, $row_msg);
+        $msg->merge($row_msg);
+        if (!$result) {
+            $msg->add_message_text('Deleting of ' . new library()->class_to_name($this::class) . ' failed');
+        }
+        return $result;
+    }
+
+    /**
      * the owner removes an object that another user has changed, so the other user gets it: the object as this user
      * sees it becomes the standard and the user row with the changes is removed
      * TODO Prio 3 rename also the word of a formula that the new owner has renamed
@@ -3952,8 +4022,6 @@ class sandbox extends db_object_seq_id_user
      */
     private function hand_over(user_message $msg): bool
     {
-        global $db_con;
-
         $result = true;
         $new_owner_id = $this->changer($msg);
         if ($new_owner_id > 0) {
@@ -3976,13 +4044,7 @@ class sandbox extends db_object_seq_id_user
                 $msg->add_message_text($msg_txt);
                 log_err_reported($msg_txt, $class_name . '->del');
             } else {
-                // with the change log entry of the removed user row
-                $row_msg = new user_message($msg->usr); // the verdict of this delete only, because del_usr_cfg_exe fails with any message
-                $result = $obj->del_usr_cfg_exe($db_con, $row_msg);
-                $msg->merge($row_msg);
-                if (!$result) {
-                    $msg->add_message_text('Deleting of ' . $class_name . ' failed');
-                }
+                $result = $this->del_usr_row_of($obj, $msg);
             }
             // the standard row has changed, so that the caller compares with the new one
             if ($result) {
@@ -4044,7 +4106,9 @@ class sandbox extends db_object_seq_id_user
                     }
                 }
                 // check if the object simply can be deleted because it has never been used
-                if (!$this->used_by_someone_else($msg)) {
+                if (!$this->del_unreadable_usr_rows($msg)) {
+                    log_debug('not deleted, because a user row is left: ' . $this->dsp_id());
+                } elseif (!$this->used_by_someone_else($msg)) {
                     $this->del_exe($msg);
                 } else {
                     // the name as the user knows it, because the hand over may change it

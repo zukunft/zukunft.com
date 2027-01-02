@@ -703,14 +703,10 @@ class ref extends sandbox_link
         $this->name = $name;
     }
 
-    // TODO Prio 1 check why >= and not >
     function has_type(): bool
     {
-        if ($this->predicate_id() >= 0) {
-            return true;
-        } else {
-            return false;
-        }
+        $result = $this->predicate_id() > 0;
+        return $result;
     }
 
     function type_name(): string

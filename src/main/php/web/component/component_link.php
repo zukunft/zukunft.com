@@ -117,25 +117,30 @@ class component_link extends sandbox_link
             // the page url carries only the ids of the linked objects, so the names for the
             // link title come from the request cache
             if (array_key_exists(url_var::VIEW, $url_array)) {
-                $this->set_view_id($url_array[url_var::VIEW]);
+                $this->set_view_id($this->int_or_null($url_array[url_var::VIEW]) ?? 0);
                 $this->set_view($this->view_named_from_cache($this->get_view(), $dto));
             }
             if (array_key_exists(url_var::COMPONENT, $url_array)) {
-                $this->set_component_id($url_array[url_var::COMPONENT]);
+                $this->set_component_id($this->int_or_null($url_array[url_var::COMPONENT]) ?? 0);
                 $this->set_component(
                     $this->named_from_cache($this->get_component(), $dto?->component_list()));
             }
             if (array_key_exists(url_var::POSITION, $url_array)) {
-                $this->order_nbr = $url_array[url_var::POSITION];
+                $this->order_nbr = $this->int_or_null($url_array[url_var::POSITION]);
             }
             if (array_key_exists(url_var::POSITION_TYPE, $url_array)) {
-                $this->pos_type_id = $url_array[url_var::POSITION_TYPE];
+                $this->pos_type_id = $this->int_or_null($url_array[url_var::POSITION_TYPE]);
             }
             if (array_key_exists(url_var::STYLE, $url_array)) {
-                $this->style_id = $url_array[url_var::STYLE];
+                $this->style_id = $this->int_or_null($url_array[url_var::STYLE]);
             }
         }
         return $msg;
+    }
+
+    private function int_or_null(mixed $val): ?int
+    {
+        return is_numeric($val) ? (int)$val : null;
     }
 
     /**

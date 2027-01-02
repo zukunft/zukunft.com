@@ -156,6 +156,11 @@ use DateTime;
 class phrase_data
 {
 
+    // the seconds of php time for the export of one phrase: a calculator with many phrases maps thousands of rows,
+    // which can take more than the 30 seconds of max_execution_time, e.g. while other pages are created at the same
+    // time; as long as a report (calculator_report::MAX_TIME_SEC), which reads its page data from this export, so
+    // that the export never ends a report that is still within its own time
+    const int MAX_TIME_SEC = 600;
     // the time format of the header e.g. 2026-10-16 01:40:00
     const string TIME_FORMAT = 'Y-m-d H:i:s';
     // a source that a text names by its placeholder e.g. {source:ABB Ltd, ...} (web calculator::text_sources)
@@ -204,6 +209,34 @@ class phrase_data
     /*
      * export
      */
+
+    /**
+     * the phrase that a request selects by the id or, without an id, by the name in the language of the request,
+     * because the page shows the names in this language
+     *
+     * @param array $url_arr the url vars of the request
+     * @param user_message $msg with the requesting user and the language, to report a name that no phrase has
+     * @return int|null the phrase id, zero if the request names no phrase and null if the named phrase is not found
+     */
+    function requested_id(array $url_arr, user_message $msg): ?int
+    {
+        $id = $url_arr[url_var::ID] ?? '';
+        $name = $url_arr[url_var::NAME] ?? '';
+        $result = is_string($id) ? (int)$id : 0;
+        // a list in the url is no name
+        if ($id === '' and is_string($name) and $name != '') {
+            $phr = new phrase($msg->usr);
+            $phr->load_by_name_in_language($name, $msg);
+            if ($phr->id() != 0 and $phr->is_readable_by($msg->usr)) {
+                $result = $phr->id();
+            } else {
+                // the same message for a private phrase, so that the user does not learn that it exists
+                $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);
+                $result = null;
+            }
+        }
+        return $result;
+    }
 
     /**
      * all data of one phrase in the import format with the database id of each object
@@ -269,7 +302,7 @@ class phrase_data
         $this->next_time_step(system_time_type::PHRASE_DATA_VALUES);
         $val_lst = new value_list($usr);
         $val_lst->load_by_phr_lst($val_phr_lst, $msg, true);
-        $val_lst->filter_readable_by($usr);
+        $val_lst->filter_readable_by($usr, $msg);
         // the value walk has only the values that name the phrase, so no field value of another phrase of these values
         $val_ids = $walk == phrase_data_walks::FROM ? $this->value_phrase_ids($val_lst, $msg) : [];
         $this->add_field_values($val_lst, $phr_lst, $val_ids, $kwd_ids, $msg);
@@ -291,7 +324,7 @@ class phrase_data
                 $row_res_lst->load_by_phrase_list($row_lst, $msg, true);
                 $res_lst->merge($row_res_lst);
             }
-            $res_lst->filter_readable_by($usr);
+            $res_lst->filter_readable_by($usr, $msg);
             $this->debug_step('results loaded', $res_lst->count());
         }
         // the data is collected by the phrase ids and loaded once per step
@@ -907,7 +940,7 @@ class phrase_data
         if ($fld_ids != []) {
             $fld_val_lst->load_by_phr_lst($this->phrases_by_ids($fld_ids, $msg), $msg, true);
         }
-        $fld_val_lst->filter_readable_by($msg->usr);
+        $fld_val_lst->filter_readable_by($msg->usr, $msg);
         $ids = array_merge($phr_lst->id_lst(), $fld_ids, $val_ids);
         foreach ($fld_val_lst->lst() as $val) {
             $val->load_phrases($msg);
@@ -937,7 +970,7 @@ class phrase_data
             $qu_phr_lst->add($qu_phr, false, $msg);
             $qu_val_lst = new value_list($msg->usr);
             $qu_val_lst->load_by_phr_lst($qu_phr_lst, $msg);
-            $qu_val_lst->filter_readable_by($msg->usr);
+            $qu_val_lst->filter_readable_by($msg->usr, $msg);
             foreach ($qu_val_lst->lst() as $val) {
                 $val->load_phrases($msg);
                 if (array_intersect($val->phrase_list()->id_lst(), $ccy_ids) != []) {

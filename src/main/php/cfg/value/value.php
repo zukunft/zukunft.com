@@ -167,7 +167,7 @@ class value extends value_base
                 $this->set_value($value);
             } else {
                 $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
-                    msg_id::VAR_VALUE => $value,
+                    msg_id::VAR_VALUE => is_scalar($value) ? (string)$value : gettype($value),
                     msg_id::VAR_GROUP => $this->grp()->dsp_id()
                 ]);
             }
@@ -188,7 +188,13 @@ class value extends value_base
      */
     function set_value(float|DateTime|string|null $val): void
     {
-        $this->set_num_value($val);
+        if ($val === null) {
+            $this->set_num_value(null);
+        } elseif (is_numeric($val)) {
+            $this->set_num_value((float)$val);
+        } else {
+            log_err('numeric value expected, got ' . (is_object($val) ? $val::class : gettype($val)), self::class . '->set_value');
+        }
     }
 
     /**
@@ -269,7 +275,7 @@ class value extends value_base
             // user's private value (idor), the same gate that source::api_json_array uses;
             // dropped before the empty check, else a list of only unreadable values is emitted
             // as an empty json list, which tells the frontend that the value has been asked
-            $this->values_similar?->filter_readable_by($usr);
+            $this->values_similar?->filter_readable_by($usr, $msg);
             if ($this->values_similar != null and !$this->values_similar->is_empty()) {
                 // INCL_PHRASES so each value carries its group phrases, which the frontend
                 // needs for the value name
@@ -281,13 +287,16 @@ class value extends value_base
             }
             // a result can be based on a value the requester may not read, so the same
             // idor gate as for the similar values above
-            $this->results_related?->filter_readable_by($usr);
+            $this->results_related?->filter_readable_by($usr, $msg);
             if ($this->results_related != null and !$this->results_related->is_empty()) {
                 $vars[json_fields::RESULTS] = $this->results_related->api_json_array(
                     new api_type_list([api_types::INCL_PHRASES]), $msg, $usr);
             }
-            $vars = array_merge($vars, $this->api_changes_array($typ_lst, $msg, $usr));
-            $vars = array_merge($vars, $this->api_overwrites_array($typ_lst, $msg, $usr));
+            // both name the number of the owner, which may be private
+            if (!$this->is_own_only()) {
+                $vars = array_merge($vars, $this->api_changes_array($typ_lst, $msg, $usr));
+                $vars = array_merge($vars, $this->api_overwrites_array($typ_lst, $msg, $usr));
+            }
         }
 
         return $vars;
@@ -436,7 +445,7 @@ class value extends value_base
     function fill(value|sandbox_multi|db_object_multi $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->number === null and $obj->number != null) {
+        if ($this->number === null and $obj->number !== null) {
             $this->number = $obj->number;
         }
         return $msg;

@@ -23,7 +23,7 @@
     To contact the authors write to:
     Timon Zielonka <timon@zukunft.com>
 
-    Copyright (c) 1995-2026 zukunft.com AG, Zurich
+    Copyright (c) 1995-2027 zukunft.com AG, Zurich
     Heang Lor <heang@zukunft.com>
 
     http://zukunft.com
@@ -217,6 +217,55 @@ class ip_range_tests
         $dsp = $ip_range->dsp_id();
         $id_txt = '(' . test_ip_ranges::TV_ID . ')';
         $t->assert_text_not_contains($test_name, $dsp, $id_txt);
+
+
+        $t->subheader($ts . 'includes');
+
+        $ip_range = new ip_range();
+        $ip_range->from = '10.0.0.1';
+        $ip_range->to = '10.0.0.10';
+        $test_name = 'ipv4 first address is included';
+        $t->assert_true($test_name, $ip_range->includes('10.0.0.1'));
+        $test_name = 'ipv4 last address is included';
+        $t->assert_true($test_name, $ip_range->includes('10.0.0.10'));
+        $test_name = 'ipv4 address before range is excluded';
+        $t->assert_false($test_name, $ip_range->includes('10.0.0.0'));
+        $test_name = 'ipv4 address after range is excluded';
+        $t->assert_false($test_name, $ip_range->includes('10.0.0.11'));
+
+        $ip_range = new ip_range();
+        $ip_range->from = '52.101.51.32';
+        $ip_range->to = '101.101.55.46';
+        $test_name = 'ipv4 binary string looking like a number is compared byte by byte';
+        $t->assert_true($test_name, $ip_range->includes('57.57.46.48'));
+
+        $ip_range = new ip_range();
+        $ip_range->from = '66.249.64.0';
+        $ip_range->to = '66.249.64.255';
+        $test_name = 'ipv4-mapped ipv6 address matches ipv4 range';
+        $t->assert_true($test_name, $ip_range->includes('::ffff:66.249.64.95'));
+        $test_name = 'ipv4-mapped ipv6 address outside ipv4 range is excluded';
+        $t->assert_false($test_name, $ip_range->includes('::ffff:66.249.65.1'));
+
+        $ip_range = new ip_range();
+        $ip_range->from = '2001:db8::';
+        $ip_range->to = '2001:db8::ff';
+        $test_name = 'ipv6 address inside range is included';
+        $t->assert_true($test_name, $ip_range->includes('2001:db8::5'));
+        $test_name = 'ipv6 address outside range is excluded';
+        $t->assert_false($test_name, $ip_range->includes('2a02:1::1'));
+        $test_name = 'ipv4 address is not within ipv6 range';
+        $t->assert_false($test_name, $ip_range->includes('10.0.0.5'));
+
+        $ip_range = new ip_range();
+        $ip_range->from = '10.0.0.1';
+        $ip_range->to = '10.0.0.10';
+        $test_name = 'ipv6 address is not within ipv4 range';
+        $t->assert_false($test_name, $ip_range->includes('2001:db8::5'));
+        $test_name = 'empty address is never included';
+        $t->assert_false($test_name, $ip_range->includes(''));
+        $test_name = 'invalid address is never included';
+        $t->assert_false($test_name, $ip_range->includes('not-an-ip'));
 
     }
 

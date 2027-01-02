@@ -25,6 +25,8 @@ zukunft_packages:
   - libapache2-mod-php
   - php-cli
   - php-pgsql
+  # also for postgres, because the unit tests of the check of the installed pod use the classes of mysqli
+  # (sql_tests::mysql_stub); mariadb itself is a server package only of zukunft_db mariadb
   - php-mysql
   - php-yaml
   - php-curl
@@ -80,7 +82,8 @@ zukunft_v002_dir: ~/zukunft_0_0_2_data
 # true to allow the initial install on a database that already has tables, which are removed and created again;
 # only in dev, the role stops for prod and test
 zukunft_reset_existing_db: false
-# true to run test/test.php, which in dev recreates the database and takes about an hour; never on prod
+# true to run test/test.php in the initial install, which in dev recreates the database and takes about an hour, and
+# except on prod test/test_full_load.php; a test or prod pod refuses each later run
 zukunft_run_tests: false
 
 # the server admin page: the allowed ips and the logins (the passwords are in the vault)

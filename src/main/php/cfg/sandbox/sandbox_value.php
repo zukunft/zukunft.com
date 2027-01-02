@@ -392,7 +392,24 @@ class sandbox_value extends sandbox_multi
     function api_mapper(array $api_json, user_message $msg): bool
     {
         if (array_key_exists(json_fields::LAST_UPDATE, $api_json)) {
-            $this->set_last_update($api_json[json_fields::LAST_UPDATE]);
+            $val = $api_json[json_fields::LAST_UPDATE];
+            if ($val instanceof DateTime or $val === null) {
+                $this->set_last_update($val);
+            } elseif (is_string($val) and $val !== '') {
+                try {
+                    $this->set_last_update(new DateTime($val));
+                } catch (\Throwable) {
+                    $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
+                        msg_id::VAR_VALUE => $val,
+                        msg_id::VAR_GROUP => $this->grp()->dsp_id()
+                    ]);
+                }
+            } else {
+                $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
+                    msg_id::VAR_VALUE => is_scalar($val) ? (string)$val : gettype($val),
+                    msg_id::VAR_GROUP => $this->grp()->dsp_id()
+                ]);
+            }
         }
         return parent::api_mapper($api_json, $msg);
     }
@@ -1433,7 +1450,9 @@ class sandbox_value extends sandbox_multi
             }
         }
         // for standard values the user id of the creator is taken from the change log
-        if (!$sc_par_lst->is_standard()) {
+        // and the delete of the excluded user rows is for all users and sources, because else the exclusion of another
+        // user is used again if a value with the same phrases is added later
+        if (!$sc_par_lst->is_standard() and !$sc_par_lst->exclude_sql()) {
             // TODO Prio 2 add the test case to change the user of a normal value
             if ($sc_par_lst->is_insert() or $sc_par_lst->is_usr_tbl()) {
                 $lst->add_field(
@@ -1686,6 +1705,14 @@ class sandbox_value extends sandbox_multi
      */
 
     /**
+     * @return bool true if only the own fields of the user are left, which only a value can have (see value_base)
+     */
+    function is_own_only(): bool
+    {
+        return false;
+    }
+
+    /**
      * create an array with the export json fields
      * @param user_message $msg to collect the export errors
      * @param export_type_list|array $exp_typ define the export format
@@ -1699,7 +1726,12 @@ class sandbox_value extends sandbox_multi
         // reload the value parameters by the own id, which is the group id of a value, but not of a
         // result: a result is one of the results of its group and has its own key and table
         if ($do_load) {
+            $own_only = $this->is_own_only();
             $this->load_by_id($this->id(), $msg);
+            // the reload has read the private fields of the owner again
+            if ($own_only) {
+                $this->reduce_to_readable($this->get_user(), $msg);
+            }
             $this->load_phrases($msg);
         }
 
@@ -2240,14 +2272,14 @@ class sandbox_value extends sandbox_multi
                     $lst->add_field(
                         value_fields::FLD_VALUE_GEO,
                         $this->get_value(),
-                        sql_field_type::NUMERIC_FLOAT,
+                        sql_field_type::GEO,
                         $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
                         value_fields::FLD_VALUE_GEO,
                         $this->get_value(),
-                        sql_field_type::NUMERIC_FLOAT
+                        sql_field_type::GEO
                     );
                 }
             }
@@ -2316,7 +2348,7 @@ class sandbox_value extends sandbox_multi
         if ($sbx->grp_id() <> $this->grp_id()) {
             $result[] = group_fields::FLD_ID;
         }
-        if ($sbx->number() <> $this->number()) {
+        if ($sbx->number() !== $this->number()) {
             $result[] = value_fields::FLD_VALUE;
         }
         return $result;
@@ -2335,7 +2367,7 @@ class sandbox_value extends sandbox_multi
         if ($sbx_val->grp_id() <> $this->grp_id()) {
             $result[] = $this->grp_id();
         }
-        if ($sbx_val->number() <> $this->number()) {
+        if ($sbx_val->number() !== $this->number()) {
             $result[] = $this->number();
         }
         return $result;

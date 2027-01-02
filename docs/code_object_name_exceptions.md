@@ -22,16 +22,19 @@ $ui_sys: the frontend cache of this request incl. the preloaded types and the us
 ## Classes with a suggested var name created with a different name
 
 MapObject: $map_ui
+Message: $allowMsg, $base, $err, $info_only, $ok
 Translator: $mtr_ch, $mtr_de
 api_status: $fast_sts, $off_sts
 button: $b
+calculator_definition_report: $rpt
+calculator_report: $three_rpt
 change: $chg, $log_new, $log_other
 change_log: $chg, $log
-component: $cmp2, $cmp_added, $cmp_by_id, $cmp_filled, $cmp_frm, $cmp_imp, $cmp_in, $cmp_lnk, $cmp_lnk_cmp, $cmp_map, $cmp_no_exc, $cmp_no_lnk, $cmp_no_ovr, $cmp_obj, $cmp_owned, $cmp_plain, $cmp_reloaded, $cmp_renamed, $cmp_renamed_reloaded, $cmp_tab, $cmp_usr2, $cmp_usr2_reloaded, $cmp_zero, $cmp_zero_imp, $dbo, $msk, $obj
+component: $cmp2, $cmp_added, $cmp_by_id, $cmp_filled, $cmp_frm, $cmp_imp, $cmp_in, $cmp_lnk, $cmp_lnk_cmp, $cmp_map, $cmp_no_exc, $cmp_no_lnk, $cmp_no_ovr, $cmp_obj, $cmp_owned, $cmp_plain, $cmp_reloaded, $cmp_renamed, $cmp_renamed_reloaded, $cmp_tab, $cmp_usr2, $cmp_usr2_reloaded, $cmp_zero, $cmp_zero_imp, $db_cmp, $dbo, $msk, $obj
 convert_csv: $conv, $other_conv
 element: $elm_map, $elm_ui
 figure: $fig_ui
-formula: $db_rec, $dbo, $dbo_ui, $fop_ui, $frm_be, $frm_by_name, $frm_chk, $frm_city, $frm_de, $frm_empty, $frm_en, $frm_error, $frm_fn, $frm_has_next, $frm_hour, $frm_html, $frm_imp, $frm_imp_off, $frm_in, $frm_inh, $frm_list, $frm_ltx, $frm_max, $frm_min, $frm_next, $frm_no_typ, $frm_order, $frm_other, $frm_page, $frm_plain, $frm_power, $frm_renamed, $frm_saved, $frm_scaled, $frm_std, $frm_tab, $frm_this, $frm_trm, $frm_typ, $frm_typed, $frm_ui, $frm_unknown, $frm_upd, $frm_usr2, $frm_usr2_reloaded, $lnk, $obj, $to_add, $trp
+formula: $db_rec, $dbo, $dbo_ui, $fop_ui, $frm_be, $frm_by_name, $frm_chk, $frm_city, $frm_de, $frm_empty, $frm_en, $frm_error, $frm_fn, $frm_has_next, $frm_hour, $frm_html, $frm_imp, $frm_imp_off, $frm_in, $frm_inh, $frm_list, $frm_ltx, $frm_max, $frm_min, $frm_next, $frm_no_typ, $frm_order, $frm_other, $frm_page, $frm_plain, $frm_power, $frm_rej, $frm_renamed, $frm_saved, $frm_scaled, $frm_std, $frm_tab, $frm_this, $frm_trm, $frm_typ, $frm_typed, $frm_ui, $frm_unknown, $frm_upd, $frm_usr2, $frm_usr2_reloaded, $lnk, $obj, $to_add, $trp
 formula_cache: $dep_cac
 frontend: $app, $ui_page, $ui_unit
 group: $chk, $db_grp, $db_rec, $dbo, $dbo_ui, $grp1, $grp2, $grp_2019, $grp_add, $grp_adm, $grp_big, $grp_canton, $grp_canton_pct, $grp_ch, $grp_check, $grp_chk, $grp_city, $grp_city_pct, $grp_de, $grp_en, $grp_in, $grp_lst, $grp_map, $grp_no_names, $grp_used, $grp_zh, $obj, $other, $phr_grp, $phr_grp_reload, $result, $unnamed_grp, $val_grp
@@ -41,9 +44,10 @@ job_critical_check: $job, $job_off
 job_status_report: $job
 known_phrases: $knw_cac, $knw_files, $knw_txt, $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
+pdf_writer: $pdf_log
 phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_full, $phr_lan, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $same_trp, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
 protection_type_list: $lst
-ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_in, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
+ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_in, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $ref_url, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
 result: $back_res, $ch_increase, $dbo, $dbo_ui, $grp_res, $k_val, $obj, $res_added, $res_canton, $res_check, $res_city, $res_db, $res_map, $res_no_id, $res_no_time, $res_old, $res_plain, $res_ratio, $res_tab, $res_ui, $res_unit, $res_upd, $res_year, $res_zero, $result, $rst
 source: $dbo, $dbo_ui, $msk, $obj, $src1, $src2, $src_chk, $src_db, $src_ext, $src_filled, $src_imp, $src_in, $src_map, $src_no_url, $src_other, $src_plain, $src_std, $src_tab, $src_ui, $src_unused, $src_usr, $src_usr2, $src_usr2_reloaded
 sql_message: $msg, $msg_sql
@@ -52,29 +56,32 @@ system_time: $long_tim, $new, $short_tim, $sys_exe, $sys_tim_ui
 system_time_list: $answer_times, $lst, $refused_times, $result, $tim_lst, $times
 system_time_type_list: $sys_tim_typ_csv, $typ_lst
 term: $db_trm, $frm, $msk, $result, $term, $trm_by_obj_id, $trm_case, $trm_dsp, $trm_map, $trm_other, $trm_start, $trm_wrd, $trm_zero, $trp, $vrb, $wrd
-translation: $own, $result, $std, $trl_com, $trl_desc, $trl_mrl
-translation_list: $seen_lst
+translation: $empty, $other_de, $own, $owner_de, $owner_fr, $result, $same, $std, $trl_com, $trl_desc, $trl_mrl, $user_de
+translation_list: $list, $seen_lst
 triple: $bare_trp_ui, $base, $be, $cfg_trp, $colour, $db_trp, $dbo, $dbo_ui, $effort, $hint, $iso_code, $kw, $kw_hint, $kwd, $lbl, $lnk, $lnk2, $lnk_canton, $lnk_company, $lnk_test, $obj, $old, $operand, $ord, $page, $pair, $par_trp, $part_trp, $phr_canton_ui, $phr_city_ui, $result, $row, $similar_trp, $simple_ui, $sol, $std, $sys_trp, $tbl_phr, $trp2, $trp_2, $trp_adm, $trp_back, $trp_before, $trp_by_id, $trp_by_name, $trp_chk, $trp_code, $trp_de, $trp_del, $trp_en, $trp_err, $trp_franc, $trp_gone, $trp_in, $trp_ins, $trp_kw, $trp_left, $trp_load, $trp_map, $trp_math, $trp_missing, $trp_mnd, $trp_named_ui, $trp_no_from, $trp_no_verb, $trp_none, $trp_ok, $trp_old, $trp_other, $trp_owner, $trp_owner_load, $trp_plu, $trp_pr, $trp_problem, $trp_ren, $trp_req, $trp_rev, $trp_sec, $trp_std, $trp_sug, $trp_tab, $trp_ui, $trp_undo_chk, $trp_unit, $trp_upd, $trp_usr2, $trp_zh, $wrd, $wrd_lnk, $wrd_or_trp
 user: $adm, $adm_usr, $adm_usr_ui, $cfm_usr, $changer, $changer_ui, $check_usr, $chg_usr, $chk_usr, $db_usr, $dbo, $dbo_ui, $dev_ui, $edit_usr, $existing, $fail_usr, $imp_usr, $init_usr, $ip_ui, $json_usr, $key_usr, $local_usr, $log_usr, $new_owner, $new_usr, $new_usr_ui, $obj, $old_usr, $other, $owner, $owner_ui, $pod_usr, $req_usr, $result, $row_usr, $session, $sgn_usr, $sim, $solver, $sys_test_ui, $sys_ui, $sys_usr, $sys_usr_prof_ui, $sys_usr_ui, $test_usr, $test_usr2, $test_usr_normal, $unknown, $unprivileged, $upd_usr, $usr1_ui, $usr_admin, $usr_attacker, $usr_by_id, $usr_by_ip, $usr_by_name, $usr_check, $usr_chk, $usr_cli, $usr_db, $usr_id_only, $usr_key, $usr_load, $usr_next, $usr_no_row, $usr_pod, $usr_reload, $usr_sgn_key, $usr_sys, $usr_sys_ui, $usr_test, $usr_ui, $usr_web, $web_usr
 user_log_sum: $new, $sum, $sum_ui
 user_log_sum_list: $lst, $result, $sum_lst
-user_message: $act_msg, $activate_msg, $add_act_msg, $add_msg, $adm_del_msg, $adm_msg, $all_msg, $anon_msg, $answer_msg, $api_msg, $bad_del_msg, $base_msg, $be_msg, $body_msg, $cac_msg, $cache_msg, $cfg_msg, $cfm_msg, $change_msg, $chg_msg, $chk_de, $chk_de2, $chk_msg, $claim_msg, $clash_msg, $cln_msg, $colour_msg, $conv_msg, $cpn_msg, $csv_msg, $db_msg, $de_msg, $del_msg, $del_msg_normal, $done_msg, $dto_msg, $elm_msg, $empty_msg, $err_msg, $exp_msg, $fac_msg, $fail_msg, $fb_msg, $fix_msg, $fld_msg, $fmt_msg, $font_msg, $form_msg, $found_msg, $frm_msg, $frm_usr_msg, $from_msg, $full_msg, $func_msg, $get_msg, $good_msg, $grp_msg, $imp_msg, $in_line_msg, $info_msg, $ins_msg, $ins_usr_msg, $ip_msg, $job_msg, $key_msg, $lim_msg, $link_msg, $lnk_msg, $load_msg, $login_msg, $logoff_msg, $logout_msg, $lst_ins, $lst_msg, $mail_msg, $map_err_msg, $map_msg, $miss_msg, $msg1, $msg2, $msg_2, $msg_activate_ui, $msg_adm, $msg_admin, $msg_api, $msg_be, $msg_buf, $msg_chk, $msg_code, $msg_db, $msg_de, $msg_de2, $msg_dev, $msg_err, $msg_exp, $msg_fail, $msg_from, $msg_grp, $msg_imp, $msg_ins, $msg_ip, $msg_lan, $msg_last, $msg_lnk, $msg_load, $msg_login, $msg_login_ui, $msg_logoff_ui, $msg_missing, $msg_no_row, $msg_no_usr, $msg_nok, $msg_normal, $msg_nrm, $msg_ok, $msg_other, $msg_reload, $msg_same, $msg_signup_ui, $msg_stale, $msg_sys, $msg_trl, $msg_ttl, $msg_typ, $msg_ui, $msg_ui_de, $msg_upd, $msg_usr, $msg_usr2, $msg_wrn, $msg_zero, $new_msg, $no_id_msg, $no_prp_msg, $no_usr_msg, $no_vrb_msg, $none_msg, $nrm_msg, $nxt_msg, $ok_msg, $other_msg, $ovr_msg, $own_msg, $owner_msg, $p, $page_msg, $pair_msg, $part_msg, $phd_msg, $phr_msg, $pod_msg, $pw_msg, $quoted_msg, $rdy_msg, $read_msg, $ref_usr_msg, $refuse_msg, $refused_msg, $req_msg, $req_ui, $request_msg, $reset_msg, $result, $row_msg, $save_msg, $saved_msg, $sbx_msg, $setup_msg, $sgn_load_msg, $signup_msg, $sim_msg, $sim_name_msg, $sql_msg, $std_msg, $sug_msg, $sys_msg, $tbl_msg, $three_msg, $trm_usr_msg, $two_msg, $txt_msg, $typ_msg, $ui_msg, $undo_msg, $unit_msg, $upd_msg, $upd_usr_msg, $url_msg, $usr2_msg, $usr_msg, $usr_msg_calc, $usr_msg_del, $usr_msg_map, $usr_msg_ui, $usr_no, $usr_no_2, $usr_ok, $val_msg, $warn_msg, $warning, $wiki_msg, $wrong_msg
+user_message: $act_msg, $activate_msg, $add_act_msg, $add_msg, $adm_del_msg, $adm_msg, $all_msg, $anon_msg, $answer_msg, $api_msg, $bad_del_msg, $base_msg, $be_msg, $body_msg, $cac_msg, $cache_msg, $cfg_msg, $cfm_msg, $change_msg, $chg_msg, $chk_de, $chk_de2, $chk_msg, $claim_msg, $clash_msg, $cln_msg, $colour_msg, $conv_msg, $cpn_msg, $csv_msg, $db_msg, $de_msg, $del_msg, $del_msg_normal, $done_msg, $dto_msg, $elm_msg, $empty_msg, $err_msg, $exp_msg, $fac_msg, $fail_msg, $fb_msg, $fix_msg, $fld_msg, $fmt_msg, $font_msg, $form_msg, $found_msg, $frm_msg, $frm_usr_msg, $from_msg, $full_msg, $func_msg, $get_msg, $good_msg, $grp_msg, $imp_msg, $in_line_msg, $info_msg, $ins_msg, $ins_usr_msg, $ip_msg, $job_msg, $key_msg, $lim_msg, $link_msg, $lnk_msg, $load_msg, $login_msg, $logoff_msg, $logout_msg, $lst_ins, $lst_msg, $mail_msg, $map_err_msg, $map_msg, $miss_msg, $msg1, $msg2, $msg_2, $msg_activate_ui, $msg_adm, $msg_admin, $msg_api, $msg_be, $msg_buf, $msg_chk, $msg_code, $msg_db, $msg_de, $msg_de2, $msg_dev, $msg_err, $msg_exp, $msg_fail, $msg_from, $msg_grp, $msg_imp, $msg_ins, $msg_ip, $msg_lan, $msg_last, $msg_lnk, $msg_load, $msg_login, $msg_login_ui, $msg_logoff_ui, $msg_missing, $msg_no_row, $msg_no_usr, $msg_nok, $msg_normal, $msg_nrm, $msg_ok, $msg_other, $msg_reload, $msg_same, $msg_signup_ui, $msg_stale, $msg_sys, $msg_trl, $msg_ttl, $msg_typ, $msg_ui, $msg_ui_de, $msg_upd, $msg_usr, $msg_usr2, $msg_wrn, $msg_zero, $new_msg, $no_id_msg, $no_prp_msg, $no_usr_msg, $no_vrb_msg, $none_msg, $nrm_msg, $nxt_msg, $ok_msg, $other_msg, $ovr_msg, $own_msg, $owner_msg, $p, $page_msg, $pair_msg, $part_msg, $phd_msg, $phr_msg, $pod_msg, $pw_msg, $quoted_msg, $rdy_msg, $read_msg, $ref_usr_msg, $refuse_msg, $refused_msg, $req_msg, $req_ui, $request_msg, $reset_msg, $result, $row_msg, $save_msg, $saved_msg, $sbx_msg, $setup_msg, $sgn_load_msg, $signup_msg, $sim_msg, $sim_name_msg, $source, $sql_msg, $std_msg, $sug_msg, $sys_msg, $target, $tbl_msg, $three_msg, $trm_usr_msg, $two_msg, $txt_msg, $typ_msg, $ui_msg, $undo_msg, $unit_msg, $upd_msg, $upd_usr_msg, $url_msg, $usr2_msg, $usr_msg, $usr_msg_calc, $usr_msg_del, $usr_msg_map, $usr_msg_ui, $usr_no, $usr_no_2, $usr_ok, $val_msg, $warn_msg, $warning, $wiki_msg, $wrong_msg
 user_profile_list: $lst
 user_status_list: $lst
-user_type_list: $lst
-value: $add_val, $add_val2, $add_val_ts, $added_val, $added_val2, $added_val_usr2, $best_val, $best_val2, $chg_val, $chk_val, $cnv_plain, $cnv_ui, $db_val, $dbo, $dbo_ui, $known_val, $lst_val, $mio_val, $mio_val_ui, $named_val, $new_val, $null_val, $obj, $obj_to_add, $own_val, $price, $price_val, $res_canton_ui, $res_city_ui, $result, $src_ui, $std, $std_val, $std_val_missing, $val_added, $val_api, $val_bad, $val_best_guess, $val_by_phr_lst, $val_canton, $val_canton_ui, $val_ch, $val_ch_ui, $val_chk, $val_city, $val_city_ui, $val_db, $val_del, $val_gone, $val_good, $val_grp, $val_id, $val_imported, $val_left, $val_named, $val_no_src, $val_none, $val_phr, $val_pi, $val_plain, $val_protected, $val_req, $val_std, $val_tab, $val_ui, $val_ui_map, $val_unnamed, $val_upd, $val_usr2, $wrd_val
+user_type_list: $lst, $typ_lst
+value: $add_val, $add_val2, $add_val_ts, $added_val, $added_val2, $added_val_usr2, $best_val, $best_val2, $chg_val, $chk_val, $cnv_plain, $cnv_ui, $db_val, $dbo, $dbo_ui, $known_val, $lst_val, $mio_val, $mio_val_ui, $named_val, $new_val, $null_val, $obj, $obj_to_add, $own_val, $price, $price_val, $res_canton_ui, $res_city_ui, $result, $src_ui, $std, $std_val, $std_val_missing, $val_added, $val_api, $val_bad, $val_best_guess, $val_by_phr_lst, $val_canton, $val_canton_ui, $val_ch, $val_ch_ui, $val_chk, $val_city, $val_city_ui, $val_db, $val_del, $val_gone, $val_good, $val_grp, $val_id, $val_imported, $val_left, $val_named, $val_no_src, $val_none, $val_normal, $val_own, $val_phr, $val_pi, $val_plain, $val_pod, $val_protected, $val_req, $val_same, $val_std, $val_tab, $val_ui, $val_ui_map, $val_unnamed, $val_upd, $val_usr, $val_usr2, $wrd_val
 verb: $chk, $dbo, $dbo_ui, $new_vrb, $obj, $result, $vrb_alias, $vrb_empty, $vrb_filled, $vrb_id, $vrb_is, $vrb_map, $vrb_no_frm, $vrb_time_step, $vrb_unused, $vrb_url
 view: $cld, $dbo, $dbo_ui, $msk2, $msk_adm, $msk_alone, $msk_by_name, $msk_calc, $msk_cols, $msk_db, $msk_de, $msk_empty, $msk_en, $msk_filled, $msk_in, $msk_line, $msk_map, $msk_miss, $msk_new, $msk_no_ovr, $msk_old, $msk_owned, $msk_plain, $msk_posted, $msk_reloaded, $msk_renamed, $msk_tab, $msk_terms, $msk_trm, $msk_uc, $msk_ui, $msk_usr2, $msk_usr2_reloaded, $obj, $prt, $result, $single_word, $trp_view, $view_obj, $wrd_view
 view_link_type_list: $lst
 view_relation: $dbo, $dbo_ui, $mrl_del_ui, $mrl_in, $mrl_map, $mrl_new, $mrl_tab, $mrl_url, $obj
 view_type_list: $lst
-word: $ZH, $add_from, $add_to, $add_wrd, $country, $dbo, $dbo_ui, $found_none, $frm_wrd, $from, $inh, $ip_wrd, $max_wrd, $measure_word, $name_wrd, $new, $new_word, $new_wrd, $no_desc, $obj, $old, $par_wrd, $result, $row_wrd, $sug_wrd, $switzerland, $time_wrd, $to, $undo_wrd, $wrd1, $wrd2, $wrd3, $wrd_2014, $wrd_2020, $wrd_2020_ui, $wrd_2021, $wrd_ZH, $wrd_ZH_ui, $wrd_add, $wrd_admin, $wrd_asm, $wrd_auto, $wrd_back, $wrd_by_name, $wrd_canton, $wrd_changer, $wrd_chf, $wrd_chg, $wrd_chk, $wrd_city, $wrd_clr_ui, $wrd_co2, $wrd_col, $wrd_col2, $wrd_company, $wrd_crud, $wrd_db, $wrd_de, $wrd_de2, $wrd_del, $wrd_del_ui, $wrd_dsp, $wrd_empty, $wrd_en, $wrd_err, $wrd_excluded, $wrd_fill, $wrd_frm, $wrd_from, $wrd_hand, $wrd_high, $wrd_imp, $wrd_ip, $wrd_load_ui, $wrd_low, $wrd_map, $wrd_measure, $wrd_minute, $wrd_missing, $wrd_new, $wrd_no_id, $wrd_ok, $wrd_or_trp, $wrd_other, $wrd_owner, $wrd_percent, $wrd_pi, $wrd_plain, $wrd_power, $wrd_read_ui, $wrd_renamed, $wrd_ret, $wrd_scale, $wrd_share_deleted, $wrd_sys, $wrd_tab, $wrd_time, $wrd_time2, $wrd_to, $wrd_to_add, $wrd_ui, $wrd_undo, $wrd_undo_chk, $wrd_usr1_deleted, $wrd_usr2, $wrd_usr2_reloaded, $wrd_views, $wrd_von, $wrd_xss, $wrd_year, $wrd_zh, $wrd_zh_rel
+word: $ZH, $add_from, $add_to, $add_wrd, $country, $dbo, $dbo_ui, $found_none, $frm_wrd, $from, $inh, $ip_wrd, $max_wrd, $measure_word, $name_wrd, $new, $new_word, $new_wrd, $no_desc, $obj, $old, $par_wrd, $result, $row_wrd, $sug_wrd, $switzerland, $time_wrd, $to, $undo_wrd, $wrd1, $wrd2, $wrd3, $wrd_2014, $wrd_2020, $wrd_2020_ui, $wrd_2021, $wrd_ZH, $wrd_ZH_ui, $wrd_add, $wrd_admin, $wrd_asm, $wrd_auto, $wrd_back, $wrd_by_name, $wrd_canton, $wrd_changer, $wrd_chf, $wrd_chg, $wrd_chk, $wrd_city, $wrd_clr_ui, $wrd_co2, $wrd_col, $wrd_col2, $wrd_company, $wrd_crud, $wrd_db, $wrd_de, $wrd_de2, $wrd_del, $wrd_del_ui, $wrd_dsp, $wrd_empty, $wrd_en, $wrd_err, $wrd_excluded, $wrd_fill, $wrd_frm, $wrd_from, $wrd_hand, $wrd_high, $wrd_imp, $wrd_ip, $wrd_load_ui, $wrd_low, $wrd_map, $wrd_measure, $wrd_minute, $wrd_missing, $wrd_new, $wrd_no_id, $wrd_normal, $wrd_ok, $wrd_or_trp, $wrd_other, $wrd_owner, $wrd_percent, $wrd_pi, $wrd_plain, $wrd_power, $wrd_read_ui, $wrd_renamed, $wrd_ret, $wrd_scale, $wrd_share_deleted, $wrd_sys, $wrd_tab, $wrd_time, $wrd_time2, $wrd_to, $wrd_to_add, $wrd_ui, $wrd_undo, $wrd_undo_chk, $wrd_usr1_deleted, $wrd_usr2, $wrd_usr2_reloaded, $wrd_views, $wrd_von, $wrd_xss, $wrd_year, $wrd_zh, $wrd_zh_rel
 
 ## Classes without a suggested var name
 
+CfgDbFixture: $con, $db_con
+CombineObject: $combined
 DOMDocument: $doc, $dom
 DOMXPath: $result
 DateTime: $actual_time, $before, $cut_time, $cutoff, $dt, $end_time, $expired, $first_start, $fix_now, $fixed, $fresh_time, $logoff_start, $now, $request_time, $request_timestamp, $reset_end, $result, $since, $snap_time, $start_time, $sys_log_timestamp, $time, $timeout, $upd
+IdObject: $id_obj, $obj
 ListOfIdNamedCodeObjects: $del_lst, $gap_lst, $lst, $other_lst
 ListOfIdNamedObjects: $del_lst, $lst, $other_lst
 ListOfIdObjects: $del_lst, $empty_lst, $lst
@@ -82,7 +89,8 @@ RecursiveDirectoryIterator: $dir, $dir_iterator
 RecursiveIteratorIterator: $entries, $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
-ReflectionMethod: $dummy, $json_text, $method
+ReflectionMethod: $check, $dummy, $field, $json_text, $method, $rate
+TextIdObject: $obj, $text_obj
 ZipArchive: $zip
 a_selected_test: $t_sel
 all_api_tests: $t_api
@@ -91,13 +99,11 @@ all_workflow_tests: $t_wf
 api: $ctrl
 api_message: $api_msg, $msg_api
 api_tests: $api_test
-api_type_list: $api_typ_lst, $one_call_typ, $per_phr_typ, $per_typ, $typ_lst, $with_related, $without_related
+api_type_list: $api_typ_lst, $lst, $one_call_typ, $per_phr_typ, $per_typ, $typ_lst, $with_related, $without_related
 arithmetic: $calc
 button_dsp: $btn
 calc_internal: $calc
 calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_simple, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $num_calc, $one_calc, $ro_calc, $row_calc, $unit_calc, $wrn_calc
-calculator_definition_report: $def_rpt, $rpt
-calculator_report: $rpt, $three_rpt
 change_action: $act, $typ
 change_field: $fld, $tbl, $typ, $type
 change_field_list: $cac_fld_lst, $cng_fld_cac, $cng_fld_lst
@@ -154,9 +160,9 @@ expression: $chk_exp, $exp, $exp_db, $exp_de, $exp_en, $exp_fb, $exp_htp, $exp_k
 figure_list: $add_lst, $fig_lst, $fig_lst_ui, $lst
 formula_calc: $calc, $calc_idx, $formula_calc
 formula_dsp: $frm_html
-formula_link: $dbo, $dbo_ui, $flk, $frm_lnk, $frm_lnk2, $lnk, $lnk_fld_url, $lnk_id_only, $lnk_in, $lnk_new, $lnk_plain, $lnk_raw, $lnk_row, $lnk_tab, $lnk_ui, $lnk_url, $obj
+formula_link: $dbo, $dbo_ui, $flk, $frm_lnk, $frm_lnk2, $lnk, $lnk_api, $lnk_fld_url, $lnk_id_only, $lnk_in, $lnk_new, $lnk_plain, $lnk_raw, $lnk_rej, $lnk_row, $lnk_tab, $lnk_ui, $lnk_url, $obj
 formula_link_list: $frm_lnk_lst, $lnk_lst, $lnk_lst_ui, $lst
-formula_link_type: $frm_lnk_typ
+formula_link_type: $frm_lnk_typ, $typ_empty, $typ_unknown
 formula_list: $add_lst, $db_lst, $db_lst_all, $frm, $frm_be_lst, $frm_city_lst, $frm_fn_lst, $frm_inh_lst, $frm_list_lst, $frm_lst, $frm_max_lst, $frm_min_lst, $frm_other_lst, $frm_ref_lst, $frm_to_calc, $lan_frm_lst, $lst, $mwh_frm_lst, $result, $trp_lst
 formula_type: $frm_typ
 formula_type_list: $lst
@@ -188,11 +194,11 @@ markdown: $md
 math_function_report: $mth
 message: $ui_msg
 number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
-pdf_writer: $pdf, $pdf_log
+phpunit_suite: $phu
 phr_ids: $ids, $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui
 phrase_kinds: $knd, $knd_loop, $no_kinds
-phrase_list: $add_lst, $added, $added_phr_lst, $additional_added, $additional_added_phrases, $additional_added_triples, $all_lst, $all_phr, $asm_lst, $before_lst, $below, $both_lst, $calc_lnk_lst, $chart_lst, $child_lst, $col_lst, $common_phr_lst, $context_phr_lst, $ctx_lst, $db_phr_lst, $dbo, $dbo_ui, $def_lst, $dest_phr_lst, $effort_lst, $empty_lst, $exclude, $found, $found_lst, $full_lst, $gw_parts, $id_lst, $ind_lst, $itm_lst, $kept, $leaf_lst, $lnk_lst, $load_lst, $lst, $lst_imp, $lst_sym, $lvl_lst, $matches, $mwh_lst, $new_lst, $next, $no_suggestions, $no_time_lst, $none_lst, $one_lst, $open, $opr_lst, $own_tbl_lst, $page_lst, $phr, $phr_ch_19, $phr_ch_20, $phr_lst, $phr_lst1, $phr_lst_added, $phr_lst_context, $phr_lst_context_ui, $phr_lst_de, $phr_lst_ex, $phr_lst_map, $phr_lst_ui, $phr_lst_used, $qu_phr_lst, $related, $remain_lst, $res_phr_lst, $result, $rev_lst, $rm_lst, $row_lst, $row_parts, $seen, $self, $sort_lst, $src_lst, $src_phr_lst, $target, $tbl_lst, $tie_lst, $time_lst, $todo_lst, $typ_lst, $unit_lst, $wrd_only_lst, $zh_lst, $zh_part, $zh_reversed
+phrase_list: $add_lst, $added, $added_phr_lst, $additional_added, $additional_added_phrases, $additional_added_triples, $all_lst, $all_phr, $asm_lst, $before_lst, $below, $both_lst, $calc_lnk_lst, $chart_lst, $child_lst, $col_lst, $common_phr_lst, $context_phr_lst, $ctx_lst, $db_phr_lst, $dbo, $dbo_ui, $def_lst, $dest_phr_lst, $effort_lst, $empty_lst, $exclude, $found, $found_lst, $full_lst, $gw_parts, $id_lst, $ind_lst, $itm_lst, $kept, $leaf_lst, $lnk_lst, $load_lst, $lst, $lst_imp, $lst_sym, $lvl_lst, $matches, $mwh_lst, $new_lst, $next, $no_suggestions, $no_time_lst, $none_lst, $one_lst, $open, $opr_lst, $own_tbl_lst, $page_lst, $phr, $phr_ch_19, $phr_ch_20, $phr_lst, $phr_lst1, $phr_lst_added, $phr_lst_context, $phr_lst_context_ui, $phr_lst_de, $phr_lst_ex, $phr_lst_map, $phr_lst_ui, $phr_lst_used, $pod_lst, $qu_phr_lst, $related, $remain_lst, $res_phr_lst, $result, $rev_lst, $rm_lst, $row_lst, $row_parts, $seen, $self, $sort_lst, $src_lst, $src_phr_lst, $target, $tbl_lst, $tie_lst, $time_lst, $todo_lst, $typ_lst, $unit_lst, $usr_lst, $wrd_only_lst, $zh_lst, $zh_part, $zh_reversed
 phrase_table: $phr_tbl
 phrase_table_status: $phr_tbl_sta
 phrase_type: $phr_typ, $phr_typ_map
@@ -207,9 +213,10 @@ protection_type: $prt_typ
 recalc_times: $rct
 ref_link_conceptnet: $cpn
 ref_link_wikipedia: $wik
-ref_list: $db_lst, $lst, $ref_lst, $std_lst
+ref_list: $db_lst, $lst, $ref_lst, $ref_no_typ, $std_lst
 ref_type: $ref_typ, $type_obj
 ref_type_list: $lst, $ref_type_list
+ref_url_tests: $ref_wf
 rest_call: $api, $ctrl, $rest
 result_id: $res_id
 result_list: $chain, $lst, $old_lst, $once_lst, $opr_res_lst, $res_all_lst, $res_cell_lst, $res_del_lst, $res_inh_lst, $res_lst, $res_lst_a, $res_lst_b, $res_lst_c, $res_lst_next, $res_lst_std, $res_lst_ui, $res_to_validate, $res_two_lst, $ro_res_lst, $row_res_lst
@@ -243,7 +250,7 @@ system_time_type: $sys_exe_typ, $sys_script
 system_views_read_tests: $msk_tests
 table_chart: $chart
 table_model: $model
-term_list: $cache, $col_lst, $del_lst, $empty_lst, $found_lst, $lst, $phr_lst, $remain_lst, $search_lst, $trm_lst, $trm_lst_add, $trm_lst_de, $trm_lst_map, $trm_lst_start, $trm_lst_ui, $vrb_lst
+term_list: $cache, $col_lst, $del_lst, $empty_lst, $found_lst, $lst, $phr_lst, $remain_lst, $search_lst, $trm_lst, $trm_lst_add, $trm_lst_de, $trm_lst_map, $trm_lst_start, $trm_lst_tag, $trm_lst_ui, $vrb_lst
 term_list_dsp: $trm_lst_ui
 term_view: $dbo, $dbo_ui, $lnk, $lnk_in, $math_lnk, $msk_lnk, $new_lnk, $obj, $trm_lnk_ui, $trm_msk, $trm_msk_db, $trm_msk_sel_ui, $trm_msk_url, $usr2_lnk
 term_view_list: $lnk_lst, $lst

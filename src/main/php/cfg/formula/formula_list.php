@@ -257,6 +257,7 @@ class formula_list extends sandbox_list_named
                 formula_fields::FLD_ID
             );
             $sc->add_where(phrase::FLD_ID, $phr->id(), null, sql_db::LNK_TBL);
+            $sc->set_order(formula_fields::FLD_ID);
             $qp->sql = $sc->sql();
         } else {
             $qp->name = '';
@@ -282,6 +283,8 @@ class formula_list extends sandbox_list_named
                 formula_fields::FLD_ID
             );
             $sc->add_where(phrase::FLD_ID, $phr_lst->id_lst(), null, sql_db::LNK_TBL);
+            // by id, so that e.g. the system formulas of api/typeLists are in the same order in each call
+            $sc->set_order(formula_fields::FLD_ID);
             $qp->sql = $sc->sql();
         } else {
             $qp->name = '';

@@ -410,6 +410,8 @@ class sandbox_multi extends db_object_multi_user
                 $this->row_mapper_usr($db_row, $msg, $id_fld);
             } else {
                 $this->row_mapper_std($msg);
+                // the share type of the owner, because else the change from private back to public is never saved
+                $this->share_id = $db_row[fields::FLD_SHARE] ?? $this->share_id;
             }
         }
         // return if the row has been mapped so that e.g. the value mapper does not read the
@@ -1561,6 +1563,19 @@ class sandbox_multi extends db_object_multi_user
     }
 
     /**
+     * remove what the user may not read from this object before it is shown, which only a value can do in parts:
+     * the own number of the user is left of the private value of another user (see value_base)
+     *
+     * @param user|null $usr the user who has requested to read this object
+     * @param user_message $msg to report a problem of the database read
+     * @return bool true if there is something left that can be shown to the user
+     */
+    function reduce_to_readable(?user $usr, user_message $msg): bool
+    {
+        return $this->is_readable_by($usr);
+    }
+
+    /**
      * @return string the protection type code id based on the database id
      */
     function protection_type_code_id(): string
@@ -2250,9 +2265,11 @@ class sandbox_multi extends db_object_multi_user
         }
         $qp = $this->load_sql_of_users_that_changed($db_con->sql_creator());
         $db_usr_lst = $db_con->get($qp, $msg, 'sandbox user list');
-        foreach ($db_usr_lst as $db_usr) {
-            if ($db_usr[user_db::FLD_ID] > 0) {
-                $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+        if (is_array($db_usr_lst)) {
+            foreach ($db_usr_lst as $db_usr) {
+                if ($db_usr[user_db::FLD_ID] > 0) {
+                    $usr_id_lst[] = $db_usr[user_db::FLD_ID];
+                }
             }
         }
         $result->load_by_ids($db_con, $usr_id_lst, $msg);
@@ -3745,6 +3762,47 @@ class sandbox_multi extends db_object_multi_user
     }
 
     /**
+     * remove the user rows of the users who may not read this object before the owner deletes it, so that a non-public
+     * object is never handed over to a user who could not read it, like sandbox::del_unreadable_usr_rows
+     *
+     * @param user_message $msg with the owner as the requesting user and to report a failed write
+     * @return bool false if a user row could not be removed, so the object must neither be handed over nor deleted
+     */
+    private function del_unreadable_usr_rows(user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = true;
+        // without a user only a public object is readable, and a public object can go to any user
+        if ($this->owner_id() == $this->get_user()->id and !$this->is_readable_by(null)) {
+            $last_id = 0;
+            $usr_id = $this->changer($msg);
+            while ($result and $usr_id > 0) {
+                $usr = new user();
+                // the same user again means that the row is still there, which would never end the loop
+                $result = ($usr_id != $last_id and $usr->load_by_id($usr_id, $msg) != 0);
+                $last_id = $usr_id;
+                $usr_id = 0;
+                if ($result and !$this->is_readable_by($usr)) {
+                    $obj = $this->clone_reset();
+                    $obj->set_user($usr);
+                    $result = ($obj->load_by_id($this->id(), $msg) != 0);
+                    // with the change log entry of the removed user row
+                    $result = ($result and $obj->del_usr_cfg_exe($db_con));
+                    $usr_id = $this->changer($msg);
+                }
+            }
+            if (!$result) {
+                $class_name = new library()->class_to_name($this::class);
+                $msg_txt = 'Removing the user rows while deleting ' . $class_name . ' failed';
+                $msg->add_message_text($msg_txt);
+                log_err_reported($msg_txt, $this::class . '->del');
+            }
+        }
+        return $result;
+    }
+
+    /**
      * the owner removes an object that another user has changed, so the other user gets it: the object as this user
      * sees it becomes the standard and the user row with the changes is removed, like sandbox::hand_over
      *
@@ -3851,7 +3909,9 @@ class sandbox_multi extends db_object_multi_user
                 }
                 // check if the object simply can be deleted, because it has never been used
                 // del_exe reports any problem on $msg, so the bool return can be ignored here
-                if (!$this->used_by_someone_else($msg)) {
+                if (!$this->del_unreadable_usr_rows($msg)) {
+                    log_debug('not deleted, because a user row is left: ' . $this->dsp_id());
+                } elseif (!$this->used_by_someone_else($msg)) {
                     $this->del_exe($msg);
                 } elseif ($sc_par_lst->no_user_sandbox()) {
                     // an object that is removed together with a phrase of its group can never be
@@ -5200,9 +5260,12 @@ class sandbox_multi extends db_object_multi_user
                     change::FLD_FIELD_ID_SQL_TYP
                 );
             }
+            // the share type of the user row is used before the one of the owner, so public is saved as unset in the
+            // user row, because else the value stays readable for the user if the owner makes it private
+            $is_public = ($this->share_id == $sys->typ_lst->shr_typ->id(share_type_shared::PUBLIC));
             $lst->add_field(
                 fields::FLD_SHARE,
-                $this->share_id,
+                ($sc_par_lst->is_usr_tbl() and $is_public) ? null : $this->share_id,
                 self::FLD_SHARE_SQL_TYP,
                 $sbx->share_id
             );

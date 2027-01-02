@@ -53,6 +53,7 @@ include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CREATE . 'test_pinned_ids.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
@@ -69,6 +70,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_pinned_ids;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -77,14 +79,25 @@ class install_steps_tests
     // the keys of an ansible task that runs a command or that imports the tasks of another file of the role
     const string ANSIBLE_COMMAND = 'ansible.builtin.command';
     const string ANSIBLE_IMPORT = 'ansible.builtin.import_tasks';
-    // the key of the tasks of a block e.g. the one whose rescue names the task that has stopped the install
+    // the key of the tasks of a block e.g. the one whose rescue names the task that has stopped the install, and of the
+    // tasks of its rescue
     const string ANSIBLE_BLOCK = 'block';
+    const string ANSIBLE_RESCUE = 'rescue';
+    // the key of the vars of a block e.g. the patterns of the result of the install, and of the name of a task
+    const string ANSIBLE_BLOCK_VARS = 'vars';
+    const string ANSIBLE_NAME = 'name';
     // the key of the command of a task with arguments e.g. the composer install with its folder
     const string ANSIBLE_CMD = 'cmd';
     // the key of the condition of a task and the conditions of an initial install with and without the tests
     const string ANSIBLE_WHEN = 'when';
     const string WHEN_INITIAL = 'zukunft_initial_install | bool';
     const string WHEN_INITIAL_TESTS = self::WHEN_INITIAL . ' and zukunft_run_tests | bool';
+    const string WHEN_FULL_LOAD = self::WHEN_INITIAL_TESTS . " and zukunft_env != 'prod'";
+    // the id of the install that the role gives to a test script and the same by install.sh in docker
+    const string ROLE_TESTS_ENV = 'environment: "{{ zukunft_initial_tests_env }}"';
+    const string DOCKER_TESTS_ENV = 'withAdminLogin docker compose exec -e ' . test_app::INSTALL_ID_ENV . '=';
+    // the switch of the role for the tests as install.sh ansible writes it
+    const string VARS_TESTS_ON = 'zukunft_run_tests: true';
     // a switch of the role used without "| bool", which fails with a value of the command line, because it is a text
     const string SWITCH_NO_BOOL_PATTERN = '/(?:when:|that:|and|or|if) (?:zukunft_(?:initial_install|reset_existing_db'
         . '|run_tests|manage_\w+|certbot_staging|certbot_redirect))\b(?! \| bool)/';
@@ -100,8 +113,8 @@ class install_steps_tests
     // a call of a script of the program at the start of a line of install.sh e.g. runPhp "$WWW_ROOT/test/test.php",
     // the same call whose errors are counted (runAndCountErrors) or "$WWW_ROOT/script/server_admin.sh"
     // update-pinned-pages, so that a comment or the path of the sudoers entry is no step
-    const string INSTALL_SCRIPT_PATTERN
-        = '/^\s*(?:runAndCountErrors )?(?:php |runPhp )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
+    const string INSTALL_SCRIPT_PATTERN = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?(?:keepAwake )?'
+        . '(?:php |runPhp )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
     // a php script of the program that runs as root: in install.sh without runPhp, in the container without the user
     // www-data and in the role without runuser, because root would follow a link of the web user e.g. in its cache
     const array ROOT_PHP_PATTERNS = [
@@ -124,6 +137,38 @@ class install_steps_tests
     const int SAMPLE_INTERNAL_ERRORS = 2;
     // a line of the output that names a number of errors within the text of an error, so no line of the summary
     const string SAMPLE_ERROR_TEXT = 'ERROR internal the import has stopped after 3 test errors';
+    // the vars of the role with the patterns of the error texts and of the report of each script (report.yml)
+    const string ROLE_ERROR_PATTERN = 'zukunft_error_pattern';
+    const string ROLE_ERROR_LINE_BREAK = 'zukunft_error_line_break';
+    const string ROLE_LINE_SECONDS = 'zukunft_line_seconds';
+    const string ROLE_SUMMARY_BLOCK = 'zukunft_summary_block';
+    // an error as a test writes it, each line after the seconds since the start of the script and followed by the
+    // time of the test, and the same error as one line as the role shows it
+    const string SAMPLE_TIMED_ERROR = "42251.8770 ERROR a read test: \n42251.8770 diff: number 1 != 2, \n"
+        . "42251.8770 actual: 1, \n42251.8770 expected: 2\n42251.8770 , took 0.0444 seconds\n";
+    const array SAMPLE_ERROR_LINES = ['ERROR a read test: diff: number 1 != 2, actual: 1, expected: 2'];
+    // a line of a slow test that names an error, which is no error
+    const string SAMPLE_TIMEOUT_LINE = "42251.9200 timeout: the ERROR page is shown, took 0.0428 of max 0.03 sec\n";
+    // the summary of a test script after its tests (test_base::dsp_result) with the times by section
+    const string SAMPLE_SUMMARY_BLOCK = "120.5 seconds for testing zukunft.com\nload page: 2 sec\n"
+        . "9543 test cases at 03:37:00 2027-01-01\n1 timeouts\n0 test errors\n0 internal errors\n";
+    // a task name with an unquoted " #", which yaml reads as the start of a comment, so that the log shows only the
+    // start of the name e.g. "Check that no secret contains a"
+    const string ROLE_NAME_CUT_PATTERN = '/^\s*- name: [^"\'\n][^\n]* #/m';
+    const string SAMPLE_NAME_CUT = "- name: Check that no secret contains a # or a line break\n";
+    const array SAMPLE_NAMES_CUT = ['- name: Check that no secret contains a #'];
+    // the condition of a task of the role that runs only for mariadb and the end of its name, because the log of a
+    // postgres install shows the skipped tasks, which would else look like an install of mariadb
+    const string ROLE_WHEN_MARIADB = "zukunft_db == 'mariadb'";
+    const string ROLE_SKIPPED_FOR_POSTGRES = ', skipped for postgres';
+    const string SAMPLE_MARIADB_TASK = "- name: Ensure the zukunft mariadb database exists\n"
+        . "  when: zukunft_db == 'mariadb'\n";
+    const array SAMPLE_MARIADB_NAMES = ['Ensure the zukunft mariadb database exists'];
+    // the packages of the role for each database, with the php extension of mysqli, which the unit tests of the check
+    // of the installed pod use also with postgres (sql_tests::mysql_stub), but without the server of mariadb
+    const string ROLE_PACKAGES = 'zukunft_packages';
+    const string ROLE_PHP_MYSQL = 'php-mysql';
+    const string ROLE_MARIADB_SERVER = 'mariadb-server';
     // the last step of an install that changes the pod, because the reset, the tests and the full load may change the
     // ids of the views
     const string PINNED_PAGES_STEP = 'script/server_admin.sh update-pinned-pages';
@@ -163,9 +208,12 @@ class install_steps_tests
     const array SAMPLE_V002_FILES = ['zukunft_v0.0.2_data_timon.json', 'zukunft_v0.0.2_users.json'];
     // the data json of all users, which no user can import
     const string SAMPLE_V002_ALL = 'zukunft_v0.0.2.json';
-    // the function of install.sh that runs the tests, which are skipped on prod by the condition
+    // the function of install.sh that runs the tests, run together with the full load for an environment and with a php
+    // command that only writes the name of its script and the id of the install that the process gets
     const string INSTALL_TEST = 'testZukunft';
-    const string INSTALL_NOT_PROD = 'if [[ "$ENV" != "prod" ]]; then';
+    const string INSTALL_TESTS_CALL = 'ENV=%s; IMPORT_DIR=; runPhp() { echo "${1##*/} id=$(printenv '
+        . test_app::INSTALL_ID_ENV . ')"; }; ' . self::INSTALL_TEST . '; ' . self::INSTALL_LOAD;
+    const string INSTALL_TESTS_PATTERN = '/^(\w\S*\.php) id=(\w*)$/m';
     // the function of install.sh that creates the database, run with commands that only write their parameters: sudo
     // answers the question for the database with the number of the found databases, a text if the question fails
     const string INSTALL_POSTGRES = 'installAndConfigurePostgresql';
@@ -195,7 +243,7 @@ class install_steps_tests
     // the functions of install.sh that stop an install, run with commands that change nothing outside the temp folder;
     // git and the php script end with the given exit code
     const string INSTALL_STOP_STUBS = 'source ' . self::SET_ENV . "\n"
-        . 'sleep() { :; }; systemctl() { :; }; install() { echo "install $*"; }' . "\n"
+        . 'sleep() { :; }; systemctl() { :; }; install() { echo "install $*"; }; systemd-inhibit() { :; }' . "\n"
         . 'git() { return "$SAMPLE_EXIT"; }; runPhp() { return "$SAMPLE_EXIT"; }' . "\n"
         . 'ERRORS=0; ENV=dev; CURRENT_DIR=$PWD; WWW_ROOT=$PWD/html; ZUKUNFT_GIT_DIR=$PWD/html.git' . "\n"
         . 'APACHE_DEFAULT_PAGE=$PWD/default.html; DEFAULT_WWW_ROOT=$WWW_ROOT; DEFAULT_GIT_DIR=$ZUKUNFT_GIT_DIR' . "\n"
@@ -212,7 +260,29 @@ class install_steps_tests
         'rememberPackages', 'aptGet', 'updateDebian', 'setPostgresUser', 'startProgress', 'stopProgress',
         'showProgress', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
         'removeExistingPod', 'restoreEnv', 'cloneCheckout', 'hasProgram', 'hasGitDir', 'isInstalled', 'wwwRootFiles',
-        'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall', self::INSTALL_DATA_V002, self::INSTALL_LOAD];
+        'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall', self::INSTALL_DATA_V002, self::INSTALL_LOAD,
+        self::INSTALL_TEST, 'withAdminLogin', 'keepAwake', 'errorReason', 'outputEnd', 'installCollections'];
+    // the setup, the tests and the full load with a php that only names its script and the password that it gets;
+    // without the password of the developer, which the .env gives to the process of this test
+    const string TESTS_LOGIN_CALL = 'unset ADMIN_PW; ENV=%s; IMPORT_DIR=; '
+        . 'runPhp() { echo "${1##*/} pw=$(printenv ADMIN_PW)"; }; '
+        . self::INSTALL_SETUP . '; ' . self::INSTALL_TEST . '; ' . self::INSTALL_LOAD;
+    const string TESTS_LOGIN_PATTERN = '/^\S+\.php pw=.*$/m';
+    const array TESTS_LOGIN_DEV = ['reset_db.php pw=', 'test.php pw=' . self::SAMPLE_ADMIN_PW,
+        'test.php pw=' . self::SAMPLE_ADMIN_PW, 'test_full_load.php pw=' . self::SAMPLE_ADMIN_PW,
+        'import_v0.0.2.php pw='];
+    const array TESTS_LOGIN_PROD = ['reset_db.php pw=', 'test.php pw=' . self::SAMPLE_ADMIN_PW,
+        'import_v0.0.2.php pw='];
+    // the tests end with an error, which the install names with the failed command
+    const string TESTS_LOGIN_FAILED_CALL = 'unset ADMIN_PW; ENV=dev; FINISHED=true; trap showResult EXIT; '
+        . 'runPhp() { echo "0 internal errors"; }; ' . self::INSTALL_SETUP
+        . '; countErrors; runPhp() { return 3; }; ' . self::INSTALL_TEST;
+    const string ROLE_ADMIN_PW = 'vault_admin_pw';
+    const string ANSIBLE_STDIN = 'stdin';
+    // reads the .env of a folder like the program and shows two of its values
+    const string ENV_READ_CODE = 'function log_err(string $txt): void {} define("ROOT_PATH", $argv[1]); '
+        . 'require $argv[2]; echo ADMIN_PW . "|" . getenv(ENV_ALLOW_SETUP);';
+    const string ENV_READ_CALL = 'export ADMIN_PW="$1" ZUKUNFT_ALLOW_SETUP=true; shift; "$@"';
     // the function of install.sh with the folder of the files of 0.0.2 and how the role gets this folder
     const string INSTALL_DATA_V002 = 'dataFolderV002';
     const string INSTALL_ROLE_V002 = '-e "{\"zukunft_v002_dir\": \"$(' . self::INSTALL_DATA_V002 . ')\"}"';
@@ -485,6 +555,10 @@ class install_steps_tests
     // the uninstall of the reinstall, which removes the .env above the web root like uninstall.sh --with-data
     const string SAMPLE_UNINSTALL = self::SAMPLE_POD_SCRIPT_START . 'rm -f "$(dirname "$0")/../../.env"' . "\n";
     const string SAMPLE_UNINSTALL_REFUSED = self::SAMPLE_POD_SCRIPT_START . "exit 1\n";
+    // the uninstall of the reinstall that names the answer that it gets: the name of the database, else yes
+    const string SAMPLE_UNINSTALL_ANSWER = self::SAMPLE_UNINSTALL . 'read -r answer; echo "answer $answer"' . "\n";
+    const string UNINSTALL_ANSWER_DB = 'answer zukunft';
+    const string UNINSTALL_ANSWER_YES = 'answer yes';
     const string REINSTALL_CALL = 'unset -f install; CURRENT_DIR=/; BASE_ENV=$PWD/.env; INSTALLED_ENV=prod; '
         . 'removeExistingPod; echo "next step with $BASE_ENV"';
     const string REINSTALL_NEXT = 'next step with ';
@@ -549,6 +623,56 @@ class install_steps_tests
     const string ANSIBLE_ENV_CHECK = 'checkAnsibleEnv .env';
     const string SAMPLE_ENV_URL = 'THIS_URL=' . self::SAMPLE_THIS_URL . "\n";
     const int EXIT_STOPPED = 1;
+    // the versions of the collections in the ansible 12.0.0 of Debian 13
+    const array DEBIAN_COLLECTIONS = ['community.postgresql' => '4.1.0', 'community.mysql' => '3.15.0',
+        'community.general' => '11.2.1'];
+    // the download of the collections from a server that is down for the given number of tries
+    const string COLLECTIONS_CALL = 'unset -f install; DOWN=%d; trap showResult EXIT; startLog; ansible-galaxy() { '
+        . 'echo "galaxy call"; if [[ "$DOWN" -gt 0 ]]; then DOWN=$((DOWN - 1)); echo "[ERROR]: HTTP Code: 503"; '
+        . 'echo "an end"; return 1; fi; }; installCollections; echo "the playbook"; FINISHED=true';
+    const string COLLECTIONS_STOPPED = 'the ansible collections cannot be loaded: line 12: [ERROR]: HTTP Code: 503';
+    const string TASK_TIMES = 'export ANSIBLE_CALLBACKS_ENABLED=ansible.posix.profile_tasks';
+    // the vars of the role that start a test with its log and that count a script without a summary, and a test that
+    // names its login, writes to both outputs and ends with an error
+    const string ROLE_RUN_WITH_LOG = 'zukunft_run_with_log';
+    const string ROLE_STOPPED = '{{ zukunft_php_failed + zukunft_php_no_summary }}';
+    const string ROLE_TEST_LOG = 'test.log';
+    const string ROLE_LOG_PATTERN = '/\/var\/log\/zukunft\/\w+\.log/';
+    const array ROLE_LOGS = ['/var/log/zukunft/test.log', '/var/log/zukunft/test_full_load.log'];
+    const string SAMPLE_TEST_RUN = ' bash -c \'[[ "$ADMIN_PW" == "' . self::SAMPLE_ADMIN_PW . '" ]] && echo login; '
+        . 'echo warning >&2; exit 3\'';
+    const string SAMPLE_TEST_OUTPUT = "login\nwarning\n";
+    const int SAMPLE_TEST_EXIT = 3;
+    // the var of the role that writes the output of a script without a password to a log, the log of the check of the
+    // installed pod, the same log in the name of its task and in its command, and the output of the sample test
+    // without the login
+    const string ROLE_OUTPUT_TO_LOG = 'zukunft_output_to_log';
+    const string ROLE_INSTALLATION_LOG = '/var/log/zukunft/test_installation.log';
+    const array ROLE_INSTALLATION_LOGS = [self::ROLE_INSTALLATION_LOG, self::ROLE_INSTALLATION_LOG];
+    const string SAMPLE_TEST_OUTPUT_NO_LOGIN = "warning\n";
+    // the var of the role that keeps the pod awake, the start of the command of each task that uses it, the scripts of
+    // these tasks, a systemd-inhibit that names its sleep option and whose list of the locks ends with the given exit
+    // code, and the output of the sample test with and without a working systemd-inhibit
+    const string ROLE_KEEP_AWAKE = 'zukunft_keep_awake';
+    const string ROLE_KEEP_AWAKE_CALL = '{{ ' . self::ROLE_KEEP_AWAKE . ' }} ';
+    const array ROLE_AWAKE_STEPS = [self::TEST_STEP, self::INSTALLATION_CHECK_STEP, self::FULL_LOAD_STEP];
+    const string INHIBIT_FOLDER = 'inhibit';
+    const string INHIBIT_STUB_FILE = self::INHIBIT_FOLDER . DIRECTORY_SEPARATOR . 'systemd-inhibit';
+    const string INHIBIT_STUB = "#!/bin/bash\n" . '[[ "$1" == --list ]] && exit "$LIST_EXIT"' . "\n"
+        . 'while [[ "$1" == --* ]]; do [[ "$1" == --what=* ]] && echo "$1"; shift; done; exec "$@"' . "\n";
+    const string INHIBIT_CALL = 'LIST_EXIT=%d PATH="$PWD/' . self::INHIBIT_FOLDER . ':$PATH" ';
+    const string SAMPLE_AWAKE_OUTPUT = "--what=sleep:idle\n" . self::SAMPLE_TEST_OUTPUT;
+    const string SAMPLE_AWAKE_MISSING_OUTPUT =
+        "the pod may sleep during the script, because systemd-inhibit cannot be used\n" . self::SAMPLE_TEST_OUTPUT;
+    // keepAwake of install.sh with a systemd-inhibit whose list of the locks ends with the given exit code and whose
+    // lock writes its sleep option to a file, and a test that waits for the lock and ends with an error
+    const string INSTALL_AWAKE_CALL = 'rm -f inhibit.txt; LIST_EXIT=%d; systemd-inhibit() { '
+        . '[[ "$1" == --list ]] && return "$LIST_EXIT"; echo "$1" > inhibit.txt; }; '
+        . 'runPhp() { wait; cat inhibit.txt 2> /dev/null; echo "$1"; return 3; }; '
+        . 'keepAwake runPhp test.php; echo "exit $?"';
+    const string INSTALL_AWAKE_OUTPUT = "--what=sleep:idle\ntest.php\nexit 3\n";
+    const string INSTALL_AWAKE_MISSING_OUTPUT =
+        "the pod may sleep during runPhp test.php, because systemd-inhibit cannot be used\ntest.php\nexit 3\n";
     // an install with a log: a step, a command with more output than showLogEnd repeats, a question, a php script with
     // errors, a failed command with a password and the last message
     const string INSTALL_LOG = 'log' . DIRECTORY_SEPARATOR . 'install.log';
@@ -558,7 +682,8 @@ class install_steps_tests
         . 'ls "/missing/$password" 2> /dev/null; FINISHED=true';
     // what the admin has to see on the terminal and what is only in the log
     const array INSTALL_LOG_SHOWN = ['a step', 'a question', 'ERROR a test', '- 2 error(s) in the output of printf',
-        ': ls "/missing/$password"', 'ADMIN_PW=' . self::SAMPLE_KEPT_PW, 'finished with 3 error(s)'];
+        '  line 25: ERROR a test', ': ls "/missing/$password"', 'ADMIN_PW=' . self::SAMPLE_KEPT_PW,
+        'finished with 3 error(s)'];
     const array INSTALL_LOG_WRITTEN = ['a step', 'a detail', 'ERROR a test', 'finished with 3 error(s)'];
     const string INSTALL_LOG_ONLY = 'a detail';
     // a long step with a colored output, during which the terminal shows the progress, and a question without it
@@ -566,6 +691,31 @@ class install_steps_tests
     const string PROGRESS_STEP_CALL = self::PROGRESS_CALL . 'command sleep 1; stopProgress';
     const string PROGRESS_QUESTION_CALL = self::PROGRESS_CALL . 'onTerminal command sleep 1; stopProgress';
     const string PROGRESS_PATTERN = '/\r\033\[K\033\[\?7l0:0\d a detail\033\[\?7h/';
+    // a test of the role with its own log, on this server and on another one, and the next task of the role
+    const string PROGRESS_ROLE_CALL = self::PROGRESS_CALL . 'echo "a test step" > log/test.log; '
+        . 'echo "TASK [zukunft : a test, follow it with tail -f $PWD/log/test.log] ***"; echo "ASYNC POLL"; ';
+    const string PROGRESS_END = 'command sleep 1; stopProgress';
+    const string PROGRESS_HOST = 'TARGET_HOST=' . self::SAMPLE_HOST . '; ssh() { echo "a step on $6"; }; ';
+    const string PROGRESS_NEXT_TASK = 'echo "TASK [zukunft : the next task] ***"; ';
+    // the last error since the last step, also if the role has put it in a list, but no earlier one
+    const string REASON_CALL = 'unset -f install; startLog; printf "a detail\n    \"ERROR a role test\"\nan end\n"; '
+        . 'onTerminal errorReason; show "a step"; echo "another detail"; onTerminal errorReason; stopProgress';
+    const array REASONS = ['line 4: "ERROR a role test"', 'line 7: another detail'];
+    const string REASON_PATTERN = '/line \d+: .*/';
+    // the result called by another process than install.sh, like by a progress that is stopped directly after its start
+    const string RESULT_CHILD_CALL = 'ENV_DIR=$PWD/env; mkdir "$ENV_DIR"; FINISHED=true; (showResult); ls -d env';
+    const string RESULT_CHILD = "env\n";
+    // commands that only write their parameters or the summary with the errors that install.sh counts: a test and a check
+    // without a summary, one with a summary (\r of docker), a failed one and the commands that never have a summary
+    const string SUMMARY_CALL = 'runAndCountErrors %s; echo "counted $ERRORS"';
+    const array SUMMARY_ERRORS = [
+        'echo runPhp html/test/test.php' => 1,
+        'echo docker compose exec -u www-data app php bin/pod_check.php http://localhost/' => 1,
+        'printf "0 test errors\r\n%.0s" html/test/test.php' => 0,
+        'printf "2 test errors\n%.0s" html/test/test.php' => 2,
+        'false html/test/test.php' => 1,
+        'echo runPhp html/bin/import_v0.0.2.php' => 0,
+        'echo script/update.sh' => 0];
     // the sql of a new and of an existing database user, whose password has a quote
     const string SQL_USER_CALL = 'sudo() { if [[ "$*" == *-tAc* ]]; then echo "$USER_FOUND"; else echo "$*"; cat; fi; }; '
         . 'setPostgresUser zukunft <<< "dummy\'password"';
@@ -601,7 +751,9 @@ class install_steps_tests
         . 'apt-get() { if [[ "$1" == "-s" ]]; then printf "Remv %s [1]\n" "${@:3}" $FOREIGN; else'
         . ' echo "apt-get $*"; printf "%s\n" "${@:3}" | grep -vxFf - "$FOLDER/dpkg" > "$FOLDER/dpkg.new";'
         . ' mv "$FOLDER/dpkg.new" "$FOLDER/dpkg"; fi; }' . "\n"
-        . 'runuser() { case "$*" in *count*) echo 0 ;; *) echo "$*"; return "$SQL_EXIT" ;; esac; }' . "\n"
+        . 'BACKUP_DIR=$PWD/backup' . "\n"
+        . 'runuser() { case "$*" in *count*) echo 0 ;; *pg_dump*) echo "$*"; return "$DUMP_EXIT" ;;'
+        . ' *) echo "$*"; return "$SQL_EXIT" ;; esac; }' . "\n"
         . 'docker() { case "$*" in *" ps "*) echo db ;; inspect*) echo html_pgdata ;; *) echo "docker $*" ;; esac; }'
         . "\n" . 'main "$@" <<< "$ANSWER"';
     // git and sudo have been there before; the list also has a package that the admin has removed since
@@ -614,6 +766,28 @@ class install_steps_tests
     const string UNINSTALL_YES = "yes\n";
     const string UNINSTALL_DB_NAME = "zukunft\n";
     const string UNINSTALL_KEPT_DB = 'Kept: the database zukunft';
+    // the dump of each database before it is removed, its files in the folder of BACKUP_DIR of the stubs, which only
+    // root may read, and the start of the line that names a kept dump
+    const array UNINSTALL_DUMP_ORDER = ['Saved the database zukunft to', 'DROP DATABASE IF EXISTS zukunft WITH',
+        'Saved the database zukunft_old to', 'DROP DATABASE IF EXISTS zukunft_old WITH'];
+    const string UNINSTALL_DUMPS = 'backup' . DIRECTORY_SEPARATOR . '*.dump';
+    const array UNINSTALL_DUMP_MODES = [0600, 0600];
+    const string UNINSTALL_KEPT_DUMP = 'Kept: %sbackup/zukunft_';
+    const string UNINSTALL_DUMP_FAILED = 'DUMP_EXIT=1';
+    // the texts of the plan and of the question that name the dump, which the volume of docker does not get
+    const array UNINSTALL_DUMP_TEXTS = ['after a dump of each database to', 'Each database is saved to'];
+    // a database that is not removed is one error, the packages that are kept for it are none of their own
+    const string UNINSTALL_ONE_ERROR = 'uninstall finished with 1 error(s)';
+    const string UNINSTALL_PACKAGES_KEPT = 'the packages are kept, because the database is not removed';
+    // the function of install.sh and of uninstall.sh that adds the sbin folders of root to the path, a path of a user
+    // without them e.g. after su without "-" on Debian, the same with them at its end, and a path of root
+    const string INSTALL_SBIN_PATH = 'addSbinPath';
+    const string SBIN_PATH_CALL = 'PATH=%s; ' . self::INSTALL_SBIN_PATH . '; echo "$PATH"';
+    // one call by the main of install.sh and one by the main of uninstall.sh
+    const int SBIN_PATH_CALLS = 2;
+    const string SAMPLE_USER_PATH = '/usr/local/bin:/usr/bin:/bin';
+    const string SAMPLE_USER_SBIN_PATH = self::SAMPLE_USER_PATH . ':/usr/local/sbin:/usr/sbin:/sbin';
+    const string SAMPLE_ROOT_PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
     const string UNINSTALL_FOREIGN = 'nextcloud';
     const string DOCKER_DOWN = 'docker compose down';
     const string DOCKER_VOLUME_RM = 'docker volume rm html_pgdata';
@@ -631,7 +805,10 @@ class install_steps_tests
     // container e.g. docker compose exec app php test/reset_db.php
     const string INSTALL_DOCKER = 'installZukunftInDocker';
     const string DOCKER_SCRIPT_PATTERN
-        = '/^\s*(?:runAndCountErrors )?docker compose exec (?:-u www-data )?app (?:php|bash) (\S+)( [a-z-]+)?/m';
+        = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?docker compose exec (?:-e \w+(?:="[^"]+")? )*'
+        . '(?:-u www-data )?app (?:php|bash) (\S+)( [a-z-]+)?/m';
+    // the script of the container that gets the login of the web tests, without the value, which ps would show
+    const string DOCKER_LOGIN_STEP = ' -e ADMIN_PW -u www-data app php ' . self::FULL_LOAD_STEP;
     // the cache folder for the www-data of the container, like install.sh creates it for the web user of the server
     const string DOCKER_CACHE_STEP = 'docker compose exec app install -d -o www-data -g www-data -m 0750 cache';
     const string DOCKER_ERROR_LOG_STEP
@@ -764,19 +941,23 @@ class install_steps_tests
         $steps_before_check = array_slice($role_steps, 0, -count(self::CHECK_STEPS));
         $last_change = (string)end($steps_before_check);
         $t->assert($test_name, $last_change, self::PINNED_PAGES_STEP);
-        // like install.sh, because prod runs no tests, but its ids also differ from those of the repository
+        // like install.sh, because also the ids of prod differ from those of the repository
         $test_name = '... in every initial install, also on prod';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::PINNED_PAGES_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL);
-        // negative: the full load needs the tests, so it never runs on prod
-        $test_name = '... but the full load only with the tests';
-        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::FULL_LOAD_STEP);
+        // negative: a later run would write test rows to the data of the users
+        $test_name = '... but the tests only in an initial install';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::TEST_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL_TESTS);
+        // negative: the sample data of the full load would stay on prod
+        $test_name = '... and the full load only with the tests and never on prod';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::FULL_LOAD_STEP);
+        $t->assert($test_name, $condition, self::WHEN_FULL_LOAD);
         // the users of 0.0.2 before their data, which may use the base data
         $test_name = '... and the one-time import of 0.0.2 directly after the full load';
         $next_step = $role_steps[$load_pos + 1] ?? '';
         $t->assert($test_name, $next_step, self::IMPORT_V002_STEP);
-        // e.g. the pod of zukunft.com is installed by prod.yml, which runs no tests
+        // e.g. the pod of zukunft.com is installed by prod.yml, which by default runs no tests
         $test_name = '... also without the tests in every initial install';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::IMPORT_V002_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL);
@@ -893,6 +1074,28 @@ class install_steps_tests
         // negative: only a line of the summary is counted, not a number of errors that the text of an error names
         $test_name = '... but not the errors named within the text of an error';
         $t->assert($test_name, $this->reported_errors(self::SAMPLE_ERROR_TEXT), 0);
+        // e.g. test.php that ends before the first test would else be a successful run
+        $test_name = 'the role counts a script without a summary like a stopped one';
+        $t->assert_text_contains($test_name, $role_text, self::ROLE_STOPPED);
+        // e.g. the install of 2027-01-01 counted 2 errors, but showed none, because a test writes each line after the
+        // seconds since the start of the script
+        $test_name = 'the role shows each error of a test with its values in one line, also after the line seconds';
+        $t->assert($test_name, $this->role_error_texts(self::SAMPLE_TIMED_ERROR), self::SAMPLE_ERROR_LINES);
+        // negative: a slow test is no error, also if its text names one
+        $test_name = '... but not a timeout that names an error';
+        $t->assert($test_name, $this->role_error_texts(self::SAMPLE_TIMEOUT_LINE), []);
+        // e.g. the times by section show why a check has taken 7.5 hours instead of two minutes
+        $test_name = 'the report of the role shows the summary of a test script with its times by section';
+        $summary_output = self::SAMPLE_TIMED_ERROR . self::SAMPLE_SUMMARY_BLOCK;
+        $t->assert($test_name, $this->role_summary($summary_output), self::SAMPLE_SUMMARY_BLOCK);
+        // negative: for a script without a summary the report shows the end of its output instead
+        $test_name = '... but no summary of a script that has written none';
+        $t->assert($test_name, $this->role_summary(self::SAMPLE_TIMED_ERROR), '');
+        // e.g. the log of 2027-01-01 named the check of the secrets only "Check that no secret contains a"
+        $test_name = 'no task name of the role is cut by a #, which yaml reads as the start of a comment';
+        $t->assert($test_name, $this->cut_task_names($this->role_tasks_text()), []);
+        $test_name = '... but an unquoted task name with a # is found';
+        $t->assert($test_name, $this->cut_task_names(self::SAMPLE_NAME_CUT), self::SAMPLE_NAMES_CUT);
 
         $t->subheader($ts . 'check of an installed pod');
         $t_pin = new test_pinned_ids();
@@ -959,6 +1162,7 @@ class install_steps_tests
         $this->run_apache($t, $ts);
         $this->run_waf($t, $ts);
         $this->run_env_secrets($t, $ts);
+        $this->run_tests_login($t, $ts);
         $this->run_file_rights($t, $ts);
         $this->run_log_files($t, $ts);
         $this->run_web_user($t, $ts);
@@ -1018,16 +1222,36 @@ class install_steps_tests
             }
         }
 
-        $test_name = 'install.sh runs the tests, which write test rows, not on prod';
-        $test_lines = $this->install_function($install_text, self::INSTALL_TEST);
-        [$before, $not_prod] = explode(self::INSTALL_NOT_PROD, $test_lines, 2) + ['', ''];
-        [$inside, $after] = explode(self::INSTALL_IF_END, $not_prod, 2) + ['', ''];
-        $t->assert($test_name, $this->install_steps($before . $after), []);
-        $test_name = '... but on the other pods';
-        $t->assert($test_name, $this->install_steps($inside), [self::TEST_STEP]);
+        $test_script = basename(self::TEST_STEP);
+        $load_script = basename(self::FULL_LOAD_STEP);
+        $import_script = basename(self::IMPORT_V002_STEP);
+        $test_name = 'install.sh runs the tests on a test pod once and then the full load';
+        [$scripts, $ids] = $this->run_install_tests(ENV_UA);
+        $t->assert($test_name, $scripts, [$test_script, $load_script, $import_script]);
+        $test_name = '... both with the same id of the install';
+        $t->assert_true($test_name, ($ids[0] ?? '') != '' and $ids[0] == ($ids[1] ?? ''));
+        // negative: only the tests may write test rows
+        $test_name = '... that no later script gets';
+        $t->assert($test_name, $ids[2] ?? null, '');
+        $test_name = '... and another install has another id';
+        [$scripts, $other_ids] = $this->run_install_tests(ENV_PROD);
+        $t->assert_true($test_name, ($other_ids[0] ?? '') != '' and $other_ids[0] != ($ids[0] ?? ''));
+        // negative: the sample data of the full load would stay on prod
+        $test_name = '... on prod without the full load';
+        $t->assert($test_name, $scripts, [$test_script, $import_script]);
+        $test_name = '... and in dev the tests twice, because the errors of the first run are not counted';
+        [$scripts] = $this->run_install_tests(ENV_DEV);
+        $t->assert($test_name, $scripts, [$test_script, $test_script, $load_script, $import_script]);
+        $test_name = 'the ansible role gives the id of the install only to the tests and the full load';
+        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
+        $t->assert($test_name, substr_count($role_text, self::ROLE_TESTS_ENV), 2);
+        $test_name = '... and install.sh in docker to the full load';
+        $docker_text = $this->install_function($install_text, self::INSTALL_DOCKER);
+        $t->assert_text_contains($test_name, $docker_text, self::DOCKER_TESTS_ENV);
+        $test_name = 'install.sh ansible asks the role to run the tests also on prod';
+        $t->assert_text_contains($test_name, $this->ansible_vars(ENV_PROD), self::VARS_TESTS_ON);
 
         $test_name = 'the ansible role refuses to recreate a database of prod or test';
-        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
         $t->assert_text_contains($test_name, $role_text, self::ROLE_RESET_ONLY_DEV);
         $test_name = 'install.sh ansible asks the role to recreate the database in dev';
         $t->assert_text_contains($test_name, $this->ansible_vars(ENV_DEV), self::VARS_RESET_ON);
@@ -1415,6 +1639,17 @@ class install_steps_tests
         $call = str_replace('CURRENT_DIR=/;', 'CURRENT_DIR=$WWW_ROOT;', self::REINSTALL_CALL);
         [$exit_code] = $this->run_install($folder, $call);
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        // e.g. the admin had to type the name of the database after the reinstall had been confirmed
+        $test_name = 'the reinstall answers the question of the uninstall with the name of the database';
+        file_put_contents($folder . self::WWW_SCRIPTS . 'uninstall.sh', self::SAMPLE_UNINSTALL_ANSWER);
+        [, $output] = $this->run_install($folder, self::REINSTALL_CALL);
+        $t->assert_text_contains($test_name, $output, self::UNINSTALL_ANSWER_DB);
+        // negative: without a database, e.g. of a stopped install, the uninstall keeps the data and gets a yes
+        $test_name = '... but with yes if the install names no database';
+        file_put_contents($folder . self::POD_FILE, '');
+        [, $output] = $this->run_install($folder, self::REINSTALL_CALL);
+        file_put_contents($folder . self::POD_FILE, "DATABASE=zukunft\n");
+        $t->assert_text_contains($test_name, $output, self::UNINSTALL_ANSWER_YES);
 
         // e.g. after uninstall.sh without --with-data
         $this->remove_folder($folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR);
@@ -1754,6 +1989,22 @@ class install_steps_tests
         $test_name = '... but not an install of each package by its own command';
         preg_match_all(self::INSTALL_PACKAGES_PATTERN, self::SAMPLE_INSTALL_PHP_TWICE, $installs);
         $t->assert($test_name, count($installs[1]), 2);
+        // e.g. the php-mysql of a postgres install looks unneeded, but the check of the installed pod needs it
+        $test_name = 'the role installs the php extension of mysqli also for postgres';
+        $packages = yaml_parse_file(test_files::ANSIBLE_DEFAULTS)[self::ROLE_PACKAGES];
+        $t->assert_contains($test_name, $packages, self::ROLE_PHP_MYSQL);
+        // negative: the server of mariadb only for zukunft_db mariadb
+        $test_name = '... but not the server of mariadb';
+        $t->assert_contains_not($test_name, $packages, self::ROLE_MARIADB_SERVER);
+        // e.g. the log of 2027-01-01 of a postgres install named five tasks of mariadb, which looked like its install
+        $test_name = 'each task of the role only for mariadb says in its name that it is skipped for postgres';
+        $role_tasks = $this->role_tasks();
+        $unnamed = $this->mariadb_names_without_skip($role_tasks);
+        $t->assert($test_name, $unnamed, []);
+        $test_name = '... but a task of mariadb without it is found';
+        $sample_tasks = yaml_parse(self::SAMPLE_MARIADB_TASK);
+        $unnamed = $this->mariadb_names_without_skip($sample_tasks);
+        $t->assert($test_name, $unnamed, self::SAMPLE_MARIADB_NAMES);
         $folder = $this->set_env_copy();
         $env_example = (string)file_get_contents(test_files::ENV_EXAMPLE);
         // e.g. a key added to the template of the role would else be empty on a pod installed by install.sh ansible
@@ -1787,6 +2038,32 @@ class install_steps_tests
         $test_name = '... which install.sh checks before the playbook';
         $install_text = (string)file_get_contents(test_files::INSTALL_SCRIPT);
         $t->assert_text_contains($test_name, $install_text, self::ANSIBLE_ENV_CHECK);
+        $test_name = '... which writes the time of each task';
+        $ansible_text = $this->install_function($install_text, self::INSTALL_ANSIBLE);
+        $t->assert_text_contains($test_name, $ansible_text, self::TASK_TIMES);
+
+        // e.g. each install would else fail while galaxy.ansible.com is down
+        $test_name = 'the role needs no other collections than the ones of Debian 13';
+        $requirements = yaml_parse_file(test_files::ANSIBLE_REQUIREMENTS)['collections'];
+        $versions = array_column($requirements, 'version', 'name');
+        $too_old = array_filter(self::DEBIAN_COLLECTIONS,
+            fn(string $version, string $name) => version_compare($version, ltrim($versions[$name], '>='), '<'),
+            ARRAY_FILTER_USE_BOTH);
+        $t->assert($test_name, $too_old, []);
+        $t->assert($test_name, array_keys($versions), array_keys(self::DEBIAN_COLLECTIONS));
+        $test_name = 'install.sh repeats a failed download of the collections';
+        $this->run_install($folder, sprintf(self::COLLECTIONS_CALL, 2));
+        $log = (string)file_get_contents($folder . self::INSTALL_LOG);
+        $t->assert($test_name, substr_count($log, 'galaxy call'), 3);
+        $t->assert_text_contains($test_name, $log, 'the playbook');
+        // negative: the role would else run with untested versions
+        $test_name = '... but stops before the playbook after the third try and names the reason';
+        unlink($folder . self::INSTALL_LOG);
+        [$exit_code, $output] = $this->run_install($folder, sprintf(self::COLLECTIONS_CALL, 3));
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert_text_contains($test_name, $output, self::COLLECTIONS_STOPPED);
+        $log = (string)file_get_contents($folder . self::INSTALL_LOG);
+        $t->assert_text_not_contains($test_name, $log, 'the playbook');
         $this->remove_folder($folder);
     }
 
@@ -1951,6 +2228,144 @@ class install_steps_tests
     }
 
     /**
+     * the install gives the password of the admin only to the process of the tests, never to a file or the log
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_tests_login(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'login of the web tests');
+        $folder = $this->set_env_copy();
+        mkdir($folder . self::WWW_FOLDER);
+        $env_file = $folder . self::ENV_FILE;
+        $env_text = ENV_ADMIN_PW . '=' . self::SAMPLE_ADMIN_PW . "\n";
+
+        // e.g. the tests of the login would else be skipped, because the setup removes the password from the .env
+        $test_name = 'install.sh gives the password of the admin to the tests, but not to the script after them';
+        file_put_contents($env_file, $env_text);
+        [, $output] = $this->run_install($folder, sprintf(self::TESTS_LOGIN_CALL, ENV_DEV));
+        preg_match_all(self::TESTS_LOGIN_PATTERN, $output, $matches);
+        $t->assert($test_name, $matches[0], self::TESTS_LOGIN_DEV);
+        $test_name = '... and not to the .env';
+        $t->assert_text_not_contains($test_name, (string)file_get_contents($env_file), self::SAMPLE_ADMIN_PW);
+        $test_name = '... and on prod only to the tests of the initial install';
+        file_put_contents($env_file, $env_text);
+        [, $output] = $this->run_install($folder, sprintf(self::TESTS_LOGIN_CALL, ENV_PROD));
+        preg_match_all(self::TESTS_LOGIN_PATTERN, $output, $matches);
+        $t->assert($test_name, $matches[0], self::TESTS_LOGIN_PROD);
+        $test_name = '... and never to the log, also if the tests stop with an error';
+        file_put_contents($env_file, $env_text);
+        [, $output] = $this->run_install($folder, self::TESTS_LOGIN_FAILED_CALL);
+        $t->assert_text_contains($test_name, $output, 'finished with 2 error(s)');
+        $t->assert_text_not_contains($test_name, $output, self::SAMPLE_ADMIN_PW);
+        $test_name = '... and in docker only to the full load';
+        $install_text = (string)file_get_contents(test_files::INSTALL_SCRIPT);
+        $docker_text = $this->install_function($install_text, self::INSTALL_DOCKER);
+        $t->assert_text_contains($test_name, $docker_text, self::DOCKER_LOGIN_STEP);
+        $t->assert($test_name, substr_count($docker_text, ENV_ADMIN_PW), 1);
+
+        // ansible would else write the password to the system log of the server
+        $test_name = 'the role gives the password only to the tests and never shows it';
+        $tasks = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK];
+        $login_tasks = array_filter($tasks, fn(array $task) => str_contains((string)json_encode($task), self::ROLE_ADMIN_PW));
+        $steps = $this->tasks_steps($login_tasks, dirname(test_files::ANSIBLE_MAIN_TASKS));
+        $t->assert($test_name, $steps, [self::TEST_STEP, self::FULL_LOAD_STEP]);
+        $t->assert($test_name, array_column($login_tasks, self::ANSIBLE_NO_LOG), [true, true]);
+        $test_name = '... nor as a parameter, which is visible in ps';
+        $commands = array_column($login_tasks, self::ANSIBLE_COMMAND);
+        $stdin = '{{ ' . self::ROLE_ADMIN_PW . ' }}';
+        $t->assert($test_name, array_column($commands, self::ANSIBLE_STDIN), [$stdin, $stdin]);
+        $t->assert_text_not_contains($test_name, implode(array_column($commands, self::ANSIBLE_CMD)), self::ROLE_ADMIN_PW);
+        $test_name = 'the name of each test task has the log that its command writes';
+        preg_match_all(self::ROLE_LOG_PATTERN, implode(array_column($login_tasks, 'name')), $named);
+        preg_match_all(self::ROLE_LOG_PATTERN, implode(array_column($commands, self::ANSIBLE_CMD)), $written);
+        $t->assert($test_name, $named[0], self::ROLE_LOGS);
+        $t->assert($test_name, $written[0], self::ROLE_LOGS);
+        $test_name = 'the role writes the complete output of a test to its log and keeps the exit code';
+        $run = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0]['vars'][self::ROLE_RUN_WITH_LOG];
+        $code = $run . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $t->assert($test_name, $output, self::SAMPLE_TEST_OUTPUT);
+        $t->assert($test_name, (string)file_get_contents($folder . self::ROLE_TEST_LOG), self::SAMPLE_TEST_OUTPUT);
+        $test_name = '... that only root can read';
+        $t->assert($test_name, fileperms($folder . self::ROLE_TEST_LOG) & 0777, 0600);
+        // e.g. the check of the installed pod took 7.5 hours in the install of 2027-01-01 without a line on the pod
+        $test_name = 'the check of the installed pod writes its output to the log that the name of its task has';
+        $check_task = $this->step_task(test_files::ANSIBLE_MAIN_TASKS, self::INSTALLATION_CHECK_STEP);
+        $check_logs = $this->task_logs($check_task);
+        $t->assert($test_name, $check_logs, self::ROLE_INSTALLATION_LOGS);
+        // negative: the check needs no login
+        $test_name = '... but gets no password';
+        $check_stdin = $check_task[self::ANSIBLE_COMMAND][self::ANSIBLE_STDIN] ?? '';
+        $t->assert($test_name, $check_stdin, '');
+        $test_name = 'the role keeps the exit code of a script without a password';
+        $role_vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
+        $code = $role_vars[self::ROLE_OUTPUT_TO_LOG] . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $test_name = '... and writes its output to its log';
+        $log_text = (string)file_get_contents($folder . self::ROLE_TEST_LOG);
+        $t->assert($test_name, $log_text, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
+        // negative: a password on stdin never reaches the script
+        $test_name = '... but never gives a password to the script';
+        $t->assert($test_name, $output, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
+        // e.g. after the sleep of the pod in the install of 2027-01-02 php had removed the session of the tests
+        $test_name = 'the role keeps the pod awake while a test script runs';
+        $awake_tasks = array_filter($tasks,
+            fn(array $task) => str_starts_with($this->task_command($task), self::ROLE_KEEP_AWAKE_CALL));
+        $awake_steps = $this->tasks_steps($awake_tasks, dirname(test_files::ANSIBLE_MAIN_TASKS));
+        $t->assert($test_name, $awake_steps, self::ROLE_AWAKE_STEPS);
+        $test_name = '... with the password and the exit code of the script';
+        mkdir($folder . self::INHIBIT_FOLDER);
+        file_put_contents($folder . self::INHIBIT_STUB_FILE, self::INHIBIT_STUB);
+        chmod($folder . self::INHIBIT_STUB_FILE, 0700);
+        $awake_run = $role_vars[self::ROLE_KEEP_AWAKE] . ' ' . $run . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
+        $code = sprintf(self::INHIBIT_CALL, 0) . $awake_run;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $t->assert($test_name, $output, self::SAMPLE_AWAKE_OUTPUT);
+        // negative: e.g. in a container without the login manager of systemd
+        $test_name = '... but runs the script also if the pod cannot be kept awake, which it says';
+        $code = sprintf(self::INHIBIT_CALL, 1) . $awake_run;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $t->assert($test_name, $output, self::SAMPLE_AWAKE_MISSING_OUTPUT);
+        $test_name = 'install.sh keeps the pod awake while a test runs and keeps its exit code';
+        [, $output] = $this->run_install($folder, sprintf(self::INSTALL_AWAKE_CALL, 0));
+        $t->assert($test_name, $output, self::INSTALL_AWAKE_OUTPUT);
+        // negative: e.g. in a container without the login manager of systemd
+        $test_name = '... but runs the test also if the pod cannot be kept awake, which it says';
+        [, $output] = $this->run_install($folder, sprintf(self::INSTALL_AWAKE_CALL, 1));
+        $t->assert($test_name, $output, self::INSTALL_AWAKE_MISSING_OUTPUT);
+
+        $test_name = 'the program uses the password of its process if the .env has none';
+        copy(ROOT_PATH . VERSION_FILE, $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR . VERSION_FILE);
+        file_put_contents($env_file, ENV_ADMIN_PW . "=\n" . ENV_ALLOW_SETUP . "=\n");
+        $t->assert($test_name, $this->env_read($folder, self::SAMPLE_ADMIN_PW), self::SAMPLE_ADMIN_PW . '|');
+        // negative: the permission of the setup is only given by the .env
+        $test_name = '... but not another value of its process, e.g. the switched off setup, and no password if both have none';
+        $t->assert($test_name, $this->env_read($folder, ''), '|');
+        $test_name = '... and the password of the .env wins';
+        file_put_contents($env_file, $env_text . ENV_ALLOW_SETUP . "=\n");
+        $t->assert($test_name, $this->env_read($folder, self::SAMPLE_KEPT_PW), self::SAMPLE_ADMIN_PW . '|');
+        $this->remove_folder($folder);
+    }
+
+    /**
+     * @param string $folder the temp folder of set_env_copy() with a .env and the web root
+     * @param string $password the password of the admin that the process gets by its environment
+     * @return string the password of the admin and the permission of the setup as the program reads them
+     */
+    private function env_read(string $folder, string $password): string
+    {
+        $www_root = $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR;
+        $call = [$password, PHP_BINARY, '-r', self::ENV_READ_CODE, '--', $www_root, paths::SHARED_CONST . 'env.php'];
+        return $this->run_bash($folder, ['-c', self::ENV_READ_CALL, 'bash', ...$call])[1];
+    }
+
+    /**
      * @param test_cleanup $t the test environment
      * @param string $ts the name of the test section
      * @return void
@@ -2110,6 +2525,35 @@ class install_steps_tests
         $test_name = '... but not during a question';
         [, $output] = $this->run_install($folder, self::PROGRESS_QUESTION_CALL);
         $t->assert($test_name, preg_match(self::PROGRESS_PATTERN, $output), 0);
+        // ansible writes the output of a script only at its end
+        $test_name = '... but the last line of its own log during a test of the ansible role';
+        [, $output] = $this->run_install($folder, self::PROGRESS_ROLE_CALL . self::PROGRESS_END);
+        $t->assert_text_contains($test_name, $output, ' a test step');
+        $test_name = '... also on another server';
+        $host_call = self::PROGRESS_HOST . self::PROGRESS_ROLE_CALL . self::PROGRESS_END;
+        [, $output] = $this->run_install($folder, $host_call);
+        $t->assert_text_contains($test_name, $output, ' a step on ' . self::SAMPLE_HOST);
+        // negative: the last line of a finished test is no progress of the next task
+        $test_name = '... but not during the next task';
+        $next_call = self::PROGRESS_ROLE_CALL . self::PROGRESS_NEXT_TASK . self::PROGRESS_END;
+        [, $output] = $this->run_install($folder, $next_call);
+        $t->assert_text_not_contains($test_name, $output, ' a test step');
+
+        $test_name = 'the reason of an error is the last error since the last step, or else the last line';
+        unlink($folder . self::INSTALL_LOG);
+        [, $output] = $this->run_install($folder, self::REASON_CALL);
+        preg_match_all(self::REASON_PATTERN, $output, $matches);
+        $t->assert($test_name, $matches[0], self::REASONS);
+        // e.g. the .env would else be removed during the install
+        $test_name = 'only install.sh itself shows the result and removes the folder of the .env';
+        [, $output] = $this->run_install($folder, self::RESULT_CHILD_CALL);
+        $t->assert($test_name, $output, self::RESULT_CHILD);
+        // e.g. test.php that ends before the first test would else be a successful run
+        foreach (self::SUMMARY_ERRORS as $command => $errors) {
+            $test_name = 'the install counts ' . $errors . ' error(s) of: ' . $command;
+            [, $output] = $this->run_install($folder, sprintf(self::SUMMARY_CALL, $command));
+            $t->assert_text_contains($test_name, $output, 'counted ' . $errors . "\n");
+        }
 
         foreach (self::SQL_USER_COMMANDS as $user_found => $command) {
             $test_name = $command . ' accepts a password with a quote';
@@ -2167,6 +2611,23 @@ class install_steps_tests
         $test_name = 'the uninstall reads the installed packages like install.sh';
         $read_function = $this->install_function($uninstall_text, self::INSTALL_PACKAGES_READ);
         $t->assert($test_name, $read_function, $this->install_function($install_text, self::INSTALL_PACKAGES_READ));
+        // e.g. the database of a reinstall was not removed with "runuser: command not found" after su without "-"
+        $test_name = 'the uninstall adds the sbin folders of root to the path of a user';
+        $sbin_function = $this->install_function($uninstall_text, self::INSTALL_SBIN_PATH);
+        $sbin_code = self::INSTALL_SBIN_PATH . "() {\n" . $sbin_function . "}\n" . self::SBIN_PATH_CALL;
+        [, $output] = $this->run_bash(sys_get_temp_dir(), ['-c', sprintf($sbin_code, self::SAMPLE_USER_PATH)]);
+        $t->assert($test_name, trim($output), self::SAMPLE_USER_SBIN_PATH);
+        // negative: a path that has them is kept as it is
+        $test_name = '... but not a second time to the path of root';
+        [, $output] = $this->run_bash(sys_get_temp_dir(), ['-c', sprintf($sbin_code, self::SAMPLE_ROOT_PATH)]);
+        $t->assert($test_name, trim($output), self::SAMPLE_ROOT_PATH);
+        $test_name = '... by the same function as install.sh';
+        $t->assert($test_name, $this->install_function($install_text, self::INSTALL_SBIN_PATH), $sbin_function);
+        $test_name = '... which the main of both scripts calls';
+        $mains = $this->install_function($install_text, self::INSTALL_MAIN)
+            . $this->install_function($uninstall_text, self::INSTALL_MAIN);
+        $sbin_calls = substr_count($mains, self::INSTALL_SBIN_PATH);
+        $t->assert($test_name, $sbin_calls, self::SBIN_PATH_CALLS);
         $test_name = 'the install, the ansible role and the uninstall use the same files';
         $t->assert($test_name, $this->missing_texts($this->role_tasks_text(), self::UNINSTALL_FILES), []);
         foreach ([$install_text, $uninstall_text] as $script) {
@@ -2193,6 +2654,17 @@ class install_steps_tests
         $t->assert_text_contains($test_name, $output, self::SQL_DROP_DATABASE);
         $t->assert($test_name, $this->uninstall_left($folder), []);
         $t->assert($test_name, $this->uninstall_dpkg($folder), self::UNINSTALL_DPKG_BEFORE);
+        // e.g. the data of the users of a reinstall that is needed again
+        $test_name = '... after a dump of each database';
+        $t->assert_true($test_name, $this->is_in_order($output, self::UNINSTALL_DUMP_ORDER));
+        $test_name = '... which only root may read';
+        $dump_modes = array_map(fn(string $dump) => fileperms($dump) & 0777, glob($folder . self::UNINSTALL_DUMPS));
+        $t->assert($test_name, $dump_modes, self::UNINSTALL_DUMP_MODES);
+        $test_name = '... and which is named as kept';
+        $t->assert_text_contains($test_name, $output, sprintf(self::UNINSTALL_KEPT_DUMP, $folder));
+        $test_name = '... and named in the plan and the question before';
+        $missing_dump_texts = $this->missing_texts($output, self::UNINSTALL_DUMP_TEXTS);
+        $t->assert($test_name, $missing_dump_texts, []);
         $test_name = '... and a third start finds nothing to remove';
         [$exit_code] = $this->uninstall($folder, [], self::UNINSTALL_YES);
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
@@ -2229,11 +2701,25 @@ class install_steps_tests
         $t->assert_text_contains($test_name, $output, "\n" . self::UNINSTALL_FOREIGN . "\n");
         // e.g. the only password of a database that is still there would else be lost
         $test_name = 'a database that cannot be removed keeps its passwords and its server';
-        [$exit_code] = $this->uninstall(
+        [$exit_code, $output] = $this->uninstall(
             $folder, [self::UNINSTALL_WITH_DATA], self::UNINSTALL_DB_NAME, 'SQL_EXIT=1');
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
         $t->assert($test_name, $this->uninstall_left($folder), ['.env', 'etc/db_setup.env']);
         $t->assert($test_name, $this->uninstall_dpkg($folder), self::UNINSTALL_DPKG);
+        // e.g. the log of a reinstall named two errors for the one database that was not removed
+        $test_name = '... and counts only the database as an error';
+        $t->assert_text_contains($test_name, $output, self::UNINSTALL_ONE_ERROR);
+        $test_name = '... but still says that the packages are kept';
+        $t->assert_text_contains($test_name, $output, self::UNINSTALL_PACKAGES_KEPT);
+        // e.g. a full disk: the data of the users is never removed without its dump
+        $test_name = 'a database that cannot be saved is not removed';
+        [$exit_code, $output] = $this->uninstall(
+            $folder, [self::UNINSTALL_WITH_DATA], self::UNINSTALL_DB_NAME, self::UNINSTALL_DUMP_FAILED);
+        $t->assert_text_not_contains($test_name, $output, self::SQL_DROP_DATABASE);
+        $test_name = '... which stops the uninstall with an error';
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $test_name = '... and leaves no part of its dump';
+        $t->assert($test_name, glob($folder . self::UNINSTALL_DUMPS), []);
         $this->remove_folder($folder);
 
         $test_name = 'a web root with other files than the program of the install is kept';
@@ -2270,6 +2756,10 @@ class install_steps_tests
         $t->assert($test_name, $exit_code, 0);
         $t->assert_text_contains($test_name, $output, self::DOCKER_VOLUME_RM);
         $t->assert($test_name, $this->uninstall_left($folder), []);
+        // negative: the volume is removed after its container has stopped, so it gets no dump, which is never named
+        $test_name = '... without naming a dump that it does not make';
+        $missing_dump_texts = $this->missing_texts($output, self::UNINSTALL_DUMP_TEXTS);
+        $t->assert($test_name, $missing_dump_texts, self::UNINSTALL_DUMP_TEXTS);
         $this->remove_folder($folder);
     }
 
@@ -2336,7 +2826,8 @@ class install_steps_tests
     private function uninstall(string $folder, array $arguments, string $answer, string $setting = ''): array
     {
         // not by the pipe of run_bash, because the script may stop before it reads the answer
-        $code = 'FOREIGN=; SQL_EXIT=0; APACHE=; ANSWER=' . escapeshellarg(trim($answer)) . '; ' . $setting . "\n"
+        $code = 'FOREIGN=; SQL_EXIT=0; DUMP_EXIT=0; APACHE=; ANSWER=' . escapeshellarg(trim($answer)) . '; '
+            . $setting . "\n"
             . self::UNINSTALL_STUBS;
         return $this->run_bash($folder, ['-c', $code, 'bash', test_files::UNINSTALL_SCRIPT, ...$arguments]);
     }
@@ -2609,6 +3100,20 @@ class install_steps_tests
         $result[] = file_exists($setup_env) ? substr(sprintf('%o', fileperms($setup_env)), -4) : '';
         $this->remove_folder($folder);
         return $result;
+    }
+
+    /**
+     * run the tests and the full load of install.sh, but with a php command that only names its script
+     * @param string $env the environment of the .env e.g. ENV_PROD
+     * @return array the names of the started php scripts and the id of the install that each of them gets
+     */
+    private function run_install_tests(string $env): array
+    {
+        $folder = $this->set_env_copy();
+        [, $output] = $this->run_install($folder, sprintf(self::INSTALL_TESTS_CALL, $env));
+        $this->remove_folder($folder);
+        preg_match_all(self::INSTALL_TESTS_PATTERN, $output, $matches);
+        return [$matches[1], $matches[2]];
     }
 
     /**
@@ -2895,13 +3400,126 @@ class install_steps_tests
      */
     private function step_condition(string $task_file, string $step): string
     {
+        $task = $this->step_task($task_file, $step);
+        $result = (string)($task[self::ANSIBLE_WHEN] ?? '');
+        return $result;
+    }
+
+    /**
+     * @param string $task_file the path of the task file of the role with the block of the install
+     * @param string $step a script of the program that a task of the block runs e.g. self::INSTALLATION_CHECK_STEP
+     * @return array the task of the block that runs the script, also the import of a task file that runs it, or an
+     *               empty array if no task runs the script
+     */
+    private function step_task(string $task_file, string $step): array
+    {
         $tasks = yaml_parse_file($task_file);
-        $result = '';
+        $result = [];
         foreach ($tasks[0][self::ANSIBLE_BLOCK] ?? [] as $task) {
-            // also the condition of the import of a task file that runs the script
             $steps = $this->tasks_steps([$task], dirname($task_file));
             if (in_array($step, $steps)) {
-                $result = (string)($task[self::ANSIBLE_WHEN] ?? '');
+                $result = $task;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $task a task of the role e.g. the one of the check of the installed pod
+     * @return array the log on the pod that the name of the task has and the one that its command writes, in this order
+     */
+    private function task_logs(array $task): array
+    {
+        preg_match_all(self::ROLE_LOG_PATTERN, (string)($task[self::ANSIBLE_NAME] ?? ''), $named);
+        preg_match_all(self::ROLE_LOG_PATTERN, $this->task_command($task), $written);
+        $result = array_merge($named[0], $written[0]);
+        return $result;
+    }
+
+    /**
+     * @param string $output the output of a php script of the install e.g. of test.php
+     * @return array each error of the output as one line without the seconds of its lines, as the role shows it
+     */
+    private function role_error_texts(string $output): array
+    {
+        $vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
+        preg_match_all('/' . $vars[self::ROLE_ERROR_PATTERN] . '/m', $output, $matches);
+        $one_line = preg_replace('/' . $vars[self::ROLE_ERROR_LINE_BREAK] . '/', ' ', $matches[0]);
+        $result = preg_replace('/' . $vars[self::ROLE_LINE_SECONDS] . '/', '', $one_line);
+        return $result;
+    }
+
+    /**
+     * @param string $output the output of a php script of the install e.g. of test.php
+     * @return string the summary at the end of the output as the report of the role shows it, '' if it has none
+     */
+    private function role_summary(string $output): string
+    {
+        $vars = yaml_parse_file(test_files::ANSIBLE_MAIN_TASKS)[0][self::ANSIBLE_BLOCK_VARS];
+        $result = '';
+        if (preg_match('/' . $vars[self::ROLE_SUMMARY_BLOCK] . '/m', $output, $matches) === 1) {
+            $result = $matches[0];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the text of task files of the role
+     * @return array the start of each task name up to an unquoted " #", where yaml cuts the name as a comment
+     */
+    private function cut_task_names(string $text): array
+    {
+        preg_match_all(self::ROLE_NAME_CUT_PATTERN, $text, $matches);
+        $result = $matches[0];
+        return $result;
+    }
+
+    /**
+     * @return array each task of the task files of the role, also the tasks of a block, of its rescue and of its always
+     */
+    private function role_tasks(): array
+    {
+        $result = [];
+        $files = glob(test_paths::ANSIBLE_TASKS . '*.yml');
+        foreach (is_array($files) ? $files : [] as $file) {
+            $tasks = yaml_parse_file($file);
+            $result = array_merge($result, $this->flat_tasks(is_array($tasks) ? $tasks : []));
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $tasks the tasks of a task file or of a block
+     * @return array the tasks and the tasks of each block, of its rescue and of its always
+     */
+    private function flat_tasks(array $tasks): array
+    {
+        $result = [];
+        foreach ($tasks as $task) {
+            $result[] = $task;
+            foreach ([self::ANSIBLE_BLOCK, self::ANSIBLE_RESCUE, self::ANSIBLE_ALWAYS] as $key) {
+                $sub_tasks = $task[$key] ?? [];
+                $result = array_merge($result, $this->flat_tasks(is_array($sub_tasks) ? $sub_tasks : []));
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $tasks tasks of the role e.g. of role_tasks
+     * @return array the name of each task that runs only for mariadb without the end that it is skipped for postgres
+     */
+    private function mariadb_names_without_skip(array $tasks): array
+    {
+        $result = [];
+        foreach ($tasks as $task) {
+            // a condition is a text or a list of texts that must all be true
+            $when = implode(' and ', (array)($task[self::ANSIBLE_WHEN] ?? []));
+            $name = (string)($task[self::ANSIBLE_NAME] ?? '');
+            $is_mariadb = str_contains($when, self::ROLE_WHEN_MARIADB);
+            $says_skip = str_ends_with($name, self::ROLE_SKIPPED_FOR_POSTGRES);
+            if ($is_mariadb and !$says_skip) {
+                $result[] = $name;
             }
         }
         return $result;

@@ -1,0 +1,493 @@
+
+install.sh started at Fr 01 Jan 2027 01:57:31 CET
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Hit:2 http://security.debian.org/debian-security trixie-security InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+git is already the newest version (1:2.47.3-0+deb13u1).
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+the checkout of an earlier install is moved to /home/timon/zukunft.com.2027-01-01_015734
+Cloning into '/home/timon/zukunft.com'...
+
+[0;32mInstalling ansible ...[0m
+Reading package lists...
+Building dependency tree...
+Reading state information...
+ansible is already the newest version (12.0.0+dfsg-0+deb13u1).
+php-cli is already the newest version (2:8.4+96).
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+Starting galaxy collection install process
+Nothing to do. All requested collections are already installed. If you want to reinstall them, consider using `--force`.
+
+[0;32mCreate environment...[0m
+
+[0;32mInstalling zukunft.com with ansible ...[0m
+
+PLAY [Install zukunft.com for the user acceptance tests] ***********************
+
+TASK [Gathering Facts] *********************************************************
+Freitag 01 Januar 2027  01:59:12 +0100 (0:00:00.039)       0:00:00.039 ********
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/bin/python3.13', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.19/reference_appendices/interpreter_discovery.html for more information.
+ok: [localhost]
+
+TASK [zukunft : Check that the branch matches the environment] *****************
+Freitag 01 Januar 2027  01:59:12 +0100 (0:00:00.883)       0:00:00.922 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Read the installed packages before the first change] ***********
+Freitag 01 Januar 2027  01:59:13 +0100 (0:00:00.047)       0:00:00.970 ********
+ok: [localhost]
+
+TASK [zukunft : Install the packages that zukunft.com needs] *******************
+Freitag 01 Januar 2027  01:59:13 +0100 (0:00:00.393)       0:00:01.363 ********
+ok: [localhost]
+
+TASK [zukunft : Read the PHP version] ******************************************
+Freitag 01 Januar 2027  01:59:16 +0100 (0:00:03.156)       0:00:04.520 ********
+ok: [localhost]
+
+TASK [zukunft : Check PHP 8.4] *************************************************
+Freitag 01 Januar 2027  01:59:16 +0100 (0:00:00.338)       0:00:04.858 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Remember the new packages for the uninstall] *******************
+Freitag 01 Januar 2027  01:59:16 +0100 (0:00:00.060)       0:00:04.919 ********
+ok: [localhost]
+
+TASK [zukunft : Create the folder for the settings of the uninstall] ***********
+Freitag 01 Januar 2027  01:59:17 +0100 (0:00:00.314)       0:00:05.234 ********
+ok: [localhost]
+
+TASK [zukunft : Remember the settings for the uninstall] ***********************
+Freitag 01 Januar 2027  01:59:17 +0100 (0:00:00.402)       0:00:05.636 ********
+ok: [localhost] => (item={'key': 'DB', 'value': 'postgres'})
+ok: [localhost] => (item={'key': 'DATABASE', 'value': 'zukunft'})
+ok: [localhost] => (item={'key': 'DB_USER', 'value': 'zukunft'})
+
+TASK [zukunft : Ensure the postgres service is running] ************************
+Freitag 01 Januar 2027  01:59:18 +0100 (0:00:00.846)       0:00:06.483 ********
+ok: [localhost]
+
+TASK [zukunft : Wait for the postgres socket] **********************************
+Freitag 01 Januar 2027  01:59:19 +0100 (0:00:00.628)       0:00:07.111 ********
+ok: [localhost]
+
+TASK [zukunft : Ensure the zukunft postgres user exists] ***********************
+Freitag 01 Januar 2027  01:59:19 +0100 (0:00:00.403)       0:00:07.514 ********
+ok: [localhost]
+
+TASK [zukunft : Look for an existing zukunft postgres database, which keeps its owner] ***
+Freitag 01 Januar 2027  01:59:20 +0100 (0:00:00.525)       0:00:08.040 ********
+ok: [localhost]
+
+TASK [zukunft : Create the folder for the login of the owner of the tables] ****
+Freitag 01 Januar 2027  01:59:20 +0100 (0:00:00.425)       0:00:08.466 ********
+changed: [localhost]
+
+TASK [zukunft : Create the login of the owner of the tables with a new password] ***
+Freitag 01 Januar 2027  01:59:20 +0100 (0:00:00.270)       0:00:08.736 ********
+skipping: [localhost]
+
+TASK [zukunft : Look for the login of the owner of the tables] *****************
+Freitag 01 Januar 2027  01:59:20 +0100 (0:00:00.046)       0:00:08.782 ********
+ok: [localhost]
+
+TASK [zukunft : Read the login of the owner of the tables] *********************
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.395)       0:00:09.178 ********
+skipping: [localhost]
+
+TASK [zukunft : Ensure the postgres user that owns the tables exists] **********
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.046)       0:00:09.224 ********
+skipping: [localhost]
+
+TASK [zukunft : Ensure the postgres users with less and with more rights exist if the vault has a password for them] ***
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.054)       0:00:09.278 ********
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost]
+
+TASK [zukunft : Ensure the zukunft postgres database exists] *******************
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.056)       0:00:09.335 ********
+ok: [localhost]
+
+TASK [zukunft : Ensure the zukunft mariadb database exists] ********************
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.443)       0:00:09.779 ********
+skipping: [localhost]
+
+TASK [zukunft : Ensure the zukunft mariadb user exists with all rights on the zukunft database only] ***
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.042)       0:00:09.821 ********
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost]
+
+TASK [zukunft : Check that no secret contains a] *******************************
+Freitag 01 Januar 2027  01:59:21 +0100 (0:00:00.046)       0:00:09.868 ********
+ok: [localhost] => (item=vault_db_password)
+ok: [localhost] => (item=vault_db_cache_password)
+ok: [localhost] => (item=vault_db_read_password)
+ok: [localhost] => (item=vault_db_pod_admin_password)
+ok: [localhost] => (item=vault_server_admin_pw)
+ok: [localhost] => (item=vault_server_admin_2_pw)
+ok: [localhost] => (item=vault_server_admin_3_pw)
+ok: [localhost] => (item=vault_admin_pw)
+ok: [localhost] => (item=vault_co_admin_pw)
+ok: [localhost] => (item=vault_user_pw)
+ok: [localhost] => (item=vault_co_user_pw)
+ok: [localhost] => (item=vault_signup_mail_pw)
+ok: [localhost] => (item=vault_pod_secret)
+
+TASK [zukunft : Check if the program is already cloned] ************************
+Freitag 01 Januar 2027  01:59:22 +0100 (0:00:00.105)       0:00:09.974 ********
+ok: [localhost]
+
+TASK [zukunft : Remove the default page of the Debian apache, because git clones only into an empty folder] ***
+Freitag 01 Januar 2027  01:59:22 +0100 (0:00:00.249)       0:00:10.223 ********
+ok: [localhost]
+
+TASK [zukunft : Create the folder for the settings of the uninstall] ***********
+Freitag 01 Januar 2027  01:59:22 +0100 (0:00:00.241)       0:00:10.465 ********
+ok: [localhost]
+
+TASK [zukunft : Remember the settings for the uninstall] ***********************
+Freitag 01 Januar 2027  01:59:22 +0100 (0:00:00.240)       0:00:10.705 ********
+changed: [localhost] => (item={'key': 'INSTALL_TYPE', 'value': 'ansible'})
+changed: [localhost] => (item={'key': 'WWW_ROOT', 'value': '/var/www/html'})
+changed: [localhost] => (item={'key': 'ZUKUNFT_GIT_DIR', 'value': '/var/lib/zukunft.git'})
+ok: [localhost] => (item={'key': 'ENV_FILE', 'value': '/var/www/.env'})
+
+TASK [zukunft : Clone zukunft.com with the git repository outside the docroot, so that /.git cannot be downloaded] ***
+Freitag 01 Januar 2027  01:59:23 +0100 (0:00:00.947)       0:00:11.652 ********
+changed: [localhost]
+
+TASK [zukunft : Write the .env with the secrets] *******************************
+Freitag 01 Januar 2027  01:59:47 +0100 (0:00:23.754)       0:00:35.406 ********
+changed: [localhost]
+
+TASK [zukunft : Let only root read the copy of a replaced .env] ****************
+Freitag 01 Januar 2027  01:59:48 +0100 (0:00:00.633)       0:00:36.040 ********
+changed: [localhost]
+
+TASK [zukunft : Let the web user write the cache e.g. of the config and the known phrases] ***
+Freitag 01 Januar 2027  01:59:48 +0100 (0:00:00.242)       0:00:36.283 ********
+changed: [localhost]
+
+TASK [zukunft : Let the web user append to the error log of the program] *******
+Freitag 01 Januar 2027  01:59:48 +0100 (0:00:00.241)       0:00:36.524 ********
+changed: [localhost]
+
+TASK [zukunft : Create the log folder of the program for root] *****************
+Freitag 01 Januar 2027  01:59:48 +0100 (0:00:00.252)       0:00:36.777 ********
+ok: [localhost]
+
+TASK [zukunft : Let the web user write the archive of the user sessions] *******
+Freitag 01 Januar 2027  01:59:49 +0100 (0:00:00.239)       0:00:37.016 ********
+changed: [localhost]
+
+TASK [zukunft : Create the server admin state files from their samples, so that the web user can toggle the whitelist] ***
+Freitag 01 Januar 2027  01:59:49 +0100 (0:00:00.240)       0:00:37.257 ********
+changed: [localhost] => (item=state.json)
+changed: [localhost] => (item=ip_whitelist.txt)
+
+TASK [zukunft : Let the web user run exactly the three server admin actions as root] ***
+Freitag 01 Januar 2027  01:59:49 +0100 (0:00:00.465)       0:00:37.722 ********
+changed: [localhost]
+
+TASK [zukunft : Allow git to update the web root as root, which belongs to another user] ***
+Freitag 01 Januar 2027  01:59:50 +0100 (0:00:00.501)       0:00:38.224 ********
+changed: [localhost]
+
+TASK [zukunft : Check the mode of the web application firewall] ****************
+Freitag 01 Januar 2027  01:59:50 +0100 (0:00:00.387)       0:00:38.612 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Install the web application firewall] **************************
+Freitag 01 Januar 2027  01:59:50 +0100 (0:00:00.047)       0:00:38.659 ********
+ok: [localhost]
+
+TASK [zukunft : Add the zukunft.com rules of the web application firewall] *****
+Freitag 01 Januar 2027  01:59:53 +0100 (0:00:03.084)       0:00:41.743 ********
+changed: [localhost]
+
+TASK [zukunft : Switch the web application firewall on or off] *****************
+Freitag 01 Januar 2027  01:59:54 +0100 (0:00:00.523)       0:00:42.267 ********
+ok: [localhost]
+
+TASK [zukunft : Add the zukunft.com rules for the docroot] *********************
+Freitag 01 Januar 2027  01:59:54 +0100 (0:00:00.483)       0:00:42.751 ********
+changed: [localhost]
+
+TASK [zukunft : Enable the zukunft.com rules] **********************************
+Freitag 01 Januar 2027  01:59:55 +0100 (0:00:00.477)       0:00:43.229 ********
+ok: [localhost]
+
+TASK [zukunft : Enable the headers module for the CORS header of the web fonts] ***
+Freitag 01 Januar 2027  01:59:55 +0100 (0:00:00.262)       0:00:43.491 ********
+ok: [localhost]
+
+TASK [zukunft : Activate the apache config before the database is created] *****
+Freitag 01 Januar 2027  01:59:55 +0100 (0:00:00.378)       0:00:43.869 ********
+
+RUNNING HANDLER [zukunft : Reload apache] **************************************
+Freitag 01 Januar 2027  01:59:55 +0100 (0:00:00.030)       0:00:43.900 ********
+changed: [localhost]
+
+TASK [zukunft : Check the settings of the certificate] *************************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.581)       0:00:44.481 ********
+skipping: [localhost]
+
+TASK [zukunft : Install certbot and its apache plugin] *************************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.013)       0:00:44.494 ********
+skipping: [localhost]
+
+TASK [zukunft : Set the server name of the default vhost] **********************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.014)       0:00:44.509 ********
+skipping: [localhost]
+
+TASK [zukunft : Activate the server name] **************************************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.013)       0:00:44.522 ********
+skipping: [localhost]
+
+TASK [zukunft : Get the certificate and set up https] **************************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.004)       0:00:44.526 ********
+skipping: [localhost]
+
+TASK [zukunft : Enable the rewrite module] *************************************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.013)       0:00:44.539 ********
+skipping: [localhost]
+
+TASK [zukunft : Redirect http to https in the default vhost] *******************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.012)       0:00:44.552 ********
+skipping: [localhost]
+
+TASK [zukunft : Enable the automatic renewal] **********************************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.012)       0:00:44.565 ********
+skipping: [localhost]
+
+TASK [zukunft : Remember the new packages for the uninstall] *******************
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.012)       0:00:44.578 ********
+ok: [localhost]
+
+TASK [zukunft : Count the tables of the zukunft postgres database before the initial install] ***
+Freitag 01 Januar 2027  01:59:56 +0100 (0:00:00.269)       0:00:44.847 ********
+ok: [localhost]
+
+TASK [zukunft : Count the tables of the zukunft mariadb database before the initial install] ***
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.267)       0:00:45.115 ********
+skipping: [localhost]
+
+TASK [zukunft : Check that the initial install does not recreate a database with data by mistake] ***
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.014)       0:00:45.129 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Validate postgres role name before DDL] ************************
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.020)       0:00:45.150 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Remove all tables of the postgres database that is to be recreated] ***
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.021)       0:00:45.171 ********
+changed: [localhost]
+
+TASK [zukunft : Remove the mariadb database that is to be recreated] ***********
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.281)       0:00:45.453 ********
+skipping: [localhost]
+
+TASK [zukunft : Create the empty mariadb database again] ***********************
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.015)       0:00:45.469 ********
+skipping: [localhost]
+
+TASK [zukunft : Create the database tables and the initial users, which the db check fills with the system data] ***
+Freitag 01 Januar 2027  01:59:57 +0100 (0:00:00.015)       0:00:45.484 ********
+changed: [localhost]
+
+TASK [zukunft : Blank the one-time login passwords and the setup flag in the .env] ***
+Freitag 01 Januar 2027  02:13:06 +0100 (0:13:08.648)       0:13:54.133 ********
+changed: [localhost]
+
+TASK [zukunft : Switch the database setup off in the .env] *********************
+Freitag 01 Januar 2027  02:13:06 +0100 (0:00:00.357)       0:13:54.490 ********
+ok: [localhost]
+
+TASK [zukunft : Keep the .env readable for the web user only] ******************
+Freitag 01 Januar 2027  02:13:06 +0100 (0:00:00.228)       0:13:54.719 ********
+ok: [localhost]
+
+TASK [zukunft : Run all tests, which recreates the database in dev and takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test.log] ***
+Freitag 01 Januar 2027  02:13:07 +0100 (0:00:00.233)       0:13:54.953 ********
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC POLL on localhost: jid=j632619244051.169152 started=True finished=False
+ASYNC OK on localhost: jid=None
+changed: [localhost]
+
+TASK [zukunft : Check the installed pod without a change of its database] ******
+Freitag 01 Januar 2027  03:35:03 +0100 (1:21:56.093)       1:35:51.046 ********
+ok: [localhost]
+
+TASK [zukunft : Load the full initial setup data, which takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test_full_load.log] ***
+Freitag 01 Januar 2027  11:05:29 +0100 (7:30:26.524)       9:06:17.571 ********
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC POLL on localhost: jid=j641423922425.214727 started=True finished=False
+ASYNC OK on localhost: jid=None
+changed: [localhost]
+
+TASK [zukunft : Show the end of the output of the tests if one of the scripts has stopped with an error] ***
+Freitag 01 Januar 2027  11:47:19 +0100 (0:41:50.029)       9:48:07.600 ********
+skipping: [localhost]
+
+TASK [zukunft : Show from where the users and the data of 0.0.2 are imported] ***
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.013)       9:48:07.614 ********
+ok: [localhost] => {
+    "msg": "0 json files of 0.0.2 in /home/timon, the csv with the passwords is missing"
+}
+
+TASK [zukunft : Create the temporary folder for the files of 0.0.2] ************
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.027)       9:48:07.641 ********
+skipping: [localhost]
+
+TASK [zukunft : Let only root and the web user read the temporary folder] ******
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.022)       9:48:07.663 ********
+skipping: [localhost]
+
+TASK [zukunft : Copy the json files of 0.0.2] **********************************
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.023)       9:48:07.686 ********
+skipping: [localhost]
+
+TASK [zukunft : Import the users and the data of 0.0.2] ************************
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.018)       9:48:07.705 ********
+skipping: [localhost]
+
+TASK [zukunft : Show the result of the import of 0.0.2, which never names a hash] ***
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.023)       9:48:07.728 ********
+skipping: [localhost]
+
+TASK [zukunft : Remove the temporary folder with the personal data] ************
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.022)       9:48:07.751 ********
+skipping: [localhost]
+
+TASK [zukunft : Write the pages of the pinned views with the ids of this pod] ***
+Freitag 01 Januar 2027  11:47:19 +0100 (0:00:00.019)       9:48:07.770 ********
+changed: [localhost]
+
+TASK [zukunft : Read the systemd units of the backend job scheduler] ***********
+Freitag 01 Januar 2027  11:47:24 +0100 (0:00:04.487)       9:48:12.257 ********
+ok: [localhost] => (item=zukunft-jobs.service)
+ok: [localhost] => (item=zukunft-jobs.timer)
+
+TASK [zukunft : Install the units with the web root and the web user of this pod] ***
+Freitag 01 Januar 2027  11:47:24 +0100 (0:00:00.613)       9:48:12.870 ********
+changed: [localhost] => (item=zukunft-jobs.service)
+changed: [localhost] => (item=zukunft-jobs.timer)
+
+TASK [zukunft : Activate the new units] ****************************************
+Freitag 01 Januar 2027  11:47:25 +0100 (0:00:00.915)       9:48:13.786 ********
+
+RUNNING HANDLER [zukunft : Reload systemd] *************************************
+Freitag 01 Januar 2027  11:47:25 +0100 (0:00:00.005)       9:48:13.791 ********
+ok: [localhost]
+
+TASK [zukunft : Enable and start the backend job timer] ************************
+Freitag 01 Januar 2027  11:47:26 +0100 (0:00:00.599)       9:48:14.390 ********
+changed: [localhost]
+
+TASK [zukunft : Check the pages of the pod by http without a form] *************
+Freitag 01 Januar 2027  11:47:27 +0100 (0:00:00.725)       9:48:15.116 ********
+ok: [localhost]
+
+TASK [zukunft : Check that the timer executes a new job, which takes up to five minutes] ***
+Freitag 01 Januar 2027  11:52:25 +0100 (0:04:58.381)       9:53:13.497 ********
+ok: [localhost]
+
+TASK [zukunft : Show the errors of the scripts, the complete output of the tests is on the pod in /var/log/zukunft/] ***
+Freitag 01 Januar 2027  11:53:16 +0100 (0:00:50.460)       9:54:03.958 ********
+ok: [localhost] => {
+    "msg": []
+}
+
+TASK [zukunft : Show the result of the install] ********************************
+Freitag 01 Januar 2027  11:53:16 +0100 (0:00:00.103)       9:54:04.061 ********
+ok: [localhost] => {
+    "msg": "zukunft.com installation finished with 2 error(s)"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=61   changed=22   unreachable=0    failed=0    skipped=23   rescued=0    ignored=0
+
+
+TASKS RECAP ********************************************************************
+Freitag 01 Januar 2027  11:53:16 +0100 (0:00:00.060)       9:54:04.121 ********
+===============================================================================
+zukunft : Check the installed pod without a change of its database --- 27026.52s
+zukunft : Run all tests, which recreates the database in dev and takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test.log  4916.09s
+zukunft : Load the full initial setup data, which takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test_full_load.log  2510.03s
+zukunft : Create the database tables and the initial users, which the db check fills with the system data - 788.65s
+zukunft : Check the pages of the pod by http without a form ----------- 298.38s
+zukunft : Check that the timer executes a new job, which takes up to five minutes -- 50.46s
+zukunft : Clone zukunft.com with the git repository outside the docroot, so that /.git cannot be downloaded -- 23.75s
+zukunft : Write the pages of the pinned views with the ids of this pod --- 4.49s
+zukunft : Install the packages that zukunft.com needs ------------------- 3.16s
+zukunft : Install the web application firewall -------------------------- 3.08s
+zukunft : Remember the settings for the uninstall ----------------------- 0.95s
+zukunft : Install the units with the web root and the web user of this pod --- 0.92s
+Gathering Facts --------------------------------------------------------- 0.88s
+zukunft : Remember the settings for the uninstall ----------------------- 0.85s
+zukunft : Enable and start the backend job timer ------------------------ 0.73s
+zukunft : Write the .env with the secrets ------------------------------- 0.63s
+zukunft : Ensure the postgres service is running ------------------------ 0.63s
+zukunft : Read the systemd units of the backend job scheduler ----------- 0.61s
+zukunft : Reload systemd ------------------------------------------------ 0.60s
+zukunft : Reload apache ------------------------------------------------- 0.58s
+[0;31m2 error(s) in the output of ansible-playbook -i deploy/ansible/install_inventory.ini -e @deploy/ansible/install_vars.yml -e @deploy/ansible/install_vault.yml -e {"zukunft_v002_dir": "/home/timon"} deploy/ansible/test.yml[0m
+
+[0;31mzukunft.com installation finished with 2 error(s)[0m

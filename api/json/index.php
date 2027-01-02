@@ -78,7 +78,7 @@ if ($db_con->is_open()) {
         // e.g. the file of the import button of the calculator editor
         // only a user who may import a file e.g. an admin, because an import can e.g. block every request
         $imp = new import();
-        if ($imp->put_permitted($msg)) {
+        if (!$imp->put_refused($msg)) {
             if ($ctrl->change_permitted($msg)) {
                 $imp->usr = $usr;
                 // one byte more than the limit is enough to refuse a body, so a huge body is never read completely
@@ -87,12 +87,13 @@ if ($db_con->is_open()) {
                 if (!$imp->body_refused($json_str, $limit_mb, $msg)) {
                     // the import writes its progress for the console, which is no part of the api answer
                     ob_start();
-                    $imp->put_json($json_str, $msg);
+                    $imp->put_json($json_str, $msg, true);
                     ob_end_clean();
                 }
                 $ctrl->get_json(json_encode([]), $msg);
             }
         } else {
+            // with the reason of put_refused, because the text without a reason asks wrongly for a post request
             $ctrl->not_permitted($msg);
         }
     } else {
@@ -119,7 +120,7 @@ if ($db_con->is_open()) {
         }
 
         // a json answer goes through the controller, an xml or csv answer is sent with its own content type
-        if ($format == url_var::EXPORT_FORMAT_JSON or !$msg->is_ok()) {
+        if ($format == url_var::EXPORT_FORMAT_JSON or !$msg->is_ok() or !array_key_exists($format, rest_ctrl::EXPORT_MIME_TYPES)) {
             $ctrl->get_json($result, $msg);
         } else {
             if (!headers_sent()) {

@@ -77,9 +77,11 @@ class source_list extends ListBase
      */
     function load_by_ids(array $ids, user_message $msg): bool
     {
-        $rest = new rest_call();
-        $json_body = $rest->api_get(self::class, [url_var::ID_LST => implode(',', $ids)], $msg);
-        $this->api_mapper($json_body);
+        if ($ids != []) {
+            $rest = new rest_call();
+            $json_body = $rest->api_get(self::class, [url_var::ID_LST => implode(',', $ids)], $msg);
+            $this->api_mapper($json_body);
+        }
         return !$this->is_empty();
     }
 

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>zukunft.com - Rechnen mit Worten (Layoutvorschlag)</title>
+    <link rel="stylesheet" href="../../../../../../external_lib/fontawesome/css/all.css">
+    <link rel="stylesheet" href="../../../../../main/resources/style/style_html.css">
+    <link rel="stylesheet" href="../../../../../../docs/design_proposal/theme.css">
+</head>
+<body class="start">
+
+<header class="top">
+    <a href="index_color_de_sample.html" class="brand"><img src="../../../../../main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com - Calc with Words"></a>
+    <nav>
+        <a href="#vote">Abstimmung</a>
+        <a href="#problems">Globale Probleme</a>
+        <a href="https://www.zukunft.com/http/docs.php?doc=idea_and_intro">Die Idee</a>
+        <a href="index_color_sample.html" class="keep" lang="en"><i class="fas fa-globe" aria-hidden="true"></i> English</a>
+        <a href="https://www.zukunft.com/http/view.php?m=login&amp;9ix=1" class="btn plain keep">Anmelden</a>
+    </nav>
+</header>
+
+<main>
+    <!-- on scroll the numbers become letters, the letters the slogan, then the title of the vote and then the problems (theme.css) -->
+    <section class="story">
+        <div class="stage">
+            <div class="intro">
+                <h1>Rechnen mit Worten</h1>
+                <p>Ein Open-Source- und Open-Data-System, das hilft, falsche Entscheidungen zu vermeiden, weil sich jede Zahl
+                    bis zu ihren Worten, ihrer Formel und ihrer Quelle zurückverfolgen lässt.</p>
+                <form action="https://www.zukunft.com/http/view.php" method="get" class="find">
+                    <input type="hidden" name="m" value="word_find">
+                    <input type="search" name="pattern" id="search-input" aria-label="Stichwort suchen" list="search-suggestions" placeholder="z.B. Klima, Gesundheit">
+                <datalist id="search-suggestions">
+                    <option value="Entscheidung">
+                    <option value="Rangliste">
+                    <option value="global">
+                    <option value="Problem">
+                    <option value="Lösung">
+                    <option value="Wörter">
+                    <option value="Klima">
+                    <option value="Gesundheit">
+                </datalist>
+                    <button type="submit" class="btn">Suchen</button>
+                </form>
+                <p class="hint">Scrollen, um die Zahlen in Worte zu verwandeln <i class="fas fa-arrow-down" aria-hidden="true"></i></p>
+            </div>
+            <section class="vote">
+                <h2><a href="../use_cases/npp_ch_vote_color_de_sample.html"><span>Neue Kernkraftwerke</span><span>in der Schweiz?</span></a></h2>
+                <div class="facts">
+                    <p class="when">Abstimmung vom 28. Februar 2027: Soll das Bauverbot aufgehoben werden?</p>
+                    <p><b>Pro: mehr Strom im Winter.</b> Ein neues Kernkraftwerk senkt den Stromimport im Winter.</p>
+                    <p><b>Kontra: zu teuer.</b> Ein neues Kernkraftwerk rechnet sich nicht ohne Staatshilfe.</p>
+                    <table>
+                        <tr><th>Annahmen von</th><th>Investition in Mrd. CHF</th><th>Stromrechnung pro Haushalt in CHF/a</th><th>Entscheid nur nach Kosten</th></tr>
+                        <tr><td>economiesuisse</td><td>17.3</td><td>1'255</td><td>Unentschieden</td></tr>
+                        <tr><td>Neuere Projekte</td><td>24.3</td><td>1'276</td><td>Nein</td></tr>
+                        <tr><td>Akademien Schweiz</td><td>42.6</td><td>1'334</td><td>Nein</td></tr>
+                    </table>
+                    <p class="note">Ohne neues Kernkraftwerk: 1'247 CHF/a. Ergebnisse für 2050.</p>
+                    <a href="../use_cases/npp_ch_vote_color_de_sample.html" class="btn">Selbst rechnen</a>
+                </div>
+            </section>
+            <section class="brackets">
+                <div class="head">
+                    <h2>Die 5 größten globalen Probleme</h2>
+                    <p>Potenzieller Verlust in Billionen EUR und eine vorgeschlagene Lösung. Alle Zahlen sind frühe Annahmen mit großer Bandbreite.</p>
+                </div>
+                <a href="../start_page/start_page_dlc_3_dlv_1_dla_table_color_de_sample.html" style="--r:0"><span>Populismus</span><small><i style="--v:1.000"></i><b>5.86</b> Ausblenden mit einem Klick</small></a>
+                <a href="../start_page/start_page_dlc_3_dlv_1_dla_table_color_de_sample.html" style="--r:1"><span>Gesundheit</span><small><i style="--v:0.939"></i><b>5.5</b> Gesundheitssteuern</small></a>
+                <a href="../start_page/start_page_dlc_3_dlv_1_dla_table_color_de_sample.html" style="--r:2"><span>Globale Erwärmung</span><small><i style="--v:0.375"></i><b>2.2</b> Öffentliche CBAM-Berechnung</small></a>
+                <a href="../start_page/start_page_dlc_3_dlv_1_dla_table_color_de_sample.html" style="--r:3"><span>Armut</span><small><i style="--v:0.341"></i><b>2</b> Armutsforschung</small></a>
+                <a href="../start_page/start_page_dlc_3_dlv_1_dla_table_color_de_sample.html" style="--r:4"><span>Desinformation</span><small><i style="--v:0.304"></i><b>1.78</b> Plattformregulierung</small></a>
+            </section>
+            <!-- letters: written by build_letters.php -->
+<div class="letters" aria-hidden="true" style="--half:4.403">
+<span class="t" style="--a:0.273;--b:0.000;--k:0.85;--o:3.25;--d:0.18;--f:19;--g:62;--q:0;--p:0.000"><i>0</i><b>N</b></span>
+<span class="s t" style="--a:0.520;--b:0.034;--k:1.10;--o:0.00;--d:0.58;--s:7.751;--q:0;--p:0.686"><i>2</i><b>e</b></span>
+<span class="t l" style="--a:0.035;--b:0.814;--k:0.85;--o:0.00;--d:0.19;--f:33;--g:81;--q:0;--p:1.194;--r:0;--e:1.658"><i>1.</i><b>u</b></span>
+<span class="s t" style="--a:0.018;--b:0.442;--k:0.75;--o:1.36;--d:0.22;--s:0.618;--q:0;--p:1.737"><i>6</i><b>e</b></span>
+<span class="t" style="--a:0.287;--b:0.828;--k:1.10;--o:0.79;--d:0.57;--f:11;--g:26;--q:0;--p:2.465"><i>2</i><b>K</b></span>
+<span class="t l" style="--a:0.045;--b:0.656;--k:1.10;--o:1.35;--d:0.68;--f:81;--g:25;--q:0;--p:3.048;--r:4;--e:0.641"><i>3</i><b>e</b></span>
+<span class="t l" style="--a:0.018;--b:0.442;--k:0.75;--o:0.00;--d:0.91;--f:91;--g:11;--q:0;--p:3.556;--r:2;--e:5.609"><i>4</i><b>r</b></span>
+<span class="s t l" style="--a:0.785;--b:0.834;--k:1.00;--o:0.80;--d:0.17;--s:8.259;--q:0;--p:3.917;--r:1;--e:2.133"><i>5</i><b>n</b></span>
+<span class="t" style="--a:0.770;--b:0.216;--k:1.10;--o:0.56;--d:0.03;--f:43;--g:82;--q:0;--p:4.463"><i>1</i><b>k</b></span>
+<span class="t l" style="--a:0.775;--b:0.464;--k:0.85;--o:0.80;--d:0.63;--f:81;--g:80;--q:0;--p:4.962;--r:3;--e:0.599"><i>2</i><b>r</b></span>
+<span class="t l" style="--a:0.018;--b:0.442;--k:0.75;--o:0.56;--d:0.00;--f:57;--g:7;--q:0;--p:5.323;--r:2;--e:1.932"><i>2.</i><b>a</b></span>
+<span class="t l" style="--a:0.515;--b:0.424;--k:1.35;--o:1.36;--d:0.83;--f:83;--g:19;--q:0;--p:5.830;--r:4;--e:2.405"><i>8</i><b>f</b></span>
+<span class="t l" style="--a:0.520;--b:0.034;--k:1.10;--o:1.12;--d:0.20;--f:25;--g:24;--q:0;--p:6.176;--r:1;--e:4.514"><i>2</i><b>t</b></span>
+<span class="t l" style="--a:0.295;--b:0.470;--k:1.00;--o:1.91;--d:0.10;--f:80;--g:78;--q:0;--p:6.534;--r:2;--e:4.334"><i>5</i><b>w</b></span>
+<span class="t l" style="--a:0.273;--b:0.000;--k:0.85;--o:1.35;--d:0.67;--f:67;--g:88;--q:0;--p:7.302;--r:2;--e:2.692"><i>0</i><b>e</b></span>
+<span class="s t l" style="--a:0.515;--b:0.424;--k:1.35;--o:0.00;--d:0.51;--s:7.032;--q:0;--p:7.810;--r:4;--e:3.281"><i>1.</i><b>r</b></span>
+<span class="t" style="--a:0.045;--b:0.656;--k:1.10;--o:1.91;--d:0.87;--f:52;--g:9;--q:0;--p:8.171"><i>4</i><b>k</b></span>
+<span class="s t" style="--a:0.522;--b:0.822;--k:0.75;--o:0.00;--d:0.80;--s:2.660;--q:0;--p:8.670"><i>5.</i><b>e</b></span>
+<span class="t l" style="--a:0.295;--b:0.470;--k:1.00;--o:0.79;--d:0.42;--f:79;--g:15;--q:1;--p:0.000;--r:0;--e:2.454"><i>2</i><b>i</b></span>
+<span class="s t l" style="--a:0.003;--b:0.002;--k:1.35;--o:0.80;--d:0.38;--s:3.168;--q:1;--p:0.241;--r:2;--e:7.351"><i>8</i><b>n</b></span>
+<span class="t l" style="--a:0.522;--b:0.822;--k:0.75;--o:0.80;--d:0.97;--f:72;--g:5;--q:1;--p:1.007;--r:1;--e:2.679"><i>5</i><b>d</b></span>
+<span class="t l" style="--a:0.045;--b:0.656;--k:1.10;--o:0.00;--d:0.65;--f:62;--g:89;--q:1;--p:1.547;--r:1;--e:3.765"><i>1'</i><b>e</b></span>
+<span class="t l" style="--a:0.792;--b:0.014;--k:0.75;--o:2.47;--d:0.07;--f:42;--g:8;--q:1;--p:2.055;--r:2;--e:3.973"><i>5</i><b>r</b></span>
+<span class="t" style="--a:0.515;--b:0.268;--k:0.85;--o:0.00;--d:0.40;--f:75;--g:21;--q:1;--p:2.636"><i>8'</i><b>S</b></span>
+<span class="s t" style="--a:0.775;--b:0.464;--k:0.85;--o:0.00;--d:0.21;--s:1.126;--q:1;--p:3.179"><i>2.</i><b>c</b></span>
+<span class="s t l" style="--a:0.273;--b:0.000;--k:0.85;--o:1.91;--d:0.99;--s:1.568;--q:1;--p:3.621;--r:1;--e:3.219"><i>0'</i><b>h</b></span>
+<span class="t" style="--a:0.263;--b:0.644;--k:0.75;--o:0.79;--d:0.41;--f:52;--g:79;--q:1;--p:4.167"><i>2</i><b>w</b></span>
+<span class="t l" style="--a:0.287;--b:0.828;--k:1.10;--o:1.35;--d:0.16;--f:50;--g:73;--q:1;--p:4.935;--r:1;--e:0.613"><i>7</i><b>e</b></span>
+<span class="t l" style="--a:0.515;--b:0.268;--k:0.85;--o:1.91;--d:0.93;--f:27;--g:18;--q:1;--p:5.443;--r:1;--e:4.273"><i>6</i><b>i</b></span>
+<span class="t" style="--a:0.750;--b:0.664;--k:1.35;--o:0.00;--d:0.87;--f:79;--g:4;--q:1;--p:5.684"><i>1</i><b>z</b></span>
+<span class="t" style="--a:0.785;--b:0.834;--k:1.00;--o:0.00;--d:0.20;--f:4;--g:22;--q:1;--p:6.138"><i>4.</i><b>?</b></span>
+<span class="l" style="--a:0.792;--b:0.014;--k:0.75;--o:1.35;--d:0.63;--f:70;--g:63;--r:0;--e:0.000"><i>2</i><b>P</b></span>
+<span class="l" style="--a:0.273;--b:0.000;--k:0.85;--o:3.81;--d:1.00;--f:37;--g:70;--r:0;--e:0.591"><i>0</i><b>o</b></span>
+<span class="l" style="--a:0.792;--b:0.014;--k:0.75;--o:0.00;--d:0.54;--f:7;--g:23;--r:0;--e:1.121"><i>4</i><b>p</b></span>
+<span class="l" style="--a:0.770;--b:0.216;--k:1.10;--o:0.00;--d:0.42;--f:48;--g:14;--r:0;--e:2.201"><i>2</i><b>l</b></span>
+<span class="l" style="--a:0.292;--b:0.216;--k:1.35;--o:0.56;--d:0.83;--f:34;--g:20;--r:0;--e:2.695"><i>4.</i><b>s</b></span>
+<span class="s l" style="--a:0.273;--b:0.000;--k:0.85;--o:0.00;--d:0.88;--s:3.934;--r:0;--e:3.164"><i>8'</i><b>m</b></span>
+<span class="l" style="--a:0.515;--b:0.424;--k:1.35;--o:0.80;--d:0.02;--f:59;--g:8;--r:0;--e:4.002"><i>7</i><b>u</b></span>
+<span class="l" style="--a:0.037;--b:0.200;--k:1.00;--o:0.56;--d:0.21;--f:68;--g:12;--r:0;--e:4.545"><i>7.</i><b>s</b></span>
+<span class="l" style="--a:0.515;--b:0.268;--k:0.85;--o:0.79;--d:0.92;--f:77;--g:91;--r:1;--e:0.000"><i>8</i><b>G</b></span>
+<span class="l" style="--a:0.263;--b:0.644;--k:0.75;--o:1.35;--d:0.43;--f:61;--g:83;--r:1;--e:1.121"><i>4</i><b>s</b></span>
+<span class="l" style="--a:0.750;--b:0.664;--k:1.35;--o:0.56;--d:0.33;--f:82;--g:66;--r:1;--e:1.590"><i>2.</i><b>u</b></span>
+<span class="l" style="--a:0.287;--b:0.828;--k:1.10;--o:0.00;--d:0.82;--f:28;--g:74;--r:2;--e:0.000"><i>1'</i><b>G</b></span>
+<span class="l" style="--a:0.295;--b:0.470;--k:1.00;--o:0.00;--d:0.76;--f:85;--g:15;--r:2;--e:0.613"><i>1'</i><b>l</b></span>
+<span class="l" style="--a:0.003;--b:0.002;--k:1.35;--o:1.36;--d:0.51;--f:43;--g:13;--r:2;--e:0.866"><i>6</i><b>o</b></span>
+<span class="l" style="--a:0.792;--b:0.014;--k:0.75;--o:0.56;--d:0.22;--f:71;--g:65;--r:2;--e:1.396"><i>1'</i><b>b</b></span>
+<span class="l" style="--a:0.273;--b:0.000;--k:0.85;--o:2.69;--d:0.45;--f:91;--g:66;--r:2;--e:2.439"><i>0</i><b>l</b></span>
+<span class="l" style="--a:0.295;--b:0.470;--k:1.00;--o:1.35;--d:0.26;--f:29;--g:64;--r:2;--e:3.420"><i>5</i><b>E</b></span>
+<span class="l" style="--a:0.545;--b:0.634;--k:1.00;--o:1.36;--d:0.79;--f:22;--g:21;--r:2;--e:5.102"><i>6</i><b>ä</b></span>
+<span class="l" style="--a:0.263;--b:0.644;--k:0.75;--o:0.00;--d:0.29;--f:11;--g:6;--r:2;--e:5.970"><i>1'</i><b>m</b></span>
+<span class="l" style="--a:0.045;--b:0.656;--k:1.10;--o:0.79;--d:0.42;--f:59;--g:78;--r:2;--e:6.808"><i>3</i><b>u</b></span>
+<span class="l" style="--a:0.520;--b:0.034;--k:1.10;--o:1.68;--d:0.88;--f:59;--g:25;--r:2;--e:7.897"><i>0</i><b>g</b></span>
+<span class="l" style="--a:0.037;--b:0.200;--k:1.00;--o:0.00;--d:0.36;--f:28;--g:78;--r:3;--e:0.000"><i>1</i><b>A</b></span>
+<span class="l" style="--a:0.545;--b:0.634;--k:1.00;--o:0.00;--d:0.13;--f:63;--g:10;--r:3;--e:0.960"><i>2</i><b>m</b></span>
+<span class="l" style="--a:0.292;--b:0.216;--k:1.35;--o:0.00;--d:0.21;--f:50;--g:72;--r:3;--e:1.798"><i>2</i><b>u</b></span>
+<span class="s l" style="--a:0.263;--b:0.644;--k:0.75;--o:1.91;--d:0.28;--s:5.013;--r:3;--e:2.341"><i>7</i><b>t</b></span>
+<span class="l" style="--a:0.003;--b:0.002;--k:1.35;--o:0.00;--d:0.20;--f:90;--g:85;--r:4;--e:0.000"><i>5.</i><b>D</b></span>
+<span class="l" style="--a:0.792;--b:0.014;--k:0.75;--o:1.91;--d:0.42;--f:42;--g:8;--r:4;--e:1.149"><i>8</i><b>s</b></span>
+<span class="l" style="--a:0.292;--b:0.216;--k:1.35;--o:1.36;--d:0.42;--f:66;--g:12;--r:4;--e:1.618"><i>3</i><b>i</b></span>
+<span class="l" style="--a:0.287;--b:0.828;--k:1.10;--o:1.91;--d:0.48;--f:27;--g:8;--r:4;--e:1.859"><i>6</i><b>n</b></span>
+<span class="s l" style="--a:0.035;--b:0.814;--k:0.85;--o:1.36;--d:0.76;--s:6.502;--r:4;--e:2.751"><i>3</i><b>o</b></span>
+<span class="l" style="--a:0.545;--b:0.634;--k:1.00;--o:0.56;--d:0.36;--f:69;--g:23;--r:4;--e:3.642"><i>5.</i><b>m</b></span>
+<span class="l" style="--a:0.273;--b:0.000;--k:0.85;--o:0.79;--d:0.86;--f:68;--g:15;--r:4;--e:4.480"><i>7</i><b>a</b></span>
+<span class="s l" style="--a:0.037;--b:0.200;--k:1.00;--o:1.36;--d:0.92;--s:7.393;--r:4;--e:4.987"><i>3</i><b>t</b></span>
+<span class="s l" style="--a:0.770;--b:0.216;--k:1.10;--o:1.12;--d:0.98;--s:4.772;--r:4;--e:5.345"><i>1</i><b>i</b></span>
+<span class="l" style="--a:0.750;--b:0.664;--k:1.35;--o:1.36;--d:0.90;--f:43;--g:84;--r:4;--e:5.586"><i>4</i><b>o</b></span>
+<span class="s l" style="--a:0.515;--b:0.268;--k:0.85;--o:1.35;--d:0.06;--s:2.114;--r:4;--e:6.116"><i>2</i><b>n</b></span>
+<span class="s" style="--a:0.520;--b:0.034;--k:1.10;--o:0.56;--d:0.56;--s:0.000"><i>0</i><b>R</b></span>
+<span class="s" style="--a:0.035;--b:0.814;--k:0.85;--o:0.80;--d:0.79;--s:5.591"><i>6</i><b>W</b></span>
+</div>
+<!-- letters end -->
+        </div>
+        <span id="vote"></span>
+        <span id="problems"></span>
+    </section>
+
+    <div class="body">
+        <section>
+            <h2>Was Rechnen mit Worten bedeutet</h2>
+            <p>Eine Zahl allein sagt nichts. Mit Worten lässt sie sich verstehen, prüfen und in einer Berechnung verwenden.</p>
+        <figure class="calc">
+            <p><b>Schweiz</b> <b>2020</b></p>
+            <div><i></i><span><b>Bevölkerung</b></span><span class="figure">8'700'000</span></div>
+            <div><i>÷</i><span><b>Fläche</b> in km²</span><span class="figure">41'285</span></div>
+            <div class="result"><i>=</i><span><b>Bevölkerungsdichte</b></span><span class="figure">211</span></div>
+            <figcaption>Die Worte sagen, was jede Zahl bedeutet. So kann jeder das Ergebnis prüfen oder eine Annahme ändern.</figcaption>
+        </figure>
+        </section>
+
+        <section>
+            <h2>Weitere Beispiele</h2>
+            <p>Ändern Sie eine Annahme und sehen Sie, wie sich das Ergebnis verschiebt.</p>
+            <div class="tools">
+                <a href="../start_page/start_page_dlc_3_dlv_1_dla_table_color_de_sample.html"><i class="fas fa-globe" aria-hidden="true"></i><span><b>Alle globalen Probleme</b>Die Tabelle mit allen Problemen, ihren Lösungen und der Bandbreite der Zahlen</span></a>
+                <a href="https://www.zukunft.com/http/view.php?m=16&amp;id=-3849"><i class="fas fa-solar-panel" aria-hidden="true"></i><span><b>PV und Klima</b>Die Auswirkungen einer lokalen Photovoltaikanlage auf die Emissionen der Klimagase</span></a>
+                <a href="https://www.zukunft.com/http/view.php?m=16&amp;id=-4851"><i class="fas fa-chart-pie" aria-hidden="true"></i><span><b>Portfolioaufteilung</b>Die Aufteilung eines Anlageportfolios Schritt für Schritt, unter Berücksichtigung der Handelseinheiten</span></a>
+                <a href="https://www.zukunft.com/http/view.php?m=16&amp;id=-5599"><i class="fas fa-chart-line" aria-hidden="true"></i><span><b>Unternehmensblatt</b>Eine Aktie kaufen, halten oder verkaufen? Fünf Bewertungsmethoden am Beispiel ABB</span></a>
+            </div>
+        </section>
+    </div>
+
+    <section class="early">
+        <div>
+            <h2>Das ist die frühe Version 0.0.3</h2>
+            <p>Erwarten Sie noch keine vollständige Datenbank. Fehlt ein Stichwort, können Sie es hinzufügen, z.B. auf
+                Grundlage von Wikipedia oder Wikidata. Um Daten zu ändern, brauchen Sie ein Konto.</p>
+        </div>
+        <div>
+            <a href="https://www.zukunft.com/http/view.php?m=signup&amp;9ix=1" class="btn">Registrieren</a>
+            <a href="https://www.zukunft.com/http/view.php?m=login&amp;9ix=1" class="btn plain">Anmelden</a>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <nav id="languages" aria-label="Sprachen"><a href="index_color_sample.html">English</a><span aria-current="page">Deutsch</span><a href="https://www.zukunft.com/index_it.html">Italiano</a><a href="https://www.zukunft.com/index_fr.html">Français</a><a href="https://www.zukunft.com/index_es.html">Español</a><a href="https://www.zukunft.com/index_zh.html">漢語</a><a href="https://www.zukunft.com/index_ar.html">العربية</a></nav>
+    <nav aria-label="Über"><a href="https://www.zukunft.com/http/about.php">Über</a><a href="https://www.zukunft.com/http/docs.php?doc=privacy_policy">Datenschutz</a></nav>
+    <p>Alle strukturierten Daten stehen unter der <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0</a> Lizenz, sofern nicht anders angegeben, und der <a href="https://github.com/zukunft/zukunft.com">Programmcode</a> unter der <a href="https://www.gnu.org/licenses/agpl.html">AGPL3</a> Lizenz.</p>
+</footer>
+
+</body>
+</html>

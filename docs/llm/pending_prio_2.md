@@ -1,5 +1,58 @@
 # pending prio 2
 
+## small points of the install
+
+moved from `docs/llm/pending.md`, "open issues of the install log"; the numbers are from
+`docs/llm/exe-log/2026-12-30_install_log.txt` and, for the jobs, from `docs/llm/exe-log/2026-12-30_jobs.txt`
+
+- first run of `test.php`: it has no error on a new pod, so remove this uncounted run and its TODO from `testZukunft` in
+  `script/install.sh`, which saves about 26 minutes per install; test: the install runs `test.php` once and counts its
+  errors
+- unique names of the log functions, to be solved before the first upgrade of a pod with the unique name: the setup sql
+  has a unique name and code id for `sys_log_functions`, so a new row in `sys_log_functions.csv` fails if a pod has already
+  added a function with this name, because `sql_db::load_db_code_link_file` searches only the id; search also the name
+- slow job: the `value_update` job of an import takes up to 30 minutes, and nearly all of this time is waiting for the
+  database: in `docs/llm/exe-log/2026-12-30_jobs.txt` `term_list_by_ids` needs 988 of 1731 sec of all statements, with
+  44 ms per call and 22370 calls, because each value of the job has its own `formula_cache` and
+  `formula_cache::operand_names` reads the terms of a formula once with and once without prior; read the terms of a
+  formula once per job
+- slow pages: `pod_check.php` waits up to 32 sec for a page with a calculator, e.g. `view.php?m=16&id=-4851`, and 18 sec
+  for the first page `view.php?m=entry_view`; measure what takes the time before anything is changed
+- uncounted stop of the full load: `test/test_full_load.php` writes the summary of its tests before the import, so if it
+  ends during the import with the exit code 0, the direct, the docker and the ansible install count no error; write only
+  one summary after the import (`dsp_result`, without the reset of `$sys->errors` and `$sys->error_texts` before the
+  import), so that the existing check for a missing summary finds the stop; test: a full load that ends during the import
+  with the exit code 0 is one error, and an error of the tests and one of the import are both counted once
+
+## a list in the url of a page
+
+a list in the url, e.g. `id[]=1`, stops the page with a php type error for each field that a `url_mapper` of
+`src/main/php/web` takes without a type check, e.g. the id (`db_object`), the usage (`sandbox_named`), the plural of a
+verb, the url of a source and the user name; the name, description and plural of a word and a triple and the from and to
+phrase of a triple are checked
+
+- llm: drop the lists once where the url enters (`http/view.php`, `$url_array`) instead of a check per field, and remove
+  the `!is_array` checks of `triple`, `word` and `sandbox_named`; check first that no form posts a list; test: a url with
+  a list for the id and the name shows the page like without these fields
+
+## the direct log of a link change
+
+`change_link::add` is called only by functions that no code calls (`log_link_add` and `log_del_link` of `sandbox_link` and
+`triple`, `log_link_add`, `log_link_upd` and `log_link_del` of `ref`, `log_link` and `log_unlink` of `component`), because
+the link changes are logged by the sql functions (`sql_creator::sql_func_log_link`)
+
+- developer: decide if these functions are removed (recommended) or kept
+- llm, if kept: `change_link::db_fields` counts only ids > 0, so the add of a triple without a from phrase and the add of
+  one with a triple as from phrase get the same statement name but another sql; count each id that is not 0
+
+## the database reads of the pod setting check of a value save
+
+since #619 `value_base::is_pod_setting_denied` reads the phrases of the group from the database (`group_by_id` and
+twice `phrase_list_by_ids_fast`) for each save of a value with a group id by a user who is no admin, also for each
+value of an import (`value_list.php:1412`), so 3 more reads per value; the group id holds the phrase ids, so the check
+could compare them with the ids of the phrases of `triples::CONFIG_SYSTEM_PATH` without a read; a rights check, so the
+developer decides; the pod settings of `value_tests` and `value_read_tests` must stay green
+
 ## the user in the api json of the result list
 
 `api/resultList/index.php` calls `$lst->api_json(...)` twice without the requesting user, unlike `api/valueList`, which
@@ -4758,18 +4811,15 @@ pinned views with its own ids (`install_steps_tests` compares only the debian pa
 ansible role (`main.yml`, `defaults/main.yml`, `README.md`) says that `test/test.php` recreates the database, which it
 does only on a dev pod (`all_tests::db_reset_allowed`, `RESET_DB` is false for a test pod).
 
-## the 405 of a delete with the pod headers
+## the id in the api path
 
-Added on 2026-12-11 (`docs/llm/dev-log/2026-12-10_pod_secret.md`): on the developer pod a DELETE of `api/word/0` with the
-headers of the own frontend (`rest_call::frontend_headers`, here with a wrong pod secret) gets the status 405 in less
-than a millisecond, so from the web server before php, whereas the same DELETE without the headers gets the 401 of the
-api (`api_tests::run_session_check`); the api itself never answers 405. Until it is reviewed,
-`api_tests::run_own_frontend` allows both 401 and 405 for "... and its change is refused without session"
-(`HTTP_METHOD_NOT_ALLOWED`). To review: compare the answer of both DELETEs with `curl -si` (the `Server:` and `Allow:`
-lines and the body), find the web server rule that refuses the request and decide if a delete of the own frontend
-must reach the api; then the test expects 401 only again. The positive twin "... and its change passes the session
-check" checks only that the answer has no refusal text of the api, so a 405 of the web server would pass it too, and
-it should also check the status.
+the api takes the id as the url var `id` e.g. `api/word/?id=1` for the read, the update and the delete of a word, because
+apache has no rule that passes a path like `api/word/1` to `api/word/index.php`
+
+- llm: `rest_call::api_put` sends the id only in the body, so add it to the url before `db_object::update` calls the api
+  ("TODO Prio 2 activate api call")
+- llm: name the id and the name in `zukunft_com_api.yaml` as query parameters instead of the paths `/word/{id}` and
+  `/word/{name}`, also for the other objects
 
 ## the pod secret on a redirect of the own pod
 
@@ -4910,6 +4960,8 @@ Added on 2026-12-25:
 - `db/setup/mysql/db_create_database.sql` changes the table `config` instead of creating the database
 - the trigger on `users` protects only the profile, so the user of the pod can change the password and the email of an
   admin
+- `sandbox::changer` and `sandbox_multi::changer` return 0 also after a failed read, so e.g. `hand_over` and
+  `used_by_someone_else` assume that no other user has changed the object
 
 ## a switch for the user row of a new ip
 

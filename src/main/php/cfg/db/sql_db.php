@@ -888,7 +888,7 @@ class sql_db
     function retry_delay(): int
     {
         global $cfg;
-        if ($this->reconnect_delay = 0) {
+        if ($this->reconnect_delay == 0) {
             $this->reconnect_delay = $cfg->get_by([words::DATABASE, words::RETRY, triples::START_DELAY], def::FALLBACK_RETRY);
         } else {
             $max_delay = $cfg->get_by([words::DATABASE, words::RETRY, triples::MAX_DELAY], def::FALLBACK_RETRY);
@@ -1559,60 +1559,28 @@ class sql_db
             $log_txt->echo_text_log('Create the code links');
             $this->db_fill_code_links($sys_msg);
             $cac = new data_object($usr);
-            $sys->load_type_lists($db_con, $sys_msg);
+            // the types with their own message, because a type row is mapped only with an ok message, so an error of
+            // a code link row above would leave every type list empty (see docs/llm/dependent-errors.md)
+            $typ_msg = new user_message($usr);
+            $typ_ok = $sys->load_type_lists($db_con, $typ_msg);
+            if (!$typ_ok) {
+                log_err_msg('the type lists ' . implode(', ', $sys->typ_lst->empty_lists())
+                    . ' are empty after the code links of the database setup', $typ_msg);
+            }
+            $sys_msg->merge($typ_msg);
 
             // update the sql sequences
             $this->check_sequences();
             // after the reload of the functions, whose id an entry takes, and the sequence of a new function
             $sys->sys_log_ready = true;
 
-            // reload the base configuration
-            // TODO Prio 3 review
-            $job = new job($usr);
-            $job->set_type(job_types::BASE_IMPORT, $usr);
-            $job->priority = job_statuum::PRIO_HIGHEST;
-            $job->set_working($usr);
-            $job->save($sys_msg);
-
-            $import = new import_file();
-            $this->import_verbs($usr, $sys_msg);
-            $import->import_system_data($usr, $sys_msg);
-            $this->create_internal_words($usr, $sys_msg);
-            $import->import_config_yaml($usr, $sys_msg);
-            // load the view unit-test sample data once the system config it references is in place
-            $import->import_sample_view_data($usr, $sys_msg);
-            $import->import_pod_config($usr, $sys_msg);
-            // the use cases come last, because they build on the phrases of the start page
-            $import->import_use_case_data($usr, $sys_msg);
-            // followed only by the system data added after the test ids have been pinned
-            $import->import_system_data_appended($usr, $sys_msg);
-            // and the use cases that build on the appended system data e.g. the calculator keywords
-            $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_APPENDED);
-            // the XBRL fileset of a company as the last big import, because it adds about 700 words and
-            // 2900 triples, which would shift every later id
-            $import->import_xbrl_data($usr, $sys_msg);
-            // followed only by the use cases added after it, whose phrases get the next free ids, so that no id of
-            // the XBRL fileset moves e.g. the format of the bank csv
-            $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_AFTER_XBRL);
-            // with its own message, because after a message of an import the job would not be saved
-            $job_msg = new user_message($usr);
-            $job->set_done($usr);
-            $job->save($job_msg);
-            $sys_msg->merge($job_msg);
-            // a types api call during the imports may have cached the system phrases without the
-            // symbol triples imported after it e.g. "g/kWh is symbol for gram per kWh"
-            new db_cache(user::system())->del_types($sys_msg);
-
-            // add the admin users if defined in the env file
-            $this->add_admin_users_from_env($sys_msg, $usr);
-
-            $this->db_check_missing_owner($sys_msg);
-
-            $msg->merge($sys_msg);
-
-            $msk_lnk = new term_view($usr);
-            $msk_lnk->set_math_start();
-            $msk_lnk->save($msg);
+            // with incomplete type lists each import would repeat the error above for every row e.g. of a phrase type
+            if ($typ_ok) {
+                $this->setup_db_data($usr, $sys_msg, $msg);
+            } else {
+                $sys_msg->add(msg_id::IMPORT_STEP_SKIPPED, [msg_id::VAR_NAME => job_types::BASE_IMPORT], true);
+                $msg->merge($sys_msg);
+            }
 
             // remove the test dataset for a clean database
             // TODO Prio 2 use the user message object instead of a string
@@ -1638,6 +1606,67 @@ class sql_db
             $msg->merge($sys_msg);
         }
         return $msg->is_ok();
+    }
+
+    /**
+     * import the data of a new database within the base import job: the system data, the config, the use cases,
+     * the XBRL fileset, the admin users of the env file and the math start view; each step names its types
+     * e.g. the phrase type of a word, so it is called only with complete type lists (see setup_db_empty)
+     *
+     * @param user $usr the system user who owns the imported data
+     * @param user_message $sys_msg the setup message with the system user to collect the problems of all steps
+     * @param user_message $msg the message of the caller, which gets the setup message and saves the math start view
+     * @return void
+     */
+    private function setup_db_data(user $usr, user_message $sys_msg, user_message $msg): void
+    {
+        // reload the base configuration
+        // TODO Prio 3 review
+        $job = new job($usr);
+        $job->set_type(job_types::BASE_IMPORT, $usr);
+        $job->priority = job_statuum::PRIO_HIGHEST;
+        $job->set_working($usr);
+        $job->save($sys_msg);
+
+        $import = new import_file();
+        $this->import_verbs($usr, $sys_msg);
+        $import->import_system_data($usr, $sys_msg);
+        $this->create_internal_words($usr, $sys_msg);
+        $import->import_config_yaml($usr, $sys_msg);
+        // load the view unit-test sample data once the system config it references is in place
+        $import->import_sample_view_data($usr, $sys_msg);
+        $import->import_pod_config($usr, $sys_msg);
+        // the use cases come last, because they build on the phrases of the start page
+        $import->import_use_case_data($usr, $sys_msg);
+        // followed only by the system data added after the test ids have been pinned
+        $import->import_system_data_appended($usr, $sys_msg);
+        // and the use cases that build on the appended system data e.g. the calculator keywords
+        $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_APPENDED);
+        // the XBRL fileset of a company as the last big import, because it adds about 700 words and
+        // 2900 triples, which would shift every later id
+        $import->import_xbrl_data($usr, $sys_msg);
+        // followed only by the use cases added after it, whose phrases get the next free ids, so that no id of
+        // the XBRL fileset moves e.g. the format of the bank csv
+        $import->import_use_case_data($usr, $sys_msg, false, files::USE_CASE_FILES_AFTER_XBRL);
+        // with its own message, because after a message of an import the job would not be saved
+        $job_msg = new user_message($usr);
+        $job->set_done($usr);
+        $job->save($job_msg);
+        $sys_msg->merge($job_msg);
+        // a types api call during the imports may have cached the system phrases without the
+        // symbol triples imported after it e.g. "g/kWh is symbol for gram per kWh"
+        new db_cache(user::system())->del_types($sys_msg);
+
+        // add the admin users if defined in the env file
+        $this->add_admin_users_from_env($sys_msg, $usr);
+
+        $this->db_check_missing_owner($sys_msg);
+
+        $msg->merge($sys_msg);
+
+        $msk_lnk = new term_view($usr);
+        $msk_lnk->set_math_start();
+        $msk_lnk->save($msg);
     }
 
     /**
@@ -3414,6 +3443,7 @@ class sql_db
     ): \PgSql\Result|mysqli_result|bool|null
     {
         global $debug;
+        global $sys;
 
         // trace the caller description at its named db level, so '&debug=6' shows all writes and
         // '&debug=7' all reads; the raw sql itself is only shown in the depth range from '&debug=11'
@@ -3433,6 +3463,7 @@ class sql_db
         }
 
         // sql db selector
+        $start = microtime(true);
         if ($this->db_type == sql_db::POSTGRES) {
             // Postgres part
             $this->use_role_for($sql);
@@ -3451,6 +3482,8 @@ class sql_db
         } else {
             throw new Exception('Unknown database type "' . $this->db_type . '"');
         }
+        // for the slowest statements of a job (job_runner); not yet set e.g. at the start of the program
+        $sys?->times->add_sql($sql_name, microtime(true) - $start);
 
         return $result;
     }

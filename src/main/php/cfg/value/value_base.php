@@ -272,6 +272,9 @@ class value_base extends sandbox_value
     public bool $set_default = false;     // true if an admin saves the value as the default of all users (see save_as_default)
     public bool $recalc_on_save = true;   // false for an import, which brings the results with its file (see is_recalc_needed)
 
+    // true if only the own fields of the user are left, because the value of the owner is private (see reduce_to_readable)
+    private bool $own_only = false;
+
 
     /*
      * construct and map
@@ -320,6 +323,7 @@ class value_base extends sandbox_value
         $this->usr_value = '';
         $this->set_default = false;
         $this->recalc_on_save = true;
+        $this->own_only = false;
     }
 
     /**
@@ -355,6 +359,8 @@ class value_base extends sandbox_value
         }
         $result = parent::row_mapper_sandbox_multi($db_row, $msg, $ext, $load_std, $allow_usr_protect, $id_fld, $one_id_fld);
         if ($result) {
+            // the row has again the fields of the owner
+            $this->own_only = false;
             if (array_key_exists($this::FLD_VALUE, $db_row)) {
                 $this->set_value($db_row[$this::FLD_VALUE]);
             } elseif (array_key_exists($this::FLD_VALUE_TEXT, $db_row)) {
@@ -388,12 +394,12 @@ class value_base extends sandbox_value
     {
         $lib = new library();
 
-        parent::api_mapper($api_json, $msg);
-
-        // make sure that there are no unexpected leftovers but keep the user
+        // make sure that there are no unexpected leftovers before mapping, while keeping the user
         // TODO Prio 2 check that it is always moved to sandbox object
         // TODO Prio 2 use sand
         $this->reset(true);
+
+        parent::api_mapper($api_json, $msg);
 
         if (array_key_exists(json_fields::ID, $api_json)) {
             $this->set_id($api_json[json_fields::ID]);
@@ -635,7 +641,9 @@ class value_base extends sandbox_value
         $vars = parent::api_json_array($typ_lst, $msg, $usr);
 
         // the name that a user has given to the group, never the name generated from the phrases (see api_mapper)
-        if ($this->grp()->name_given() != '') {
+        if ($this->has_hidden_texts()) {
+            unset($vars[json_fields::DESCRIPTION]);
+        } elseif ($this->grp()->name_given() != '') {
             $vars[json_fields::NAME] = $this->grp()->name_given();
         }
         // add the source
@@ -644,6 +652,59 @@ class value_base extends sandbox_value
         }
 
         return $vars;
+    }
+
+    /**
+     * @return bool true if only the own fields of the user are left, so that e.g. the change log is not shown
+     */
+    function is_own_only(): bool
+    {
+        return $this->own_only;
+    }
+
+    /**
+     * @return bool true if the name and the description may be from the owner of the private value
+     */
+    private function has_hidden_texts(): bool
+    {
+        return ($this->own_only and $this->grp()->owner_id() != $this->get_user()->id);
+    }
+
+    /**
+     * reduce the private value of another user to the fields of the user row of the requesting user,
+     * because the loaded value has the fields of the owner where the user has no own ones e.g. the source
+     *
+     * the owner id stays, because the save and the delete need it to decide which row is changed
+     * if the user has no own number, no field is left
+     *
+     * @param user|null $usr the user who has requested to read this value
+     * @param user_message $msg to report a problem of the database read
+     * @return bool true if the value is readable or if the user has an own number
+     */
+    function reduce_to_readable(?user $usr, user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = $this->own_only ? $this->get_value() !== null : $this->is_readable_by($usr);
+        if (!$result and !$this->own_only) {
+            $own_row = [];
+            // the user row is loaded for the user of this value
+            if ($usr != null and $usr->id == $this->get_user()->id and $this->has_usr_cfg()) {
+                $row = $db_con->get1($this->load_sql_user_changes($db_con->sql_creator()), $msg);
+                $own_row = is_array($row) ? $row : [];
+            }
+            $this->own_only = true;
+            $this->set_share_id(null);
+            $this->set_protection_id($own_row[fields::FLD_PROTECT] ?? null);
+            $this->set_excluded($own_row[fields::FLD_EXCLUDED] ?? null);
+            $this->set_value($own_row[$this::FLD_VALUE] ?? null);
+            $this->set_source(null);
+            $this->set_source_id($own_row[source_fields::FLD_ID] ?? null);
+            $last_update = $own_row[fields::FLD_LAST_UPDATE] ?? null;
+            $this->set_last_update($last_update === null ? null : new library()->get_datetime($last_update));
+            $result = ($this->get_value() !== null);
+        }
+        return $result;
     }
     // TODO Prio 2 test set_by_api_json
 
@@ -768,9 +829,14 @@ class value_base extends sandbox_value
      */
     function load_by_phr_ids(array $phr_ids, user_message $msg): int
     {
+        $result = 0;
         $phr_lst = new phrase_list($this->get_user());
         $phr_lst->load_names_by_ids((new phr_ids($phr_ids)), $msg);
-        return $this->load_by_grp($phr_lst->get_grp_id($msg), $msg);
+        $grp = $phr_lst->get_grp_id($msg);
+        if ($grp !== null) {
+            $result = (int)$this->load_by_grp($grp, $msg);
+        }
+        return $result;
     }
 
     /**
@@ -1403,7 +1469,6 @@ class value_base extends sandbox_value
             if ($scale_wrd->id() > 0) {
                 $frm = $scale_wrd->formula($msg);
                 if ($frm->ref_text != null and $frm->ref_text != '') {
-                    $frm->usr = $this->get_user(); // temp solution until the bug of not setting is found
                     $dto->add_formula($frm, $msg);
                     $exp = new expression($frm);
                     $exp->set_ref_text($frm->ref_text, $msg);
@@ -1603,18 +1668,20 @@ class value_base extends sandbox_value
         if ($this->source != null) {
             $vars[json_fields::SOURCE_NAME] = $this->source->name();
         }
-        // the name that a user has given to the group, never the name generated from the phrases (see import_mapper)
-        if ($this->grp()->name_given() != '') {
-            $vars[json_fields::NAME] = $this->grp()->name_given();
-        }
-        // the description of the group, which the import sets from the value description (see import_mapper)
-        if ($this->grp()->has_description()) {
-            $vars[json_fields::DESCRIPTION] = $this->get_description();
-        }
-        // ... and its texts in other languages
-        $trl_json = $this->grp()->export_translations($msg, $exp_typ, $do_load);
-        if ($trl_json != []) {
-            $vars[json_fields::TRANSLATIONS] = $trl_json;
+        if (!$this->has_hidden_texts()) {
+            // the name that a user has given to the group, never the name generated from the phrases (see import_mapper)
+            if ($this->grp()->name_given() != '') {
+                $vars[json_fields::NAME] = $this->grp()->name_given();
+            }
+            // the description of the group, which the import sets from the value description (see import_mapper)
+            if ($this->grp()->has_description()) {
+                $vars[json_fields::DESCRIPTION] = $this->get_description();
+            }
+            // ... and its texts in other languages
+            $trl_json = $this->grp()->export_translations($msg, $exp_typ, $do_load);
+            if ($trl_json != []) {
+                $vars[json_fields::TRANSLATIONS] = $trl_json;
+            }
         }
 
         return $vars;
@@ -1833,7 +1900,10 @@ class value_base extends sandbox_value
         $chain = new result_list($this->get_user());
         $chain->load_chain($this, $frm_cac, $msg);
         foreach ($chain->lst() as $res) {
-            $res->update($std_changed, $frm_cac, $msg);
+            // a message per result, because an expression has no operands if the message has already an error
+            $res_msg = $msg->clone_reset();
+            $res->update($std_changed, $frm_cac, $res_msg);
+            $msg->merge($res_msg);
             $frm_cac->set_calculated($res);
         }
         return $std_changed;
@@ -1910,7 +1980,8 @@ class value_base extends sandbox_value
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            if ($db_row[user_db::FLD_ID] > 0) {
+            // after a failed read the object may be used
+            if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
                 $result = false;
             }
         }
@@ -2378,13 +2449,21 @@ class value_base extends sandbox_value
         $result = false;
         if (!$usr->is_admin() and !$usr->is_system()) {
             $names = $this->phr_names();
-            // e.g. a value of the settings page names only its id, so its phrases are loaded to check them
-            if ($names == []) {
-                $chk = $this->clone_all();
-                $chk->load_phrases($msg, true);
-                $names = $chk->phr_names();
-            }
             $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $names) == []);
+            // always check the database phrases when the id is set so caller-supplied phrase names
+            // cannot bypass the system-setting check for a protected group id
+            if (!$result and $this->is_id_set()) {
+                $chk = $this->clone_all();
+                // use the original names, because the user may have renamed a phrase for himself
+                $sys_usr = user::system();
+                $chk->set_user($sys_usr);
+                $chk->grp()->set_user($sys_usr);
+                $chk->load_phrases($msg, true);
+                $db_names = $chk->phr_names();
+                if ($db_names != []) {
+                    $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $db_names) == []);
+                }
+            }
         }
         return $result;
     }
@@ -2464,6 +2543,17 @@ class value_base extends sandbox_value
 
                     if ($this->owner_id() <= 0) {
                         $this->set_owner_id($std_rec->owner_id());
+                    }
+                }
+
+                // the private value of the owner must not get into the change log of the user as the old value
+                // and an own number that is the same must be saved, because the user does not see the other
+                if ($msg->is_ok() and !$std_rec->is_readable_by($this->get_user())) {
+                    $db_rec->reduce_to_readable($this->get_user(), $msg);
+                    $std_rec->reduce_to_readable(null, $msg);
+                    // only the owner can make the value public
+                    if ($this->is_readable_by(null)) {
+                        $this->set_share_id(null);
                     }
                 }
 
@@ -2644,7 +2734,8 @@ class value_base extends sandbox_value
                 sql_field_type::TEXT,
                 $sbx->source?->name(),
                 source_fields::FLD_NAME,
-                $this->source_id(),
+                // null and not zero, because a removed source is saved as unset and no source has the id zero
+                $this->has_source() ? $this->source_id() : null,
                 $sbx->source?->id(),
                 sql_field_type::INT
             );
