@@ -736,8 +736,8 @@ class user_list
     function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr_req = null): array
     {
         $lst = [];
-        foreach ($this->lst() as $usr) {
-            $vars = $usr->api_json_array($typ_lst, $usr_req);
+        foreach ($this->lst() ?? [] as $usr) {
+            $vars = $usr->api_json_array($typ_lst, $msg, $usr_req);
             $lst[] = array_filter($vars, fn($value) => !is_null($value) && $value !== '');
         }
         return $lst;

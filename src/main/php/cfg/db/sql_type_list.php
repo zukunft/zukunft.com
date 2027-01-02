@@ -639,7 +639,7 @@ class sql_type_list
      */
     public function dsp_id(): string
     {
-        return implode(', ', $this->lst);
+        return implode(', ', array_map(fn(sql_type $t) => $t->value, $this->lst));
     }
 
 }

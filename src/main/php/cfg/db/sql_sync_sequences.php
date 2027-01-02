@@ -62,23 +62,26 @@ class sql_sync_sequences
             $seq_id = pg_escape_identifier($db_con->postgres_link, $sequence);
             $max_query = "SELECT MAX(" . $col_id . ") AS max_val FROM " . $tbl_id;
             $max_result = pg_query($db_con->postgres_link, $max_query);
-            $max_row = pg_fetch_assoc($max_result);
-            $max_val = $max_row['max_val'] ?? 0;
 
             // Get current sequence value
             $curr_seq_query = "SELECT last_value FROM " . $seq_id;
             $curr_seq_result = pg_query($db_con->postgres_link, $curr_seq_query);
-            $curr_seq_row = pg_fetch_assoc($curr_seq_result);
-            $curr_val = $curr_seq_row['last_value'] ?? 0;
 
-            // Compare and update if needed
-            if ($max_val > $curr_val) {
-                $set_val_sql = "SELECT setval(" . pg_escape_literal($db_con->postgres_link, $sequence) . ", " . (int)$max_val . ")";
-                pg_query($db_con->postgres_link, $set_val_sql);
-                $log_txt->echo_log("Sequence '$sequence' updated to $max_val");
-            } else {
-                if ($debug > 0) {
-                    $log_txt->echo_log("Sequence '$sequence' is already up to date ($curr_val >= $max_val)");
+            if ($max_result !== false and $curr_seq_result !== false) {
+                $max_row = pg_fetch_assoc($max_result);
+                $max_val = $max_row['max_val'] ?? 0;
+                $curr_seq_row = pg_fetch_assoc($curr_seq_result);
+                $curr_val = $curr_seq_row['last_value'] ?? 0;
+
+                // Compare and update if needed
+                if ($max_val > $curr_val) {
+                    $set_val_sql = "SELECT setval(" . pg_escape_literal($db_con->postgres_link, $sequence) . ", " . (int)$max_val . ")";
+                    pg_query($db_con->postgres_link, $set_val_sql);
+                    $log_txt->echo_log("Sequence '$sequence' updated to $max_val");
+                } else {
+                    if ($debug > 0) {
+                        $log_txt->echo_log("Sequence '$sequence' is already up to date ($curr_val >= $max_val)");
+                    }
                 }
             }
         }
