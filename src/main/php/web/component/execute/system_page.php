@@ -1449,9 +1449,8 @@ class system_page extends component
     function admin_login_fails(user_message $msg, bool $test_mode, sys_log_list $errors = new sys_log_list()): string
     {
         global $mtr;
-        if (!$test_mode) {
-            // a fresh list, because the given list is shared by the columns of the page
-            $errors = new sys_log_list();
+        if (!$test_mode and !$errors->is_loaded()) {
+            // load once into the shared list; the columns only read via filtered copies
             $errors->load_by_user(sys_log_list::DSP_ALL, $msg, sys_log_list::ADMIN_READ_SIZE);
         }
         log_debug('admin login fails of ' . $errors->count() . ' log entries', url_var::DEBUG_LEVEL_MAIN_STEP);
@@ -1485,9 +1484,8 @@ class system_page extends component
      */
     function admin_errors_unassigned(user_message $msg, bool $test_mode, sys_log_list $errors = new sys_log_list()): string
     {
-        if (!$test_mode) {
-            // a fresh list, because the given list is shared by the columns of the page
-            $errors = new sys_log_list();
+        if (!$test_mode and !$errors->is_loaded()) {
+            // load once into the shared list; the columns only read via filtered copies
             $errors->load_by_user(sys_log_list::DSP_ALL, $msg, sys_log_list::ADMIN_READ_SIZE);
         }
         $err_lst = $errors->login_fails(false)->filtered([sys_log_statuum::OPEN], true)->critical_first(true);
@@ -1505,9 +1503,8 @@ class system_page extends component
      */
     function admin_errors_delayed_fix(user_message $msg, bool $test_mode, sys_log_list $errors = new sys_log_list()): string
     {
-        if (!$test_mode) {
-            // a fresh list, because the given list is shared by the columns of the page
-            $errors = new sys_log_list();
+        if (!$test_mode and !$errors->is_loaded()) {
+            // load once into the shared list; the columns only read via filtered copies
             $errors->load_by_user(sys_log_list::DSP_ALL, $msg, sys_log_list::ADMIN_READ_SIZE);
         }
         $pending = [sys_log_statuum::ASSIGNED, sys_log_statuum::RESOLVED];
