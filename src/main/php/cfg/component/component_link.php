@@ -416,6 +416,7 @@ class component_link extends sandbox_link
             ]);
             $cmp = new component($msg->usr);
             $cmp->import_mapper($in_ex_json, $msg, $dto);
+            $this->set_component($cmp);
         } elseif (array_key_exists(json_fields::VIEW, $in_ex_json)
             and array_key_exists(json_fields::COMPONENT, $in_ex_json)) {
             // import a component link independent of the view
@@ -1393,7 +1394,7 @@ class component_link extends sandbox_link
                                 . ' to ' . $order_nbr . ' in ' . $this->get_view()->dsp_id());
                             //zu_err('Order number of the view component "'.$entry->name.'" corrected from '.$cmp_lnk->order_nbr.' to '.$order_nbr.'.', "component_link->move");
                             $cmp_lnk->order_nbr = $order_nbr;
-                            $cmp_lnk->save($msg)->get_last_message();
+                            $cmp_lnk->save($msg);
                             $order_number_corrected = true;
                         }
                         log_debug('component_link->move check order numbers checked for '
@@ -1405,17 +1406,18 @@ class component_link extends sandbox_link
                     log_debug('component_link->move reload after correction');
                     $this->get_view()->load_components($msg);
                     // check if correction was successful
-                    $order_nbr = 0;
+                    $order_nbr = 1;
                     $cmp_lst = $this->get_view()->components($msg);
                     if (!$cmp_lst->is_empty()) {
+                        $msk = new view($this->get_user());
+                        $msk->load_by_id($this->get_view()->id(), $msg);
                         foreach ($cmp_lst->lst() as $entry) {
                             $cmp_lnk = new component_link($this->get_user());
-                            $msk = new view($this->get_user());
-                            $msk->load_by_id($this->get_view()->id(), $msg);
                             $cmp_lnk->load_by_link($msk, $entry, $msg);
                             if ($cmp_lnk->order_nbr != $order_nbr) {
                                 log_err('Component link ' . $cmp_lnk->dsp_id() . ' should have position ' . $order_nbr . ', but is ' . $cmp_lnk->order_nbr, "component_link->move");
                             }
+                            $order_nbr++;
                         }
                     }
                 }
@@ -1446,7 +1448,7 @@ class component_link extends sandbox_link
                             $result = true;
                             $prev_entry_down = false;
                         }
-                        if ($cmp_lnk->id() == $this->get_component()->id()) {
+                        if ($cmp_lnk->get_component()?->id() == $this->get_component()?->id()) {
                             if ($direction == 'up') {
                                 if ($cmp_lnk->order_nbr > 0) {
                                     log_debug('component_link->move order number of the view component ' . $cmp_lnk->tob->dsp_id() . ' changed from ' . $cmp_lnk->order_nbr . ' to ' . $order_nbr . ' - 1 in ' . $this->get_view()->dsp_id());
