@@ -59,6 +59,9 @@ class import_v002_files
     // the header of the csv with the new password hashes e.g. zukunft_v0.0.2_user_hash.csv
     const array HASH_HEADER = ['user_name', 'password_hash'];
 
+    // cache of user names per import folder so repeated CSV rows do not re-read every *_users.json
+    private array $user_names_cache = [];
+
     /**
      * the name is url encoded, so that two users never share a file e.g. "Jörg" and "Jürg"; only the case is ignored,
      * because the converter refuses two names that differ only in the case
@@ -120,7 +123,7 @@ class import_v002_files
     {
         $result = [];
         foreach (preg_split('/\R/', $csv, -1, PREG_SPLIT_NO_EMPTY) as $line) {
-            $cells = array_map(trim(...), str_getcsv($line, ',', '"', '\\'));
+            $cells = array_map(fn(?string $cell): string => trim((string)$cell), str_getcsv($line, ',', '"', '\\'));
             if ($cells !== self::HASH_HEADER) {
                 $result[] = [$cells[0], $cells[1] ?? ''];
             }
@@ -136,7 +139,10 @@ class import_v002_files
      */
     function user_hash_problem(string $usr_name, string $pw_hash, string $imp_dir): string
     {
-        $usr_names = array_merge(...array_map($this->user_names(...), $this->users_files($imp_dir)));
+        if (!array_key_exists($imp_dir, $this->user_names_cache)) {
+            $this->user_names_cache[$imp_dir] = array_merge([], ...array_map($this->user_names(...), $this->users_files($imp_dir)));
+        }
+        $usr_names = $this->user_names_cache[$imp_dir];
         $result = '';
         if (!in_array($usr_name, $usr_names, true)) {
             // e.g. the system user never gets a password

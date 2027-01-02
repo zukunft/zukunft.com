@@ -265,7 +265,7 @@ class convert_csv
             array_values($triples)));
         $json[json_fields::SOURCES] = [[json_fields::NAME => $source]];
         $json[json_fields::VALUES] = $values;
-        return json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return (json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) ?: '{}');
     }
 
     /**
@@ -396,7 +396,7 @@ class convert_csv
     {
         $rounded = round($number, self::DECIMALS);
         $result = '0';
-        if ($rounded != 0) {
+        if (is_finite($rounded) and $rounded != 0) {
             $int_digits = max(1, (int)floor(log10(abs($rounded))) + 1);
             $decimals = max(0, min(self::DECIMALS, self::SIGNIFICANT_DIGITS - $int_digits));
             // sprintf and not number_format, because number_format rounds a half digit of the float differently
@@ -472,7 +472,7 @@ class convert_csv
         $result = [];
         $header = null;
         foreach (preg_split('/\r\n|\n|\r/', $csv) as $i => $line) {
-            $cells = array_map('trim', str_getcsv($line, ',', '"', '\\'));
+            $cells = array_map(fn(?string $cell): string => trim((string)$cell), str_getcsv($line, ',', '"', '\\'));
             if ($header === null) {
                 if ($this->header_start != '' and ($cells[0] ?? '') == $this->header_start) {
                     $header = $cells;
@@ -543,7 +543,7 @@ class convert_csv
             if ($cell == '' and $this->has_flag($item, triples::CSV_REQUIRED)) {
                 $msg->add(msg_id::IMPORT_CSV_CELL_EMPTY, $cell_vars);
                 $result = false;
-            } elseif ($cell != '' and $this->has_flag($item, triples::CSV_NUMBER) and !is_numeric($cell)) {
+            } elseif ($cell != '' and $this->has_flag($item, triples::CSV_NUMBER) and (!is_numeric($cell) or !is_finite((float)$cell))) {
                 $msg->add(msg_id::IMPORT_CSV_CELL_NOT_NUMBER, $cell_vars);
                 $result = false;
             } elseif ($cell != '' and $this->has_flag($item, triples::CSV_POSITIVE) and (float)$cell <= 0) {
@@ -645,17 +645,19 @@ class convert_csv
      */
     private function with_linked(array $names): array
     {
-        $result = array_values(array_unique($names));
+        $set = array_fill_keys($names, true);
         foreach ($this->triples as $name => $trp) {
             $from = $trp[json_fields::EX_FROM] ?? '';
             $to = $trp[json_fields::EX_TO] ?? '';
-            $is_used = in_array($name, $result);
-            $links_used = (in_array($from, $result) and in_array($to, $result));
+            $is_used = array_key_exists($name, $set);
+            $links_used = (array_key_exists($from, $set) and array_key_exists($to, $set));
             if ($is_used or $links_used) {
-                $result = array_values(array_unique(array_merge($result, [$name, $from, $to])));
+                $set[$name] = true;
+                $set[$from] = true;
+                $set[$to] = true;
             }
         }
-        return $result;
+        return array_keys($set);
     }
 
     /**
@@ -671,8 +673,9 @@ class convert_csv
     private function result_words(array $used, array $row_words, array $written_names, array &$known_triples): array
     {
         $result = [];
+        $written_set = array_flip($written_names);
         foreach ($used as $name) {
-            $is_triple = (array_key_exists($name, $this->triples) or in_array($name, $written_names));
+            $is_triple = (array_key_exists($name, $this->triples) or array_key_exists($name, $written_set));
             // only a name that the definition does not declare can be a triple of the main data
             $known = [];
             if (!$is_triple and !array_key_exists($name, $this->words)) {
@@ -851,7 +854,7 @@ class convert_csv
     function is_template(array $val): bool
     {
         $phr_names = $val[json_fields::WORDS] ?? [];
-        return array_any($phr_names, fn(string $name) => $this->is_column($name) or $this->is_template_name($name));
+        return array_any($phr_names, fn(mixed $name): bool => is_string($name) and ($this->is_column($name) or $this->is_template_name($name)));
     }
 
     /**
@@ -967,7 +970,8 @@ class convert_csv
         $verb = $trp[json_fields::EX_VERB] ?? '';
         $to = $trp[json_fields::EX_TO] ?? '';
         $generated = $verb == verbs::IS_NAME ? $from . ' (' . $to . ')' : $from . ' ' . $verb . ' ' . $to;
-        return $trp[json_fields::NAME] ?? $generated;
+        $name = $trp[json_fields::NAME] ?? '';
+        return ($name != '') ? $name : $generated;
     }
 
 }
