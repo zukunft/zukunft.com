@@ -5,6 +5,7 @@
     web/phrase/term.php - to create the html code to display a word, triple, verb or formula
     --------------------
 
+    $trm is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -30,37 +31,50 @@
 
 */
 
-namespace html\phrase;
+namespace Zukunft\ZukunftCom\main\php\web\phrase;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::CONST . 'icons.php';
 include_once html_paths::SANDBOX . 'combine_named.php';
-include_once paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::FORMULA . 'formula.php';
+include_once html_paths::HTML . 'button.php';
+include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::SANDBOX . 'combine_named.php';
+include_once html_paths::TYPES . 'type_lists.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
 include_once html_paths::VERB . 'verb.php';
-include_once paths::SHARED_TYPES . 'phrase_type.php';
-include_once paths::SHARED . 'json_fields.php';
-include_once paths::SHARED . 'library.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'phrase_types.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'library.php';
+include_once html_paths::SHARED_CONST . 'views.php';
 
-use html\formula\formula;
-use html\verb\verb;
-use html\word\triple;
-use html\word\word;
-use html\sandbox\combine_named as combine_named_dsp;
-use html\formula\formula as formula_dsp;
-use html\user\user_message;
-use html\verb\verb as verb_dsp;
-use html\word\word as word_dsp;
-use html\word\triple as triple_dsp;
-use shared\types\phrase_type;
-use shared\json_fields;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\web\const\icons;
+use Zukunft\ZukunftCom\main\php\web\formula\formula;
+use Zukunft\ZukunftCom\main\php\web\html\button;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\verb\verb;
+use Zukunft\ZukunftCom\main\php\web\word\triple;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named as combine_named;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-class term extends combine_named_dsp
+class term extends combine_named
 {
 
     /*
@@ -70,39 +84,39 @@ class term extends combine_named_dsp
     /**
      * set the vars of this term html display object bases on the api message
      * @param array $json_array an api json message as a string
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
-        $usr_msg = new user_message();
         if ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_WORD) {
-            $wrd = new word_dsp();
-            $wrd->api_mapper($json_array);
+            $wrd = new word();
+            $wrd->api_mapper($json_array, $msg);
             $this->set_obj($wrd);
             // unlike the cases below the switch of the term id to the object id not needed for words
         } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_TRIPLE) {
-            $trp = new triple_dsp();
-            $trp->api_mapper($json_array);
+            $trp = new triple();
+            $trp->api_mapper($json_array, $msg);
             $this->set_obj($trp);
-            // TODO check if needed
+            // TODO Prio 3 check if needed
             //$this->set_id($trp->id());
         } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_VERB) {
-            $vrb = new verb_dsp();
-            $vrb->api_mapper($json_array);
+            $vrb = new verb();
+            $vrb->api_mapper($json_array, $msg);
             $this->set_obj($vrb);
             //$this->set_id($vrb->id());
         } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_FORMULA) {
-            $frm = new formula_dsp();
-            $frm->api_mapper($json_array);
+            $frm = new formula();
+            $frm->api_mapper($json_array, $msg);
             $this->set_obj($frm);
             //$this->set_id($frm->id());
         } else {
-            $usr_msg->add_err('Json class ' . $json_array[json_fields::OBJECT_CLASS] . ' not expected for a term');
+            $msg->add_error_text('Json class ' . $json_array[json_fields::OBJECT_CLASS] . ' not expected for a term');
         }
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
-    function set_term_obj(word_dsp|triple_dsp|verb_dsp|formula_dsp|null $obj): void
+    function set_term_obj(word|triple|verb|formula|null $obj): void
     {
         $this->obj = $obj;
     }
@@ -127,18 +141,29 @@ class term extends combine_named_dsp
     }
 
     /**
-     * set the object id based on the given term id
+     * set the object class and the object id based on the given term id
      * must have the same logic as the database view and the api
-     * @param int $id the term id that is converted to the object id
+     * all cases are covered by the "term id" block of unit_ui/term_ui_tests.php
+     * @param int $id the term id that is converted to the object class and id
      * @return void
      */
     function set_id(int $id): void
     {
+        // the term id encodes the class of the term object: an odd id is a phrase (positive a
+        // word, negative a triple) and an even id is a formula (positive) or a verb (negative),
+        // so without setting the class every term of a bare id would be read as a word (see id())
         if ($id % 2 == 0) {
-            $this->set_obj_id(abs($id) / 2);
+            $class = $id > 0 ? formula::class : verb::class;
+            $obj_id = abs($id) / 2;
         } else {
-            $this->set_obj_id((abs($id) + 1) / 2);
+            $class = $id > 0 ? word::class : triple::class;
+            $obj_id = (abs($id) + 1) / 2;
         }
+        // an already loaded object of the same class is kept, so that its name is not lost
+        if ($this->obj() == null or $this->obj()::class != $class) {
+            $this->set_obj_from_class($class);
+        }
+        $this->set_obj_id($obj_id);
     }
 
     /**
@@ -181,25 +206,25 @@ class term extends combine_named_dsp
      * @param bool $including_triples to include the words or triple of a triple (not recursive)
      * @return int the id of the object found and zero if nothing is found
      */
-    function load_by_obj_id(int $id, string $class, bool $including_triples = true): int
+    function load_by_obj_id(int $id, string $class, user_message $msg, bool $including_triples = true): int
     {
         log_debug($this->name());
         $result = 0;
 
         if ($class == word::class) {
-            if ($this->load_word_by_id($id)) {
+            if ($this->load_word_by_id($id, $msg)) {
                 $result = $this->obj_id();
             }
         } elseif ($class == triple::class) {
-            if ($this->load_triple_by_id($id, $including_triples)) {
+            if ($this->load_triple_by_id($id, $msg, $including_triples)) {
                 $result = $this->obj_id();
             }
         } elseif ($class == formula::class) {
-            if ($this->load_formula_by_id($id)) {
+            if ($this->load_formula_by_id($id, $msg)) {
                 $result = $this->obj_id();
             }
         } elseif ($class == verb::class) {
-            if ($this->load_verb_by_id($id)) {
+            if ($this->load_verb_by_id($id, $msg)) {
                 $result = $this->obj_id();
             }
         } else {
@@ -216,15 +241,14 @@ class term extends combine_named_dsp
      * (separate functions for loading  for a better overview)
      */
     private
-    function load_word_by_id(int $id): bool
+    function load_word_by_id(int $id, user_message $msg): bool
     {
-        global $phr_typ_cac;
-
         $result = false;
         $wrd = new word();
-        if ($wrd->load_by_id($id)) {
-            if ($wrd->type_id() == $phr_typ_cac->id(phrase_type::FORMULA_LINK)) {
-                $result = $this->load_formula_by_id($id);
+        if ($wrd->load_by_id($id, $msg)) {
+            $phr_typ = type_lists::phrase_types($msg);
+            if ($wrd->type_id($msg) == $phr_typ?->id(phrase_types::FORMULA_LINK)) {
+                $result = $this->load_formula_by_id($id, $msg);
             } else {
                 $this->set_id_from_obj($wrd->id(), word::class);
                 $this->obj = $wrd;
@@ -238,12 +262,12 @@ class term extends combine_named_dsp
      * simply load a triple
      */
     private
-    function load_triple_by_id(int $id, bool $including_triples): bool
+    function load_triple_by_id(int $id, user_message $msg, bool $including_triples): bool
     {
         $result = false;
         if ($including_triples) {
             $trp = new triple();
-            if ($trp->load_by_id($id)) {
+            if ($trp->load_by_id($id, $msg)) {
                 $this->set_id_from_obj($trp->id(), triple::class);
                 $this->obj = $trp;
                 $result = true;
@@ -256,11 +280,11 @@ class term extends combine_named_dsp
      * simply load a formula
      * without fixing any missing related word issues
      */
-    private function load_formula_by_id(int $id): bool
+    private function load_formula_by_id(int $id, user_message $msg): bool
     {
         $result = false;
         $frm = new formula();
-        if ($frm->load_by_id($id)) {
+        if ($frm->load_by_id($id, $msg)) {
             $this->set_id_from_obj($frm->id(), formula::class);
             $this->obj = $frm;
             $result = true;
@@ -271,12 +295,12 @@ class term extends combine_named_dsp
     /**
      * simply load a verb
      */
-    private function load_verb_by_id(int $id): bool
+    private function load_verb_by_id(int $id, user_message $msg): bool
     {
         $result = false;
         $vrb = new verb;
         $vrb->set_name($this->name());
-        if ($vrb->load_by_id($id)) {
+        if ($vrb->load_by_id($id, $msg)) {
             $this->set_id_from_obj($vrb->id(), verb::class);
             $this->obj = $vrb;
             $result = true;
@@ -287,7 +311,7 @@ class term extends combine_named_dsp
     /**
      * set the term id based id the word, triple, verb or formula id
      * must have the same logic as the database view and the frontend
-     * TODO deprecate?
+     * TODO Prio 2 deprecate?
      *
      * @param int $id the object id that is converted to the term id
      * @param string $class the class of the term object
@@ -299,25 +323,25 @@ class term extends combine_named_dsp
             if ($class == word::class) {
                 if ($this->obj == null) {
                     $this->obj = new word();
-                    $this->obj->set_id($id);
                 }
             } elseif ($class == triple::class) {
                 if ($this->obj == null) {
                     $this->obj = new triple();
-                    $this->obj->set_id($id);
                 }
             } elseif ($class == formula::class) {
                 if ($this->obj == null) {
                     $this->obj = new formula();
-                    $this->obj->set_id($id);
                 }
             } elseif ($class == verb::class) {
                 if ($this->obj == null) {
                     $this->obj = new verb();
-                    $this->obj->set_id($id);
+                }
+            } else {
+                if ($this->obj == null) {
+                    $this->obj = new word();
                 }
             }
-            $this->obj->set_id($id);
+            $this->obj->id = $id;
         }
     }
 
@@ -327,18 +351,18 @@ class term extends combine_named_dsp
      */
 
     /**
-     * TODO review and use the api_array function of the objects
+     * TODO Prio 2 review and use the api_array function of the objects
      * @return array the json message array to send the updated data to the backend
      * corresponding to the api jsonSerialize function:
      * use the object id not the term id because the class is included
      * maybe to reduce traffic remove the class but than the term id needs to be used
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
         $lib = new library();
         $vars = array();
         if ($this->is_verb()) {
-            $vars = $this->obj()?->api_array();
+            $vars = $this->obj()?->api_array($typ_lst, $msg);
             $class = $lib->class_to_name($this->obj()::class);
             $vars[json_fields::OBJECT_CLASS] = $class;
         } else {
@@ -347,9 +371,17 @@ class term extends combine_named_dsp
             } elseif ($this->is_triple()) {
                 $vars[json_fields::OBJECT_CLASS] = json_fields::CLASS_TRIPLE;
                 $trp = $this->obj();
-                $vars[json_fields::FROM] = $trp->from()->id();
-                $vars[json_fields::VERB] = $trp->verb()->id();
-                $vars[json_fields::TO] = $trp->to()->id();
+                // a triple known only by its id has no from, verb and to (see phrase::api_array)
+                $vars[json_fields::FROM] = $trp->get_from()?->id();
+                $vars[json_fields::VERB] = $trp->verb?->id();
+                $vars[json_fields::TO] = $trp->get_to()?->id();
+                // like the backend emit the fields are only sent if the triple uses them
+                if ($trp->weight != null) {
+                    $vars[json_fields::WEIGHT] = $trp->weight;
+                }
+                if ($trp->condition_id != null) {
+                    $vars[json_fields::CONDITION_ID] = $trp->condition_id;
+                }
             } elseif ($this->is_formula()) {
                 $vars[json_fields::OBJECT_CLASS] = json_fields::CLASS_FORMULA;
             } elseif ($this->is_verb()) {
@@ -359,20 +391,42 @@ class term extends combine_named_dsp
             }
             $vars[json_fields::ID] = $this->obj_id();
             $vars[json_fields::NAME] = $this->name();
-            $vars[json_fields::DESCRIPTION] = $this->description();
-            $vars[json_fields::TYPE] = $this->type_id();
-            if ($this->is_formula()) {
-                $vars[json_fields::USER_TEXT] = $this->obj()->usr_text();
+            $vars[json_fields::DESCRIPTION] = $this->get_description();
+            $vars[json_fields::TYPE] = $this->type_id($msg);
+            // like the backend the default view of a word or triple is only sent if set
+            $view_id = $this->phrase_view_id();
+            if ($view_id != null) {
+                $vars[json_fields::VIEW] = $view_id;
             }
-            // TODO add exclude field and move to a parent object?
+            if ($this->is_formula()) {
+                $vars[json_fields::USER_TEXT] = $this->obj()->get_usr_text();
+                $vars[json_fields::LATEX] = $this->obj()->get_latex();
+            }
+            // TODO Prio 2 add exclude field and move to a parent object?
             if ($this->obj()?->share_id() != null) {
                 $vars[json_fields::SHARE] = $this->obj()?->share_id();
             }
             if ($this->obj()?->protection_id() != null) {
                 $vars[json_fields::PROTECTION] = $this->obj()?->protection_id();
             }
+            if ($this->obj()?->impact != null) {
+                $vars[json_fields::IMPACT] = $this->obj()?->impact;
+            }
         }
         return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+    }
+
+    /**
+     * @return int|null the default view of the word or triple of this term e.g. 185 for "mathematical constant",
+     *                  null for a formula or verb, which have no default view in the term api
+     */
+    function phrase_view_id(): ?int
+    {
+        $result = null;
+        if ($this->is_word() or $this->is_triple()) {
+            $result = $this->obj()?->view_id();
+        }
+        return $result;
     }
 
 
@@ -385,10 +439,14 @@ class term extends combine_named_dsp
      */
     function is_word(): bool
     {
-        if ($this->obj()::class == word_dsp::class) {
-            return true;
-        } else {
+        if ($this->obj() === null) {
             return false;
+        } else {
+            if ($this->obj()::class == word::class) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
@@ -397,10 +455,14 @@ class term extends combine_named_dsp
      */
     function is_triple(): bool
     {
-        if ($this->obj()::class == triple_dsp::class) {
-            return true;
-        } else {
+        if ($this->obj() === null) {
             return false;
+        } else {
+            if ($this->obj()::class == triple::class) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
@@ -409,10 +471,14 @@ class term extends combine_named_dsp
      */
     function is_verb(): bool
     {
-        if ($this->obj()::class == verb_dsp::class) {
-            return true;
-        } else {
+        if ($this->obj() === null) {
             return false;
+        } else {
+            if ($this->obj()::class == verb::class) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
@@ -421,11 +487,56 @@ class term extends combine_named_dsp
      */
     function is_formula(): bool
     {
-        if ($this->obj()::class == formula_dsp::class) {
-            return true;
-        } else {
+        if ($this->obj() === null) {
             return false;
+        } else {
+            if ($this->obj()::class == formula::class) {
+                return true;
+            } else {
+                return false;
+            }
         }
+    }
+
+
+    /*
+     * conversion
+     */
+
+    function get_word(): word
+    {
+        $wrd = new word();
+        if (get_class($this->obj) == word::class) {
+            $wrd = $this->obj;
+        }
+        return $wrd;
+    }
+
+    function get_triple(): triple
+    {
+        $lnk = new triple();
+        if (get_class($this->obj) == triple::class) {
+            $lnk = $this->obj;
+        }
+        return $lnk;
+    }
+
+    function get_formula(): formula
+    {
+        $frm = new formula();
+        if (get_class($this->obj) == formula::class) {
+            $frm = $this->obj;
+        }
+        return $frm;
+    }
+
+    function get_verb(): verb
+    {
+        $vrb = new verb();
+        if (get_class($this->obj) == verb::class) {
+            $vrb = $this->obj;
+        }
+        return $vrb;
     }
 
 
@@ -450,6 +561,15 @@ class term extends combine_named_dsp
     }
 
     /**
+     * @return float the system calculated impact of the wrapped word, triple, formula or verb;
+     *               used to sort a term list so that the most relevant term is shown first
+     */
+    function get_impact(): float
+    {
+        return $this->obj()->impact;
+    }
+
+    /**
      * @returns string the html code to display the phrase with reference links
      */
     function name_link(): string
@@ -470,6 +590,50 @@ class term extends combine_named_dsp
     }
 
     /**
+     * @param user_message $msg with the requesting user, because e.g. only an admin may change a verb
+     * @param array $url_array the url params of the calling page; the page-identifying params are
+     *                         added with the url_var::BACK ('9') prefix so the edit mask can return
+     *                         to the calling page
+     * @return string the html code of a "fas fa-edit" icon that links to the edit page of the
+     *                wrapped object e.g. /http/view.php?m=10&id=206&9m=67 for triple 206
+     *                or an empty string if the requesting user cannot open the edit page
+     */
+    function edit_link(user_message $msg, array $url_array = []): string
+    {
+        global $mtr;
+
+        $result = '';
+        $msk_code_id = $this->edit_view_code_id();
+        if ($msg->can_open_mask($msk_code_id)) {
+            $html = new html_base();
+            $url = $html->url_with_back(
+                $html->url_back($msk_code_id, $this->obj_id()),
+                $url_array
+            );
+            $result = $html->change_icon($url, icons::EDIT, $mtr->txt($this->obj()::MSG_EDIT), '');
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the code id of the edit view that matches the wrapped object type
+     *                so that the edit link points to the right edit page (word, triple, formula or verb)
+     */
+    private function edit_view_code_id(): string
+    {
+        if ($this->is_triple()) {
+            $code_id = views::TRIPLE_EDIT;
+        } elseif ($this->is_formula()) {
+            $code_id = views::FORMULA_EDIT;
+        } elseif ($this->is_verb()) {
+            $code_id = views::VERB_EDIT;
+        } else {
+            $code_id = views::WORD_EDIT;
+        }
+        return $code_id;
+    }
+
+    /**
      * simply to display a single word in a table cell
      */
     function dsp_tbl_cell(int $intent): string
@@ -477,7 +641,8 @@ class term extends combine_named_dsp
         $result = '';
         if ($this->is_word()) {
             $wrd = $this->obj();
-            $result .= $wrd->td('', '', $intent);
+            // the cell is rendered without a calling page, so its link carries no back part
+            $result .= $wrd->td([], '', $intent);
         }
         return $result;
     }
@@ -487,8 +652,13 @@ class term extends combine_named_dsp
      */
     function dsp_unlink(int $link_id): string
     {
+        $btn = new button();
+        $html = new html_base();
+        // after the unlink the user returns to this phrase
+        $del_call = $html->url_back(views::TRIPLE_DEL, $link_id,
+            [url_var::MASK => html_base::view_for_url(views::PHRASE), url_var::ID => $this->id()]);
         $result = '    <td>' . "\n";
-        $result .= \html\btn_del("unlink word", "/http/link_del.php?id=" . $link_id . "&back=" . $this->id());
+        $result .= $btn->del(msg_id::WORD_UNLINK, $del_call);
         $result .= '    </td>' . "\n";
 
         return $result;
@@ -502,26 +672,27 @@ class term extends combine_named_dsp
      * if one form contains more than one selector, $pos is used for identification
      *
      * @param term $type is a word to preselect the list to only those phrases matching this type
-     * @param string $form_name
+     * @param string $form
      * @param int $pos
      * @param string $class
-     * @param string $back
+     * @param user_message $msg with the requesting user for whom the terms are selected
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return string
      */
-    function dsp_selector(term $type, string $form_name, int $pos, string $class, string $back = ''): string
+    function dsp_selector(term $type, string $form, int $pos, string $class, user_message $msg, array $url_arr = []): string
     {
-        // TODO include pattern in the call
+        // TODO Prio 2 include pattern in the call
         $pattern = '';
         $trm_lst = new term_list();
-        $trm_lst->load_like($pattern);
+        $trm_lst->load_like($pattern, $msg);
 
         if ($pos > 0) {
-            $field_name = "term" . $pos;
+            $name = url_var::TERM_POS . $pos;
         } else {
-            $field_name = "term";
+            $name = url_var::TERM;
         }
         $label = "";
-        if ($form_name != "value_add" and $form_name != "value_edit") {
+        if ($form != "value_add" and $form != "value_edit") {
             if ($pos == 1) {
                 $label = "From:";
             } elseif ($pos == 2) {
@@ -530,10 +701,18 @@ class term extends combine_named_dsp
                 $label = "Word:";
             }
         }
-        // TODO activate Prio 3
+        // TODO Prio 3 activate
         // $sel->bs_class = $class;
 
-        return $trm_lst->selector($form_name, $this->id(), $field_name, $label, '');
+        return $trm_lst->selector($form, $this->id(), $name);
+    }
+
+    /**
+     * @return string that best describes this object
+     */
+    function display(): string
+    {
+        return $this->name();
     }
 
 }

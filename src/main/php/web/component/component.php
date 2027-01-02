@@ -2,10 +2,12 @@
 
 /*
 
-    web/view/component.php - function to add, change or delete a view component
-    ----------------------
+    web/component/component.php - function to add, change or delete a view component
+    ---------------------------
 
-    to creat the HTML code to display a component
+    $cmp is the suggested var name
+
+    to create the HTML code to display a component
 
     The main sections of this object are
     - object vars:       the variables of this word object
@@ -35,54 +37,89 @@
 
 */
 
-namespace html\component;
+namespace Zukunft\ZukunftCom\main\php\web\component;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
-include_once html_paths::SANDBOX . 'sandbox_typed.php';
-include_once paths::DB . 'sql_db.php';
+//include_once html_paths::SANDBOX . 'sandbox_typed.php';
+include_once html_paths::DB . 'sql_db.php';
+include_once html_paths::EXECUTE . 'ui_base.php';
+include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::LOG . 'user_log_display.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
-include_once html_paths::USER . 'user_message.php';
-include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::TYPES . 'type_lists.php';
+include_once html_paths::TYPES . 'view_style_list.php';
+include_once html_paths::FORMULA . 'formula_list.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SANDBOX . 'sandbox_code_id.php';
-include_once html_paths::SYSTEM . 'back_trace.php';
 include_once html_paths::VIEW . 'view_list.php';
-include_once html_paths::TYPES . 'view_style_list.php';
+include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'word.php';
-include_once paths::SHARED_CONST . 'views.php';
-include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED_TYPES . 'component_type.php';
-include_once paths::SHARED_TYPES . 'position_types.php';
-include_once paths::SHARED_TYPES . 'view_styles.php';
-include_once paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'component_types.php';
+include_once html_paths::SHARED_TYPES . 'position_types.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'library.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'component_fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'formula_fields.php';
 
-use html\helper\data_object as data_object_dsp;
-use html\html_base;
-use html\html_selector;
-use html\log\user_log_display;
-use html\phrase\phrase as phrase_dsp;
-use html\phrase\phrase_list;
-use html\sandbox\db_object as db_object_dsp;
-use html\sandbox\sandbox_code_id;
-use html\system\back_trace;
-use html\user\user_message;
-use html\view\view_list;
-use html\word\word;
-use shared\json_fields;
-use shared\const\views;
-use shared\enum\messages as msg_id;
-use shared\types\component_type;
-use shared\types\position_types;
-use shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\web\component\execute\ui_base;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\html_selector;
+use Zukunft\ZukunftCom\main\php\web\log\user_log_display;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
+use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\view\view_list;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\component_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\component_types;
+use Zukunft\ZukunftCom\main\php\shared\types\position_types;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class component extends sandbox_code_id
 {
+
+    /*
+     * const
+     */
+
+    // crud views
+    const string VIEW_ADD = views::COMPONENT_ADD;
+    const string VIEW_EDIT = views::COMPONENT_EDIT;
+    const string VIEW_DEL = views::COMPONENT_DEL;
+
+    // crud message id
+    const msg_id MSG_ADD = msg_id::COMPONENT_ADD;
+    const msg_id MSG_EDIT = msg_id::COMPONENT_EDIT;
+    const msg_id MSG_DEL = msg_id::COMPONENT_DEL;
+
 
     /*
      * object vars
@@ -93,16 +130,222 @@ class component extends sandbox_code_id
 
     // the code_id for the message that should be shown to the user and that should be translated to the frontend language
     public ?msg_id $ui_msg_code_id = null;
+    // TODO Prio 2 use a message id chain instead
+    public ?msg_id $ui_msg_code_id_vars = null;
+    public ?msg_id $ui_msg_code_id_exception = null;
+    public ?float $ui_msg_value_exception = null;
 
     // mainly for table components
-    public ?phrase_dsp $phr_row = null;     // the main phrase to select the table rows
-    public ?phrase_dsp $phr_col = null;     // the phrase to select the main table columns
-    public ?phrase_dsp $wrd_col2 = null;    // the phrase to select the sub table columns
+    public ?phrase $phr_row = null;     // the main phrase to select the table rows
+    public ?phrase $phr_col = null;     // the phrase to select the main table columns
+    public ?phrase $wrd_col2 = null;    // the phrase to select the sub table columns
 
     // vars from the link
-    // TODO move these vars to the frontend component link object
+    // TODO Prio 2 move these vars to the frontend component link object
     public int $pos_type_id = position_types::DEFAULT_ID;
     public ?int $style_id = null;
+    public ?int $row_phrase = null;
+    public ?int $col_phrase = null;
+    public ?int $col_sub_phrase = null;
+    public ?int $link_type_id = null;
+    // the id of the formula used to calculate the component content e.g. for a chart
+    public ?int $formula_id = null;
+    // the component that this component links to and the type that says how the two are linked
+    public ?int $linked_component_id = null;
+    public ?int $component_link_type_id = null;
+    // the phrase for which the component edit view shows the preview of the component; only page context, never saved
+    public ?int $sample_phrase = null;
+
+
+    /*
+     * construct and map
+     */
+
+    /**
+     * @return string the component class for every renderer subclass (component_exe, system_form,
+     *                system_page), because the api has one component route and the user sees a
+     *                "component", never the internal renderer name
+     */
+    function api_class(): string
+    {
+        return self::class;
+    }
+
+    /**
+     * @return array parent url array with the type and the style url vars of the component form,
+     *         without empty values, so that a form submission can be built from a component object
+     *         (e.g. by the add_component workflow test) and the undo link of the 'my' tab finds the
+     *         current type and style (see ui_preview::overwrite_confirm_link); the component form
+     *         posts the type as url_var::COMPONENT_TYPE, so the generic type key of the parent is
+     *         replaced, just like in view::to_url_array
+     */
+    function to_url_array(user_message $msg): array
+    {
+        $url_array = parent::to_url_array($msg);
+        unset($url_array[url_var::TYPE]);
+        $url_array[url_var::COMPONENT_TYPE] = $this->type_id($msg);
+        $url_array[url_var::STYLE] = $this->get_style_id();
+        return array_filter($url_array, fn($val) => !is_null($val) && $val !== '');
+    }
+
+    /**
+     * @return array all sandbox component db field names mapped to their url var key so that the
+     *              undo link of the 'my' tab can change any overwritten field (see
+     *              ui_preview::overwrite_confirm_link); the keys match component_fields::ALL_NAMES
+     */
+    function db_fld_to_url(): array
+    {
+        return [
+            component_fields::FLD_NAME => url_var::NAME,
+            fields::FLD_DESCRIPTION => url_var::DESCRIPTION,
+            component_fields::FLD_TYPE => url_var::COMPONENT_TYPE,
+            fields::FLD_STYLE => url_var::STYLE,
+            component_fields::FLD_ROW_PHRASE => url_var::PHRASE_ROW,
+            component_fields::FLD_LINK_TYPE => url_var::LINK_TYPE,
+            formula_fields::FLD_ID => url_var::FORMULA,
+            component_fields::FLD_LINK_COMP => url_var::LINKED_COMPONENT,
+            component_fields::FLD_LINK_COMP_TYPE => url_var::COMPONENT_LINK_TYPE,
+            component_fields::FLD_COL_PHRASE => url_var::PHRASE_COL,
+            component_fields::FLD_COL2_PHRASE => url_var::PHRASE_COL_SUB,
+            fields::FLD_CODE_ID => url_var::CODE_ID,
+            component_fields::FLD_UI_MSG_ID => url_var::UI_MSG_CODE_ID,
+            component_fields::FLD_UI_MSG_ID_VARS => url_var::UI_MSG_CODE_ID_VARS,
+            component_fields::FLD_UI_MSG_ID_EXCEPTION => url_var::UI_MSG_CODE_ID_EXCEPTION,
+            component_fields::FLD_UI_MSG_VAL_EXCEPTION => url_var::UI_MSG_VALUE_EXCEPTION,
+            fields::FLD_USAGE => url_var::USAGE,
+            fields::FLD_EXCLUDED => url_var::EXCLUDED,
+            fields::FLD_SHARE => url_var::SHARE,
+            fields::FLD_PROTECT => url_var::PROTECTION,
+        ];
+    }
+
+    /**
+     * set the vars of this component bases on the url array
+     * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
+     * @return user_message ok or a warning e.g. if the server version does not match
+     */
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
+    {
+        parent::url_mapper($url_array, $msg, $dto);
+        // the component form posts the type as url_var::COMPONENT_TYPE (see to_url_array), which
+        // the parent does not read, so without this branch an added component loses its type
+        if (array_key_exists(url_var::COMPONENT_TYPE, $url_array)) {
+            $this->set_type_id($this->int_or_null($url_array[url_var::COMPONENT_TYPE]));
+        }
+        if (array_key_exists(url_var::STYLE, $url_array)) {
+            $this->style_id = $this->int_or_null($url_array[url_var::STYLE]);
+        }
+        if (array_key_exists(url_var::PHRASE_ROW, $url_array)) {
+            $this->row_phrase = $this->int_or_null($url_array[url_var::PHRASE_ROW]);
+        }
+        if (array_key_exists(url_var::PHRASE_COL, $url_array)) {
+            $this->col_phrase = $this->int_or_null($url_array[url_var::PHRASE_COL]);
+        }
+        if (array_key_exists(url_var::PHRASE_COL_SUB, $url_array)) {
+            $this->col_sub_phrase = $this->int_or_null($url_array[url_var::PHRASE_COL_SUB]);
+        }
+        if (array_key_exists(url_var::LINK_TYPE, $url_array)) {
+            $this->link_type_id = $this->int_or_null($url_array[url_var::LINK_TYPE]);
+        }
+        if (array_key_exists(url_var::FORMULA, $url_array)) {
+            $this->formula_id = $this->int_or_null($url_array[url_var::FORMULA]);
+        }
+        if (array_key_exists(url_var::LINKED_COMPONENT, $url_array)) {
+            $this->linked_component_id = $this->int_or_null($url_array[url_var::LINKED_COMPONENT]);
+        }
+        if (array_key_exists(url_var::COMPONENT_LINK_TYPE, $url_array)) {
+            $this->component_link_type_id = $this->int_or_null($url_array[url_var::COMPONENT_LINK_TYPE]);
+        }
+        if (array_key_exists(url_var::SAMPLE_PHRASE, $url_array)) {
+            $this->sample_phrase = $this->int_or_null($url_array[url_var::SAMPLE_PHRASE]);
+        }
+        // the ui message links posted by the component form of a system or developer user;
+        // an empty submitted field clears the link, a missing field keeps the loaded one
+        // (the backend refuses a change of a not permitted user); the code id itself is
+        // mapped by the parent, because every sandbox_code_id object has one
+        global $mtr;
+        if (array_key_exists(url_var::UI_MSG_CODE_ID, $url_array)) {
+            $this->ui_msg_code_id = is_string($url_array[url_var::UI_MSG_CODE_ID])
+                ? $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID], $mtr)
+                : null;
+        }
+        if (array_key_exists(url_var::UI_MSG_CODE_ID_VARS, $url_array)) {
+            $this->ui_msg_code_id_vars = is_string($url_array[url_var::UI_MSG_CODE_ID_VARS])
+                ? $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID_VARS], $mtr)
+                : null;
+        }
+        if (array_key_exists(url_var::UI_MSG_CODE_ID_EXCEPTION, $url_array)) {
+            $this->ui_msg_code_id_exception = is_string($url_array[url_var::UI_MSG_CODE_ID_EXCEPTION])
+                ? $this->msg_id_or_null($url_array[url_var::UI_MSG_CODE_ID_EXCEPTION], $mtr)
+                : null;
+        }
+        if (array_key_exists(url_var::UI_MSG_VALUE_EXCEPTION, $url_array)) {
+            // an edit form without an exception value entry posts an empty string, which is no value
+            if (is_numeric($url_array[url_var::UI_MSG_VALUE_EXCEPTION])) {
+                $this->ui_msg_value_exception = $url_array[url_var::UI_MSG_VALUE_EXCEPTION];
+            } else {
+                $this->ui_msg_value_exception = null;
+            }
+        }
+        return $msg;
+    }
+
+    /**
+     * @param string $msg_id_txt the message id text posted by the component form
+     * @param Translator $mtr the message translator that converts the text to the enum
+     * @return msg_id|null the message id enum or null for an empty submitted field
+     */
+    private function msg_id_or_null(string $msg_id_txt, Translator $mtr): ?msg_id
+    {
+        $result = null;
+        if ($msg_id_txt != '') {
+            $result = $mtr->get($msg_id_txt);
+        }
+        return $result;
+    }
+
+    /**
+     * besides the base checks the ui message links are code links like the code id, so a change
+     * is only permitted for a user whose profile passes can_set_code_id (mirrors the backend
+     * can_set_ui_msg_id check); if another user actually changes one a warning is shown the
+     * usual way and the change is not confirmed
+     *
+     * @param user_message $msg with the requesting user and to enrich with a warning per invalid field
+     * @param string $action the crud action of the change; a delete needs no ui message link
+     * @param array $url_array the pending change url with the new values and their '8'-prefixed old values
+     * @return bool true if the entered data can be confirmed
+     */
+    function input_valid(user_message $msg, string $action = '', array $url_array = []): bool
+    {
+        $result = parent::input_valid($msg, $action, $url_array);
+        if ($action != url_var::CRUD_DELETE) {
+            $changed = false;
+            foreach ([
+                         url_var::UI_MSG_CODE_ID,
+                         url_var::UI_MSG_CODE_ID_VARS,
+                         url_var::UI_MSG_CODE_ID_EXCEPTION,
+                         url_var::UI_MSG_VALUE_EXCEPTION
+                     ] as $fld) {
+                $old = $url_array[url_var::PRE . $fld] ?? null;
+                $new = $url_array[$fld] ?? null;
+                if ($new != $old) {
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $usr = $msg->usr;
+                if ($usr == null or !$usr->can_set_code_id()) {
+                    $msg->add_finding_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
+                        msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
+                    ]);
+                    $result = false;
+                }
+            }
+        }
+        return $result;
+    }
 
 
     /*
@@ -110,20 +353,45 @@ class component extends sandbox_code_id
      */
 
     /**
-     * TODO all set_from_json_array functions should only use json_fields not api::FLD
+     * TODO Prio 2 all set_from_json_array functions should only use json_fields not api::FLD
      * set the vars this component bases on the api json array
      * public because it is reused e.g. by the phrase group display object
      * @param array $json_array an api json message
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
-        $usr_msg = parent::api_mapper($json_array);
+        parent::api_mapper($json_array, $msg);
+
+        // TODO Prio 1 set link id
+        if (array_key_exists(json_fields::COMPONENT_ID, $json_array)) {
+            $this->set_id($json_array[json_fields::COMPONENT_ID]);
+        }
+
         if (array_key_exists(json_fields::UI_MSG_CODE_ID, $json_array)) {
             global $mtr;
             $this->ui_msg_code_id = $mtr->get($json_array[json_fields::UI_MSG_CODE_ID]);
         } else {
             $this->ui_msg_code_id = null;
+        }
+        if (array_key_exists(json_fields::UI_MSG_CODE_ID_VARS, $json_array)) {
+            global $mtr;
+            $this->ui_msg_code_id_vars = $mtr->get($json_array[json_fields::UI_MSG_CODE_ID_VARS]);
+        } else {
+            $this->ui_msg_code_id_vars = null;
+        }
+        if (array_key_exists(json_fields::UI_MSG_CODE_ID_EXCEPTION, $json_array)) {
+            global $mtr;
+            $this->ui_msg_code_id_exception = $mtr->get($json_array[json_fields::UI_MSG_CODE_ID_EXCEPTION]);
+        } else {
+            $this->ui_msg_code_id_exception = null;
+        }
+        if (array_key_exists(json_fields::UI_MSG_CODE_VAL_EXCEPTION, $json_array)) {
+            global $mtr;
+            $this->ui_msg_value_exception = $json_array[json_fields::UI_MSG_CODE_VAL_EXCEPTION];
+        } else {
+            $this->ui_msg_value_exception = null;
         }
         if (array_key_exists(json_fields::POSITION, $json_array)) {
             $this->position = $json_array[json_fields::POSITION];
@@ -136,7 +404,7 @@ class component extends sandbox_code_id
             $this->link_id = 0;
         }
         if (array_key_exists(json_fields::POS_TYPE, $json_array)) {
-            $this->pos_type_id = $json_array[json_fields::POS_TYPE];
+            $this->pos_type_id = $json_array[json_fields::POS_TYPE] ?? position_types::DEFAULT_ID;
         } else {
             $this->pos_type_id = position_types::DEFAULT_ID;
         }
@@ -145,20 +413,61 @@ class component extends sandbox_code_id
         } else {
             $this->style_id = null;
         }
-        return $usr_msg;
+        if (array_key_exists(json_fields::PHRASE_ROW, $json_array)) {
+            $this->row_phrase = $json_array[json_fields::PHRASE_ROW];
+        } else {
+            $this->row_phrase = null;
+        }
+        if (array_key_exists(json_fields::PHRASE_COL, $json_array)) {
+            $this->col_phrase = $json_array[json_fields::PHRASE_COL];
+        } else {
+            $this->col_phrase = null;
+        }
+        if (array_key_exists(json_fields::PHRASE_COL_SUB, $json_array)) {
+            $this->col_sub_phrase = $json_array[json_fields::PHRASE_COL_SUB];
+        } else {
+            $this->col_sub_phrase = null;
+        }
+        if (array_key_exists(json_fields::LINK_TYPE, $json_array)) {
+            $this->link_type_id = $json_array[json_fields::LINK_TYPE];
+        } else {
+            $this->link_type_id = null;
+        }
+        if (array_key_exists(json_fields::FORMULA_ID, $json_array)) {
+            $this->formula_id = $json_array[json_fields::FORMULA_ID];
+        } else {
+            $this->formula_id = null;
+        }
+        if (array_key_exists(json_fields::LINKED_COMPONENT, $json_array)) {
+            $this->linked_component_id = $json_array[json_fields::LINKED_COMPONENT];
+        } else {
+            $this->linked_component_id = null;
+        }
+        if (array_key_exists(json_fields::COMPONENT_LINK_TYPE, $json_array)) {
+            $this->component_link_type_id = $json_array[json_fields::COMPONENT_LINK_TYPE];
+        } else {
+            $this->component_link_type_id = null;
+        }
+        return $msg->is_ok();
     }
 
     /**
-     * TODO all set_from_json_array functions should only use json_fields not api::FLD
-     * create an array for the json api message
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+     * TODO Prio 2 all set_from_json_array functions should only use json_fields not api::FLD
+     * TODO Prio 2 move $typ_lst array convert to one place
+     * TODO Prio 2 review $typ_lst->flat_link() ID switches
+     * create an array for the api json message
+     * an array is used (instead of a string) to enable combinations of api_array($msg) calls
      * @return array the json message array to send the updated data to the backend
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+     * an array is used (instead of a string) to enable combinations of api_array($msg) calls
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
-        $vars = parent::api_array();
+        $vars = parent::api_array($typ_lst, $msg);
+
         $vars[json_fields::UI_MSG_CODE_ID] = $this->ui_msg_code_id?->value;
+        $vars[json_fields::UI_MSG_CODE_ID_VARS] = $this->ui_msg_code_id_vars?->value;
+        $vars[json_fields::UI_MSG_CODE_ID_EXCEPTION] = $this->ui_msg_code_id_exception?->value;
+        $vars[json_fields::UI_MSG_CODE_VAL_EXCEPTION] = $this->ui_msg_value_exception;
         if ($this->position != 0 or $this->link_id != 0) {
             $vars[json_fields::POSITION] = $this->position;
         }
@@ -171,7 +480,45 @@ class component extends sandbox_code_id
         if ($this->style_id != 0) {
             $vars[json_fields::STYLE] = $this->style_id;
         }
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        if ($this->row_phrase != 0) {
+            $vars[json_fields::PHRASE_ROW] = $this->row_phrase;
+        }
+        if ($this->col_phrase != 0) {
+            $vars[json_fields::PHRASE_COL] = $this->col_phrase;
+        }
+        if ($this->col_sub_phrase != 0) {
+            $vars[json_fields::PHRASE_COL_SUB] = $this->col_sub_phrase;
+        }
+        if ($this->link_type_id != 0) {
+            $vars[json_fields::LINK_TYPE] = $this->link_type_id;
+        }
+        if ($this->formula_id != 0) {
+            $vars[json_fields::FORMULA_ID] = $this->formula_id;
+        }
+        if ($this->linked_component_id != 0) {
+            $vars[json_fields::LINKED_COMPONENT] = $this->linked_component_id;
+        }
+        if ($this->component_link_type_id != 0) {
+            $vars[json_fields::COMPONENT_LINK_TYPE] = $this->component_link_type_id;
+        }
+        return $this->api_array_set($vars);
+    }
+
+    /**
+     * load the component by id AND ask the backend to include the owner, the change log and the
+     * user overwrites, which the tabs of the component page show
+     *
+     * the api handler sets api_types::INCL_RELATED and component::api_json_array() emits the
+     * changes and overwrites that the frontend api_mapper picks up into chg_log,
+     * user_overwrites and other_overwrites
+     *
+     * @param int|string $id the component id to load
+     * @param int $usr_id the id of the session user to load the component for, 0 for the default
+     * @return bool true on a successful load (mirrors load_by_id)
+     */
+    function load_by_id_with_related(int|string $id, user_message $msg, int $usr_id = 0): bool
+    {
+        return $this->load_by_id($id, $msg, [url_var::INCL_RELATED => url_var::TRUE], $usr_id);
     }
 
 
@@ -181,14 +528,19 @@ class component extends sandbox_code_id
 
     /**
      * create the html code to show the component name with the link to change the component parameters
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
-    function name_link(?string $back = '', string $style = '', int $msk_id = views::COMPONENT_EDIT_ID): string
+    function name_link(
+        array  $url_arr = [],
+        string $style = '',
+        int|string $msk_id = views::COMPONENT_EDIT,
+        string $base_url = ''
+    ): string
     {
-        return parent::name_link($back, $style, $msk_id);
+        return parent::name_link($url_arr, $style, $msk_id, $base_url);
     }
 
 
@@ -198,17 +550,19 @@ class component extends sandbox_code_id
 
     /**
      * create the HTML code to select a component type
-     * @param string $form_name the name of the html form
+     * @param string $form the name of the html form
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
      * @return string the html code to select the phrase type
      */
-    function component_type_selector(string $form_name): string
+    function component_type_selector(string $form, ?type_lists $typ_lst, user_message $msg): string
     {
-        global $html_component_types;
-        $used_type_id = $this->type_id();
-        if ($used_type_id == null) {
-            $used_type_id = $html_component_types->default_id();
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            $this->log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
         }
-        return $html_component_types->selector($form_name, $used_type_id);
+        return $this->type_selector_with_pre($typ_lst->cmp_typ, $form, $this->type_id($msg));
     }
 
 
@@ -216,47 +570,104 @@ class component extends sandbox_code_id
      * info
      */
 
-    protected function type_code_id(): string
+    /**
+     * TODO Prio 1 apply this error handling to similar functions
+     * get the
+     * @param type_lists|null $typ_lst
+     * @param user_message $msg
+     * @return string
+     */
+    function type_code_id(?type_lists $typ_lst, user_message $msg): string
     {
-        global $html_component_types;
+
         $type_code_id = '';
-        $err_msg = 'Component type code id for ' . $this->dsp_id()
-            . ' and type id ' . $this->type_id() . ' missing';
-        if ($this->type_id() == null) {
-            $this->log_err($err_msg);
+        if ($typ_lst?->cmp_typ == null) {
+            $this->log_err('cmp_typ are empty');
         } else {
-            $type_code_id = $html_component_types->code_id($this->type_id());
-            if ($type_code_id == '') {
+            if ($this->type_id($msg) == null) {
+                $err_msg = 'Component type not set in ' . $this->dsp_id();
                 $this->log_err($err_msg);
+            } else {
+                $err_msg = 'Component type code id for ' . $this->dsp_id()
+                    . ' and type id ' . $this->type_id($msg) . ' missing';
+                $type_code_id = $typ_lst->cmp_typ->get_code_id($this->type_id($msg));
+                if ($type_code_id == '') {
+                    $this->log_err($err_msg);
+                }
             }
         }
+
         return $type_code_id;
     }
 
-    function pos_type_code_id(): string
+    function pos_type_code_id(?type_lists $typ_lst): string
     {
-        global $html_position_types;
         $pos_type_code_id = '';
-        $err_msg = 'Position type code id for ' . $this->dsp_id() . ' missing';
-        if ($this->pos_type_id == null) {
-            $this->log_err($err_msg);
+        if ($typ_lst?->pos_typ == null) {
+            $this->log_err('pos_typ are empty');
         } else {
-            $pos_type_code_id = $html_position_types->code_id($this->pos_type_id);
-            if ($pos_type_code_id == '') {
+            $err_msg = 'Position type code id for ' . $this->dsp_id() . ' missing';
+            if ($this->pos_type_id == null) {
                 $this->log_err($err_msg);
+            } else {
+                $pos_type_code_id = $typ_lst->pos_typ->get_code_id($this->pos_type_id);
+                if ($pos_type_code_id == '') {
+                    $this->log_err($err_msg);
+                }
             }
         }
+
         return $pos_type_code_id;
     }
 
-    function style_text(): string
+    /**
+     * get the name of the style that is used for the user to select the style
+     * @param type_lists|null $typ_lst
+     * @return string
+     */
+    /**
+     * @return int|null the id of the display style of this component or null if no style is set
+     */
+    function get_style_id(): ?int
     {
-        global $html_view_styles;
-        if ($this->style_id != null) {
-            return $html_view_styles->name($this->style_id);
-        } else {
-            return '';
+        return $this->style_id;
+    }
+
+    function style_text(?type_lists $typ_lst): string
+    {
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            $this->log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
         }
+        $style_name = '';
+        if ($typ_lst->msk_sty == null) {
+            $this->log_err('msk_sty are empty');
+        } else {
+            if ($this->style_id != null) {
+                $style_name = $typ_lst->msk_sty->name($this->style_id);
+            }
+        }
+        return $style_name;
+    }
+
+    /**
+     * get the code id that is used for the unique selection of the style and is also the actual html code to use
+     * @param type_lists|null $typ_lst
+     * @return string
+     */
+    function style_code_id(?type_lists $typ_lst): string
+    {
+        $style_name = '';
+        if ($typ_lst?->msk_sty == null) {
+            $this->log_err('msk_sty are empty');
+        } else {
+            if ($this->style_id != null) {
+                $style_name = $typ_lst->msk_sty->get_code_id($this->style_id);
+            }
+        }
+        return $style_name;
     }
 
 
@@ -267,9 +678,9 @@ class component extends sandbox_code_id
     /**
      * @return bool true if the component is a system form button
      */
-    function is_button(): bool
+    function is_button(?type_lists $typ_lst, user_message $msg): bool
     {
-        if (in_array($this->type_code_id(), component_type::BUTTON_TYPES)) {
+        if (in_array($this->type_code_id($typ_lst, $msg), component_types::BUTTON_TYPES)) {
             return true;
         } else {
             return false;
@@ -279,9 +690,9 @@ class component extends sandbox_code_id
     /**
      * @return bool true if the component is a hidden system form element
      */
-    function is_hidden(): bool
+    function is_hidden(?type_lists $typ_lst, user_message $msg): bool
     {
-        if (in_array($this->type_code_id(), component_type::HIDDEN_TYPES)) {
+        if (in_array($this->type_code_id($typ_lst, $msg), component_types::HIDDEN_TYPES)) {
             return true;
         } else {
             return false;
@@ -289,11 +700,39 @@ class component extends sandbox_code_id
     }
 
     /**
-     * @return bool true if the component is a system form button or a hidden form element
+     * TODO Prio 1 can be removed due to the explicit combine position type
+     * @return bool true if the component is a subheader to combine several lists
      */
-    function is_button_or_hidden(): bool
+    function is_list_group(?type_lists $typ_lst, user_message $msg): bool
     {
-        if ($this->is_button() or $this->is_hidden()) {
+        if (in_array($this->type_code_id($typ_lst, $msg), component_types::LIST_GROUP)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * @return bool true if the component uses the style for the component not the row
+     */
+    function no_row_style(string $typ_code_id): bool
+    {
+        if (in_array($typ_code_id, component_types::LIST_HAS_STYLE)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * @return bool true if the component is a system form button, a hidden form element or sets its own rows
+     */
+    function needs_row_components(?type_lists $typ_lst, user_message $msg): bool
+    {
+        if ($this->is_button($typ_lst, $msg)
+            or $this->is_hidden($typ_lst, $msg)
+            or $this->is_list_group($typ_lst, $msg)
+            or in_array($this->type_code_id($typ_lst, $msg), component_types::OWN_ROW_TYPES)) {
             return true;
         } else {
             return false;
@@ -302,17 +741,91 @@ class component extends sandbox_code_id
 
 
     /*
+     * select
+     */
+
+    /**
+     * create the HTML code to select a view type
+     * @param string $form the name of the html form
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
+     * @return string the html code to select the phrase type
+     */
+    function type_selector(string $form, ?type_lists $typ_lst, user_message $msg): string
+    {
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            $this->log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
+        }
+        $used_type_id = $this->type_id($msg);
+        if ($used_type_id == null) {
+            $used_type_id = $typ_lst->cmp_typ->default_id();
+        }
+        return $typ_lst->cmp_typ->selector($form, $used_type_id);
+    }
+
+    /**
+     * create the HTML code to select a view style
+     * the style of this component is preselected if set, else the default style
+     * @param string $form the name of the html form
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
+     * @return string the html code to select the view style
+     */
+    function style_selector(string $form, ?type_lists $typ_lst, user_message $msg): string
+    {
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            $this->log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
+        }
+        // the style is part of db_fld_to_url, so like the type it needs the opening value as pre value
+        return $this->type_selector_with_pre($typ_lst->msk_sty, $form, $this->style_id);
+    }
+
+    /**
+     * create the html code to select the formula that delivers the value
+     * shown by a calculated component
+     * overrides db_object::formula_selector for components
+     * @param string $form the name of the html form
+     * @param formula_list $frm_lst with the suggested formulas
+     * @param string $name the unique html form field name
+     * @return string the html code to select a formula
+     */
+    public function formula_selector(
+        string       $form,
+        formula_list $frm_lst,
+        string       $name = url_var::FORMULA
+    ): string
+    {
+        // no default formula, because most component types show no calculated value
+        $selected = $this->formula_id ?? 0;
+        $sel_html = $frm_lst->selector($form, $selected, $name, msg_id::FORM_SELECT_FORMULA);
+        // the formula is part of db_fld_to_url, so the confirm view needs the opening formula as pre
+        // value; an unset formula is sent as a zero id like the source, which reads as 'not set'
+        return $this->add_pre_value($sel_html, $name, (string)$selected);
+    }
+
+
+
+    /*
      * internal
      */
 
     /**
-     * @param string $form_name the name of the html form
+     * @param string $form the name of the html form
      * @return string the html code to select the component type
      */
-    private function dsp_type_selector(string $form_name): string
+    private function dsp_type_selector(string $form, ?type_lists $typ_lst): string
     {
-        global $html_component_types;
-        return $html_component_types->selector($form_name);
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            $this->log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
+        }
+        return $typ_lst->cmp_typ->selector($form);
     }
 
 
@@ -327,16 +840,20 @@ class component extends sandbox_code_id
      * @param string $phr_col the html code to select the phrase for the column
      * @param string $phr_cols the html code to select the phrase for the second column
      * @param string $dsp_log the html code of the change log
-     * @param string $back the html code to be opened in case of a back action
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @param int|string $test_form_unique_id counter that disambiguates the field names/ids
+     *                   when several forms are stacked on one test page; empty in production
+     *                   so the real url vars (name="k") are used, one form per page
      * @return string the html code to display the edit page
      */
     function form_edit(
-        string $dsp_type,
-        string $phr_row,
-        string $phr_col,
-        string $phr_cols,
-        string $dsp_log,
-        string $back = ''): string
+        string     $dsp_type,
+        string     $phr_row,
+        string     $phr_col,
+        string     $phr_cols,
+        string     $dsp_log,
+        array      $url_arr = [],
+        int|string $test_form_unique_id = ''): string
     {
         $html = new html_base();
         $result = '';
@@ -344,18 +861,21 @@ class component extends sandbox_code_id
         $hidden_fields = '';
         if ($this->id() <= 0) {
             $script = views::COMPONENT_ADD;
-            $fld_ext = '_add';
-            $header = $html->text_h2('Create a view element');
+            $header = $html->text_h2('Create a view component');
         } else {
             $script = views::COMPONENT_EDIT;
-            $fld_ext = '';
-            $header = $html->text_h2('Change "' . $this->name . '"');
+            $header = $html->text_h2('Change "' . $html->esc($this->name) . '"');
             $hidden_fields .= $html->form_hidden("id", $this->id());
         }
-        $hidden_fields .= $html->form_hidden("back", $back);
+        // only the multi-form test page passes a counter; production keeps name="k"
+        $fld_ext = $test_form_unique_id === '' ? '' : '_' . $test_form_unique_id;
+        // the calling page travels with the form as the '9'-prefixed hidden fields
+        foreach (html_base::back_url_array($url_arr) as $key => $val) {
+            $hidden_fields .= $html->form_hidden($key, (string)$val);
+        }
         $hidden_fields .= $html->form_hidden("confirm", '1');
-        $detail_fields = $html->form_text("name" . $fld_ext, $this->name(), "Name");
-        $detail_fields .= $html->form_text("description" . $fld_ext, $this->description, "Description");
+        $detail_fields = $html->form_text(url_var::NAME . $fld_ext, $this->name(), msg_id::FORM_FIELD_NAME);
+        $detail_fields .= $html->form_text(url_var::DESCRIPTION . $fld_ext, $this->description, msg_id::FORM_FIELD_DESCRIPTION);
         $detail_fields .= $dsp_type;
         $detail_row = $html->fr($detail_fields) . '<br>';
         $result = $header
@@ -372,149 +892,17 @@ class component extends sandbox_code_id
      */
 
 
-    // TODO HTML code to add a view component
-    function dsp_add($add_link, $wrd, $back): string
-    {
-        return $this->dsp_edit($add_link, $wrd, $back);
-    }
-
-    /**
-     * HTML code to edit all word fields
-     * @param int $add_link the id of the view that should be linked to the word
-     * @param back_trace|null $back
-     * @param word $wrd
-     */
-    function dsp_edit(int $add_link, word $wrd, back_trace $back = null): string
-    {
-        $this->log_debug($this->dsp_id() . ' (called from ' . $back->url_encode() . ')');
-        $result = '';
-        $html = new html_base();
-
-        // show the view component name
-        if ($this->id() <= 0) {
-            $script = "component_add";
-            $result .= $html->dsp_text_h2('Create a view element for <a href="/http/view.php?words=' . $wrd->id() . '">' . $wrd->name() . '</a>');
-        } else {
-            $script = "component_edit";
-            $result .= $html->dsp_text_h2('Edit the view element "' . $this->name . '" (used for <a href="/http/view.php?words=' . $wrd->id() . '">' . $wrd->name() . '</a>) ');
-        }
-        $result .= '<div class="row">';
-
-        // when changing a view component show the fields only on the left side
-        if ($this->id() > 0) {
-            $result .= '<div class="' . view_styles::COL_SM_7 . '">';
-        }
-
-        $result .= $html->dsp_form_start($script);
-        if ($this->id() > 0) {
-            $result .= $html->dsp_form_id($this->id());
-        }
-        $result .= $html->dsp_form_hidden("word", $wrd->id());
-        $result .= $html->dsp_form_hidden("back", $wrd->id());
-        $result .= $html->dsp_form_hidden("confirm", 1);
-        $result .= '<div class="form-row">';
-        $result .= $html->dsp_form_fld("name", $this->name, "Component name:", view_styles::COL_SM_8);
-        $result .= $this->dsp_type_selector($script); // allow to change the type
-        $result .= '</div>';
-        $result .= '<div class="form-row">';
-        $result .= $this->dsp_word_row_selector($script, view_styles::COL_SM_6); // allow to change the word_row word
-        $result .= $this->dsp_word_col_selector($script, view_styles::COL_SM_6); // allow to change the word col word
-        $result .= '</div>';
-        $result .= $html->dsp_form_fld("comment", $this->description, "Comment:");
-        if ($add_link <= 0) {
-            if ($this->id() > 0) {
-                $result .= $html->dsp_form_end('', $back, "/http/component_del.php?id=" . $this->id() . "&back=" . $back->url_encode());
-            } else {
-                $result .= $html->dsp_form_end('', $back, '');
-            }
-        }
-
-        if ($this->id() > 0) {
-            $result .= '</div>';
-
-            $view_html = $this->linked_views($add_link, $wrd, $back);
-            $changes = $this->dsp_hist(0, 0, '', $back);
-            if (trim($changes) <> "") {
-                $hist_html = $changes;
-            } else {
-                $hist_html = 'Nothing changed yet.';
-            }
-            $changes = $this->dsp_hist_links(0, 0, '', $back);
-            if (trim($changes) <> "") {
-                $link_html = $changes;
-            } else {
-                $link_html = 'No component have been added or removed yet.';
-            }
-            $result .= $html->dsp_link_hist_box('Views', $view_html,
-                '', '',
-                'Changes', $hist_html,
-                'Link changes', $link_html);
-        }
-
-        $result .= '</div>';   // of row
-        $result .= '<br><br>'; // this a usually a small for, so the footer can be moved away
-
-        return $result;
-    }
-
-    /**
-     * HTML code to edit all component fields
-     * @param string $dsp_type the html code to display the type selector
-     * @param string $phr_row the html code to select the phrase for the row
-     * @param string $phr_col the html code to select the phrase for the column
-     * @param string $phr_cols the html code to select the phrase for the second column
-     * @param string $dsp_log the html code of the change log
-     * @param string $back the html code to be opened in case of a back action
-     * @return string the html code to display the edit page
-     */
-    function form_edit_new(
-        string $dsp_type,
-        string $phr_row,
-        string $phr_col,
-        string $phr_cols,
-        string $dsp_log,
-        string $back = ''): string
-    {
-        $html = new html_base();
-        $result = '';
-
-        $hidden_fields = '';
-        if ($this->id() <= 0) {
-            $script = views::COMPONENT_ADD;
-            $fld_ext = '_add';
-            $header = $html->text_h2('Create a view element');
-        } else {
-            $script = views::COMPONENT_EDIT;
-            $fld_ext = '';
-            $header = $html->text_h2('Change "' . $this->name . '"');
-            $hidden_fields .= $html->form_hidden("id", $this->id());
-        }
-        $hidden_fields .= $html->form_hidden("back", $back);
-        $hidden_fields .= $html->form_hidden("confirm", '1');
-        $detail_fields = $html->form_text("name" . $fld_ext, $this->name(), "Name");
-        $detail_fields .= $html->form_text("description" . $fld_ext, $this->description, "Description");
-        $detail_fields .= $dsp_type;
-        $detail_row = $html->fr($detail_fields) . '<br>';
-        $result = $header
-            . $html->form($script, $hidden_fields . $detail_row)
-            . '<br>';
-
-        $result .= $dsp_log;
-
-        return $result;
-    }
-
-
     /**
      * @returns string the html code to display this view component
      */
-    function html(?phrase_dsp $phr = null, ?db_object_dsp $dbo = null, ?data_object_dsp $cfg = null): string
+    function html(user_message $msg, ?phrase $phr = null, ?db_object $dbo = null, ?data_object $cfg = null): string
     {
-        global $cmp_typ_cac;
-        return match ($cmp_typ_cac->code_id($this->type_id())) {
-            component_type::TEXT => $this->text(),
-            component_type::PHRASE_NAME => $this->word_name($phr),
-            component_type::VALUES_RELATED => $this->table($dbo, $cfg),
+        global $ui_sys;
+        $base = new ui_base();
+        return match ($ui_sys->typ_lst_cache->cmp_typ->get_code_id($this->type_id($msg))) {
+            component_types::TEXT => $this->text(),
+            component_types::PHRASE_NAME => $this->word_name($phr, $msg),
+            component_types::VALUES_RELATED => $base->table($dbo, $cfg),
             default => 'ERROR: unknown type ',
         };
     }
@@ -524,193 +912,142 @@ class component extends sandbox_code_id
      */
     function text(): string
     {
-        return $this->name();
+        return new html_base()->esc($this->name());
     }
 
     /**
-     * TODO move code from component_dsp_old
-     * @return string the html code to show a list of values
+     * @return string the name of the component as a sub title e.g. a section of a use case page
      */
-    function table(?db_object_dsp $dbo = null, ?data_object_dsp $cfg = null): string
+    function name_sub_title(): string
     {
-        return 'values related to ' . $this->name() . ' ';
+        // one size below the page title (see system_page::view_title)
+        $html = new html_base();
+        return $html->text_h3($html->esc($this->name()));
+    }
+
+    /**
+     * @return string the description of the component as a paragraph e.g. a note of a use case page
+     */
+    function description_text(): string
+    {
+        $html = new html_base();
+        return $html->p($html->esc($this->get_description()));
+    }
+
+    /**
+     * @return string the start of a collapsed block with the name of the component as the summary line
+     */
+    function details_start(): string
+    {
+        $html = new html_base();
+        return $html->details_start($html->esc($this->name()));
+    }
+
+    /**
+     * @return string the end of the collapsed block that details_start has opened
+     */
+    function details_end(): string
+    {
+        return new html_base()->details_end();
     }
 
     /**
      * @return string the name of a phrase and give the user the possibility to change the phrase name
      */
-    function word_name(phrase_dsp $phr): string
+    function word_name(?phrase $phr, user_message $msg): string
     {
-        global $cmp_typ_cac;
-        if ($cmp_typ_cac->code_id($this->type_id()) == component_type::PHRASE_NAME) {
-            return $phr->name();
-        } else {
-            return '';
+        global $ui_sys;
+        $result = 'Missing component type';
+        if ($phr != null and $ui_sys->typ_lst_cache->cmp_typ->get_code_id($this->type_id($msg)) == component_types::PHRASE_NAME) {
+            $result = new html_base()->esc($phr->name());
         }
-    }
-
-    /**
-     * @param string $script the name of the html form
-     * @param string $col_class the formatting code to adjust the formatting
-     * @return string with the HTML code to show the component word_row selector
-     */
-    private function dsp_word_row_selector(string $script, string $col_class): string
-    {
-        $label = "Take rows from:";
-        if ($this->phr_row != null) {
-            //$phr_dsp = new word_dsp($this->phr_row->api_json());
-            $phr_dsp = $this->phr_row;
-            $label = "Rows taken from " . $phr_dsp->name_link() . ":";
-        }
-        return $this->phrase_selector_old('word_row', $script, $label, $col_class, $this->phr_row->id()) . ' ';
-    }
-
-    /**
-     * @param string $script the name of the html form
-     * @param string $col_class the formatting code to adjust the formatting
-     * @return string with the HTML code to show the component word_col selector
-     */
-    private function dsp_word_col_selector(string $script, string $col_class): string
-    {
-        global $usr;
-        $label = "Take columns from:";
-        if (isset($this->phr_col)) {
-            //$phr_dsp = new word_dsp($this->phr_col->api_json());
-            $phr_dsp = $this->phr_col;
-            $label = "Columns taken from " . $phr_dsp->name_link() . ":";
-        }
-        return $this->phrase_selector_old('word_col', $script, $label, $col_class, $this->phr_row->id()) . ' ';
-    }
-
-    /**
-     * HTML code of a phrase selector
-     * @param string $name the unique name inside the form for this selector
-     * @param string $form the name of the html form
-     * @param string $label the text show to the user
-     * @param string $col_class the formatting code to adjust the formatting
-     * @param int $selected the id of the preselected phrase
-     * @param string $pattern the pattern to filter the phrases
-     * @param phrase_dsp|null $phr phrase to preselect the phrases e.g. use Country to narrow the selection
-     * @return string with the HTML code to show the phrase selector
-     */
-    public function phrase_selector_old(
-        string      $name,
-        string      $form,
-        string      $label = '',
-        string      $col_class = '',
-        int         $selected = 0,
-        string      $pattern = '',
-        ?phrase_dsp $phr = null): string
-    {
-        $phr_lst = new phrase_list();
-        $phr_lst->load_like($pattern);
-        return $phr_lst->selector($form, $selected, $name, $label, view_styles::COL_SM_4, html_selector::TYPE_DATALIST);
-    }
-
-    /**
-     * lists of all views where this component is used
-     */
-    private function linked_views($add_link, $wrd, $back): string
-    {
-        $this->log_debug("id " . $this->id() . " (word " . $wrd->id() . ", add " . $add_link . ").");
-
-        global $usr;
-        global $db_con;
-        $html = new html_base();
-        $result = '';
-
-        if (html_base::UI_USE_BOOTSTRAP) {
-            $result .= $html->dsp_tbl_start_hist();
-        } else {
-            $result .= $html->dsp_tbl_start_half();
-        }
-
-        $msk_lst = new view_list();
-        $msk_lst->load_by_component_id($this->id());
-
-        foreach ($msk_lst as $msk) {
-            $result .= '  <tr>' . "\n";
-            $result .= '    <td>' . "\n";
-            $result .= '      ' . $msk->name_linked($wrd, $back) . "\n";
-            $result .= '    </td>' . "\n";
-            $result .= $this->btn_unlink($msk->id(), $wrd, $back);
-            $result .= '  </tr>' . "\n";
-        }
-
-        // give the user the possibility to add a view
-        $result .= '  <tr>';
-        $result .= '    <td>';
-        if ($add_link == 1) {
-            // $sel->dummy_text = 'select a view where the view component should also be used';
-            $msk_lst = new view_list();
-            $result .= $msk_lst->selector('component_edit', 0, 'link_view');
-
-            $result .= $html->dsp_form_end('', $back);
-        } else {
-            $result .= '      ' . \html\btn_add('add new', '/http/component_edit.php?id=' . $this->id() . '&add_link=1&word=' . $wrd->id . '&back=' . $back);
-        }
-        $result .= '    </td>';
-        $result .= '  </tr>';
-
-        $result .= $html->dsp_tbl_end();
-        $result .= '  <br>';
-
         return $result;
-    }
-
-    function btn_unlink(): string
-    {
-        return '';
     }
 
     /**
      * display the history of a view component
+     * @param array $url_arr the url vars of the calling page for the back link of the undo buttons
      */
     function dsp_hist(
-        int        $page,
-        int        $size,
-        string     $call,
-        back_trace $back = null
+        int          $page,
+        int          $size,
+        string       $call,
+        user_message $msg,
+        array        $url_arr = []
     ): string
     {
-        $this->log_debug("for id " . $this->id() . " page " . $size . ", size " . $size . ", call " . $call . ", back " . $back->url_encode() . ".");
+        $this->log_debug("for id " . $this->id() . " page " . $size . ", size " . $size . ", call " . $call . ".");
         $result = ''; // reset the html code var
 
-        $log_dsp = new user_log_display();
-        $result .= $log_dsp->dsp_hist(component::class, $this->id(), $size, $page);
+        $log_ui = new user_log_display();
+        $result .= $log_ui->dsp_hist(component::class, $this->id(), $size, $page, $msg, $call, $url_arr);
 
         $this->log_debug("done");
         return $result;
     }
 
-    // display the link history of a view component
-    function dsp_hist_links($page, $size, $call, $back): string
+    /**
+     * display the link history of a view component
+     * @param array $url_arr the url vars of the calling page for the back link of the undo buttons
+     */
+    function dsp_hist_links($page, $size, $call, array $url_arr, user_message $msg): string
     {
-        $this->log_debug("for id " . $this->id() . " page " . $size . ", size " . $size . ", call " . $call . ", back " . $back . ".");
+        $this->log_debug("for id " . $this->id() . " page " . $size . ", size " . $size . ", call " . $call . ".");
         $result = ''; // reset the html code var
 
-        $log_dsp = new user_log_display();
-        $log_dsp->id = $this->id();
-        $log_dsp->type = component::class;
-        $log_dsp->page = $page;
-        $log_dsp->size = $size;
-        $log_dsp->call = $call;
-        $log_dsp->back = $back;
-        $result .= $log_dsp->dsp_hist_links();
+        $log_ui = new user_log_display();
+        $log_ui->id = $this->id();
+        $log_ui->type = component::class;
+        $log_ui->page = $page;
+        $log_ui->size = $size;
+        $log_ui->call = $call;
+        $log_ui->url_arr = $url_arr;
+        $result .= $log_ui->dsp_hist_links($msg);
 
         $this->log_debug("done");
         return $result;
+    }
+
+    private function int_or_null(mixed $val): ?int
+    {
+        return is_numeric($val) ? (int)$val : null;
     }
 
     function log_err(string $msg): void
     {
-        echo $msg;
+        \log_err($msg);
     }
 
     function log_debug(string $msg): void
     {
-        echo '';
+        \log_debug($msg);
     }
 
+    /**
+     * to select the word or triple
+     * @param phrase_list_ui $phr_lst a preloaded list of suggested phrases for the selection if no additional input is given from the user
+     * @param string $name the unique name within the html form for this selector
+     * @param string $form the name of the html form
+     * @param int|null $selected the row id of the suggested phrase or the already selected phrase
+     * @param string $pattern the pattern to filter the phrases
+     * @param msg_id $label_id the translation id for the text show to the user
+     * @param string $style the style code e.g. to define the target width
+     * @return string the html code to select the phrase
+     */
+    function phrase_selector(
+        phrase_list $phr_lst,
+        string      $name,
+        string      $form,
+        ?int        $selected = null,
+        string      $pattern = '',
+        msg_id      $label_id = msg_id::FORM_SELECT_PHRASE,
+        string      $style = view_styles::COL_SM_4
+    ): string
+    {
+        if ($phr_lst == null) {
+            $phr_lst = new phrase_list();
+        }
+        return $phr_lst->selector($form, $selected, $name, $label_id, $style, html_selector::TYPE_DATALIST);
+    }
 
 }

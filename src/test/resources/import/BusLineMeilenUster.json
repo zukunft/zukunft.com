@@ -1,5 +1,6 @@
 {
-  "version": "0.0.4",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2024-06-25 20:54:00",
   "user": "linus",
   "selection": [
@@ -30,17 +31,18 @@
     },
     {
       "name": "Uster"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
     {
-      "name": "",
       "from": "Meilen",
       "verb": "is a",
       "to": "Town"
     },
     {
-      "name": "",
       "from": "Uster",
       "verb": "is a",
       "to": "Town"
@@ -51,7 +53,8 @@
       "words": [
         "Bus",
         "Max",
-        "Capacity"
+        "Capacity",
+        "assumed"
       ],
       "number": "31"
     }

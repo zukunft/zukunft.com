@@ -5,7 +5,6 @@ CREATE PROCEDURE word_delete_log_user
      _field_id_word_name smallint,
      _word_name          text,
      _word_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,    old_value, row_id)
@@ -14,13 +13,17 @@ BEGIN
     DELETE
       FROM user_words
      WHERE word_id = _word_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 
+PREPARE word_delete_log_user_call FROM
+    'SELECT word_delete_log_user (?,?,?,?,?)';
+
 SELECT word_delete_log_user
-       (1,
+       (3,
         3,
-        10,
+        127,
         'mathematics',
         1);

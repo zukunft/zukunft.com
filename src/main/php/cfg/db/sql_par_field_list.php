@@ -5,7 +5,7 @@
     model/db/sql_par_field_list.php - a list of sql parameter fields
     -----------------------------
 
-    TODO split this list into
+    TODO Prio 2 split this list into
          1. a list with just the field, value and type that should be used for the sql parameters
             and in the sql creator as a replacement for the fields, values und types object
          2. a list with additional the related name field for the user change log
@@ -36,45 +36,69 @@
 
 */
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'sql_par_field.php';
+//include_once paths::MODEL_COMPONENT . 'component_link.php';
 //include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
-//include_once paths::MODEL_FORMULA . 'formula_db.php';
-include_once paths::MODEL_LOG . 'change.php';
-include_once paths::MODEL_SANDBOX . 'sandbox.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_link_named.php';
+//include_once paths::MODEL_LOG . 'change.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_link.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_link_named.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 //include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
-include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_VERB . 'verb_db.php';
+include_once paths::MODEL_VIEW . 'term_view.php';
+include_once paths::MODEL_VIEW . 'view_relation_db.php';
+include_once paths::MODEL_USER . 'user_db.php';
+include_once paths::MODEL_USER . 'user_message.php';
+//include_once paths::MODEL_WORD . 'triple.php';
+//include_once paths::MODEL_WORD . 'word.php';
+include_once paths::MODEL_WORD . 'word_db.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
 
-use cfg\formula\formula_db;
-use cfg\helper\combine_named;
-use cfg\helper\db_object_seq_id;
-use cfg\log\change;
-use cfg\sandbox\sandbox;
-use cfg\sandbox\sandbox_link_named;
-use cfg\sandbox\sandbox_multi;
-use cfg\sandbox\sandbox_named;
-use cfg\helper\type_list;
-use cfg\helper\type_object;
-use cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
+use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_db;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_db;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use DateTime;
 use DateTimeInterface;
-use shared\library;
 
 class sql_par_field_list
 {
     // assumed positions of the field name, value and type in the array used for set
-    private const FLD_POS = 0;
-    private const VAL_POS = 1;
-    private const TYP_POS = 2;
+    private const int FLD_POS = 0;
+    private const int VAL_POS = 1;
+    private const int TYP_POS = 2;
 
     public array $lst = [];  // a list of sql parameter fields
 
@@ -158,15 +182,16 @@ class sql_par_field_list
 
     /**
      * add a field based on the single parameters to the list
+     * TODO Prio 2 review all user links to include the name and the id
      *
      * @param string $name the field name in the change table, so view_id not view or view_name
      * @param string|int|float|DateTime|null $value the value that has been changed from the user point of view, so the view name not the view id
      * @param sql_par_type|sql_field_type|null $type the type of the user value e.g. name for the view name
      * @param string|int|float|DateTime|null $old the value before the user change from the user point of view, so the view name not the view id
-     * @param string $par_name
-     * @param string|int|null $id
-     * @param string|int|null $old_id
-     * @param sql_par_type|sql_field_type|null $type_id
+     * @param string $par_name used for table references like the link to the user table: the field name from the user point of view e.g. user_name
+     * @param string|int|null $id used for table references: the id that actually changes e.g. the user_id
+     * @param string|int|null $old_id used for table references: the id that actually changes e.g. the user_id before the change
+     * @param sql_par_type|sql_field_type|null $type_id used for table references: the type of the id so either bigint or smallint
      * @return void
      */
     function add_field(
@@ -211,6 +236,26 @@ class sql_par_field_list
         } else {
             $fld->type_id = null;
         }
+        $this->add($fld);
+    }
+
+    /**
+     * add a field whose value an update adds to the database value instead of replacing it e.g. a counter,
+     * so that two requests written at the same time cannot overwrite the count of each other
+     *
+     * @param string $name the field name e.g. requests
+     * @param int $value the number that is added to the database value
+     * @param sql_field_type $type the sql type of the field e.g. sql_field_type::INT
+     * @return void
+     */
+    function add_increment(string $name, int $value, sql_field_type $type): void
+    {
+        $fld = new sql_par_field();
+        $fld->name = $name;
+        $fld->value = $value;
+        $fld->type = $type->par_type();
+        $fld->old = null;
+        $fld->increment = true;
         $this->add($fld);
     }
 
@@ -286,8 +331,44 @@ class sql_par_field_list
             db_object_seq_id::FLD_ID_SQL_TYP
         );
         $this->add_field(
-            user::FLD_ID,
-            $sbx->user_id(),
+            user_db::FLD_ID,
+            $sbx->get_user_id(),
+            db_object_seq_id::FLD_ID_SQL_TYP
+        );
+
+    }
+
+    /**
+     * add the id, the ids of the link and the user field to this list
+     * *
+     * @param sandbox_link $sbx the sandbox object that has been updated
+     * @return void
+     */
+    function add_id_link_and_user(sandbox_link $sbx): void
+    {
+        $this->add_field(
+            $sbx::FLD_ID,
+            $sbx->id(),
+            db_object_seq_id::FLD_ID_SQL_TYP
+        );
+        $this->add_field(
+            user_db::FLD_ID,
+            $sbx->get_user_id(),
+            db_object_seq_id::FLD_ID_SQL_TYP
+        );
+        $this->add_field(
+            $sbx::FLD_FROM,
+            $sbx->from_id(),
+            db_object_seq_id::FLD_ID_SQL_TYP
+        );
+        $this->add_field(
+            $sbx::FLD_PREDICATE,
+            $sbx->predicate_id(),
+            db_object_seq_id::FLD_ID_SQL_TYP
+        );
+        $this->add_field(
+            $sbx::FLD_TO,
+            $sbx->to_id(),
             db_object_seq_id::FLD_ID_SQL_TYP
         );
 
@@ -309,24 +390,24 @@ class sql_par_field_list
         int                   $table_id
     ): void
     {
-        global $cng_fld_cac;
+        global $sys;
 
-        if ($sbx_db->user_id() <> $sbx_upd->user_id()) {
+        if ($sbx_db->get_user_id() <> $sbx_upd->get_user_id()) {
             if ($do_log) {
                 $this->add_field(
-                    sql::FLD_LOG_FIELD_PREFIX . user::FLD_ID,
-                    $cng_fld_cac->id($table_id . user::FLD_ID),
+                    sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_ID,
+                    $sys->typ_lst->cng_fld->id($table_id . user_db::FLD_ID),
                     change::FLD_FIELD_ID_SQL_TYP
                 );
             }
-            if ($sbx_db->user_id() == 0) {
+            if ($sbx_db->get_user_id() == 0) {
                 $old_user_id = null;
             } else {
-                $old_user_id = $sbx_db->user_id();
+                $old_user_id = $sbx_db->get_user_id();
             }
             $this->add_field(
-                user::FLD_ID,
-                $sbx_upd->user_id(),
+                user_db::FLD_ID,
+                $sbx_upd->get_user_id(),
                 db_object_seq_id::FLD_ID_SQL_TYP,
                 $old_user_id
             );
@@ -341,48 +422,106 @@ class sql_par_field_list
      * @param sandbox|sandbox_named|sandbox_link_named $sbx_db the same user sandbox object as $sbx_upd but with the values in the db before the update
      * @param bool $do_log true if the field for logging the change should be included
      * @param int $table_id the id of the table for logging
+     * @param bool $usr_update true for the update of the row of a user, which is compared with the user row as it
+     *                         is in the database: in this row an empty description is the overwrite that clears the
+     *                         standard description, whereas null shows the standard description
      * @return void
      */
     function add_name_and_description(
         sandbox|sandbox_named|sandbox_link_named $sbx_upd,
         sandbox|sandbox_named|sandbox_link_named $sbx_db,
         bool                                     $do_log,
-        int                                      $table_id
+        int                                      $table_id,
+        bool                                     $usr_update = false
     ): void
     {
-        global $cng_fld_cac;
+        global $sys;
 
         // include the name field for the log also if the object is only excluded
-        if ($sbx_db->name_or_null() <> $sbx_upd->name()) {
+        if ($sbx_db->name_or_null() <> $sbx_upd->name_or_null()) {
             if ($do_log) {
                 $this->add_field(
                     sql::FLD_LOG_FIELD_PREFIX . $sbx_upd->name_field(),
-                    $cng_fld_cac->id($table_id . $sbx_upd->name_field()),
+                    $sys->typ_lst->cng_fld->id($table_id . $sbx_upd->name_field()),
                     change::FLD_FIELD_ID_SQL_TYP
                 );
             }
             $this->add_field(
                 $sbx_upd->name_field(),
-                $sbx_upd->name(),
+                $sbx_upd->name_or_null(),
                 sandbox_named::FLD_NAME_SQL_TYP,
                 $sbx_db->name_or_null()
             );
         }
-        if ($sbx_db->description <> $sbx_upd->description) {
+        if ($this->description_changed($sbx_upd->description, $sbx_db->description, $usr_update)) {
             if ($do_log) {
                 $this->add_field(
-                    sql::FLD_LOG_FIELD_PREFIX . sql_db::FLD_DESCRIPTION,
-                    $cng_fld_cac->id($table_id . sql_db::FLD_DESCRIPTION),
+                    sql::FLD_LOG_FIELD_PREFIX . fields::FLD_DESCRIPTION,
+                    $sys->typ_lst->cng_fld->id($table_id . fields::FLD_DESCRIPTION),
                     change::FLD_FIELD_ID_SQL_TYP
                 );
             }
             $this->add_field(
-                sql_db::FLD_DESCRIPTION,
+                fields::FLD_DESCRIPTION,
                 $sbx_upd->description,
                 sql_db::FLD_DESCRIPTION_SQL_TYP,
                 $sbx_db->description
             );
         }
+    }
+
+    /**
+     * add the plural of a word or triple to this list
+     * TODO Prio 2 move to language forms
+     *
+     * @param word|triple $sbx_upd the word or triple with the plural that should be saved
+     * @param word|triple $sbx_db the same word or triple but with the plural in the db before the update
+     * @param bool $do_log true if the field for logging the change should be included
+     * @param int $table_id the id of the table for logging
+     * @return void
+     */
+    function add_plural(word|triple $sbx_upd, word|triple $sbx_db, bool $do_log, int $table_id): void
+    {
+        global $sys;
+
+        if ($sbx_db->plural !== $sbx_upd->plural) {
+            if ($do_log) {
+                $this->add_field(
+                    sql::FLD_LOG_FIELD_PREFIX . word_fields::FLD_PLURAL,
+                    $sys->typ_lst->cng_fld->id($table_id . word_fields::FLD_PLURAL),
+                    change::FLD_FIELD_ID_SQL_TYP
+                );
+            }
+            $this->add_field(
+                word_fields::FLD_PLURAL,
+                $sbx_upd->plural,
+                word_db::FLD_PLURAL_SQL_TYP,
+                $sbx_db->plural
+            );
+        }
+    }
+
+    /**
+     * public only so that the unit tests can check it (see sandbox_tests)
+     *
+     * @param string|null $upd the description that should be saved, '' to clear it
+     * @param string|null $db the description to compare with: of the user row for the update of a user row,
+     *                        else of the standard row e.g. for the insert of a user row or the check if one is needed
+     * @param bool $usr_update true for the update of a user row, in which '' clears and null shows the standard
+     * @return bool true if the description field must be written
+     */
+    function description_changed(?string $upd, ?string $db, bool $usr_update = false): bool
+    {
+        if ($usr_update) {
+            // the update gets only the fields that differ from the standard row (sandbox_named::delta),
+            // so a '' clears a standard description and a null shows it again
+            $result = $db !== $upd;
+        } else {
+            // compared with the standard row null and '' both mean no description, so a form with an empty
+            // field never writes a change of an object without description, but '' clears a description
+            $result = ($db ?? '') !== ($upd ?? '');
+        }
+        return $result;
     }
 
     function del(string $fld_name): void
@@ -430,13 +569,49 @@ class sql_par_field_list
 
     /**
      * @return bool true if the list contains only internal fields
-     *              e.g. the user id, last upadte and the action
+     *              e.g. the user id, last update and the action
      *              which means that there is no need for a database update
      */
     function is_empty_except_internal_fields(): bool
     {
-        $names = array_diff($this->names(),
-            [sql::FLD_LOG_FIELD_PREFIX . user::FLD_ID, user::FLD_ID, formula_db::FLD_LAST_UPDATE]);
+        $names = array_diff($this->names(), [
+            sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_ID,
+            user_db::FLD_ID,
+            verb_db::FLD_ID,
+            fields::FLD_LAST_UPDATE,
+            fields::FLD_LAST_UPDATE
+        ]);
+        if (count($names) == 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * TODO Prio 2 try to avoid these exceptions
+     * @return bool true if the list contains only internal fields
+     *              e.g. the user id, last update and the action
+     *              which means that there is no need for a database update
+     */
+    function is_empty_except_id_and_internal_fields(): bool
+    {
+        $names = array_diff($this->names(), [
+            sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_ID,
+            user_db::FLD_ID,
+            user_db::FLD_CREATED,
+            user_db::FLD_NAME,
+            group_fields::FLD_NAME,
+            verb_db::FLD_ID,
+            view_relation_db::FLD_PARENT,
+            view_relation_db::FLD_CHILD,
+            term_view::FLD_FROM,
+            term_view::FLD_TO,
+            component_link::FLD_FROM,
+            component_link::FLD_TO,
+            fields::FLD_LAST_UPDATE,
+            fields::FLD_LAST_UPDATE
+        ]);
         if (count($names) == 0) {
             return true;
         } else {
@@ -546,15 +721,23 @@ class sql_par_field_list
     /**
      * get the value for the given field name
      * @param string $name the name of the field to select
+     * @param user_message $msg collect the messages for the user
      * @param bool $can_be_missing if true no error log message is created if the field does not exists
      * @return sql_par_field|null the name, value and type selected by the name
      */
-    function get(string $name, bool $can_be_missing = false): ?sql_par_field
+    function get(
+        string       $name,
+        user_message $msg,
+        bool         $can_be_missing = false
+    ): ?sql_par_field
     {
         $key = array_search($name, $this->names());
         if ($key === false) {
             if (!$can_be_missing) {
-                log_err('field "' . $name . '" missing in "' . implode(',', $this->names())) . '"';
+                $msg->add(msg_id::MANDATORY_FIELD_MISSING, [
+                    msg_id::VAR_NAME => $name,
+                    msg_id::VAR_NAME_LIST => implode(',', $this->names())
+                ]);
             }
             return null;
         } else {
@@ -595,12 +778,11 @@ class sql_par_field_list
     /**
      * get the old value for the given field name
      * @param string $name the name of the field to select
-     * @return string|int|float|null the value related to the given field name
+     * @return string|int|float|DateTime|null the value related to the given field name
      */
-    function get_old(string $name): string|int|float|null
+    function get_old(string $name): string|int|float|DateTime|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->old;
+        return $this->field_by_name($name)?->old;
     }
 
     /**
@@ -610,27 +792,44 @@ class sql_par_field_list
      */
     function get_old_id(string $name): string|int|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->old_id;
+        return $this->field_by_name($name)?->old_id;
     }
 
-
-    function get_type(string $name): sql_par_type|sql_field_type
+    /**
+     * @param string $name the name of the field to select
+     * @return sql_par_type|sql_field_type|null the sql type of the field or null if the list has no field with the name
+     */
+    function get_type(string $name): sql_par_type|sql_field_type|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->type;
+        return $this->field_by_name($name)?->type;
     }
 
-    function get_type_id(string $name): sql_par_type|sql_field_type
+    /**
+     * @param string $name the name of the field to select
+     * @return sql_par_type|sql_field_type|null the sql type of the id e.g. of a type field, null for a field without id
+     */
+    function get_type_id(string $name): sql_par_type|sql_field_type|null
     {
-        $key = array_search($name, $this->names());
-        return $this->lst[$key]->type_id;
+        return $this->field_by_name($name)?->type_id;
     }
 
     function get_par_name(string $name): string|null
     {
+        return $this->field_by_name($name)?->par_name;
+    }
+
+    /**
+     * @param string $name the name of the field to select
+     * @return sql_par_field|null the field or null if the list has no field with the name, never another field
+     */
+    private function field_by_name(string $name): ?sql_par_field
+    {
+        $result = null;
         $key = array_search($name, $this->names());
-        return $this->lst[$key]->par_name;
+        if ($key !== false) {
+            $result = $this->lst[$key];
+        }
+        return $result;
     }
 
     function has_name(string $name): bool
@@ -685,7 +884,8 @@ class sql_par_field_list
                     or $par_typ == sql_field_type::TEXT
                     or $par_typ == sql_par_type::KEY_512
                     or $par_typ == sql_field_type::NAME) {
-                    $sql .= "'" . $fld->value . "'";
+                    // a quote in the sample call e.g. of the name O'Brien is doubled to keep the sql valid
+                    $sql .= "'" . str_replace("'", "''", (string)$fld->value) . "'";
                 } elseif ($fld->value instanceof DateTime) {
                     $sql .= "'" . $fld->value->format(DateTimeInterface::ATOM) . "'";
                 } else {

@@ -30,54 +30,80 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\ref\ref;
-use cfg\ref\ref_type;
-use shared\const\words;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+
+include_once paths::SHARED_CONST . 'refs.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\refs;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\create\test_refs;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class ref_write_tests
 {
 
     function run(test_cleanup $t): void
     {
+        $msg = new user_message();
 
-        global $usr;
 
-        $t->header('reference db write tests');
+        // init
+        $t_ref = new test_refs($t);
+        $t_db = new test_db_load($t);
 
-        $t->subheader('reference write sandbox tests for ' . ref::TEST_REF_NAME);
-        $t->assert_write_link($t->ref_filled_add());
+        // start the test section (ts)
+        $ts = 'db write reference ';
+        $t->header($ts);
+
+        $t->subheader($ts . 'for ' . ref::TEST_REF_NAME);
+        $t->assert_write_link($t_ref->ref_filled_add());
 
         // create the test ref
-        $wrd = $t->test_word(words::TEST_ADD);
-        $t->test_ref(words::TEST_ADD, ref::TEST_REF_NAME, ref_type::WIKIDATA);
+        $wrd = $t_db->test_word($msg, word_names::TEST_ADD);
+        $t_db->test_ref($msg, word_names::TEST_ADD, ref::TEST_REF_NAME, ref_types::WIKIDATA);
 
         // load by phrase and type
-        global $ref_typ_cac;
-        $ref = new ref($usr);
+        global $sys;
+        $ref = new ref($t->usr1);
         $ref->set_phrase($wrd->phrase());
-        $ref->set_predicate_id($ref_typ_cac->id(ref_type::WIKIDATA));
-        $ref->load_by_link_ids($wrd->phrase()->id(), $ref->predicate_id());
-        $result = $ref->external_key();
+        $ref->set_predicate_id($sys->typ_lst->ref_typ->id(ref_types::WIKIDATA));
+        $ref->load_by_link_ids($wrd->phrase()->id(), $ref->predicate_id(), $msg);
+        $result = $ref->get_external_key();
         $target = ref::TEST_REF_NAME;
-        $t->display('ref->load "' . words::TEST_ADD . '" in ' . ref_type::WIKIDATA, $target, $result, $t::TIMEOUT_LIMIT_PAGE_LONG);
+        $t->assert('ref->load "' . word_names::TEST_ADD . '" in ' . ref_types::WIKIDATA, $result, $target, $t::TIMEOUT_LIMIT_PAGE_LONG);
 
         if ($ref->id() > 0) {
             // load by id and test the loading of the objects
-            $ref2 = new ref($usr);
-            $ref2->load_by_id($ref->id());
+            $ref2 = new ref($t->usr1);
+            $ref2->load_by_id($ref->id(), $msg);
             $result = $ref2->phrase()->name();
-            $target = words::TEST_ADD;
-            $t->display('ref->load_object word', $target, $result, $t::TIMEOUT_LIMIT_PAGE_LONG);
+            $target = word_names::TEST_ADD;
+            $t->assert('ref->load_object word', $result, $target, $t::TIMEOUT_LIMIT_PAGE_LONG);
             $result = $ref2->predicate_name();
-            $target = ref_type::WIKIDATA;
-            $t->display('ref->load_object type', $target, $result, $t::TIMEOUT_LIMIT_PAGE_LONG);
+            $target = ref_types::WIKIDATA;
+            $t->assert('ref->load_object type', $result, $target, $t::TIMEOUT_LIMIT_PAGE_LONG);
+
+            // the description in another language (docs/llm/dev-log/2026-12-09_language_L4a.md)
+            $t->subheader($ts . 'translation');
+            $txt_de = refs::TEST_DESCRIPTION_CHANGED . ' ' . languages::TRANSLATE;
+            new language_write_tests()->run_description_translation($t, $ref2, $txt_de);
         }
 
-        // cleanup of ref specific tests
-        $t->write_named_cleanup($wrd, words::TEST_ADD);
+        // cleanup of ref specific tests: the ref first, because the word delete keeps the ref
+        if ($ref->id() > 0) {
+            $t->assert_true('ref->del of the test ref', $ref->del($msg));
+        }
+        $t->write_named_cleanup($wrd, word_names::TEST_ADD);
     }
 
 }

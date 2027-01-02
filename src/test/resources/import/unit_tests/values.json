@@ -1,5 +1,6 @@
 {
   "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2024-03-26 19:58:00",
   "user": "zukunft.com system batch job",
   "selection": [
@@ -8,7 +9,7 @@
   "words": [
     {
       "name": "problem",
-      "comment": "A problem is if someone is getting unhappy. This can be measured with \"happy time points\".",
+      "description": "A problem is if someone is getting unhappy. This can be measured with \"happy time points\".",
       "refs": [
         {
           "name": "Problem_solving",
@@ -18,7 +19,6 @@
     },
     {
       "name": "global",
-      "comment": "here more a something that effects all people on earth (wikipedia does not really match)",
       "refs": [
         {
           "name": "Globalization",
@@ -27,17 +27,7 @@
       ]
     },
     {
-      "name": "solution",
-      "refs": [
-        {
-          "name": "Problem solving",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q730920",
-          "type": "wikidata"
-        }
-      ]
+      "name": "solution"
     },
     {
       "name": "priority",
@@ -66,26 +56,13 @@
       ]
     },
     {
-      "name": "gain",
-      "refs": [
-        {
-          "name": "Utility",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q466707",
-          "type": "wikidata"
-        }
-      ]
+      "name": "gain"
     },
     {
       "name": "loss"
     },
     {
-      "name": "percent",
-      "comment": "to specify numbers in percent",
-      "type": "percent",
-      "protection": "admin_protection"
+      "name": "percent"
     },
     {
       "name": "climate",
@@ -104,7 +81,7 @@
       "name": "warm",
       "refs": [
         {
-          "name": "heating",
+          "name": "Heating",
           "type": "wikipedia"
         },
         {
@@ -126,24 +103,11 @@
       "name": "gas",
       "refs": [
         {
-          "name": "gas",
+          "name": "Gas",
           "type": "wikipedia"
         },
         {
           "name": "Q11432",
-          "type": "wikidata"
-        }
-      ]
-    },
-    {
-      "name": "global",
-      "refs": [
-        {
-          "name": "Globalization",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q7181",
           "type": "wikidata"
         }
       ]
@@ -216,7 +180,7 @@
       "name": "DALY",
       "refs": [
         {
-          "name": "Disability-adjusted life year",
+          "name": "Disability-adjusted_life_year",
           "type": "wikipedia"
         },
         {
@@ -229,11 +193,11 @@
       "name": "human",
       "refs": [
         {
-          "name": "Homo",
+          "name": "Human",
           "type": "wikipedia"
         },
         {
-          "name": "Q15978631",
+          "name": "Q5",
           "type": "wikidata"
         }
       ]
@@ -242,35 +206,26 @@
       "name": "population",
       "refs": [
         {
-          "name": "Population",
+          "name": "Human_population",
           "type": "wikipedia"
         },
         {
-          "name": "Q2625603",
+          "name": "Q33829",
           "type": "wikidata"
         }
       ]
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
-      "name": "million",
-      "comment": "to specify numbers in millions",
-      "type": "scaling",
-      "protection": "admin_protection"
+      "name": "million"
     },
     {
-      "name": "billion",
-      "comment": "to specify numbers in billion",
-      "type": "scaling",
-      "protection": "admin_protection"
+      "name": "billion"
     },
     {
-      "name": "trillion",
-      "comment": "to specify numbers in trillion",
-      "type": "scaling",
-      "protection": "admin_protection"
+      "name": "trillion"
     },
     {
       "name": "mio"
@@ -280,11 +235,11 @@
     },
     {
       "name": "CHF",
-      "type": "measure"
+      "type": "measure_unit"
     },
     {
       "name": "USD",
-      "type": "measure"
+      "type": "measure_unit"
     },
     {
       "name": "world"
@@ -294,6 +249,9 @@
     },
     {
       "name": "2024"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
@@ -302,7 +260,7 @@
       "from": "problem",
       "verb": "can be",
       "to": "global",
-      "comment": "here more a personal issue (wikipedia does not really match)",
+      "description": "here more a personal issue (wikipedia does not really match)",
       "refs": [
         {
           "name": "List_of_global_issues",
@@ -353,12 +311,8 @@
       "to": "warming",
       "refs": [
         {
-          "name": "Climate_change",
+          "name": "Greenhouse_gas",
           "type": "wikipedia"
-        },
-        {
-          "name": "Q7942",
-          "type": "wikidata"
         }
       ]
     },
@@ -369,7 +323,7 @@
       "to": "human",
       "refs": [
         {
-          "name": "World population",
+          "name": "World_population",
           "type": "wikipedia"
         },
         {
@@ -390,12 +344,19 @@
       "from": "happy",
       "verb": "and",
       "to": "time points",
-      "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\". "
+      "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\"."
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "is symbol for",
       "to": "happy time points"
+    },
+    {
+      "name": "percent HTP",
+      "from": "percent",
+      "verb": "of",
+      "to": "HTP",
+      "type": "percent"
     },
     {
       "from": "m",
@@ -439,6 +400,14 @@
       "to": "global problem"
     }
   ],
+  "sources": [
+    {
+      "name": "UN World Population Prospects 2024"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024"
+    }
+  ],
   "values": [
     {
       "words": [
@@ -447,7 +416,8 @@
         "population",
         "billion"
       ],
-      "number": "8.5"
+      "number": "8.5",
+      "source": "UN World Population Prospects 2024"
     },
     {
       "words": [
@@ -457,7 +427,18 @@
         "USD",
         "2024"
       ],
-      "number": "110047109"
+      "number": "110047109",
+      "source": "IMF World Economic Outlook 2024"
+    },
+    {
+      "words": [
+        "global warming",
+        "potential",
+        "loss",
+        "percent HTP",
+        "assumed"
+      ],
+      "number": "-0.37"
     },
     {
       "words": [
@@ -465,19 +446,10 @@
         "potential",
         "loss",
         "percent",
-        "htp"
+        "GDP",
+        "assumed"
       ],
-      "number": "-37"
-    },
-    {
-      "words": [
-        "global warming",
-        "potential",
-        "loss",
-        "percent",
-        "GDP"
-      ],
-      "number": "-32"
+      "number": "-0.32"
     }
   ]
 }

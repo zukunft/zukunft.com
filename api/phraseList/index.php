@@ -29,76 +29,166 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
+include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 
-use cfg\phrase\phrase;
-use controller\controller;
-use cfg\user\user;
-use cfg\phrase\phr_ids;
-use cfg\phrase\phrase_list;
-use shared\api;
-use shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/phraseList", "", false);
+global $sys;
+
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("phraseList", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $phr_ids = $_GET[api::URL_VAR_ID_LST] ?? '';
-    $phr_id = $_GET[api::URL_VAR_PHRASE] ?? '';
-    $direction_text = $_GET[api::URL_VAR_DIRECTION] ?? '';
-    $levels = $_GET[api::URL_VAR_LEVELS] ?? '';
-    $pattern = $_GET[api::URL_VAR_PATTERN] ?? '';
+    // load the session user parameters store the requesting user on the single message
+    $usr = new user;
+    $usr->get($msg);
+    $msg->usr = $usr;
 
-    $msg = '';
     $result = ''; // reset the json message string
 
-    // load the session user parameters
-    $usr = new user;
-    $msg .= $usr->get();
+    // get the parameters
+    $phr_ids = $_GET[url_var::ID_LST] ?? '';
+    $phr_id = $_GET[url_var::PHRASE] ?? '';
+    $phr_name = $_GET[url_var::NAME] ?? '';
+    // e.g. the start view asks for the children of "global problem" by its code id, which is the same in every
+    // language, while the name is the name in the language of the request
+    $code_id = $_GET[url_var::CODE_ID] ?? '';
+    $direction_text = $_GET[url_var::DIRECTION] ?? '';
+    // one level loads the direct links only, more levels also follow the links of the phrases
+    // just found; load_by_phr_levels bounds the requested number
+    $levels_text = $_GET[url_var::LEVELS] ?? '';
+    $levels = (int)($levels_text === '' ? 1 : $levels_text);
+    $pattern = $_GET[url_var::PATTERN] ?? '';
+    $vrb_id = $_GET[url_var::VERB] ?? '';
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    $cac_key = '';
+    // an object also without a user, so that the cache header can read why nothing has been cached
+    $cac_page = new db_cache_page();
+    if ($usr->id > 0) {
+        $cac_par = [
+            url_var::ID_LST => $phr_ids,
+            url_var::PHRASE => $phr_id,
+            url_var::NAME => $phr_name,
+            url_var::CODE_ID => $code_id,
+            url_var::DIRECTION => $direction_text,
+            url_var::LEVELS => $levels_text,
+            url_var::PATTERN => $pattern,
+            url_var::VERB => $vrb_id
+        ];
+        $cac_key = db_cache_page::api_key(phrase_list::class, $cac_par, $usr->id, $msg->lan_id);
+        $cac_page = new db_cache_page();
+        $result = $cac_page->json_by_key($cac_key, $msg);
+    }
+    // without a user the result stays empty, which is no cached answer
+    $cac_hit = ($usr->id > 0 and $result !== null);
+    if ($usr->id > 0 and $result === null) {
+        $result = '';
+        // the snap is taken before the phrases are read, so a change during the read outdates the entry
+        $snap_time = new DateTime();
 
         $lst = new phrase_list($usr);
-        if ($phr_ids != '') {
-            $lst->load_names_by_ids((new phr_ids(explode(",", $phr_ids))));
-        } elseif ($phr_id != '') {
-            $phr = new phrase($usr);
-            $phr->set_id($phr_id);
+        // a related list is used structurally by the frontend, which reads the from, verb and to
+        // of each linking triple (e.g. to find the table column definitions), so it needs the
+        // phrase names; a list selected by id or by pattern only names its own entries
+        $api_types = [];
+        // a missing or unknown direction must not leave $dir unset, because the loads below
+        // would then fail with a php error instead of returning the related phrases
+        $dir = foaf_direction::BOTH;
+        if ($direction_text != '') {
             try {
                 $dir = foaf_direction::from($direction_text);
             } catch (ValueError $error) {
-                $msg .= $error->getMessage();
+                $msg->add_message_text($error->getMessage());
             }
-            $lst->load_by_phr($phr, null, $dir);
-        } else {
-            $lst->load_like($pattern);
         }
-        $result = $lst->api_json();
+        if ($vrb_id != '') {
+            // the phrases on one side of the triples of a verb, each once, e.g. the categories that a
+            // word can be defined as are the to side (up) of the "is a" triples
+            $vrb = $sys->verb_by_id((int)$vrb_id);
+            if ($vrb == null) {
+                $msg->add(msg_id::VERB_MISSING, [
+                    msg_id::VAR_TYPE => $vrb_id,
+                    msg_id::VAR_NAME => $lst->dsp_id()
+                ]);
+            } else {
+                $lst->load_by_verb($vrb, $dir, $msg);
+            }
+        } elseif ($phr_ids != '' and $direction_text != '') {
+            // an id list with a direction asks for the phrases linked to any of the given
+            // phrases, so that the frontend needs one call and not one call per phrase
+            $phr_lst = new phrase_list($usr);
+            $phr_lst->load_names_by_ids(new phr_ids(explode(",", $phr_ids)), $msg);
+            $trp_lst = new triple_list($usr);
+            $trp_lst->load_by_phr_lst($phr_lst, $msg, null, $dir);
+            $lst->add_trp_lst($trp_lst);
+            $api_types = [api_types::INCL_PHRASES];
+        } elseif ($phr_ids != '') {
+            $lst->load_names_by_ids(new phr_ids(explode(",", $phr_ids)), $msg);
+            // e.g. the names of the phrases of the numbers of a table in the language of the page, because
+            // api/valueList sends them in the default language
+            $lst->translate($msg);
+        } elseif ($phr_id != '' or $phr_name != '' or $code_id != '') {
+            $phr = new phrase($usr);
+            if ($phr_id != '') {
+                $phr->set_id($phr_id);
+            } elseif ($code_id != '') {
+                // a system phrase is requested by its code id, because the frontend knows the code id from a shared
+                // const e.g. "global_problem" and the code id does not depend on the language of the request
+                $phr->load_by_code_id($code_id, $msg);
+            } else {
+                // a system phrase is requested by its name, because the frontend knows the name
+                // from a shared const but not the database id e.g. "major column (system)"
+                $phr->load_by_name($phr_name, $msg);
+            }
+            if ($phr->id() != 0) {
+                $lst->load_by_phr_levels($phr, $msg, $dir, $levels);
+                $api_types = [api_types::INCL_PHRASES];
+            }
+        } else {
+            $lst->load_like($pattern, $msg);
+        }
+        // a related list is used structurally, so a triple nested in a link needs its own from
+        // and to, which a list load does not fill (see phrase_list::load_linked_sides)
+        if ($api_types != []) {
+            $lst->load_linked_sides($msg);
+        }
+        // drop the phrases the requester may not read (idor); see phrase::is_readable_by
+        $lst->filter_readable_by($usr);
+        $result = $lst->api_json($api_types, $msg);
+        $cac_page->save_json($cac_key, $result, $snap_time, $msg);
     }
 
     $ctrl = new controller();
+    $ctrl->cache_header($cac_hit, $cac_page->not_saved);
     $ctrl->get_json($result, $msg);
 
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

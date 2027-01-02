@@ -2,8 +2,10 @@
 
 /*
 
-    model/log/user_log.php - object to save the user changes in the database in a format, so that it can fast be displayed to the user
-    ----------------------
+    model/log/change_log.php - object to save the user changes in the database in a format, so that it can fast be displayed to the user
+    ------------------------
+
+    $cng is the suggested var name
 
     for reading the user changes from the database and forwarding them to
     the API and frontend model/log/changeLog* should be used
@@ -37,7 +39,7 @@
     To contact the authors write to:
     Timon Zielonka <timon@zukunft.com>
 
-    Copyright (c) 1995-2024 zukunft.com AG, Zurich
+    Copyright (c) 1995-2025 zukunft.com AG, Zurich
     Heang Lor <heang@zukunft.com>
 
     http://zukunft.com
@@ -57,21 +59,21 @@ The normal word table contain the value, word, formula, verb or links that is us
 for each normal table there is an overwrite table with the user changes/overwrites
 maybe for each huge table is also a log table with the hist of the user changes
 
-TODO:
+TODO Prio 2
         cache table, field and action id to speed up, because this will never change
         auto archive the log if the number of changes gets too big
         only log the changes of this pod and used the pod distribution table to get changes from other pods
 
-TODO    if change table gets too big, rename the table to "_up_to_YYYY_MM_DD_HH:MM:SS.000"
+TODO Prio 3    if change table gets too big, rename the table to "_up_to_YYYY_MM_DD_HH:MM:SS.000"
         after that create a new table and start numbering from zero
 
-TODO    rename to change_base
+TODO Prio 2    rename to change_base
 
 */
 
-namespace cfg\log;
+namespace Zukunft\ZukunftCom\main\php\cfg\log;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'db_object_seq_id_user.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
@@ -99,6 +101,7 @@ include_once paths::MODEL_REF . 'ref_db.php';
 //include_once paths::MODEL_VERB . 'verb.php';
 //include_once paths::MODEL_USER . 'user.php';
 //include_once paths::MODEL_USER . 'user_db.php';
+//include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_db.php';
 //include_once paths::MODEL_VALUE . 'value_base.php';
@@ -110,55 +113,73 @@ include_once paths::MODEL_REF . 'ref_db.php';
 //include_once paths::MODEL_WORD . 'triple.php';
 //include_once paths::MODEL_WORD . 'triple_db.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'triple_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'source_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'ref_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'component_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'value_fields.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
-use cfg\component\component;
-use cfg\component\component_link;
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\db\sql_par;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_par_type;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\formula\formula_db;
-use cfg\helper\db_object_seq_id;
-use cfg\helper\db_object_seq_id_user;
-use cfg\helper\type_object;
-use cfg\formula\formula;
-use cfg\formula\formula_link;
-use cfg\ref\source_db;
-use cfg\ref\ref_db;
-use cfg\sandbox\sandbox_link;
-use cfg\ref\ref;
-use cfg\ref\source;
-use cfg\user\user_db;
-use cfg\value\value;
-use cfg\value\value_db;
-use cfg\verb\verb;
-use cfg\verb\verb_db;
-use cfg\word\triple;
-use cfg\user\user;
-use cfg\view\view;
-use cfg\view\term_view;
-use cfg\word\triple_db;
-use cfg\word\word;
-use cfg\word\word_db;
-use shared\const\users;
-use shared\enum\change_tables;
-use shared\json_fields;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id_user;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_db;
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref_db;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link;
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_db;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_db;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_db;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\ref_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\component_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\value_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use DateTime;
 use DateTimeInterface;
 use Exception;
-use shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 
 class change_log extends db_object_seq_id_user
 {
@@ -168,35 +189,35 @@ class change_log extends db_object_seq_id_user
      */
 
     // change log database and JSON object field names
-    const FLD_ID_COM = 'the prime key to identify the change';
-    const FLD_ID = 'change_id';
-    const FLD_TIME_COM = 'time when the user has confirmed the change';
-    const FLD_TIME = 'change_time';
-    const FLD_USER_COM = 'reference to the user who has done the change';
-    const FLD_ACTION_COM = 'the curl action';
-    const FLD_ACTION = 'change_action_id';
-    const FLD_ROW_ID_COM = 'the prime id in the table with the change';
-    const FLD_ROW_ID = 'row_id';
+    const string FLD_ID_COM = 'the prime key to identify the change';
+    const string FLD_ID = 'change_id';
+    const string FLD_TIME_COM = 'time when the user has confirmed the change';
+    const string FLD_TIME = 'change_time';
+    const string FLD_USER_COM = 'reference to the user who has done the change';
+    const string FLD_ACTION_COM = 'the crud action';
+    const string FLD_ACTION = 'change_action_id';
+    const string FLD_ROW_ID_COM = 'the prime id in the table with the change';
+    const string FLD_ROW_ID = 'row_id';
 
     // sql table comments
-    const TBL_COMMENT = 'to log all changes done by any user on all tables except value and link changes';
+    const string TBL_COMMENT = 'to log all changes done by any user on all tables except value and link changes';
 
     // field lists for the sql table creation that are used for all change logs (incl. value and link changes)
-    const FLD_LST_KEY = array(
+    const array FLD_LST_KEY = array(
         [self::FLD_ID, sql_field_type::KEY_INT, sql_field_default::NOT_NULL, sql::INDEX, '', self::FLD_ID_COM],
         [self::FLD_TIME, sql_field_type::TIME, sql_field_default::TIME_NOT_NULL, sql::INDEX, '', self::FLD_TIME_COM],
-        [user::FLD_ID, sql_field_type::INT, sql_field_default::NOT_NULL, sql::INDEX, user::class, self::FLD_USER_COM],
+        [user_db::FLD_ID, sql_field_type::INT, sql_field_default::NOT_NULL, sql::INDEX, user::class, self::FLD_USER_COM],
         [self::FLD_ACTION, sql_field_type::INT_SMALL, sql_field_default::NOT_NULL, '', change_action::class, self::FLD_ACTION_COM],
     );
     // field list to log the actual change that is overwritten by the child object e.g. for named, value and link tables
-    const FLD_LST_CHANGE = array();
+    const array FLD_LST_CHANGE = array();
     // field list to identify the database row in the table that has been changed
-    const FLD_LST_ROW_ID = array(
+    const array FLD_LST_ROW_ID = array(
         [self::FLD_ROW_ID, sql_field_type::INT, sql_field_default::NULL, '', '', self::FLD_ROW_ID_COM],
     );
 
     // list of classes that store change log entries except log link because logging a link is too different
-    const LOG_CLASSES = [
+    const array LOG_CLASSES = [
         change::class,
         changes_norm::class,
         changes_big::class,
@@ -223,6 +244,13 @@ class change_log extends db_object_seq_id_user
     public ?int $table_id = null;          // database id for the table text
     protected ?int $field_id = null;       // database id for the field text
     public int|string|null $row_id = null; // the reference id of the row in the database table
+    // the name of the changed object (the row id resolved e.g. to the word name), not read from the
+    // change log itself but set by change_log_list::load_changed_objects for a change log that spans
+    // objects, so that the frontend can name the changed object; null if not (yet) resolved
+    public ?string $row_name = null;
+    // the value that each other user has set for the changed field, keyed by the user name, set by
+    // the same function and empty if no other user has an own value for the field
+    public array $other_values = [];
 
     protected DateTime $change_time;       // the date and time of the change
 
@@ -232,13 +260,31 @@ class change_log extends db_object_seq_id_user
      */
 
     /**
-     * always set the user because a change log list is always user specific
+     * always set the user because a change log list is always user-specific
      * @param user|null $usr the user who requested to see the log entries
      */
     function __construct(?user $usr)
     {
         parent::__construct($usr);
         $this->change_time = new DateTime();
+    }
+
+    /**
+     * the user of a change row is its author, which the child mapper sets, never the viewer that the parent checks
+     *
+     * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg an earlier error stops the mapping before the id is set
+     * @param string $id_fld the name of the id field as set in the child class
+     * @return bool $msg->is_ok(), so that a child mapper continues with if ($result)
+     */
+    function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
+    {
+        $row_ex_author = $db_row;
+        if ($db_row != null) {
+            unset($row_ex_author[user_db::FLD_ID]);
+        }
+        $result = parent::row_mapper($row_ex_author, $msg, $id_fld);
+        return $result;
     }
 
 
@@ -249,28 +295,22 @@ class change_log extends db_object_seq_id_user
     /**
      * set the action of this change log object and to add a new action to the database if needed
      * @param string $action_name the name of the new action
-     * @param sql_db|null $given_db_con the name of the new field
+     * @param user_message $msg to report a change log action that cannot be added
      * @return bool true if a new action has been added to the database
      */
-    function set_action(string $action_name, ?sql_db $given_db_con = null): bool
+    function set_action(string $action_name, user_message $msg): bool
     {
-        global $cng_act_cac;
-        global $db_con;
-
-        $used_db_con = $db_con;
-        if ($given_db_con != null) {
-            $used_db_con = $given_db_con;
-        }
+        global $sys;
 
         $db_changed = false;
-        $this->action_id = $cng_act_cac->id($action_name);
+        $this->action_id = $sys->typ_lst->cng_act->id($action_name);
         if ($this->action_id <= 0) {
-            $this->add_action($used_db_con, $action_name);
+            $this->add_action($action_name, $msg);
             if ($this->action_id <= 0) {
                 log_err("Cannot add action name " . $action_name);
             } else {
                 $act = new type_object($action_name, $action_name, '', $this->action_id);
-                $cng_act_cac->add($act);
+                $sys->typ_lst->cng_act->add($act);
                 $db_changed = true;
             }
         }
@@ -283,52 +323,48 @@ class change_log extends db_object_seq_id_user
      */
     function action(): string
     {
-        global $cng_act_cac;
-        return $cng_act_cac->name($this->action_id);
+        global $sys;
+        return $sys->typ_lst->cng_act->name($this->action_id);
     }
 
     /**
      * set the table of this change log object by the class name
      * @param string $class the class name
+     * @param user_message $msg to report a change log table that cannot be added
+     * @param bool $usr_only true to use the user table prefix
      * @return bool true if the table/class is part of the log table
      */
-    function set_class(string $class, bool $usr_only = false): bool
+    function set_class(string $class, user_message $msg, bool $usr_only = false): bool
     {
         $lib = new library();
         $name = $lib->class_to_table($class);
         if ($usr_only) {
-            return $this->set_table(sql_db::TBL_USER_PREFIX . $name);
+            $db_changed = $this->set_table(sql_db::TBL_USER_PREFIX . $name, $msg);
         } else {
-            return $this->set_table($name);
+            $db_changed = $this->set_table($name, $msg);
         }
+        return $db_changed;
     }
 
     /**
      * set the table of this change log object and to add a new table to the database if needed
      * @param string $table_name the name of the new table
-     * @param sql_db|null $given_db_con the name of the new field
+     * @param user_message $msg to report a change log table that cannot be added
      * @return bool true if a new table has been added to the database
      */
-    function set_table(string $table_name, ?sql_db $given_db_con = null): bool
+    function set_table(string $table_name, user_message $msg): bool
     {
-        global $cng_tbl_cac;
-        global $db_con;
-
-        $used_db_con = $db_con;
-        if ($given_db_con != null) {
-            $used_db_con = $given_db_con;
-        }
+        global $sys;
 
         $db_changed = false;
-        $this->table_id = $cng_tbl_cac->id($table_name);
+        $this->table_id = $sys->typ_lst->cng_tbl->id($table_name);
         if ($this->table_id <= 0) {
-            $this->add_table($used_db_con, $table_name);
-            if ($this->table_id <= 0) {
-                log_err("Cannot add table name " . $table_name);
-            } else {
+            if ($this->add_table($msg, $table_name)) {
                 $tbl = new type_object($table_name, $table_name, '', $this->table_id);
-                $cng_tbl_cac->add($tbl);
+                $sys->typ_lst->cng_tbl->add($tbl);
                 $db_changed = true;
+            } else {
+                log_err("Cannot add table name " . $table_name);
             }
         }
         return $db_changed;
@@ -340,19 +376,20 @@ class change_log extends db_object_seq_id_user
      */
     function table(): string
     {
-        global $cng_tbl_cac;
-        return $cng_tbl_cac->name($this->table_id);
+        global $sys;
+        return $sys->typ_lst->cng_tbl->name($this->table_id);
     }
 
     /**
      * set the field of this change log object and to add a new field to the database if needed
      * @param string $field_name the name of the new field
+     * @param user_message $msg to report a change log field that cannot be added
      * @param sql_db|null $given_db_con the name of the new field
      * @return bool true if a new table has been added to the database
      */
-    function set_field(string $field_name, ?sql_db $given_db_con = null): bool
+    function set_field(string $field_name, user_message $msg, ?sql_db $given_db_con = null): bool
     {
-        global $cng_fld_cac;
+        global $sys;
         global $db_con;
 
         $used_db_con = $db_con;
@@ -362,23 +399,25 @@ class change_log extends db_object_seq_id_user
 
         $db_changed = false;
         if ($this->table_id > 0) {
-            $this->field_id = $cng_fld_cac->id($this->table_id . $field_name);
+            $this->field_id = $sys->typ_lst->cng_fld->id($this->table_id . $field_name);
             if ($this->field_id <= 0) {
                 if ($used_db_con->connected()) {
-                    $this->add_field($used_db_con, $field_name);
+                    $this->add_field($msg, $field_name, $this->table_id);
                     if ($this->field_id <= 0) {
                         log_err("Cannot add field name " . $field_name);
                     } else {
-                        $tbl = new type_object(
+                        $tbl = new change_field(
                             $this->table_id . $field_name,
                             $this->table_id . $field_name,
-                            '',
+                            $field_name,
                             $this->field_id);
-                        $cng_fld_cac->add($tbl);
+                        // the table of a change log row is taken from here (docs/llm/architecture.md)
+                        $tbl->tbl_id = $this->table_id;
+                        $sys->typ_lst->cng_fld->add($tbl);
                         $db_changed = true;
                     }
                 } else {
-                    log_err("Cannot add field name " . $field_name . ' for table id ' . $this->table_id);
+                    log_err('Cannot add field name "' . $field_name . '" for table id ' . $this->table_id . '. Probably field needs to be added to the src/main/resources/db_code_links/change_fields.csv');
                 }
             }
         } else {
@@ -388,16 +427,36 @@ class change_log extends db_object_seq_id_user
     }
 
     /**
+     * set the table of this change log row to the table of its preloaded change field, because the change field id
+     * is unique including the table (docs/llm/architecture.md); called by the row mappers after the field id is set
+     *
+     * @param user_message $msg to report a change field that is not preloaded with its table
+     * @return void
+     */
+    protected function set_table_by_field(user_message $msg): void
+    {
+        global $sys;
+        $fld = $sys->typ_lst->cng_fld->get($this->field_id);
+        if ($fld instanceof change_field and $fld->tbl_id > 0) {
+            $this->table_id = $fld->tbl_id;
+        } else {
+            // never the table that the loading object has set before; the preload is complete, so this is a program error
+            $this->table_id = null;
+            log_err_msg('the change field ' . $this->field_id . ' of a change log row is not preloaded with its table', $msg);
+        }
+    }
+
+    /**
      * get the field name base on the field_id
      * @return string
      */
     function field(): string
     {
-        global $cng_fld_cac;
+        global $sys;
 
         $lib = new library();
 
-        $field_key = $cng_fld_cac->name($this->field_id);
+        $field_key = $sys->typ_lst->cng_fld->name($this->field_id);
         return $lib->str_right_of_or_all($field_key, $this->table_id);
     }
 
@@ -410,9 +469,9 @@ class change_log extends db_object_seq_id_user
     {
         global $debug;
         try {
-            log_debug('Convert ' . $time_str . ' to time', $debug - 12);
+            log_debug('Convert ' . $time_str . ' to time');
             $this->set_time((new DateTime($time_str)));
-            log_debug('Converted ' . $time_str . ' to time', $debug - 12);
+            log_debug('Converted ' . $time_str . ' to time');
         } catch (Exception $e) {
             log_err('Cannot convert ' . $time_str . ' to time');
         }
@@ -525,133 +584,188 @@ class change_log extends db_object_seq_id_user
      * needed for this program version
      * @return bool true if a new database entry has been added
      */
-    function create_log_references(sql_db $db_con): bool
+    function create_log_references(sql_db $db_con, user_message $msg): bool
     {
         $db_changed = false;
         foreach (change_action::ACTION_LIST as $action_name) {
-            $db_changed = $this->set_action($action_name, $db_con);
+            if ($this->set_action($action_name, $msg)) {
+                $db_changed = true;
+            }
         }
         foreach (change_table_list::TABLE_LIST as $table_name) {
-            $db_changed = $this->set_table($table_name, $db_con);
+            if ($this->set_table($table_name, $msg)) {
+                $db_changed = true;
+            }
             if ($table_name == change_tables::USER) {
                 $db_con->set_class(user::class);
-                foreach (user_db::FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                $usr_fld_lst = array_diff(user_db::FLD_NAMES, user_db::FLD_NAMES_HELPER);
+                foreach ($usr_fld_lst as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::WORD) {
                 $db_con->set_class(word::class);
-                foreach (word_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (word_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::WORD_USR) {
                 $db_con->set_class(word::class, true);
-                foreach (word_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (word_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VERB) {
                 $db_con->set_class(verb::class);
                 foreach (verb_db::FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::TRIPLE) {
                 $db_con->set_class(triple::class);
-                foreach (triple_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (triple_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::TRIPLE_USR) {
                 $db_con->set_class(triple::class, true);
-                foreach (triple_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (triple_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VALUE) {
                 $db_con->set_class(value::class);
-                foreach (value_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (value_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VALUE_USR) {
                 $db_con->set_class(value::class, true);
-                foreach (value_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (value_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA) {
                 $db_con->set_class(formula::class);
-                foreach (formula_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (formula_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA_USR) {
                 $db_con->set_class(formula::class, true);
-                foreach (formula_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (formula_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA_LINK) {
                 $db_con->set_class(formula_link::class);
                 foreach (formula_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::FORMULA_LINK_USR) {
                 $db_con->set_class(formula_link::class, true);
                 foreach (formula_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW) {
                 $db_con->set_class(view::class);
-                foreach (view::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (view_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_USR) {
                 $db_con->set_class(view::class, true);
-                foreach (view::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (view_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_TERM_LINK) {
                 $db_con->set_class(term_view::class);
                 foreach (term_view::FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_COMPONENT) {
                 $db_con->set_class(component::class);
-                foreach (component::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (component_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_COMPONENT_USR) {
                 $db_con->set_class(component::class, true);
-                foreach (component::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (component_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_LINK) {
                 $db_con->set_class(component_link::class);
                 foreach (component_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::VIEW_LINK_USR) {
                 $db_con->set_class(component_link::class, true);
                 foreach (component_link::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::REF) {
                 $db_con->set_class(ref::class);
-                foreach (ref_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (ref_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::REF_USR) {
                 $db_con->set_class(ref::class, true);
-                foreach (ref_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (ref_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::SOURCE) {
                 $db_con->set_class(source::class);
-                foreach (source_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (source_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
             } elseif ($table_name == change_tables::SOURCE_USR) {
                 $db_con->set_class(source::class, true);
-                foreach (source_db::ALL_SANDBOX_FLD_NAMES as $field_name) {
-                    $db_changed = $this->set_field($field_name, $db_con);
+                foreach (source_fields::ALL_NAMES as $field_name) {
+                    if ($this->set_field($field_name, $msg, $db_con)) {
+                        $db_changed = true;
+                    }
                 }
+            } elseif ($table_name == change_tables::VALUE_LINK) {
+                // the value links have no class any more, so their fields come only from change_fields.csv,
+                // which is kept to show the old change log entries (change_log_link_list)
+                log_debug('no log fields of the class for the table ' . $table_name);
             } else {
                 $sys_usr = new user();
-                $sys_usr->set_id(users::SYSTEM_ID);
-                $sys_usr->set_name(users::SYSTEM_NAME);
+                $sys_usr->id = users::SYSTEM_ID;
+                $sys_usr->name = users::SYSTEM_NAME;
                 log_warning('Log field settings for table ' . $table_name . ' are missing',
                     '', '', '', $sys_usr, $db_con);
             }
@@ -667,21 +781,38 @@ class change_log extends db_object_seq_id_user
     /**
      * create an array for the api json creation
      * differs from the export array by using the internal id instead of the names
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
+        if (is_array($typ_lst)) {
+            $typ_lst = new api_type_list($typ_lst);
+        }
         $vars = [];
-        if ($this->user() != null) {
-            $vars[json_fields::USR] = $this->user()->api_json_array_core($typ_lst, $usr);
+        // the change id keeps the write order in the frontend display when several
+        // changes share the same second (see change_log_list::sort_by_time_and_what)
+        $vars[json_fields::ID] = $this->id();
+        if ($this->get_user() != null) {
+            $vars[json_fields::USR] = $this->get_user()->api_json_array_core($typ_lst, $msg, $usr);
         }
         $vars[json_fields::ACTION_ID] = $this->action_id;
         $vars[json_fields::TABLE_ID] = $this->table_id;
         $vars[json_fields::FIELD_ID] = $this->field_id;
         $vars[json_fields::ROW_ID] = $this->row_id;
-        $vars[json_fields::CHANGE_TIME] = $this->time()->format("c");
+        // only sent if the changed object has been named (see change_log_list::load_changed_objects), so
+        // that a change log of one object does not repeat the object name in every entry
+        if ($this->row_name != null) {
+            $vars[json_fields::ROW_NAME] = $this->row_name;
+        }
+        // only sent if another user has an own value for the changed field, so that a change log
+        // without any other user does not send an empty entry per change
+        if ($this->other_values != []) {
+            $vars[json_fields::OTHER_VALUES] = $this->other_values;
+        }
+        $vars[json_fields::CHANGE_TIME] = $this->time()->format(DateTimeInterface::ATOM);
 
         return $vars;
     }
@@ -697,6 +828,7 @@ class change_log extends db_object_seq_id_user
      */
     function load_by_field_row(
         string          $class,
+        user_message    $msg,
         string          $fld = '',
         int|string|null $id = null,
         bool            $usr_only = false
@@ -707,17 +839,58 @@ class change_log extends db_object_seq_id_user
         $result = false;
 
         $db_con->set_class($class, $usr_only);
-        // TODO the table for the log should never be the user table because from the user point of view the change is always done on the original table
-        $this->set_class($class, $usr_only);
-        $this->set_field($fld);
+        // TODO Prio 1 review: maybe the table for the log should never be the user table because from the user point of view the change is always done on the original table
+        $this->set_class($class, $msg, $usr_only);
+        $this->set_field($fld, $msg);
         $qp = $this->load_sql_by_field_row($db_con->sql_creator(), $this->field_id, $id);
-        $db_row = $db_con->get1($qp);
+        $db_row = $db_con->get1($qp, $msg);
 
-        if ($db_row != null) {
-            $this->row_mapper($db_row);
+        // a change of a user sandbox row is logged to the user overlay table (e.g. user_words),
+        // so unless the user table is requested anyway also check the user table and use the
+        // newer of the two changes, because the last change of the field can be in either table
+        if (!$usr_only and $this->has_user_table($class)) {
+            $this->set_class($class, $msg, true);
+            $this->set_field($fld, $msg);
+            $qp_usr = $this->load_sql_by_field_row($db_con->sql_creator(), $this->field_id, $id);
+            $db_row = $this->newer_row($db_row, $db_con->get1($qp_usr, $msg));
+        }
+
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            $this->row_mapper($db_row, $msg);
             $result = true;
         }
 
+        return $result;
+    }
+
+    /**
+     * @param string $class the class name including the namespace
+     * @return bool true if the class has a user sandbox (overlay) table registered in the change
+     *              table list, e.g. user_words for a word; checked without auto-adding the table
+     */
+    private function has_user_table(string $class): bool
+    {
+        global $sys;
+        $lib = new library();
+        $usr_tbl = sql_db::TBL_USER_PREFIX . $lib->class_to_table($class);
+        return $sys->typ_lst->cng_tbl->id($usr_tbl, false) > 0;
+    }
+
+    /**
+     * @param array|null $std_row the last matching change of the standard table or null
+     * @param array|null $usr_row the last matching change of the user overlay table or null
+     * @return array|null the newer of the two change rows (by the sequential change id) or null
+     */
+    private function newer_row(?array $std_row, ?array $usr_row): ?array
+    {
+        $result = $std_row;
+        if ($usr_row != null) {
+            if ($std_row == null) {
+                $result = $usr_row;
+            } elseif (($usr_row[self::FLD_ID] ?? 0) > ($std_row[self::FLD_ID] ?? 0)) {
+                $result = $usr_row;
+            }
+        }
         return $result;
     }
 
@@ -726,20 +899,25 @@ class change_log extends db_object_seq_id_user
      *
      * @param sql_creator $sc with the target db_type set
      * @param int|null $field_id the database id of the database field (and table) of the changes that the user wants to see
-     * @param int|null $row_id the database id of the database row of the changes that the user wants to see
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @param int|string|null $row_id the database id of the row of the changes, for a value the group id which is a string for a norm or big group
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_by_field_row(sql_creator $sc, ?int $field_id = null, ?int $row_id = null): sql_par
+    function load_sql_by_field_row(sql_creator $sc, ?int $field_id = null, int|string|null $row_id = null): sql_par
     {
+        $lib = new library();
         $qp = $this->load_sql($sc, 'field_row');
+        // e.g. the prime, norm and big value change classes share the query base name but not the table,
+        // so the name is set from the class to keep one prepared statement name per table
+        $qp->name = $lib->class_to_name($this::class) . sql::NAME_SEP . sql::NAME_BY . sql::NAME_SEP . 'field_row';
+        $sc->set_name($qp->name);
         if ($field_id != null) {
             $sc->add_where(change::FLD_FIELD_ID, $field_id);
         }
         if ($row_id != null) {
             $sc->add_where($this::FLD_ROW_ID, $row_id);
         }
-        // TODO check!
-        //$fields[] = user::FLD_ID;
+        // TODO Prio 2 check!
+        //$fields[] = user_db::FLD_ID;
         $sc->set_page();
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -753,106 +931,151 @@ class change_log extends db_object_seq_id_user
      */
 
     /**
-     * to save database space the table name is saved as a reference id in the log table
+     * to save database space, the table name is saved as a reference id in the log table
+     * @param user_message $msg to report a reference row that cannot be added
+     * @param string $table_name the name of the table to add
+     * @return bool true if the reference row has been written
      */
-    protected function add_table(sql_db $db_con, string $table_name = ''): int
+    protected function add_table(
+        user_message $msg,
+        string       $table_name = ''
+    ): bool
     {
+        // a local message, because the is_ok() verdict below must judge only this insert: with a
+        // shared message an error that the caller collected earlier would make the setter log
+        // "Cannot add ..." for a reference row that was written fine; a real failure is merged;
+        // with the user of the caller, because the save of the reference row checks the right of the user
+        $add_msg = new user_message($msg->usr);
         // check parameter
         if ($table_name == "") {
             log_err("missing table name", "user_log->set_table");
         }
 
-        // if e.g. a "value" is changed $table_name is "values" and the reference 1 is saved in the log to save space
-        //$db_con = new mysql;
-        $db_type = $db_con->get_class();
-        $db_con->set_class(change_table::class);
-        $table_id = $db_con->get_id($table_name);
-
-        // add new table name if needed
-        if ($table_id <= 0) {
-            $table_id = $db_con->add_id($table_name);
-            // save also the code_id
-            if ($table_id > 0) {
-                $db_con->set_class(change_table::class);
-                $db_con->update_old($table_id, array('code_id'), array($table_name));
+        $tbl = new change_table();
+        $tbl->load_by_code_id($table_name, $add_msg);
+        if (!$tbl->has_db_id()) {
+            $tbl->load_by_name($table_name, $add_msg);
+            if (!$tbl->has_db_id()) {
+                $tbl->name = $table_name;
+                $tbl->code_id = $table_name;
+                // do not try to log the adding of a table because the can lead to an endless loop
+                $tbl->save($add_msg, [sql_type::NO_LOG]);
             }
         }
-        if ($table_id > 0) {
-            $this->table_id = $table_id;
+        if ($tbl->id > 0) {
+            $this->table_id = $tbl->id;
         } else {
             log_fatal_db(
                 "Insert to change log failed due to table id failure.",
                 "user_log->add");
         }
-        // restore the type before saving the log
-        $db_con->set_class($db_type);
-        return $table_id;
+
+        $msg->merge($add_msg);
+        return $add_msg->is_ok();
     }
 
     /**
      * save the field name as a reference id in the log table
+     * @param user_message $msg to report a reference row that cannot be added
+     * @param string $field_name the name of the field to add
+     * @param int $tbl_id the id of the table the field belongs to
+     * @return bool true if the reference row has been written
      */
-    protected function add_field(sql_db $db_con, string $field_name = ''): int
+    protected function add_field(
+        user_message $msg,
+        string       $field_name = '',
+        int          $tbl_id = 0
+    ): bool
     {
+        // a local message, because the is_ok() verdict below must judge only this insert: with a
+        // shared message an error that the caller collected earlier would make the setter log
+        // "Cannot add ..." for a reference row that was written fine; a real failure is merged;
+        // with the user of the caller, because the save of the reference row checks the right of the user
+        $add_msg = new user_message($msg->usr);
         // check parameter
-        if ($this->table_id <= 0) {
+        if ($tbl_id <= 0) {
             log_err("missing table_id", "user_log->set_field");
         }
         if ($field_name == "") {
             log_err("missing field name", "user_log->set_field");
         }
 
-        $db_type = $db_con->get_class();
-        $db_con->set_class(change_field::class);
-        $field_id = $db_con->get_id_2key($field_name, "table_id", $this->table_id);
-
-        // add new field name if needed
-        if ($field_id <= 0) {
-            // TODO use a "normal" insert statement
-            // TODO do not log NOW() field
-            $field_id = $db_con->add_id_2key($field_name, "table_id", $this->table_id);
+        $fld = new change_field();
+        $fld->load_by_name_and_table_id($field_name, $tbl_id, $add_msg);
+        if (!$fld->has_db_id()) {
+            $fld->tbl_id = $tbl_id;
+            $fld->name = $field_name;
+            $fld->code_id = $tbl_id . $field_name;
+            // do not try to log the adding of a field because the can lead to an endless loop
+            $fld->save($add_msg, [sql_type::NO_LOG]);
         }
-        if ($field_id > 0) {
-            $this->field_id = $field_id;
+        if ($fld->id > 0) {
+            $this->field_id = $fld->id;
         } else {
             log_fatal("Insert to change log failed due to field id failure.", "user_log->add");
         }
-        // restore the type before saving the log
-        $db_con->set_class($db_type);
-        return $field_id;
+
+        $msg->merge($add_msg);
+        return $add_msg->is_ok();
     }
 
-    protected function add_action(sql_db $db_con, string $action_name): void
+    /**
+     * save the action name as a reference id in the log table
+     * @param string $action_name the name of the action to add
+     * @param user_message $msg to report a reference row that cannot be added
+     * @return void
+     */
+    protected function add_action(
+        string       $action_name,
+        user_message $msg
+    ): void
     {
+        global $sys;
+
+        // a local message, because the is_ok() verdict below must judge only this insert: with a
+        // shared message an error that the caller collected earlier would make the setter log
+        // "Cannot add ..." for a reference row that was written fine; a real failure is merged;
+        // with the user of the caller, because the save of the reference row checks the right of the user
+        $add_msg = new user_message($msg->usr);
+
         // if e.g. the action is "add" the reference 1 is saved in the log table to save space
-        $db_type = $db_con->get_class();
-        $db_con->set_class(change_action::class);
-        $action_id = $db_con->get_id($action_name);
+        $act = new change_action();
+        $act->load_by_name($action_name, $add_msg);
+        $action_id = $act->id();
 
         // add new action name if needed
         if ($action_id <= 0) {
-            $action_id = $db_con->add_id($action_name);
+            $act = new change_action();
+            $act->name = $action_name;
+            $act->code_id = $action_name;
+            // do not try to log the adding of a change action because the can lead to an endless loop
+            $act->save($add_msg, [sql_type::NO_LOG]);
+            $action_id = $act->id;
         }
         if ($action_id > 0) {
             $this->action_id = $action_id;
         } else {
             log_fatal("Insert to change log failed due to action id failure.", "user_log->set_action");
         }
-        // restore the type before saving the log
-        $db_con->set_class($db_type);
+
+        $msg->merge($add_msg);
     }
 
 
     /**
      * display the last change related to one object (word, formula, value, verb, ...)
      * mainly used for testing
-     * TODO if changes on table values are requested include also the table "user_values"
+     * must be overwritten by the named or link user log child class
+     * TODO Prio 2 if changes on table values are requested include also the table "user_values"
+     * @param user_message $msg to collect any problem while loading and mapping the last change
+     * @param bool $ex_time true to exclude the change time from the returned text
+     * @return string the human-readable text of the last change
      */
-    function dsp_last(bool $ex_time = false): string
+    function dsp_last(user_message $msg, bool $ex_time = false): string
     {
-        $msg = 'Error: either the named or link user log function should be used';
-        log_err($msg);
-        return $msg;
+        $err_txt = 'Error: either the named or link user log function should be used';
+        log_err_msg($err_txt, $msg);
+        return $err_txt;
     }
 
     // add the row id to an existing log entry
@@ -861,6 +1084,12 @@ class change_log extends db_object_seq_id_user
     function add_ref($row_id): bool
     {
         return true;
+    }
+
+    function use_type_id(): bool
+    {
+        log_err('use_type_id not overwritten by ' . $this::class);
+        return false;
     }
 
 
@@ -875,13 +1104,14 @@ class change_log extends db_object_seq_id_user
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @param string $ext the name extension that should be used
      * @param string $val_tbl name of the table to select the values to insert
-     * @param string $add_fld name of the database key field
-     * @param string $row_fld name of the database id field
-     * @param string $par_name name of the database name parameter field
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @param string $add_fld name of the database key field e.g. type_id
+     * @param string $row_fld name of the database id field e.g. _group_id
+     * @param string $par_name name of the database name parameter field e.g. type_name
+     * @return sql_par the SQL insert statement, the name of the SQL statement, and the parameter list
      */
-    function sql_insert(
+    function sql_insert_log(
         sql_creator   $sc,
+        user_message  $msg,
         sql_type_list $sc_par_lst = new sql_type_list(),
         string        $ext = '',
         string        $val_tbl = '',
@@ -891,7 +1121,7 @@ class change_log extends db_object_seq_id_user
     ): sql_par
     {
         if ($this::class == change_link::class) {
-            return $this->sql_insert_link($sc, $sc_par_lst);
+            return $this->sql_insert_link($sc, $sc_par_lst, $msg);
         } else {
             // clone the sql parameter list to avoid changing the given list
             $sc_par_lst_used = clone $sc_par_lst;
@@ -902,11 +1132,30 @@ class change_log extends db_object_seq_id_user
             $sc_par_lst_chg = $sc_par_lst_used->remove(sql_type::USER);
             $qp = $sc->sql_par($this::class, $sc_par_lst_chg);
             $sc->set_class($this::class, $sc_par_lst_chg);
-            // TODO review temp solution to make query name unique
+            // TODO Prio 2 review temp solution to make query name unique
             if ($sc_par_lst_used->is_list_tbl()) {
                 $lib = new library();
                 $qp->name = $lib->class_to_name($this::class) . $ext;
             }
+
+            // TODO Prio 3 activate if needed
+            /*
+            $name_ext = '';
+            if ($this->action() == change_actions::ADD) {
+                $name_ext .= $sc::SEP . $sc::LOG . $sc::SEP . $sc::ADD;
+            } elseif ($this->action() == change_actions::UPDATE) {
+                $name_ext .= $sc::SEP . $sc::LOG . $sc::SEP . $sc::UPDATE;
+            } elseif ($this->action() == change_actions::DELETE) {
+                $name_ext .= $sc::SEP . $sc::LOG . $sc::SEP . $sc::DELETE;
+            }
+            if ($this->use_type_id()) {
+                $name_ext .= $sc::SEP . $sc::ID;
+            }
+            if ($name_ext != '') {
+                $qp->name .= $name_ext;
+            }
+            */
+
             $sc->set_name($qp->name);
             $qp->sql = $sc->create_sql_insert(
                 $this->db_field_values_types(
@@ -939,15 +1188,18 @@ class change_log extends db_object_seq_id_user
      * dummy function overwritten by the child object
      * @param sql_creator $sc
      * @param sql_type_list $sc_par_lst of parameters for the sql creation
+     * @param user_message $msg to collect the messages
      * @param sandbox_link|null $sbx
      * @return sql_par
      */
     function sql_insert_link(
         sql_creator   $sc,
         sql_type_list $sc_par_lst,
+        user_message  $msg,
         ?sandbox_link $sbx = null
     ): sql_par
     {
+        log_missing_overwrite_warning('sql_insert_link', $this::class);
         return new sql_par($this::class);
     }
 
@@ -974,10 +1226,10 @@ class change_log extends db_object_seq_id_user
     {
         $fvt_lst = new sql_par_field_list();
         if ($sc_par_lst->has_requesting_user()) {
-            $fvt_lst->add_field(user::FLD_ID, $this->user()->id(), db_object_seq_id::FLD_ID_SQL_TYP,
+            $fvt_lst->add_field(user_db::FLD_ID, $this->get_user()->id, db_object_seq_id::FLD_ID_SQL_TYP,
                 null, sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER);
         } else {
-            $fvt_lst->add_field(user::FLD_ID, $this->user()->id(), db_object_seq_id::FLD_ID_SQL_TYP);
+            $fvt_lst->add_field(user_db::FLD_ID, $this->get_user()->id, db_object_seq_id::FLD_ID_SQL_TYP);
         }
         $fvt_lst->add_field(change_action::FLD_ID, $this->action_id, type_object::FLD_ID_SQL_TYP);
         if ($this->field_id != null) {
@@ -987,17 +1239,70 @@ class change_log extends db_object_seq_id_user
         return $fvt_lst;
     }
 
+    /*
+     * save
+     */
+
+    /**
+     * log a user change of a word, value or formula
+     * @param user_message $msg ok or the error message for the user with the suggested solution
+     * @return true if the change has been logged successfully
+     */
+    function add(user_message $msg): bool
+    {
+        log_debug($this->dsp_id());
+
+        global $db_con;
+
+        $db_type = $db_con->get_class();
+        $sc = $db_con->sql_creator();
+        $qp = $this->sql_insert_log($sc, $msg);
+        if ($qp->name == 'change_values_prime_insert') {
+            if (count($qp->par) > 5) {
+                log_debug('');
+                $qp = $this->sql_insert_log($sc, $msg);
+            }
+        }
+        $log_id = 0;
+        if ($db_con->insert($qp, 'log change', $msg)) {
+            $log_id = $msg->get_row_id();
+        }
+
+        if ($log_id <= 0) {
+            // write the error message in steps to get at least some message if the parameters has caused the error
+            if ($this->get_user() == null) {
+                log_fatal("Insert to change log failed.", "user_log->add", 'Insert to change log failed', (new Exception)->getTraceAsString());
+            } else {
+                log_fatal("Insert to change log failed with (" . $this->get_user()->dsp_id() . "," . $this->action() . "," . $this->table() . "," . $this->field() . ")", "user_log->add");
+                log_fatal("Insert to change log failed with (" . $this->get_user()->dsp_id() . "," . $this->action() . "," . $this->table() . "," . $this->field() . "," . $this->old_value . "," . $this->new_value . "," . $this->row_id . ")", "user_log->add");
+            }
+            $result = False;
+        } else {
+            $this->id = $log_id;
+            // restore the type before saving the log
+            $db_con->set_class($db_type);
+            $result = True;
+        }
+
+        return $result;
+    }
+
+
+    /*
+     * sql write fields
+     */
+
     /**
      * get a list of all database fields
      * list must be corresponding to the db_values fields
-     * TODO deprecate
+     * TODO Prio 2 deprecate
      *
      * @return array list of the database field names
      */
     function db_fields(): array
     {
         $sql_fields = array();
-        $sql_fields[] = user::FLD_ID;
+        $sql_fields[] = user_db::FLD_ID;
         $sql_fields[] = change_action::FLD_ID;
         $sql_fields[] = change_field::FLD_ID;
 
@@ -1012,60 +1317,11 @@ class change_log extends db_object_seq_id_user
     function db_values(): array
     {
         $sql_values = array();
-        $sql_values[] = $this->user()->id();
+        $sql_values[] = $this->get_user()->id;
         $sql_values[] = $this->action_id;
         $sql_values[] = $this->field_id;
 
         return $sql_values;
-    }
-
-
-    /*
-     * save
-     */
-
-    /**
-     * log a user change of a word, value or formula
-     * @return true if the change has been logged successfully
-     */
-    function add(): bool
-    {
-        log_debug($this->dsp_id());
-
-        global $db_con;
-
-        $db_type = $db_con->get_class();
-        $sc = $db_con->sql_creator();
-        $qp = $this->sql_insert($sc);
-        if ($qp->name == 'change_values_prime_insert') {
-            if (count($qp->par) > 5) {
-                log_debug('');
-                $qp = $this->sql_insert($sc);
-            }
-        }
-        $usr_msg = $db_con->insert($qp, 'log change');
-        $log_id = 0;
-        if ($usr_msg->is_ok()) {
-            $log_id = $usr_msg->get_row_id();
-        }
-
-        if ($log_id <= 0) {
-            // write the error message in steps to get at least some message if the parameters has caused the error
-            if ($this->user() == null) {
-                log_fatal("Insert to change log failed.", "user_log->add", 'Insert to change log failed', (new Exception)->getTraceAsString());
-            } else {
-                log_fatal("Insert to change log failed with (" . $this->user()->dsp_id() . "," . $this->action() . "," . $this->table() . "," . $this->field() . ")", "user_log->add");
-                log_fatal("Insert to change log failed with (" . $this->user()->dsp_id() . "," . $this->action() . "," . $this->table() . "," . $this->field() . "," . $this->old_value . "," . $this->new_value . "," . $this->row_id . ")", "user_log->add");
-            }
-            $result = False;
-        } else {
-            $this->set_id($log_id);
-            // restore the type before saving the log
-            $db_con->set_class($db_type);
-            $result = True;
-        }
-
-        return $result;
     }
 
 

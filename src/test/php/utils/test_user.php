@@ -34,43 +34,61 @@
 // start testing the user permission functionality
 // -----------------------------------------------
 
-use cfg\user\user;
-use html\user\user as user_dsp;
-use shared\const\users;
-use test\all_tests;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 function run_user_test(all_tests $t): void
 {
 
-    global $usr;
 
-    $back = 0;
+    $msg = new user_message();
 
     // test the user display after the word changes to have a sample case
-    $t->header('Test the user display class (classes/user_display.php)');
+    // start the test section (ts)
+    $ts = 'db write user ';
+    $t->header($ts);
 
-    $usr_dsp = new user_dsp($usr->api_json());
-    $result = $usr_dsp->form_edit($back);
+    $usr_ui = new user_ui($t->usr1->api_json());
+    $result = $usr_ui->form_edit();
     $target = users::SYSTEM_TEST_NAME;
     $t->dsp_contains(', user_display->dsp_edit', $target, $result);
 
-    // display system usernames
-    echo "based on<br>";
+    // display system usernames (each line timestamped via the log writer)
+    echo_timestamped('based on<br>');
     if (isset($_SERVER)) {
-        if (in_array('PHP_AUTH_USER', $_SERVER)) {
-            echo 'php user: ' . $_SERVER['PHP_AUTH_USER'] . '<br>';
-            echo 'remote user: ' . $_SERVER['REMOTE_USER'] . '<br>';
+        if (in_array(rest_ctrl::PHP_AUTH_USER, $_SERVER)) {
+            echo_timestamped('php user: ' . $_SERVER[rest_ctrl::PHP_AUTH_USER] . '<br>');
+            echo_timestamped('remote user: ' . $_SERVER[rest_ctrl::REMOTE_USER] . '<br>');
         }
     }
-    echo 'user id: ' . $usr->id() . '<br>';
+    echo_timestamped('user id: ' . $t->usr1->id . '<br>');
 
-    $t->header('user permission tests');
+    $t->subheader($ts . 'permission');
 
     $ip_addr = '2.204.210.217';
-    $result = $usr->ip_check($ip_addr);
+    $result = $t->usr1->ip_check($ip_addr, $msg);
     $target = '';
-    $t->display(', usr->ip_check', $target, $result);
+    $t->assert(', usr->ip_check', $result, $target);
 
-    // TODO add a test signup process to
+    // the ip of the last request of a logged in user is kept in the user row (see save_last_ip),
+    // so a request without a session can find an account with a login by its ip; the session and
+    // never the ip decides who the user is, so user::get drops such an account and continues as
+    // an anonymous ip user (else a logout would not end the session for the next request)
+    $test_name = 'the admin account is found by the ip of its last request';
+    $usr_by_ip = new user();
+    $usr_by_ip->load_by_ip(users::SYSTEM_ADMIN_IP, $msg);
+    $t->assert_true($test_name, $usr_by_ip->id() > 0);
+    $test_name = '... but it is no ip user, so user::get refuses to identify it by the ip';
+    $t->assert_false($test_name, $usr_by_ip->is_ip_user());
+
+    // TODO Prio 2 add a test signup process to
 
 }

@@ -2,8 +2,10 @@
 
 /*
 
-    model/phrase/fig_ids.php - helper class for figure id lists
-    ------------------------
+    model/formula/fig_ids.php - helper class for figure id lists
+    -------------------------
+
+    $ids is the suggested var name
 
 
     This file is part of zukunft.com - calc with words
@@ -30,7 +32,7 @@
   
 */
 
-namespace cfg\formula;
+namespace Zukunft\ZukunftCom\main\php\cfg\formula;
 
 /**
  * helper class to make sure that
@@ -52,7 +54,7 @@ class fig_ids
 
     function set_by_txt(string $cst): void
     {
-        $this->lst = explode(",", $cst);
+        $this->lst = ($cst === '') ? [] : explode(",", $cst);
     }
 
     function count(): int

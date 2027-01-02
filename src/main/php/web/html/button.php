@@ -5,6 +5,8 @@
     web/html/button.php - create the html code to display a button to the user
     ------------------
 
+    $btn is the suggested var name
+
     mainly used to have a common user interface
 
 
@@ -32,34 +34,41 @@
 
 */
 
-namespace html;
+namespace Zukunft\ZukunftCom\main\php\web\html;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 //include_once html_paths::PHRASE . 'phrase_list.php';
-include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED . 'library.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::SHARED . 'library.php';
 
-use shared\library;
-use html\phrase\phrase_list;
-use shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class button
 {
 
-    const IMG_ADD_FA = "fa-plus-square";
-    const IMG_EDIT_FA = "fa-edit";
-    const IMG_DEL_FA = "fa-times-circle";
-    const IMG_UNDO = paths::REL_IMAGE . 'button_undo.svg';
-    const IMG_FIND = paths::REL_IMAGE . 'button_find.svg';
-    const IMG_UN_FILTER = paths::REL_IMAGE . 'button_filter_off.svg';
-    const IMG_BACK = paths::REL_IMAGE . 'button_back.svg';
+    const string IMG_ADD_FA = "fa-plus-square";
+    const string IMG_EDIT_FA = "fa-edit";
+    const string IMG_DEL_FA = "fa-times-circle";
+    const string IMG_UNDO = html_paths::REL_IMAGE . 'button_undo.svg';
+    const string IMG_FIND = html_paths::REL_IMAGE . 'button_find.svg';
+    const string IMG_UN_FILTER = html_paths::REL_IMAGE . 'button_filter_off.svg';
+    const string IMG_BACK = html_paths::REL_IMAGE . 'button_back.svg';
 
     // parameters for the simple buttons
     public string $title = ''; // title to display on mouse over
     public string $call = ''; // url to call if the user clicks
-    public string $back = ''; // word id, word name or url that should be called after the action is completed
+    public array $url_arr = []; // the url vars of the page that should be called after the action is completed
 
     /*
      * construct and capsule
@@ -67,12 +76,12 @@ class button
 
     /**
      * @param string $url the url that is called if the button is pressed
-     * @param string $back the history of changes by the user to be able to perform correct undo actions
+     * @param array $url_arr the url vars of the calling page to return to after the action
      */
-    function __construct(string $url = '', string $back = '')
+    function __construct(string $url = '', array $url_arr = [])
     {
         $this->call = $url;
-        $this->back = $back;
+        $this->url_arr = $url_arr;
     }
 
 
@@ -101,13 +110,31 @@ class button
      */
     private function html(string $icon): string
     {
-        return '<a href="' . $this->call . '" title="' . $this->title . '"><img src="' . $icon . '" alt="' . $this->title . '"></a>';
+        $html = new html_base();
+        $inner = '<' . html_base::IMG . ' ' . html_base::SRC . '="' . htmlspecialchars($icon, ENT_QUOTES)
+            . '" ' . html_base::ALT . '="' . htmlspecialchars($this->title, ENT_QUOTES) . '">';
+        return $html->ref($this->call, $inner, $this->title, '', true);
     }
 
-    // same as html but the bootstrap version
-    private function html_fa(string $icon): string
+    /**
+     * same as html but the bootstrap version
+     */
+    private function html_fa(string $icon, string $style = ''): string
     {
-        return '<a href="' . $this->call . '" title="' . $this->title . '"><i class="far ' . $icon . '"></i></a>';
+        $html = new html_base();
+        $inner = '<' . html_base::I . ' ' . html_base::CLASS_HTML . '="far ' . $icon . '"></' . html_base::I . '>';
+        return $html->ref($this->call, $inner, $this->title, $style, true);
+    }
+
+    /**
+     * an add or edit button, which is grey with a login request for a user without login (see html_base::change_icon)
+     * @param string $icon the font awesome icon of the button
+     * @return string the html code of the button
+     */
+    private function change_fa(string $icon): string
+    {
+        [$style, $this->title] = new html_base()->change_style_and_tip('', $this->title);
+        return $this->html_fa($icon, $style);
     }
 
     private function set_ui_msg(msg_id $ui_msg_id, string $explain = ''): void
@@ -121,17 +148,20 @@ class button
         }
     }
 
-    // button function to keep the image call on one place
+    /**
+     * html code for a icon to create a new entry
+     * button function to keep the image call on one place
+     */
     function add(msg_id $ui_msg_id, string $explain = ''): string
     {
         $this->set_ui_msg($ui_msg_id, $explain);
-        return $this->html_fa(self::IMG_ADD_FA);
+        return $this->change_fa(self::IMG_ADD_FA);
     } // an add button to create a new entry
 
     function edit(msg_id $ui_msg_id, string $explain = ''): string
     {
         $this->set_ui_msg($ui_msg_id, $explain);
-        return $this->html_fa(self::IMG_EDIT_FA);
+        return $this->change_fa(self::IMG_EDIT_FA);
     } // an edit button to adjust an entry
 
     function del(msg_id $ui_msg_id, string $explain = ''): string
@@ -165,18 +195,20 @@ class button
 
     /**
      * display a button to go back to the main calling page (several pages have been show to adjust the view of a word, go back to the word not to the view edit pages)
-     * $back can be either the id of the last used word or the url path
+     * the url array names the page to return to after the action
      */
-    function back(string $back = ''): string
+    /**
+     * @param array $url_arr the url parameters of the page to go back to; an empty array leads
+     *                       to the start page, because no calling page is known
+     * @return string the html code of the back button
+     */
+    function back(array $url_arr = []): string
     {
-        if ($back == '') {
-            $back = 1; // temp solution
-        }
         $this->title = 'back';
-        if (is_numeric($back)) {
-            $this->call = '/http/view.php?words=' . $back;
+        if ($url_arr == []) {
+            $this->call = api::MAIN_SCRIPT;
         } else {
-            $this->call = $back;
+            $this->call = new html_base()->page_url($url_arr);
         }
         return $this->back_img();
     }
@@ -191,9 +223,12 @@ class button
     function confirm(string $title, string $description, string $call): string
     {
         $html = new html_base();
-        $result = $html->dsp_text_h3($title);
-        $result .= $description . '<br><br>';
-        $result .= '<a href="' . $call . '&confirm=1" title="Yes">Yes</a> / <a href="' . $call . '&confirm=-1" title="No">No</a>';
+        global $mtr;
+        $result = $html->dsp_text_h3($html->esc($title));
+        $result .= $html->esc($description) . '<br><br>';
+        $result .= $html->ref($call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CONFIRM, $mtr->txt(msg_id::YES))
+            . ' / '
+            . $html->ref($call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CANCEL, $mtr->txt(msg_id::NO));
         //$result = $title.'<a href="'.$call.'&confirm=1" title="Yes">Yes</a>/<a href="'.$call.'&confirm=-1" title="No">No</a>';
         //$result = '<a href="'.$call.'" onclick="return confirm(\''.$title.'\')">'.$title.'</a>';
         //$result = "<a onClick=\"javascript: return confirm('".$title."');\" href='".$call."'>x</a>";
@@ -209,7 +244,7 @@ class button
         //zu_debug("button->yes_no ".$this->title.".", 10);
 
         if ($ui_msg_id != '') {
-            // TODO review
+            // TODO Prio 2 review
             //$ui_msg = new message();
             //$this->title = $ui_msg->txt($ui_msg_id);
             $this->title = '';
@@ -218,8 +253,11 @@ class button
             $this->title .= $explain;
         }
 
+        global $mtr;
         $result = $html->dsp_text_h3($this->title);
-        $result .= '<a href="' . $this->call . '&confirm=1" title="Yes">Yes</a>/<a href="' . $this->call . '&confirm=-1" title="No">No</a>';
+        $result .= $html->ref($this->call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CONFIRM, $mtr->txt(msg_id::YES))
+            . '/'
+            . $html->ref($this->call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CANCEL, $mtr->txt(msg_id::NO));
         //$result = $this->title.'<a href="'.$this->call.'&confirm=1" title="Yes">Yes</a>/<a href="'.$this->call.'&confirm=-1" title="No">No</a>';
         //$result = '<a href="'.$this->call.'" onclick="return confirm(\''.$this->title.'\')">'.$this->title.'</a>';
         //$result = "<a onClick=\"javascript: return confirm('".$this->title."');\" href='".$this->call."'>x</a>";
@@ -230,7 +268,7 @@ class button
     /**
      * display a button to add a value
      */
-    function add_value($phr_lst, $type_ids, $back): string
+    function add_value($phr_lst, $type_ids, array $url_arr = []): string
     {
         log_debug("button->add_value");
         $lib = new library();
@@ -245,7 +283,7 @@ class button
                 } else {
                     $this->title = "add new value";
                 }
-                // TODO activate
+                // TODO Prio 2 activate
                 //$url_phr = $phr_lst->id_url_long();
             }
         }
@@ -256,8 +294,8 @@ class button
             $url_type = $lib->ids_to_url($type_ids, "type");
         }
 
-        $this->call = '/http/value_add.php?back=' . $back . $url_phr . $url_type;
-        $result = $this->add();
+        $this->call = new html_base()->url_back(views::VALUE_ADD_DETAIL, 0, $url_arr) . $url_phr . $url_type;
+        $result = $this->add(msg_id::ADD);
 
         log_debug($result);
         return $result;
@@ -266,7 +304,7 @@ class button
     /**
      * similar to btn_add_value, but uses a simple modal box
      */
-    function add_value_fast($modal_nbr, $phr_lst, $phr_main, $common_lst, $back): string
+    function add_value_fast($modal_nbr, $phr_lst, $phr_main, $common_lst, array $url_arr = []): string
     {
         log_debug();
         $result = '';
@@ -274,7 +312,7 @@ class button
         $html = new html_base();
 
         // group the modal box with the button
-        $result .= '<div class="container">';
+        $result .= '<div class="' . html_base::CLASS_CONTAINER . '">';
 
         // build the phrase list for the modal box header
         $phr_time = $phr_lst->time_lst();
@@ -290,7 +328,7 @@ class button
         $result .= '    ';
         $result .= '  </button>';
         // the modal box itself
-        $form_name = '/http/value_add';
+        $form_name = rest_ctrl::PATH_FIXED .'value_add';
         $result .= '  <div class="modal" id="val_add' . $modal_nbr . '">';
         $result .= '    <div class="modal-dialog">';
         $result .= '      <div class="modal-content">';
@@ -303,15 +341,18 @@ class button
         $result .= '        <div class="modal-body">';
         $result .= $html->dsp_form_start($form_name);
         $result .= '            ' . $phr_time->name_dsp();
-        $result .= $html->input('phrases', implode(",", $phr_lst->ids()), html_base::INPUT_HIDDEN);
-        $result .= $html->input('back', $back, html_base::INPUT_HIDDEN);
-        $result .= $html->input('confirm', '1', html_base::INPUT_HIDDEN);
-        $result .= $html->input('value', '0', html_base::INPUT_TEXT);
+        $result .= $html->input(url_var::PHRASE_LIST, msg_id::FORM_FIELD_PHRASE_LIST, implode(",", $phr_lst->ids()), html_base::INPUT_HIDDEN);
+        // the calling page travels with the form as the '9'-prefixed hidden fields
+        foreach (html_base::back_url_array($url_arr) as $key => $val) {
+            $result .= $html->input($key, msg_id::FORM_FIELD_BACK, (string)$val, html_base::INPUT_HIDDEN);
+        }
+        $result .= $html->input(url_var::STEP, msg_id::FORM_FIELD_STEP,'1', html_base::INPUT_HIDDEN);
+        $result .= $html->input(url_var::VALUE, msg_id::FORM_FIELD_VALUE,  '0', html_base::INPUT_TEXT);
         $result .= '            ' . $common_lst_ex_main->name_dsp();
         $result .= '          </form>';
         $result .= '        </div>';
         $result .= '        <div class="modal-footer">';
-        //$result .= dsp_form_end ('', $back);
+        //$result .= dsp_form_end ('', $url_arr);
         $result .= '          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancel</button>';
         $result .= '          <button type="submit" class="btn btn-outline-success"   data-dismiss="modal">Save</button>';
         $result .= '        </div>';
@@ -329,17 +370,17 @@ class button
     /**
      * display a button to adjust a value
      */
-    function edit_value($phr_lst, $group_id, $back): string
+    function edit_value($phr_lst, $group_id, array $url_arr = []): string
     {
-        log_debug($phr_lst->name() . ",v" . $group_id . ",b" . $back);
+        log_debug($phr_lst->name() . ",v" . $group_id);
 
         if (!empty($phr_lst->ids)) {
             $this->title = "change the value for " . $phr_lst->name();
         } else {
             $this->title = "change this value";
         }
-        $this->call = '/http/value_edit.php?id=' . $group_id . '&back=' . $back;
-        $result = $this->edit();
+        $this->call = new html_base()->url_back(views::VALUE_EDIT, $group_id, $url_arr);
+        $result = $this->edit(msg_id::EDIT);
         log_debug($result);
         return $result;
     }
@@ -347,16 +388,16 @@ class button
     /**
      * display a button to exclude a value
      */
-    function del_value($phr_lst, $group_id, $back): string
+    function del_value($phr_lst, $group_id, array $url_arr = []): string
     {
-        log_debug($phr_lst->name() . ",v" . $group_id . ",b" . $back);
+        log_debug($phr_lst->name() . ",v" . $group_id);
 
         if (!empty($phr_lst->ids)) {
             $this->title = "delete the value for " . $phr_lst->name();
         } else {
             $this->title = "delete this value";
         }
-        $this->call = '/http/value_del.php?id=' . $group_id . '&back=' . $back;
+        $this->call = new html_base()->url_back(views::VALUE_DEL, $group_id, $url_arr);
         $result = $this->del(msg_id::DEL);
         log_debug($result);
         return $result;
@@ -369,55 +410,55 @@ class button
 function btn_add(string $text, string $url): string
 {
     $b = new button($url);
-    return $b->add('', $text);
+    return $b->add(msg_id::ADD, $text);
 }      // an add button to create a new entry
 function btn_edit(string $text, string $url): string
 {
     $b = new button($url);
-    return $b->edit('', $text);
+    return $b->edit(msg_id::EDIT, $text);
 }     // an edit button to adjust an entry
 function btn_del(string $text, string $url): string
 {
     $b = new button($url);
-    return $b->del('', $text);
+    return $b->del(msg_id::DEL, $text);
 }      // an delete button to remove an entry
 function btn_undo(string $text, string $url): string
 {
     $b = new button($url);
-    return $b->undo('', $text);
+    return $b->undo(msg_id::UNDO, $text);
 }     // an undo button to undo a change (not only the last)
 function btn_find(string $text, string $url): string
 {
     $b = new button($url);
-    return $b->find('', $text);
+    return $b->find(msg_id::FIND, $text);
 }     // a find button to search for a word
 function btn_unfilter(string $text, string $url): string
 {
     $b = new button($url);
-    return $b->un_filter('', $text);
+    return $b->un_filter(msg_id::REMOVE_FILTER, $text);
 } // button to remove a filter
 function btn_yesno(string $text, string $url): string
 {
     $b = new button($url);
     return $b->yes_no('', $text);
 }    // button to get the user confirmation
-function btn_back($back_link): string
+function btn_back(array $url_arr = []): string
 {
-    $b = new button($back_link);
-    return $b->back($back_link);
-} // button to remove a filter
+    $b = new button('', $url_arr);
+    return $b->back($url_arr);
+} // button to go back to the calling page
 
 
 // button to add a new value related to some phrases
-function btn_add_value($phr_lst, $type_ids, $back): string
+function btn_add_value($phr_lst, $type_ids, array $url_arr = []): string
 {
     $b = new button();
-    return $b->add_value($phr_lst, $type_ids, $back);
+    return $b->add_value($phr_lst, $type_ids, $url_arr);
 }
 
 // similar to btn_add_value, but uses a simple modal box
-function btn_add_value_fast($modal_nbr, $phr_lst, $phr_main, $common_lst, $back): string
+function btn_add_value_fast($modal_nbr, $phr_lst, $phr_main, $common_lst, array $url_arr = []): string
 {
     $b = new button();
-    return $b->add_value_fast($modal_nbr, $phr_lst, $phr_main, $common_lst, $back);
+    return $b->add_value_fast($modal_nbr, $phr_lst, $phr_main, $common_lst, $url_arr);
 }

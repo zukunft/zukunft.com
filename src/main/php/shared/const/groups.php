@@ -30,7 +30,13 @@
 
 */
 
-namespace shared\const;
+namespace Zukunft\ZukunftCom\main\php\shared\const;
+
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::TEST_CONST . 'word_names.php';
+
+use Zukunft\ZukunftCom\test\php\const\word_names;
 
 class groups
 {
@@ -38,47 +44,72 @@ class groups
     // phrase group or value names used by the system for testing
 
     // persevered phrase group names for unit and integration tests
-    const TN_READ = 'Pi (math)';
-    const TN_RENAMED = 'Pi';
+    const string TN_READ = 'π (unit symbol)';
+    const string TN_READ_COM = 'Symbol for the ratio of the circumference of a circle to its diameter';
+    // the group of the Euler number symbol for the read tests, named apart from TN_READ, because
+    // a group name is unique and the read test setup creates both groups in the same database
+    const string TN_READ_E = 'System Test Group Euler number for read tests';
+    const string TN_RENAMED = 'π';
 
-    const ZH_CITY_INHABITANTS = words::ZH . ' ' . words::CITY . ' ' . words::INHABITANTS;
-    const ZH_CITY_INHABITANTS_COM = words::INHABITANTS . ' in the ' . words::CITY . ' of ' . words::ZH;
+    const string ZH_CITY_INHABITANTS = word_names::ZH . ' ' . word_names::CITY . ' ' . word_names::INHABITANTS;
+    const string ZH_CITY_INHABITANTS_COM = word_names::INHABITANTS . ' in the ' . word_names::CITY . ' of ' . word_names::ZH;
+
+    // si units
+    const string TIME_DEFINITION = 'hyperfine transition frequency of Cs';
+    const string LENGTH_DEFINITION = 'speed of light';
 
     // persevered group names for database write tests
-    const TN_ADD_PRIME_FUNC = 'System Test Group prime added via sql function';
-    const TN_ADD_PRIME_SQL = 'System Test Group prime added via sql insert';
-    const TN_ADD_MOST_FUNC = 'System Test Group main added via sql function';
-    const TN_ADD_MOST_SQL = 'System Test Group main added via sql insert';
-    const TN_ADD_BIG_FUNC = 'System Test Group big added via sql function';
-    const TN_ADD_BIG_SQL = 'System Test Group big added via sql insert';
+    const string TN_ADD_PRIME_FUNC = 'System Test Group prime added via sql function';
+    const string TN_ADD_PRIME_SQL = 'System Test Group prime added via sql insert';
+    const string TN_ADD_MOST_FUNC = 'System Test Group main added via sql function';
+    const string TN_ADD_MOST_SQL = 'System Test Group main added via sql insert';
+    const string TN_ADD_BIG_FUNC = 'System Test Group big added via sql function';
+    const string TN_ADD_BIG_SQL = 'System Test Group big added via sql insert';
 
-    const TN_ZH_2019 = self::ZH_CITY_INHABITANTS . ' (' . words::YEAR_2019 . ')';
-    const TN_CH_INCREASE_2020 = words::TEST_INCREASE . ' in ' . words::CH . '\'s ' . words::INHABITANTS . ' from ' . words::YEAR_2019 . ' to ' . words::YEAR_2020 . ' in ' . words::PCT;
-    const TN_ZH_2019_IN_MIO = self::TN_ZH_2019 . ' in ' . words::MIO;
-    const TN_CH_2019 = words::INHABITANTS . ' of ' . words::CH . ' in Mio (' . words::YEAR_2019 . ')';
+    const string TN_ZH_2019 = self::ZH_CITY_INHABITANTS . ' (' . word_names::YEAR_2019 . ')';
+    const string TN_CH_INCREASE_2020 = word_names::TEST_INCREASE . ' in ' . words::CH . '\'s ' . word_names::INHABITANTS . ' from ' . word_names::YEAR_2019 . ' to ' . word_names::YEAR_2020 . ' in ' . words::PCT;
+    const string TN_ZH_2019_IN_MIO = self::TN_ZH_2019 . ' in ' . word_names::MIO;
+    const string TN_CH_2019 = word_names::INHABITANTS . ' of ' . words::CH . ' in Mio (' . word_names::YEAR_2019 . ')';
 
-    const TN_TIME_VALUE = 'zukunft.com beta launch date';
-    const TD_TIME_VALUE = 'the expected launch date of the first beta version of zukunft.com';
-    const TN_TEXT_VALUE = 'zukunft.com pod URL';
-    const TD_TEXT_VALUE = 'URL of this zukunft.com pod from the system configuration';
+    // phrase group ids (the compact group key built from the phrase ids, see docs/llm/group_id.md)
+    // used to load a fixed group e.g. for the api test
+    // the big group named TN_CH_2019 with the words 2019, million, inhabitants, Switzerland
+    // and country, created with every database reset from TEST_GROUPS_CREATE
+    // (see group_write_tests::create_test_groups)
+    // each phrase id is followed by its type char, so the key is a pinned phrase id like
+    // word_names::*_ID and is re-baselined the same way after a seed change
+    // (docs/llm/testing.md): here the words 135, 158, 201, 210 and 377
+    const string CH_2019_MIO = '05+0S+17+1G+3t+';
 
-    const TN_GEO_VALUE = 'zukunft.com development geolocation';
-    const TD_GEO_VALUE = 'the geolocation of the initial development of zukunft.com';
+    const string TN_TIME_VALUE = 'zukunft.com beta launch date';
+    const string TD_TIME_VALUE = 'the expected launch date of the first beta version of zukunft.com';
+    const string TN_TEXT_VALUE = 'zukunft.com pod URL';
+    const string TD_TEXT_VALUE = 'URL of this zukunft.com pod from the system configuration';
+
+    const string TN_GEO_VALUE = 'zukunft.com development geolocation';
+    const string TD_GEO_VALUE = 'the geolocation of the initial development of zukunft.com';
+
+    const string SYSTEM_TEST_RENAMED = 'System Test Group Renamed';
+    // the name that the change_value_group workflow gives to the group of the value of the add_value workflow
+    const string TN_VALUE_WORKFLOW = 'System Test Group named via value workflow';
+    // the name that the value write test gives to the group of a new value
+    const string TN_VALUE_ADD = 'System Test Group named with a new value';
 
     // list of predefined group names used for system testing that are expected to be never renamed
-    const RESERVED_GROUP_NAMES = [
+    const array RESERVED_GROUP_NAMES = [
         self::TN_READ,
+        self::TN_READ_E,
         self::TN_ZH_2019,
         self::TN_CH_2019
     ];
 
     // list of group names and the related phrases that are used for system testing
     // and that should be created before the system test starts
-    const TEST_GROUPS_CREATE = [
+    const array TEST_GROUPS_CREATE = [
         [self::TN_READ,
-            [words::PI, words::MATH]],
+            [word_names::PI, word_names::MATH]],
         [self::TN_CH_2019,
-            [words::INHABITANTS, words::COUNTRY, words::CH, words::YEAR_2019, words::MIO]]
+            [word_names::INHABITANTS, words::COUNTRY, words::CH, word_names::YEAR_2019, word_names::MIO]]
     ];
 
 }

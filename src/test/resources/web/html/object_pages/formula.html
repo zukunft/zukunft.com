@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            test formula - zukunft.com
+        </title>
+        <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
+    </head>
+    <body>
+        <nav  class="navbar site-header fixed-top">
+            <a href="/" title="zukunft.com" class="navbar-brand">
+                <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+            </a>
+            <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                <input type="hidden" name="m" value="107">
+                <label for="kp" class="visually-hidden">
+                    Search
+                </label>
+                <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+                <button class="btn btn-outline-primary" type="submit">
+                    Get numbers
+                </button>
+            </form>
+            <div class="col-md-2">
+                <ul class="nav navbar-nav">
+                    <li class="active">
+                        <details class="view-menu">
+                            <summary>
+                                <i class="fas fa-edit">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="?view=more" title="show more views">
+                                        ... more
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    customize
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=85&amp;id=1" title="call the view editor to customize this view">
+                                        change this view
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=84" title="create a new named view editor">
+                                        add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="lang-menu">
+                            <summary>
+                                <i class="fas fa-globe">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=en">
+                                        English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=en_us">
+                                        US English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=de" title="German">
+                                        Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=fr" title="French">
+                                        Français
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=es" title="Spanish">
+                                        Español
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=zh" title="Chinese">
+                                        漢語
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=ar" title="Arabic">
+                                        العربية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=language_select">
+                                        ... more
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="user-menu">
+                            <summary>
+                                <i class="fas fa-user-circle">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="/http/view.php?m=11">
+                                        Log in
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=13">
+                                        Signup
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/settings">
+                                        Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="main-container">
+            <h4>
+                formula display test
+            </h4>
+            with tooltip:
+            <span title="to convert times in minutes to seconds and the other way round" data-toggle="tooltip">
+                scale minute to sec
+            </span>
+            <br>
+            with link:
+            <a href="/http/view.php?m=8&amp;id=1" title="to convert times in minutes to seconds and the other way round">
+                scale minute to sec
+            </a>
+            <br>
+            <h4>
+                buttons
+            </h4>
+            add button:
+            <a href="http://localhost/http/view.php?m=56&amp;id=1&amp;9m=8&amp;9id=46" title="add new formula">
+                <i class="far fa-plus-square">
+                </i>
+            </a>
+            <br>
+            edit button:
+            <a href="http://localhost/http/view.php?m=57&amp;id=1&amp;9m=8&amp;9id=46" title="change formula">
+                <i class="far fa-edit">
+                </i>
+            </a>
+            <br>
+            del button:
+            <a href="http://localhost/http/view.php?m=58&amp;id=1&amp;9m=8&amp;9id=46" title="delete this formula">
+                <i class="far fa-times-circle">
+                </i>
+            </a>
+            <br>
+            <h4>
+                title named with edit link
+            </h4>
+            <div class="row col-md-12">
+                <div class="heading-line">
+                    <h4 class="heading-inline">
+                        scale minute to sec
+                    </h4>
+                    <a href="/http/view.php?m=57&amp;id=1" title="change formula" class="heading-icon-inline">
+                        <i class="fas fa-edit">
+                        </i>
+                    </a>
+                </div>
+            </div>
+            <h4>
+                formula title with subtitle
+            </h4>
+            <div class="row col-md-12">
+                <div class="heading-line">
+                    <h4 class="heading-inline">
+                        increase
+                    </h4>
+                    <a href="/http/view.php?m=57&amp;id=46" title="change formula" class="heading-icon-inline">
+                        <i class="fas fa-edit">
+                        </i>
+                    </a>
+                </div>
+                <div class="subtitle">
+                    (
+                    <a href="/http/view.php?m=3&amp;id=106">
+                        year
+                    </a>
+                    )
+                </div>
+            </div>
+            <h4>
+                expression in latex format with term links
+            </h4>
+            latex with links:
+            <span class="text-nowrap"><a href="/http/view.php?m=3&amp;id=49" title="One joule is equal to the amount of work done when a force of one newton displaces a body through a distance of one metre in the direction of that force.">joule</a> = <span class="frac"><span class="num"><a href="/http/view.php?m=3&amp;id=28" title="The kilogram is the SI base unit of mass.">kg</a> &middot; <a href="/http/view.php?m=3&amp;id=25">metre</a><sup>2</sup></span><span class="den"><a href="/http/view.php?m=3&amp;id=22">second</a><sup>2</sup></span></span></span>
+            <br>
+            <h4>
+                increase expression in latex format with term links
+            </h4>
+            latex with links:
+            <span class="text-nowrap"><a href="/http/view.php?m=3&amp;id=227">percent</a> = <span class="frac"><span class="num"><a href="/http/view.php?m=8&amp;id=43" title="hardcoded formula to select now, today, this year, ...">this</a> - <a href="/http/view.php?m=8&amp;id=45">prior</a></span><span class="den"><a href="/http/view.php?m=8&amp;id=45">prior</a></span></span></span>
+            <br>
+            <h4>
+                increase expression in latex format without term links
+            </h4>
+            latex without links:
+            <span class="text-nowrap">percent = <span class="frac"><span class="num">this - prior</span><span class="den">prior</span></span></span>
+            <br>
+            <h4>
+                changes of the formula increase
+            </h4>
+            <table class="table table-borderless text-muted">
+                <tr>
+                    <th>
+                        time
+                    </th>
+                    <th>
+                        field
+                    </th>
+                    <th>
+                        from
+                    </th>
+                    <th>
+                        to
+                    </th>
+                    <th>
+                    </th>
+                </tr>
+                <tr>
+                    <td>
+                        26-12-2022 18:23 by zukunft.com system
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                        increase
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        26-12-2022 18:23 by zukunft.com system
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                        "percent" = ( "this" - "prior" ) / "prior"
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+            </table>
+            <h4>
+                results of the formula increase
+            </h4>
+            <div class="col-md-12">
+                <div class="value-list">
+                    <ul class="value-items">
+                        <li>
+                            <span class="value-name">
+                                <a href="/http/view.php?m=3&amp;id=1" title="Mathematics is an area of knowledge that includes the topics of numbers and formulas">
+                                    mathematics
+                                </a>
+                            </span>
+                            <span class="value-num">
+                                <a href="/http/view.php?m=9&amp;id=1">
+                                    123'456
+                                </a>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="value-name">
+                                <a href="/http/view.php?m=3&amp;id=227">
+                                    percent
+                                </a>
+                            </span>
+                            <span class="value-num">
+                                <a href="/http/view.php?m=9&amp;id=227">
+                                    1.23 %
+                                </a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <h4>
+                assigned phrases of the formula increase
+            </h4>
+            <h5>
+                Assigned words and triples
+            </h5>
+            <a href="/http/view.php?m=3&amp;id=106">
+                year
+            </a>
+            <h4>
+                values of the phrases used for the formula increase
+            </h4>
+            <table class="table col-md-5 table-striped table-bordered">
+                <tr>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=136">
+                            2019
+                        </a>
+                        ,
+                        <a href="/http/view.php?m=3&amp;id=279">
+                            inhabitants
+                        </a>
+                    </th>
+                    <th>
+                        value
+                    </th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=295">
+                            Zurich
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1267033637000">
+                            415'367
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=288">
+                            Switzerland
+                        </a>
+                        ,
+                        <a href="/http/view.php?m=3&amp;id=225">
+                            mio
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=06_1V_2L_2U_">
+                            8.61
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=295">
+                            Zurich
+                        </a>
+                        ,
+                        <a href="/http/view.php?m=3&amp;id=268">
+                            canton
+                        </a>
+                        ,
+                        <a href="/http/view.php?m=3&amp;id=225">
+                            mio
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=06_1V_2A_2L_2b_">
+                            1.55
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+            </table>
+        </main>
+        <!--usr_msg-->
+        <footer class="site-footer">
+            <p>
+                <a href="/http/about.php">
+                    About
+                </a>
+                &middot;
+                <a href="/http/docs.php?doc=privacy_policy">
+                    Privacy Policy
+                </a>
+                &middot; 
+All structured data is available under the
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">
+                    Creative Commons CC0
+                </a>
+                Licence unless otherwise stated and the
+                <a href="https://github.com/zukunft/zukunft.com">
+                    program code
+                </a>
+                of this version 0.0.3
+under the
+                <a href="https://www.gnu.org/licenses/agpl.html">
+                    AGPL3
+                </a>
+                Licence.
+            </p>
+        </footer>
+    </body>
+</html>

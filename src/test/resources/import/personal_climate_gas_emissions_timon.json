@@ -1,5 +1,6 @@
 {
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2020-03-08 10:55:00",
   "user": "timon",
   "selection": [
@@ -11,20 +12,58 @@
       "type": "time"
     },
     {
-      "name": "kWh",
-      "type": "measure"
+      "name": "CO2"
     },
     {
-      "name": "per kWh",
-      "type": "measure_divisor"
+      "name": "consumption"
+    },
+    {
+      "name": "electricity"
+    },
+    {
+      "name": "gram"
+    },
+    {
+      "name": "hydropower"
+    },
+    {
+      "name": "kWh",
+      "type": "measure_unit"
+    },
+    {
+      "name": "power"
+    },
+    {
+      "name": "solar"
+    },
+    {
+      "name": "Swiss"
     }
   ],
   "triples": [
     {
       "name": "electricity consumption",
-      "from": "electricity",
-      "verb": "can be",
-      "to": "consumed"
+      "from": "consumption",
+      "verb": "of",
+      "to": "electricity"
+    },
+    {
+      "name": "solar power",
+      "from": "power",
+      "verb": "kind of",
+      "to": "solar"
+    },
+    {
+      "name": "Swiss hydropower",
+      "from": "hydropower",
+      "verb": "kind of",
+      "to": "Swiss"
+    },
+    {
+      "name": "per kWh",
+      "verb": "per",
+      "to": "kWh",
+      "type": "measure_divisor"
     }
   ],
   "formulas": [],
@@ -44,6 +83,10 @@
     {
       "name": "Photovoltaik (AWEL 2020)",
       "url": "https://awel.zh.ch/internet/baudirektion/awel/de/energie_radioaktive_abfaelle/veroeffentlichungen/_jcr_content/contentPar/publication/publicationitems/titel_wird_aus_dam_e_0/download.spooler.download.1581412474812.pdf/PV_AWEL_Broschur+Photovoltaik_2019+-+WEB.pdf"
+    },
+    {
+      "name": "own electricity meter reading 2019",
+      "description": "the reading of the own electricity meters for the year 2019 by the user who shares the values"
     }
   ],
   "values": [
@@ -54,17 +97,19 @@
         "2019"
       ],
       "number": "7305",
-      "share": "personal"
+      "share": "personal",
+      "source": "own electricity meter reading 2019"
     },
     {
       "words": [
         "electricity",
         "kWh",
-        "Solar power",
+        "solar power",
         "2019"
       ],
       "number": "5740",
-      "share": "personal"
+      "share": "personal",
+      "source": "own electricity meter reading 2019"
     },
     {
       "words": [
@@ -74,20 +119,21 @@
         "2019"
       ],
       "number": "2305",
-      "share": "personal"
+      "share": "personal",
+      "source": "own electricity meter reading 2019"
     },
     {
       "words": [
         "gram",
         "CO2",
         "per kWh",
-        "Solar power",
+        "solar power",
         "2019"
       ],
       "number": "54",
       "share": "public",
       "protection": "admin_protection",
-      "source": "Renewable and Sustainable Energy Reviews 42, (2015)"
+      "source": "Renewable and Sustainable Energy Reviews Volume 42, February 2015, Pages 1113-1122"
     },
     {
       "words": [
@@ -100,19 +146,25 @@
       "number": "14.4",
       "share": "public",
       "protection": "admin_protection",
-      "source": "Strommix 2018 - Schweizerische Energie-Stiftung"
+      "source": "STROMMIX 2018 (energiestiftung.ch)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Word",
+      "description": "simply show the word or triple name",
+      "type": "phrase_name"
     }
   ],
   "views": [
     {
       "name": "personal climate gas emission",
-      "comment": "overview over the climate gas emissions of the current user",
+      "description": "overview over the climate gas emissions of the current user",
       "type": "detail_view",
       "components": [
         {
           "position": "1",
-          "name": "Name",
-          "type": "phrase_name"
+          "name": "Word"
         }
       ]
     }

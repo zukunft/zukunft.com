@@ -2,7 +2,7 @@
 
 /*
 
-    web/sandbox/list_value.php - add name function to the frontend list object
+    web/sandbox/list_named.php - add name function to the frontend list object
     --------------------------
 
 
@@ -30,16 +30,16 @@
 
 */
 
-namespace html\sandbox;
+namespace Zukunft\ZukunftCom\main\php\web\sandbox;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'list_dsp.php';
-include_once html_paths::PHRASE . 'phrase_list.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
-use html\phrase\phrase_list as phrase_list_dsp;
+include_once html_paths::SANDBOX . 'ListBase.php';
+include_once html_paths::USER . 'user_message.php';
 
-class list_named extends list_dsp
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+
+class list_named extends ListBase
 {
 
     /*
@@ -47,25 +47,27 @@ class list_named extends list_dsp
      */
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param user_message $msg to collect the error messages
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return string with a list of the word names with html links
      * ex. names_linked
      */
-    function name_link(string $back = ''): string
+    function name_link(user_message $msg, array $url_arr = []): string
     {
-        return implode(', ', $this->names_linked($back));
+        return implode(', ', $this->names_linked($msg, $url_arr));
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param user_message $msg to collect the error messages
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return array with a list of the word names with html links
      */
-    function names_linked(string $back = ''): array
+    function names_linked(user_message $msg, array $url_arr = []): array
     {
         $result = array();
         foreach ($this->lst() as $wrd) {
-            if (!$wrd->is_hidden()) {
-                $result[] = $wrd->name_link($back);
+            if (!$wrd->is_hidden($msg)) {
+                $result[] = $wrd->name_link($url_arr);
             }
         }
         return $result;
@@ -78,7 +80,7 @@ class list_named extends list_dsp
      * @param ?int $limit the max number of ids to show
      * @return string a simple name of the list
      */
-    function name_tip(int $limit = null): string
+    function name_tip(?int $limit = null): string
     {
         return '"' . implode('","', $this->names(false, $limit)) . '"';
     }
@@ -87,7 +89,7 @@ class list_named extends list_dsp
      * @param ?int $limit the max number of ids to show
      * @return array with all names of the list
      */
-    function names(int $limit = null): array
+    function names(?int $limit = null): array
     {
         $result = [];
         $pos = 0;

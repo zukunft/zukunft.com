@@ -30,16 +30,19 @@
 
 */
 
-namespace cfg\log;
+namespace Zukunft\ZukunftCom\main\php\cfg\log;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_LOG . 'change_value.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
+// language.php includes the change log, so the class is loaded before a change is written
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 
 class changes_big extends change
 {
@@ -49,19 +52,21 @@ class changes_big extends change
      */
 
     // user log database and JSON object field names for named user sandbox objects
-    const TBL_COMMENT = 'to log all changes done by any user on the group name for values with more than 16 phrases';
+    const string TBL_COMMENT = 'to log all changes done by any user on the group name for values with more than 16 phrases';
 
     // field list to log the actual change of the named user sandbox object
-    const FLD_LST_CHANGE = array(
+    const array FLD_LST_CHANGE = array(
         [self::FLD_FIELD_ID, self::FLD_FIELD_ID_SQL_TYP, sql_field_default::NOT_NULL, '', change_field::class, ''],
         [change::FLD_OLD_VALUE, change::FLD_OLD_VALUE_SQL_TYP, sql_field_default::NULL, '', '', ''],
         [change::FLD_NEW_VALUE, change::FLD_NEW_VALUE_SQL_TYP, sql_field_default::NULL, '', '', ''],
         [self::FLD_OLD_ID, self::FLD_OLD_ID_BIG_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_OLD_ID_COM],
         [self::FLD_NEW_ID, self::FLD_OLD_ID_BIG_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_NEW_ID_COM],
+        // e.g. the German name of a group (docs/llm/dev-log/2026-12-14_group_translation.md)
+        [language::FLD_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, '', language::class, self::FLD_LANGUAGE_COM],
     );
 
     // field list to identify the database row in the table that has been changed
-    const FLD_LST_ROW_ID = array(
+    const array FLD_LST_ROW_ID = array(
         [self::FLD_ROW_ID, sql_field_type::TEXT, sql_field_default::NULL, '', '', self::FLD_ROW_ID_COM],
     );
 

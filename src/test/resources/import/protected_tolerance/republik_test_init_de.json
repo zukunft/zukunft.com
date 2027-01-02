@@ -1,0 +1,238 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "words": [
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "Anteil",
+      "description": "Teil eines Ganzen, 0..1"
+    },
+    {
+      "name": "Bus-Faktor",
+      "description": "Anzahl Personen, deren Ausfall das Projekt stoppen wuerde"
+    },
+    {
+      "name": "Ein-Klick-Verbergen",
+      "description": "Funktion, mit der ein Beitrag durch einen einzelnen reversiblen Klick verborgen wird"
+    },
+    {
+      "name": "Einbremsen",
+      "description": "ignorieren oder limitieren statt umsetzen"
+    },
+    {
+      "name": "Einzelversuch"
+    },
+    {
+      "name": "genervt",
+      "description": "Zustand der Verleger nach gezielter Reizung"
+    },
+    {
+      "name": "Implementierung"
+    },
+    {
+      "name": "Implementierungskosten",
+      "description": "Aufwand fuer Verleger, da Open-Source-PR von Timon geliefert wird"
+    },
+    {
+      "name": "Klick",
+      "description": "ein Mausklick als Aufwandsmass, hier der Merge eines fertigen Pull Requests"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "Nerv-Test",
+      "description": "Taktik: Verleger gezielt reizen"
+    },
+    {
+      "name": "Person"
+    },
+    {
+      "name": "Platon"
+    },
+    {
+      "name": "Republik",
+      "description": "die Online-Zeitung Republik"
+    },
+    {
+      "name": "Scheiterrate"
+    },
+    {
+      "name": "Verleger"
+    },
+    {
+      "name": "Wahrscheinlichkeit"
+    },
+    {
+      "name": "Ziel"
+    },
+    {
+      "name": "zukunft.com"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "Implementierungskosten",
+        "assumed",
+        "Klick"
+      ],
+      "number": 1,
+      "description": "Annahme: PR ist mergebar und reversibel; reale Kosten umfassen Review, UX, Missbrauchspruefung"
+    },
+    {
+      "words": [
+        "Implementierungskosten",
+        "confidence"
+      ],
+      "number": 0.6
+    },
+    {
+      "words": [
+        "P(Verleger implementieren | genervt)",
+        "assumed",
+        "Wahrscheinlichkeit"
+      ],
+      "number": 0.08,
+      "description": "Claudes Schaetzung; durch Open-Source-PR nach oben revidierbar, da Bauen nicht mehr teuerste Option"
+    },
+    {
+      "words": [
+        "P(Verleger implementieren | genervt)",
+        "confidence"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "P(Verleger bremsen ein | genervt)",
+        "assumed",
+        "Wahrscheinlichkeit"
+      ],
+      "number": 0.55,
+      "description": "Konkurrierende billigere Reaktion; Moos liefert Begruendung dafuer frei Haus"
+    },
+    {
+      "words": [
+        "P(Verleger bremsen ein | genervt)",
+        "confidence"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "Scheiterrate Einzelversuch",
+        "assumed",
+        "Anteil"
+      ],
+      "number": 0.9,
+      "description": "Timons eigene Einschaetzung: sehr hohe Scheiterwahrscheinlichkeit pro Einzelversuch, daher Portfolio noetig"
+    },
+    {
+      "words": [
+        "Scheiterrate Einzelversuch",
+        "confidence"
+      ],
+      "number": 0.4
+    },
+    {
+      "words": [
+        "Bus-Faktor zukunft.com",
+        "assumed",
+        "Person"
+      ],
+      "number": 1,
+      "description": "Vater-Sohn-Weitergabe erhoeht nominell auf 2, bleibt aber strukturell Single-Point-of-Failure bis externer Mitstreiter dazukommt"
+    },
+    {
+      "words": [
+        "Bus-Faktor zukunft.com",
+        "confidence"
+      ],
+      "number": 0.7
+    }
+  ],
+  "triples": [
+    {
+      "name": "Nerv-Test Republik",
+      "from": "Nerv-Test",
+      "verb": "of",
+      "to": "Republik",
+      "description": "Taktik: Verleger gezielt reizen, um Open-Source-Implementierung von Ein-Klick-Verbergen auszulösen"
+    },
+    {
+      "name": "Platon-Ziel",
+      "from": "Ziel",
+      "verb": "of",
+      "to": "Platon",
+      "description": "Weitergabe der Idee an die naechste Generation als eigentlicher Adressat, nicht Mehrheitsueberzeugung"
+    },
+    {
+      "name": "Verleger-Implementierung",
+      "from": "Implementierung",
+      "verb": "of",
+      "to": "Verleger"
+    },
+    {
+      "name": "P(Verleger implementieren | genervt)",
+      "from": "Wahrscheinlichkeit",
+      "verb": "of",
+      "to": "Verleger-Implementierung",
+      "description": "Wahrscheinlichkeit, dass Verleger als Reaktion auf Reizung das Feature aufschalten, also unter der Bedingung genervt"
+    },
+    {
+      "name": "Verleger-Einbremsen",
+      "from": "Einbremsen",
+      "verb": "of",
+      "to": "Verleger"
+    },
+    {
+      "name": "P(Verleger bremsen ein | genervt)",
+      "from": "Wahrscheinlichkeit",
+      "verb": "of",
+      "to": "Verleger-Einbremsen",
+      "description": "Wahrscheinlichkeit der konkurrierenden billigeren Reaktion unter der Bedingung genervt: ignorieren oder limitieren"
+    },
+    {
+      "name": "Scheiterrate Einzelversuch",
+      "from": "Scheiterrate",
+      "verb": "of",
+      "to": "Einzelversuch",
+      "description": "Anteil der Einzeltaktiken in einem Portfolio, die einzeln scheitern"
+    },
+    {
+      "name": "Bus-Faktor zukunft.com",
+      "from": "Bus-Faktor",
+      "verb": "of",
+      "to": "zukunft.com",
+      "description": "Anzahl Personen, deren Ausfall das Projekt stoppen wuerde"
+    },
+    {
+      "from": "Nerv-Test Republik",
+      "verb": "is single attempt in",
+      "to": "Scheiterrate Einzelversuch"
+    },
+    {
+      "from": "Nerv-Test Republik",
+      "verb": "aims to trigger",
+      "to": "Ein-Klick-Verbergen"
+    },
+    {
+      "from": "Implementierungskosten",
+      "verb": "lowers barrier for",
+      "to": "P(Verleger implementieren | genervt)"
+    },
+    {
+      "from": "P(Verleger bremsen ein | genervt)",
+      "verb": "competes with",
+      "to": "P(Verleger implementieren | genervt)"
+    },
+    {
+      "from": "Bus-Faktor zukunft.com",
+      "verb": "limits",
+      "to": "Platon-Ziel"
+    }
+  ]
+}

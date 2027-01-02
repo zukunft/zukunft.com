@@ -29,64 +29,79 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_HELPER . 'server_guard.php';
 include_once paths::MODEL_REF . 'source.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
 
-use controller\controller;
-use cfg\user\user;
-use cfg\ref\source;
-use shared\api;
-use shared\types\api_type;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/ref", "", false);
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("ref", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $src_id = $_GET[api::URL_VAR_ID] ?? 0;
-    $src_name = $_GET[api::URL_VAR_NAME] ?? '';
-    $src_code_id = $_GET[api::URL_VAR_CODE_ID] ?? '';
-
-    // load the session user parameters
-    $msg = '';
+    // load the session user parameters store the requesting user on the single message
     $usr = new user;
-    $msg .= $usr->get();
+    $usr->get($msg);
+    $msg->usr = $usr;
 
-    $ctrl = new controller();
     $result = ''; // reset the json message string
 
+    // get the parameters
+    $src_id = $_GET[url_var::ID] ?? 0;
+    $src_name = $_GET[url_var::NAME] ?? '';
+    $src_code_id = $_GET[url_var::CODE_ID] ?? '';
+    // e.g. ir=1 to include the views, changes and overwrites shown by the source page tabs
+    $typ_lst = api_type_list::from_url_array($_GET, [api_types::HEADER]);
+
+    $ctrl = new controller();
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    if ($usr->id > 0) {
+
+        // the session user may differ from the data user e.g. an admin wants to see the data
+        // of a user; the data user is included in the request in url_var::USER
+        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
 
         // load the source from the database for GET, UPDATE and DELETE
-        $src = new source($usr);
+        $src = new source($load_usr);
         if ($src_id > 0) {
-            $src->load_by_id($src_id);
-            $result = $src->api_json([api_type::HEADER], $usr);
+            $src->load_by_id($src_id, $msg);
+            if ($src->is_readable_by($load_usr)) {
+                $result = $src->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('Cannot load source because id, name and code id is missing');
+            }
         } elseif ($src_name != '') {
-            $src->load_by_name($src_name);
-            $result = $src->api_json([api_type::HEADER], $usr);
+            $src->load_by_name($src_name, $msg);
+            if ($src->is_readable_by($load_usr)) {
+                $result = $src->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('Cannot load source because id, name and code id is missing');
+            }
         } elseif ($src_code_id != '') {
-            $src->load_by_code_id($src_code_id);
-            $result = $src->api_json([api_type::HEADER], $usr);
+            $src->load_by_code_id($src_code_id, $msg);
+            if ($src->is_readable_by($load_usr)) {
+                $result = $src->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('Cannot load source because id, name and code id is missing');
+            }
         } else {
-            $msg = 'Cannot load source because id, name and code id is missing';
+            $msg->add_message_text('Cannot load source because id, name and code id is missing');
         }
 
         // add, update or delete the source
@@ -96,5 +111,5 @@ if ($db_con->is_open()) {
         $ctrl->not_permitted($msg);
     }
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

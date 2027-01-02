@@ -5,6 +5,7 @@
     web/types/view_link_type_list.php - the preloaded data of view link types used for the html frontend
     ---------------------------------
 
+    $msk_lnk_typ_lst is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -30,24 +31,49 @@
   
 */
 
-namespace html\types;
+namespace Zukunft\ZukunftCom\main\php\web\types;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
 include_once html_paths::TYPES . 'type_list.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'view_link_types.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED . 'url_var.php';
+
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\view_link_types;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class view_link_type_list extends type_list
 {
 
-    const NAME = 'view link type';
+    const string NAME = url_var::VIEW_LINK_TYPE;
 
     /**
+     * @return int the database id of the default view link type
+     */
+    function default_id(): int
+    {
+        return parent::id(view_link_types::DEFAULT);
+    }
+
+    /**
+     * create the HTML code to select a view link type
+     * @param string $form the unique name of the html form
+     * @param int|null $selected the id of the preselected view link type
+     * @param string $name the unique name inside the form for this selector
      * @returns string the html code to select a type from this list
      */
-    function selector(string $form = '', int $selected = 0, string $name = self::NAME): string
+    function selector(
+        string   $form = '',
+        int|null $selected = null,
+        string   $name = self::NAME,
+        string   $style = view_styles::COL_SM_4
+    ): string
     {
-        global $html_view_link_types;
-        return parent::type_selector($html_view_link_types->lst_key(), $name, $form, $selected);
+        return parent::type_selector($form, $selected, $name, msg_id::FORM_SELECT_VIEW_LINK_TYPE, $style);
     }
 
 }

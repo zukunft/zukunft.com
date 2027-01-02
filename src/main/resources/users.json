@@ -37,6 +37,20 @@
       "code_id": "signup",
       "profile": "signup",
       "email": "signup@zukunft.com"
+    },
+    {
+      "name": "zukunft.com system log",
+      "description": "an internal zukunft.com user to add to the log that cannot update or delete ",
+      "code_id": "log",
+      "profile": "log",
+      "email": "log@zukunft.com"
+    },
+    {
+      "name": "localhost",
+      "description": "the visitor without login for all requests that the pod sends to itself, so that no user is added for an ip of the pod",
+      "code_id": "localhost",
+      "profile": "ip",
+      "email": "localhost@zukunft.com"
     }
   ]
 }

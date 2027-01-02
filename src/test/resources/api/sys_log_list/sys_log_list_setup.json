@@ -6,30 +6,47 @@
   "version": "0.0.3",
   "body": [
     {
-      "id": 3,
+      "id": 4,
+      "user_id": 3,
       "user": "zukunft.com system test",
-      "text": "'test setup'",
-      "description": "'import of the pod test setup'",
-      "trace": "'import_test_config'",
-      "prg_part": "import_test_config",
+      "function_id": 10,
+      "trace": "import_use_case_data",
+      "type_id": 3,
+      "text": "use case data setup",
+      "description": "import of the use case data",
+      "status": 1
+    },
+    {
+      "id": 3,
+      "user_id": 3,
+      "user": "zukunft.com system test",
+      "function_id": 4,
+      "trace": "import_pod_config",
+      "type_id": 3,
+      "text": "pod setup",
+      "description": "import of the pod base setup",
       "status": 1
     },
     {
       "id": 2,
+      "user_id": 3,
       "user": "zukunft.com system test",
-      "text": "'pod setup'",
-      "description": "'import of the pod base setup'",
-      "trace": "'import_pod_config'",
-      "prg_part": "import_pod_config",
+      "function_id": 9,
+      "trace": "import_sample_view_data",
+      "type_id": 3,
+      "text": "sample view data setup",
+      "description": "import of the sample view test data",
       "status": 1
     },
     {
       "id": 1,
+      "user_id": 3,
       "user": "zukunft.com system test",
-      "text": "'base setup'",
-      "description": "'import of the base setup'",
-      "trace": "'import_base_config'",
-      "prg_part": "import_base_config",
+      "function_id": 3,
+      "trace": "import_system_data",
+      "type_id": 3,
+      "text": "system data setup",
+      "description": "import of the system and test data",
       "status": 1
     }
   ]

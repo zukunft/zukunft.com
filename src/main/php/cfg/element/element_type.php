@@ -2,8 +2,12 @@
 
 /*
 
-    model/formula/element_type.php - to assign coded functionality to a formula element
-    ----------------------------
+    model/element/element_type.php - to assign coded functionality to a formula element
+    ------------------------------
+
+    the element type may differ from the term object type
+    e.g. for faster selection of formulas depending on special formula types
+
 
     This file is part of zukunft.com - calc with words
 
@@ -22,37 +26,29 @@
     To contact the authors write to:
     Timon Zielonka <timon@zukunft.com>
 
-    Copyright (c) 1995-2024 zukunft.com AG, Zurich
+    Copyright (c) 1995-2026 zukunft.com AG, Zurich
     Heang Lor <heang@zukunft.com>
 
     http://zukunft.com
 
 */
 
-namespace cfg\element;
+namespace Zukunft\ZukunftCom\main\php\cfg\element;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_object.php';
 
-use cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 class element_type extends type_object
 {
-
-    /*
-     * code links
-     */
-
-    // list of the element types that have a coded functionality
-    const WORD_SELECTOR = "word_selector";
-
 
     /*
      * database link
      */
 
     // comments used for the database creation
-    const TBL_COMMENT = 'to assign predefined behaviour to a formula element';
-    const FLD_ID = "element_type_id";
+    const string TBL_COMMENT = 'to assign predefined behaviour to a formula element';
+    const string FLD_ID = "element_type_id";
 
 }

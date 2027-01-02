@@ -2,8 +2,8 @@
 
 /*
 
-    model/ref/ref_types.php - to link coded functionality to a reference
-    -----------------------
+    model/ref/ref_type_list.php - to link coded functionality to a reference
+    ---------------------------
 
 
     This file is part of zukunft.com - calc with words
@@ -30,21 +30,23 @@
 
 */
 
-namespace cfg\ref;
+namespace Zukunft\ZukunftCom\main\php\cfg\ref;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_REF . 'ref_type.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
+include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_db;
-use cfg\helper\type_list;
-use cfg\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 
 class ref_type_list extends type_list
 {
@@ -54,29 +56,30 @@ class ref_type_list extends type_list
      */
 
     // object specific database and JSON object field names
-    const FLD_ID = 'ref_type_id';
-    const FLD_URL = 'base_url';
+    const string FLD_ID = 'ref_type_id';
+    const string FLD_URL = 'base_url';
 
     /**
      * overwrite the user_type_list function to include the specific fields like the url
      * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
+     * @param user_message $msg to collect the load warnings for the user
      * @param string $class the database name e.g. the table name without s
      * @return array the list of reference types
      */
-    protected function load_list(sql_db $db_con, string $class): array
+    protected function load_list(sql_db $db_con, user_message $msg, string $class): array
     {
         $this->reset();
         $qp = $this->load_sql_all($db_con->sql_creator(), $class);
-        $db_lst = $db_con->get($qp);
+        $db_lst = $db_con->get($qp, $msg, 'ref type list');
         if ($db_lst != null) {
             foreach ($db_lst as $db_entry) {
-                $type_code_id = strval($db_entry[sql_db::FLD_CODE_ID]);
-                $type_name = strval($db_entry[sql_db::FLD_TYPE_NAME]);
-                $type_comment = strval($db_entry[sql_db::FLD_DESCRIPTION]);
+                $type_code_id = strval($db_entry[fields::FLD_CODE_ID]);
+                $type_name = strval($db_entry[fields::FLD_TYPE_NAME]);
+                $type_comment = strval($db_entry[fields::FLD_DESCRIPTION]);
                 $type_obj = new ref_type($type_code_id, $type_name, $type_comment);
-                $type_obj->set_id($db_entry[self::FLD_ID]);
+                $type_obj->id = $db_entry[self::FLD_ID];
                 $type_obj->url = $db_entry[self::FLD_URL];
-                // TODO check if still needed
+                // TODO Prio 2 check if still needed
                 // $id = $db_entry[$db_con->get_id_field_name($db_type)];
                 $this->add($type_obj);
             }
@@ -100,7 +103,7 @@ class ref_type_list extends type_list
      */
     function default_id(): int
     {
-        return parent::id(ref_type::WIKIPEDIA);
+        return parent::id(ref_types::WIKIPEDIA);
     }
 
 }

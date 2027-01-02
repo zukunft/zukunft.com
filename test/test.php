@@ -34,43 +34,49 @@
 
 */
 
-// standard zukunft header for callable php files to allow debugging and use of the library
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('This script may only be run from the command line.');
+}
 
-// path for the general tests and test setup
-const TEST_PHP_UTIL_PATH = TEST_PHP_PATH . 'utils' . DIRECTORY_SEPARATOR;
+include_once 'test_const.php';
+
+// load the main test class to get the test environment
+include_once TEST_PHP_PATH . 'test_app.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\test\php\test_app;
+
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 // load the base testing functions
-include_once TEST_PHP_UTIL_PATH . 'test_base.php';
+include_once test_paths::UTILS . 'test_base.php';
 
 // load the main test control class
-include_once TEST_PHP_UTIL_PATH . 'all_tests.php';
+include_once test_paths::UTILS . 'all_tests.php';
 
-use cfg\user\user;
-use test\all_tests;
-
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 global $db_con;
 
 // open database and display header
-$db_con = prg_start("unit and integration testing", '', false);
+$app = new test_app();
+$msg = new user_message();
+$db_con = $app->start(test_app::ALL_TESTS, $msg);
 
 if ($db_con->is_open()) {
 
     // load the session user parameters
     $start_usr = new user;
-    $result = $start_usr->get();
+    $result = $start_usr->get($msg);
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($start_usr->id() > 0) {
+    if ($start_usr->id > 0) {
         if ($start_usr->is_admin()) {
 
             // run all unit, read and write tests
-            (new all_tests())->run_all_tests();
+            new all_tests()->run_all_tests();
 
         } else {
             echo 'Only admin users are allowed to start the system testing. Login as an admin for system testing.' . "\n";
@@ -78,5 +84,5 @@ if ($db_con->is_open()) {
     }
 
     // Closing connection
-    prg_end($db_con, false);
+    $app->end($db_con, false);
 }

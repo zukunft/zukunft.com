@@ -30,61 +30,77 @@
 
     http://zukunft.com
 
-    TODO add multi level security check to prevent gaining access right
-
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
+include_once paths::MODEL_HELPER . 'server_guard.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
 
-use controller\controller;
-use cfg\user\user;
-use shared\api;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/user", "", false);
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("user", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $usr_id = $_GET[api::URL_VAR_ID] ?? 0;
-    $usr_name = $_GET[api::URL_VAR_NAME] ?? '';
-    $usr_email = $_GET[api::URL_VAR_EMAIL] ?? '';
+    // load the session user parameters store the requesting user on the single message
+    $usr = new user;
+    $usr->get($msg);
+    $msg->usr = $usr;
 
-    $msg = '';
     $result = ''; // reset the json message string
 
-    // load the session user parameters
-    $usr = new user;
-    $msg .= $usr->get();
+    // get the parameters
+    $usr_id = $_GET[url_var::ID] ?? 0;
+    $usr_name = $_GET[url_var::NAME] ?? '';
+    $usr_email = $_GET[url_var::EMAIL] ?? '';
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    if ($usr->id > 0) {
 
         $db_usr = new user();
+        $found = false;
         if ($usr_id != 0) {
-            $db_usr->load_by_id($usr_id);
-            $result = $db_usr->api_json();
+            $db_usr->load_by_id($usr_id, $msg);
+            $found = true;
         } elseif ($usr_name != '') {
-            $db_usr->load_by_name($usr_name);
-            $result = $db_usr->api_json();
+            $db_usr->load_by_name($usr_name, $msg);
+            $found = true;
         } elseif ($usr_email != '') {
-            $db_usr->load_by_email($usr_email);
-            $result = $db_usr->api_json();
+            $db_usr->load_by_email($usr_email, $msg);
+            $found = true;
         } else {
-            $msg = 'user id or name missing';
+            $msg->add_message_text('user id or name missing');
+        }
+
+        // only an admin or the user himself may read the full user record; otherwise
+        // an anonymous visitor (who always gets an auto created ip user) could
+        // enumerate users and read the email, ip address and activation key;
+        // the core fields (only the id and the name) are additionally sent to the
+        // session-less server side call of the own frontend that renders the user
+        // page title (see server_guard::from_own_pod), because the frontend has
+        // validated the browsing user's session before calling the api; any other
+        // requester gets not even the core fields, so an external caller cannot
+        // use the api to enumerate the usernames
+        if ($found) {
+            if ($usr->is_admin() or $db_usr->id() == $usr->id) {
+                $result = $db_usr->api_json([], $msg);
+            } elseif (server_guard::from_own_frontend()) {
+                $result = $db_usr->api_json_core([], $msg);
+            } else {
+                $msg->add_message_text('not permitted');
+            }
         }
     }
 
@@ -92,5 +108,5 @@ if ($db_con->is_open()) {
     $ctrl->get_json($result, $msg);
 
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

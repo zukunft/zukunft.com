@@ -2,14 +2,13 @@
 
 /*
 
-    model/user/user_type.php - the superclass for word, formula and view types
+    model/user/user_type.php - the user thrust level base on external sources
     ------------------------
 
-    types are used to assign coded functionality to a word, formula or view
-    a user can create a new type to group words, formulas or views and request new functionality for the group
-    types can be renamed by a user and the user change the comment
-    it should be possible to translate types on the fly
-    on each program start the types are loaded once into an array, because they are not supposed to change during execution
+    the user type is the basic thrust level of a user similar to https://en.wikipedia.org/wiki/Wikipedia:User_groups#Registered_user_accounts
+
+    the official type is used for the external thrust level of a user
+    the user profile is used to define the coded functionality of a user similar to https://en.wikipedia.org/wiki/Wikipedia:User_groups#Table
 
 
     This file is part of zukunft.com - calc with words
@@ -36,28 +35,22 @@
 
 */
 
-namespace cfg\user;
+namespace Zukunft\ZukunftCom\main\php\cfg\user;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_object.php';
 
-use cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 
 class user_type extends type_object
 {
-
-    // list of the user types that have a coded functionality
-    const GUEST = "Guest"; // a read only access
-    const IP_ADDR = "IP address"; // identified only by IP address
-    const VERIFIED = "Verified"; // verified by email or mobile
-    const SECURED = "Secured"; // verified with a high security e.g. via passport of a trusted country
 
     /*
      * database link
      */
 
     // comments used for the database creation
-    const TBL_COMMENT = 'for the user types e.g. to set the confirmation level of a user';
+    const string TBL_COMMENT = 'for the user types e.g. to set the confirmation level of a user';
 
 }

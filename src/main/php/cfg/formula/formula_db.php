@@ -33,25 +33,31 @@
 
 */
 
-namespace cfg\formula;
+namespace Zukunft\ZukunftCom\main\php\cfg\formula;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
 //include_once paths::MODEL_VIEW . 'view.php';
 
-use cfg\db\sql;
-use cfg\db\sql_db;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\sandbox\sandbox;
-use cfg\sandbox\sandbox_named;
-use cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 
 class formula_db
 {
@@ -60,92 +66,78 @@ class formula_db
      * db const
      */
 
-    // object specific database and JSON object field names
-    // means: database fields only used for words
-    // *_COM: the description of the field
+    // object specific database and JSON object fields
+    // means: database fields only used for formulas
+    // the field names and their descriptions are defined in formula_fields
     // *_SQL_TYP is the sql data type used for the field
-    const FLD_ID = 'formula_id';
-    const FLD_ID_SQL_TYP = sql_field_type::INT;
-    const FLD_NAME_COM = 'the text used to search for formulas that must also be unique for all terms (words, triples, verbs and formulas)';
-    const FLD_NAME = 'formula_name';
-    const FLD_TYPE_COM = 'the id of the formula type';
-    const FLD_TYPE = 'formula_type_id';
-    const FLD_TYPE_SQL_TYP = sql_field_type::INT;
-    const FLD_FORMULA_TEXT_COM = 'the internal formula expression with the database references e.g. {f1} for formula with id 1';
-    const FLD_FORMULA_TEXT = 'formula_text';
-    const FLD_FORMULA_TEXT_SQL_TYP = sql_field_type::TEXT;
-    const FLD_FORMULA_USER_TEXT_COM = 'the formula expression in user readable format as shown to the user which can include formatting for better readability';
-    const FLD_FORMULA_USER_TEXT = 'resolved_text';
-    const FLD_FORMULA_USER_TEXT_SQL_TYP = sql_field_type::TEXT;
-    //const FLD_REF_TEXT = "ref_text";             // the formula field "ref_txt" is a more internal field, which should not be shown to the user (only to an admin for debugging)
-    const FLD_DESCRIPTION_COM = 'text to be shown to the user for mouse over; to be replaced by a language form entry';
-    const FLD_ALL_NEEDED_COM = 'the "calculate only if all values used in the formula exist" flag should be converted to "all needed for calculation" instead of just displaying "1"';
-    const FLD_ALL_NEEDED = 'all_values_needed';
-    const FLD_ALL_NEEDED_SQL_TYP = sql_field_type::INT_SMALL;
-    const FLD_LAST_UPDATE_COM = 'time of the last calculation relevant update';
-    const FLD_LAST_UPDATE = 'last_update';
-    const FLD_LAST_UPDATE_SQL_TYP = sql_field_type::TIME;
-    const FLD_VIEW_COM = 'the default mask for this formula';
-    const FLD_VIEW = 'view_id';
-    const FLD_VIEW_SQL_TYP = sql_field_type::INT;
-    const FLD_USAGE_COM = 'number of results linked to this formula';
-    const FLD_USAGE = 'usage'; // TODO convert to a percent value of relative importance e.g. is 100% if all results, words and triples use this formula; should be possible to adjust the weight of e.g. values and views with the user specific system settings
-    const FLD_USAGE_SQL_TYP = sql_field_type::INT;
+    // TODO Prio 2 add a status with simulate for formulas that are not yet saved and active, but where the results should be simulated
+    const sql_field_type FLD_ID_SQL_TYP = sql_field_type::INT;
+    const sql_field_type FLD_TYPE_SQL_TYP = sql_field_type::INT_SMALL;
+    const sql_field_type FLD_FORMULA_TEXT_SQL_TYP = sql_field_type::TEXT;
+    const sql_field_type FLD_FORMULA_USER_TEXT_SQL_TYP = sql_field_type::TEXT;
+    const sql_field_type FLD_LATEX_SQL_TYP = sql_field_type::TEXT;
+    const sql_field_type FLD_ALL_NEEDED_SQL_TYP = sql_field_type::INT_SMALL;
+    const sql_field_type FLD_LAST_UPDATE_SQL_TYP = sql_field_type::TIME;
+    const sql_field_type FLD_VIEW_SQL_TYP = sql_field_type::INT;
+    const string FLD_USAGE_COM = 'number of results linked to this formula';
+    const string FLD_LAST_UPDATE_COM = 'time of the last calculation relevant update';
+    const string FLD_VIEW_COM = 'the default mask for this formula';
 
     // list of fields that MUST be set by one user
-    // TODO add foreign key for share and protection type?
-    const FLD_LST_MUST_BE_IN_STD = array(
-        [self::FLD_NAME, sql_field_type::NAME_UNIQUE, sql_field_default::NOT_NULL, sql::UNIQUE, '', self::FLD_NAME_COM],
-        [self::FLD_FORMULA_TEXT, self::FLD_FORMULA_TEXT_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_FORMULA_TEXT_COM],
-        [self::FLD_FORMULA_USER_TEXT, self::FLD_FORMULA_USER_TEXT_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_FORMULA_USER_TEXT_COM],
+    // TODO Prio 2 add foreign key for share and protection type?
+    const array FLD_LST_MUST_BE_IN_STD = array(
+        [formula_fields::FLD_NAME, sql_field_type::NAME_UNIQUE, sql_field_default::NOT_NULL, sql::UNIQUE, '', formula_fields::FLD_NAME_COM],
+        [formula_fields::FLD_FORMULA_TEXT, self::FLD_FORMULA_TEXT_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_FORMULA_TEXT_COM],
+        [formula_fields::FLD_FORMULA_USER_TEXT, self::FLD_FORMULA_USER_TEXT_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_FORMULA_USER_TEXT_COM],
     );
     // list of must fields that CAN be changed by the user
-    const FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
-        [self::FLD_NAME, sandbox_named::FLD_NAME_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', self::FLD_NAME_COM],
-        [self::FLD_FORMULA_TEXT, self::FLD_FORMULA_TEXT_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_FORMULA_TEXT_COM],
-        [self::FLD_FORMULA_USER_TEXT, self::FLD_FORMULA_USER_TEXT_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_FORMULA_USER_TEXT_COM],
+    // the language is part of the key of the user table, so a user row can be the translation of the formula
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
+        [formula_fields::FLD_NAME, sandbox_named::FLD_NAME_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', formula_fields::FLD_NAME_COM],
+        [formula_fields::FLD_FORMULA_TEXT, self::FLD_FORMULA_TEXT_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_FORMULA_TEXT_COM],
+        [formula_fields::FLD_FORMULA_USER_TEXT, self::FLD_FORMULA_USER_TEXT_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_FORMULA_USER_TEXT_COM],
     );
     // list of fields that CAN be changed by the user
-    const FLD_LST_USER_CAN_CHANGE = array(
-        [sql_db::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_DESCRIPTION_COM],
-        [self::FLD_TYPE, self::FLD_TYPE_SQL_TYP, sql_field_default::NULL, sql::INDEX, formula_type::class, self::FLD_TYPE_COM],
-        [self::FLD_ALL_NEEDED, self::FLD_ALL_NEEDED_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_ALL_NEEDED_COM],
-        [self::FLD_LAST_UPDATE, self::FLD_LAST_UPDATE_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_LAST_UPDATE_COM],
-        [self::FLD_VIEW, self::FLD_VIEW_SQL_TYP, sql_field_default::NULL, sql::INDEX, view::class, self::FLD_VIEW_COM],
-        [self::FLD_USAGE, self::FLD_USAGE_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_USAGE_COM],
+    const array FLD_LST_USER_CAN_CHANGE = array(
+        [formula_fields::FLD_LATEX, self::FLD_LATEX_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_LATEX_COM],
+        [fields::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_DESCRIPTION_COM],
+        [formula_fields::FLD_TYPE, self::FLD_TYPE_SQL_TYP, sql_field_default::NULL, sql::INDEX, formula_type::class, formula_fields::FLD_TYPE_COM],
+        [formula_fields::FLD_ALL_NEEDED, self::FLD_ALL_NEEDED_SQL_TYP, sql_field_default::NULL, '', '', formula_fields::FLD_ALL_NEEDED_COM],
+        [fields::FLD_LAST_UPDATE, self::FLD_LAST_UPDATE_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_LAST_UPDATE_COM],
+        [fields::FLD_VIEW, self::FLD_VIEW_SQL_TYP, sql_field_default::NULL, sql::INDEX, view::class, self::FLD_VIEW_COM],
+        [fields::FLD_USAGE, sql_db::FLD_USAGE_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_USAGE_COM],
+        [fields::FLD_IMPACT, sql_db::FLD_IMPACT_SQL_TYP, sql_field_default::NULL, '', '', fields::FLD_IMPACT_COM],
     );
 
     // all database field names excluding the id
-    // actually empty because all formula fields are user specific
-    // TODO check if last_update must be user specific
-    const FLD_NAMES = array();
-    // list of the user specific database field names
-    const FLD_NAMES_USR = array(
-        self::FLD_FORMULA_TEXT,
-        self::FLD_FORMULA_USER_TEXT,
-        sql_db::FLD_DESCRIPTION
+    // actually empty because all formula fields are user-specific
+    // TODO Prio 2 check if last_update must be user-specific
+    const array FLD_NAMES = array();
+    // the user-specific name field alone, e.g. to join the formula name to a formula link
+    const array FLD_NAMES_USR_NAME = array(
+        formula_fields::FLD_NAME
     );
-    // list of the user specific numeric database field names
-    const FLD_NAMES_NUM_USR = array(
-        self::FLD_TYPE,
-        self::FLD_ALL_NEEDED,
-        self::FLD_LAST_UPDATE,
-        sql_db::FLD_EXCLUDED,
-        sandbox::FLD_SHARE,
-        sandbox::FLD_PROTECT
+    // list of the user-specific database field names
+    const array FLD_NAMES_USR = array(
+        formula_fields::FLD_FORMULA_TEXT,
+        formula_fields::FLD_FORMULA_USER_TEXT,
+        formula_fields::FLD_LATEX,
+        fields::FLD_DESCRIPTION
     );
-    // all database field names excluding the id used to identify if there are some user specific changes
-    const ALL_SANDBOX_FLD_NAMES = array(
-        self::FLD_NAME,
-        self::FLD_FORMULA_TEXT,
-        self::FLD_FORMULA_USER_TEXT,
-        sql_db::FLD_DESCRIPTION,
-        self::FLD_TYPE,
-        self::FLD_ALL_NEEDED,
-        self::FLD_LAST_UPDATE,
-        sql_db::FLD_EXCLUDED,
-        sandbox::FLD_SHARE,
-        sandbox::FLD_PROTECT
+    // list of the user-specific numeric database field names
+    const array FLD_NAMES_NUM_USR = array(
+        formula_fields::FLD_TYPE,
+        formula_fields::FLD_ALL_NEEDED,
+        fields::FLD_LAST_UPDATE,
+        fields::FLD_VIEW,
+        // the usage is written like the other fields of FLD_LST_USER_CAN_CHANGE, so it is also loaded
+        fields::FLD_USAGE,
+        fields::FLD_IMPACT,
+        fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
+        fields::FLD_PROTECT
     );
+    // the ordered field names used to detect user-specific changes are defined in formula_fields::ALL_NAMES
 
 }

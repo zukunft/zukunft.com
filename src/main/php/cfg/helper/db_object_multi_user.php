@@ -2,11 +2,11 @@
 
 /*
 
-    model/helper/db_object_user.php - a base object for all user specific database objects
-    -------------------------------
+    model/helper/db_object_multi_user.php - a base object for all user-specific database objects
+    -------------------------------------
 
     same as db_id_object_user but for database object that have custom prime id
-    TODO should be merged once php allows aggregating extends e.g. sandbox extends db_object, db_user_object
+    TODO Prio 3 should be merged once php allows aggregating extends e.g. sandbox extends db_object, db_user_object
 
 
     This file is part of zukunft.com - calc with words
@@ -33,18 +33,22 @@
 
 */
 
-namespace cfg\helper;
+namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_HELPER . 'db_object_multi.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED . 'library.php';
 
-use cfg\user\user;
-use cfg\user\user_message;
-use shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class db_object_multi_user extends db_object_multi
 {
@@ -88,7 +92,7 @@ class db_object_multi_user extends db_object_multi
     /**
      * @return user the person who wants to see a word, verb, triple, formula, view or result
      */
-    function user(): user
+    function get_user(): user
     {
         return $this->usr;
     }
@@ -96,9 +100,9 @@ class db_object_multi_user extends db_object_multi
     /**
      * @return int the id of the user or 0 if the user is not set
      */
-    function user_id(): int
+    function get_user_id(): int
     {
-        return $this->usr->id();
+        return $this->usr->id;
     }
 
 
@@ -116,11 +120,11 @@ class db_object_multi_user extends db_object_multi
      */
     function fill(db_object_multi_user|db_object_multi $obj, user $usr_req): user_message
     {
-        $usr_msg = parent::fill($obj, $usr_req);
-        if ($obj->user_id() != null) {
-            $this->set_user($obj->user());
+        $msg = parent::fill($obj, $usr_req);
+        if ($this->get_user() === null and $obj->get_user_id() != null) {
+            $this->set_user($obj->get_user());
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -131,19 +135,22 @@ class db_object_multi_user extends db_object_multi
     /**
      * create human-readable messages of the differences between the db id objects
      * @param db_object_multi_user|db_object_multi $obj which might be different to this db id object
+     * @param bool $ex_def if true exluding differences in fields with a defualt value like the type
      * @return user_message the human-readable messages of the differences between the db id objects
      */
-    function diff_msg(db_object_multi_user|db_object_multi $obj): user_message
+    function diff_msg(db_object_multi_user|db_object_multi $obj, bool $ex_def = false): user_message
     {
-        $usr_msg = parent::diff_msg($obj);
-        if ($this->user_id() != $obj->user_id()) {
-            $usr_msg->add_id_with_vars(msg_id::DIFF_USER, [
-                msg_id::VAR_USER => $obj->user()->dsp_id(),
-                msg_id::VAR_USER_CHK => $this->user()->dsp_id(),
+        $msg = parent::diff_msg($obj, $ex_def);
+        $lib = new library();
+        if ($this->get_user_id() != $obj->get_user_id()) {
+            $msg->add(msg_id::DIFF_USER, [
+                msg_id::VAR_USER => $obj->get_user()->dsp_id(),
+                msg_id::VAR_USER_CHK => $this->get_user()->dsp_id(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
                 msg_id::VAR_NAME => $this->dsp_id(),
             ]);
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -158,9 +165,9 @@ class db_object_multi_user extends db_object_multi
     {
         global $debug;
         $result = '';
-        if ($debug > DEBUG_SHOW_USER or $debug == 0) {
-            if ($this->user() != null) {
-                $result .= ' for user ' . $this->user()->id() . ' (' . $this->user()->name . ')';
+        if ($debug > def::DEBUG_SHOW_USER or $debug == 0) {
+            if ($this->get_user() != null) {
+                $result .= ' for user ' . $this->get_user()->id . ' (' . $this->get_user()->name . ')';
             }
         }
         return $result;

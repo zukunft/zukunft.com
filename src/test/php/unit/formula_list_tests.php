@@ -26,25 +26,32 @@
 
 */
 
-namespace unit;
+namespace Zukunft\ZukunftCom\test\php\unit;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once html_paths::FORMULA . 'formula_list.php';
 
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\formula\formula;
-use cfg\formula\formula_list;
-use cfg\verb\verb;
-use cfg\word\triple;
-use cfg\word\word;
-use html\formula\formula_list as formula_list_dsp;
-use shared\const\formulas;
-use shared\const\words;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_formulas;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class formula_list_tests
 {
@@ -55,11 +62,11 @@ class formula_list_tests
     function run(test_cleanup $t): void
     {
 
-        global $usr;
-
         // init
+        $msg = new user_message();
         $db_con = new sql_db();
         $sc = new sql_creator();
+        $t_frm = new test_formulas($t);
         $t->name = 'formula_list->';
         $t->resource_path = 'db/formula/';
 
@@ -70,42 +77,100 @@ class formula_list_tests
         $t->subheader($ts . 'sql statement creation');
 
         // load only the names
-        $frm_lst = new formula_list($usr);
-        $t->assert_sql_names($sc, $frm_lst, new formula($usr));
-        $t->assert_sql_names($sc, $frm_lst, new formula($usr), formulas::SCALE_TO_SEC);
+        $frm_lst = new formula_list($t->usr1);
+        $t->assert_sql_names($sc, $frm_lst, new formula($t->usr1));
+        $t->assert_sql_names($sc, $frm_lst, new formula($t->usr1), formula_names::SCALE_TO_SEC);
 
         // sql to load a list of formulas by the id, name or ...
-        $frm_lst = new formula_list($usr);
+        $frm_lst = new formula_list($t->usr1);
         $test_name = 'load formulas by ids';
         $t->assert_sql_by_ids($test_name, $sc, $frm_lst);
-        $t->assert_sql_by_names($sc, $frm_lst, array(formulas::INCREASE, formulas::INCREASE));
+        $t->assert_sql_by_names($sc, $frm_lst, array(formula_names::INCREASE, formula_names::INCREASE));
         $t->assert_sql_like($sc, $frm_lst, 'i');
         $t->assert_sql_all_paged($db_con, $frm_lst);
+        $t->assert_text_contains('the list of all formulas reads the default language',
+            $frm_lst->load_sql_all($db_con, 10, 2)->sql,
+            sql_db::USR_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID);
+
+        // the formulas of a term list in the language of the request (docs/llm/dev-log/2026-12-09_language_L4e.md)
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $test_name = 'load formulas by ids in a language';
+        $frm_lst = new formula_list($t->usr1);
+        $t->assert_sql_by_ids($test_name, $sc_lan, $frm_lst);
+        $test_name = '... with the name in the language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $frm_lst->load_sql_by_ids($sc_lan, [1, 2]);
+        $t->assert_text_contains($test_name, $qp->sql, 'lu.' . formula_fields::FLD_NAME);
+        // negative: the list in the default language has no row of a language
+        $test_name = 'load formulas by ids in the default language without the rows of a language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $frm_lst->load_sql_by_ids($sc, [1, 2]);
+        $t->assert_text_not_contains($test_name, $qp->sql, 'lu.' . formula_fields::FLD_NAME);
         $this->assert_sql_by_word_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_triple_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_verb_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_formula_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_phr($t, $db_con, $frm_lst);
         $this->assert_sql_by_phr_lst($t, $db_con, $frm_lst);
-        // TODO activate
+        // TODO Prio 2 activate
         //$t->assert_sql_all($db_con, $frm);
+
+
+        $t->subheader($ts . 'add');
+
+        // a formula is added to an empty list
+        $test_name = 'add a formula';
+        $frm_lst = $t_frm->list_empty();
+        $added = $frm_lst->add($t_frm->formula(), false, $msg);
+        $t->assert_true($test_name, $added);
+        $msg->reset();
+
+        // negative: the same formula again is refused as double
+        $test_name = 'add refuses a double formula';
+        $frm_lst = $t_frm->formula_list_short();
+        $added = $frm_lst->add($t_frm->formula(), false, $msg);
+        $t->assert_false($test_name, $added);
+        $msg->reset();
 
 
         $t->subheader($ts . 'api');
 
-        $frm_lst = $t->formula_list();
+        $frm_lst = $t_frm->formula_list_short();
         $t->assert_api($frm_lst);
 
 
         $t->subheader($ts . 'im- and export');
         $json_file = 'unit/formula/formula_list.json';
-        $t->assert_json_file(new formula_list($usr), $json_file);
+        $t->assert_json_file(new formula_list($t->usr1), $json_file);
+
+        // a formula list exports one entry per formula
+        $test_name = 'export one entry per formula';
+        $frm_lst = $t_frm->formula_list_short();
+        $exp = $frm_lst->export_json($msg, [], false);
+        $first = $exp[0];
+        $t->assert($test_name, $first[json_fields::NAME], formula_names::SCALE_TO_SEC);
+        $msg->reset();
+
+        // negative: an empty formula list exports no entry
+        $test_name = 'export no entry of an empty list';
+        $frm_lst = $t_frm->list_empty();
+        $exp = $frm_lst->export_json($msg, [], false);
+        $t->assert($test_name, $exp, []);
+        $msg->reset();
 
 
         $t->subheader($ts . 'html frontend');
 
-        $trp_lst = $t->formula_list();
-        $t->assert_api_to_dsp($trp_lst, new formula_list_dsp());
+        $trp_lst = $t_frm->formula_list_short();
+        $t->assert_api_to_ui($trp_lst, new formula_list_ui());
+
+        // an api error message keeps the frontend list empty and logs a warning on purpose
+        // instead of stopping the rendering of the page
+        $test_name = 'an api error message is not mapped to the list';
+        $frm_lst = new formula_list_ui();
+        $frm_lst->api_mapper(['message' => 'the phrase id is missing']);
+        $t->assert($test_name, $frm_lst->count(), 0);
 
     }
 
@@ -122,7 +187,7 @@ class formula_list_tests
     {
         // prepare
         $wrd = new word($t->usr1);
-        $wrd->set_id(1);
+        $wrd->id = 1;
 
         // check the Postgres query syntax
         $db_con->db_type = sql_db::POSTGRES;
@@ -150,7 +215,7 @@ class formula_list_tests
     {
         // prepare
         $trp = new triple($t->usr1);
-        $trp->set_id(1);
+        $trp->id = 1;
 
         // check the Postgres query syntax
         $db_con->db_type = sql_db::POSTGRES;
@@ -178,7 +243,7 @@ class formula_list_tests
     {
         // prepare
         $vrb = new verb();
-        $vrb->set_id(1);
+        $vrb->id = 1;
 
         // check the Postgres query syntax
         $db_con->db_type = sql_db::POSTGRES;
@@ -206,7 +271,7 @@ class formula_list_tests
     {
         // prepare
         $frm = new formula($t->usr1);
-        $frm->set_id(1);
+        $frm->id = 1;
 
         // check the Postgres query syntax
         $db_con->db_type = sql_db::POSTGRES;
@@ -234,7 +299,7 @@ class formula_list_tests
     {
         // prepare
         $wrd = new word($t->usr1);
-        $wrd->set(words::DEFAULT_WORD_ID,words::TEST_ADD);
+        $wrd->set(words::DEFAULT_WORD_ID,word_names::TEST_ADD);
         $phr = $wrd->phrase();
 
         // check the Postgres query syntax
@@ -262,7 +327,7 @@ class formula_list_tests
     private function assert_sql_by_phr_lst(test_cleanup $t, sql_db $db_con, formula_list $frm_lst): void
     {
         // prepare
-        $phr_lst = (new phrase_list_tests)->get_phrase_list();
+        $phr_lst = (new phrase_list_tests)->get_phrase_list($t);
 
         // check the Postgres query syntax
         $db_con->db_type = sql_db::POSTGRES;

@@ -29,62 +29,72 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_HELPER . 'server_guard.php';
 include_once paths::MODEL_VALUE . 'value.php';
+include_once paths::SHARED . 'group_id_url.php';
 
-use cfg\value\value;
-use controller\controller;
-use cfg\user\user;
-use shared\api;
-use shared\types\api_type;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/value", "", false);
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("value", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $val_id = $_GET[api::URL_VAR_ID] ?? 0;
-    $with_phr = $_GET[api::URL_VAR_WITH_PHRASES] ?? '';
-
-    $msg = '';
-    $result = ''; // reset the api message
-
-    // load the session user parameters
+    // load the session user parameters store the requesting user on the single message
     $usr = new user;
-    $msg .= $usr->get();
+    $usr->get($msg);
+    $msg->usr = $usr;
+
+    $result = ''; // reset the json message string
+
+    // get the parameters
+    // the frontend names the group in its short form, the database key of an old call stays as it is
+    $val_id = group_id_url::from_url($_GET[url_var::ID] ?? 0);
+    $with_phr = $_GET[url_var::WITH_PHRASES] ?? '';
+    // e.g. ir=1 to include the views, changes and overwrites shown by the value page tabs
+    $typ_lst = api_type_list::from_url_array($_GET);
+    if ($with_phr == url_var::TRUE) {
+        $typ_lst->add(api_types::INCL_PHRASES);
+    }
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    if ($usr->id > 0) {
+
+        // the session user may differ from the data user e.g. an admin wants to see the data
+        // of a user; the data user is included in the request in url_var::USER
+        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
 
         if (is_numeric($val_id)) {
             $val_id = (int)$val_id;
         }
         if ($val_id != 0 and $val_id != '') {
-            $val = new value($usr);
-            $val->load_by_id($val_id);
-            $val->load_objects();
-            if ($with_phr == api::URL_VAR_TRUE) {
-                $result = $val->api_json([api_type::INCL_PHRASES]);
+            $val = new value($load_usr);
+            $val->load_by_id($val_id, $msg);
+            $val->load_objects($msg);
+            // do not disclose another user's private/personal value loaded by id (idor); the same
+            // neutral message as a missing id, so the response does not confirm the value exists
+            if (!$val->reduce_to_readable($load_usr, $msg)) {
+                $msg->add_message_text('value id is missing');
             } else {
-                $result = $val->api_json();
-
+                $result = $val->api_json($typ_lst, $msg, $load_usr);
             }
         } else {
-            $msg = 'value id is missing';
+            $msg->add_message_text('value id is missing');
         }
     }
 
@@ -92,5 +102,5 @@ if ($db_con->is_open()) {
     $ctrl->get_json($result, $msg);
 
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

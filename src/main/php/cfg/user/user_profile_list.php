@@ -5,6 +5,7 @@
     model/user/user_profile_list.php - a list of possible user profiles with the database id
     --------------------------------
 
+    $usr_pro_lst is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -23,28 +24,28 @@
     To contact the authors write to:
     Timon Zielonka <timon@zukunft.com>
 
-    Copyright (c) 1995-2023 zukunft.com AG, Zurich
+    Copyright (c) 1995-2026 zukunft.com AG, Zurich
     Heang Lor <heang@zukunft.com>
 
     http://zukunft.com
   
 */
 
-namespace cfg\user;
+namespace Zukunft\ZukunftCom\main\php\cfg\user;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 
-use cfg\helper\type_list;
-use shared\enum\user_profiles;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 
 class user_profile_list extends type_list
 {
 
     /**
-     * create dummy type list for the unit tests without database connection
+     * create a dummy type list for the unit tests without database connection
      */
     function load_dummy(): void
     {

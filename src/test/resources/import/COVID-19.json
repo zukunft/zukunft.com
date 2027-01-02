@@ -1,69 +1,12 @@
 {
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2020-03-28 00:57:29",
   "user": "timon",
   "selection": [
     "COVID-19"
   ],
   "words": [
-    {
-      "name": "Switzerland",
-      "refs": [
-        {
-          "name": "Switzerland",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q39",
-          "type": "wikidata"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Canton",
-      "refs": [
-        {
-          "name": "canton of Switzerland",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q23058",
-          "type": "wikidata"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Ticino",
-      "refs": [
-        {
-          "name": "Ticino",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Geneva",
-      "refs": [
-        {
-          "name": "Geneva",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Grisons",
-      "refs": [
-        {
-          "name": "Grisons",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
     {
       "name": "Aargau",
       "refs": [
@@ -75,20 +18,42 @@
       "protection": "admin_protection"
     },
     {
-      "name": "Zurich",
+      "name": "AG",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "AI",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Appenzell Ausserrhoden",
       "refs": [
         {
-          "name": "Zürich",
+          "name": "Appenzell_Ausserrhoden",
           "type": "wikipedia"
         }
       ],
       "protection": "admin_protection"
     },
     {
-      "name": "Vaud",
+      "name": "Appenzell Innerrhoden",
       "refs": [
         {
-          "name": "Vaud",
+          "name": "Appenzell_Innerrhoden",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "AR",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Basel-Landschaft",
+      "refs": [
+        {
+          "name": "Basel-Landschaft",
           "type": "wikipedia"
         }
       ],
@@ -105,6 +70,10 @@
       "protection": "admin_protection"
     },
     {
+      "name": "BE",
+      "protection": "admin_protection"
+    },
+    {
       "name": "Bern",
       "refs": [
         {
@@ -115,23 +84,47 @@
       "protection": "admin_protection"
     },
     {
-      "name": "Basel-Landschaft",
+      "name": "BL",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "BS",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "canton",
       "refs": [
         {
-          "name": "Basel-Landschaft",
+          "name": "canton_of_Switzerland",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q23058",
+          "type": "wikidata"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "COVID-19",
+      "description": "the disease caused by the SARS-CoV-2 coronavirus"
+    },
+    {
+      "name": "Death",
+      "refs": [
+        {
+          "name": "Death",
           "type": "wikipedia"
         }
       ],
       "protection": "admin_protection"
     },
     {
-      "name": "Valais",
-      "refs": [
-        {
-          "name": "Valais",
-          "type": "wikipedia"
-        }
-      ],
+      "name": "FL",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "FR",
       "protection": "admin_protection"
     },
     {
@@ -145,113 +138,21 @@
       "protection": "admin_protection"
     },
     {
-      "name": "Neuchâtel",
+      "name": "GE",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Geneva",
       "refs": [
         {
-          "name": "Neuchâtel",
+          "name": "Geneva",
           "type": "wikipedia"
         }
       ],
       "protection": "admin_protection"
     },
     {
-      "name": "Schwyz",
-      "refs": [
-        {
-          "name": "Schwyz",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Zug",
-      "refs": [
-        {
-          "name": "Zug",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "St. Gallen",
-      "refs": [
-        {
-          "name": "St. Gallen",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Lucerne",
-      "refs": [
-        {
-          "name": "Lucerne",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Appenzell Ausserrhoden",
-      "refs": [
-        {
-          "name": "Appenzell Ausserrhoden",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Jura",
-      "refs": [
-        {
-          "name": "Jura",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Thurgau",
-      "refs": [
-        {
-          "name": "Thurgau",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Schaffhausen",
-      "refs": [
-        {
-          "name": "Schaffhausen",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Solothurn",
-      "refs": [
-        {
-          "name": "Solothurn",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Nidwalden",
-      "refs": [
-        {
-          "name": "Nidwalden",
-          "type": "wikipedia"
-        }
-      ],
+      "name": "GL",
       "protection": "admin_protection"
     },
     {
@@ -265,83 +166,27 @@
       "protection": "admin_protection"
     },
     {
-      "name": "Appenzell Innerrhoden",
+      "name": "GR",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Grisons",
       "refs": [
         {
-          "name": "Appenzell Innerrhoden",
+          "name": "Grisons",
           "type": "wikipedia"
         }
       ],
       "protection": "admin_protection"
     },
     {
-      "name": "Obwalden",
+      "name": "Health",
       "refs": [
         {
-          "name": "Obwalden",
+          "name": "Health",
           "type": "wikipedia"
         }
       ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "Uri",
-      "refs": [
-        {
-          "name": "Uri",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "SARS-CoV-2",
-      "refs": [
-        {
-          "name": "SARS-CoV-2",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q82069695",
-          "type": "wikidata"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "RT-PCR",
-      "refs": [
-        {
-          "name": "Reverse-Transkriptase-Polymerase-Kettenreaktion",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q169526",
-          "type": "wikidata"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "sample",
-      "refs": [
-        {
-          "name": "Sample (statistics)",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
-    },
-    {
-      "name": "result",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "positive",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "negative",
       "protection": "admin_protection"
     },
     {
@@ -362,7 +207,7 @@
       "name": "ICU",
       "refs": [
         {
-          "name": "Intensive care unit",
+          "name": "Intensive_care_unit",
           "type": "wikipedia"
         },
         {
@@ -373,30 +218,297 @@
       "protection": "admin_protection"
     },
     {
-      "name": "Mechanical ventilator",
+      "name": "JU",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Jura",
       "refs": [
         {
-          "name": "Ventilator",
+          "name": "Jura",
           "type": "wikipedia"
         }
       ],
       "protection": "admin_protection"
     },
     {
-      "name": "Health",
+      "name": "LU",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Lucerne",
       "refs": [
         {
-          "name": "Health",
+          "name": "Lucerne",
           "type": "wikipedia"
         }
       ],
       "protection": "admin_protection"
     },
     {
-      "name": "Death",
+      "name": "mechanical"
+    },
+    {
+      "name": "NE",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "negative",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Neuchâtel",
       "refs": [
         {
-          "name": "Death",
+          "name": "Neuchâtel",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Nidwalden",
+      "refs": [
+        {
+          "name": "Nidwalden",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "NW",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Obwalden",
+      "refs": [
+        {
+          "name": "Obwalden",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "OW",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "positive",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "result",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "RT-PCR",
+      "refs": [
+        {
+          "name": "Reverse-Transkriptase-Polymerase-Kettenreaktion",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q169526",
+          "type": "wikidata"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "sample",
+      "refs": [
+        {
+          "name": "Sample_(statistics)",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "SARS-CoV-2",
+      "refs": [
+        {
+          "name": "SARS-CoV-2",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q82069695",
+          "type": "wikidata"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Schaffhausen",
+      "refs": [
+        {
+          "name": "Schaffhausen",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Schwyz",
+      "refs": [
+        {
+          "name": "Schwyz",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "SG",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "SH",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "SO",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Solothurn",
+      "refs": [
+        {
+          "name": "Solothurn",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Sankt"
+    },
+    {
+      "name": "St."
+    },
+    {
+      "name": "Gallen"
+    },
+    {
+      "name": "Switzerland",
+      "refs": [
+        {
+          "name": "Switzerland",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q39",
+          "type": "wikidata"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "SZ",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "TG",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Thurgau",
+      "refs": [
+        {
+          "name": "Thurgau",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "TI",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Ticino",
+      "refs": [
+        {
+          "name": "Ticino",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "UR",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Uri",
+      "refs": [
+        {
+          "name": "Uri",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Valais",
+      "refs": [
+        {
+          "name": "Valais",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Vaud",
+      "refs": [
+        {
+          "name": "Vaud",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "VD",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "ventilator"
+    },
+    {
+      "name": "VS",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "ZG",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "ZH",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "ZU",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Zug",
+      "refs": [
+        {
+          "name": "Zug",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
+      "name": "Zurich",
+      "refs": [
+        {
+          "name": "Zürich",
           "type": "wikipedia"
         }
       ],
@@ -405,9 +517,27 @@
   ],
   "triples": [
     {
+      "from": "St.",
+      "verb": "is an acronym for",
+      "to": "Sankt"
+    },
+    {
+      "name": "St. Gallen",
+      "from": "Gallen",
+      "verb": "is a",
+      "to": "Sankt",
+      "refs": [
+        {
+          "name": "St._Gallen",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
+    {
       "from": "Ticino",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Ticino",
@@ -422,7 +552,7 @@
     {
       "from": "Geneva",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Geneva",
@@ -437,7 +567,7 @@
     {
       "from": "Grisons",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Grisons",
@@ -452,7 +582,7 @@
     {
       "from": "Aargau",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Aargau",
@@ -467,7 +597,7 @@
     {
       "from": "Zurich",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Zurich",
@@ -482,7 +612,7 @@
     {
       "from": "Vaud",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Vaud",
@@ -497,7 +627,7 @@
     {
       "from": "Basel-Stadt",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Basel-Stadt",
@@ -512,7 +642,7 @@
     {
       "from": "Bern",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Bern",
@@ -527,7 +657,7 @@
     {
       "from": "Basel-Landschaft",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Basel-Landschaft",
@@ -542,7 +672,7 @@
     {
       "from": "Valais",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Valais",
@@ -557,7 +687,7 @@
     {
       "from": "Fribourg",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Fribourg",
@@ -572,7 +702,7 @@
     {
       "from": "Neuchâtel",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Neuchâtel",
@@ -587,7 +717,7 @@
     {
       "from": "Schwyz",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Schwyz",
@@ -602,7 +732,7 @@
     {
       "from": "Zug",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Zug",
@@ -617,7 +747,7 @@
     {
       "from": "St. Gallen",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "St. Gallen",
@@ -632,7 +762,7 @@
     {
       "from": "Lucerne",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Lucerne",
@@ -647,7 +777,7 @@
     {
       "from": "Appenzell Ausserrhoden",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Appenzell Ausserrhoden",
@@ -662,7 +792,7 @@
     {
       "from": "Jura",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Jura",
@@ -677,7 +807,7 @@
     {
       "from": "Thurgau",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Thurgau",
@@ -692,7 +822,7 @@
     {
       "from": "Schaffhausen",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Schaffhausen",
@@ -707,7 +837,7 @@
     {
       "from": "Solothurn",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Solothurn",
@@ -722,7 +852,7 @@
     {
       "from": "Nidwalden",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Nidwalden",
@@ -737,7 +867,7 @@
     {
       "from": "Glarus",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Glarus",
@@ -752,7 +882,7 @@
     {
       "from": "Appenzell Innerrhoden",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Appenzell Innerrhoden",
@@ -767,7 +897,7 @@
     {
       "from": "Obwalden",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Obwalden",
@@ -782,7 +912,7 @@
     {
       "from": "Uri",
       "verb": "is a",
-      "to": "Canton"
+      "to": "canton"
     },
     {
       "from": "Uri",
@@ -793,6 +923,18 @@
       "from": "UR",
       "verb": "is an acronym for",
       "to": "Uri"
+    },
+    {
+      "name": "Mechanical ventilator",
+      "from": "ventilator",
+      "verb": "kind of",
+      "to": "mechanical",
+      "refs": [
+        {
+          "name": "Ventilator",
+          "type": "wikipedia"
+        }
+      ]
     }
   ],
   "formulas": [],

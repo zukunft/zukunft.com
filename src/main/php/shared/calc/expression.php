@@ -33,10 +33,13 @@
 
 */
 
-namespace shared\calc;
+namespace Zukunft\ZukunftCom\main\php\shared\calc;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages;
+use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_PHRASE . 'term.php';
@@ -44,36 +47,45 @@ include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_WORD . 'word.php';
-include_once html_paths::FORMULA . 'formula.php';
-include_once html_paths::PHRASE . 'term.php';
-include_once html_paths::PHRASE . 'term_list.php';
-include_once html_paths::WORD . 'triple.php';
-include_once html_paths::VERB . 'verb.php';
-include_once html_paths::WORD . 'word.php';
+//include_once html_paths::FORMULA . 'formula.php';
+//include_once html_paths::PHRASE . 'term.php';
+//include_once html_paths::PHRASE . 'term_list.php';
+//include_once html_paths::WORD . 'triple.php';
+//include_once html_paths::VERB . 'verb.php';
+//include_once html_paths::WORD . 'word.php';
 include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'library.php';
 
-use cfg\formula\formula;
-use cfg\phrase\term;
-use cfg\phrase\term_list;
-use cfg\user\user_message;
-use cfg\word\triple;
-use cfg\verb\verb;
-use cfg\word\word;
-use html\formula\formula as formula_dsp;
-use html\phrase\term as term_dsp;
-use html\phrase\term_list as term_list_dsp;
-use html\word\triple as triple_dsp;
-use html\verb\verb as verb_dsp;
-use html\word\word as word_dsp;
-use shared\const\chars;
-use shared\enum\messages;
-use shared\enum\messages as msg_id;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
+use Zukunft\ZukunftCom\main\php\web\phrase\term as term_ui;
+use Zukunft\ZukunftCom\main\php\web\phrase\term_list as term_list_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
+use Zukunft\ZukunftCom\main\php\web\word\triple as triple_ui;
+use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class expression
 {
+
+    /*
+     * constants
+     */
+
+    // the minimum length of a formula expression in the database reference format
+    const int MIN_REF_LENGTH = 3;
+    // the minimum length of a formula expression in the human-readable format
+    const int MIN_LENGTH = 4;
 
     /*
      * object vars
@@ -88,9 +100,7 @@ class expression
     // true if the human-readable text has been updated and not yet converted
     private bool $ref_text_dirty = false;
     // the formula name only for better user messages
-    private string $frm_name = '';
-    // description of the problems that appeared during the conversion from the human-readable to the database reference format
-    public ?string $err_text = null;
+    public string $frm_name = '';
 
 
     /*
@@ -104,7 +114,16 @@ class expression
         $this->ref_text = null;
         $this->ref_text_dirty = false;
         $this->frm_name = '';
-        $this->err_text = null;
+    }
+
+    /**
+     * the local message of a conversion, of the class that the term loads of this side expect,
+     * because a frontend load e.g. web word::load_by_id accepts only the frontend user_message
+     * @return user_message|user_message_ui an empty message to collect the problems of one conversion
+     */
+    protected function conversion_msg(): user_message|user_message_ui
+    {
+        return new user_message();
     }
 
 
@@ -113,45 +132,75 @@ class expression
      */
 
     /**
-     * update the expression by setting the human-readable format and try to update the database reference format
+     * update the database reference expression and the human-readable format
+     * @param string|null $ref_txt the formula expression in the database reference format
      * @param string|null $usr_txt the formula expression in the human-readable format
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be used for the transformation
      * @return void
      */
-    function set_user_text(?string $usr_txt, term_list|term_list_dsp|null $trm_lst = null): void
+    function set_ref_and_user_text(?string $ref_txt, ?string $usr_txt): void
+    {
+        if ($ref_txt != null) {
+            $this->ref_text = $ref_txt;
+            $this->ref_text_dirty = false;
+        }
+        if ($usr_txt != null) {
+            $this->usr_text = $usr_txt;
+            $this->usr_text_dirty = false;
+        }
+    }
+
+    /**
+     * update the expression by setting the human-readable format and try to update the database reference format
+     * @param string|null $usr_txt the formula expression in the human-readable format
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @return void
+     */
+    function set_user_text(
+        ?string                     $usr_txt,
+        user_message|Message        $msg,
+        term_list|term_list_ui|null $trm_lst = null
+    ): void
     {
         if ($usr_txt != null) {
             $this->usr_text = $usr_txt;
             $this->usr_text_dirty = false;
             $this->ref_text_dirty = true;
-            $this->ref_text($trm_lst);
+            $this->ref_text($msg, $trm_lst);
         }
     }
 
     /**
      * update the expression by setting the database reference format and try to update the human-readable format
      * @param string|null $ref_txt the formula expression in the database reference format
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
      * @return void
      */
-    function set_ref_text(?string $ref_txt, term_list|term_list_dsp|null $trm_lst = null): void
+    function set_ref_text(
+        ?string                     $ref_txt,
+        user_message|Message        $msg,
+        term_list|term_list_ui|null $trm_lst = null
+    ): void
     {
         if ($ref_txt != null) {
             $this->ref_text = $ref_txt;
             $this->ref_text_dirty = false;
             $this->usr_text_dirty = true;
-            $this->user_text($trm_lst);
+            $this->user_text($msg, $trm_lst);
         }
     }
 
     /**
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @param user_message $msg to enrich with problems and suggested solution
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
      * @return string|null the recreated expression in the human-readable format or null if an error has occurred
      */
-    function user_text(term_list|term_list_dsp|null $trm_lst = null): ?string
+    function user_text(user_message|Message $msg, term_list|term_list_ui|null $trm_lst = null): ?string
     {
         if ($this->usr_text_dirty) {
-            $this->usr_text = $this->get_usr_text($trm_lst);
+            // a local message like in ref_text, so that the conversion judges only itself
+            $conv_msg = $this->conversion_msg();
+            $this->usr_text = $this->get_usr_text($trm_lst, $conv_msg);
+            $msg->merge($conv_msg);
         }
         if (!$this->usr_text_dirty) {
             return $this->usr_text;
@@ -163,26 +212,56 @@ class expression
     /**
      * get and set the reference text based on the user formula expression
      * TODO Prio 2 do not call it from the frontend
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be used for the transformation
-     * @param user_message $usr_msg to enrich with problems and suggested solution
+     * @param user_message|Message $msg to enrich with problems and suggested solution
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
      * @return string|null the recreated expression in the database reference format or null if an error has occurred
      */
     function ref_text(
-        term_list|term_list_dsp|null $trm_lst = null,
-        user_message                 $usr_msg = new user_message()
+        user_message|Message        $msg,
+        term_list|term_list_ui|null $trm_lst = null
     ): ?string
     {
-        if ($this->ref_text_dirty) {
-            $this->ref_text = $this->get_ref_text($trm_lst, $usr_msg);
-            if ($usr_msg->is_ok()) {
+        // the conversion reports its problems on $msg; formula_map::expression checks a stored pair of both texts
+        if ($this->ref_text_dirty or $this->ref_text == null or $this->ref_text == '') {
+            // a local message, because the is_ok() gate must judge only this conversion: with a
+            // shared message an error that the caller collected earlier would keep the converted
+            // text from being stored; most callers use this as a getter and pass no message
+            $conv_msg = $this->conversion_msg();
+            $new_ref_txt = $this->get_ref_text($trm_lst, $conv_msg);
+            if ($conv_msg->is_ok()) {
+                $this->ref_text = $new_ref_txt;
                 $this->ref_text_dirty = false;
             }
+            $msg->merge($conv_msg);
         }
         if (!$this->ref_text_dirty) {
             return $this->ref_text;
         } else {
             return '';
         }
+    }
+
+    /**
+     * the reference text for the display, debug and string split helpers
+     * only dsp_id(), log_debug and the string split helpers use this variant, because their
+     * output is display-only; every path that can report to the user calls ref_text($msg)
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @return string|null the recreated expression in the database reference format
+     */
+    function ref_text_ui(user_message_ui|Message $msg, term_list|term_list_ui|null $trm_lst = null): ?string
+    {
+        return $this->ref_text($msg, $trm_lst);
+    }
+
+    /**
+     * the human-readable text for the display, debug and string split helpers, see ref_text_ui()
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @return string|null the recreated expression in the human-readable format
+     */
+    function user_text_ui(term_list|term_list_ui|null $trm_lst = null): ?string
+    {
+        $dsp_msg = $this->conversion_msg(); // not reported: a display-only read, see ref_text_ui
+        return $this->user_text($dsp_msg, $trm_lst);
     }
 
 
@@ -193,28 +272,40 @@ class expression
 
     /**
      * convert the user text to the database reference format
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be used for the transformation
-     * @param user_message $usr_msg to enrich with problems and suggested solution
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @param user_message $msg to enrich with problems and suggested solution
      * @return string the expression in the formula reference format
      */
     protected function get_ref_text(
-        term_list|term_list_dsp|null $trm_lst = null,
-        user_message                 $usr_msg = new user_message()
+        term_list|term_list_ui|null  $trm_lst,
+        user_message|user_message_ui $msg
     ): string
     {
+        // an expression without user text has nothing to convert, which e.g. the empty check of symbol_list reports
+        if ($this->usr_text == null or $this->usr_text == '') {
+            return '';
+        }
+
         $result = '';
 
         // check the formula indicator "=" and convert the left and right part separately
-        $pos = strpos($this->user_text($trm_lst), chars::CHAR_CALC);
-        if ($pos >= 0) {
-            $left_part = $this->res_part_usr();
-            $right_part = $this->r_part_usr();
-            $left_part = $this->get_ref_part($left_part, $trm_lst, $usr_msg);
-            // continue with the right part of the expression only if the left part has been fine
-            if (!$this->usr_text_dirty) {
-                $right_part = $this->get_ref_part($right_part, $trm_lst, $usr_msg);
+        // TODO Prio 1 check that a false return of strpos is always handled
+        $pos = strpos($this->usr_text, chars::CHAR_CALC);
+        if ($pos === false) {
+            $msg->add(msg_id::EXPRESSION_EQUAL_SIGN_MISSING, [
+                msg_id::VAR_FORMULA => $this->usr_text
+            ]);
+        } else {
+            if ($pos >= 0) {
+                $left_part = $this->res_part_usr();
+                $right_part = $this->r_part_usr();
+                $left_part = $this->get_ref_part($left_part, $trm_lst, $msg);
+                // continue with the right part of the expression only if the left part has been fine
+                if (!$this->usr_text_dirty) {
+                    $right_part = $this->get_ref_part($right_part, $trm_lst, $msg);
+                }
+                $result = $left_part . chars::CHAR_CALC . $right_part;
             }
-            $result = $left_part . chars::CHAR_CALC . $right_part;
         }
 
         // remove all spaces because they are not relevant for calculation and to avoid too much recalculation
@@ -222,24 +313,28 @@ class expression
     }
 
     /**
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be used for the transformation
      * @return string the formula expression converted to the user text from the database reference format
      * e.g. converts "{w5}={w6}{l12}/{f19}" to "'percent' = 'sales' 'differentiator'/'Total sales'"
      */
-    protected function get_usr_text(term_list|term_list_dsp|null $trm_lst = null): string
+    protected function get_usr_text(
+        term_list|term_list_ui|null  $trm_lst,
+        user_message|user_message_ui $msg
+    ): string
     {
-        log_debug($this->ref_text());
+        log_debug($this->ref_text_ui($msg));
         $result = '';
 
         // check the formula indicator "=" and convert the left and right part separately
-        $pos = strpos($this->ref_text($trm_lst), chars::CHAR_CALC);
-        if ($pos > 0) {
-            $left_part = $this->res_part();
-            $right_part = $this->r_part();
-            $left_part = $this->get_usr_part($left_part, $trm_lst);
+        // an expression without result part starts with the "=", so the "=" is converted at any position
+        $ref_txt = $this->ref_text($msg, $trm_lst);
+        if (str_contains($ref_txt, chars::CHAR_CALC)) {
+            $left_part = $this->res_part($msg);
+            $right_part = $this->r_part($msg);
+            $left_part = $this->get_usr_part($left_part, $trm_lst, $msg);
             // continue with the right part of the expression only if the left part has been fine
             if (!$this->usr_text_dirty) {
-                $right_part = $this->get_usr_part($right_part, $trm_lst);
+                $right_part = $this->get_usr_part($right_part, $trm_lst, $msg);
             }
             $result = $left_part . chars::CHAR_CALC . $right_part;
         }
@@ -257,31 +352,31 @@ class expression
      * find the position of the formula indicator "="
      * use the part left of it to add the words to the result
      */
-    function res_part(): string
+    function res_part(user_message|user_message_ui $msg): string
     {
         $lib = new library();
-        $result = $lib->str_left_of($this->ref_text(), chars::CHAR_CALC);
+        $result = $lib->str_left_of($this->ref_text_ui($msg), chars::CHAR_CALC);
         return trim($result);
     }
 
     function res_part_usr(): string
     {
         $lib = new library();
-        $result = $lib->str_left_of($this->user_text(), chars::CHAR_CALC);
+        $result = $lib->str_left_of($this->user_text_ui(), chars::CHAR_CALC);
         return trim($result);
     }
 
-    function r_part(): string
+    function r_part(user_message|Message $msg): string
     {
         $lib = new library();
-        $result = $lib->str_right_of($this->ref_text(), chars::CHAR_CALC);
+        $result = $lib->str_right_of($this->ref_text_ui($msg), chars::CHAR_CALC);
         return trim($result);
     }
 
     function r_part_usr(): string
     {
         $lib = new library();
-        $result = $lib->str_right_of($this->user_text(), chars::CHAR_CALC);
+        $result = $lib->str_right_of($this->user_text_ui(), chars::CHAR_CALC);
         return trim($result);
     }
 
@@ -294,14 +389,14 @@ class expression
      * e.g. converts "='sales' 'differentiator'/'Total sales'" to "={w6}{l12}/{f19}"
      *
      * @param string $frm_part_text the expression text in user format that should be converted
-     * @param term_list|term_list_dsp|null $trm_lst a list of preloaded terms that should be preferred used for the conversion
-     * @param user_message $usr_msg to enrich with problems and suggested solution
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be preferred used for the conversion
+     * @param user_message $msg to enrich with problems and suggested solution
      * @return string the expression text in the database ref format
      */
     private function get_ref_part(
-        string                  $frm_part_text,
-        term_list|term_list_dsp $trm_lst = null,
-        user_message            $usr_msg = new user_message()
+        string                      $frm_part_text,
+        term_list|term_list_ui|null $trm_lst,
+        user_message|Message        $msg
     ): string
     {
         $result = $frm_part_text;
@@ -322,25 +417,40 @@ class expression
                 log_debug('name "' . $name . '" (' . $end . ') left "' . $left . '" (' . $pos . ') right "' . $right . '"');
 
                 $db_sym = '';
+                $missing_in_lst = false;
 
                 // check if the preloaded terms can be used for the conversion
                 if ($trm_lst != null) {
-                    $trm = $trm_lst->get_by_name($name);
+                    $trm = $trm_lst->get_by_name($name, $msg);
+                    // TODO Prio 1 avoid loading the corresponding formula
                     if ($trm != null) {
+                        if ($trm->obj()::class == word::class) {
+                            if ($trm->obj()->type_id == phrase_types::FORMULA_LINK_ID) {
+                                $frm_trm = new formula($this->usr);
+                                $frm_trm->load_by_name($name, $msg);
+                                $trm = $frm_trm->term();
+                            }
+                        }
                         if ($trm->obj_id() > 0) {
                             $db_sym = $this->get_db_sym($trm);
                         }
                     } else {
-                        $usr_msg->add_id_with_vars(msg_id::FORMULA_TERM_MISSING, [
+                        $msg->add(msg_id::FORMULA_TERM_MISSING, [
                             msg_id::VAR_NAME => $name,
                             msg_id::VAR_FORMULA => $this->frm_name,
                             msg_id::VAR_EXPRESSION => $frm_part_text
                         ]);
+                        $this->ref_text_dirty = true;
+                        $missing_in_lst = true;
                     }
+
                 }
 
-                if ($db_sym == '') {
-                    $db_sym = $this->get_term_symbol($name);
+                // a term that the preloaded terms do not know is reported above, which fails the conversion,
+                // so a database read could not change the result and would e.g. read in a unit test without database;
+                // a known term without id yet e.g. of an import is still read, because the database may know it
+                if ($db_sym == '' and !$missing_in_lst) {
+                    $db_sym = $this->get_term_symbol($name, $msg);
                 }
 
                 $result = $left . $db_sym . $right;
@@ -371,10 +481,10 @@ class expression
      * converts a formula from the database reference format to the human-readable format
      * e.g. converts "{w6}{l12}/{f19}" to "'sales' 'differentiator'/'Total sales'"
      * @param string $frm_part_text the expression text in user format that should be converted
-     * @param term_list|null $trm_lst a list of preloaded terms that should be preferred used for the conversion
+     * @param term_list|term_list_ui|null $trm_lst a list of preloaded terms that should be preferred used for the conversion
      * @return string the expression text in the database ref format
      */
-    private function get_usr_part(string $frm_part_text, ?term_list $trm_lst = null): string
+    private function get_usr_part(string $frm_part_text, term_list|term_list_ui|null $trm_lst, user_message|user_message_ui $msg): string
     {
         $result = $frm_part_text;
 
@@ -382,11 +492,11 @@ class expression
         $this->usr_text_dirty = false;
 
         // replace the database references with the names
-        $trm = $this->get_next_term_from_ref($result, $trm_lst);
+        $trm = $this->get_next_term_from_ref($result, $trm_lst, $msg);
         while ($trm != null) {
             $db_sym = $this->get_db_sym($trm);
             $result = str_replace($db_sym, chars::TERM_DELIMITER . $trm->name() . chars::TERM_DELIMITER, $result);
-            $trm = $this->get_next_term_from_ref($result, $trm_lst);
+            $trm = $this->get_next_term_from_ref($result, $trm_lst, $msg);
         }
 
         log_debug($result);
@@ -397,10 +507,15 @@ class expression
      * get the next term from the expression part in the database reference format
      *
      * @param string $frm_part_ref_text
-     * @param term_list|null $trm_lst
-     * @return term|null
+     * @param term_list|term_list_ui|null $trm_lst
+     * @param user_message $msg
+     * @return term|term_ui|null
      */
-    private function get_next_term_from_ref(string $frm_part_ref_text, term_list $trm_lst = null): ?term
+    private function get_next_term_from_ref(
+        string                       $frm_part_ref_text,
+        term_list|term_list_ui|null  $trm_lst,
+        user_message|user_message_ui $msg
+    ): term|term_ui|null
     {
         $trm = null;
 
@@ -408,7 +523,7 @@ class expression
 
         /*
         if ($trm_lst == null) {
-            $trm_lst = new term_list_dsp();
+            $trm_lst = new term_list_ui();
         }
         */
 
@@ -417,14 +532,14 @@ class expression
         if ($id > 0) {
             $wrd = $trm_lst?->word_by_id($id);
             if ($wrd == null) {
-                $wrd = $this->load_word($id);
+                $wrd = $this->load_word($id, $msg);
             }
             if ($wrd == null) {
                 $this->usr_text_dirty = true;
                 log_warning('Word with id ' . $id . ' not found');
             } else {
                 $trm = $wrd->term();
-                // TODO remember the word to avoid double load
+                // TODO Prio 2 remember the word to avoid double load
                 //$trm_lst->add($trm);
             }
         }
@@ -435,7 +550,7 @@ class expression
             if ($id > 0) {
                 $trp = $trm_lst?->triple_by_id($id);
                 if ($trp == null) {
-                    $trp = $this->load_triple($id);
+                    $trp = $this->load_triple($id, $msg);
                 }
                 if ($trp == null) {
                     $this->usr_text_dirty = true;
@@ -453,7 +568,7 @@ class expression
             if ($id > 0) {
                 $frm = $trm_lst?->formula_by_id($id);
                 if ($frm == null) {
-                    $frm = $this->load_formula($id);
+                    $frm = $this->load_formula($id, $msg);
                 }
                 if ($frm == null) {
                     $this->usr_text_dirty = true;
@@ -469,9 +584,10 @@ class expression
         if ($id == "") {
             $id = $lib->str_between($frm_part_ref_text, chars::VERB_START, chars::VERB_END);
             if ($id > 0) {
+                // like the other terms, a verb of the preloaded list is used and only a missing verb is read
                 $vrb = $trm_lst?->verb_by_id($id);
                 if ($vrb == null) {
-                    $vrb = $this->load_verb($id);
+                    $vrb = $this->load_verb($id, $msg);
                 }
                 if ($vrb == null) {
                     $this->usr_text_dirty = true;
@@ -488,10 +604,10 @@ class expression
 
     /**
      * create the symbol for a term e.g. {w1} for the word with id 1
-     * @param term|term_dsp $trm the term that should be used to create the database reference symbol
+     * @param term|term_ui $trm the term that should be used to create the database reference symbol
      * @return string the database reference symbol e.g. {w1} for word with the id 1
      */
-    protected function get_db_sym(term|term_dsp $trm): string
+    protected function get_db_sym(term|term_ui $trm): string
     {
         $db_sym = '';
         if ($trm->is_word()) {
@@ -506,31 +622,33 @@ class expression
         return $db_sym;
     }
 
-    protected function get_term_symbol(string $name): string
+    protected function get_term_symbol(string $name, Message $msg): string
     {
         // check for formulas first, because for every formula a word is also existing
         // similar to a part in get_usr_part, maybe combine
-        $db_sym = $this->get_formula_symbol($name);
+        $db_sym = $this->get_formula_symbol($name, $msg);
 
         // check for words
         if ($db_sym == '') {
-            $db_sym = $this->get_word_symbol($name);
+            $db_sym = $this->get_word_symbol($name, $msg);
         }
 
         // check for triple
         if ($db_sym == '') {
-            $db_sym = $this->get_triple_symbol($name);
+            $db_sym = $this->get_triple_symbol($name, $msg);
         }
 
         // check for verbs
         if ($db_sym == '') {
-            $db_sym = $this->get_verb_symbol($name);
+            $db_sym = $this->get_verb_symbol($name, $msg);
         }
 
         // if still not found report the missing link
         if ($db_sym == '' and $name <> '') {
             $this->ref_text_dirty = true;
-            $this->err_text .= 'No word, triple, formula or verb found for "' . $name . '". ';
+            $msg->add(msg_id::FORMULA_TERM_NAME_MISSING, [
+                msg_id::VAR_NAME => $name
+            ]);
         }
 
         return $db_sym;
@@ -541,48 +659,48 @@ class expression
      * overwrite
      */
 
-    protected function get_formula_symbol(string $name): string
+    protected function get_formula_symbol(string $name, Message $msg): string
     {
         return 'Error: function get_formula_symbol() is expected to be overwritten by a frontend or backend class function';
     }
 
-    protected function get_word_symbol(string $name): string
+    protected function get_word_symbol(string $name, Message $msg): string
     {
         return 'Error: function get_word_symbol() is expected to be overwritten by a frontend or backend class function';
     }
 
-    protected function get_triple_symbol(string $name): string
+    protected function get_triple_symbol(string $name, Message $msg): string
     {
         return 'Error: function get_triple_symbol() is expected to be overwritten by a frontend or backend class function';
     }
 
-    protected function get_verb_symbol(string $name): string
+    protected function get_verb_symbol(string $name, Message $msg): string
     {
         return 'Error: function get_verb_symbol() is expected to be overwritten by a frontend or backend class function';
     }
 
-    protected function load_word(int $id): word|word_dsp|null
+    protected function load_word(int $id, Message $msg): word|word_ui|null
     {
         log_err('Error: function load_word() is expected to be overwritten');
-        return new word_dsp();
+        return new word_ui();
     }
 
-    protected function load_triple(int $id): triple|triple_dsp|null
+    protected function load_triple(int $id, Message $msg): triple|triple_ui|null
     {
         log_err('Error: function load_triple() is expected to be overwritten');
-        return new triple_dsp();
+        return new triple_ui();
     }
 
-    protected function load_formula(int $id): formula|formula_dsp|null
+    protected function load_formula(int $id, Message $msg): formula|formula_ui|null
     {
         log_err('Error: function load_formula() is expected to be overwritten');
-        return new formula_dsp();
+        return new formula_ui();
     }
 
-    protected function load_verb(int $id): verb|verb_dsp|null
+    protected function load_verb(int $id, Message $msg): verb|verb_ui|null
     {
         log_err('Error: function load_verb() is expected to be overwritten');
-        return new verb_dsp();
+        return new verb_ui();
     }
 
 }

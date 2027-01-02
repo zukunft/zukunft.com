@@ -5,7 +5,7 @@
     web/figure/figure_list.php - the display extension of the api figure list object
     --------------------------
 
-    to creat the HTML code to display a list of figures
+    to create the HTML code to display a list of figures
 
 
     This file is part of zukunft.com - calc with words
@@ -32,25 +32,24 @@
 
 */
 
-namespace html\figure;
+namespace Zukunft\ZukunftCom\main\php\web\figure;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
 include_once html_paths::FIGURE . 'figure.php';
-include_once html_paths::SANDBOX . 'list_dsp.php';
+include_once html_paths::SANDBOX . 'ListBase.php';
 include_once html_paths::USER . 'user_message.php';
-include_once paths::SHARED_HELPER . 'CombineObject.php';
-include_once paths::SHARED_HELPER . 'IdObject.php';
-include_once paths::SHARED_HELPER . 'TextIdObject.php';
+include_once html_paths::SHARED_HELPER . 'CombineObject.php';
+include_once html_paths::SHARED_HELPER . 'IdObject.php';
+include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
 
-use html\figure\figure as figure_dsp;
-use html\sandbox\list_dsp;
-use html\user\user_message;
-use shared\helper\CombineObject;
-use shared\helper\IdObject;
-use shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\web\sandbox\ListBase;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
 
-class figure_list extends list_dsp
+class figure_list extends ListBase
 {
 
     /*
@@ -64,7 +63,7 @@ class figure_list extends list_dsp
      */
     function api_mapper(array $json_array): user_message
     {
-        return parent::api_mapper_list($json_array, new figure_dsp());
+        return parent::api_mapper_list($json_array, new figure());
     }
 
 
@@ -74,15 +73,16 @@ class figure_list extends list_dsp
 
     /**
      * add a figure to the list
-     * @param figure_dsp|IdObject|TextIdObject|CombineObject|null $to_add the figure frontend object that should be added to the list
+     * @param figure|IdObject|TextIdObject|CombineObject|null $to_add the figure frontend object that should be added to the list
+     * @param user_message $msg to report which entry is double
      * @returns bool true if the figure has been added
      */
-    function add(figure_dsp|IdObject|TextIdObject|CombineObject|null $to_add): bool
+    function add(figure|IdObject|TextIdObject|CombineObject|null $to_add, user_message $msg): bool
     {
         $result = false;
         if (!in_array($to_add->id(), $this->id_lst())) {
             $this->add_direct($to_add);
-            $this->set_lst_dirty();
+            $this->set_hash_dirty();
             $result = true;
         }
         return $result;
@@ -94,56 +94,40 @@ class figure_list extends list_dsp
      */
 
     /**
+     * @param user_message $msg to report a problem while formatting a number
      * @return string with a list of the figure names with html links
      * ex. names_linked
      */
-    function display(): string
+    function display(user_message $msg): string
     {
         $figures = array();
         foreach ($this->lst() as $fig) {
-            $figures[] = $fig->display();
+            $figures[] = $fig->display($msg);
         }
         return implode(', ', $figures);
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url parameters of the calling page, which become the back part of the links
      * @return string with a list of the figure names with html links
      * ex. names_linked
      */
-    function display_linked(string $back = ''): string
+    function display_linked(user_message $msg, array $url_arr = []): string
     {
-        return implode(', ', $this->names_linked($back));
+        return implode(', ', $this->names_linked($msg, $url_arr));
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url parameters of the calling page, which become the back part of the links
      * @return array with a list of the figure names with html links
      */
-    function names_linked(string $back = ''): array
+    function names_linked(user_message $msg, array $url_arr = []): array
     {
         $names = array();
         foreach ($this->lst() as $fig) {
-            $names[] = $fig->display_linked();
+            $names[] = $fig->display_linked($msg, $url_arr);
         }
         return $names;
-    }
-
-    /**
-     * @returns figure_list the cast object with the HTML code generating functions
-     */
-    function dsp_obj(): figure_list
-    {
-        // cast the single list objects
-        $lst_dsp = array();
-        foreach ($this->lst() as $val) {
-            if ($val != null) {
-                $val_dsp = $val->dsp_obj();
-                $lst_dsp[] = $val_dsp;
-            }
-        }
-
-        return new figure_list($lst_dsp);
     }
 
 }

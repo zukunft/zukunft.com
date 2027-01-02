@@ -1,0 +1,1515 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "description": "Cumulative anthropogenic CO2 emissions since 1850 (GCB2025 Table 8), their partitioning into atmosphere, ocean and land, the cost of removal at 1000 USD per t in years of world GDP, and the question how climate-relevant the absorbed share remains: CO2 impulse response function (Joos 2013), zero emissions commitment (MacDougall 2020), emission/removal asymmetry (Zickfeld 2021), perturbation airborne fraction and sink weakening under negative emissions (Jones 2016), CMIP6 carbon cycle feedback parameters and TCRE (Arora 2020).",
+  "words": [
+    {
+      "name": "GtC",
+      "description": "gigatonne of carbon (1e9 t C)"
+    },
+    {
+      "name": "GtCO2",
+      "description": "gigatonne of carbon dioxide (1e9 t CO2); 1 GtC = 3.664 GtCO2"
+    },
+    {
+      "name": "1850-2024",
+      "description": "period from 1 January 1850 to 31 December 2024"
+    },
+    {
+      "name": "2025",
+      "description": "calendar year 2025, preliminary estimate"
+    },
+    {
+      "name": "1850-2026-10",
+      "description": "period from 1850 to about end of October 2026"
+    },
+    {
+      "name": "USD per t CO2",
+      "description": "US dollar per tonne of CO2 removed"
+    },
+    {
+      "name": "1850-2025",
+      "description": "period from 1 January 1850 to 31 December 2025, GCB2025 Table 8 column including the preliminary 2025 estimate"
+    },
+    {
+      "name": "AGWP CO2",
+      "description": "absolute global warming potential of CO2, time-integrated radiative forcing per kg CO2, unit 1e-15 yr W m-2 kg-1"
+    },
+    {
+      "name": "ZEC50",
+      "description": "zero emissions commitment 50 years after cessation of emissions, 1000 PgC experiment A1"
+    },
+    {
+      "name": "ppm",
+      "description": "parts per million by volume of dry air"
+    },
+    {
+      "name": "percent",
+      "description": "share in percent"
+    },
+    {
+      "name": "2050-2099",
+      "description": "second half of the 21st century"
+    },
+    {
+      "name": "2250-2299",
+      "description": "second half of the 23rd century"
+    },
+    {
+      "name": "PgC per ppm",
+      "description": "petagram carbon per ppm; 1 PgC = 1 GtC"
+    },
+    {
+      "name": "CMIP6",
+      "description": "Coupled Model Intercomparison Project phase 6, 11 models in Arora 2020"
+    },
+    {
+      "name": "CMIP5",
+      "description": "Coupled Model Intercomparison Project phase 5, 8 models in Arora 2020"
+    },
+    {
+      "name": "TCRE",
+      "description": "transient climate response to cumulative CO2 emissions, warming per unit cumulative emission"
+    },
+    {
+      "name": "2026",
+      "description": "calendar year 2026, IMF projection"
+    },
+    {"name": "0.1"},
+    {"name": "1"},
+    {"name": "4"},
+    {"name": "20"},
+    {"name": "50"},
+    {"name": "100"},
+    {"name": "200"},
+    {"name": "500"},
+    {"name": "1000"},
+    {"name": "a0"},
+    {"name": "a1"},
+    {"name": "a2"},
+    {"name": "a3"},
+    {"name": "absorbed"},
+    {"name": "air"},
+    {"name": "airborne"},
+    {"name": "anthropogenic"},
+    {"name": "assumed"},
+    {"name": "asymmetry"},
+    {"name": "atmospheric"},
+    {"name": "budget"},
+    {"name": "capture"},
+    {"name": "carbon"},
+    {"name": "celsius"},
+    {"name": "cessation"},
+    {"name": "change"},
+    {"name": "climate"},
+    {"name": "CO2"},
+    {"name": "coefficient"},
+    {"name": "commitment"},
+    {"name": "concentration"},
+    {"name": "constant"},
+    {"name": "cost"},
+    {"name": "cumulative"},
+    {"name": "decline"},
+    {"name": "degree"},
+    {"name": "deviation"},
+    {"name": "direct"},
+    {"name": "effect"},
+    {"name": "effective"},
+    {"name": "effectiveness"},
+    {"name": "emission"},
+    {"name": "emissions"},
+    {"name": "ensemble"},
+    {"name": "excess"},
+    {"name": "feedback"},
+    {"name": "fossil"},
+    {"name": "fraction"},
+    {"name": "function"},
+    {"name": "GDP"},
+    {"name": "imbalance"},
+    {"name": "impulse"},
+    {"name": "increase"},
+    {"name": "IRF", "description": "the CO2 impulse response function"},
+    {"name": "land"},
+    {"name": "mean"},
+    {"name": "median"},
+    {"name": "models"},
+    {"name": "number"},
+    {"name": "ocean"},
+    {"name": "perturbation"},
+    {"name": "PgC", "description": "petagram carbon; 1 PgC = 1 GtC"},
+    {"name": "pulse"},
+    {"name": "ramp"},
+    {"name": "RCP2.6", "description": "representative concentration pathway 2.6, the low emission scenario of CMIP5"},
+    {"name": "rebound"},
+    {"name": "relevant"},
+    {"name": "removal"},
+    {"name": "response"},
+    {"name": "scale"},
+    {"name": "share"},
+    {"name": "sink"},
+    {"name": "standard"},
+    {"name": "stock"},
+    {"name": "tau1"},
+    {"name": "tau2"},
+    {"name": "tau3"},
+    {"name": "temperature"},
+    {"name": "time"},
+    {"name": "trillion"},
+    {"name": "USD"},
+    {"name": "use"},
+    {"name": "warming"},
+    {"name": "world"},
+    {"name": "year"},
+    {"name": "years"},
+    {"name": "zero"}
+  ],
+  "triples": [
+    {"name": "CO2 emissions", "from": "emissions", "verb": "of", "to": "CO2"},
+    {"name": "anthropogenic CO2 emissions", "from": "CO2 emissions", "verb": "kind of", "to": "anthropogenic"},
+    {
+      "name": "cumulative anthropogenic CO2 emissions",
+      "from": "anthropogenic CO2 emissions",
+      "verb": "kind of",
+      "to": "cumulative",
+      "description": "sum of fossil CO2 emissions and land-use change CO2 emissions over a period"
+    },
+    {
+      "name": "fossil CO2 emissions",
+      "from": "CO2 emissions",
+      "verb": "kind of",
+      "to": "fossil",
+      "description": "fossil fuel combustion and industrial processes including the cement carbonation sink (E_FOS)"
+    },
+    {"name": "land-use", "from": "use", "verb": "of", "to": "land"},
+    {"name": "land-use change", "from": "change", "verb": "of", "to": "land-use"},
+    {
+      "name": "land-use change CO2 emissions",
+      "from": "CO2 emissions",
+      "verb": "of",
+      "to": "land-use change",
+      "description": "net CO2 flux from land use, land-use change and forestry as defined by bookkeeping models (E_LUC)"
+    },
+    {"name": "CO2 increase", "from": "increase", "verb": "of", "to": "CO2"},
+    {
+      "name": "atmospheric CO2 increase",
+      "from": "CO2 increase",
+      "verb": "kind of",
+      "to": "atmospheric",
+      "description": "part of cumulative emissions that remained in the atmosphere (G_ATM)"
+    },
+    {
+      "name": "ocean sink",
+      "from": "sink",
+      "verb": "of",
+      "to": "ocean",
+      "description": "cumulative net uptake of anthropogenic CO2 by the ocean (S_OCEAN)"
+    },
+    {
+      "name": "land sink",
+      "from": "sink",
+      "verb": "of",
+      "to": "land",
+      "description": "cumulative net uptake of CO2 by land excluding land use (S_LAND)"
+    },
+    {
+      "name": "budget imbalance",
+      "from": "imbalance",
+      "verb": "of",
+      "to": "budget",
+      "description": "emissions minus (atmosphere + ocean + land), a measure of incomplete knowledge (B_IM)"
+    },
+    {"name": "air capture", "from": "capture", "verb": "of", "to": "air"},
+    {"name": "direct air capture", "from": "air capture", "verb": "kind of", "to": "direct"},
+    {"name": "removal cost", "from": "cost", "verb": "of", "to": "removal"},
+    {
+      "name": "direct air capture removal cost",
+      "from": "removal cost",
+      "verb": "of",
+      "to": "direct air capture",
+      "description": "cost to remove one tonne of CO2 from ambient air and store it permanently"
+    },
+    {
+      "name": "world GDP",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world",
+      "description": "nominal gross domestic product of all countries in current USD"
+    },
+    {"name": "trillion USD", "from": "USD", "verb": "scaled by", "to": "trillion", "description": "1e12 US dollar"},
+    {
+      "name": "years of world GDP",
+      "from": "years",
+      "verb": "of",
+      "to": "world GDP",
+      "description": "total cost divided by one year of world GDP"
+    },
+    {
+      "name": "share of world GDP",
+      "from": "share",
+      "verb": "of",
+      "to": "world GDP",
+      "description": "annual cost divided by one year of world GDP"
+    },
+    {"name": "CO2 excess", "from": "excess", "verb": "of", "to": "CO2"},
+    {"name": "atmospheric CO2 excess", "from": "CO2 excess", "verb": "kind of", "to": "atmospheric"},
+    {
+      "name": "atmospheric CO2 excess 2026",
+      "from": "atmospheric CO2 excess",
+      "verb": "in",
+      "to": "2026",
+      "description": "anthropogenic CO2 currently remaining in the atmosphere, about 1060 GtCO2 in 2024 plus growth since"
+    },
+    {
+      "name": "sink rebound",
+      "from": "rebound",
+      "verb": "of",
+      "to": "sink",
+      "description": "outgassing of CO2 from ocean and land when atmospheric CO2 is lowered, reducing the net effect of removal"
+    },
+    {"name": "impulse response", "from": "response", "verb": "of", "to": "impulse"},
+    {"name": "impulse response function", "from": "function", "verb": "of", "to": "impulse response"},
+    {
+      "name": "CO2 impulse response function",
+      "from": "impulse response function",
+      "verb": "of",
+      "to": "CO2",
+      "description": "fraction of an instantaneous CO2 pulse that remains in the atmosphere t years after emission (IRF_CO2), multi-model mean of Joos 2013"
+    },
+    {"name": "IRF coefficient", "from": "coefficient", "verb": "of", "to": "IRF"},
+    {
+      "name": "IRF coefficient a0",
+      "from": "a0",
+      "verb": "is a",
+      "to": "IRF coefficient",
+      "description": "asymptotic fraction of a CO2 pulse remaining airborne on the multi-millennial time scale before carbonate compensation"
+    },
+    {
+      "name": "IRF coefficient a1",
+      "from": "a1",
+      "verb": "is a",
+      "to": "IRF coefficient",
+      "description": "amplitude of the slowest decaying exponential term"
+    },
+    {
+      "name": "IRF coefficient a2",
+      "from": "a2",
+      "verb": "is a",
+      "to": "IRF coefficient",
+      "description": "amplitude of the intermediate exponential term"
+    },
+    {
+      "name": "IRF coefficient a3",
+      "from": "a3",
+      "verb": "is a",
+      "to": "IRF coefficient",
+      "description": "amplitude of the fastest exponential term"
+    },
+    {"name": "time scale", "from": "scale", "verb": "of", "to": "time"},
+    {"name": "IRF time scale", "from": "time scale", "verb": "of", "to": "IRF"},
+    {
+      "name": "IRF time scale tau1",
+      "from": "tau1",
+      "verb": "is a",
+      "to": "IRF time scale",
+      "description": "e-folding time of the slowest term, years"
+    },
+    {
+      "name": "IRF time scale tau2",
+      "from": "tau2",
+      "verb": "is a",
+      "to": "IRF time scale",
+      "description": "e-folding time of the intermediate term, years"
+    },
+    {
+      "name": "IRF time scale tau3",
+      "from": "tau3",
+      "verb": "is a",
+      "to": "IRF time scale",
+      "description": "e-folding time of the fastest term, years"
+    },
+    {"name": "airborne fraction", "from": "fraction", "verb": "kind of", "to": "airborne"},
+    {
+      "name": "airborne fraction of pulse",
+      "from": "airborne fraction",
+      "verb": "of",
+      "to": "pulse",
+      "description": "share of a 100 GtC pulse still in the atmosphere after a given number of years, present-day background 389 ppm"
+    },
+    {"name": "ocean share", "from": "share", "verb": "of", "to": "ocean"},
+    {
+      "name": "ocean share of pulse",
+      "from": "ocean share",
+      "verb": "of",
+      "to": "pulse",
+      "description": "share of a 100 GtC pulse taken up by the ocean after a given number of years"
+    },
+    {"name": "land share", "from": "share", "verb": "of", "to": "land"},
+    {
+      "name": "land share of pulse",
+      "from": "land share",
+      "verb": "of",
+      "to": "pulse",
+      "description": "share of a 100 GtC pulse taken up by land after a given number of years"
+    },
+    {"name": "year 20", "from": "year", "verb": "of", "to": "20", "description": "20 years after the pulse"},
+    {"name": "year 50", "from": "year", "verb": "of", "to": "50", "description": "50 years after the pulse"},
+    {"name": "year 100", "from": "year", "verb": "of", "to": "100", "description": "100 years after the pulse"},
+    {"name": "year 200", "from": "year", "verb": "of", "to": "200", "description": "200 years after the pulse"},
+    {"name": "year 500", "from": "year", "verb": "of", "to": "500", "description": "500 years after the pulse"},
+    {"name": "year 1000", "from": "year", "verb": "of", "to": "1000", "description": "1000 years after the pulse"},
+    {"name": "100 GtC", "from": "GtC", "verb": "of", "to": "100"},
+    {"name": "pulse 100 GtC", "from": "pulse", "verb": "of", "to": "100 GtC", "description": "instantaneous pulse of 100 GtC"},
+    {"name": "temperature response", "from": "response", "verb": "of", "to": "temperature"},
+    {
+      "name": "temperature response to 100 GtC pulse",
+      "from": "temperature response",
+      "verb": "to",
+      "to": "pulse 100 GtC",
+      "description": "global mean surface air temperature change caused by an instantaneous 100 GtC pulse, degree Celsius"
+    },
+    {"name": "degree Celsius", "from": "degree", "verb": "of", "to": "celsius", "description": "temperature difference in degree Celsius"},
+    {"name": "zero emissions", "from": "emissions", "verb": "kind of", "to": "zero"},
+    {
+      "name": "zero emissions commitment",
+      "from": "commitment",
+      "verb": "of",
+      "to": "zero emissions",
+      "description": "ZEC, global temperature change after CO2 emissions are set to zero, relative to the temperature at cessation"
+    },
+    {"name": "ensemble mean", "from": "mean", "verb": "of", "to": "ensemble", "description": "arithmetic mean across the model ensemble"},
+    {"name": "ensemble median", "from": "median", "verb": "of", "to": "ensemble", "description": "median across the model ensemble"},
+    {"name": "standard deviation", "from": "deviation", "verb": "can be", "to": "standard"},
+    {
+      "name": "ensemble standard deviation",
+      "from": "standard deviation",
+      "verb": "of",
+      "to": "ensemble",
+      "description": "standard deviation across the model ensemble"
+    },
+    {"name": "number of models", "from": "number", "verb": "of", "to": "models", "description": "count of models in the ensemble"},
+    {"name": "CO2 decline", "from": "decline", "verb": "of", "to": "CO2"},
+    {"name": "atmospheric CO2 decline", "from": "CO2 decline", "verb": "kind of", "to": "atmospheric"},
+    {
+      "name": "atmospheric CO2 decline after cessation",
+      "from": "atmospheric CO2 decline",
+      "verb": "on",
+      "to": "cessation",
+      "description": "drop of atmospheric CO2 concentration 50 years after emissions stop in the 1000 PgC experiment, ppm"
+    },
+    {"name": "emission removal", "from": "emission", "verb": "and", "to": "removal"},
+    {"name": "emission removal asymmetry", "from": "asymmetry", "verb": "of", "to": "emission removal"},
+    {
+      "name": "emission removal asymmetry CO2",
+      "from": "emission removal asymmetry",
+      "verb": "of",
+      "to": "CO2",
+      "description": "excess of the atmospheric CO2 rise after an emission pulse over the CO2 decline after an equal removal pulse, 100 years after the pulse, relative to the change"
+    },
+    {
+      "name": "emission removal asymmetry temperature",
+      "from": "emission removal asymmetry",
+      "verb": "of",
+      "to": "temperature",
+      "description": "difference between the warming after an emission pulse and the cooling after an equal removal pulse, 100 years after the pulse; negative means removal cools slightly more than emission warms"
+    },
+    {"name": "200 GtC", "from": "GtC", "verb": "of", "to": "200"},
+    {"name": "pulse 200 GtC", "from": "pulse", "verb": "of", "to": "200 GtC", "description": "instantaneous pulse of 200 GtC"},
+    {"name": "500 GtC", "from": "GtC", "verb": "of", "to": "500"},
+    {"name": "pulse 500 GtC", "from": "pulse", "verb": "of", "to": "500 GtC", "description": "instantaneous pulse of 500 GtC"},
+    {
+      "name": "perturbation airborne fraction",
+      "from": "airborne fraction",
+      "verb": "of",
+      "to": "perturbation",
+      "description": "PAF, ratio of the atmospheric CO2 reduction to the amount of negative emissions applied (Jones 2016); 1 - PAF is the share of a removal offset by ocean and land outgassing"
+    },
+    {"name": "GtC per year", "from": "GtC", "verb": "per", "to": "year", "description": "gigatonne of carbon per year"},
+    {"name": "1 GtC per year", "from": "GtC per year", "verb": "of", "to": "1"},
+    {"name": "4 GtC per year", "from": "GtC per year", "verb": "of", "to": "4"},
+    {"name": "constant removal", "from": "removal", "verb": "kind of", "to": "constant"},
+    {
+      "name": "constant removal 1 GtC per year",
+      "from": "constant removal",
+      "verb": "of",
+      "to": "1 GtC per year",
+      "description": "idealised negative emission scenario on top of RCP2.6, constant 1 GtC per year 2020-2099"
+    },
+    {
+      "name": "constant removal 4 GtC per year",
+      "from": "constant removal",
+      "verb": "of",
+      "to": "4 GtC per year",
+      "description": "idealised negative emission scenario on top of RCP2.6, constant 4 GtC per year 2020-2099"
+    },
+    {"name": "1 to 4 GtC per year", "from": "1 GtC per year", "verb": "to", "to": "4 GtC per year"},
+    {"name": "4 to 1 GtC per year", "from": "4 GtC per year", "verb": "to", "to": "1 GtC per year"},
+    {"name": "ramp removal", "from": "removal", "verb": "kind of", "to": "ramp"},
+    {
+      "name": "ramp removal 1 to 4 GtC per year",
+      "from": "ramp removal",
+      "verb": "of",
+      "to": "1 to 4 GtC per year",
+      "description": "idealised negative emission scenario rising from 1 to 4 GtC per year 2020-2099"
+    },
+    {
+      "name": "ramp removal 4 to 1 GtC per year",
+      "from": "ramp removal",
+      "verb": "of",
+      "to": "4 to 1 GtC per year",
+      "description": "idealised negative emission scenario falling from 4 to 1 GtC per year 2020-2099"
+    },
+    {
+      "name": "land sink RCP2.6",
+      "from": "land sink",
+      "verb": "in",
+      "to": "RCP2.6",
+      "description": "net land carbon uptake projected by CMIP5 Earth system models under RCP2.6, GtC per year, ensemble mean with spread"
+    },
+    {
+      "name": "ocean sink RCP2.6",
+      "from": "ocean sink",
+      "verb": "in",
+      "to": "RCP2.6",
+      "description": "net ocean carbon uptake projected by CMIP5 Earth system models under RCP2.6, GtC per year, ensemble mean with spread"
+    },
+    {"name": "carbon-concentration", "from": "concentration", "verb": "of", "to": "carbon"},
+    {"name": "carbon-concentration feedback", "from": "feedback", "verb": "of", "to": "carbon-concentration"},
+    {
+      "name": "carbon-concentration feedback land",
+      "from": "carbon-concentration feedback",
+      "verb": "of",
+      "to": "land",
+      "description": "beta_L, additional land carbon uptake per ppm atmospheric CO2 increase, PgC per ppm, from 1pctCO2 experiment"
+    },
+    {
+      "name": "carbon-concentration feedback ocean",
+      "from": "carbon-concentration feedback",
+      "verb": "of",
+      "to": "ocean",
+      "description": "beta_O, additional ocean carbon uptake per ppm atmospheric CO2 increase, PgC per ppm"
+    },
+    {"name": "carbon-climate", "from": "carbon", "verb": "and", "to": "climate"},
+    {"name": "carbon-climate feedback", "from": "feedback", "verb": "of", "to": "carbon-climate"},
+    {
+      "name": "carbon-climate feedback land",
+      "from": "carbon-climate feedback",
+      "verb": "of",
+      "to": "land",
+      "description": "gamma_L, land carbon loss per degree of warming, PgC per degree Celsius; negative means carbon is released"
+    },
+    {
+      "name": "carbon-climate feedback ocean",
+      "from": "carbon-climate feedback",
+      "verb": "of",
+      "to": "ocean",
+      "description": "gamma_O, ocean carbon loss per degree of warming, PgC per degree Celsius"
+    },
+    {
+      "name": "PgC per degree Celsius",
+      "from": "PgC",
+      "verb": "per",
+      "to": "degree Celsius",
+      "description": "petagram carbon per degree Celsius of global warming"
+    },
+    {"name": "1000 GtC", "from": "GtC", "verb": "of", "to": "1000"},
+    {
+      "name": "degree Celsius per 1000 GtC",
+      "from": "degree Celsius",
+      "verb": "per",
+      "to": "1000 GtC",
+      "description": "degree Celsius per 1000 GtC cumulative emissions (equals degree Celsius per EgC)"
+    },
+    {"name": "1000 GtCO2", "from": "GtCO2", "verb": "of", "to": "1000"},
+    {
+      "name": "degree Celsius per 1000 GtCO2",
+      "from": "degree Celsius",
+      "verb": "per",
+      "to": "1000 GtCO2",
+      "description": "degree Celsius per 1000 GtCO2 cumulative emissions"
+    },
+    {"name": "climate effect", "from": "effect", "verb": "of", "to": "climate"},
+    {
+      "name": "climate effect on land sink",
+      "from": "climate effect",
+      "verb": "on",
+      "to": "land sink",
+      "description": "reduction of the land CO2 sink caused by climate change and variability, share of the sink, 2015-2024"
+    },
+    {
+      "name": "climate effect on ocean sink",
+      "from": "climate effect",
+      "verb": "on",
+      "to": "ocean sink",
+      "description": "reduction of the ocean CO2 sink caused by climate change and variability, share of the sink, 2015-2024"
+    },
+    {"name": "anthropogenic CO2", "from": "CO2", "verb": "kind of", "to": "anthropogenic"},
+    {
+      "name": "absorbed anthropogenic CO2",
+      "from": "anthropogenic CO2",
+      "verb": "kind of",
+      "to": "absorbed",
+      "description": "cumulative CO2 taken up by ocean and land sinks 1850-2025, excluding the budget imbalance"
+    },
+    {
+      "name": "removal effectiveness",
+      "from": "effectiveness",
+      "verb": "of",
+      "to": "removal",
+      "description": "share of a CO2 removal that still lowers atmospheric CO2 after a given time, approximated by the IRF of an equal positive pulse"
+    },
+    {
+      "name": "rebound share",
+      "from": "share",
+      "verb": "of",
+      "to": "rebound",
+      "description": "share of a CO2 removal that is offset by outgassing from ocean and land after a given time, 1 - removal effectiveness"
+    },
+    {"name": "CO2 stock", "from": "stock", "verb": "of", "to": "CO2"},
+    {"name": "climate-relevant", "from": "relevant", "verb": "of", "to": "climate"},
+    {"name": "climate-relevant CO2 stock", "from": "CO2 stock", "verb": "kind of", "to": "climate-relevant"},
+    {
+      "name": "effective climate-relevant CO2 stock",
+      "from": "climate-relevant CO2 stock",
+      "verb": "kind of",
+      "to": "effective",
+      "description": "atmospheric excess plus the share of absorbed CO2 that would re-emerge if the atmosphere were drawn down, i.e. the amount that would have to be removed for the atmosphere to return to 1850"
+    },
+    {"name": "0.1 degree Celsius", "from": "degree Celsius", "verb": "of", "to": "0.1"},
+    {
+      "name": "warming per 0.1 degree Celsius",
+      "from": "warming",
+      "verb": "per",
+      "to": "0.1 degree Celsius",
+      "description": "cumulative CO2 emissions that cause 0.1 degree Celsius additional warming"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "cumulative anthropogenic CO2 emissions",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 745,
+      "source": "GCB2025",
+      "description": "range 680 to 810"
+    },
+    {
+      "words": [
+        "cumulative anthropogenic CO2 emissions",
+        "1850-2024",
+        "GtCO2"
+      ],
+      "number": 2730,
+      "source": "GCB2025",
+      "description": "range 2490 to 2970"
+    },
+    {
+      "words": [
+        "fossil CO2 emissions",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 495,
+      "source": "GCB2025",
+      "description": "range 470 to 520"
+    },
+    {
+      "words": [
+        "land-use change CO2 emissions",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 250,
+      "source": "GCB2025",
+      "description": "range 190 to 310"
+    },
+    {
+      "words": [
+        "atmospheric CO2 increase",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 290,
+      "source": "GCB2025",
+      "description": "range 285 to 295"
+    },
+    {
+      "words": [
+        "ocean sink",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 200,
+      "source": "GCB2025",
+      "description": "range 160 to 240"
+    },
+    {
+      "words": [
+        "land sink",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 175,
+      "source": "GCB2025",
+      "description": "range 125 to 225"
+    },
+    {
+      "words": [
+        "budget imbalance",
+        "1850-2024",
+        "GtC"
+      ],
+      "number": 80,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "cumulative anthropogenic CO2 emissions",
+        "2025",
+        "GtCO2"
+      ],
+      "number": 42.2,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "cumulative anthropogenic CO2 emissions",
+        "1850-2026-10",
+        "GtCO2",
+        "assumed"
+      ],
+      "number": 2800,
+      "description": "range 2560 to 3040; confidence 0.8; calculated by the formula extrapolation_to_2026_10"
+    },
+    {
+      "words": [
+        "direct air capture removal cost",
+        "USD per t CO2",
+        "assumed"
+      ],
+      "number": 1000,
+      "description": "confidence 0.5"
+    },
+    {
+      "words": [
+        "world GDP",
+        "2026",
+        "trillion USD"
+      ],
+      "number": 123.6,
+      "source": "IMF_WEO_via_Statista"
+    },
+    {
+      "words": [
+        "atmospheric CO2 increase",
+        "1850-2024",
+        "GtCO2"
+      ],
+      "number": 1063,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "atmospheric CO2 excess 2026",
+        "GtCO2",
+        "assumed"
+      ],
+      "number": 1100,
+      "description": "confidence 0.8"
+    },
+    {
+      "words": [
+        "years of world GDP",
+        "cumulative anthropogenic CO2 emissions",
+        "1850-2026-10",
+        "assumed"
+      ],
+      "number": 22.7,
+      "description": "confidence 0.7; calculated by the formula years_gdp_cumulative"
+    },
+    {
+      "words": [
+        "years of world GDP",
+        "atmospheric CO2 excess 2026",
+        "assumed"
+      ],
+      "number": 8.9,
+      "description": "confidence 0.7; calculated by the formula years_gdp_atmosphere"
+    },
+    {
+      "words": [
+        "share of world GDP",
+        "2025",
+        "direct air capture removal cost",
+        "assumed"
+      ],
+      "number": 0.34,
+      "description": "confidence 0.7; calculated by the formula gdp_share_annual_emissions"
+    },
+    {
+      "words": [
+        "cumulative anthropogenic CO2 emissions",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 755,
+      "source": "GCB2025",
+      "description": "range 690 to 820"
+    },
+    {
+      "words": [
+        "fossil CO2 emissions",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 510,
+      "source": "GCB2025",
+      "description": "range 485 to 535"
+    },
+    {
+      "words": [
+        "land-use change CO2 emissions",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 250,
+      "source": "GCB2025",
+      "description": "range 190 to 310"
+    },
+    {
+      "words": [
+        "atmospheric CO2 increase",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 295,
+      "source": "GCB2025",
+      "description": "range 290 to 300"
+    },
+    {
+      "words": [
+        "ocean sink",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 205,
+      "source": "GCB2025",
+      "description": "range 165 to 245"
+    },
+    {
+      "words": [
+        "land sink",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 175,
+      "source": "GCB2025",
+      "description": "range 125 to 225"
+    },
+    {
+      "words": [
+        "budget imbalance",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 80,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "absorbed anthropogenic CO2",
+        "1850-2025",
+        "GtC"
+      ],
+      "number": 380,
+      "source": "GCB2025",
+      "description": "range 290 to 470; the sum of the formula absorbed_sum"
+    },
+    {
+      "words": [
+        "absorbed anthropogenic CO2",
+        "1850-2025",
+        "GtCO2"
+      ],
+      "number": 1392,
+      "source": "GCB2025",
+      "description": "converted by the formula GtC to GtCO2"
+    },
+    {
+      "words": [
+        "climate effect on land sink",
+        "percent"
+      ],
+      "number": 25,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "climate effect on ocean sink",
+        "percent"
+      ],
+      "number": 7.1,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "warming per 0.1 degree Celsius",
+        "GtCO2"
+      ],
+      "number": 180,
+      "source": "GCB2025"
+    },
+    {
+      "words": [
+        "TCRE",
+        "degree Celsius per 1000 GtCO2"
+      ],
+      "number": 0.56,
+      "source": "GCB2025",
+      "description": "derived by the formula tcre_from_gcb"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF coefficient a0"
+      ],
+      "number": 0.2173,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF coefficient a1"
+      ],
+      "number": 0.224,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF coefficient a2"
+      ],
+      "number": 0.2824,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF coefficient a3"
+      ],
+      "number": 0.2763,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF time scale tau1"
+      ],
+      "number": 394.4,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF time scale tau2"
+      ],
+      "number": 36.54,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "CO2 impulse response function",
+        "IRF time scale tau3"
+      ],
+      "number": 4.304,
+      "source": "Joos2013"
+    },
+    {
+      "words": [
+        "airborne fraction of pulse",
+        "year 20"
+      ],
+      "number": 0.6,
+      "source": "Joos2013",
+      "description": "range 0.46 to 0.74"
+    },
+    {
+      "words": [
+        "airborne fraction of pulse",
+        "year 100"
+      ],
+      "number": 0.41,
+      "source": "Joos2013",
+      "description": "range 0.28 to 0.54"
+    },
+    {
+      "words": [
+        "airborne fraction of pulse",
+        "year 1000"
+      ],
+      "number": 0.25,
+      "source": "Joos2013",
+      "description": "range 0.16 to 0.34"
+    },
+    {
+      "words": [
+        "ocean share of pulse",
+        "year 1000"
+      ],
+      "number": 0.59,
+      "source": "Joos2013",
+      "description": "range 0.47 to 0.71"
+    },
+    {
+      "words": [
+        "land share of pulse",
+        "year 1000"
+      ],
+      "number": 0.16,
+      "source": "Joos2013",
+      "description": "range 0.02 to 0.3"
+    },
+    {
+      "words": [
+        "airborne fraction of pulse",
+        "year 50",
+        "assumed"
+      ],
+      "number": 0.487,
+      "description": "confidence 0.9; calculated by the formula irf_fit"
+    },
+    {
+      "words": [
+        "airborne fraction of pulse",
+        "year 200",
+        "assumed"
+      ],
+      "number": 0.353,
+      "description": "confidence 0.9; calculated by the formula irf_fit"
+    },
+    {
+      "words": [
+        "airborne fraction of pulse",
+        "year 500",
+        "assumed"
+      ],
+      "number": 0.28,
+      "description": "confidence 0.9; calculated by the formula irf_fit"
+    },
+    {
+      "words": [
+        "AGWP CO2",
+        "year 20"
+      ],
+      "number": 25.2,
+      "source": "Joos2013",
+      "description": "range 20.7 to 29.6"
+    },
+    {
+      "words": [
+        "AGWP CO2",
+        "year 50"
+      ],
+      "number": 53.5,
+      "source": "Joos2013",
+      "description": "range 41.1 to 65.8"
+    },
+    {
+      "words": [
+        "AGWP CO2",
+        "year 100"
+      ],
+      "number": 92.5,
+      "source": "Joos2013",
+      "description": "range 67.9 to 117"
+    },
+    {
+      "words": [
+        "AGWP CO2",
+        "year 500"
+      ],
+      "number": 324,
+      "source": "Joos2013",
+      "description": "range 228 to 421"
+    },
+    {
+      "words": [
+        "AGWP CO2",
+        "year 1000"
+      ],
+      "number": 548,
+      "source": "Joos2013",
+      "description": "range 380 to 716"
+    },
+    {
+      "words": [
+        "temperature response to 100 GtC pulse",
+        "year 20",
+        "degree Celsius"
+      ],
+      "number": 0.19,
+      "source": "Joos2013",
+      "description": "range 0.1 to 0.28"
+    },
+    {
+      "words": [
+        "temperature response to 100 GtC pulse",
+        "year 50",
+        "degree Celsius"
+      ],
+      "number": 0.19,
+      "source": "Joos2013",
+      "description": "range 0.09 to 0.3"
+    },
+    {
+      "words": [
+        "temperature response to 100 GtC pulse",
+        "year 100",
+        "degree Celsius"
+      ],
+      "number": 0.18,
+      "source": "Joos2013",
+      "description": "range 0.02 to 0.34"
+    },
+    {
+      "words": [
+        "temperature response to 100 GtC pulse",
+        "year 500",
+        "degree Celsius"
+      ],
+      "number": 0.15,
+      "source": "Joos2013",
+      "description": "range 0.05 to 0.26"
+    },
+    {
+      "words": [
+        "temperature response to 100 GtC pulse",
+        "year 1000",
+        "degree Celsius"
+      ],
+      "number": 0.14,
+      "source": "Joos2013",
+      "description": "range 0.07 to 0.21"
+    },
+    {
+      "words": [
+        "zero emissions commitment",
+        "ZEC50",
+        "ensemble mean",
+        "degree Celsius"
+      ],
+      "number": -0.07,
+      "source": "MacDougall2020",
+      "description": "range -0.36 to 0.29"
+    },
+    {
+      "words": [
+        "zero emissions commitment",
+        "ZEC50",
+        "ensemble median",
+        "degree Celsius"
+      ],
+      "number": -0.05,
+      "source": "MacDougall2020"
+    },
+    {
+      "words": [
+        "zero emissions commitment",
+        "ZEC50",
+        "ensemble standard deviation",
+        "degree Celsius"
+      ],
+      "number": 0.19,
+      "source": "MacDougall2020"
+    },
+    {
+      "words": [
+        "zero emissions commitment",
+        "number of models"
+      ],
+      "number": 18,
+      "source": "MacDougall2020"
+    },
+    {
+      "words": [
+        "atmospheric CO2 decline after cessation",
+        "year 50",
+        "ppm"
+      ],
+      "number": 76,
+      "source": "MacDougall2020",
+      "description": "range 52 to 91"
+    },
+    {
+      "words": [
+        "emission removal asymmetry CO2",
+        "pulse 100 GtC",
+        "year 100",
+        "percent"
+      ],
+      "number": 3,
+      "source": "Zickfeld2021"
+    },
+    {
+      "words": [
+        "emission removal asymmetry CO2",
+        "pulse 200 GtC",
+        "year 100",
+        "percent"
+      ],
+      "number": 7,
+      "source": "Zickfeld2021"
+    },
+    {
+      "words": [
+        "emission removal asymmetry CO2",
+        "pulse 500 GtC",
+        "year 100",
+        "percent"
+      ],
+      "number": 18,
+      "source": "Zickfeld2021"
+    },
+    {
+      "words": [
+        "emission removal asymmetry temperature",
+        "pulse 200 GtC",
+        "year 100",
+        "percent"
+      ],
+      "number": -2,
+      "source": "Zickfeld2021"
+    },
+    {
+      "words": [
+        "perturbation airborne fraction",
+        "constant removal 1 GtC per year"
+      ],
+      "number": 0.6,
+      "source": "Jones2016"
+    },
+    {
+      "words": [
+        "perturbation airborne fraction",
+        "constant removal 4 GtC per year"
+      ],
+      "number": 0.57,
+      "source": "Jones2016"
+    },
+    {
+      "words": [
+        "perturbation airborne fraction",
+        "ramp removal 1 to 4 GtC per year"
+      ],
+      "number": 0.6,
+      "source": "Jones2016"
+    },
+    {
+      "words": [
+        "perturbation airborne fraction",
+        "ramp removal 4 to 1 GtC per year"
+      ],
+      "number": 0.55,
+      "source": "Jones2016"
+    },
+    {
+      "words": [
+        "land sink RCP2.6",
+        "2050-2099",
+        "GtC per year"
+      ],
+      "number": 0.8,
+      "source": "Jones2016",
+      "description": "range -0.1 to 1.7"
+    },
+    {
+      "words": [
+        "ocean sink RCP2.6",
+        "2050-2099",
+        "GtC per year"
+      ],
+      "number": 1.1,
+      "source": "Jones2016",
+      "description": "range 0.8 to 1.4"
+    },
+    {
+      "words": [
+        "land sink RCP2.6",
+        "2250-2299",
+        "GtC per year"
+      ],
+      "number": -0.4,
+      "source": "Jones2016",
+      "description": "range -0.8 to 0.0"
+    },
+    {
+      "words": [
+        "ocean sink RCP2.6",
+        "2250-2299",
+        "GtC per year"
+      ],
+      "number": 0.1,
+      "source": "Jones2016",
+      "description": "range -0.1 to 0.3"
+    },
+    {
+      "words": [
+        "carbon-concentration feedback land",
+        "CMIP6",
+        "PgC per ppm"
+      ],
+      "number": 0.97,
+      "source": "Arora2020",
+      "description": "range 0.57 to 1.37"
+    },
+    {
+      "words": [
+        "carbon-concentration feedback ocean",
+        "CMIP6",
+        "PgC per ppm"
+      ],
+      "number": 0.79,
+      "source": "Arora2020",
+      "description": "range 0.72 to 0.86"
+    },
+    {
+      "words": [
+        "carbon-climate feedback land",
+        "CMIP6",
+        "PgC per degree Celsius"
+      ],
+      "number": -45.1,
+      "source": "Arora2020",
+      "description": "range -95.7 to 5.5"
+    },
+    {
+      "words": [
+        "carbon-climate feedback ocean",
+        "CMIP6",
+        "PgC per degree Celsius"
+      ],
+      "number": -17.2,
+      "source": "Arora2020",
+      "description": "range -22.2 to -12.2"
+    },
+    {
+      "words": [
+        "TCRE",
+        "CMIP6",
+        "degree Celsius per 1000 GtC"
+      ],
+      "number": 1.77,
+      "source": "Arora2020",
+      "description": "range 1.4 to 2.14"
+    },
+    {
+      "words": [
+        "TCRE",
+        "CMIP5",
+        "degree Celsius per 1000 GtC"
+      ],
+      "number": 1.63,
+      "source": "Arora2020",
+      "description": "range 1.15 to 2.11"
+    },
+    {
+      "words": [
+        "TCRE",
+        "CMIP6",
+        "degree Celsius per 1000 GtCO2"
+      ],
+      "number": 0.48,
+      "source": "Arora2020",
+      "description": "converted by the formula tcre_gtc_to_gtco2"
+    },
+    {
+      "words": [
+        "CMIP6",
+        "number of models"
+      ],
+      "number": 11,
+      "source": "Arora2020"
+    },
+    {
+      "words": [
+        "CMIP5",
+        "number of models"
+      ],
+      "number": 8,
+      "source": "Arora2020"
+    },
+    {
+      "words": [
+        "rebound share",
+        "year 100",
+        "assumed"
+      ],
+      "number": 0.591,
+      "description": "range 0.46 to 0.72; confidence 0.7; calculated by the formula rebound_from_irf"
+    },
+    {
+      "words": [
+        "rebound share",
+        "year 1000",
+        "assumed"
+      ],
+      "number": 0.765,
+      "description": "range 0.66 to 0.84; confidence 0.6; calculated by the formula rebound_from_irf"
+    },
+    {
+      "words": [
+        "effective climate-relevant CO2 stock",
+        "year 100",
+        "GtCO2",
+        "assumed"
+      ],
+      "number": 1900.0,
+      "description": "confidence 0.6; calculated by the formula effective_stock"
+    },
+    {
+      "words": [
+        "effective climate-relevant CO2 stock",
+        "year 1000",
+        "GtCO2",
+        "assumed"
+      ],
+      "number": 2140.0,
+      "description": "confidence 0.5; calculated by the formula effective_stock"
+    },
+    {
+      "words": [
+        "years of world GDP",
+        "effective climate-relevant CO2 stock",
+        "year 100",
+        "assumed"
+      ],
+      "number": 15.4,
+      "description": "confidence 0.6; calculated by the formula years_gdp_effective"
+    },
+    {
+      "words": [
+        "years of world GDP",
+        "effective climate-relevant CO2 stock",
+        "year 1000",
+        "assumed"
+      ],
+      "number": 17.3,
+      "description": "confidence 0.5; calculated by the formula years_gdp_effective"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "GtC to GtCO2",
+      "expression": "GtCO2 = GtC * 3.664"
+    },
+    {
+      "name": "fossil plus land-use",
+      "expression": "cumulative anthropogenic CO2 emissions = fossil CO2 emissions + land-use change CO2 emissions"
+    },
+    {
+      "name": "extrapolation_to_2026_10",
+      "expression": "1850-2026-10 = 1850-2024 + 2025 + 42 * 0.81",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "years_gdp_cumulative",
+      "expression": "years = 2800 * 1000 / 1000 / 123.6",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "years_gdp_atmosphere",
+      "expression": "years = 1100 * 1000 / 1000 / 123.6",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "gdp_share_annual_emissions",
+      "expression": "share = 42.2 * 1000 / 1000 / 123.6",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "absorbed_sum",
+      "expression": "absorbed anthropogenic CO2 = ocean sink + land sink"
+    },
+    {
+      "name": "tcre_from_gcb",
+      "expression": "TCRE = 0.1 / 180 * 1000"
+    },
+    {
+      "name": "tcre_gtc_to_gtco2",
+      "expression": "degree Celsius per 1000 GtCO2 = degree Celsius per 1000 GtC / 3.664"
+    },
+    {
+      "name": "irf_fit",
+      "expression": "IRF(t) = a0 + a1 * exp(-t / tau1) + a2 * exp(-t / tau2) + a3 * exp(-t / tau3)",
+      "description": "its results are assumed values; exp is not evaluated by the zukunft.com engine; values precomputed"
+    },
+    {
+      "name": "rebound_from_irf",
+      "expression": "rebound share = 1 - airborne fraction of pulse",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "removal_effectiveness",
+      "expression": "removal effectiveness = airborne fraction of pulse * (1 - emission removal asymmetry CO2 / 100)",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "effective_stock",
+      "expression": "effective climate-relevant CO2 stock = atmospheric CO2 increase + absorbed anthropogenic CO2 * rebound share",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "years_gdp_effective",
+      "expression": "years = effective climate-relevant CO2 stock * 1000 / 1000 / 123.6",
+      "description": "its results are assumed values"
+    },
+    {
+      "name": "perturbation_airborne_fraction",
+      "expression": "perturbation airborne fraction = atmospheric CO2 reduction / negative emissions applied"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GCB2025",
+      "description": "Friedlingstein, P. et al. (2026). Global Carbon Budget 2025. Earth System Science Data 18, 3211-3288; reliability high",
+      "doi": "10.5194/essd-18-3211-2026",
+      "url": "https://essd.copernicus.org/articles/18/3211/2026/"
+    },
+    {
+      "name": "IMF_WEO_via_Statista",
+      "description": "Countries with the largest nominal GDP worldwide 2026 (IMF World Economic Outlook), 2026; no doi; reliability medium",
+      "url": "https://www.statista.com/statistics/268173/countries-with-the-largest-gross-domestic-product-gdp/"
+    },
+    {
+      "name": "Joos2013",
+      "description": "Joos, F. et al. (2013). Carbon dioxide and climate impulse response functions for the computation of greenhouse gas metrics: a multi-model analysis. Atmospheric Chemistry and Physics 13, 2793-2825; reliability high",
+      "doi": "10.5194/acp-13-2793-2013",
+      "url": "https://acp.copernicus.org/articles/13/2793/2013/"
+    },
+    {
+      "name": "MacDougall2020",
+      "description": "MacDougall, A. H. et al. (2020). Is there warming in the pipeline? A multi-model analysis of the Zero Emissions Commitment from CO2. Biogeosciences 17, 2987-3016; reliability high",
+      "doi": "10.5194/bg-17-2987-2020",
+      "url": "https://bg.copernicus.org/articles/17/2987/2020/"
+    },
+    {
+      "name": "Zickfeld2021",
+      "description": "Zickfeld, K., Azevedo, D., Mathesius, S., Matthews, H. D. (2021). Asymmetry in the climate-carbon cycle response to positive and negative CO2 emissions. Nature Climate Change 11, 613-617; reliability high; single model UVic ESCM 2.9; percentages taken from the authors' Carbon Brief summary, abstract paywalled",
+      "doi": "10.1038/s41558-021-01061-2",
+      "url": "https://www.nature.com/articles/s41558-021-01061-2"
+    },
+    {
+      "name": "Jones2016",
+      "description": "Jones, C. D. et al. (2016). Simulating the Earth system response to negative emissions. Environmental Research Letters 11, 095012; reliability high; PAF values from a single simple model (Table 2), sink projections from CMIP5 ensemble",
+      "doi": "10.1088/1748-9326/11/9/095012",
+      "url": "https://ueaeprints.uea.ac.uk/id/eprint/61246/1/Published_manuscript.pdf"
+    },
+    {
+      "name": "Arora2020",
+      "description": "Arora, V. K. et al. (2020). Carbon-concentration and carbon-climate feedbacks in CMIP6 models and their comparison to CMIP5 models. Biogeosciences 17, 4173-4222; reliability high",
+      "doi": "10.5194/bg-17-4173-2020",
+      "url": "https://bg.copernicus.org/articles/17/4173/2020/"
+    }
+  ]
+}

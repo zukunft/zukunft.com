@@ -9,14 +9,14 @@
 
     1. for up to two prime phrases, one result phrase and a formula id with a 16 bit integer id
        a 64 bit bigint key is used for fast and efficient saving for some results
-       TODO if the adds a phrase to the result use the formula to get this phrase
+       TODO Prio 3 if the adds a phrase to the result use the formula to get this phrase
             e.g. if the increase formula is assigned to inhabitants
                  the results have the phrases city, inhabitants and 2020
                  for the source and the result
                  the words percent and increase should be taken from the increase formula
                  because the formulas can be cached in the frontend
                  so the frontend can and the phrases without interaction to the backend
-       TODO reduce the length of the formula id e.g. to 10 bit
+       TODO Prio 3 reduce the length of the formula id e.g. to 10 bit
             and use 10 bit for the result phrase
             and 12, 16 and 16 bit for the source and result phrases
             to use a 64 bit key as much as possible
@@ -24,24 +24,23 @@
     2. for up to five prime phrases, one result and one source only phrase
        and a formula id with a 16 bit integer id
        a 128 bit bigint key is used for fast and efficient saving for most results
-    3. for up the 15 phrases (source, result or both) with a 32 bit integer id and a 32 bit formula integer id
-       a 512 bit db key is used, which is shown using the chars . for 0, / for 1 and 0 to 9, A to Z and a to z
-    4. if the phrase list contains an id with 64 bit or more than 16 phrases are used
-       a alpha_num text is used for the db key
+    3. for up the 16 phrases (source, result or both) and the formula a compact alpha_num text key of up to 112 chars
+       is used, e.g. "J=A(A<" (see docs/llm/group_id.md)
+    4. for more than 16 phrases or a longer key the same compact text key is used without limit
 
     base on the four db key types four result tables are used:
     1. results_prime with the 64 bit bigint key
-    1. results_main with the 128 bit bigint key
-    2. results with the 512 bit db key
-    1. results_big with the text key for many phrases
+    2. results_main with the 128 bit bigint key
+    3. results with the text key of up to 112 chars
+    4. results_big with the text key for many phrases
 
     the group id can include the order of the phrases
     and an alpha_num db key can be converted into a sorted array of phrase ids
     this has the advantage that no separate table for the group is needed,
     unless a user changed the name of the group or added a description
 
-    TODO move the 32k most often used phrases to a phrase_most view
-    TODO use a 8 byte key for up to 4 most often used phrase group
+    TODO Prio 3 move the 32k most often used phrases to a phrase_most view
+    TODO Prio 3 use a 8 byte key for up to 4 most often used phrase group
 
 
     This file is part of zukunft.com - calc with words
@@ -68,18 +67,20 @@
   
 */
 
-namespace cfg\group;
+namespace Zukunft\ZukunftCom\main\php\cfg\group;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_GROUP . 'id.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED . 'library.php';
 
-use cfg\formula\formula;
-use cfg\phrase\phrase_list;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class result_id extends id
 {
@@ -89,44 +90,43 @@ class result_id extends id
      */
 
     // the database table name extensions
-    const TBL_EXT_PRIME = '_prime'; // the table name extension for up to four prime phrase ids
-    const TBL_EXT_MAIN = '_main'; // the table name extension for up to four prime phrase ids
-    const TBL_EXT_BIG = '_big'; // the table name extension for more than 16 phrase ids
-    const TBL_EXT_PHRASE_ID = '_p'; // the table name extension with the number of phrases for up to four prime phrase ids
-    const FORMULA_IDS = 1;
-    const PRIME_PHRASES = 4;
-    const PRIME_PHRASES_STD = 3;
-    const PRIME_SOURCE_PHRASES = 0;
-    const PRIME_RESULT_PHRASES = 0;
-    const MAIN_PHRASES_ALL = 8;
-    const MAIN_PHRASES = 6;
-    // TODO check for consistant usage
-    const MAIN_PHRASES_STD = 5;
-    const MAIN_SOURCE_PHRASES = 1;
-    const MAIN_RESULT_PHRASES = 1;
-    const STANDARD_PHRASES = 15;
-    const PHRASES = 15;
+    const string TBL_EXT_PRIME = '_prime'; // the table name extension for up to four prime phrase ids
+    const string TBL_EXT_MAIN = '_main'; // the table name extension for up to four prime phrase ids
+    const string TBL_EXT_BIG = '_big'; // the table name extension for more than 16 phrase ids
+    const string TBL_EXT_PHRASE_ID = '_p'; // the table name extension with the number of phrases for up to four prime phrase ids
+    const int FORMULA_IDS = 1;
+    const int PRIME_PHRASES = 4;
+    const int PRIME_PHRASES_STD = 3;
+    const int PRIME_SOURCE_PHRASES = 0;
+    const int PRIME_RESULT_PHRASES = 0;
+    const int MAIN_PHRASES_ALL = 8;
+    const int MAIN_PHRASES = 6;
+    // TODO Prio 2 check for consistent usage
+    const int MAIN_PHRASES_STD = 5;
+    const int MAIN_SOURCE_PHRASES = 1;
+    const int MAIN_RESULT_PHRASES = 1;
+    const int STANDARD_PHRASES = 15;
 
     /**
      * @param phrase_list $phr_lst the list of phrases that define the result
      * @param phrase_list $src_phr_lst the list of phrases that selects tha values for the formula
      * @param formula $frm the formula used to calculate the result
      * @return int|string the group id based on the given phrase list
-     *                    as 64-bit integer, 512-bit key as 112 chars or list of more than 16 keys with 6 chars
+     *                    as 64-bit integer or the compact text key e.g. "J=A(A<" (see docs/llm/group_id.md)
      */
-    function get_id(phrase_list $phr_lst, phrase_list $src_phr_lst, formula $frm): int|string
+    function get_id(phrase_list $phr_lst, phrase_list $src_phr_lst, formula $frm, user_message $msg): int|string
     {
         // get the phrases used only for the result
         $res_only = $phr_lst->get_diff($src_phr_lst);
-        $res_only = $res_only->sort_by_id();
+        $res_only = $res_only->sort_by_id($msg);
         // get the phrases used only for the source
         $src_only = $src_phr_lst->get_diff($phr_lst);
-        $src_only = $src_only->sort_by_id();
+        $src_only = $src_only->sort_by_id($msg);
         // get the phrases used for source and result
         $all_lst = $phr_lst->merge($src_phr_lst);
         $only_lst = $res_only->merge($src_only);
         $both_lst = $all_lst->get_diff($only_lst);
-        $both_lst = $both_lst->sort_by_id();
+        $both_lst = $both_lst->sort_by_id($msg);
 
         if ($both_lst->count() <= self::PRIME_PHRASES_STD
             and $src_only->count() <= self::PRIME_SOURCE_PHRASES
@@ -142,7 +142,7 @@ class result_id extends id
         } elseif ($phr_lst->count() <= self::STANDARD_PHRASES) {
             $db_key = $this->alpha_num_result($both_lst, $src_only, $res_only, $frm);
         } else {
-            $db_key = $this->alpha_num_big($phr_lst);
+            $db_key = $this->alpha_num($phr_lst);
         }
         return $db_key;
     }
@@ -165,7 +165,7 @@ class result_id extends id
 
     /**
      * create two 64-bit integer ids based on a prime formula id and five prime phrase ids
-     * TODO check that system is running on 64 bit hardware
+     * TODO Prio 2 check that system is running on 64 bit hardware
      *
      * @param phrase_list $both_lst list of words or triples that are used to select the source and result
      * @param phrase_list $src_lst list of words or triples that are specific for the source value
@@ -222,24 +222,10 @@ class result_id extends id
 
     /**
      * create the database key for a phrase group
-     * @param phrase_list $phr_lst list of words or triples
-     * @return string the group id based on the given phrase list of more than 16 keys with 6 chars
-     */
-    private function alpha_num_big(phrase_list $phr_lst): string
-    {
-        $db_key = '';
-        foreach ($phr_lst->lst() as $phr) {
-            $db_key .= $this->int2alpha_num($phr->id());
-        }
-        return $db_key;
-    }
-
-    /**
-     * create the database key for a phrase group
      * @param phrase_list $both_lst list of words or triples that are used to select the source and result
      * @param phrase_list $src_lst list of words or triples that are specific for the source value
      * @param phrase_list $res_lst list of words or triples that are specific for the result
-     * @return string the 512 bit db key of up to 16 32 bit phrase ids in alpha_num format
+     * @return string the compact db key of the formula and phrase ids e.g. "J=A(A<" (see docs/llm/group_id.md)
      */
     protected function alpha_num_result(
         phrase_list $both_lst,
@@ -249,23 +235,14 @@ class result_id extends id
     ): string
     {
         $db_key = $this->int2alpha_num($frm->id(), false, false, true);
-        $i = self::PHRASES;
         foreach ($both_lst->lst() as $phr) {
             $db_key .= $this->int2alpha_num($phr->id());
-            $i--;
         }
         foreach ($src_lst->lst() as $phr) {
             $db_key .= $this->int2alpha_num($phr->id(), true);
-            $i--;
         }
         foreach ($res_lst->lst() as $phr) {
             $db_key .= $this->int2alpha_num($phr->id(), false, true);
-            $i--;
-        }
-        // fill the remaining key entries with zero keys to always have the same key size
-        while ($i > 0) {
-            $db_key .= $this->int2alpha_num(0);
-            $i--;
         }
         return $db_key;
     }

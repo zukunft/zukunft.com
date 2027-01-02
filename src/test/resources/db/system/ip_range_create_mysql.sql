@@ -6,11 +6,13 @@
 
 CREATE TABLE IF NOT EXISTS ip_ranges
 (
-    ip_range_id bigint      NOT NULL COMMENT 'the internal unique primary index',
-    ip_from     varchar(46) NOT NULL,
-    ip_to       varchar(46) NOT NULL,
-    reason      text        NOT NULL,
-    is_active   smallint    NOT NULL DEFAULT 1
+    ip_range_id  bigint      NOT NULL COMMENT 'the internal unique primary index',
+    ip_range_key text        NOT NULL COMMENT 'combines the from and to ip address to one key',
+    ip_from      varchar(46)          DEFAULT NULL,
+    ip_to        varchar(46)          DEFAULT NULL,
+    reason       text                 DEFAULT NULL,
+    is_active    smallint    NOT NULL DEFAULT 1,
+    PRIMARY KEY (ip_range_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -20,4 +22,4 @@ CREATE TABLE IF NOT EXISTS ip_ranges
 -- AUTO_INCREMENT for table ip_ranges
 --
 ALTER TABLE ip_ranges
-    MODIFY ip_range_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY ip_range_id bigint NOT NULL AUTO_INCREMENT;

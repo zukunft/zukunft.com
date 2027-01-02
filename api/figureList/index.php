@@ -32,53 +32,49 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_FORMULA . 'fig_ids.php';
 include_once paths::MODEL_FORMULA . 'figure_list.php';
 
-use cfg\formula\fig_ids;
-use controller\controller;
-use cfg\user\user;
-use cfg\formula\figure_list;
-use shared\api;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\formula\fig_ids;
+use Zukunft\ZukunftCom\main\php\cfg\formula\figure_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/figureList", "", false);
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("figureList", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $frm_ids = $_GET[api::URL_VAR_ID_LST] ?? '';
+    // load the session user parameters store the requesting user on the single message
+    $usr = new user;
+    $usr->get($msg);
+    $msg->usr = $usr;
 
-    $msg = '';
     $result = ''; // reset the json message string
 
-    // load the session user parameters
-    $usr = new user;
-    $msg .= $usr->get();
+    // get the parameters
+    $frm_ids = $_GET[url_var::ID_LST] ?? '';
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    if ($usr->id > 0) {
 
         if ($frm_ids != '') {
             $lst = new figure_list($usr);
-            $lst->load_by_ids(new fig_ids($frm_ids));
-            $result = $lst->api_json();
+            $lst->load_by_ids(new fig_ids($frm_ids), $msg);
+            // drop the figures the requesting user may not read (idor); see figure::is_readable_by
+            $lst->filter_readable_by($usr, $msg);
+            $result = $lst->api_json([], $msg);
         } else {
-            $msg = 'formula id is missing';
+            $msg->add_message_text('formula id is missing');
         }
     }
 
@@ -86,5 +82,5 @@ if ($db_con->is_open()) {
     $ctrl->get_json($result, $msg);
 
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

@@ -1,5 +1,6 @@
 {
   "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2024-03-26 19:58:00",
   "user": "zukunft.com system batch job",
   "selection": [
@@ -44,6 +45,9 @@
     },
     {
       "name": "year"
+    },
+    {
+      "name": "HTP"
     }
   ],
   "triples": [
@@ -59,10 +63,10 @@
       "from": "happy",
       "verb": "and",
       "to": "time points",
-      "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\". "
+      "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\"."
     },
     {
-      "name": "htp",
+      "from": "HTP",
       "verb": "is symbol for",
       "to": "happy time points"
     }
@@ -80,8 +84,8 @@
     },
     {
       "name": "global happy time points",
-      "expression": "\"htp\" = \"htp\",\"percent\" * \"global\",\"human\",\"population\"",
-      "assigned_word": "htp"
+      "expression": "\"HTP\" = \"HTP\",\"percent\" * \"global\",\"human\",\"population\"",
+      "assigned_word": "population"
     },
     {
       "name": "System Test Formula",

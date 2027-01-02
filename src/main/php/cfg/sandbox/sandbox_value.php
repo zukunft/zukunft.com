@@ -2,7 +2,7 @@
 
 /*
 
-    model/sandbox/sandbox_value.php - the superclass for handling user specific link objects including the database saving
+    model/sandbox/sandbox_value.php - the superclass for handling user-specific link objects including the database saving
     -------------------------------
 
     This superclass should be used by the class word links, formula links and view link
@@ -32,9 +32,9 @@
 
 */
 
-namespace cfg\sandbox;
+namespace Zukunft\ZukunftCom\main\php\cfg\sandbox;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
 include_once paths::DB . 'sql.php';
@@ -47,9 +47,10 @@ include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
-include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::MODEL_FORMULA . 'formula_db.php';
 include_once paths::MODEL_GROUP . 'group.php';
+include_once paths::MODEL_GROUP . 'group_db.php';
 include_once paths::MODEL_GROUP . 'group_id.php';
 include_once paths::MODEL_GROUP . 'result_id.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
@@ -68,6 +69,7 @@ include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_db.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 //include_once paths::MODEL_VALUE . 'value.php';
@@ -80,176 +82,191 @@ include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'TextIdObject.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'source_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'value_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\db\sql_par;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_par_type;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\formula\formula;
-use cfg\formula\formula_db;
-use cfg\group\group;
-use cfg\group\group_id;
-use cfg\group\result_id;
-use cfg\helper\db_object_multi;
-use cfg\helper\db_object_seq_id;
-use cfg\helper\type_object;
-use cfg\log\change;
-use cfg\log\change_action;
-use cfg\log\change_link;
-use cfg\log\change_value;
-use cfg\phrase\phrase;
-use cfg\phrase\phrase_list;
-use cfg\ref\source;
-use cfg\result\result;
-use cfg\result\result_db;
-use cfg\ref\source_db;
-use cfg\value\value_db;
-use cfg\value\value_geo;
-use cfg\value\value;
-use cfg\value\value_text;
-use cfg\value\value_time;
-use cfg\value\value_time_series;
-use cfg\word\triple_list;
-use cfg\user\user;
-use cfg\user\user_message;
-use cfg\value\value_base;
-use cfg\word\word_list;
-use shared\enum\change_actions;
-use shared\enum\change_fields;
-use shared\enum\messages as msg_id;
-use shared\json_fields;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_value;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_db;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_db;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_geo;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_time_series;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use DateTime;
+use DateTimeInterface;
 use Exception;
-use shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\value_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 
 class sandbox_value extends sandbox_multi
 {
 
     // the table name extension for public unprotected values related up to four prime phrase
-    const TBL_EXT_STD = '_standard';
-    const TBL_COMMENT_STD = 'for public unprotected ';
-    const TBL_COMMENT_STD_PRIME_CONT = 's related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
-    const TBL_COMMENT_STD_MAIN_CONT = 's related up to eight prime phrase that have never changed the owner, does not have a description and are rarely updated';
-    const TBL_COMMENT_STD_CONT = 's that have never changed the owner, does not have a description and are rarely updated';
-    const TBL_COMMENT = 'for ';
-    const TBL_COMMENT_CONT = 's related to up to 16 phrases';
-    const TBL_COMMENT_USER = 'for user specific changes of ';
-    const TBL_COMMENT_PRIME = 'for the most often requested ';
-    const TBL_COMMENT_PRIME_CONT = 's related up to four prime phrase';
-    const TBL_COMMENT_PRIME_USER = 'to store the user specific changes for the most often requested ';
-    const TBL_COMMENT_PRIME_USER_CONT = 's related up to four prime phrase';
-    const TBL_COMMENT_MAIN = 'to cache the formula second most often requested ';
-    const TBL_COMMENT_MAIN_CONT = 's related up to eight prime phrase';
-    const TBL_COMMENT_MAIN_USER = 'to store the user specific changes to cache the formula second most often requested ';
-    const TBL_COMMENT_MAIN_USER_CONT = 's related up to eight prime phrase';
-    const TBL_COMMENT_BIG_CONT = 's related to more than 16 phrases';
-    const TBL_COMMENT_BIG_USER = 'to store the user specific changes of ';
-    const TBL_COMMENT_BIG_USER_CONT = 's related to more than 16 phrases';
-    // TODO review the time series comments
-    const TBL_COMMENT_TS = 'for the common parameters for a list of numbers that differ only by the timestamp';
-    const TYPE_NUMBER = 'numeric';
-    const TYPE_TEXT = 'text';
-    const TYPE_TIME = 'time';
-    const TYPE_GEO = 'geo';
-    const TYPE_TIME_SERIES = 'time_series';
-    const FLD_USER_SOURCE_COM = 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key';
+    const string TBL_EXT_STD = '_standard';
+    const string TBL_COMMENT_STD = 'for public unprotected ';
+    const string TBL_COMMENT_STD_PRIME_CONT = 's related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
+    const string TBL_COMMENT_STD_MAIN_CONT = 's related up to eight prime phrase that have never changed the owner, does not have a description and are rarely updated';
+    const string TBL_COMMENT_STD_CONT = 's that have never changed the owner, does not have a description and are rarely updated';
+    const string TBL_COMMENT = 'for ';
+    const string TBL_COMMENT_CONT = 's related to up to 16 phrases';
+    const string TBL_COMMENT_USER = 'for user-specific changes of ';
+    const string TBL_COMMENT_PRIME = 'for the most often requested ';
+    const string TBL_COMMENT_PRIME_CONT = 's related up to four prime phrase';
+    const string TBL_COMMENT_PRIME_USER = 'to store the user-specific changes for the most often requested ';
+    const string TBL_COMMENT_PRIME_USER_CONT = 's related up to four prime phrase';
+    const string TBL_COMMENT_MAIN = 'to cache the formula second most often requested ';
+    const string TBL_COMMENT_MAIN_CONT = 's related up to eight prime phrase';
+    const string TBL_COMMENT_MAIN_USER = 'to store the user-specific changes to cache the formula second most often requested ';
+    const string TBL_COMMENT_MAIN_USER_CONT = 's related up to eight prime phrase';
+    const string TBL_COMMENT_BIG_CONT = 's related to more than 16 phrases';
+    const string TBL_COMMENT_BIG_USER = 'to store the user-specific changes of ';
+    const string TBL_COMMENT_BIG_USER_CONT = 's related to more than 16 phrases';
+    // TODO Prio 3 review the time series comments
+    const string TBL_COMMENT_TS = 'for the common parameters for a list of numbers that differ only by the timestamp';
+    const string TYPE_NUMBER = 'numeric';
+    const string TYPE_TEXT = 'text';
+    const string TYPE_TIME = 'time';
+    const string TYPE_GEO = 'geo';
+    const string TYPE_TIME_SERIES = 'time_series';
+    const string FLD_USER_SOURCE_COM = 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key';
 
     // the database field names used for all value tables e.g. also for results
-    const FLD_ID_PREFIX = 'phrase_id_';
+    const string FLD_ID_PREFIX = 'phrase_id_';
 
 
     // field lists for the table creation
     // the group is not a foreign key, because if the name is not changed by the user an entry in the group table is not needed
-    const FLD_KEY = array(
-        [group::FLD_ID, sql_field_type::KEY_512, sql_field_default::NOT_NULL, '', '', 'the 512-bit prime index to find the -=class=-'],
+    const array FLD_KEY = array(
+        [group_fields::FLD_ID, sql_field_type::KEY_512, sql_field_default::NOT_NULL, '', '', 'the 512-bit prime index to find the -=class=-'],
     );
-    const FLD_KEY_USER = array(
-        [group::FLD_ID, sql_field_type::KEY_PART_512, sql_field_default::NOT_NULL, '', '', 'the 512-bit prime index to find the user -=class=-'],
+    const array FLD_KEY_USER = array(
+        [group_fields::FLD_ID, sql_field_type::KEY_PART_512, sql_field_default::NOT_NULL, '', '', 'the 512-bit prime index to find the user -=class=-'],
     );
-    // TODO use not null for all keys if a separate table for each number of phrase is implemented
-    // TODO FLD_KEY_PRIME and FLD_KEY_PRIME_USER are not the same only if just one phrase is the key
-    const FLD_KEY_PRIME = array(
+    // TODO Prio 2 use not null for all keys if a separate table for each number of phrase is implemented
+    // TODO Prio 2 FLD_KEY_PRIME and FLD_KEY_PRIME_USER are not the same only if just one phrase is the key
+    const array FLD_KEY_PRIME = array(
         [sandbox_value::FLD_ID_PREFIX . '1', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::NOT_NULL, sql::INDEX, '', 'phrase id that is part of the prime key for a'],
         [sandbox_value::FLD_ID_PREFIX . '2', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ZERO, sql::INDEX, '', 'phrase id that is part of the prime key for a'],
         [sandbox_value::FLD_ID_PREFIX . '3', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ZERO, sql::INDEX, '', 'phrase id that is part of the prime key for a'],
         [sandbox_value::FLD_ID_PREFIX . '4', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ZERO, sql::INDEX, '', 'phrase id that is part of the prime key for a'],
     );
-    const FLD_KEY_PRIME_USER = array(
+    const array FLD_KEY_PRIME_USER = array(
         [sandbox_value::FLD_ID_PREFIX . '1', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::NOT_NULL, sql::INDEX, '', 'phrase id that is with the user id part of the prime key for a'],
         [sandbox_value::FLD_ID_PREFIX . '2', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ZERO, sql::INDEX, '', 'phrase id that is with the user id part of the prime key for a'],
         [sandbox_value::FLD_ID_PREFIX . '3', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ZERO, sql::INDEX, '', 'phrase id that is with the user id part of the prime key for a'],
         [sandbox_value::FLD_ID_PREFIX . '4', sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ZERO, sql::INDEX, '', 'phrase id that is with the user id part of the prime key for a'],
     );
-    const FLD_KEY_BIG = array(
-        [group::FLD_ID, sql_field_type::KEY_TEXT, sql_field_default::NOT_NULL, '', '', 'the variable text index to find -=class=-'],
+    const array FLD_KEY_BIG = array(
+        [group_fields::FLD_ID, sql_field_type::KEY_TEXT, sql_field_default::NOT_NULL, '', '', 'the variable text index to find -=class=-'],
     );
-    const FLD_KEY_BIG_USER = array(
-        [group::FLD_ID, sql_field_type::KEY_PART_TEXT, sql_field_default::NOT_NULL, '', '', 'the text index for more than 16 phrases to find the -=class=-'],
+    const array FLD_KEY_BIG_USER = array(
+        [group_fields::FLD_ID, sql_field_type::KEY_PART_TEXT, sql_field_default::NOT_NULL, '', '', 'the text index for more than 16 phrases to find the -=class=-'],
     );
-    const FLD_ALL_VALUE = array(
+    const array FLD_ALL_VALUE = array(
         [self::FLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NOT_NULL, '', '', 'the numeric value given by the user'],
     );
-    const FLD_ALL_VALUE_NUM = array(
+    const array FLD_ALL_VALUE_NUM = array(
         [self::FLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NOT_NULL, '', '', 'the numeric value given by the user'],
     );
-    const FLD_ALL_VALUE_USER = array(
-        [self::FLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', 'the user specific numeric value change'],
+    const array FLD_ALL_VALUE_USER = array(
+        [self::FLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', 'the user-specific numeric value change'],
     );
-    const FLD_ALL_VALUE_NUM_USER = array(
-        [self::FLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', 'the user specific numeric value change'],
+    const array FLD_ALL_VALUE_NUM_USER = array(
+        [self::FLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', 'the user-specific numeric value change'],
     );
-    const FLD_ALL_VALUE_TEXT = array(
-        [value_db::FLD_VALUE_TEXT, sql_field_type::TEXT, sql_field_default::NOT_NULL, '', '', 'the text value given by the user'],
+    const array FLD_ALL_VALUE_TEXT = array(
+        [value_fields::FLD_VALUE_TEXT, sql_field_type::TEXT, sql_field_default::NOT_NULL, '', '', 'the text value given by the user'],
     );
-    const FLD_ALL_VALUE_TIME = array(
-        [value_db::FLD_VALUE_TIME, sql_field_type::TIME, sql_field_default::NOT_NULL, '', '', 'the timestamp given by the user'],
+    const array FLD_ALL_VALUE_TIME = array(
+        [value_fields::FLD_VALUE_TIME, sql_field_type::TIME, sql_field_default::NOT_NULL, '', '', 'the timestamp given by the user'],
     );
-    const FLD_ALL_VALUE_GEO = array(
-        [value_db::FLD_VALUE_GEO, sql_field_type::GEO, sql_field_default::NOT_NULL, '', '', 'the geolocation given by the user'],
+    const array FLD_ALL_VALUE_GEO = array(
+        [value_fields::FLD_VALUE_GEO, sql_field_type::GEO, sql_field_default::NOT_NULL, '', '', 'the geolocation given by the user'],
     );
-    const FLD_ALL_VALUE_TEXT_USER = array(
-        [value_db::FLD_VALUE_TEXT, sql_field_type::TEXT, sql_field_default::NULL, '', '', 'the user specific text value change'],
+    const array FLD_ALL_VALUE_TEXT_USER = array(
+        [value_fields::FLD_VALUE_TEXT, sql_field_type::TEXT, sql_field_default::NULL, '', '', 'the user-specific text value change'],
     );
-    const FLD_ALL_VALUE_TIME_USER = array(
-        [value_db::FLD_VALUE_TIME, sql_field_type::TIME, sql_field_default::NULL, '', '', 'the user specific timestamp change'],
+    const array FLD_ALL_VALUE_TIME_USER = array(
+        [value_fields::FLD_VALUE_TIME, sql_field_type::TIME, sql_field_default::NULL, '', '', 'the user-specific timestamp change'],
     );
-    const FLD_ALL_VALUE_GEO_USER = array(
-        [value_db::FLD_VALUE_GEO, sql_field_type::GEO, sql_field_default::NULL, '', '', 'the user specific geolocation change'],
+    const array FLD_ALL_VALUE_GEO_USER = array(
+        [value_fields::FLD_VALUE_GEO, sql_field_type::GEO, sql_field_default::NULL, '', '', 'the user-specific geolocation change'],
     );
-    const FLD_ALL_SOURCE = array(
-        [source_db::FLD_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, source::class, 'the source of the value as given by the user'],
+    const array FLD_ALL_SOURCE = array(
+        [source_fields::FLD_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, source::class, 'the source of the value as given by the user'],
     );
-    // TODO use this for the user tables
-    const FLD_USER_SOURCE = array(
-        [source_db::FLD_ID, sql_field_type::KEY_PART_INT, sql_field_default::NULL, sql::INDEX, source::class, self::FLD_USER_SOURCE_COM],
+    // TODO Prio 2 use this for the user tables
+    const array FLD_USER_SOURCE = array(
+        [source_fields::FLD_ID, sql_field_type::KEY_PART_INT, sql_field_default::NULL, sql::INDEX, source::class, self::FLD_USER_SOURCE_COM],
     );
-    const FLD_ALL_CHANGED = array(
-        [self::FLD_LAST_UPDATE, sql_field_type::TIME, sql_field_default::NULL, '', '', 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation'],
+    const array FLD_ALL_CHANGED = array(
+        [fields::FLD_LAST_UPDATE, sql_field_type::TIME, sql_field_default::NULL, '', '', 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation'],
     );
     // dummy list which is always overwritten by either the value or result object
-    const FLD_ALL_TIME_SERIES = array();
-    const FLD_ALL_TIME_SERIES_USER = array();
-    const FLD_ALL_SOURCE_GROUP = array();
-    const FLD_ALL_SOURCE_GROUP_PRIME = array();
-    const FLD_ALL_SOURCE_GROUP_BIG = array();
-    const FLD_ALL_OWNER = array(
-        [user::FLD_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, user::class, 'the owner / creator of the -=class=-'],
+    const array FLD_ALL_TIME_SERIES = array();
+    const array FLD_ALL_TIME_SERIES_USER = array();
+    const array FLD_ALL_SOURCE_GROUP = array();
+    const array FLD_ALL_SOURCE_GROUP_PRIME = array();
+    const array FLD_ALL_SOURCE_GROUP_BIG = array();
+    const array FLD_ALL_OWNER = array(
+        [user_db::FLD_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, user::class, 'the owner / creator of the -=class=-'],
     );
-    const FLD_ALL_CHANGER = array(
-        [user::FLD_ID, sql_field_type::KEY_PART_INT, sql_field_default::NOT_NULL, sql::INDEX, user::class, 'the changer of the -=class=-'],
+    const array FLD_ALL_CHANGER = array(
+        [user_db::FLD_ID, sql_field_type::KEY_PART_INT, sql_field_default::NOT_NULL, sql::INDEX, user::class, 'the changer of the -=class=-'],
     );
     // database fields that should only be taken from the user sandbox table
-    const FLD_NAMES_USR_ONLY = array(
+    const array FLD_NAMES_USR_ONLY = array(
         sandbox::FLD_CHANGE_USER
     );
 
@@ -260,7 +277,7 @@ class sandbox_value extends sandbox_multi
 
     // database fields only used for the value object
     // phrases (word or triple) group object for this value
-    private group $grp;
+    public group $grp;
 
     // the time of the database last update of any field
     // that may influence the calculated results
@@ -276,7 +293,7 @@ class sandbox_value extends sandbox_multi
      */
 
     /**
-     * all value user specific, that's why the user is always set
+     * all value user-specific, that's why the user is always set
      */
     function __construct(user $usr)
     {
@@ -285,12 +302,23 @@ class sandbox_value extends sandbox_multi
         $this->reset();
     }
 
-    function reset(): void
+    function reset(bool $keep_user = false): void
     {
-        parent::reset();
-        $this->set_grp(new group($this->user()));
+        parent::reset($keep_user);
+        $this->set_grp(new group($this->get_user()));
         $this->set_value(null);
         $this->set_last_update(null);
+    }
+
+    /**
+     * clone this object and all linked objects
+     * @return $this a complete clone including a clone of all child objects
+     */
+    function clone_all(): TextIdObject
+    {
+        $clone = parent::clone_all();
+        $clone->grp = clone $clone->grp;
+        return clone $clone;
     }
 
     /**
@@ -303,22 +331,87 @@ class sandbox_value extends sandbox_multi
      * @param bool $one_id_fld false if the unique database id is based on more than one field and due to that the database id should not be used for the object id
      * @return bool true if the user sandbox object is loaded and valid
      */
-    function row_mapper_multi(?array $db_row, string $ext, string $id_fld = '', bool $one_id_fld = true): bool
+    /**
+     * set the phrase group of a value or result from a database row
+     *
+     * a row of the group keyed tables carries the text group key, which encodes the phrase
+     * ids, whereas a row of a prime or main table carries one column per phrase id, so there
+     * the group is built from those columns; a row of a union of both kinds shows an empty
+     * key for the prime and main rows, which is why the key decides and not the table
+     *
+     * @param array $db_row the database row
+     * @param user_message $msg to report a key that cannot be decoded
+     * @param string $id_fld the name of the text group key field
+     * @param array $phr_id_flds the names of the phrase id fields of the prime and main tables
+     * @param bool $with_names false if the caller loads the phrase names of many rows with one query
+     * @return bool true if the row carries the text group key
+     */
+    function set_grp_by_row(
+        array        $db_row,
+        user_message $msg,
+        string       $id_fld,
+        array        $phr_id_flds,
+        bool         $with_names = true
+    ): bool
+    {
+        $key = $db_row[$id_fld] ?? null;
+        $has_key = ($key !== null and $key !== '' and $key !== 'null');
+        $grp = new group($this->get_user());
+        if ($has_key) {
+            if ($with_names) {
+                $grp->set_phrase_list_by_id($key, $msg);
+            }
+            $grp->set_id($key);
+        } else {
+            $phr_lst = new phrase_list($this->get_user());
+            foreach ($phr_id_flds as $fld_name) {
+                $id = $db_row[$fld_name] ?? 0;
+                if ($id != 0) {
+                    $phr_lst->add(new phrase($this->get_user(), $id));
+                }
+            }
+            $grp->set_id(new group_id()->get_id($phr_lst));
+            $grp->set_phrase_list($phr_lst);
+        }
+        $this->set_grp($grp);
+        return $has_key;
+    }
+
+    function row_mapper_multi(?array $db_row, user_message $msg, string $ext, string $id_fld = '', bool $one_id_fld = true): bool
     {
         $this->set_last_update(null);
-        return parent::row_mapper_multi($db_row, $id_fld);
+        return parent::row_mapper_multi($db_row, $msg, $ext, $id_fld, $one_id_fld);
     }
 
     /**
      * map a value api json to this model value object
      * @param array $api_json the api array with the values that should be mapped
+     * @param user_message $msg if the mapping is incomplete the human-readable message what happened and how to solve it
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $api_json): user_message
+    function api_mapper(array $api_json, user_message $msg): bool
     {
         if (array_key_exists(json_fields::LAST_UPDATE, $api_json)) {
-            $this->set_last_update($api_json[json_fields::LAST_UPDATE]);
+            $val = $api_json[json_fields::LAST_UPDATE];
+            if ($val instanceof DateTime or $val === null) {
+                $this->set_last_update($val);
+            } elseif (is_string($val) and $val !== '') {
+                try {
+                    $this->set_last_update(new DateTime($val));
+                } catch (\Throwable) {
+                    $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
+                        msg_id::VAR_VALUE => $val,
+                        msg_id::VAR_GROUP => $this->grp()->dsp_id()
+                    ]);
+                }
+            } else {
+                $msg->add(msg_id::IMPORT_VALUE_NOT_DATETIME, [
+                    msg_id::VAR_VALUE => is_scalar($val) ? (string)$val : gettype($val),
+                    msg_id::VAR_GROUP => $this->grp()->dsp_id()
+                ]);
+            }
         }
-        return parent::api_mapper($api_json);
+        return parent::api_mapper($api_json, $msg);
     }
 
 
@@ -326,10 +419,23 @@ class sandbox_value extends sandbox_multi
      * set and get
      */
 
-    function set_grp(group $grp): void
+    function set_grp(?group $grp): void
     {
-        $this->grp = $grp;
-        $this->set_id($grp->id());
+        if ($grp != null) {
+            $this->grp = $grp;
+            $this->id = $grp->id();
+        }
+    }
+
+    /**
+     * set the unique database id and the group id of a value or result
+     * e.g. so that the standard row can be loaded by the id into a fresh object
+     * @param int|string $id used in the row mapper and to set a dummy database id for unit tests
+     */
+    function set_id(int|string $id): void
+    {
+        $this->id = $id;
+        $this->grp()->set_id($id);
     }
 
     function grp(): group
@@ -343,8 +449,24 @@ class sandbox_value extends sandbox_multi
     }
 
     /**
+     * @return phrase_list the phrase list of the value
+     */
+    function phrase_list(): phrase_list
+    {
+        return $this->grp()->phrase_list();
+    }
+
+    /**
+     * @return array with the ids of the phrases
+     */
+    function ids(): array
+    {
+        return $this->phrase_list()->ids();
+    }
+
+    /**
      * remember the description of the value in the related phrase group object
-     * TODO check if the null value should be used to avoid overwriting the db value
+     * TODO Prio 2 check if the null value should be used to avoid overwriting the db value
      * @param string $txt the description of the value or null if
      */
     function set_description(string $txt): void
@@ -355,9 +477,9 @@ class sandbox_value extends sandbox_multi
     /**
      * @return string|null the description of the value, which is the description of the phrase group
      */
-    function description(): ?string
+    function get_description(): ?string
     {
-        return $this->grp()->description();
+        return $this->grp()->get_description();
     }
 
     /**
@@ -368,16 +490,16 @@ class sandbox_value extends sandbox_multi
      */
     function set_value(float|DateTime|string|null $val): void
     {
-        log_warning('set_value() function of sandbox_value object is expected to be overwritten');
+        log_missing_overwrite_warning('set_value', $this::class);
     }
 
     /**
      * interface function to get the numeric, time, text or geolocation value
      * @return float|DateTime|string|null the geolocation string
      */
-    function value(): float|DateTime|string|null
+    function get_value(): float|DateTime|string|null
     {
-        log_err('value() function of sandbox_value object is expected to be overwritten');
+        log_missing_overwrite('get_value', $this::class);
         return null;
     }
 
@@ -415,14 +537,23 @@ class sandbox_value extends sandbox_multi
      */
     function number(): float|string|null
     {
-        return $this->value();
+        return $this->get_value();
+    }
+
+    /**
+     * the impact of a value is the highest impact of the phrases it is assigned to
+     * @return float the system calculated impact used to sort the values by relevance
+     */
+    function impact(): float
+    {
+        return $this->grp()->phrase_list()->max_impact();
     }
 
     /**
      * to be overwritten by the child object
      * @return source|null the source of the value
      */
-    function source(): source|null
+    function get_source(): source|null
     {
         return null;
     }
@@ -519,7 +650,7 @@ class sandbox_value extends sandbox_multi
         } else {
             if ($this->is_main()) {
                 $grp_id = new group_id();
-                return group_id::TBL_EXT_PHRASE_ID . $grp_id->count($this->grp_id());
+                return group_id::TBL_EXT_PHRASE_ID . $grp_id->count($this->grp_key_id());
             } else {
                 return $this->grp()->table_extension();
             }
@@ -546,7 +677,7 @@ class sandbox_value extends sandbox_multi
             return $this->grp()->is_prime();
         } else {
             $grp_id = new group_id();
-            $nbr_of_ids = $grp_id->count($this->grp_id());
+            $nbr_of_ids = $grp_id->count($this->grp_key_id());
             if ($nbr_of_ids <= result_id::PRIME_PHRASES_STD) {
                 return true;
             } else {
@@ -561,7 +692,7 @@ class sandbox_value extends sandbox_multi
             return false;
         } else {
             $grp_id = new group_id();
-            $nbr_of_ids = $grp_id->count($this->grp_id());
+            $nbr_of_ids = $grp_id->count($this->grp_key_id());
             if ($nbr_of_ids > result_id::PRIME_PHRASES_STD
                 and $nbr_of_ids <= group_id::MAIN_PHRASES_STD) {
                 return true;
@@ -715,11 +846,11 @@ class sandbox_value extends sandbox_multi
     /**
      * create the sql statements for a set (standard, prime and big) tables
      * for one field type e.g. numeric value, text values
-     * TODO move the table types to an const array
+     * TODO Prio 2 move the table types to an const array
      *
      * @param sql_creator $sc
      * @param array $fld_par the parameters for the value field e.g. for a numeric field, text, time or geo
-     * @param array $fld_par_usr the user specific parameters for the value field
+     * @param array $fld_par_usr the user-specific parameters for the value field
      * @param string $ext_type the additional table extension for the field type
      * @param string $type_name the name of the value type
      * @param string $comment_overwrite
@@ -741,7 +872,7 @@ class sandbox_value extends sandbox_multi
         $sql_foreign = $sc->sql_separator();
 
         if ($type_name != $this::TYPE_TIME_SERIES) {
-            // standard prime: for values or results without user specific changes and for up to four prime phrases
+            // standard prime: for values or results without user-specific changes and for up to four prime phrases
             $sc->set_class($this::class, new sql_type_list(), $ext_type . self::TBL_EXT_STD . sql_type::PRIME->extension());
             $fields = array_merge($this::FLD_KEY_PRIME, $fld_par, $this::FLD_ALL_SOURCE);
             $tbl_comment = $this::TBL_COMMENT_STD . $type_class_name . $this::TBL_COMMENT_STD_PRIME_CONT;
@@ -749,7 +880,7 @@ class sandbox_value extends sandbox_multi
             $sql_index .= $sc->index_create($fields, true);
             $sql_foreign .= $sc->foreign_key_create($fields);
 
-            // standard main: for results without user specific changes and for up to e prime phrases
+            // standard main: for results without user-specific changes and for up to e prime phrases
             if ($this::class == result::class) {
                 $sc->set_class($this::class, new sql_type_list(), $ext_type . self::TBL_EXT_STD . sql_type::MAIN->extension());
                 $fields = array_merge(result_db::FLD_KEY_MAIN_STD, $fld_par, $this::FLD_ALL_SOURCE);
@@ -759,7 +890,7 @@ class sandbox_value extends sandbox_multi
                 $sql_foreign .= $sc->foreign_key_create($fields);
             }
 
-            // standard: for values or results without user specific changes and for up to 16 phrases
+            // standard: for values or results without user-specific changes and for up to 16 phrases
             $sc->set_class($this::class, new sql_type_list(), $ext_type . self::TBL_EXT_STD);
             $fields = array_merge(self::FLD_KEY, $fld_par, $this::FLD_ALL_SOURCE);
             $tbl_comment = $this::TBL_COMMENT_STD . $type_class_name . $this::TBL_COMMENT_STD_CONT;
@@ -779,12 +910,15 @@ class sandbox_value extends sandbox_multi
             $this::FLD_ALL_OWNER,
             sandbox::FLD_LST_ALL);
         if ($this::class == result::class) {
+            // not in the pure key value tables, whose results are never saved by a job (result::save_outdated)
+            $std_fields = array_merge($std_fields, result_db::FLD_ALL_OUTDATED);
             $std_usr_fields = array_merge(
                 $this::FLD_ALL_CHANGER,
                 $fld_par_usr,
                 $this::FLD_ALL_SOURCE,
                 $this::FLD_ALL_CHANGED,
-                sandbox::FLD_LST_ALL);
+                sandbox::FLD_LST_ALL,
+                result_db::FLD_ALL_OUTDATED);
         } else {
             $std_usr_fields = array_merge(
                 $this::FLD_ALL_CHANGER,
@@ -897,7 +1031,7 @@ class sandbox_value extends sandbox_multi
      * @param sql_creator $sc with the target db_type set
      * @param int|string $id the id of the value
      * @param ?sql_type $typ if known the value data type to preselect the table
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_id(
         sql_creator $sc,
@@ -914,7 +1048,7 @@ class sandbox_value extends sandbox_multi
      *
      * @param sql_creator $sc with the target db_type set
      * @param group $grp the id of the phrase group
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_grp(sql_creator $sc, group $grp): sql_par
     {
@@ -927,7 +1061,7 @@ class sandbox_value extends sandbox_multi
      *
      * @param sql_creator $sc with the target db_type set
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation e.g. standard
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_user_changes(
         sql_creator   $sc,
@@ -945,7 +1079,7 @@ class sandbox_value extends sandbox_multi
         $qp = new sql_par($this::class, $sc_par_lst->remove(sql_type::USER), '', $this->table_extension());
         $qp->name .= sql::NAME_EXT_USER_CONFIG;
         $sc->set_name($qp->name);
-        $sc->set_usr($this->user()->id());
+        $sc->set_usr($this->get_user()->id);
         $sc->set_fields($this->all_sandbox_fields());
 
         // get and set the prime db key list for this sandbox object
@@ -959,10 +1093,10 @@ class sandbox_value extends sandbox_multi
 
     /**
      * create an SQL statement to get all the users that have changed this value
-     * TODO overwrites the sandbox function
+     * TODO Prio 3 overwrites the sandbox function
      *
      * @param sql_creator $sc with the target db_type set
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_changer(sql_creator $sc): sql_par
     {
@@ -976,12 +1110,15 @@ class sandbox_value extends sandbox_multi
         $qp = new sql_par($this::class, new sql_type_list($sc_par_lst), $ext);
         $sc->set_class($this::class, new sql_type_list($sc_par_lst));
         $sc->set_name($qp->name);
-        $sc->set_usr($this->user()->id());
+        $sc->set_usr($this->get_user()->id);
         // overwrite the standard id field because e.g. prime values have a combined id field
         $sc->set_id_field($this->id_field());
-        $sc->set_fields(array(user::FLD_ID));
+        $sc->set_fields(array(user_db::FLD_ID));
         $this->load_sql_where_id($qp, $sc, true);
-        $sc->add_where(sql_db::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        if ($this->owner_id() > 0) {
+            $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
+        }
+        $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
 
@@ -991,9 +1128,10 @@ class sandbox_value extends sandbox_multi
     /**
      * if the object has been changed by someone else than the owner the user id is returned
      * but only return the user id if the user has not also excluded it
+     * @param user_message $msg to enrich with problems and suggested solutions
      * @returns int the user id of someone who has changed the object, but is not owner
      */
-    function changer(): int
+    function changer(user_message $msg): int
     {
         log_debug($this->dsp_id());
 
@@ -1001,11 +1139,11 @@ class sandbox_value extends sandbox_multi
 
         $user_id = 0;
         $db_con->set_class($this::class);
-        $db_con->set_usr($this->user()->id());
+        $db_con->set_usr($this->get_user()->id);
         $qp = $this->load_sql_changer($db_con->sql_creator());
-        $db_row = $db_con->get1($qp);
+        $db_row = $db_con->get1($qp, $msg);
         if ($db_row) {
-            $user_id = $db_row[user::FLD_ID];
+            $user_id = $db_row[user_db::FLD_ID];
         }
 
         log_debug('is ' . $user_id);
@@ -1017,7 +1155,7 @@ class sandbox_value extends sandbox_multi
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $query_name the unique name of the query e.g. id or name
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     protected function load_sql_by_grp_id(sql_creator $sc, string $query_name): sql_par
     {
@@ -1026,31 +1164,25 @@ class sandbox_value extends sandbox_multi
         $sc_par_lst->add($this->value_type());
         $id_ext = $this->table_extension();
         $qp = $this->load_sql_multi($sc, $query_name, $this::class, $sc_par_lst, '', $id_ext);
+        // the overlay row to load is the one of the user of this value, so set the user after
+        // load_sql_multi, because set_class takes the requesting user of the database connection,
+        // which would join the overlay row of another user and hide an existing user row
+        // (e.g. the exclude of a value would add a second user row, see sandbox_multi::save_user_row)
+        $sc->set_usr($this->get_user()->id());
         return $this->load_sql_set_where($qp, $sc, $id_ext);
-    }
-
-    /**
-     * load the value parameters for all users
-     * @param sql_par|null $qp the query parameter created by the function of the child object e.g. word->load_standard
-     * @return bool true if the standard object has been loaded
-     */
-    function load_standard(?sql_par $qp = null): bool
-    {
-        global $db_con;
-
-        $db_row = $db_con->get1($qp);
-        return $this->row_mapper_sandbox_multi($db_row, $qp->ext, true, false);
     }
 
     /**
      * create the SQL to load the single default value or result always by the id
      * the $sc fields must be set by the child function
      *
+     * @param int|string $id the unique group id
      * @param sql_creator $sc with the target db_type set
      * @param array $fld_lst list of fields either for the value or the result
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_standard_sql(
+    function load_sql_standard(
+        int|string  $id,
         sql_creator $sc,
         array       $fld_lst = []
     ): sql_par
@@ -1089,11 +1221,60 @@ class sandbox_value extends sandbox_multi
         $qp = new sql_par($this::class, $sc_par_lst, $ext, $id_ext);
         $sc->set_class($this::class, $sc_par_lst);
         $sc->set_name($qp->name);
-        $sc->set_usr($this->user()->id());
+        $sc->set_usr($this->get_user()->id);
         $sc->set_id_field($this->id_field());
-        $sc->set_fields(array(user::FLD_ID));
+        $sc->set_fields(array(user_db::FLD_ID));
 
         return $this->load_sql_set_where($qp, $sc, $id_ext);
+    }
+
+
+    /*
+     * select
+     */
+
+    /**
+     * to select the value or result if it matches all given phrase names
+     * @param array $names the phrase names for the selection
+     * @return bool true if this value is related to all phrase names
+     */
+    function match_all(array $names): bool
+    {
+        $result = true;
+        $phr_names = $this->grp()->phrase_list()->names();
+        foreach ($names as $name) {
+            if ($result) {
+                if (!in_array($name, $phr_names)) {
+                    $result = false;
+                }
+            }
+        }
+        return $result;
+    }
+
+
+    /*
+     * info
+     */
+
+    /**
+     * Create an object where only the vars are set
+     * where the var of this object differs from the var of the given object.
+     *
+     * @param sandbox_value|sandbox_multi|db_object_multi $std_obj the norm object as saved in the database
+     * @param sandbox_value|sandbox_multi|db_object_multi $result empty clone of the target user object
+     * @return sandbox_value|sandbox_multi|db_object_multi the object where only the vars are set that are changed compared to the given $obj
+     */
+    function delta(
+        sandbox_value|sandbox_multi|db_object_multi $std_obj,
+        sandbox_value|sandbox_multi|db_object_multi $result
+    ): sandbox_value|sandbox_multi|db_object_multi
+    {
+        parent::delta($std_obj, $result);
+        if ($std_obj->last_update !== $this->last_update) {
+            $result->last_update = $this->last_update;
+        }
+        return $result;
     }
 
 
@@ -1110,14 +1291,19 @@ class sandbox_value extends sandbox_multi
      */
     function fill(sandbox_value|db_object_multi $obj, user $usr_req): user_message
     {
-        $usr_msg = parent::fill($obj, $usr_req);
-        if ($obj->grp() != null) {
+        $msg = parent::fill($obj, $usr_req);
+        if ($this->grp() === null and $obj->grp() != null) {
             $this->set_grp($obj->grp());
         }
-        if ($obj->last_update() != null) {
+        // the group is never null after a reset, so the name given to the group is filled by the group;
+        // skipped after a conflict, because the id of the group is the id of the value reported above
+        if ($msg->is_ok()) {
+            $msg->merge($this->grp()->fill($obj->grp(), $usr_req));
+        }
+        if ($this->last_update() === null and $obj->last_update() != null) {
             $this->set_last_update($obj->last_update());
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -1140,33 +1326,34 @@ class sandbox_value extends sandbox_multi
     /**
      * create human-readable messages of the differences between the db id objects
      * @param sandbox_value|db_object_multi $obj which might be different to this db id object
+     * @param bool $ex_def if true exluding differences in fields with a defualt value like the type
      * @return user_message the human-readable messages of the differences between the db id objects
      */
-    function diff_msg(sandbox_value|db_object_multi $obj): user_message
+    function diff_msg(sandbox_value|db_object_multi $obj, bool $ex_def = false): user_message
     {
-        $usr_msg = parent::diff_msg($obj);
+        $msg = parent::diff_msg($obj, $ex_def);
         if ($this->grp_id() != $obj->grp_id()) {
-            $usr_msg->add_id_with_vars(msg_id::DIFF_GROUP, [
-                msg_id::VAR_VALUE => $obj->grp()->dsp_id(),
-                msg_id::VAR_VALUE_CHK => $this->grp()->dsp_id(),
+            $msg->add(msg_id::DIFF_GROUP, [
+                msg_id::VAR_GROUP => $obj->grp()->dsp_id(),
+                msg_id::VAR_GROUP_CHK => $this->grp()->dsp_id(),
                 msg_id::VAR_VAL_ID => $this->dsp_id(),
             ]);
         }
-        if ($this->value() != $obj->value()) {
-            $usr_msg->add_id_with_vars(msg_id::DIFF_VALUE, [
-                msg_id::VAR_VALUE => $obj->value(),
-                msg_id::VAR_VALUE_CHK => $this->value(),
+        if ($this->get_value() != $obj->get_value()) {
+            $msg->add(msg_id::DIFF_VALUE, [
+                msg_id::VAR_VALUE => $obj->get_value(),
+                msg_id::VAR_VALUE_CHK => $this->get_value(),
                 msg_id::VAR_VAL_ID => $this->dsp_id(),
             ]);
         }
         if ($this->value_type() != $obj->value_type()) {
-            $usr_msg->add_id_with_vars(msg_id::DIFF_VALUE_TYPE, [
+            $msg->add(msg_id::DIFF_VALUE_TYPE, [
                 msg_id::VAR_TYPE => $obj->value_type(),
                 msg_id::VAR_TYPE_CHK => $this->value_type(),
                 msg_id::VAR_VAL_ID => $this->dsp_id(),
             ]);
         }
-        return $usr_msg;
+        return $msg;
     }
 
     /**
@@ -1182,7 +1369,7 @@ class sandbox_value extends sandbox_multi
             if ($this::class == result::class) {
                 // results are always depending on a formula
                 $lst->add_field(
-                    formula_db::FLD_ID,
+                    formula_fields::FLD_ID,
                     $this->formula_id(),
                     sql_field_type::INT_SMALL
                 );
@@ -1208,7 +1395,7 @@ class sandbox_value extends sandbox_multi
             }
         } elseif ($this::class == result::class and $this->is_main()) {
             $lst->add_field(
-                formula_db::FLD_ID,
+                formula_fields::FLD_ID,
                 $this->formula_id(),
                 sql_field_type::INT_SMALL
             );
@@ -1225,7 +1412,9 @@ class sandbox_value extends sandbox_multi
                 log_err('the number if id fields and id values differ for ' . $this->dsp_id());
             } else {
                 foreach ($fld_lst as $key => $fld) {
-                    $id = null;
+                    // zero like the prime branch, because an unused phrase column of the row is 0
+                    // and "= null" would never select the row e.g. for the delete of the result
+                    $id = 0;
                     if (array_key_exists($key, $id_lst)) {
                         $id = $id_lst[$key];
                         $lst->add_field($fld, $id, sql_field_type::INT_SMALL);
@@ -1235,28 +1424,41 @@ class sandbox_value extends sandbox_multi
                 }
             }
         } else {
+            // the group is the key of a value, so use the same id as the prime branch above and as
+            // the table selection, never the object id, which can have lost the group id e.g. by a
+            // row mapper that has written the text group id to the int object id (see group::id_or_phrase_list_id)
+            // and the text key of a result that its source group has moved to a bigger table
+            $grp_key = $this->grp_key_id();
+            // a read without a key simply finds no row, but a write would add or change a row with
+            // the key 0, which no user can ever select again, so report the missing key
+            if (($grp_key === 0 or $grp_key === '')
+                and ($sc_par_lst->is_insert() or $sc_par_lst->is_update() or $sc_par_lst->is_delete())) {
+                log_err('the group id of ' . $this->dsp_id() . ' is missing, so the row cannot be written');
+            }
             if ($this->is_big()) {
                 $lst->add_field(
                     $this->id_field_group(),
-                    $this->id(),
+                    $grp_key,
                     sql_field_type::TEXT
                 );
             } else {
                 $lst->add_field(
                     $this->id_field_group(),
-                    $this->id(),
+                    $grp_key,
                     sql_field_type::KEY_512
                 );
             }
         }
         // for standard values the user id of the creator is taken from the change log
-        if (!$sc_par_lst->is_standard()) {
-            // TODO add the test case to change the user of a normal value
+        // and the delete of the excluded user rows is for all users and sources, because else the exclusion of another
+        // user is used again if a value with the same phrases is added later
+        if (!$sc_par_lst->is_standard() and !$sc_par_lst->exclude_sql()) {
+            // TODO Prio 2 add the test case to change the user of a normal value
             if ($sc_par_lst->is_insert() or $sc_par_lst->is_usr_tbl()) {
                 $lst->add_field(
-                    user::FLD_ID,
-                    $this->user()->id(),
-                    user::FLD_ID_SQL_TYP
+                    user_db::FLD_ID,
+                    $this->get_user()->id,
+                    user_db::FLD_ID_SQL_TYP
                 );
             }
             if ($sc_par_lst->is_usr_tbl()
@@ -1264,10 +1466,11 @@ class sandbox_value extends sandbox_multi
                     or $this::class == value_time::class
                     or $this::class == value_text::class
                     or $this::class == value_geo::class)) {
+                // a user value without source has a null source id, which must still match its row
                 $lst->add_field(
-                    source_db::FLD_ID,
-                    $this->source()?->id(),
-                    db_object_seq_id::FLD_ID_SQL_TYP
+                    source_fields::FLD_ID,
+                    $this->get_source()?->id(),
+                    sql_par_type::INT_NULL_SAFE
                 );
             }
         }
@@ -1286,23 +1489,23 @@ class sandbox_value extends sandbox_multi
         $result = $this->id_field_group();
         if ($this->is_prime()) {
             if ($this::class == result::class and $sc_par_lst->is_standard()) {
-                // TODO merge with result_db::FLD_KEY_PRIME ?
+                // TODO Prio 2 merge with result_db::FLD_KEY_PRIME ?
                 $id_fields = $this->id_fields_prime(1, result_id::PRIME_PHRASES_STD);
-                $result = array_merge([formula_db::FLD_ID], $id_fields);
+                $result = array_merge([formula_fields::FLD_ID], $id_fields);
             } else {
                 if ($this::class == result::class) {
-                    $result = array_merge([formula_db::FLD_ID], $this->id_fields_prime());
+                    $result = array_merge([formula_fields::FLD_ID], $this->id_fields_prime());
                 } else {
                     $result = $this->id_fields_prime();
                 }
             }
         } elseif ($this->is_main()) {
             if ($this::class == result::class and $sc_par_lst->is_standard()) {
-                // TODO merge with result_db::FLD_KEY_PRIME ?
+                // TODO Prio 2 merge with result_db::FLD_KEY_PRIME ?
                 $id_fields = $this->id_fields_main(1, group_id::MAIN_PHRASES_STD);
-                $result = array_merge([formula_db::FLD_ID], $id_fields);
+                $result = array_merge([formula_fields::FLD_ID], $id_fields);
             } else {
-                $result = array_merge([formula_db::FLD_ID], $this->id_fields_main());
+                $result = array_merge([formula_fields::FLD_ID], $this->id_fields_main());
             }
         }
         return $result;
@@ -1347,29 +1550,6 @@ class sandbox_value extends sandbox_multi
     }
 
     /**
-     * @param bool $usr_tbl true if also the user group id field should be returned
-     * @param bool $usr_only true if only the user table field should be returned
-     * @return string|array with the id field for a none prime value
-     */
-    function id_field_group(bool $usr_tbl = false, bool $usr_only = false): string|array
-    {
-        $lib = new library();
-        $fld_name = $lib->class_to_name(group::class) . sql_db::FLD_EXT_ID;
-        if (!$usr_tbl) {
-            if ($usr_only) {
-                return sql_db::TBL_USER_PREFIX . $fld_name;
-            } else {
-                return $fld_name;
-            }
-        } else {
-            $id_fields = array();
-            $id_fields[] = $fld_name;
-            $id_fields[] = sql_db::TBL_USER_PREFIX . $fld_name;
-            return $id_fields;
-        }
-    }
-
-    /**
      * set the id field based on the given table type
      * used for list load queries where the id if not yet set
      * @param sql_type $tbl_typ the table type that should be used for the id field selection
@@ -1390,11 +1570,6 @@ class sandbox_value extends sandbox_multi
         }
     }
 
-    function phrase_list(): phrase_list
-    {
-        return $this->grp()->phrase_list();
-    }
-
 
     /*
      * load
@@ -1402,16 +1577,21 @@ class sandbox_value extends sandbox_multi
 
     /**
      * dummy function to be overwritten by the child value or result objects
-     * @param group $grp
+     * @param group $grp the group to select the values
+     * @param user_message $msg to collect any errors during load to present them to the user
      * @param bool $by_source set to true to force the selection e.g. by source phrase group id
      * @return bool true if the value or result has been loaded
      */
-    function load_by_grp(group $grp, bool $by_source = false): bool
+    function load_by_grp(group $grp, user_message $msg, bool $by_source = false): bool
     {
-        return true;
+        $msg->add_err(msg_id::MISSING_FUNCTION_OVERWRITE, [
+            msg_id::VAR_FUNCTION_NAME => 'load_by_grp',
+            msg_id::VAR_CLASS_NAME => $this::class
+        ]);
+        return false;
     }
 
-    function load_phrases(): void
+    function load_phrases(user_message $msg): void
     {
         log_err('the load_phrases function is expected to be overwritten by the child class');
     }
@@ -1429,25 +1609,32 @@ class sandbox_value extends sandbox_multi
     /**
      * load a value by the phrase ids
      * @param array $names with the word of triple names
-     * @param  phrase_list|null $phr_lst with the cache of the phrases already loaded
+     * @param phrase_list|null $phr_lst with the cache of the phrases already loaded
      * @return int the id of the object found and zero if nothing is found
      */
-    function load_by_names(array $names, phrase_list $phr_lst = null): int
+    function load_by_names(array $names, user_message $msg, ?phrase_list $phr_lst = null): int
     {
-        $load_lst = new phrase_list($this->user());
+        $load_lst = new phrase_list($this->get_user());
         if ($phr_lst == null) {
-            $load_lst->load_by_names($names);
+            $load_lst->load_by_names($names, $msg);
         } else {
             foreach ($names as $name) {
-                $phr = $phr_lst->get_by_name($name);
+                $phr = $phr_lst->get_by_name($name, $msg);
                 if ($phr == null) {
-                    $phr = new phrase($this->user());
-                    $phr->load_by_name($name);
+                    $phr = new phrase($this->get_user());
+                    $phr->load_by_name($name, $msg);
                 }
                 $load_lst->add($phr);
             }
         }
-        return $this->load_by_grp($load_lst->get_grp_id());
+        // a value without phrases has no group, so the user is told which names are not found
+        if ($load_lst->is_empty()) {
+            $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => implode(', ', $names)]);
+            $result = 0;
+        } else {
+            $result = $this->load_by_grp($load_lst->get_grp_id($msg), $msg);
+        }
+        return $result;
     }
 
 
@@ -1458,30 +1645,58 @@ class sandbox_value extends sandbox_multi
     /**
      * create the array for the api message
      * which is on this level the same as the export json array
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
-        $vars = parent::api_json_array($typ_lst, $usr);
+        $vars = parent::api_json_array($typ_lst, $msg, $usr);
 
-        if ($typ_lst->no_key_fill()) {
-            $vars[json_fields::ID] = $this->grp()->id(true);
-        } else {
-            $vars[json_fields::ID] = $this->grp()->id();
-        }
-        if ($this->description() != null) {
-            $vars[json_fields::DESCRIPTION] = $this->description();
+        if (is_array($typ_lst)) {
+            $typ_lst = new api_type_list($typ_lst);
         }
 
-        if ($typ_lst->include_phrases()) {
+        $vars[json_fields::ID] = $this->grp()->id();
+        if ($this->get_description() != null) {
+            $vars[json_fields::DESCRIPTION] = $this->get_description();
+        }
+
+        // a page request (incl_related) needs them too, because the page title links the phrases
+        if ($typ_lst->include_phrases() or $typ_lst->phrase_names() or $typ_lst->incl_related()) {
+            // prime and main values carry only the phrase ids, so load the names
+            // from the group id before serializing them e.g. for the value page title
+            if (!$this->grp()->phrase_list()->loaded()) {
+                $this->grp()->load_phrase_names($msg);
+                // with the from and to of its triples e.g. to head a column by one part
+                $this->grp()->phrase_list()->load_triple_sides($msg);
+            }
             $phr_lst = $this->grp()->phrase_list();
-            $vars[json_fields::PHRASES] = $phr_lst->api_json_array($typ_lst);
+            $vars[json_fields::PHRASES] = $phr_lst->api_json_array($this->phrase_typ_lst($typ_lst), $msg);
         }
 
         return $vars;
 
+    }
+
+    /**
+     * the api message configuration for the phrases of this value: a page request (incl_related)
+     * is for this value and not for its phrases, so the phrases are sent with their names and
+     * the names of the triple sides, but without e.g. the related values of each phrase, which
+     * for a common phrase like EUR are a big part of all values of the pod
+     *
+     * @param api_type_list $typ_lst the configuration of the api message of this value
+     * @return api_type_list the configuration for the phrases of this value
+     */
+    protected function phrase_typ_lst(api_type_list $typ_lst): api_type_list
+    {
+        $phr_typ_lst = clone $typ_lst;
+        if ($phr_typ_lst->remove(api_types::INCL_RELATED)) {
+            // the page shows the phrase names and the sides of the triples like a phrase request
+            $phr_typ_lst->add(api_types::INCL_PHRASES);
+        }
+        return $phr_typ_lst;
     }
 
 
@@ -1490,43 +1705,48 @@ class sandbox_value extends sandbox_multi
      */
 
     /**
+     * @return bool true if only the own fields of the user are left, which only a value can have (see value_base)
+     */
+    function is_own_only(): bool
+    {
+        return false;
+    }
+
+    /**
      * create an array with the export json fields
+     * @param user_message $msg to collect the export errors
+     * @param export_type_list|array $exp_typ define the export format
      * @param bool $do_load to switch off the database load for unit tests
      * @return array the filled array used to create the user export json
      */
-    function export_json(bool $do_load = true): array
+    function export_json(user_message $msg, export_type_list|array $exp_typ = [], bool $do_load = true): array
     {
-        $vars = parent::export_json($do_load);
+        $vars = parent::export_json($msg, $exp_typ, $do_load);
 
-        // reload the value parameters
+        // reload the value parameters by the own id, which is the group id of a value, but not of a
+        // result: a result is one of the results of its group and has its own key and table
         if ($do_load) {
-            $this->load_by_grp($this->grp());
-            $this->load_phrases();
-        }
-
-        // add the words
-        $wrd_lst = array();
-        if (!$this->phrase_list()->is_empty()) {
-            if (!$this->wrd_lst()->is_empty()) {
-                foreach ($this->wrd_lst()->lst() as $wrd) {
-                    $wrd_lst[] = $wrd->name();
-                }
-                if (count($wrd_lst) > 0) {
-                    $vars[json_fields::WORDS] = $wrd_lst;
-                }
+            $own_only = $this->is_own_only();
+            $this->load_by_id($this->id(), $msg);
+            // the reload has read the private fields of the owner again
+            if ($own_only) {
+                $this->reduce_to_readable($this->get_user(), $msg);
             }
+            $this->load_phrases($msg);
         }
 
-        // add the triples
-        $triples_lst = array();
+        // add all phrases (words and triples) under "words" so that the export matches the
+        // import format, where a value lists its whole phrase group in a single "words" array
+        $phr_names = array();
         if (!$this->phrase_list()->is_empty()) {
-            if (!$this->trp_lst()->is_empty()) {
-                foreach ($this->trp_lst()->lst() as $trp) {
-                    $triples_lst[] = $trp->name();
-                }
-                if (count($triples_lst) > 0) {
-                    $vars[json_fields::TRIPLES] = $triples_lst;
-                }
+            foreach ($this->wrd_lst()->lst() as $wrd) {
+                $phr_names[] = $wrd->name();
+            }
+            foreach ($this->trp_lst()->lst() as $trp) {
+                $phr_names[] = $trp->name();
+            }
+            if (count($phr_names) > 0) {
+                $vars[json_fields::WORDS] = $phr_names;
             }
         }
 
@@ -1543,71 +1763,33 @@ class sandbox_value extends sandbox_multi
      * for all not named objects like links, this function is overwritten
      * e.g. that the user can see "added formula 'scale millions' to word 'mio'"
      * @param change|change_value $log with the target table set
+     * @param user_message $msg to report a failed change log write to the requesting user
      * @return change|change_value with the log id set
      */
-    protected function log_add_common(change|change_value $log): change|change_value
+    protected function log_add_common(change|change_value $log, user_message $msg): change|change_value
     {
         log_debug($this->dsp_id());
-        $log->set_action(change_actions::ADD);
-        $log->set_field(change_fields::FLD_NUMERIC_VALUE);
-        $log->group_id = $this->grp_id();
+        $log->set_action(change_actions::ADD, $msg);
+        $log->set_field(change_fields::FLD_NUMERIC_VALUE, $msg);
+        // the log names the row by the same group id as the write (see grp_key_id)
+        $log->group_id = $this->grp_key_id();
         $log->old_value = null;
-        $log->new_value = $this->value();
+        $log->new_value = $this->get_value();
 
         $log->row_id = 0;
-        $log->add();
+        $log->add($msg);
 
         return $log;
     }
 
     /**
-     * TODO create and use change_log_value
+     * TODO Prio 2 create and use change_log_value
      * @return change
      */
     function log_add_value(): change
     {
-        return new change($this->user());
+        return new change($this->get_user());
     }
-
-    /**
-     * set the log entry parameter to delete an object
-     * @returns change_link with the object presets e.g. th object name
-     */
-    function log_del(): change
-    {
-        log_debug($this->dsp_id());
-        $lib = new library();
-
-        $log = new change($this->user());
-        $log->set_action(change_actions::DELETE);
-        $class = $lib->class_to_name($this::class);
-        $log->set_table($class . sql_db::TABLE_EXTENSION);
-        $log->set_field(change_fields::FLD_NUMERIC_VALUE);
-        $log->old_value = $this->value();
-        $log->new_value = null;
-
-        $log->row_id = $this->id();
-        $log->add();
-
-        return $log;
-    }
-
-    /**
-     * updated the object id fields (e.g. for a word or formula the name, and for a link the linked ids)
-     * should only be called if the user is the owner and nobody has used the display component link
-     * @param sql_db $db_con the active database connection
-     * @param sandbox_multi $db_rec the database record before the saving
-     * @param sandbox_multi $std_rec the database record defined as standard because it is used by most users
-     * @returns string either the id of the updated or created source or a message to the user with the reason, why it has failed
-     * @throws Exception
-     */
-    function save_id_fields(sql_db $db_con, sandbox_multi $db_rec, sandbox_multi $std_rec): string
-    {
-        $lib = new library();
-        $class_name = $lib->class_to_name($this::class);
-        return 'The user sandbox save_id_fields does not support changing the phrase for ' . $class_name;
-    }
-
 
     /**
      * the common part of the sql statement creation for insert and update statements
@@ -1637,7 +1819,7 @@ class sandbox_value extends sandbox_multi
      * @param sql_creator $sc with the target db_type set
      * @param sandbox_value $db_obj the value object with the database values before the update
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL insert statement, the name of the SQL statement, and the parameter list
      */
     function sql_update_value(sql_creator $sc, sandbox_value $db_obj, sql_type_list $sc_par_lst): sql_par
     {
@@ -1645,7 +1827,7 @@ class sandbox_value extends sandbox_multi
         $qp->name .= sql::NAME_SEP . sql_creator::FILE_UPDATE;
         $sc->set_name($qp->name);
         // get the fields and values that have been changed and needs to be updated in the database
-        // TODO fix it
+        // TODO Prio 1 fix it
         $fld_val_typ_lst = $this->db_changed($db_obj);
         $fvt_lst = new sql_par_field_list();
         $fvt_lst->set($fld_val_typ_lst);
@@ -1653,90 +1835,6 @@ class sandbox_value extends sandbox_multi
         $values = $sc->get_values($fld_val_typ_lst);
         $qp->par = $values;
         return $qp;
-    }
-
-    /**
-     * actually update a field in the main database record or the user sandbox
-     * the usr id is taken into account in sql_db->update (maybe move outside)
-     *
-     * for values the log should show to the user just which value has been changed
-     * but the technical log needs to remember in which actual table the change has been saved
-     *
-     * @param sql_db $db_con the active database connection that should be used
-     * @param change|change_value|change_link $log the log object to track the change and allow a rollback
-     * @return string an empty string if everything is fine or the message that should be shown to the user
-     */
-    function save_field_user(
-        sql_db                          $db_con,
-        change|change_value|change_link $log
-    ): string
-    {
-        $result = '';
-        $sc = $db_con->sql_creator();
-
-        if ($log->new_id > 0) {
-            $new_value = $log->new_id;
-            $std_value = $log->std_id;
-        } else {
-            $new_value = $log->new_value;
-            $std_value = $log->std_value;
-        }
-        $ext = $this->table_extension();
-        if ($log->add()) {
-            if ($this->can_change()) {
-                $sql_fld_typ = $sc->get_sql_par_type($new_value);
-                if ($new_value == $std_value) {
-                    if ($this->has_usr_cfg()) {
-                        $msg = 'remove user change of ' . $log->field();
-                        log_debug($msg);
-                        $db_con->set_class($this::class, true, $ext);
-                        $db_con->set_usr($this->user()->id());
-                        $fvt_lst = new sql_par_field_list();
-                        $fvt_lst->add_field($log->field(), null, sql_par_type::CONST);
-                        $qp = $this->sql_update_fields($db_con->sql_creator(), $fvt_lst);
-                        $usr_msg = $db_con->update($qp, $msg);
-                        $result = $usr_msg->get_message();
-                    }
-                    $this->del_usr_cfg_if_not_needed(); // don't care what the result is, because in most cases it is fine to keep the user sandbox row
-                } else {
-                    $msg = 'update of ' . $log->field() . ' to ' . $new_value;
-                    log_debug($msg);
-                    $db_con->set_class($this::class, false, $ext);
-                    $db_con->set_usr($this->user()->id());
-                    $fvt_lst = new sql_par_field_list();
-                    $fvt_lst->add_field($log->field(), $new_value, $sql_fld_typ);
-                    $qp = $this->sql_update_fields($db_con->sql_creator(), $fvt_lst);
-                    $usr_msg = $db_con->update($qp, $msg);
-                    $result = $usr_msg->get_message();
-                }
-            } else {
-                if (!$this->has_usr_cfg()) {
-                    if (!$this->add_usr_cfg()) {
-                        $result = 'creation of user sandbox for ' . $log->field() . ' failed';
-                    }
-                }
-                if ($result == '') {
-                    $db_con->set_class($this::class, true, $ext);
-                    $db_con->set_usr($this->user()->id());
-                    $sql_fld_typ = $sc->get_sql_par_type($new_value);
-                    $fvt_lst = new sql_par_field_list();
-                    if ($new_value == $std_value) {
-                        $msg = 'remove user change of ' . $log->field();
-                        log_debug($msg);
-                        $fvt_lst->add_field($log->field(), Null, $sql_fld_typ);
-                    } else {
-                        $msg = 'update of ' . $log->field() . ' to ' . $new_value;
-                        log_debug($msg);
-                        $fvt_lst->add_field($log->field(), $new_value, $sql_fld_typ);
-                    }
-                    $qp = $this->sql_update_fields($db_con->sql_creator(), $fvt_lst, new sql_type_list([sql_type::USER]));
-                    $usr_msg = $db_con->update($qp, $msg);
-                    $result = $usr_msg->get_message();
-                    $this->del_usr_cfg_if_not_needed(); // don't care what the result is, because in most cases it is fine to keep the user sandbox row
-                }
-            }
-        }
-        return $result;
     }
 
 
@@ -1748,11 +1846,13 @@ class sandbox_value extends sandbox_multi
      * create the sql statement to add a new value or result to the database
      *
      * @param sql_creator $sc with the target db_type set
+     * @param user_message $msg collect the messages for the user
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL insert statement, the name of the SQL statement, and the parameter list
      */
     function sql_insert(
         sql_creator   $sc,
+        user_message  $msg,
         sql_type_list $sc_par_lst = new sql_type_list()
     ): sql_par
     {
@@ -1764,23 +1864,25 @@ class sandbox_value extends sandbox_multi
         $db_row = $this->cloned(null);
         // get a list of all fields that could potentially be updated
         $all_fields = $this->db_fields_all();
-        return $this->sql_write($sc, $db_row, $all_fields, $sc_par_lst_used);
+        return $this->sql_write($sc, $db_row, $all_fields, $msg, $sc_par_lst_used);
     }
 
     /**
      * create the sql statement to update a value or result in the database
-     * TODO move the code to an object used by sandbox and sandbox_value
+     * TODO Prio 2 move the code to an object used by sandbox and sandbox_value
      *
      * @param sql_creator $sc with the target db_type set
      * @param sandbox_value $db_row the sandbox object with the database values before the update
+     * @param user_message $msg collect the messages for the user
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @return sql_par|null the SQL insert statement, the name of the SQL statement, and the parameter list
      */
     function sql_update(
         sql_creator   $sc,
         sandbox_value $db_row,
+        user_message  $msg,
         sql_type_list $sc_par_lst = new sql_type_list()
-    ): sql_par
+    ): sql_par|null
     {
         // clone the parameter list to avoid changing the given list
         $sc_par_lst_used = clone $sc_par_lst;
@@ -1788,7 +1890,7 @@ class sandbox_value extends sandbox_multi
         $sc_par_lst_used->add(sql_type::UPDATE);
         // get a list of all fields that could potentially be updated
         $all_fields = $this->db_fields_all();
-        return $this->sql_write($sc, $db_row, $all_fields, $sc_par_lst_used);
+        return $this->sql_write($sc, $db_row, $all_fields, $msg, $sc_par_lst_used);
     }
 
     /**
@@ -1798,7 +1900,7 @@ class sandbox_value extends sandbox_multi
      * @param sql_creator $sc with the target db_type set
      * @param sql_par_field_list $fvt_lst list of field names, values and sql types additional to the standard id and name fields
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL insert statement, the name of the SQL statement, and the parameter list
      */
     function sql_update_fields(
         sql_creator        $sc,
@@ -1816,7 +1918,7 @@ class sandbox_value extends sandbox_multi
         $id_ext = $this->table_extension();
 
         // get the sql name extension to make the name unique based on the fields that should be updated
-        // TODO replace with the number base notation
+        // TODO Prio 2 replace with the number base notation
         $lib = new library();
         $ext = implode(sql::NAME_SEP, $lib->sql_name_shorten($fvt_lst->names()));
         if ($ext != '') {
@@ -1826,23 +1928,13 @@ class sandbox_value extends sandbox_multi
         $qp = $this->sql_common($sc, $sc_par_lst, $ext, $id_ext);
         // use the query name for the sql creation
         $sc->set_name($qp->name);
-        // the value might have more than one unique db key
-        $id_fields = $this->sql_id_fields();
-        // get the db key values related to the db prime key
-        $id_lst = $this->sql_id_val($id_fields);
-        // add the user id if a user specific value should be saved
-        if ($sc_par_lst->is_usr_tbl()) {
-            if (!is_array($id_fields)) {
-                $id_fields = [$id_fields];
-            }
-            $id_fields[] = user::FLD_ID;
-            if (!is_array($id_lst)) {
-                $id_lst = [$id_lst];
-            }
-            $id_lst[] = $this->user()->id();
+        // the key has the user id if a user-specific value should be saved, but not for the rows of all users (USER_TBL)
+        $key_par_lst = new sql_type_list([sql_type::UPDATE]);
+        if ($sc_par_lst->is_usr_tbl_and_select()) {
+            $key_par_lst->add(sql_type::USER);
         }
         // finally actually create the sql
-        $qp->sql = $sc->create_sql_update($id_fields, $id_lst, $fvt_lst);
+        $qp->sql = $sc->create_sql_update_fvt($this->id_fvt_lst($key_par_lst), $fvt_lst);
         // and remember the parameters used
         $qp->par = $sc->par_values();
         return $qp;
@@ -1850,14 +1942,16 @@ class sandbox_value extends sandbox_multi
 
     /**
      * create the sql statement to delete a value in the database
-     * TODO check if user specific overwrites can be deleted
+     * TODO Prio 2 check if user-specific overwrites can be deleted
      *
      * @param sql_creator $sc with the target db_type set
+     * @param user_message $msg the user message object that collects any issues during the sql creation
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL insert statement, the name of the SQL statement, and the parameter list
      */
     function sql_delete(
         sql_creator   $sc,
+        user_message  $msg,
         sql_type_list $sc_par_lst = new sql_type_list()
     ): sql_par
     {
@@ -1873,16 +1967,21 @@ class sandbox_value extends sandbox_multi
         $id_ext = $this->grp()->table_extension();
         // get the prime db key list for this sandbox object
         $fvt_lst_id = $this->id_fvt_lst($sc_par_lst_used);
+        // a logged delete of a value without a number logs no old value (sql_creator::sql_func_log_value), so its
+        // function has a parameter less and needs a name of its own, because a connection creates a function only
+        // once by its name (sql_db::has_query)
+        $is_no_value = ($sc_par_lst_used->incl_log() and $this->get_value() === null);
+        $ext = $is_no_value ? sql::NAME_EXT_NO_VALUE : '';
 
         // create the main query parameter object and set the query name
-        $qp = $this->sql_common($sc, $sc_par_lst_used, '', $id_ext);
+        $qp = $this->sql_common($sc, $sc_par_lst_used, $ext, $id_ext);
         $sc->set_name($qp->name);
         if ($sc_par_lst_used->incl_log()) {
             // log functions must always use named parameters
             $sc_par_lst_used->add(sql_type::NAMED_PAR);
-            $qp = $this->sql_delete_and_log($sc, $qp, $fvt_lst_id, $sc_par_lst_used);
+            $qp = $this->sql_delete_and_log($sc, $qp, $fvt_lst_id, $msg, $sc_par_lst_used);
         } else {
-            // TODO add test fpr !$sc_par_lst_used->exclude_sql()
+            // TODO Prio 2 add test fpr !$sc_par_lst_used->exclude_sql()
             $qp->sql = $sc->create_sql_delete_fvt($fvt_lst_id, $sc_par_lst_used);
             // and remember the parameters used
             $qp->par = $sc->par_values();
@@ -1897,12 +1996,14 @@ class sandbox_value extends sandbox_multi
      * @param sql_par $qp the query parameter with the name already set
      * @param sql_par_field_list $fvt_lst_id name, value and type of the id field (or list of field names)
      * @param sql_type_list $sc_par_lst
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return sql_par
      */
     private function sql_delete_and_log(
         sql_creator        $sc,
         sql_par            $qp,
         sql_par_field_list $fvt_lst_id,
+        user_message       $msg,
         sql_type_list      $sc_par_lst = new sql_type_list()
     ): sql_par
     {
@@ -1927,23 +2028,25 @@ class sandbox_value extends sandbox_multi
         $fvt_lst_log = new sql_par_field_list();
 
         // add the change action field to the field list for the log entries
-        global $cng_act_cac;
+        global $sys;
         $fvt_lst_log->add_field(
             change_action::FLD_ID,
-            $cng_act_cac->id(change_actions::DELETE),
+            $sys->typ_lst->cng_act->id(change_actions::DELETE),
             type_object::FLD_ID_SQL_TYP
         );
 
         // get the fields for the value log entry
-        $fvt_lst_log->add_field(group::FLD_ID, $this->grp()->id());
+        $fvt_lst_log->add_field(group_fields::FLD_ID, $this->grp()->id);
+        // the removed value is logged as the old value
+        $fvt_lst_log->add_field($this::FLD_VALUE, $this->get_value(), $this->sql_field_type());
 
         // for standard prime values add the user only for the log
         if ($sc_par_lst->is_standard() and $sc_par_lst->is_prime()) {
-            $fvt_lst_log->add_field(user::FLD_ID, $this->user_id(), sql_par_type::INT);
+            $fvt_lst_log->add_field(user_db::FLD_ID, $this->get_user_id(), sql_par_type::INT);
         }
 
         // create the log entry for the value
-        $qp_log = $sc->sql_func_log_value($this, $this->user(), $fvt_lst_log, $sc_par_lst_log);
+        $qp_log = $sc->sql_func_log_value($this, $this->get_user(), $fvt_lst_log, $sc_par_lst_log, $msg);
         $sql .= ' ' . $qp_log->sql;
 
         // list of parameters actually used in order of the function usage
@@ -1983,47 +2086,11 @@ class sandbox_value extends sandbox_multi
         // merge all together and create the function
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
+        $qp->par = $par_lst_out->values();
 
-        $call_val_str = $par_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
-    }
-
-    /**
-     * @return string|array with the id field name or with the array of id fields
-     */
-    private function sql_id_fields(): string|array
-    {
-        if ($this->grp()->is_prime()) {
-            return $this->grp()->id_names(true);
-        } else {
-            return $this->id_field();
-        }
-    }
-
-    /**
-     * @param string|array $id_fields the id field name or with the array of id fields
-     * @return int|string|array with the unique db key or with the array of keys that in combination are unique
-     */
-    private function sql_id_val(string|array $id_fields): int|string|array
-    {
-        $id = $this->id();
-        if (is_array($id_fields)) {
-            $grp_id = new group_id();
-            $id_lst = $grp_id->get_array($id, true);
-            foreach ($id_lst as $key => $value) {
-                if ($value == null) {
-                    $id_lst[$key] = 0;
-                }
-            }
-        } else {
-            $id_lst = $id;
-        }
-        return $id_lst;
+        // create the prepared function call
+        // the values are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $par_lst_out);
     }
 
 
@@ -2032,7 +2099,7 @@ class sandbox_value extends sandbox_multi
      */
 
     /**
-     * list of all fields that can be changed by the user in this object
+     * list of all fields that can be changed by the user in this object.
      * the last_update field is excluded here because this is an internal only field
      *
      * @param sql_type_list $sc_par_lst only used for link objects
@@ -2040,27 +2107,25 @@ class sandbox_value extends sandbox_multi
      */
     function db_fields_all(sql_type_list $sc_par_lst = new sql_type_list()): array
     {
+        $fields = parent::db_fields_all($sc_par_lst);
         if ($this->is_prime() or $this->is_main()) {
-            $fields = $this->grp()->id_names();
+            $fields = array_merge($fields, $this->grp()->id_names());
         } else {
-            $fields = [group::FLD_ID];
-        }
-        if (!$sc_par_lst->is_standard()) {
-            $fields[] = user::FLD_ID;
+            $fields[] = group_fields::FLD_ID;
         }
         if ($this->is_numeric()) {
             $fields[] = self::FLD_VALUE;
         } elseif ($this->is_time_value()) {
-            $fields[] = value_db::FLD_VALUE_TIME;
+            $fields[] = value_fields::FLD_VALUE_TIME;
         } elseif ($this->is_text_value()) {
-            $fields[] = value_db::FLD_VALUE_TEXT;
+            $fields[] = value_fields::FLD_VALUE_TEXT;
         } elseif ($this->is_geo_value()) {
-            $fields[] = value_db::FLD_VALUE_GEO;
+            $fields[] = value_fields::FLD_VALUE_GEO;
         } else {
             $fields[] = self::FLD_VALUE;
         }
         if (!$sc_par_lst->is_standard()) {
-            $fields[] = self::FLD_LAST_UPDATE;
+            $fields[] = fields::FLD_LAST_UPDATE;
         }
         return $fields;
     }
@@ -2070,25 +2135,42 @@ class sandbox_value extends sandbox_multi
      * the last_update field is excluded here because this is an internal only field
      *
      * @param sandbox_multi|sandbox_value $sbx the same value sandbox as this to compare which fields have been changed
+     * @param user_message $msg the user message object that collects any issues during the sql creation
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @return sql_par_field_list with the field names of the object and any child object
      */
+    /**
+     * the key fields of an insert as the group of this value or result gives them
+     * @param user_message $msg to collect the problems of the key creation
+     * @return sql_par_field_list the key fields of the insert statement
+     */
+    protected function id_fvt_insert(user_message $msg): sql_par_field_list
+    {
+        if ($this::class == result::class and $this->is_main()) {
+            $lst = $this->grp()->id_fvt_main($msg);
+        } else {
+            $lst = $this->grp()->id_fvt($msg);
+        }
+        return $lst;
+    }
+
     function db_fields_changed(
         sandbox_multi|sandbox_value $sbx,
+        user_message                $msg,
         sql_type_list               $sc_par_lst = new sql_type_list()
     ): sql_par_field_list
     {
-        global $cng_fld_cac;
+        global $sys;
 
         $sc = new sql_creator();
         $do_log = $sc_par_lst->incl_log();
         $usr_tbl = $sc_par_lst->is_usr_tbl();
         $is_insert = $sc_par_lst->is_insert();
         $is_update = $sc_par_lst->is_update();
-        $table_id = $sc->table_id($this::class);
+        $table_id = $sc->table_id($this::class, $sc_par_lst);
 
         /*
-         * TODO check if sandbox named function match this logic
+         * TODO Prio 2 check if sandbox named function match this logic
          * if insert always add user as long as not standard
          * on update the user is only used for the where condition
          */
@@ -2096,111 +2178,108 @@ class sandbox_value extends sandbox_multi
         $lst = new sql_par_field_list();
 
         if ($is_insert) {
-            if ($this::class == result::class and $this->is_main()) {
-                $lst = $this->grp()->id_fvt_main();
-            } else {
-                $lst = $this->grp()->id_fvt();
-            }
+            $lst = $this->id_fvt_insert($msg);
         }
+        $lst->merge(parent::db_fields_changed($sbx, $msg, $sc_par_lst));
         if (!$sc_par_lst->is_standard()) {
             if ($is_insert) {
                 $lst->add_user($this, $sbx, $do_log, $table_id);
             }
         }
-        // TODO check that all numeric fields are checked with !== to force writing the value zero
+        // TODO Prio 1 check that all numeric fields are checked with !== to force writing the value zero
         if ($this->is_numeric()) {
-            if ($sbx->value() !== $this->value()) {
+            if ($sbx->get_value() !== $this->get_value()) {
                 if ($do_log) {
                     $lst->add_field(
                         sql::FLD_LOG_FIELD_PREFIX . self::FLD_VALUE,
-                        $cng_fld_cac->id($table_id . self::FLD_VALUE),
+                        $sys->typ_lst->cng_fld->id($table_id . self::FLD_VALUE),
                         change::FLD_FIELD_ID_SQL_TYP
                     );
                 }
                 if ($is_update) {
                     $lst->add_field(
                         self::FLD_VALUE,
-                        $this->value(),
+                        $this->get_value(),
                         sql_field_type::NUMERIC_FLOAT,
-                        $sbx->value()
+                        $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
                         self::FLD_VALUE,
-                        $this->value(),
+                        $this->get_value(),
                         sql_field_type::NUMERIC_FLOAT
                     );
                 }
             }
         } elseif ($this->is_time_value()) {
-            if ($sbx->value() !== $this->value()) {
+            if ($sbx->get_value() !== $this->get_value()) {
                 if ($do_log) {
                     $lst->add_field(
-                        sql::FLD_LOG_FIELD_PREFIX . value_db::FLD_VALUE_TIME,
-                        $cng_fld_cac->id($table_id . value_db::FLD_VALUE_TIME),
+                        sql::FLD_LOG_FIELD_PREFIX . value_fields::FLD_VALUE_TIME,
+                        $sys->typ_lst->cng_fld->id($table_id . value_fields::FLD_VALUE_TIME),
                         change::FLD_FIELD_ID_SQL_TYP
                     );
                 }
                 if ($is_update) {
                     $lst->add_field(
-                        value_db::FLD_VALUE_TIME,
-                        $this->value(),
+                        value_fields::FLD_VALUE_TIME,
+                        $this->get_value(),
                         sql_field_type::TIME,
-                        $sbx->number()
+                        $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
-                        value_db::FLD_VALUE_TIME,
-                        $this->value(),
+                        value_fields::FLD_VALUE_TIME,
+                        $this->get_value(),
                         sql_field_type::TIME
                     );
                 }
             }
         } elseif ($this->is_text_value()) {
-            if ($sbx->value() !== $this->value()) {
+            if ($sbx->get_value() !== $this->get_value()) {
                 if ($do_log) {
                     $lst->add_field(
-                        sql::FLD_LOG_FIELD_PREFIX . value_db::FLD_VALUE_TEXT,
-                        $cng_fld_cac->id($table_id . value_db::FLD_VALUE_TEXT),
+                        sql::FLD_LOG_FIELD_PREFIX . value_fields::FLD_VALUE_TEXT,
+                        $sys->typ_lst->cng_fld->id($table_id . value_fields::FLD_VALUE_TEXT),
                         change::FLD_FIELD_ID_SQL_TYP
                     );
                 }
                 if ($is_update) {
                     $lst->add_field(
-                        value_db::FLD_VALUE_TEXT,
-                        $this->value(),
+                        value_fields::FLD_VALUE_TEXT,
+                        $this->get_value(),
                         sql_field_type::TEXT,
-                        $sbx->value()
+                        $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
-                        value_db::FLD_VALUE_TEXT,
-                        $this->value(),
+                        value_fields::FLD_VALUE_TEXT,
+                        $this->get_value(),
                         sql_field_type::TEXT
                     );
                 }
             }
         } elseif ($this->is_geo_value()) {
-            if ($sbx->value() !== $this->value()) {
+            if ($sbx->get_value() !== $this->get_value()) {
                 if ($do_log) {
                     $lst->add_field(
-                        sql::FLD_LOG_FIELD_PREFIX . value_db::FLD_VALUE_GEO,
-                        $cng_fld_cac->id($table_id . value_db::FLD_VALUE_GEO),
+                        sql::FLD_LOG_FIELD_PREFIX . value_fields::FLD_VALUE_GEO,
+                        $sys->typ_lst->cng_fld->id($table_id . value_fields::FLD_VALUE_GEO),
                         change::FLD_FIELD_ID_SQL_TYP
                     );
                 }
                 if ($is_update) {
                     $lst->add_field(
-                        value_db::FLD_VALUE_GEO,
-                        $this->value(),
-                        sql_field_type::NUMERIC_FLOAT,
-                        $sbx->value()
+                        value_fields::FLD_VALUE_GEO,
+                        $this->get_value(),
+                        sql_field_type::GEO,
+                        $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
-                        value_db::FLD_VALUE_GEO,
-                        $this->value(),
-                        sql_field_type::NUMERIC_FLOAT
+                        value_fields::FLD_VALUE_GEO,
+                        $this->get_value(),
+                        sql_field_type::GEO
                     );
                 }
             }
@@ -2209,7 +2288,7 @@ class sandbox_value extends sandbox_multi
                 if ($do_log) {
                     $lst->add_field(
                         sql::FLD_LOG_FIELD_PREFIX . self::FLD_VALUE,
-                        $cng_fld_cac->id($table_id . self::FLD_VALUE),
+                        $sys->typ_lst->cng_fld->id($table_id . self::FLD_VALUE),
                         change::FLD_FIELD_ID_SQL_TYP
                     );
                 }
@@ -2233,7 +2312,7 @@ class sandbox_value extends sandbox_multi
             // if any field has been updated, update the last_update field also
             if (!$lst->is_empty_except_internal_fields() or $this->last_update() == null) {
                 $lst->add_field(
-                    self::FLD_LAST_UPDATE,
+                    fields::FLD_LAST_UPDATE,
                     sql::NOW,
                     sql_field_type::TIME
                 );
@@ -2252,6 +2331,7 @@ class sandbox_value extends sandbox_multi
      */
     function db_changed(sandbox_value $sbv): array
     {
+        log_missing_overwrite('db_changed', $this::class);
         return [];
     }
 
@@ -2266,10 +2346,10 @@ class sandbox_value extends sandbox_multi
     {
         $result = [];
         if ($sbx->grp_id() <> $this->grp_id()) {
-            $result[] = group::FLD_ID;
+            $result[] = group_fields::FLD_ID;
         }
-        if ($sbx->number() <> $this->number()) {
-            $result[] = value_db::FLD_VALUE;
+        if ($sbx->number() !== $this->number()) {
+            $result[] = value_fields::FLD_VALUE;
         }
         return $result;
     }
@@ -2287,7 +2367,7 @@ class sandbox_value extends sandbox_multi
         if ($sbx_val->grp_id() <> $this->grp_id()) {
             $result[] = $this->grp_id();
         }
-        if ($sbx_val->number() <> $this->number()) {
+        if ($sbx_val->number() !== $this->number()) {
             $result[] = $this->number();
         }
         return $result;
@@ -2306,7 +2386,7 @@ class sandbox_value extends sandbox_multi
      */
     function cloned(float|string|null $value): sandbox_value
     {
-        $obj_cpy = clone $this;
+        $obj_cpy = $this->clone_all();
         $obj_cpy->reset();
         $obj_cpy->set_value($value);
         return $obj_cpy;
@@ -2371,9 +2451,9 @@ class sandbox_value extends sandbox_multi
             $sc_par_lst->add($this->value_type());
             $id_fields = $this->id_field($sc_par_lst);
             if (is_array($id_fields)) {
-                $fld_dsp = ' (' . implode(', ', $id_fields);
-                $fld_dsp .= ' = ' . $this->grp()->dsp_id_short() . ')';
-                $result .= $fld_dsp;
+                $fld_ui = ' (' . implode(', ', $id_fields);
+                $fld_ui .= ' = ' . $this->grp()->dsp_id_short() . ')';
+                $result .= $fld_ui;
             } else {
                 $result .= ' (' . $id_fields . ' ' . $this->id() . ')';
             }
@@ -2398,12 +2478,20 @@ class sandbox_value extends sandbox_multi
         if ($this->grp()->name() != '') {
             $result .= $this->grp()->name() . ': ';
         }
-        if ($this->number() != null) {
-            $result .= $this->number();
-        } else {
-            $result .= 'null';
-        }
+        $result .= $this->dsp_value();
         return $result;
+    }
+
+    /**
+     * @return string the value for the debug id, also of a time value, whose value is an object and no number
+     */
+    private function dsp_value(): string
+    {
+        $val = $this->get_value();
+        if ($val instanceof DateTime) {
+            $val = $val->format(DateTimeInterface::ATOM);
+        }
+        return $val != null ? (string)$val : 'null';
     }
 
     /**
@@ -2415,11 +2503,7 @@ class sandbox_value extends sandbox_multi
         if ($this->grp()->name() != '') {
             $result .= $this->grp()->name() . ': ';
         }
-        if ($this->number() != null) {
-            $result .= $this->number();
-        } else {
-            $result .= 'null';
-        }
+        $result .= $this->dsp_value();
         if ($this->grp()->id() != '') {
             $result .= ' (db id ' . $this->grp()->id() . ')';
         }

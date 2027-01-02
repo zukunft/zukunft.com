@@ -1,0 +1,404 @@
+{
+  "pod": "zukunft.com",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-07-11",
+  "selection": [
+    "gross domestic usage",
+    "measurement feedback",
+    "GDP-B"
+  ],
+  "description": "GDU (Gross Domestic Usage) as a benefit-based alternative to GDP: evidence that measurement concepts feed back into economic reality, and the GDP-B framework as methodological foundation. Draft to be validated against json_structure.md.",
+  "words": [
+    {
+      "name": "acceptance"
+    },
+    {
+      "name": "air"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "bound"
+    },
+    {
+      "name": "camera"
+    },
+    {
+      "name": "contribution"
+    },
+    {
+      "name": "domestic"
+    },
+    {
+      "name": "encyclopedia"
+    },
+    {
+      "name": "EUR",
+      "description": "Is a symbol for euro"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "Facebook"
+    },
+    {
+      "name": "feedback"
+    },
+    {
+      "name": "GDP-B",
+      "description": "GDP extended by benefits of new and free goods, estimated via incentive-compatible choice experiments (Brynjolfsson et al.)"
+    },
+    {
+      "name": "Goodhart"
+    },
+    {
+      "name": "gross"
+    },
+    {
+      "name": "growth"
+    },
+    {
+      "name": "law"
+    },
+    {
+      "name": "lower"
+    },
+    {
+      "name": "measure"
+    },
+    {
+      "name": "measurement"
+    },
+    {
+      "name": "month"
+    },
+    {
+      "name": "percent",
+      "description": "ratio expressed per hundred"
+    },
+    {
+      "name": "percentage"
+    },
+    {
+      "name": "performativity",
+      "description": "economic models act as engines shaping markets, not cameras depicting them (MacKenzie)"
+    },
+    {
+      "name": "point"
+    },
+    {
+      "name": "policy"
+    },
+    {
+      "name": "pollution"
+    },
+    {
+      "name": "priority"
+    },
+    {
+      "name": "smartphone"
+    },
+    {
+      "name": "taxi"
+    },
+    {
+      "name": "upper"
+    },
+    {
+      "name": "usage"
+    },
+    {
+      "name": "USD",
+      "description": "Is a symbol for US dollar"
+    },
+    {
+      "name": "welfare"
+    },
+    {
+      "name": "willingness"
+    },
+    {
+      "name": "year"
+    }
+  ],
+  "triples": [
+    {
+      "name": "policy priorities",
+      "from": "priority",
+      "verb": "of",
+      "to": "policy",
+      "description": "what a government steers for, shaped by the metric it measures"
+    },
+    {
+      "name": "welfare measure",
+      "from": "measure",
+      "verb": "of",
+      "to": "welfare",
+      "description": "a metric of welfare rather than of market turnover"
+    },
+    {
+      "from": "GDP-B",
+      "verb": "is a",
+      "to": "welfare measure"
+    },
+    {
+      "name": "domestic usage",
+      "from": "usage",
+      "verb": "can be",
+      "to": "domestic"
+    },
+    {
+      "name": "gross domestic usage",
+      "from": "domestic usage",
+      "verb": "can be",
+      "to": "gross",
+      "description": "GDU: period-over-period change in usage/benefit, measuring prevention of unhappiness rather than market turnover"
+    },
+    {
+      "name": "measurement feedback",
+      "from": "feedback",
+      "verb": "of",
+      "to": "measurement",
+      "description": "the chosen metric changes the measured system: policy steering, Goodhart's law, performativity"
+    },
+    {
+      "name": "goodharts law",
+      "from": "law",
+      "verb": "of",
+      "to": "Goodhart",
+      "description": "when a measure becomes a target, it ceases to be a good measure"
+    },
+    {
+      "name": "willingness to accept",
+      "from": "willingness",
+      "verb": "of",
+      "to": "acceptance",
+      "description": "compensation demanded to give up access to a good; welfare measure for zero-price goods"
+    },
+    {
+      "name": "facebook wta",
+      "from": "willingness to accept",
+      "verb": "of",
+      "to": "Facebook",
+      "description": "median monthly willingness to accept for giving up Facebook, US 2016-17"
+    },
+    {
+      "name": "GDP-B growth",
+      "from": "growth",
+      "verb": "of",
+      "to": "GDP-B"
+    },
+    {
+      "name": "GDP-B growth contribution",
+      "from": "contribution",
+      "verb": "of",
+      "to": "GDP-B growth"
+    },
+    {
+      "name": "GDP-B growth contribution facebook",
+      "from": "GDP-B growth contribution",
+      "verb": "of",
+      "to": "Facebook",
+      "description": "annual percentage-point addition to US GDP-B growth 2004-2017 from including Facebook"
+    },
+    {
+      "name": "smartphone camera",
+      "from": "camera",
+      "verb": "of",
+      "to": "smartphone"
+    },
+    {
+      "name": "smartphone camera wta",
+      "from": "willingness to accept",
+      "verb": "of",
+      "to": "smartphone camera",
+      "description": "median monthly willingness to accept for giving up the smartphone camera, NL lab study 2017"
+    },
+    {
+      "name": "taxi example",
+      "from": "example",
+      "verb": "of",
+      "to": "taxi",
+      "description": "GDU illustration: app cuts taxi prices 20 percent, usage rises 10 percent, GDP falls while benefit rises"
+    },
+    {
+      "name": "encyclopedia example",
+      "from": "example",
+      "verb": "of",
+      "to": "encyclopedia",
+      "description": "GDU illustration: Wikipedia replaces paid encyclopedias, GDP vanishes while usage explodes"
+    },
+    {
+      "name": "air pollution",
+      "from": "pollution",
+      "verb": "of",
+      "to": "air"
+    },
+    {
+      "name": "air pollution example",
+      "from": "example",
+      "verb": "of",
+      "to": "air pollution",
+      "description": "GDU illustration: GDP doubles while unpriced clean-up cost exceeds the gain, so GDU falls"
+    },
+    {
+      "name": "lower bound",
+      "from": "bound",
+      "verb": "kind of",
+      "to": "lower"
+    },
+    {
+      "name": "upper bound",
+      "from": "bound",
+      "verb": "kind of",
+      "to": "upper"
+    },
+    {
+      "from": "USD",
+      "verb": "per",
+      "to": "month"
+    },
+    {
+      "from": "EUR",
+      "verb": "per",
+      "to": "month"
+    },
+    {
+      "name": "percentage point",
+      "from": "point",
+      "verb": "kind of",
+      "to": "percentage"
+    },
+    {
+      "from": "percentage point",
+      "verb": "per",
+      "to": "year"
+    },
+    {
+      "from": "gross domestic usage",
+      "verb": "is a",
+      "to": "welfare measure"
+    },
+    {
+      "from": "measurement feedback",
+      "verb": "can cause",
+      "to": "policy priorities"
+    },
+    {
+      "from": "goodharts law",
+      "verb": "is part of",
+      "to": "measurement feedback"
+    },
+    {
+      "from": "performativity",
+      "verb": "is part of",
+      "to": "measurement feedback"
+    },
+    {
+      "from": "GDP-B",
+      "verb": "enables",
+      "to": "gross domestic usage"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Brynjolfsson et al. 2019",
+      "description": "Brynjolfsson, Collis, Diewert, Eggers, Fox (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER WP 25695. Incentive-compatible choice experiments; Facebook median WTA USD 42.17/month; GDP-B growth contribution 0.05-0.11 pp/year; smartphone camera median WTA EUR 68.13/month vs USD 20-35 manufacturing cost; names Wikipedia replacing encyclopedias as an example of GDP missing free-good welfare.",
+      "url": "https://ssrn.com/abstract=3356697"
+    },
+    {
+      "name": "Stiglitz Fitoussi Durand 2018",
+      "description": "Beyond GDP: Measuring What Counts for Economic and Social Performance. OECD. Central message: what we measure affects what we do; GDP over-reliance contributed to policymakers missing the 2008 crisis and to inadequate crisis response.",
+      "doi": "10.1787/9789264307292-en"
+    },
+    {
+      "name": "Strathern 1997",
+      "description": "Improving ratings: audit in the British University system. European Review 5(3), 305-321. Formulation of Goodhart's law: when a measure becomes a target, it ceases to be a good measure.",
+      "doi": "10.1002/(SICI)1234-981X(199707)5:3<305::AID-EURO184>3.0.CO;2-4"
+    },
+    {
+      "name": "MacKenzie 2006",
+      "description": "An Engine, Not a Camera: How Financial Models Shape Markets. MIT Press. Black-Scholes case: option prices converged toward model predictions after publication (performativity).",
+      "url": "https://mitpress.mit.edu/9780262633673/an-engine-not-a-camera/"
+    },
+    {
+      "name": "zukunft.com GDU text",
+      "description": "GDU concept text by Timon Zielonka: benefit per capita / prevention of unhappiness; taxi, encyclopedia, and air pollution examples.",
+      "url": "https://www.zukunft.com/"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "facebook wta",
+        "USD per month"
+      ],
+      "number": "42.17",
+      "source": "Brynjolfsson et al. 2019",
+      "description": "95% CI 32.53 to 54.47"
+    },
+    {
+      "words": [
+        "GDP-B growth contribution facebook",
+        "lower bound",
+        "percentage point per year"
+      ],
+      "number": "0.05",
+      "source": "Brynjolfsson et al. 2019",
+      "description": "total income method"
+    },
+    {
+      "words": [
+        "GDP-B growth contribution facebook",
+        "upper bound",
+        "percentage point per year"
+      ],
+      "number": "0.11",
+      "source": "Brynjolfsson et al. 2019",
+      "description": "reservation price method"
+    },
+    {
+      "words": [
+        "smartphone camera wta",
+        "EUR per month"
+      ],
+      "number": "68.13",
+      "source": "Brynjolfsson et al. 2019",
+      "description": "95% CI 33.53 to 136.78; order of magnitude above USD 20-35 manufacturing cost"
+    },
+    {
+      "words": [
+        "taxi example",
+        "gross domestic usage",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.1",
+      "source": "zukunft.com GDU text",
+      "description": "usage rises 10 percent while sector GDP falls 12 percent (10 to 8.8 mio USD); confidence 0.9 as illustrative arithmetic"
+    },
+    {
+      "words": [
+        "encyclopedia example",
+        "gross domestic usage",
+        "assumed"
+      ],
+      "number": "5000000000",
+      "source": "zukunft.com GDU text",
+      "description": "annual German Wikipedia page views; replaces ~30 mio paid look-ups at ~2 EUR each (60 mio EUR / 300k buyers x 100 uses); confidence 0.6"
+    },
+    {
+      "words": [
+        "air pollution example",
+        "gross domestic usage",
+        "assumed"
+      ],
+      "number": "-200000000",
+      "source": "zukunft.com GDU text",
+      "description": "GDU change in USD: GDP gain 1000 mio minus unpriced clean-up cost 1200 mio; confidence 0.9 as illustrative arithmetic"
+    }
+  ]
+}

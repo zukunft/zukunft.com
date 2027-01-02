@@ -5,10 +5,10 @@
     model/value/value.php - the main number object
     ---------------------
 
-    TODO: split the group_id key into single phrase keys for faster db index based selection
-    TODO: always use the phrase group as master and update the value phrase links as slave
+    TODO Prio 3 split the group_id key into single phrase keys for faster db index based selection
+    TODO Prio 2 always use the phrase group as master and update the value phrase links as slave
 
-    TODO: to read a value
+    TODO Prio 3 to read a value
           first check the fastest and least used cache pod for the given phrase (not phrase list or group!)
           second check inside the pod for the expected value table oder OLAP cube
           e.g. a classic table e.g. for swiss addresses
@@ -16,14 +16,14 @@
           or a key-value table for a group of 1, 2, 4, 8, 16 and more phrases (or s standard table if public)
 
 
-    TODO: move the time word to the phrase group because otherwise a geo tag or an area also needs to be separated
+    TODO Prio 2 move the time word to the phrase group because otherwise a geo tag or an area also needs to be separated
 
-    TODO: what happens if a user (not the value owner) is adding a word to the value
-    TODO: split the object to a time term value and a time stamp value for memory saving
-    TODO: create an extreme reduced base object for effective handling of mass data with just phrase group (incl. time if needed) and value with can be used for key value noSQL databases
-    TODO: remove PRIMARY KEY creation for prime tables aor allow null column in primary key
-    TODO: split the number, text and geo value object
-    TODO: split and move the dto_read and dto_write parts to separate objects
+    TODO Prio 2 what happens if a user (not the value owner) is adding a word to the value
+    TODO Prio 3 split the object to a time term value and a time stamp value for memory saving
+    TODO Prio 3 create an extreme reduced base object for effective handling of mass data with just phrase group (incl. time if needed) and value with can be used for key value noSQL databases
+    TODO Prio 2 remove PRIMARY KEY creation for prime tables aor allow null column in primary key
+    TODO Prio 2 split the number, text and geo value object
+    TODO Prio 2 split and move the dto_read and dto_write parts to separate objects
 
     Common object for the tables values, user_values,
     in the database the object is save in two tables
@@ -77,23 +77,31 @@
 
 */
 
-namespace cfg\value;
+namespace Zukunft\ZukunftCom\main\php\cfg\value;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_value.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_type.php';
+include_once paths::DB . 'sql_message.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
+include_once paths::MODEL_CONST . 'def.php';
+include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_FORMULA . 'figure.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_GROUP . 'group.php';
+include_once paths::MODEL_GROUP . 'group_db.php';
 include_once paths::MODEL_GROUP . 'group_id.php';
+include_once paths::MODEL_HELPER . 'db_cache_status_list.php';
+include_once paths::MODEL_HELPER . 'db_cache_type_list.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_multi.php';
 include_once paths::MODEL_LOG . 'change.php';
@@ -122,84 +130,106 @@ include_once paths::MODEL_LOG . 'change_values_geo_big.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_db.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_value.php';
 include_once paths::MODEL_SYSTEM . 'job.php';
+include_once paths::MODEL_SYSTEM . 'job_status_list.php';
 include_once paths::MODEL_SYSTEM . 'job_type_list.php';
 include_once paths::MODEL_SYSTEM . 'log.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::MODEL_WORD . 'word_list.php';
+include_once paths::SERVICE_MATH . 'calc_internal.php';
 include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
-include_once paths::SHARED_TYPES . 'phrase_type.php';
-include_once paths::SHARED_TYPES . 'protection_type.php';
+include_once paths::SHARED_TYPES . 'job_types.php';
+include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'source_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'value_fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_type_list;
-use cfg\formula\figure;
-use cfg\helper\data_object;
-use cfg\helper\db_object_multi;
-use cfg\log\change;
-use cfg\log\change_values_big;
-use cfg\log\change_values_geo_big;
-use cfg\log\change_values_geo_norm;
-use cfg\log\change_values_geo_prime;
-use cfg\log\change_values_norm;
-use cfg\log\change_values_prime;
-use cfg\log\change_values_text_big;
-use cfg\log\change_values_text_norm;
-use cfg\log\change_values_text_prime;
-use cfg\log\change_values_time_big;
-use cfg\log\change_values_time_norm;
-use cfg\log\change_values_time_prime;
-use cfg\log\changes_big;
-use cfg\log\changes_norm;
-use cfg\ref\source;
-use cfg\sandbox\sandbox_multi;
-use cfg\ref\source_db;
-use cfg\system\log;
-use shared\const\chars;
-use shared\enum\change_actions;
-use shared\enum\change_fields;
-use shared\enum\change_tables;
-use shared\json_fields;
-use shared\types\api_type_list;
-use shared\types\protection_type as protect_type_shared;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_field_type;
-use cfg\db\sql_par;
-use cfg\db\sql_type;
-use cfg\formula\expression;
-use cfg\group\group;
-use cfg\group\group_id;
-use cfg\system\job;
-use cfg\system\job_type_list;
-use cfg\log\change_log;
-use cfg\log\change_value;
-use cfg\phrase\phr_ids;
-use cfg\phrase\phrase;
-use cfg\phrase\phrase_list;
-use cfg\result\result_list;
-use cfg\sandbox\sandbox_value;
-use cfg\user\user;
-use cfg\user\user_message;
-use shared\enum\messages as msg_id;
-use shared\library;
-use shared\types\phrase_type as phrase_type_shared;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_message;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\figure;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_time_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_time_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_time_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\changes_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\changes_norm;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_db;
+use Zukunft\ZukunftCom\main\php\cfg\system\log;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\service\math\calc_internal;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\job_types;
+use Zukunft\ZukunftCom\main\php\shared\types\protection_types as protect_type_shared;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\formula\expression;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_status_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_log;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_value;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\value_fields;
 use DateTime;
-use Exception;
-use math;
 
 class value_base extends sandbox_value
 {
@@ -209,34 +239,41 @@ class value_base extends sandbox_value
      */
 
     // forward the const to enable usage of $this::CONST_NAME
-    const FLD_ID = value_db::FLD_ID;
-    const FLD_VALUE_TEXT = value_db::FLD_VALUE_TEXT;
-    const FLD_VALUE_TIME = value_db::FLD_VALUE_TIME;
-    const FLD_VALUE_GEO = value_db::FLD_VALUE_GEO;
+    const string FLD_ID = value_fields::FLD_ID;
+    const string FLD_VALUE_TEXT = value_fields::FLD_VALUE_TEXT;
+    const string FLD_VALUE_TIME = value_fields::FLD_VALUE_TIME;
+    const string FLD_VALUE_GEO = value_fields::FLD_VALUE_GEO;
 
-    // all database field names excluding the id and excluding the user specific fields
-    const FLD_NAMES = value_db::FLD_NAMES;
-    const FLD_NAMES_STD = value_db::FLD_NAMES_STD;
-    const FLD_NAMES_USR = value_db::FLD_NAMES_USR;
-    const FLD_NAMES_NUM_USR = value_db::FLD_NAMES_NUM_USR;
-    const FLD_ALL_TIME_SERIES = value_db::FLD_ALL_TIME_SERIES;
-    const FLD_ALL_TIME_SERIES_USER = value_db::FLD_ALL_TIME_SERIES_USER;
-    const ALL_SANDBOX_FLD_NAMES = value_db::ALL_SANDBOX_FLD_NAMES;
+    // all database field names excluding the id and excluding the user-specific fields
+    const array FLD_NAMES = value_db::FLD_NAMES;
+    const array FLD_NAMES_STD = value_db::FLD_NAMES_STD;
+    const array FLD_NAMES_USR = value_db::FLD_NAMES_USR;
+    const array FLD_NAMES_NUM_USR = value_db::FLD_NAMES_NUM_USR;
+    const array FLD_ALL_TIME_SERIES = value_db::FLD_ALL_TIME_SERIES;
+    const array FLD_ALL_TIME_SERIES_USER = value_db::FLD_ALL_TIME_SERIES_USER;
+    const array ALL_SANDBOX_FLD_NAMES = value_fields::ALL_NAMES;
 
 
     /*
      * object vars
      */
 
-    // related database objects
-    public ?source $source;    // the source object
-    private string $symbol = '';               // the symbol of the related formula element
+    // related to database fields
+    // the source object from where the value is taken
+    public ?source $source;
+    // the symbol of the related formula element
+    private string $symbol = '';
 
     // deprecated fields
     public ?DateTime $time_stamp = null;  // the time stamp for this value (if this is set, the time wrd is supposed to be empty and the value is saved in the time_series table)
 
     // field for user interaction
     public ?string $usr_value = null;     // the raw value as the user has entered it including formatting chars such as the thousand separator
+    public bool $set_default = false;     // true if an admin saves the value as the default of all users (see save_as_default)
+    public bool $recalc_on_save = true;   // false for an import, which brings the results with its file (see is_recalc_needed)
+
+    // true if only the own fields of the user are left, because the value of the owner is private (see reduce_to_readable)
+    private bool $own_only = false;
 
 
     /*
@@ -257,7 +294,7 @@ class value_base extends sandbox_value
     {
         parent::__construct($usr);
 
-        $this->rename_can_switch = UI_CAN_CHANGE_VALUE;
+        $this->rename_can_switch = def::UI_CAN_CHANGE_VALUE;
 
         $this->reset();
 
@@ -269,11 +306,11 @@ class value_base extends sandbox_value
         }
     }
 
-    function reset(): void
+    function reset(bool $keep_user = false): void
     {
-        parent::reset();
+        parent::reset($keep_user);
 
-        $this->set_grp(new group($this->user()));
+        $this->set_grp(new group($this->get_user()));
         $this->source = null;
 
         // deprecated fields
@@ -284,6 +321,9 @@ class value_base extends sandbox_value
         $this->set_protection_id(null);
 
         $this->usr_value = '';
+        $this->set_default = false;
+        $this->recalc_on_save = true;
+        $this->own_only = false;
     }
 
     /**
@@ -299,55 +339,28 @@ class value_base extends sandbox_value
      * @return bool true if the value is loaded and valid
      */
     function row_mapper_sandbox_multi(
-        ?array $db_row,
-        string $ext,
-        bool   $load_std = false,
-        bool   $allow_usr_protect = true,
-        string $id_fld = value_db::FLD_ID,
-        bool   $one_id_fld = true
+        ?array       $db_row,
+        user_message $msg,
+        string       $ext,
+        bool         $load_std = false,
+        bool         $allow_usr_protect = true,
+        string       $id_fld = value_fields::FLD_ID,
+        bool         $one_id_fld = true
     ): bool
     {
         $lib = new library();
 
-        // check if text group id field is given and filled
-        $one_id_fld = false;
-        if (array_key_exists($id_fld, $db_row)) {
-            if ($db_row[$id_fld] != '' and $db_row[$id_fld] != 'null' and $db_row[$id_fld] != null) {
-                $one_id_fld = true;
-            }
+        // the text group key of the row decides the group, else the phrase id fields of a
+        // prime table row do (see set_grp_by_row), and the sandbox mapper gets the field used
+        $phr_id_flds = $this->id_field();
+        $one_id_fld = $this->set_grp_by_row($db_row, $msg, $id_fld, is_array($phr_id_flds) ? $phr_id_flds : []);
+        if (!$one_id_fld and is_array($phr_id_flds)) {
+            $id_fld = $phr_id_flds[0];
         }
-
-        if ($one_id_fld) {
-            // if the value is not of prime or main type, use the text group id
-            $id = $db_row[$id_fld];
-            $grp = new group($this->user());
-            $grp->set_phrase_list_by_id($id);
-            $grp->set_id($id);
-            $this->set_grp($grp);
-        } else {
-            // for prime and main values an array with the prime id fields is used
-            $id_fld = $this->id_field();
-            if (is_array($id_fld)) {
-                $grp_id = new group_id();
-                $phr_lst = new phrase_list($this->user());
-                foreach ($id_fld as $fld_name) {
-                    if (array_key_exists($fld_name, $db_row)) {
-                        $id = $db_row[$fld_name];
-                        if ($id != 0) {
-                            $phr = new phrase($this->user(), $id);
-                            $phr_lst->add($phr);
-                        }
-                    }
-                }
-                $grp = new group($this->user());
-                $grp->set_id($grp_id->get_id($phr_lst));
-                $grp->set_phrase_list($phr_lst);
-                $this->set_grp($grp);
-                $id_fld = $id_fld[0];
-            }
-        }
-        $result = parent::row_mapper_sandbox_multi($db_row, $ext, $load_std, $allow_usr_protect, $id_fld, $one_id_fld);
+        $result = parent::row_mapper_sandbox_multi($db_row, $msg, $ext, $load_std, $allow_usr_protect, $id_fld, $one_id_fld);
         if ($result) {
+            // the row has again the fields of the owner
+            $this->own_only = false;
             if (array_key_exists($this::FLD_VALUE, $db_row)) {
                 $this->set_value($db_row[$this::FLD_VALUE]);
             } elseif (array_key_exists($this::FLD_VALUE_TEXT, $db_row)) {
@@ -357,48 +370,69 @@ class value_base extends sandbox_value
             } elseif (array_key_exists($this::FLD_VALUE_GEO, $db_row)) {
                 $this->set_value($db_row[$this::FLD_VALUE_GEO]);
             } else {
-                log_err('Value for ' . $this::FLD_VALUE . ' is undefined');
+                // the row is expected to contain one of the value fields, so a row without any
+                // is an internal inconsistency; include the value and the loaded db fields
+                // to identify the failing object and the sql from the log
+                log_err_msg('Value for ' . $this::FLD_VALUE . ' is undefined'
+                    . ' when loading ' . $this->dsp_id()
+                    . ' from a db row with the fields "' . implode(', ', array_keys($db_row)) . '"', $msg);
             }
-            // TODO check if phrase_group_id and time_word_id are user specific or time series specific
-            $this->set_source_id($db_row[source_db::FLD_ID]);
-            $this->set_last_update($lib->get_datetime($db_row[sandbox_multi::FLD_LAST_UPDATE]));
+            // TODO Prio 2 check if phrase_group_id and time_word_id are user-specific or time series specific
+            $this->set_source_id($db_row[source_fields::FLD_ID]);
+            $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]));
         }
-        return $result;
+        return $msg->is_ok();
     }
 
     /**
      * map a value api json to this model value object
      * @param array $api_json the api array with the values that should be mapped
+     * @param user_message $msg if the mapping is incomplete, the human-readable message what happened and how to solve it
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $api_json): user_message
+    function api_mapper(array $api_json, user_message $msg): bool
     {
         $lib = new library();
 
-        $usr_msg = parent::api_mapper($api_json);
+        // make sure that there are no unexpected leftovers before mapping, while keeping the user
+        // TODO Prio 2 check that it is always moved to sandbox object
+        // TODO Prio 2 use sand
+        $this->reset(true);
 
-        // make sure that there are no unexpected leftovers but keep the user
-        // TODO check that it is always moved to sandbox object
-        // TODO use sand
-        $usr = $this->user();
-        $this->reset();
-        $this->set_user($usr);
+        parent::api_mapper($api_json, $msg);
 
-        if (array_key_exists(json_fields::PHRASES, $api_json)) {
-            $phr_lst = new phrase_list($this->user());
-            $usr_msg->add($phr_lst->api_mapper($api_json[json_fields::PHRASES]));
-            if ($usr_msg->is_ok()) {
-                $this->grp()->set_phrase_list($phr_lst);
-            }
-        }
         if (array_key_exists(json_fields::ID, $api_json)) {
             $this->set_id($api_json[json_fields::ID]);
+        }
+        // e.g. the undo of a removed value includes the value again for the user
+        if (array_key_exists(json_fields::EXCLUDED, $api_json)) {
+            $this->set_excluded($api_json[json_fields::EXCLUDED]);
+        }
+        // only the request, the save checks if the user is an admin
+        $this->set_default = (($api_json[json_fields::SET_DEFAULT] ?? false) === true);
+        // the phrases define the value, so their group id wins over the id 0 sent for a new value;
+        // an empty list (the api to the frontend omits the phrases by default) keeps the given id
+        if (array_key_exists(json_fields::PHRASES, $api_json)) {
+            $phr_lst = new phrase_list($this->get_user());
+            $mapped = $phr_lst->api_mapper($api_json[json_fields::PHRASES], $msg);
+            if ($mapped and !$phr_lst->is_empty()) {
+                $this->set_id($this->grp()->set_phrase_list($phr_lst));
+            }
+        }
+        // the name that the user has given to the group of the value in the value form
+        if (($api_json[json_fields::NAME] ?? '') != '') {
+            $this->grp()->set_name($api_json[json_fields::NAME]);
+        }
+        // the description of a value is the description of its group (see sandbox_value::set_description)
+        if (array_key_exists(json_fields::DESCRIPTION, $api_json)) {
+            $this->set_description($api_json[json_fields::DESCRIPTION]);
         }
         if (array_key_exists(json_fields::TIMESTAMP, $api_json)) {
             $time_stamp = $api_json[json_fields::TIMESTAMP];
             if (strtotime($time_stamp)) {
                 $this->time_stamp = $lib->get_datetime($time_stamp, $this->dsp_id(), 'JSON import');
             } else {
-                $usr_msg->add_id_with_vars(msg_id::CANNOT_ADD_TIMESTAMP, [
+                $msg->add(msg_id::CANNOT_ADD_TIMESTAMP, [
                     msg_id::VAR_VALUE => $time_stamp,
                     msg_id::VAR_ID => $this->dsp_id()
                 ]);
@@ -409,7 +443,7 @@ class value_base extends sandbox_value
             if (is_numeric($value)) {
                 $this->set_value($value);
             } else {
-                $usr_msg->add_id_with_vars(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
+                $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
                     msg_id::VAR_VALUE => $value,
                     msg_id::VAR_GROUP => $this->grp()->dsp_id()
                 ]);
@@ -426,56 +460,127 @@ class value_base extends sandbox_value
             }
             */
         }
+        // the source selected in the value form, which the frontend sends by its id (see api_json_array)
+        if (array_key_exists(json_fields::SOURCE_ID, $api_json)) {
+            $this->set_source_id((int)$api_json[json_fields::SOURCE_ID]);
+        }
         if (array_key_exists(json_fields::SOURCE_NAME, $api_json)) {
-            $src = new source($this->user());
-            $src->set_name($api_json[json_fields::SOURCE_NAME]);
-            $this->source = $src;
+            // the name is added to the source of the id above, so that a json with both keeps the id
+            if ($this->source == null) {
+                $this->source = new source($this->get_user());
+            }
+            $this->source->set_name($api_json[json_fields::SOURCE_NAME]);
         }
 
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
     /**
      * set the vars of this value object based on the given json without writing to the database
-     * TODO import the description and save it in the group description
+     * TODO Prio 2 import the description and save it in the group description
      *
      * @param array $in_ex_json an array with the data of the json object
+     * @param user_message $msg to enrich with warnings, problems and solutions
      * @param data_object|null $dto cache of the objects imported until now for the primary references
-     * @param object|null $test_obj if not null the unit test object to get a dummy seq id
-     * @return user_message the status of the import and if needed the error messages that should be shown to the user
+     * @return bool true if everything was fine
      */
-    function import_mapper(array $in_ex_json, data_object $dto = null, object $test_obj = null): user_message
+    function import_mapper(
+        array        $in_ex_json,
+        user_message $msg,
+        ?data_object $dto = null
+    ): bool
     {
+        global $db_con;
 
-        $usr_msg = parent::import_mapper($in_ex_json, $dto, $test_obj);
+        $lib = new library();
+
+        if ($dto == null) {
+            $dto = new data_object($this->get_user());
+        }
+
+        if (key_exists(json_fields::NUMBER, $in_ex_json)) {
+            $value = $in_ex_json[json_fields::NUMBER];
+            if (is_numeric($value)) {
+                $this->set_value($value);
+            } else {
+                $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
+                    msg_id::VAR_GROUP => $this->grp()->dsp_id(),
+                    msg_id::VAR_VALUE => $value
+                ]);
+            }
+        }
+
+        parent::import_mapper($in_ex_json, $msg, $dto);;
 
         if (key_exists(json_fields::WORDS, $in_ex_json)) {
-            $phr_lst = new phrase_list($this->user());
-            $usr_msg->add($phr_lst->import_mapper($in_ex_json[json_fields::WORDS], $dto, $test_obj));
-            if ($usr_msg->is_ok()) {
-                $phr_grp = $phr_lst->get_grp_id(false);
+            $phr_lst = new phrase_list($this->get_user());
+            $phr_lst->import_mapper($in_ex_json[json_fields::WORDS], $msg, $dto);
+            if ($msg->is_ok()) {
+                $phr_grp = $phr_lst->get_grp_id($msg, false);
                 $this->set_grp($phr_grp);
             }
         }
 
-        if (key_exists(json_fields::SOURCE_NAME, $in_ex_json)) {
-            $src_name = $in_ex_json[json_fields::SOURCE_NAME];
-            $src = $dto->source_list()->get_by_name($src_name);
-            if ($src == null) {
-                $usr_msg->add_id_with_vars(msg_id::SOURCE_MISSING_IMPORT,
-                    [
-                        msg_id::VAR_SOURCE_NAME => $src_name,
-                        msg_id::VAR_JSON_TEXT => $in_ex_json
-                    ],
-                );
-                $src = new source($this->user());
-                $src->set_name($src_name);
-                $dto->source_list()->add_by_name($src);
-            }
-            $this->source = $src;
+        // the name that a user has given to the group, mapped after the words, which create the group
+        if (($in_ex_json[json_fields::NAME] ?? '') != '') {
+            $this->grp()->set_name($in_ex_json[json_fields::NAME]);
         }
 
-        return $this->common_mapper($in_ex_json, $usr_msg);
+        // the description of a value is the description of its phrase group (see
+        // sandbox_value::set_description), so it is mapped after the words, which create the group
+        if (key_exists(json_fields::DESCRIPTION, $in_ex_json)) {
+            $this->set_description($in_ex_json[json_fields::DESCRIPTION]);
+        }
+
+        // ... and so are the texts in other languages, mapped after the name, which the messages show
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->grp()->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
+        }
+
+        if (key_exists(json_fields::SOURCE_NAME, $in_ex_json)) {
+            $src_name = $in_ex_json[json_fields::SOURCE_NAME];
+            // a null source simply names no source; guard any other non-string type before the
+            // calls that expect a name, because a source given as a json object would otherwise
+            // end the whole import with an uncaught fatal
+            if (!is_string($src_name)) {
+                if ($src_name !== null) {
+                    $msg->add(msg_id::IMPORT_SOURCE_NOT_A_NAME, [
+                        msg_id::VAR_JSON_TEXT => json_encode($src_name)
+                    ]);
+                }
+            } else {
+                $src = $dto->source_list()?->get_by_name($src_name, $msg);
+                if ($src == null) {
+                    if ($db_con->is_open()) {
+                        $msg->add(msg_id::SOURCE_MISSING_IMPORT,
+                            [
+                                msg_id::VAR_SOURCE_NAME => $src_name,
+                                msg_id::VAR_JSON_TEXT => json_encode($in_ex_json)
+                            ],
+                        );
+                    }
+                    $src = new source($this->get_user());
+                    $src->set_name($src_name);
+                    $dto->source_list()->add_by_key($src);
+                }
+                $this->source = $src;
+            }
+        }
+
+        if (key_exists(json_fields::TIMESTAMP, $in_ex_json)) {
+            $time_txt = $in_ex_json[json_fields::TIMESTAMP];
+            if (strtotime($time_txt)) {
+                $this->time_stamp = $lib->get_datetime($time_txt, $this->dsp_id(), 'JSON import');
+            } else {
+                $msg->add(msg_id::CANNOT_ADD_TIMESTAMP, [
+                        msg_id::VAR_VALUE => $time_txt,
+                        msg_id::VAR_ID => $this->dsp_id()
+                    ]
+                );
+            }
+        }
+
+        return $this->common_mapper($in_ex_json, $msg);
     }
 
     /**
@@ -483,13 +588,13 @@ class value_base extends sandbox_value
      * that are the same for the api and the import mapper
      *
      * @param array $in_ex_json an array with the data of the json object
-     * @param user_message $usr_msg the user message object to remember the message that should be shown to the user
-     * @return user_message the enriched user message
+     * @param user_message $msg the user message object to remember the message that should be shown to the user
+     * @return bool true if everything was fine
      */
     private function common_mapper(
         array        $in_ex_json,
-        user_message $usr_msg
-    ): user_message
+        user_message $msg
+    ): bool
     {
         $lib = new library();
 
@@ -498,7 +603,7 @@ class value_base extends sandbox_value
             if (strtotime($value)) {
                 $this->time_stamp = $lib->get_datetime($value, $this->dsp_id(), 'JSON import');
             } else {
-                $usr_msg->add_id_with_vars(msg_id::CANNOT_ADD_TIMESTAMP,
+                $msg->add(msg_id::CANNOT_ADD_TIMESTAMP,
                     [msg_id::VAR_VALUE => $value, msg_id::VAR_ID => $this->dsp_id()]
                 );
             }
@@ -509,13 +614,13 @@ class value_base extends sandbox_value
             if (is_numeric($value)) {
                 $this->set_value($value);
             } else {
-                $usr_msg->add_id_with_vars(msg_id::IMPORT_VALUE_NOT_NUMERIC,
+                $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC,
                     [msg_id::VAR_VALUE => $value, msg_id::VAR_GROUP => $this->grp()->dsp_id()]
                 );
             }
         }
 
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
 
@@ -526,37 +631,87 @@ class value_base extends sandbox_value
     /**
      * create an array for the api json creation
      * differs from the export array by using the internal id instead of the names
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
-        $vars = parent::api_json_array($typ_lst, $usr);
+        $vars = parent::api_json_array($typ_lst, $msg, $usr);
 
+        // the name that a user has given to the group, never the name generated from the phrases (see api_mapper)
+        if ($this->has_hidden_texts()) {
+            unset($vars[json_fields::DESCRIPTION]);
+        } elseif ($this->grp()->name_given() != '') {
+            $vars[json_fields::NAME] = $this->grp()->name_given();
+        }
         // add the source
         if ($this->source != null) {
-            $vars[json_fields::SOURCE] = $this->source->id();
+            $vars[json_fields::SOURCE_ID] = $this->source->id();
         }
 
         return $vars;
     }
-    // TODO test set_by_api_json
+
+    /**
+     * @return bool true if only the own fields of the user are left, so that e.g. the change log is not shown
+     */
+    function is_own_only(): bool
+    {
+        return $this->own_only;
+    }
+
+    /**
+     * @return bool true if the name and the description may be from the owner of the private value
+     */
+    private function has_hidden_texts(): bool
+    {
+        return ($this->own_only and $this->grp()->owner_id() != $this->get_user()->id);
+    }
+
+    /**
+     * reduce the private value of another user to the fields of the user row of the requesting user,
+     * because the loaded value has the fields of the owner where the user has no own ones e.g. the source
+     *
+     * the owner id stays, because the save and the delete need it to decide which row is changed
+     * if the user has no own number, no field is left
+     *
+     * @param user|null $usr the user who has requested to read this value
+     * @param user_message $msg to report a problem of the database read
+     * @return bool true if the value is readable or if the user has an own number
+     */
+    function reduce_to_readable(?user $usr, user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = $this->own_only ? $this->get_value() !== null : $this->is_readable_by($usr);
+        if (!$result and !$this->own_only) {
+            $own_row = [];
+            // the user row is loaded for the user of this value
+            if ($usr != null and $usr->id == $this->get_user()->id and $this->has_usr_cfg()) {
+                $row = $db_con->get1($this->load_sql_user_changes($db_con->sql_creator()), $msg);
+                $own_row = is_array($row) ? $row : [];
+            }
+            $this->own_only = true;
+            $this->set_share_id(null);
+            $this->set_protection_id($own_row[fields::FLD_PROTECT] ?? null);
+            $this->set_excluded($own_row[fields::FLD_EXCLUDED] ?? null);
+            $this->set_value($own_row[$this::FLD_VALUE] ?? null);
+            $this->set_source(null);
+            $this->set_source_id($own_row[source_fields::FLD_ID] ?? null);
+            $last_update = $own_row[fields::FLD_LAST_UPDATE] ?? null;
+            $this->set_last_update($last_update === null ? null : new library()->get_datetime($last_update));
+            $result = ($this->get_value() !== null);
+        }
+        return $result;
+    }
+    // TODO Prio 2 test set_by_api_json
 
 
     /*
      * set and get
      */
-
-    /**
-     * set the unique database id of a database object
-     * @param int|string $id used in the row mapper and to set a dummy database id for unit tests
-     */
-    function set_id(int|string $id): void
-    {
-        $this->id = $id;
-        $this->grp()->set_id($id);
-    }
 
     function id(): int|string
     {
@@ -568,7 +723,7 @@ class value_base extends sandbox_value
         $this->source = $src;
     }
 
-    function source(): source|null
+    function get_source(): source|null
     {
         return $this->source;
     }
@@ -582,53 +737,53 @@ class value_base extends sandbox_value
         }
     }
 
+    /**
+     * a value without external source has the user as source, so its user row is stored with the
+     * source "my estimates" (see docs/llm/constants.md), because one user can link a value to more
+     * than one source, so the source id is part of the user value prime key and cannot be null;
+     * the insert, the update and the delete of a user row use it alike
+     */
+    protected function set_user_table_source(): void
+    {
+        global $sys;
+        if (!$this->has_source()) {
+            $src = new source($this->get_user());
+            $src->id = $sys->no_source_id();
+            $this->set_source($src);
+        }
+    }
+
     function set_symbol(string $symbol): void
     {
         $this->symbol = $symbol;
     }
 
-    function symbol(): string
+    function get_symbol(): string
     {
         return $this->symbol;
     }
 
-    /**
-     * @return phrase_list the phrase list of the value
-     */
-    function phrase_list(): phrase_list
-    {
-        return $this->grp()->phrase_list();
-    }
-
-    /**
-     * @return array with the ids of the phrases
-     */
-    function ids(): array
-    {
-        return $this->phrase_list()->ids();
-    }
-
     function set_group_id_by_phrase_list(phrase_list $phr_lst): user_message
     {
-        $usr_msg = new user_message();
-        $db_phr_lst = new phrase_list($this->user());
+        $msg = new user_message(); // the is_ok() gate below must judge only this value; caller merges it
+        $db_phr_lst = new phrase_list($this->get_user());
         foreach ($this->phrase_list()->lst() as $phr) {
             if ($phr->id() == 0) {
-                $db_phr = $phr_lst->get_by_name($phr->name());
+                $db_phr = $phr_lst->get_by_name($phr->name(), $msg);
                 if ($db_phr == null) {
-                    $usr_msg->add_id_with_vars(msg_id::PHRASE_MISSING_MSG,
+                    $msg->add(msg_id::PHRASE_MISSING_MSG,
                         [msg_id::VAR_NAME => $phr->name()]);
                 } else {
                     $db_phr_lst->add($db_phr);
                 }
             }
         }
-        if ($usr_msg->is_ok()) {
+        if ($msg->is_ok()) {
             $grp = $this->grp();
             $id = $grp->set_id_from_phrase_list($db_phr_lst);
             $this->set_id($id);
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -642,13 +797,13 @@ class value_base extends sandbox_value
      * @param bool $by_source set to true to force the selection e.g. by source phrase group id for results only
      * @return bool true if value has been found
      */
-    function load_by_grp(group $grp, bool $by_source = false): bool
+    function load_by_grp(group $grp, user_message $msg, bool $by_source = false): bool
     {
         global $db_con;
 
         log_debug($grp->dsp_id());
         $qp = $this->load_sql_by_grp($db_con->sql_creator(), $grp);
-        $id = $this->load_non_int_db_key($qp);
+        $id = $this->load_non_int_db_key($qp, $msg);
 
         // use the given phrase list
         if ($this->phr_lst()->is_empty() and !$grp->phrase_list()->is_empty()) {
@@ -672,11 +827,16 @@ class value_base extends sandbox_value
      * @param array $phr_ids with the phrase ids
      * @return int the id of the object found and zero if nothing is found
      */
-    function load_by_phr_ids(array $phr_ids): int
+    function load_by_phr_ids(array $phr_ids, user_message $msg): int
     {
-        $phr_lst = new phrase_list($this->user());
-        $phr_lst->load_names_by_ids((new phr_ids($phr_ids)));
-        return $this->load_by_grp($phr_lst->get_grp_id());
+        $result = 0;
+        $phr_lst = new phrase_list($this->get_user());
+        $phr_lst->load_names_by_ids((new phr_ids($phr_ids)), $msg);
+        $grp = $phr_lst->get_grp_id($msg);
+        if ($grp !== null) {
+            $result = (int)$this->load_by_grp($grp, $msg);
+        }
+        return $result;
     }
 
     /**
@@ -685,69 +845,43 @@ class value_base extends sandbox_value
      * @param sql_par $qp the query parameters created by the calling function
      * @return int|string the id of the object found and zero if nothing is found
      */
-    protected function load_non_int_db_key(sql_par $qp): int|string
+    protected function load_non_int_db_key(sql_par $qp, user_message $msg): int|string
     {
         global $db_con;
 
-        $db_row = $db_con->get1($qp);
-        $this->row_mapper_sandbox_multi($db_row, $qp->ext);
-        return $this->id();
+        $db_row = $db_con->get1($qp, $msg);
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            $this->row_mapper_sandbox_multi($db_row, $msg, $qp->ext);
+            return $this->id();
+        } else {
+            return 0;
+        }
     }
 
     /**
-     * get the best matching value
+     * get the best matching value, which is for now only the value of the group of the phrases
+     * planned (see the TODO below):
      * 1. try to find a value with simply a different scaling e.g. if the number of share are requested, but this is in millions in the database use and scale it
      * 2. check if another measure type can be converted      e.g. if the share price in USD is requested, but only in EUR is in the database convert it
      *    e.g. for "ABB","sales","2014" the value for "ABB","sales","2014","million","CHF" will be loaded,
      *    because most values for "ABB", "sales" are in ,"million","CHF"
      *
      * @param phrase_list $phr_lst with the phrases used for the selection
+     * @param user_message $msg to report a selection without phrases
      */
-    function load_best(phrase_list $phr_lst): void
+    function load_best(phrase_list $phr_lst, user_message $msg): void
     {
         log_debug('value->load_best for ' . $this->dsp_id());
-        $grp = $phr_lst->get_grp_id();
-        $this->load_by_grp($grp);
-        // if not found try without scaling
-        if (!$this->is_id_set()) {
-            if (!$phr_lst->is_empty()) {
-                log_err('No phrases found for ' . $this->dsp_id() . '.', 'value->load_best');
-            } else {
-                // try to get a value with another scaling
-                $phr_lst_unscaled = clone $phr_lst;
-                $phr_lst_unscaled->ex_scaling();
-                log_debug('try unscaled with ' . $phr_lst_unscaled->dsp_id());
-                $grp_unscale = $phr_lst_unscaled->get_grp_id();
-                $this->load_by_grp($grp_unscale);
-                // if not found try with converted measure
-                if (!$this->is_id_set()) {
-                    // try to get a value with another measure
-                    $phr_lst_converted = clone $phr_lst_unscaled;
-                    $phr_lst_converted->ex_measure();
-                    log_debug('try converted with ' . $phr_lst_converted->dsp_id());
-                    $grp_unscale = $phr_lst_converted->get_grp_id();
-                    $this->grp()->set_id($grp_unscale->id());
-                    $this->load_by_grp($grp_unscale);
-                    // TODO:
-                    // check if there are any matching values at all
-                    // if yes, get the most often used phrase
-                    // repeat adding a phrase utils a number is found
-                }
-            }
+        // an empty list has no group, which get_grp_id reports, and a list that has no value is a normal outcome
+        // TODO Prio 2 if no value is found try the list without scaling and then with a converted measure,
+        //      but only with the number converted to the requested scaling and measure, so never a wrong number;
+        //      then check if there are any matching values at all, take the most often used phrase
+        //      and repeat adding a phrase until a number is found
+        $grp = $phr_lst->get_grp_id($msg);
+        if ($grp != null) {
+            $this->load_by_grp($grp, $msg);
         }
-        log_debug('got ' . $this->value() . ' for ' . $this->dsp_id());
-    }
-
-    /**
-     * load the standard value use by most users for the given phrase group and time
-     * @param sql_par|null $qp placeholder to align the function parameters with the parent
-     * @return bool true if the standard value has been loaded
-     */
-    function load_standard(?sql_par $qp = null): bool
-    {
-        global $db_con;
-        $qp = $this->load_standard_sql($db_con->sql_creator());
-        return parent::load_standard($qp);
+        log_debug('got ' . $this->get_value() . ' for ' . $this->dsp_id());
     }
 
 
@@ -764,7 +898,7 @@ class value_base extends sandbox_value
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @param string $ext the query name extension e.g. to differentiate queries based on 1,2, or more phrases
      * @param string $id_ext the query name extension that indicated how many id fields are used e.g. "_p1"
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_multi(
         sql_creator   $sc,
@@ -780,7 +914,7 @@ class value_base extends sandbox_value
         // overwrite the standard id field name (value_id) with the main database id field for values "group_id"
         $sc->set_id_field($this->id_field($sc_par_lst));
 
-        $sc->set_usr($this->user()->id());
+        $sc->set_usr($this->get_user()->id);
         $sc->set_fields(value_db::FLD_NAMES);
         if ($this->is_numeric()) {
             $sc->set_usr_num_fields(value_db::FLD_NAMES_NUM_USR);
@@ -803,47 +937,82 @@ class value_base extends sandbox_value
 
     /**
      * create the SQL to load the single default value always by the id
+     *
+     * @param int|string $id the unique value id
      * @param sql_creator $sc with the target db_type set
      * @param array $fld_lst list of fields either for the value or the result
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_standard_sql(sql_creator $sc, array $fld_lst = []): sql_par
+    function load_sql_standard(
+        int|string  $id,
+        sql_creator $sc,
+        array       $fld_lst = []
+    ): sql_par
+    {
+        return parent::load_sql_standard($id, $sc, $this->standard_field_list());
+    }
+
+    /**
+     * the same as load_sql_standard but for many values of one table at once
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param array $ids the group ids of the values to select, all of the table of this value
+     * @param array $fld_lst overwritten by the fields of the value type of this value
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_standard_by_ids(
+        sql_creator $sc,
+        array       $ids,
+        array       $fld_lst = []
+    ): sql_par
+    {
+        return parent::load_sql_standard_by_ids($sc, $ids, $this->standard_field_list());
+    }
+
+    /**
+     * the fields of the standard row of this value, which depend on the value type, because a text
+     * value is stored in another table than a numeric value; shared by the single and the by ids
+     * standard query
+     *
+     * @return array the db field names of the standard row of this value
+     */
+    private function standard_field_list(): array
     {
         if ($this->is_numeric()) {
             $fld_lst = array_merge(
                 value_db::FLD_NAMES,
                 value_db::FLD_NAMES_NUM_USR,
-                array(user::FLD_ID)
+                array(user_db::FLD_ID)
             );
         } elseif ($this->is_time_value()) {
             $fld_lst = array_merge(
                 value_db::FLD_NAMES,
                 value_db::FLD_NAMES_NUM_USR_TIME,
-                array(user::FLD_ID)
+                array(user_db::FLD_ID)
             );
         } elseif ($this->is_text_value()) {
             $fld_lst = array_merge(
                 value_db::FLD_NAMES,
                 value_db::FLD_NAMES_USR_TEXT,
                 value_db::FLD_NAMES_NUM_USR_TEXT,
-                array(user::FLD_ID)
+                array(user_db::FLD_ID)
             );
         } elseif ($this->is_geo_value()) {
             $fld_lst = array_merge(
                 value_db::FLD_NAMES,
                 value_db::FLD_NAMES_USR_GEO,
                 value_db::FLD_NAMES_NUM_USR_GEO,
-                array(user::FLD_ID)
+                array(user_db::FLD_ID)
             );
         } else {
             // fallback option
             $fld_lst = array_merge(
                 value_db::FLD_NAMES,
                 value_db::FLD_NAMES_NUM_USR,
-                array(user::FLD_ID)
+                array(user_db::FLD_ID)
             );
         }
-        return parent::load_standard_sql($sc, $fld_lst);
+        return $fld_lst;
     }
 
 
@@ -864,9 +1033,9 @@ class value_base extends sandbox_value
     /**
      * called from the user sandbox
      */
-    function load_objects(bool $names_only = false): bool
+    function load_objects(user_message $msg, bool $names_only = false): bool
     {
-        $this->load_phrases($names_only);
+        $this->load_phrases($msg, $names_only);
         return true;
     }
 
@@ -876,12 +1045,12 @@ class value_base extends sandbox_value
      * maybe rename to load_objects
      * NEVER call the dsp_id function from this function or any called function, because this would lead to an endless loop
      */
-    function load_phrases(bool $names_only = false): void
+    function load_phrases(user_message $msg, bool $names_only = false): void
     {
         log_debug();
         // loading via word group is the most used case, because to save database space and reading time the value is saved with the word group id
         if ($this->grp()->is_id_set()) {
-            $this->load_grp_by_id($names_only);
+            $this->load_grp_by_id($msg, $names_only);
         }
         log_debug('done');
     }
@@ -890,14 +1059,14 @@ class value_base extends sandbox_value
      * load the source object
      * what happens if a source is updated
      */
-    function load_source(): ?source
+    function load_source(user_message $msg): ?source
     {
         $src = null;
         log_debug('for ' . $this->dsp_id());
 
         if ($this->get_source_id() > 0) {
-            $this->source->set_user($this->user());
-            $this->source->load_by_id($this->get_source_id());
+            $this->source->set_user($this->get_user());
+            $this->source->load_by_id($this->get_source_id(), $msg);
             $src = $this->source;
         } else {
             $this->source = null;
@@ -914,13 +1083,13 @@ class value_base extends sandbox_value
     /**
      * rebuild the word and triple list based on the group id
      */
-    function load_grp_by_id(bool $names_only = true): void
+    function load_grp_by_id(user_message $msg, bool $names_only = true): void
     {
         // if the group object is missing
         if ($this->grp()->is_id_set()) {
             // ... load the group related objects means the word and triple list
-            $grp = new group($this->user()); // in case the word names and word links can be user specific maybe the owner should be used here
-            $grp->load_by_id($this->grp()->id()); // to make sure that the word and triple object lists are loaded
+            $grp = new group($this->get_user()); // in case the word names and word links can be user-specific maybe the owner should be used here
+            $grp->load_by_id($this->grp()->id(), $msg); // to make sure that the word and triple object lists are loaded
             if ($grp->is_id_set()) {
                 $this->set_grp($grp);
             }
@@ -928,12 +1097,40 @@ class value_base extends sandbox_value
 
         // if a list object is missing
         if ($names_only) {
-            $this->grp()->load_phrase_names();
+            $this->grp()->load_phrase_names($msg);
         } else {
-            $this->grp()->load_phrases();
+            $this->grp()->load_phrases($msg);
         }
 
         log_debug('done');
+    }
+
+
+    /*
+     * info
+     */
+
+    /**
+     * Create an object where only the vars are set
+     * where the var of this object differs from the var of the given object.
+     *
+     * @param value_base|sandbox_multi|db_object_multi $std_obj the norm object as saved in the database
+     * @param value_base|sandbox_multi|db_object_multi $result empty clone of the target user object
+     * @return value_base|sandbox_multi|db_object_multi the object where only the vars are set that are changed compared to the given $obj
+     */
+    function delta(
+        value_base|sandbox_multi|db_object_multi $std_obj,
+        value_base|sandbox_multi|db_object_multi $result
+    ): value_base|sandbox_multi|db_object_multi
+    {
+        parent::delta($std_obj, $result);
+        if ($std_obj->source_id() !== $this->source_id()) {
+            $result->set_source($this->source);
+        }
+        if ($std_obj->usr_value !== $this->usr_value) {
+            $result->usr_value = $this->usr_value;
+        }
+        return $result;
     }
 
 
@@ -950,14 +1147,14 @@ class value_base extends sandbox_value
      */
     function fill(value_base|db_object_multi $obj, user $usr_req): user_message
     {
-        $usr_msg = parent::fill($obj, $usr_req);
-        if ($obj->source() != null) {
-            $this->set_source($obj->source());
+        $msg = parent::fill($obj, $usr_req);
+        if ($this->get_source() === null and $obj->get_source() != null) {
+            $this->set_source($obj->get_source());
         }
-        if ($obj->value() != null) {
-            $this->set_value($obj->value());
+        if ($this->get_value() === null and $obj->get_value() != null) {
+            $this->set_value($obj->get_value());
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -967,7 +1164,7 @@ class value_base extends sandbox_value
 
     /**
      * create and return the description for this value
-     * TODO check if $this->load_phrases() needs to be called before calling this function
+     * TODO Prio 2 check if $this->load_phrases() needs to be called before calling this function
      */
     function name(): string
     {
@@ -1000,24 +1197,24 @@ class value_base extends sandbox_value
         if ($id != null) {
             if ($id <> 0) {
                 if ($this->source == null) {
-                    $this->source = new source($this->user());
+                    $this->source = new source($this->get_user());
                 }
-                $this->source->set_id($id);
+                $this->source->id = $id;
             }
         }
     }
 
     /**
      * load the source and return the source name
-     * TODO avoid unneeded loading of sources
+     * TODO Prio 2 avoid unneeded loading of sources
      */
-    function source_name(): string
+    function source_name(user_message $msg): string
     {
         $result = '';
         log_debug($this->dsp_id());
 
         if ($this->get_source_id() > 0) {
-            $this->load_source();
+            $this->load_source($msg);
             if (isset($this->source)) {
                 $result = $this->source->name();
             }
@@ -1043,50 +1240,54 @@ class value_base extends sandbox_value
 
     /**
      * create human-readable messages of the differences between the value objects
-     * TODO add time_stamp, symbol and user value if needed
+     * TODO Prio 2 add time_stamp and user value if needed
      * @param value_base|db_object_multi $obj which might be different to this value object
+     * @param bool $ex_def if true exluding differences in fields with a defualt value like the type
      * @return user_message the human-readable messages of the differences between the value objects
      */
-    function diff_msg(value_base|db_object_multi $obj): user_message
+    function diff_msg(value_base|db_object_multi $obj, bool $ex_def = false): user_message
     {
-        $usr_msg = parent::diff_msg($obj);
-        if ($this->source_id() != $obj->source_id()
-            and $obj->source() != null
-            and $this->source() != null) {
+        $msg = parent::diff_msg($obj, $ex_def);
+        if ($this->get_value() != $obj->get_value()
+            and $obj->get_value() != null
+            and $this->get_value() != null) {
             $lib = new library();
-            $usr_msg->add_id_with_vars(msg_id::DIFF_SOURCE, [
-                msg_id::VAR_SOURCE => $obj->source()?->dsp_id(),
-                msg_id::VAR_SOURCE_CHK => $this->source()?->dsp_id(),
+            $msg->add(msg_id::DIFF_VALUE, [
+                msg_id::VAR_VALUE => $obj->get_value(),
+                msg_id::VAR_VALUE_CHK => $this->get_value(),
                 msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
                 msg_id::VAR_VAL_ID => $this->name(),
             ]);
         }
-        return $usr_msg;
+        if ($this->source_id() != $obj->source_id()
+            and $obj->get_source() != null
+            and $this->get_source() != null) {
+            $lib = new library();
+            $msg->add(msg_id::DIFF_SOURCE, [
+                msg_id::VAR_SOURCE => $obj->get_source()?->dsp_id(),
+                msg_id::VAR_SOURCE_CHK => $this->get_source()?->dsp_id(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
+                msg_id::VAR_VAL_ID => $this->name(),
+            ]);
+        }
+        if ($this->get_symbol() != $obj->get_symbol()
+            and $obj->get_symbol() != null
+            and $this->get_symbol() != null) {
+            $lib = new library();
+            $msg->add(msg_id::DIFF_SYMBOL, [
+                msg_id::VAR_SYMBOL => $obj->get_symbol(),
+                msg_id::VAR_SYMBOL_CHK => $this->get_symbol(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
+                msg_id::VAR_VAL_ID => $this->name(),
+            ]);
+        }
+        return $msg;
     }
 
 
     /*
      * select
      */
-
-    /**
-     * to select the value if it matches all given phrase names
-     * @param array $names the phrase names for the selection
-     * @return bool true if this values is related to all phrase names
-     */
-    function match_all(array $names): bool
-    {
-        $result = true;
-        $phr_names = $this->phr_lst()->names();
-        foreach ($names as $name) {
-            if ($result) {
-                if (!in_array($name, $phr_names)) {
-                    $result = false;
-                }
-            }
-        }
-        return $result;
-    }
 
 
     /*
@@ -1095,24 +1296,24 @@ class value_base extends sandbox_value
 
     /**
      * check the data consistency of this user value
-     * TODO move to test?
+     * TODO Prio 3 move to test?
      * @return bool true if everything is fine
      */
-    function check(): bool
+    function check(user_message $msg): bool
     {
         $result = true;
 
         // reload the value by id
-        $val_id = new value($this->user());
-        $val_id->load_by_id($this->id());
+        $val_id = new value($this->get_user());
+        $val_id->load_by_id($this->id(), $msg);
         if (!$this->is_same_val($val_id)) {
             $result = false;
         }
 
         // reload the value by group
-        log_debug('value->check id ' . $this->id() . ', for user ' . $this->user()->name);
-        $val_grp = new value($this->user());
-        $val_grp->load_by_grp($this->grp());
+        log_debug('value->check id ' . $this->id() . ', for user ' . $this->get_user()->name);
+        $val_grp = new value($this->get_user());
+        $val_grp->load_by_grp($this->grp(), $msg);
         if (!$this->is_same_val($val_grp)) {
             $result = false;
         }
@@ -1120,7 +1321,7 @@ class value_base extends sandbox_value
         // reload the value by group
         /*
         log_debug('value->check load phrases');
-        $val_phr = new value($this->user());
+        $val_phr = new value($this->get_user());
         $val_phr->load_by_phr_ids($this->phr_lst()->ids());
         if (!$this->is_same_val($val_phr)) {
             $result = false;
@@ -1133,7 +1334,7 @@ class value_base extends sandbox_value
 
     /**
      * check if the given value matches this value
-     * TODO join with sandbox is_same and review
+     * TODO Prio 2 join with sandbox is_same and review
      *
      * @param value_base $val the value that should be checked
      * @return bool true if all parameters are the same
@@ -1144,14 +1345,14 @@ class value_base extends sandbox_value
         if ($this->id() != $val->id()) {
             $result = false;
         }
-        if ($this->user()->id() != $val->user()->id()) {
+        if ($this->get_user()->id != $val->get_user()->id) {
             $result = false;
         }
         if ($this->number() != $val->number()) {
             $result = false;
         }
         /*
-         * TODO activate
+         * TODO Prio 1 activate
         if ($this->phr_lst()->id() != $val->phr_lst()->id()) {
             $result = false;
         }
@@ -1160,96 +1361,208 @@ class value_base extends sandbox_value
     }
 
     /**
-     * scale a value for the target words
-     * e.g. if the target words contains "millions" "2'100'000" is converted to "2.1"
-     *      if the target words are empty convert "2.1 mio" to "2'100'000"
-     * once this is working switch on the call in word_list->value_scaled
+     * scale a value towards the target scaling
+     * e.g. scale the inhabitants of Switzerland from millions to one
+     *
+     * @param phrase_list $phr_lst list of phrases that defines the target scaling e.g. "one"
+     * @param user_message $msg to collect the problems and the suggested solutions for the user to select
+     * @param term_list $trm_lst cache of the terms that are used to scale the value towards the target phrases
+     * @return float|null the scaled number or the unscaled number if scaling is not possible
      */
-    function scale($target_wrd_lst): ?float
+    function scale_new(phrase_list $phr_lst, user_message $msg, term_list $trm_lst): ?float
     {
-        log_debug('value->scale ' . $this->value());
-        // fallback value
-        $result = $this->value();
-
         $lib = new library();
 
-        $this->load_phrases();
+        // fallback value
+        $result = $this->get_value();
 
-        // check input parameters
-        if (is_null($this->value())) {
-            // this test should be done in the calling function if needed
-            log_debug("To scale a value the number should not be empty.");
-        } elseif (is_null($this->user()->id())) {
-            log_warning("To scale a value the user must be defined.", "value->scale");
-        } elseif ($this->phrase_list()->is_empty()) {
-            log_warning("To scale a value the word list should be loaded by the calling method.", "value->scale");
+        // get the scaling phrase of this value e.g. "million"
+        // and the scaling phrase of the target phrase list e.g. "one"
+        $src_scale_lst = $this->phrase_list()->scaling_lst();
+        $trg_scale_lst = $phr_lst->scaling_lst();
+
+        if ($src_scale_lst->is_empty()) {
+            $msg->add(msg_id::SCALING_WORD_MISSING, [
+                msg_id::VAR_WORD_NAME => $this->phrase_list()->dsp_name()
+            ]);
+        } elseif ($trg_scale_lst->is_empty()) {
+            $msg->add(msg_id::SCALING_WORD_MISSING, [
+                msg_id::VAR_WORD_NAME => $phr_lst->dsp_name()
+            ]);
         } else {
-            log_debug($this->value() . ' for ' . $this->grp()->dsp_id() . ' (user ' . $this->user()->id() . ')');
+            // use the first scaling phrase of each list
+            // because more than one scaling phrase per list is not yet supported
+            $src_phr = $src_scale_lst->lst()[0];
+            $trg_phr = $trg_scale_lst->lst()[0];
+            $frm = $this->scaling_formula($src_phr, $trg_phr, $trm_lst, $msg);
+            if ($frm == null) {
+                log_warning('no scaling formula found to convert "' . $src_phr->name()
+                    . '" to "' . $trg_phr->name() . '"', 'value->scale_new');
+            } else {
+                // replace the scaling word in the formula with the value and calculate the result
+                $r_part = $lib->str_right_of($frm->ref_text, chars::CHAR_CALC);
+                $wrd_symbol = chars::WORD_START . $src_phr->id() . chars::WORD_END;
+                $r_part = str_replace($wrd_symbol, $this->get_value(), $r_part);
+                $calc = new calc_internal();
+                $result = $calc->parse($r_part, $msg);
+            }
+        }
+        return $result;
+    }
 
-            // if it has a scaling word, scale it to one
-            if ($this->phrase_list()->has_scaling()) {
-                log_debug('value words have a scaling words');
-                // get any scaling words related to the value
-                $scale_wrd_lst = $this->phrase_list()->scaling_lst();
-                if (count($scale_wrd_lst->lst()) > 1) {
-                    log_warning('Only one scale word can be taken into account in the current version, but not a list like ' . $scale_wrd_lst->name() . '.', "value->scale");
-                } else {
-                    if (count($scale_wrd_lst->lst()) == 1) {
-                        $scale_wrd = $scale_wrd_lst->lst()[0];
-                        log_debug('word (' . $scale_wrd->name() . ')');
-                        if ($scale_wrd->id() > 0) {
-                            $frm = $scale_wrd->formula();
-                            $frm->usr = $this->user(); // temp solution utils the bug of not setting is found
-                            if (!isset($frm)) {
-                                log_warning('No scaling formula defined for "' . $scale_wrd->name() . '".', "value->scale");
-                            } else {
-                                $formula_text = $frm->ref_text;
-                                log_debug('scaling formula "' . $frm->name() . '" (' . $frm->id() . '): ' . $formula_text);
-                                if ($formula_text <> "") {
-                                    $l_part = $lib->str_left_of($formula_text, chars::CHAR_CALC);
-                                    $r_part = $lib->str_right_of($formula_text, chars::CHAR_CALC);
-                                    $exp = new expression($this->user());
-                                    $exp->set_ref_text($frm->ref_text);
-                                    $res_phr_lst = $exp->result_phrases();
-                                    $phr_lst = $exp->phr_lst();
-                                    if (!$res_phr_lst->is_empty()) {
-                                        $res_wrd_lst = $res_phr_lst->wrd_lst_all();
-                                        $wrd_lst = $phr_lst->wrd_lst_all();
-                                        if (count($res_wrd_lst->lst()) == 1 and count($wrd_lst->lst()) == 1) {
-                                            $res_wrd = $res_wrd_lst->lst()[0];
-                                            $r_wrd = $wrd_lst->lst()[0];
-
-                                            // test if it is a valid scale formula
-                                            if ($res_wrd->is_type(phrase_type_shared::SCALING_HIDDEN)
-                                                and $r_wrd->is_type(phrase_type_shared::SCALING)) {
-                                                $wrd_symbol = chars::WORD_START . $r_wrd->id() . chars::WORD_END;
-                                                log_debug('replace (' . $wrd_symbol . ' in ' . $r_part . ' with ' . $this->value() . ')');
-                                                $r_part = str_replace($wrd_symbol, $this->value(), $r_part);
-                                                log_debug('replace done (' . $r_part . ')');
-                                                // TODO separate time from value words
-                                                $calc = new math();
-                                                $result = $calc->parse($r_part);
-                                            } else {
-                                                log_err('Formula "' . $formula_text . '" seems to be not a valid scaling formula, because the words are not defined as scaling words.', 'scale');
-                                            }
-                                        } else {
-                                            log_err('Formula "' . $formula_text . '" seems to be not a valid scaling formula, because only one word should be on both sides of the equation.', 'scale');
-                                        }
-                                    }
-                                }
-                            }
-                        }
+    /**
+     * get the formula that scales the source to the target phrase e.g. from "million" to "one"
+     *
+     * @param phrase $src_phr the scaling phrase of this value e.g. "million"
+     * @param phrase $trg_phr the requested target scaling phrase e.g. "one"
+     * @param term_list $trm_lst cache of the terms that should contain the scaling formula
+     * @return formula|null the formula that scales the source to the target phrase or null if no formula is found
+     */
+    private function scaling_formula(phrase $src_phr, phrase $trg_phr, term_list $trm_lst, user_message $msg): ?formula
+    {
+        $frm_found = null;
+        foreach ($trm_lst->lst() as $trm) {
+            if ($frm_found == null and $trm->is_formula()) {
+                $frm = $trm->obj();
+                if ($frm->ref_text != null and $frm->ref_text != '') {
+                    $exp = new expression($frm);
+                    // only the reference text like in scale_calc, because only the ids of both parts are compared
+                    $exp->set_ref_and_user_text($frm->ref_text, null);
+                    $res_ids = $exp->phr_id_lst($exp->res_part($msg));
+                    $src_ids = $exp->phr_id_lst($exp->r_part($msg));
+                    if (in_array($trg_phr->id(), $res_ids->lst ?? [])
+                        and in_array($src_phr->id(), $src_ids->lst ?? [])) {
+                        $frm_found = $frm;
                     }
                 }
             }
+        }
+        return $frm_found;
+    }
 
-            // TODO: scale the number to the target scaling
-            // if no target scaling is defined leave the scaling at one
-            //if ($target_wrd_lst->has_scaling()) {
-            //}
 
+    /**
+     * scale a value to the target scaling
+     * e.g. if this value has the scaling word "millions" "2.1 mio" is converted to "2'100'000"
+     * loads the scaling formula and the formula result phrases from the database
+     * and lets scale_calc do the calculation without further database access
+     * TODO Prio 1 scale the number to the scaling given by $target_wrd_lst e.g. convert "2'100'000" to "2.1 mio"
+     *      once this is working switch on the call in word_list->value_scaled
+     *
+     * @param word_list|phrase_list|null $target_wrd_lst list of phrases that should define the target scaling (not yet used)
+     * @param user_message $msg to collect the warnings and errors that might be shown to the user or admin
+     * @return float|null the scaled number or the unscaled number if scaling is not possible
+     */
+    function scale(
+        word_list|phrase_list|null $target_wrd_lst,
+        user_message               $msg
+    ): ?float
+    {
+        log_debug('value->scale ' . $this->get_value());
+
+        // load the phrases of this value e.g. "Switzerland", "inhabitants" and "million"
+        $this->load_phrases($msg);
+
+        // load the scaling formula and the formula result phrases for each scaling word of this value
+        $dto = new data_object($this->get_user());
+        foreach ($this->phrase_list()->scaling_lst()->lst() as $scale_wrd) {
+            if ($scale_wrd->id() > 0) {
+                $frm = $scale_wrd->formula($msg);
+                if ($frm->ref_text != null and $frm->ref_text != '') {
+                    $dto->add_formula($frm, $msg);
+                    $exp = new expression($frm);
+                    $exp->set_ref_text($frm->ref_text, $msg);
+                    foreach ($exp->load_result_phrases($msg)->lst() as $phr) {
+                        $dto->add_phrase($phr, $msg);
+                    }
+                }
+            }
+        }
+
+        // calculate the scaled number without further database access
+        $result = $this->scale_calc($dto, $msg);
+        return $result;
+    }
+
+    /**
+     * scale this value to one based on the given data object without database access
+     * e.g. if this value has the scaling word "millions" "2.1 mio" is converted to "2'100'000"
+     *
+     * @param data_object $dto cache with the scaling formulas and the formula result phrases
+     * @param user_message $msg to collect the warnings and errors that might be shown to the user or admin
+     * @return float|null the scaled number or the unscaled number if scaling is not possible
+     */
+    function scale_calc(data_object $dto, user_message $msg): ?float
+    {
+        // fallback value
+        $result = $this->get_value();
+
+        if (is_null($this->get_value())) {
+            // a missing number is supposed to be checked by the calling function if needed
+            log_debug('to scale a value the number should not be empty');
+        } elseif (is_null($this->get_user()->id)) {
+            $msg->add_warning_with_vars(msg_id::SCALING_USER_MISSING, [msg_id::VAR_VALUE => $this->dsp_id()]);
+        } elseif ($this->phrase_list()->is_empty()) {
+            $msg->add_warning_with_vars(msg_id::SCALING_PHRASES_MISSING, [msg_id::VAR_VALUE => $this->dsp_id()]);
+        } elseif ($this->phrase_list()->has_scaling()) {
+            $scale_wrd_lst = $this->phrase_list()->scaling_lst();
+            if (count($scale_wrd_lst->lst()) > 1) {
+                $msg->add_finding_with_vars(msg_id::SCALING_WORDS_AMBIGUOUS, [msg_id::VAR_NAME_LIST => $scale_wrd_lst->dsp_name()]);
+            } else {
+                $scale_wrd = $scale_wrd_lst->lst()[0];
+                $frm = $this->scale_formula_of($scale_wrd, $dto, $msg);
+                if ($frm == null) {
+                    $msg->add_finding_with_vars(msg_id::SCALING_FORMULA_MISSING, [msg_id::VAR_WORD_NAME => $scale_wrd->name()]);
+                } else {
+                    // test if it is a valid scale formula
+                    // which means that the result part must contain exactly one word of type scaling
+                    $exp = new expression($frm);
+                    // only the reference text, because the scaling needs the ids and not the user text, whose
+                    // conversion would read a term of the formula that the data object does not contain
+                    $exp->set_ref_and_user_text($frm->ref_text, null);
+                    $res_ids = $exp->phr_id_lst($exp->res_part($msg));
+                    $res_scale_lst = $dto->phrase_list()->filter_by_ids($res_ids)->wrd_lst_all($msg)->scaling_lst();
+                    if (count($res_scale_lst->lst()) != 1) {
+                        $msg->add(msg_id::SCALING_FORMULA_RESULT_INVALID, [msg_id::VAR_FORMULA_NAME => $frm->name()]);
+                    } else {
+                        // replace the scaling word in the formula with the value and calculate the result
+                        $lib = new library();
+                        $r_part = $lib->str_right_of($frm->ref_text, chars::CHAR_CALC);
+                        $wrd_symbol = chars::WORD_START . $scale_wrd->id() . chars::WORD_END;
+                        $r_part = str_replace($wrd_symbol, $this->get_value(), $r_part);
+                        // TODO Prio 2 separate time from value words
+                        $calc = new calc_internal();
+                        $result = $calc->parse($r_part, $msg);
+                    }
+                }
+            }
         }
         return $result;
+    }
+
+    /**
+     * get the formula from the given data object that scales this value to one
+     * which means the formula where the source part uses the given scaling word
+     *
+     * @param phrase $scale_wrd the scaling word of this value e.g. "million"
+     * @param data_object $dto cache with the scaling formulas
+     * @return formula|null the formula to scale values of the scaling word to one or null if no formula is found
+     */
+    private function scale_formula_of(phrase $scale_wrd, data_object $dto, user_message $msg): ?formula
+    {
+        $frm_found = null;
+        foreach ($dto->formula_list()->lst() as $frm) {
+            if ($frm_found == null and $frm->ref_text != null and $frm->ref_text != '') {
+                $exp = new expression($frm);
+                // only the reference text like in scale_calc, because only the ids of the source part are compared
+                $exp->set_ref_and_user_text($frm->ref_text, null);
+                $r_ids = $exp->phr_id_lst($exp->r_part($msg));
+                if (in_array($scale_wrd->id(), $r_ids->lst ?? [])) {
+                    $frm_found = $frm;
+                }
+            }
+        }
+        return $frm_found;
     }
 
 
@@ -1259,59 +1572,38 @@ class value_base extends sandbox_value
 
     /**
      * import a value from an external object
-     * TODO import the description and save it in the group description
+     * TODO Prio 2 import the description and save it in the group description
      *
      * @param array $in_ex_json an array with the data of the json object
-     * @param user $usr_req the user how has initiated the import mainly used to prevent any user to gain additional rights
+     * @param user_message $msg to enrich with warnings, problems and solutions
      * @param data_object|null $dto cache of the objects imported until now for the primary references
-     * @param object|null $test_obj if not null the unit test object to get a dummy seq id
-     * @return user_message the status of the import and if needed the error messages that should be shown to the user
+     * @return bool true if everything was fine
      */
     function import_obj(
         array        $in_ex_json,
-        user         $usr_req,
-        ?data_object $dto = null,
-        object       $test_obj = null
-    ): user_message
+        user_message $msg,
+        ?data_object $dto = null
+    ): bool
     {
-        log_debug();
-        $result = parent::import_obj($in_ex_json, $usr_req, $dto, $test_obj);
+        global $db_con;
+        $this->import_mapper($in_ex_json, $msg, $dto);
 
-        if ($test_obj) {
-            $do_save = false;
-        } else {
+        if ($db_con->is_open()) {
             $do_save = true;
+        } else {
+            $do_save = false;
         }
 
-        $get_ownership = false;
-        foreach ($in_ex_json as $key => $value) {
-
-            if ($key == json_fields::WORDS) {
-                $phr_lst = new phrase_list($this->user());
-                $result->add($phr_lst->import_lst($value, $test_obj));
-                if ($result->is_ok()) {
-                    $phr_grp = $phr_lst->get_grp_id($do_save);
-                    $this->set_grp($phr_grp);
-                }
-            }
-
-            $result->add($this->set_fields_from_json($key, $value, $result, $do_save));
-
-        }
 
         // save the value in the database
-        if (!$test_obj) {
-            if ($result->is_ok()) {
-                $result->add($this->save());
+        if ($do_save) {
+            if ($msg->is_ok()) {
+                $this->save($msg);
             }
         }
 
-        // try to get the ownership if requested
-        if ($get_ownership) {
-            $this->take_ownership();
-        }
 
-        return $result;
+        return $msg->is_ok();
     }
 
     /**
@@ -1322,9 +1614,9 @@ class value_base extends sandbox_value
      * @param object|null $test_obj if not null the unit test object to get a dummy seq id
      * @return user_message the status of the import and if needed the error messages that should be shown to the user
      */
-    function import_phrase_value(string $phr_name, float $value, object $test_obj = null): user_message
+    function import_phrase_value(string $phr_name, float $value, ?object $test_obj = null): user_message
     {
-        $usr_msg = new user_message();
+        $msg = new user_message(); // a per value message, because the import counts ok and failed separately
         log_debug();
 
         if ($test_obj) {
@@ -1334,41 +1626,62 @@ class value_base extends sandbox_value
         }
 
         $get_ownership = false;
-        $phr_lst = new phrase_list($this->user());
-        $phr = new phrase($this->user());
+        $phr_lst = new phrase_list($this->get_user());
+        $phr = new phrase($this->get_user());
         if ($do_save) {
-            $usr_msg = $phr->get_or_add($phr_name);
+            $phr->get_or_add($phr_name, $msg);
         } else {
             $phr->set_name($phr_name);
         }
 
-        if ($usr_msg->is_ok()) {
+        if ($msg->is_ok()) {
             $phr_lst->add($phr);
-            $phr_grp = $phr_lst->get_grp_id($do_save);
+            $phr_grp = $phr_lst->get_grp_id($msg, $do_save);
             $this->set_grp($phr_grp);
             $this->set_value($value);
 
             // save the value in the database
             if ($do_save) {
-                $usr_msg->add($this->save());
+                $this->save($msg);
             }
         }
 
-        return $usr_msg;
+        return $msg;
     }
 
     /**
      * create an array with the export json fields
+     * @param user_message $msg to collect the export errors
+     * @param export_type_list|array $exp_typ define the export format
      * @param bool $do_load to switch off the database load for unit tests
      * @return array the filled array used to create the user export json
      */
-    function export_json(bool $do_load = true): array
+    function export_json(user_message $msg, export_type_list|array $exp_typ = [], bool $do_load = true): array
     {
-        $vars = parent::export_json($do_load);
+        $vars = parent::export_json($msg, $exp_typ, $do_load);
 
-        // add the source
+        // add the source name; load_by_grp above sets only the source id, so load the
+        // source object first to get its name for the export (matching the import format)
+        if ($do_load) {
+            $this->load_source($msg);
+        }
         if ($this->source != null) {
             $vars[json_fields::SOURCE_NAME] = $this->source->name();
+        }
+        if (!$this->has_hidden_texts()) {
+            // the name that a user has given to the group, never the name generated from the phrases (see import_mapper)
+            if ($this->grp()->name_given() != '') {
+                $vars[json_fields::NAME] = $this->grp()->name_given();
+            }
+            // the description of the group, which the import sets from the value description (see import_mapper)
+            if ($this->grp()->has_description()) {
+                $vars[json_fields::DESCRIPTION] = $this->get_description();
+            }
+            // ... and its texts in other languages
+            $trl_json = $this->grp()->export_translations($msg, $exp_typ, $do_load);
+            if ($trl_json != []) {
+                $vars[json_fields::TRANSLATIONS] = $trl_json;
+            }
         }
 
         return $vars;
@@ -1382,20 +1695,18 @@ class value_base extends sandbox_value
      * @param array $api_json the api array
      * @return user_message false if a value could not be set
      */
-    function save_from_api_msg(array $api_json, bool $do_save = true): user_message
+    function save_from_api_msg(array $api_json, user_message $msg, bool $do_save = true): user_message
     {
-        global $shr_typ_cac;
-        global $ptc_typ_cac;
+        global $sys;
 
         log_debug();
-        $usr_msg = new user_message();
 
         $lib = new library();
 
         if (array_key_exists(json_fields::WORDS, $api_json)) {
-            $grp = new group($this->user());
-            $usr_msg->add($grp->save_from_api_msg($api_json[json_fields::WORDS], $do_save));
-            if ($usr_msg->is_ok()) {
+            $grp = new group($this->get_user());
+            $msg->merge($grp->save_from_api_msg($api_json[json_fields::WORDS], $do_save));
+            if ($msg->is_ok()) {
                 $this->set_grp($grp);
             }
         }
@@ -1404,7 +1715,7 @@ class value_base extends sandbox_value
             if (strtotime($api_json[json_fields::TIMESTAMP])) {
                 $this->time_stamp = $lib->get_datetime($api_json[json_fields::TIMESTAMP], $this->dsp_id(), 'JSON import');
             } else {
-                $usr_msg->add_id_with_vars(msg_id::CANNOT_ADD_TIMESTAMP, [
+                $msg->add(msg_id::CANNOT_ADD_TIMESTAMP, [
                     msg_id::VAR_VALUE => $api_json[json_fields::TIMESTAMP],
                     msg_id::VAR_ID => $this->dsp_id()
                 ]);
@@ -1415,7 +1726,7 @@ class value_base extends sandbox_value
             if (is_numeric($api_json[json_fields::NUMBER])) {
                 $this->set_value($api_json[json_fields::NUMBER]);
             } else {
-                $usr_msg->add_id_with_vars(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
+                $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
                     msg_id::VAR_GROUP => $this->grp()->dsp_id(),
                     msg_id::VAR_VALUE => $api_json[json_fields::NUMBER]
                 ]);
@@ -1423,33 +1734,33 @@ class value_base extends sandbox_value
         }
 
         if (array_key_exists(json_fields::SHARE, $api_json)) {
-            $this->set_share_id($shr_typ_cac->id($api_json[json_fields::SHARE]));
+            $this->set_share_id($sys->typ_lst->shr_typ->id($api_json[json_fields::SHARE]));
         }
 
         if (array_key_exists(json_fields::PROTECTION, $api_json)) {
-            $this->set_protection_id($ptc_typ_cac->id($api_json[json_fields::PROTECTION]));
+            $this->set_protection_id($sys->typ_lst->ptc_typ->id($api_json[json_fields::PROTECTION]));
             if ($api_json[json_fields::PROTECTION] <> protect_type_shared::NO_PROTECT) {
                 $get_ownership = true;
             }
         }
 
         if (array_key_exists(json_fields::SOURCE_NAME, $api_json)) {
-            $src = new source($this->user());
+            $src = new source($this->get_user());
             $src->set_name($api_json[json_fields::SOURCE_NAME]);
-            if ($usr_msg->is_ok() and $do_save) {
-                $src->load_by_name($api_json[json_fields::SOURCE_NAME]);
+            if ($msg->is_ok() and $do_save) {
+                $src->load_by_name($api_json[json_fields::SOURCE_NAME], $msg);
                 if ($src->id() == 0) {
-                    $src->save();
+                    $src->save($msg);
                 }
             }
             $this->source = $src;
         }
 
-        if ($usr_msg->is_ok() and $do_save) {
-            $usr_msg->add($this->save());
+        if ($msg->is_ok() and $do_save) {
+            $this->save($msg);
         }
 
-        return $usr_msg;
+        return $msg;
     }
 
     /**
@@ -1468,15 +1779,14 @@ class value_base extends sandbox_value
         user_message $msg,
         bool         $do_save = true): user_message
     {
-        global $shr_typ_cac;
-        global $ptc_typ_cac;
+        global $sys;
         $lib = new library();
 
         if ($key == json_fields::TIMESTAMP) {
             if (strtotime($value)) {
                 $this->time_stamp = $lib->get_datetime($value, $this->dsp_id(), 'JSON import');
             } else {
-                $msg->add_id_with_vars(msg_id::CANNOT_ADD_TIMESTAMP,
+                $msg->add(msg_id::CANNOT_ADD_TIMESTAMP,
                     [msg_id::VAR_VALUE => $value, msg_id::VAR_ID => $this->dsp_id()]
                 );
             }
@@ -1486,7 +1796,7 @@ class value_base extends sandbox_value
             if (is_numeric($value)) {
                 $this->set_value($value);
             } else {
-                $msg->add_id_with_vars(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
+                $msg->add(msg_id::IMPORT_VALUE_NOT_NUMERIC, [
                     msg_id::VAR_GROUP => $this->grp()->dsp_id(),
                     msg_id::VAR_VALUE => $value
                 ]);
@@ -1494,23 +1804,23 @@ class value_base extends sandbox_value
         }
 
         if ($key == json_fields::SHARE) {
-            $this->set_share_id($shr_typ_cac->id($value));
+            $this->set_share_id($sys->typ_lst->shr_typ->id($value));
         }
 
         if ($key == json_fields::PROTECTION) {
-            $this->set_protection_id($ptc_typ_cac->id($value));
+            $this->set_protection_id($sys->typ_lst->ptc_typ->id($value));
             if ($value <> protect_type_shared::NO_PROTECT) {
                 $get_ownership = true;
             }
         }
 
         if ($key == json_fields::SOURCE_NAME) {
-            $src = new source($this->user());
+            $src = new source($this->get_user());
             $src->set_name($value);
             if ($msg->is_ok() and $do_save) {
-                $src->load_by_name($value);
+                $src->load_by_name($value, $msg);
                 if ($src->id() == 0) {
-                    $src->save();
+                    $src->save($msg);
                 }
             }
             $this->source = $src;
@@ -1541,7 +1851,7 @@ class value_base extends sandbox_value
      */
     function convert(): string
     {
-        log_debug('value->convert (' . $this->usr_value . ',u' . $this->user()->id() . ')');
+        log_debug('value->convert (' . $this->usr_value . ',u' . $this->get_user()->id . ')');
         $result = $this->usr_value;
         $result = str_replace(" ", "", $result);
         $result = str_replace("'", "", $result);
@@ -1556,17 +1866,47 @@ class value_base extends sandbox_value
      */
 
     /**
-     * get a list of all formula results that are depending on this value
-     * TODO: add a loop over the calculation if the are more formula results needs to be updated than defined with sql_db::ROW_MAX
+     * the stored results that are calculated of this value: those whose source group has all phrases of this value
+     * e.g. the holding value of LISP for the stock price of LISP (result_list::load_depending)
+     *
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
+     * @param user_message $msg to report a problem of the load
+     * @return result_list the results that a change of this value recalculates first (job::exe_val_upd)
      */
-    function res_lst_depending(): result_list
+    function res_lst_depending(formula_cache $frm_cac, user_message $msg): result_list
     {
-        log_debug('value->res_lst_depending group id "' . $this->grp()->id() . '" for user ' . $this->user()->name . '');
-        $res_lst = new result_list($this->user());
-        $res_lst->load_by_grp($this->grp(), true);
-
-        log_debug('done');
+        $this->load_phrases($msg);
+        $res_lst = new result_list($this->get_user());
+        $res_lst->load_depending($this->grp()->phrase_list(), false, $frm_cac, $msg);
         return $res_lst;
+    }
+
+    /**
+     * calculate again the chain of results that depend on this value e.g. the stock price of LISP gives the holding
+     * value, the unit value and the walk results of LISP and of the follower rows; each result once and after the
+     * results that it uses (result_list::load_chain), because e.g. the deviation of LISP reads the unit value and the
+     * split count, which the chain reaches by paths of a different length; the standard results only if the change
+     * is one of the standard value, so that the job of a user value never changes the results of the other users
+     *
+     * @param user_message $msg to report why a result cannot be calculated again
+     * @return bool true if the standard results may have changed, false if only the results of the user
+     */
+    function update_depending(user_message $msg): bool
+    {
+        // the change of a user who can change the value is saved in the standard row (sandbox_multi::save_changes)
+        $std_changed = $this->can_change();
+        // what the job does not change is read once for all results of the chain
+        $frm_cac = new formula_cache($this->get_user());
+        $chain = new result_list($this->get_user());
+        $chain->load_chain($this, $frm_cac, $msg);
+        foreach ($chain->lst() as $res) {
+            // a message per result, because an expression has no operands if the message has already an error
+            $res_msg = $msg->clone_reset();
+            $res->update($std_changed, $frm_cac, $res_msg);
+            $msg->merge($res_msg);
+            $frm_cac->set_calculated($res);
+        }
+        return $std_changed;
     }
 
 
@@ -1579,10 +1919,10 @@ class value_base extends sandbox_value
     log_add      - set the log object for adding a new record
     log_upd      - set the log object for changing this record
     log_del      - set the log object for excluding this record
-    need_usr_cfg - true if at least one field differs between the standard record and the user specific record
-    has_usr_cfg  - true if a record for user specific setting exists
-    add_usr_cfg  - to create a record for user specific settings
-    del_usr_cfg  - to delete the record for user specific settings, because it is not needed any more
+    need_usr_cfg - true if at least one field differs between the standard record and the user-specific record
+    has_usr_cfg  - true if a record for user-specific setting exists
+    add_usr_cfg  - to create a record for user-specific settings
+    del_usr_cfg  - to delete the record for user-specific settings, because it is not needed any more
 
     Default steps to save a value
     1. if the id is not set
@@ -1597,33 +1937,61 @@ class value_base extends sandbox_value
     1) user A creates a value -> he can change it
     2) user B changes the value -> the change is saved only for this user
     3a) user A changes the original value -> the change is saved in the original record -> user is still the owner
-    3b) user A changes the original value to the same value as b -> the user specific record is removed -> user is still the owner
-    3c) user B changes the value -> the user specific record is updated
-    3d) user B changes the value to the same value as a -> the user specific record is removed
-    3e) user A excludes the value -> b gets the owner and a user specific exclusion for A is created
+    3b) user A changes the original value to the same value as b -> the user-specific record is removed -> user is still the owner
+    3c) user B changes the value -> the user-specific record is updated
+    3d) user B changes the value to the same value as a -> the user-specific record is removed
+    3e) user A excludes the value -> b gets the owner and a user-specific exclusion for A is created
 
+     * @param user_message $msg to enrich with problems and suggested solutions
     */
 
-    function used(): bool
+    function used(user_message $msg): bool
     {
-        return !$this->not_used();
+        return !$this->not_used($msg);
     }
 
     /**
      * true if no one has used this value
+     * @param user_message $msg to enrich with problems and suggested solutions
      */
-    function not_used(): bool
+    function not_used(user_message $msg): bool
     {
         log_debug('value->not_used (' . $this->id() . ')');
         $result = true;
 
         // to review: maybe replace by a database foreign key check
-        return $this->not_changed();
+        return $this->not_changed($msg);
     }
 
     /**
-     * TODO switch to sql creator
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * true if no other user has modified the value
+     * @param user_message $msg to enrich with problems and suggested solutions
+     */
+    function not_changed(user_message $msg): bool
+    {
+        log_debug('value->not_changed id ' . $this->id() . ' by someone else than the owner (' . $this->owner_id() . ')');
+
+        global $db_con;
+        $result = true;
+
+        $lib = new library();
+        if (!$this->is_id_set()) {
+            log_err('The id must be set to check if the formula has been changed');
+        } else {
+            $qp = $this->not_changed_sql($db_con->sql_creator());
+            $db_row = $db_con->get1($qp, $msg);
+            // after a failed read the object may be used
+            if ($db_row === false or ($db_row[user_db::FLD_ID] ?? 0) > 0) {
+                $result = false;
+            }
+        }
+        log_debug('value->not_changed for ' . $this->id() . ' is ' . $lib->dsp_bool($result));
+        return $result;
+    }
+
+    /**
+     * TODO Prio 2 switch to sql creator
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      *                 to check if the value has been changed
      */
     function not_changed_sql(sql_creator $sc): sql_par
@@ -1634,29 +2002,6 @@ class value_base extends sandbox_value
         $sc->set_class($this::class, $sc_par_lst);
         $ext = $this->table_extension();
         return $sc->load_sql_not_changed_multi($this->id(), $this->owner_id(), $this->id_field(), $ext, $sc_par_lst);
-    }
-
-    /**
-     * true if no other user has modified the value
-     */
-    function not_changed(): bool
-    {
-        log_debug('value->not_changed id ' . $this->id() . ' by someone else than the owner (' . $this->owner_id() . ')');
-
-        global $db_con;
-        $result = true;
-
-        if (!$this->is_id_set()) {
-            log_err('The id must be set to check if the formula has been changed');
-        } else {
-            $qp = $this->not_changed_sql($db_con->sql_creator());
-            $db_row = $db_con->get1($qp);
-            if ($db_row[user::FLD_ID] > 0) {
-                $result = false;
-            }
-        }
-        log_debug('value->not_changed for ' . $this->id() . ' is ' . zu_dsp_bool($result));
-        return $result;
     }
 
     /**
@@ -1677,23 +2022,24 @@ class value_base extends sandbox_value
     }
 
     /**
-     * true if the loaded value is not user specific
-     * TODO: check the difference between is_std and can_change
+     * true if the loaded value is not user-specific
+     * TODO Prio 2 check the difference between is_std and can_change
      */
     function is_std(): bool
     {
         $result = false;
-        if ($this->owner_id() == $this->user()->id() or $this->owner_id() <= 0) {
+        $lib = new library();
+        if ($this->owner_id() == $this->get_user()->id or $this->owner_id() <= 0) {
             $result = true;
         }
 
-        log_debug(zu_dsp_bool($result));
+        log_debug($lib->dsp_bool($result));
         return $result;
     }
 
     /**
-     * true if a record for a user specific configuration already exists in the database
-     * TODO for the user config it is relevant which user has the user config
+     * true if a record for a user-specific configuration already exists in the database
+     * TODO Prio 2 for the user config it is relevant which user has the user config
      *      so the target user id must be added (or not?)
      */
     function has_usr_cfg(): bool
@@ -1706,107 +2052,109 @@ class value_base extends sandbox_value
     }
 
     /**
-     * create a database record to save a user specific value
+     * create a database record to save a user-specific value
+     * @param user_message $msg to collect the problem and suggested solutions
      */
-    protected function add_usr_cfg(string $class = self::class): bool
+    protected function add_usr_cfg(user_message $msg, string $class = self::class): bool
     {
         global $db_con;
-        $result = true;
 
         if (!$this->has_usr_cfg()) {
-            log_debug('value->add_usr_cfg for "' . $this->id() . ' und user ' . $this->user()->name);
+            log_debug('value->add_usr_cfg for "' . $this->id() . ' und user ' . $this->get_user()->name);
 
             // check again if there ist not yet a record
             $qp = $this->load_sql_user_changes($db_con->sql_creator());
-            $db_con->usr_id = $this->user()->id();
-            $db_row = $db_con->get1($qp);
-            if ($db_row != null) {
-                $this->usr_cfg_id = $this->user()->id();
+            $db_con->usr_id = $this->get_user()->id;
+            $db_row = $db_con->get1($qp, $msg);
+            if ($db_row !== false and $db_row !== null and $db_row !== []) {
+                $this->usr_cfg_id = $this->get_user()->id;
             }
             if (!$this->has_usr_cfg()) {
                 // create an entry in the user sandbox
                 $ext = $this->table_extension();
                 $db_con->set_class($class, true, $ext);
-                $qp = $this->sql_insert($db_con->sql_creator(), new sql_type_list([sql_type::USER]));
-                $usr_msg = $db_con->insert($qp, 'add user specific value');
-                $result = $usr_msg->is_ok();
+                $qp = $this->sql_insert($db_con->sql_creator(), $msg, new sql_type_list([sql_type::USER]));
+                $db_con->insert($qp, 'add user-specific value', $msg);
             }
         }
-        return $result;
+        return $msg->is_ok();
     }
 
     /**
      * set the log entry parameters for a value update
      * @return change_value actually a child object (prime, norm or big) with the parameters for this change
      */
-    function log_upd(): change_value
+    function log_upd(user_message $msg): change_value
     {
         log_debug('value->log_upd "' . $this->dsp_id());
         if ($this->is_text()) {
             if ($this->is_prime()) {
-                $log = new change_values_text_prime($this->user());
+                $log = new change_values_text_prime($this->get_user());
             } elseif ($this->is_big()) {
-                $log = new change_values_text_big($this->user());
+                $log = new change_values_text_big($this->get_user());
             } else {
-                $log = new change_values_text_norm($this->user());
+                $log = new change_values_text_norm($this->get_user());
             }
         } elseif ($this->is_time()) {
             if ($this->is_prime()) {
-                $log = new change_values_time_prime($this->user());
+                $log = new change_values_time_prime($this->get_user());
             } elseif ($this->is_big()) {
-                $log = new change_values_time_big($this->user());
+                $log = new change_values_time_big($this->get_user());
             } else {
-                $log = new change_values_time_norm($this->user());
+                $log = new change_values_time_norm($this->get_user());
             }
         } elseif ($this->is_geo()) {
             if ($this->is_prime()) {
-                $log = new change_values_geo_prime($this->user());
+                $log = new change_values_geo_prime($this->get_user());
             } elseif ($this->is_big()) {
-                $log = new change_values_geo_big($this->user());
+                $log = new change_values_geo_big($this->get_user());
             } else {
-                $log = new change_values_geo_norm($this->user());
+                $log = new change_values_geo_norm($this->get_user());
             }
         } else {
             if ($this->is_prime()) {
-                $log = new change_values_prime($this->user());
+                $log = new change_values_prime($this->get_user());
             } elseif ($this->is_big()) {
-                $log = new change_values_big($this->user());
+                $log = new change_values_big($this->get_user());
             } else {
-                $log = new change_values_norm($this->user());
+                $log = new change_values_norm($this->get_user());
             }
         }
-        $log->set_action(change_actions::UPDATE);
+        $log->set_action(change_actions::UPDATE, $msg);
         if ($this->can_change()) {
-            $log->set_table(change_tables::VALUE);
+            $log->set_table(change_tables::VALUE, $msg);
         } else {
-            $log->set_table(change_tables::VALUE_USR);
+            $log->set_table(change_tables::VALUE_USR, $msg);
         }
-        $log->group_id = $this->grp_id();
+        // the log names the row by the same group id as the write (see sandbox_value::grp_key_id)
+        $log->group_id = $this->grp_key_id();
 
         return $log;
     }
 
     /**
      * set the log entry parameters for value parameter updates
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return change actually a child object (prime, norm or big) with the parameters for this change
      */
-    function log_update_parameter(): change
+    function log_update_parameter(user_message $msg): change
     {
         log_debug();
         if ($this->is_prime()) {
-            $log = new change($this->user());
+            $log = new change($this->get_user());
         } elseif ($this->is_big()) {
-            $log = new changes_big($this->user());
+            $log = new changes_big($this->get_user());
         } else {
-            $log = new changes_norm($this->user());
+            $log = new changes_norm($this->get_user());
         }
-        $log->set_action(change_actions::UPDATE);
+        $log->set_action(change_actions::UPDATE, $msg);
         if ($this->can_change()) {
-            $log->set_table(change_tables::VALUE);
+            $log->set_table(change_tables::VALUE, $msg);
         } else {
-            $log->set_table(change_tables::VALUE_USR);
+            $log->set_table(change_tables::VALUE_USR, $msg);
         }
-        $log->row_id = $this->grp_id();
+        // the log names the row by the same group id as the write (see sandbox_value::grp_key_id)
+        $log->row_id = $this->grp_key_id();
 
         return $log;
     }
@@ -1814,9 +2162,9 @@ class value_base extends sandbox_value
     /*
     // set the log entry parameter to delete a value
     function log_del($db_type) {
-    zu_debug('value->log_del "'.$this->id.'" for user '.$this->user()->name);
+    zu_debug('value->log_del "'.$this->id.'" for user '.$this->get_user()->name);
     $log = New user_log_named;
-    $log->usr       = $this->user();
+    $log->usr       = $this->get_user();
     $log->action    = user_log::ACTION_DELETE;
     $log->table     = $db_type;
     $log->field     = 'numeric_value';
@@ -1834,13 +2182,13 @@ class value_base extends sandbox_value
     function log_add_link($wrd_id) {
     zu_debug('value->log_add_link word "'.$wrd_id.'" to value '.$this->id());
     $log = New user_log_link;
-    $log->usr       = $this->user();
+    $log->usr       = $this->get_user();
     $log->action    = user_log::ACTION_ADD;
     $log->new_from  = $this->id();
     $log->new_to    = $wrd_id;
     $log->row_id    = $this->id();
     $log->link_text = 'word';
-    $log->add_link_ref();
+    $log->add($msg);
 
     return $log;
     }
@@ -1849,20 +2197,20 @@ class value_base extends sandbox_value
     function log_del_link($wrd_id) {
     zu_debug('value->log_del_link word "'.$wrd_id.'" from value '.$this->id());
     $log = New user_log_link;
-    $log->usr       = $this->user();
+    $log->usr       = $this->get_user();
     $log->action    = user_log::ACTION_DELETE;
     $log->old_from  = $this->id();
     $log->old_to    = $wrd_id;
     $log->row_id    = $this->id();
     $log->link_text = 'word';
-    $log->add_link_ref();
+    $log->add($msg);
 
     return $log;
     }
 
     // link an additional phrase the value
     function add_wrd($phr_id) {
-    zu_debug("value->add_wrd add ".$phr_id." to ".$this->name().",t for user ".$this->user()->name.".");
+    zu_debug("value->add_wrd add ".$phr_id." to ".$this->name().",t for user ".$this->get_user()->name.".");
     $result = false;
 
     if ($this->can_change()) {
@@ -1871,11 +2219,11 @@ class value_base extends sandbox_value
       if ($log->id() > 0) {
         // insert the link
         $db_con = new mysql;
-        $db_con->usr_id = $this->user()->id();
+        $db_con->usr_id = $this->get_user()->id();
         $val_wrd_id = $db_con->insert(array("group_id","phrase_id"), array($this->id(),$phr_id));
         if ($val_wrd_id > 0) {
           // get the link id, but updating the reference in the log should not be done, because the row id should be the ref to the original value
-          // TODO: call the word group creation
+          // TODO Prio 2 call the word group creation
         }
       }
     } else {
@@ -1886,7 +2234,7 @@ class value_base extends sandbox_value
 
     // unlink a phrase from the value
     function del_wrd($wrd) {
-    zu_debug('value->del_wrd from id '.$this->id.' the phrase "'.$wrd->name.'" by user '.$this->user()->name);
+    zu_debug('value->del_wrd from id '.$this->id.' the phrase "'.$wrd->name.'" by user '.$this->get_user()->name);
     $result = '';
 
     if ($this->can_change()) {
@@ -1895,7 +2243,7 @@ class value_base extends sandbox_value
       if ($log->id() > 0) {
         // remove the link
         $db_con = new mysql;
-        $db_con->usr_id = $this->user()->id();
+        $db_con->usr_id = $this->get_user()->id();
         $result = $db_con->delete(array("group_id","phrase_id"), array($this->id(),$wrd->id()));
         //$result = str_replace ('1','',$result);
       }
@@ -1907,133 +2255,70 @@ class value_base extends sandbox_value
     */
 
     /**
-     * update the time stamp to trigger an update of the depending on results
+     * @param value_base|null $db_rec the value as the user has seen it before the save, null for a new value
+     * @return bool true if the results that use the value must be calculated again after the save
      */
-    function save_field_trigger_update($db_con): string
+    function is_recalc_needed(?value_base $db_rec): bool
     {
-        global $job_typ_cac;
-        global $usr;
-
-        $result = '';
-
-        $this->set_last_update(new DateTime());
-        $ext = $this->grp()->table_extension();
-        $db_con->set_class(self::class, false, $ext);
-        $fvt_lst = new sql_par_field_list();
-        $fvt_lst->add_field(sandbox_multi::FLD_LAST_UPDATE, sql::NOW, sql_field_type::TIME);
-        $qp = $this->sql_update_fields($db_con->sql_creator(), $fvt_lst);
-        try {
-            $db_con->exe_par($qp);
-        } catch (Exception $e) {
-            $result = 'setting of value update trigger failed';
-            $trace_link = log_err($result . log::MSG_ERR_USING . $qp->sql . log::MSG_ERR_BECAUSE . $e->getMessage());
+        $result = false;
+        if ($this->recalc_on_save) {
+            $result = ($db_rec === null or $db_rec->get_value() != $this->get_value());
         }
-        log_debug('value->save_field_trigger_update timestamp of ' . $this->id() . ' updated to "' . $this->last_update()->format('Y-m-d H:i:s') . '"');
+        return $result;
+    }
 
-        // trigger the batch job
-        // save the pending update to the database for the batch calculation
-        log_debug('value->save_field_trigger_update group id "' . $this->grp()->id() . '" for user ' . $this->user()->name . '');
+    /**
+     * @param bool $deleted true if the delete or exclude of the value has been done
+     * @param sql_type_list $sc_par_lst with sql_type::NO_USER_SANDBOX if the value is deleted together with a phrase of
+     *                                  its group, whose results are removed with the phrase
+     * @return bool true if the results that have used the value must be calculated again without it
+     */
+    function is_recalc_needed_after_del(bool $deleted, sql_type_list $sc_par_lst): bool
+    {
+        return ($deleted and $this->is_id_set() and !$sc_par_lst->no_user_sandbox());
+    }
+
+    /**
+     * @param value_base $std_rec the standard row of this value with its owner
+     * @return user the owner of the standard row, whose value update job calculates the standard results again
+     *              (sandbox_multi::can_change), or the requesting user for a standard row without owner, which every
+     *              user can change
+     */
+    function standard_job_user(value_base $std_rec): user
+    {
+        $result = $this->get_user();
+        if ($std_rec->owner_id() > 0) {
+            // only the id, because the job saves only the id of its user and the job runner loads the user
+            $result = new user();
+            $result->id = $std_rec->owner_id();
+        }
+        return $result;
+    }
+
+    /**
+     * request the job of the job runner that calculates again the results that use this value, as the user who has
+     * saved it, so that the change of a user value changes only the results of this user (update_depending)
+     * the time of the last update is written by the save itself
+     *
+     * @param user_message $msg to report why the job cannot be requested
+     * @param user|null $job_usr the user whose results the job calculates, e.g. the owner of the standard row for the
+     *                           standard results (standard_job_user), null for the user of this value
+     * @return bool true if the job has been saved
+     */
+    function save_field_trigger_update(user_message $msg, ?user $job_usr = null): bool
+    {
+        $usr = $this->get_user();
         if ($this->is_id_set()) {
-            $job = new job($this->user());
-            $job->set_type(job_type_list::VALUE_UPDATE, $usr);
-            $job->obj = $this;
-            $job->add();
+            $job = new job($job_usr ?? $usr);
+            // the type is set with the permission of the requesting user
+            $job->set_type(job_types::VALUE_UPDATE, $usr);
+            $job->row_id = $this->id();
+            $job->save($msg);
         } else {
-            $result = 'initiating of value update job failed';
+            log_err_msg('initiating of value update job failed, because the value ' . $this->dsp_id()
+                . ' has no id', $msg);
         }
-        log_debug('done');
-        return $result;
-    }
-
-    /**
-     * set the update parameters for the number
-     */
-    function save_field_number(sql_db $db_con, value_base $db_rec, value_base $std_rec): string
-    {
-        $result = '';
-        $updated = false;
-        if ($this->is_numeric()) {
-            if ($db_rec->number() <> $this->number()) {
-                $log = $this->log_upd();
-                $log->old_value = $db_rec->number();
-                $log->new_value = $this->number();
-                $log->std_value = $std_rec->number();
-                $this->save_set_log_id($log);
-                $log->set_field($this::FLD_VALUE);
-                $result .= $this->save_field_user($db_con, $log);
-                $updated = true;
-            }
-        } elseif ($this->is_time_value()) {
-            if ($db_rec->value() <> $this->value()) {
-                $log = $this->log_upd();
-                $log->old_value = $db_rec->value();
-                $log->new_value = $this->value();
-                $log->std_value = $std_rec->value();
-                $this->save_set_log_id($log);
-                $log->set_field($this::FLD_VALUE);
-                $result .= $this->save_field_user($db_con, $log);
-                $updated = true;
-            }
-        } elseif ($this->is_text_value()) {
-            if ($db_rec->value() <> $this->value()) {
-                $log = $this->log_upd();
-                $log->old_value = $db_rec->value();
-                $log->new_value = $this->value();
-                $log->std_value = $std_rec->value();
-                $this->save_set_log_id($log);
-                $log->set_field(value_db::FLD_VALUE_TEXT);
-                $result .= $this->save_field_user($db_con, $log);
-                $updated = true;
-            }
-        } elseif ($this->is_geo_value()) {
-            if ($db_rec->value() <> $this->value()) {
-                $log = $this->log_upd();
-                $log->old_value = $db_rec->value();
-                $log->new_value = $this->value();
-                $log->std_value = $std_rec->value();
-                $this->save_set_log_id($log);
-                $log->set_field(value_db::FLD_VALUE_GEO);
-                $result .= $this->save_field_user($db_con, $log);
-                $updated = true;
-            }
-        } else {
-            if ($db_rec->number() <> $this->number()) {
-                $log = $this->log_upd();
-                $log->old_value = $db_rec->number();
-                $log->new_value = $this->number();
-                $log->std_value = $std_rec->number();
-                $this->save_set_log_id($log);
-                $log->set_field(value_db::FLD_VALUE);
-                $result .= $this->save_field_user($db_con, $log);
-            }
-        }
-        if ($updated) {
-            // updating the number is definitely relevant for calculation, so force to update the timestamp
-            log_debug('trigger update');
-            $result .= $this->save_field_trigger_update($db_con);
-        }
-        return $result;
-    }
-
-    /**
-     * set the update parameters for the source link
-     */
-    function save_field_source(sql_db $db_con, value_base $db_rec, value_base $std_rec): string
-    {
-        $result = '';
-        if ($db_rec->get_source_id() <> $this->get_source_id()) {
-            $log = $this->log_update_parameter();
-            $log->old_value = $db_rec->source_name();
-            $log->old_id = $db_rec->get_source_id();
-            $log->new_value = $this->source_name();
-            $log->new_id = $this->get_source_id();
-            $log->std_value = $std_rec->source_name();
-            $log->std_id = $std_rec->get_source_id();
-            $this->save_set_log_id($log);
-            $log->set_field(source_db::FLD_ID);
-            $result = $this->save_field_user($db_con, $log);
-        }
-        return $result;
+        return $msg->is_ok();
     }
 
     /**
@@ -2052,298 +2337,208 @@ class value_base extends sandbox_value
     }
 
     /**
-     * save the value number and the source
-     * TODO combine the log and update sql to one statement
-     *
-     * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
-     * @param value_base|sandbox_multi $db_rec the database record before the saving
-     * @param value_base|sandbox_multi $std_rec the database record defined as standard because it is used by most users
-     * @return string if not empty the message that should be shown to the user
-     */
-    function save_fields(sql_db $db_con, value_base|sandbox_multi $db_rec, value_base|sandbox_multi $std_rec): string
-    {
-        $result = $this->save_field_number($db_con, $db_rec, $std_rec);
-        $result .= $this->save_field_source($db_con, $db_rec, $std_rec);
-        $result .= $this->save_field_share($db_con, $db_rec, $std_rec);
-        $result .= $this->save_field_protection($db_con, $db_rec, $std_rec);
-        $result .= $this->save_field_excluded($db_con, $db_rec, $std_rec);
-        log_debug('value->save_fields all fields for "' . $this->id() . '" has been saved');
-        return $result;
-    }
-
-    /**
-     * updated the view component name (which is the id field)
-     * should only be called if the user is the owner and nobody has used the display component link
-     */
-    function save_id_fields(sql_db $db_con, value_base|sandbox_multi $db_rec, value_base|sandbox_multi $std_rec): string
-    {
-        log_debug('value->save_id_fields');
-        $result = '';
-
-        // to load any missing objects
-        $db_rec->load_phrases();
-        $this->load_phrases();
-        $std_rec->load_phrases();
-
-        if ($db_rec->grp()->id() <> $this->grp()->id()) {
-            log_debug('value->save_id_fields to ' . $this->dsp_id() . ' from "' . $db_rec->dsp_id() . '" (standard ' . $std_rec->dsp_id() . ')');
-
-            $log = $this->log_upd();
-            if ($db_rec->grp() != null) {
-                $log->old_value = $db_rec->grp()->name();
-            }
-            if ($this->grp() != null) {
-                $log->new_value = $this->grp()->name();
-            }
-            if ($std_rec->grp() != null) {
-                $log->std_value = $std_rec->grp()->name();
-            }
-            $log->old_id = $db_rec->grp()->id();
-            $log->new_id = $this->grp()->id();
-            $log->std_id = $std_rec->grp()->id();
-            $log->row_id = $this->id();
-            $log->set_field(change_fields::FLD_VALUE_GROUP);
-            if ($log->add()) {
-                $ext = $this->grp()->table_extension();
-                $db_con->set_class(self::class, false, $ext);
-                $result = $db_con->update_old($this->id(),
-                    array(group::FLD_ID),
-                    array($this->grp()->id()));
-            }
-        }
-        log_debug('value->save_id_fields group updated for ' . $this->dsp_id());
-
-        // not yet active
-        /*
-        if ($db_rec->time_stamp <> $this->time_stamp) {
-          zu_debug('value->save_id_fields to '.$this->dsp_id().' from "'.$db_rec->dsp_id().'" (standard '.$std_rec->dsp_id().')');
-          $log = $this->log_upd();
-          $log->old_value = $db_rec->time_stamp;
-          $log->new_value = $this->time_stamp;
-          $log->std_value = $std_rec->time_stamp;
-          $log->row_id    = $this->id();
-          $log->field     = 'time_stamp';
-          if ($log->add()) {
-            $result .= $db_con->update($this->id(), array("time_stamp"),
-                                                  array($this->time_stamp));
-          }
-        }
-        */
-
-        return $result;
-    }
-
-    /**
-     * check if the id parameters are supposed to be changed
-     */
-    function save_id_if_updated(
-        sql_db                   $db_con,
-        sandbox_multi|value_base $db_rec,
-        sandbox_multi|value_base $std_rec,
-        ?bool                    $use_func = null
-    ): string
-    {
-        log_debug('value->save_id_if_updated has name changed from "' . $db_rec->dsp_id() . '" to "' . $this->dsp_id() . '"');
-        $result = '';
-
-        // if the phrases or time has changed, check if value with the same phrases/time already exists
-        if ($db_rec->grp()->id() <> $this->grp()->id()
-            or $db_rec->time_stamp <> $this->time_stamp) {
-            // check if a value with the same phrases/time is already in the database
-            $chk_val = new value($this->user());
-            //$chk_val->time_phr = $this->time_phr;
-            //$chk_val->time_stamp = $this->time_stamp;
-            $chk_val->load_by_grp($this->grp());
-            log_debug('value->save_id_if_updated check value loaded');
-            if ($chk_val->is_id_set()) {
-                // TODO if the target value is already in the database combine the user changes with this values
-                // $this->id() = $chk_val->id();
-                // $result .= $this->save()->get_last_message();
-                log_debug('value->save_id_if_updated update the existing ' . $chk_val->dsp_id());
-            } else {
-
-                log_debug('value->save_id_if_updated target value name does not yet exists for ' . $this->dsp_id());
-                if ($this->can_change() and $this->not_used()) {
-                    // in this case change is allowed and done
-                    log_debug('value->save_id_if_updated change the existing display component link ' . $this->dsp_id() . ' (db "' . $db_rec->dsp_id() . '", standard "' . $std_rec->dsp_id() . '")');
-                    //$this->load_objects();
-                    $result .= $this->save_field_excluded($db_con, $db_rec, $std_rec);
-                    if ($result != '') {
-                        log_err('Excluding value has failed');
-                    }
-                } else {
-                    // if the target link has not yet been created
-                    // ... request to delete the old
-                    $to_del = clone $db_rec;
-                    $msg = $to_del->del();
-                    $result .= $msg->get_last_message();
-                    // ... and create a deletion request for all users ???
-
-                    // ... and create a new display component link
-                    $this->set_id(0);
-                    $this->set_owner_id($this->user()->id());
-                    $result .= $this->add($use_func)->get_last_message();
-                    log_debug('value->save_id_if_updated recreate the value "' . $db_rec->dsp_id() . '" as ' . $this->dsp_id() . ' (standard "' . $std_rec->dsp_id() . '")');
-                }
-            }
-        } else {
-            log_debug('value->save_id_if_updated no id field updated (group ' . $db_rec->grp()->id() . '=' . $this->grp()->id() . ')');
-        }
-
-        log_debug('value->save_id_if_updated for ' . $this->dsp_id() . ' has been done');
-        return $result;
-    }
-
-    /**
      * add a new value
-     * @param bool|null $use_func if true a predefined function is used that also creates the log entries
-     * @return user_message with status ok
-     *                      or if something went wrong
-     *                      the message that should be shown to the user
-     *                      including suggested solutions
+     * @param user_message $msg with status ok
+     *                              or if something went wrong
+     *                              the message that should be shown to the user
+     *                              including suggested solutions
+     * @return bool true if everything has been fine
      */
-    function add(?bool $use_func = null): user_message
+    function add(user_message $msg): bool
     {
         log_debug();
 
         global $db_con;
-        $usr_msg = new user_message();
 
-        if ($use_func) {
-            $sc = $db_con->sql_creator();
-            $qp = $this->sql_insert($sc, new sql_type_list([sql_type::LOG]));
-            $ins_msg = $db_con->insert($qp, 'add and log ' . $this->dsp_id(), false, true);
-            $usr_msg->add($ins_msg);
-        } else {
+        $sc = $db_con->sql_creator();
+        $qp = $this->sql_insert($sc, $msg, new sql_type_list([sql_type::LOG]));
+        $db_con->insert($qp, 'add and log ' . $this->dsp_id(), $msg, new sql_message(), false, true);
 
-            // log the insert attempt first
-            $log = $this->log_add();
-            if ($log->id() > 0) {
-                // insert the value
-                $ins_result = $db_con->insert($this->sql_insert($db_con->sql_creator()), 'add value');
-                // the id of value is the given group id not a sequence
-                //if ($ins_result->has_row()) {
-                //    $this->set_id($ins_result->get_row_id());
-                //}
-                //$db_con->set_type(self::class);
-                //$this->set_id($db_con->insert(array(group::FLD_ID, user::FLD_ID, value_db::FLD_VALUE, sandbox_multi::FLD_LAST_UPDATE), array($this->grp()->id(), $this->user()->id, $this->number, sql::NOW)));
-                if ($this->is_id_set()) {
-                    // update the reference in the log
-                    if ($this->grp()->is_prime()) {
-                        if (!$log->add_ref($this->id())) {
-                            $usr_msg->add_id(msg_id::VALUE_REFERENCE_LOG_REF_FAILED);
-                        }
-                    } else {
-                        // TODO: save in the value or value big change log
-                        $log = $this->log_add_value();
-                    }
-
-                    // update the phrase links for fast searching
-                    /*
-                    $upd_result = $this->upd_phr_links();
-                    if ($upd_result != '') {
-                        $result->add_message_text('Adding the phrase links of the value failed because ' . $upd_result);
-                        $this->set_id(0);
-                    }
-                    */
-
-                    if ($this->is_id_set()) {
-                        // create an empty db_rec element to force saving of all set fields
-                        $db_val = clone $this;
-                        $db_val->reset();
-                        $db_val->set_user($this->user());
-                        $db_val->set_id($this->id());
-                        $db_val->set_value($this->value()); // ... but not the field saved already with the insert
-                        $std_val = clone $db_val;
-                        // save the value fields
-                        $usr_msg->add_message_text($this->save_fields($db_con, $db_val, $std_val));
-                    }
-
-                } else {
-                    $usr_msg->add_id_with_vars(msg_id::FAILED_ADD_VALUE, [
-                        msg_id::VAR_ID => $this->id()
-                    ]);
-                }
-            }
-        }
-
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
     /**
-     * insert or update a value in the database or save a user specific number
+     * insert or update a value in the database or save a user-specific number
      * similar to sandbox->save but does not return the id because the id is predefined by the group id
      *
-     * @param bool|null $use_func if true a predefined function is used that also creates the log entries
-     * @return user_message in case of a problem the message that should be shown to the user
+     * @param user_message $msg in case of a problem, the message that should be shown to the user
+     * @return bool true if everything has been fine
      */
-    function save(?bool $use_func = null): user_message
+    function save(user_message $msg): bool
     {
         log_debug($this->dsp_id());
 
+        // a value is user data, so a user without login may only change it if this pod permits it
+        if ($this->change_blocked($msg)) {
+            return false;
+        }
+        if ($this->is_pod_setting_denied($msg)) {
+            $msg->add_id(msg_id::CONFIG_SYSTEM_ADMIN_ONLY);
+        } elseif ($this->is_empty_text()) {
+            $msg->add_id(msg_id::VALUE_TEXT_EMPTY);
+        } elseif ($this->set_default) {
+            // an admin changes the value for all users without an own overwrite and not the own overwrite
+            $this->save_as_default($msg);
+        } else {
+            $this->save_for_user($msg);
+        }
+        return $msg->is_ok();
+    }
+
+    /**
+     * @return bool true for a text value without text (see value_text), false for every other value
+     */
+    function is_empty_text(): bool
+    {
+        return false;
+    }
+
+    /**
+     * check that each phrase of a new value is a word or triple of the database, because the
+     * database has no foreign key on the phrases of a value; e.g. a url with the fixed snapshot id
+     * of a test word would else add a number that each later page shows with a phrase without name
+     * a phrase is reloaded even if it has a name, because a form sends the name next to the id
+     * called where a new value is added from the phrase ids of the url (db_object::add_via_api) and
+     * not by save, because loading and saving are separated
+     *
+     * @param user_message $msg to report the phrase that is not in the database
+     * @return bool true if all phrases of the value can be loaded from the database
+     */
+    function phrases_in_db(user_message $msg): bool
+    {
+        $ids = $this->ids();
+        $db_phr_lst = new phrase_list($this->get_user());
+        $db_phr_lst->load_names_by_ids(new phr_ids($ids), $msg);
+        $missing = false;
+        $names = [];
+        foreach ($ids as $id) {
+            $phr = $db_phr_lst->get($id);
+            if ($phr == null or $phr->name() == '') {
+                $missing = true;
+            } else {
+                $names[] = $phr->name();
+            }
+        }
+        if ($missing) {
+            // the ids are never shown to the user, so the message names the phrases that are found
+            $val_name = implode(', ', $names);
+            // and if no phrase is found the name that the user has given to the value or its number
+            if ($val_name == '') {
+                $val_name = $this->grp()->name_given();
+            }
+            $val = $this->get_value();
+            if ($val_name == '' and is_scalar($val)) {
+                $val_name = (string)$val;
+            }
+            $msg->add(msg_id::VALUE_PHRASE_NOT_FOUND, [msg_id::VAR_NAME => $val_name]);
+        }
+        return !$missing;
+    }
+
+    /**
+     * a setting of the pod below "system configuration > system" in config.yaml can only be changed by an
+     * admin or the system user e.g. when importing config.yaml; the settings below "user" and "select"
+     * can be changed by each logged-in user as the own overwrite
+     *
+     * @param user_message $msg to report why the phrases of the value could not be loaded
+     * @return bool true if the user of this value is not allowed to change it, because it is a pod setting
+     */
+    function is_pod_setting_denied(user_message $msg): bool
+    {
+        $usr = $this->get_user();
+        $result = false;
+        if (!$usr->is_admin() and !$usr->is_system()) {
+            $names = $this->phr_names();
+            $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $names) == []);
+            // always check the database phrases when the id is set so caller-supplied phrase names
+            // cannot bypass the system-setting check for a protected group id
+            if (!$result and $this->is_id_set()) {
+                $chk = $this->clone_all();
+                // use the original names, because the user may have renamed a phrase for himself
+                $sys_usr = user::system();
+                $chk->set_user($sys_usr);
+                $chk->grp()->set_user($sys_usr);
+                $chk->load_phrases($msg, true);
+                $db_names = $chk->phr_names();
+                if ($db_names != []) {
+                    $result = (array_diff(triples::CONFIG_SYSTEM_PATH, $db_names) == []);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * insert the value or update it as the standard value of the owner or as the overwrite of the user
+     *
+     * @param user_message $msg in case of a problem, the message that should be shown to the user
+     * @return bool true if everything has been fine
+     */
+    private function save_for_user(user_message $msg): bool
+    {
         global $db_con;
         global $mtr;
-
-        $usr_msg = new user_message();
 
         // init
         $msg_reload = $mtr->txt(msg_id::RELOAD);
         $msg_fail = $mtr->txt(msg_id::FAILED);
         $lib = new library();
         $class_name = $lib->class_to_name($this::class);
-
-        // decide which db write method should be used
-        if ($use_func === null) {
-            $use_func = $this->sql_default_script_usage();
-        }
+        // the value as the user has seen it before the save, null for a new value
+        $db_rec = null;
 
         // check if a new value is supposed to be added or updated
-        // TODO combine this db call with the add or update to one SQL sequence with one commit at the end
+        // TODO Prio 2 combine this db call with the add or update to one SQL sequence with one commit at the end
         if (!$this->is_saved()) {
             log_debug('check if a value ' . $this->dsp_id() . ' is already in the database');
             // check if a value for these phrases is already in the database
-            $db_chk = clone $this;
+            $db_chk = $this->clone_all();
             $db_chk->reset();
-            $db_chk->set_user($this->user());
-            $db_chk->load_by_id($this->grp()->id());
+            $db_chk->set_user($this->get_user());
+            $db_chk->load_by_id($this->grp()->id(), $msg);
             if ($db_chk->is_saved()) {
                 $this->set_last_update($db_chk->last_update());
             }
         }
 
         // create a new object if nothing similar has been found
-        if ($usr_msg->is_ok()) {
+        if ($msg->is_ok()) {
             if (!$this->is_saved()) {
 
+                // make sure that only an admin user sets the admin protection also on a new value
+                $this->check_protection_change(null, $msg);
                 log_debug('add ' . $this->dsp_id());
-                $usr_msg->add($this->add($use_func));
+                // the phrases of a new value from ids are checked before the save (see phrases_in_db)
+                $this->add($msg);
             } else {
-                log_debug('update id ' . $this->id() . ' to save "' . $this->value() . '" for user ' . $this->user()->id());
+                log_debug('update id ' . $this->id() . ' to save "' . $this->get_value() . '" for user ' . $this->get_user()->id());
                 // update a value
-                // TODO: if no one else has ever changed the value, change to default value, else create a user overwrite
 
                 // read the database value to be able to check if something has been changed
                 // done first, because it needs to be done for user and general values
-                $db_rec = clone $this;
+                $db_rec = $this->clone_all();
                 $db_rec->reset();
-                $db_rec->set_user($this->user());
-                // TODO for the user sandbox load by phrase group id and source because one user can say, that one value has different number from different sources
-                $db_rec->load_by_id($this->grp()->id());
+                $db_rec->set_user($this->get_user());
+                // TODO Prio 2 for the user sandbox load by phrase group id and source because one user can say, that one value has different number from different sources
+                $db_rec->load_by_id($this->grp()->id(), $msg);
                 if ($db_rec->id() != $this->id()) {
-                    $usr_msg->add_message_text($msg_reload . ' ' . $class_name . ' ' . $msg_fail);
+                    $msg->add_message_text($msg_reload . ' ' . $class_name . ' ' . $this->dsp_id() . ' ' . $msg_fail);
                 }
-                log_debug("old database value loaded (" . $db_rec->value() . ") with group " . $db_rec->grp()->id() . ".");
+                log_debug("old database value loaded (" . $db_rec->get_value() . ") with group " . $db_rec->grp()->id() . ".");
 
                 // load the common object
-                $std_rec = clone $this;
+                $std_rec = $this->clone_all();
                 $std_rec->reset();
-                $std_rec->set_user($this->user()); // user must also be set to allow to take the ownership
-                $std_rec->set_grp($this->grp());
-                $std_rec->load_standard();
-                log_debug("standard value settings loaded (" . $std_rec->value() . ")");
+                $std_rec->set_user($this->get_user()); // user must also be set to allow to take the ownership
+                $std_msg = $msg->clone_reset();
+                // without the standard row the decision would compare with an empty value
+                if (!$std_rec->load_standard($this->id(), $std_msg)) {
+                    $msg->merge($std_msg);
+                }
+                log_debug("standard value settings loaded (" . $std_rec->get_value() . ")");
 
                 // for a correct user value detection (function can_change) set the owner even if the value has not been loaded before the save
-                if ($usr_msg->is_ok()) {
+                if ($msg->is_ok()) {
                     log_debug('standard loaded');
 
                     if ($this->owner_id() <= 0) {
@@ -2351,32 +2546,131 @@ class value_base extends sandbox_value
                     }
                 }
 
-                // check if the id parameters are supposed to be changed
-                if ($usr_msg->is_ok()) {
-                    $usr_msg->add_message_text($this->save_id_if_updated($db_con, $db_rec, $std_rec, $use_func));
+                // the private value of the owner must not get into the change log of the user as the old value
+                // and an own number that is the same must be saved, because the user does not see the other
+                if ($msg->is_ok() and !$std_rec->is_readable_by($this->get_user())) {
+                    $db_rec->reduce_to_readable($this->get_user(), $msg);
+                    $std_rec->reduce_to_readable(null, $msg);
+                    // only the owner can make the value public
+                    if ($this->is_readable_by(null)) {
+                        $this->set_share_id(null);
+                    }
                 }
 
                 // if a problem has appeared up to here, don't try to save the values
                 // the problem is shown to the user by the calling interactive script
-                if ($usr_msg->is_ok()) {
-                    // if the user is the owner and no other user has adjusted the value, really delete the value in the database
-                    if ($use_func) {
-                        $usr_msg->add($this->save_fields_func($db_con, $db_rec, $std_rec));
-                    } else {
-                        $usr_msg->add_message_text($this->save_fields($db_con, $db_rec, $std_rec));
-                    }
+                if ($msg->is_ok()) {
+                    // make sure that only an admin user reduces or raises the protection level
+                    $this->check_protection_change($db_rec, $msg);
+                    // the standard row if the user is the owner and no other user has adjusted the value, else the user row
+                    $this->save_changes($db_con, $db_rec, $std_rec, $msg);
                 } else {
                     log_warning('value ' . $this->dsp_id() . ' not saved');
                 }
 
             }
 
-            if (!$usr_msg->is_ok()) {
-                log_err($usr_msg->get_last_message());
+            // the texts given by the user are written to the group row, the name generated from the phrases never
+            if ($msg->is_ok() and $this->grp()->has_texts()) {
+                $this->grp()->save($msg);
+            }
+
+            if ($msg->is_ok() and $this->is_recalc_needed($db_rec)) {
+                $this->save_field_trigger_update($msg);
+            }
+
+            if (!$msg->is_ok()) {
+                log_err_msg($msg->text(), $msg);
             }
         }
 
-        return $usr_msg;
+        return $msg->is_ok();
+    }
+
+    /**
+     * save the number as the standard value that every user without an own overwrite gets, e.g. the setting
+     * of an admin for the whole pod; the owner of the standard row stays, so that e.g. a later import of
+     * config.yaml by the system user still changes the standard row, and the own overwrite of the admin is
+     * removed, so that the admin sees the new standard value
+     *
+     * @param user_message $msg to report that the user is no admin or why the save has failed
+     * @return bool true if the standard value has been saved
+     */
+    function save_as_default(user_message $msg): bool
+    {
+        global $db_con;
+        if (!$this->get_user()->is_admin()) {
+            // without a name, because the dsp_id is technical and the user knows which value has been saved
+            $msg->add_id(msg_id::VALUE_SET_DEFAULT_DENIED);
+        } else {
+            $std_rec = $this->clone_all();
+            $std_rec->reset();
+            $std_rec->set_user($this->get_user());
+            $std_rec->load_standard($this->id(), $msg);
+            // only the number of the standard row changes, so that no other field of the request overwrites it
+            $new_std = $std_rec->clone_all();
+            $new_std->set_value($this->get_value());
+            $qp = $new_std->sql_update($db_con->sql_creator(), $std_rec, $msg, new sql_type_list([sql_type::LOG]));
+            if ($msg->is_ok() and $qp != null) {
+                $db_con->update($qp, 'update and log the default of ' . $this->dsp_id(), $msg);
+            }
+            $this->del_own_overwrite($msg);
+            // the job of the owner, because a job of the admin would change only the results of the admin
+            if ($msg->is_ok() and $this->is_recalc_needed($std_rec)) {
+                $this->save_field_trigger_update($msg, $this->standard_job_user($std_rec));
+            }
+        }
+        return $msg->is_ok();
+    }
+
+    /**
+     * @param user_message $msg to report why the own overwrite could not be removed
+     * @return void the own overwrite of the user of this value is removed with its change log, if there is one
+     */
+    private function del_own_overwrite(user_message $msg): void
+    {
+        if ($msg->is_ok()) {
+            $db_rec = $this->clone_all();
+            $db_rec->reset();
+            $db_rec->set_user($this->get_user());
+            $db_rec->load_by_id($this->id(), $msg);
+            if ($db_rec->has_usr_cfg()) {
+                $db_rec->del_usr_cfg($msg);
+                // the own results of the user used the removed number until now
+                if ($msg->is_ok() and $this->is_recalc_needed($db_rec)) {
+                    $this->save_field_trigger_update($msg);
+                }
+            }
+        }
+    }
+
+    /**
+     * delete a value, but only if the requesting user is permitted to change data in this pod
+     * so a user without login is refused here as well as in save (see sandbox_multi::change_blocked)
+     *
+     * @param user_message $msg the user who has requested the deletion and to collect the reject reason
+     * @param bool $must_exist true if the value is expected to still exist in the database
+     * @param sql_type_list $sc_par_lst with sql_type::NO_USER_SANDBOX if the value must never be
+     *                                  excluded for one user e.g. because a phrase of its group
+     *                                  is deleted (see word::del_links)
+     * @return bool true if the value has been deleted or excluded
+     */
+    function del(
+        user_message  $msg,
+        bool          $must_exist = true,
+        sql_type_list $sc_par_lst = new sql_type_list()
+    ): bool
+    {
+        if ($this->change_blocked($msg)) {
+            return false;
+        }
+        $result = parent::del($msg, $must_exist, $sc_par_lst);
+        // the results that have used the value are calculated again without it (job::value_removed);
+        // a job that cannot be requested is reported on $msg, but the value is deleted anyway
+        if ($this->is_recalc_needed_after_del($result, $sc_par_lst)) {
+            $this->save_field_trigger_update($msg);
+        }
+        return $result;
     }
 
 
@@ -2393,7 +2687,7 @@ class value_base extends sandbox_value
     {
         $fields = parent::db_fields_all();
         if (!$sc_par_lst->is_standard()) {
-            $fields[] = source_db::FLD_ID;
+            $fields[] = source_fields::FLD_ID;
             $fields = array_merge($fields, $this->db_fields_all_sandbox());
         }
         return $fields;
@@ -2404,39 +2698,49 @@ class value_base extends sandbox_value
      * the last_update field is excluded here because this is an internal only field
      *
      * @param sandbox_multi|sandbox_value|value_base $sbx the same value sandbox as this to compare which fields have been changed
+     * @param user_message $msg the user message object that collects any issues during the sql creation
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @return sql_par_field_list with the field names of the object and any child object
      */
     function db_fields_changed(
         sandbox_multi|sandbox_value|value_base $sbx,
+        user_message                           $msg,
         sql_type_list                          $sc_par_lst = new sql_type_list()
     ): sql_par_field_list
     {
-        global $cng_fld_cac;
+        global $sys;
         $sc = new sql_creator();
-        $table_id = $sc->table_id($this::class);
+        $table_id = $sc->table_id($this::class, $sc_par_lst);
 
-        $lst = parent::db_fields_changed($sbx, $sc_par_lst);
+        $lst = parent::db_fields_changed($sbx, $msg, $sc_par_lst);
+        $sbx_lst = $this->db_changed_sandbox_list($sbx, $sc_par_lst);
 
         // in the user table the source is part of the index to allow several sources for the same value
-        // but only if any other field has been updated, update the last_update field also
-        if (!$lst->is_empty_except_internal_fields()) {
-            if ($sbx->source_id() <> $this->source_id() or $sc_par_lst->is_usr_tbl()) {
-                if ($sc_par_lst->incl_log()) {
-                    $lst->add_field(
-                        sql::FLD_LOG_FIELD_PREFIX . source_db::FLD_ID,
-                        $cng_fld_cac->id($table_id . source_db::FLD_ID),
-                        change::FLD_FIELD_ID_SQL_TYP
-                    );
-                }
+        // so a source change (including a source-only change of an existing value) must be written too,
+        // but a user row that already matches gets no source either, because the source alone is no
+        // change and an update of only the key fields is not a valid sql
+        $changed = !($lst->is_empty_except_internal_fields() and $sbx_lst->is_empty_except_internal_fields());
+        if ($sbx->source_id() !== $this->source_id() or ($sc_par_lst->is_usr_tbl() and $changed)) {
+            if ($sc_par_lst->incl_log()) {
                 $lst->add_field(
-                    source_db::FLD_ID,
-                    $this->source_id(),
-                    sql_field_type::INT
+                    sql::FLD_LOG_FIELD_PREFIX . source_fields::FLD_ID,
+                    $sys->typ_lst->cng_fld->id($table_id . source_fields::FLD_ID),
+                    change::FLD_FIELD_ID_SQL_TYP
                 );
             }
+            $lst->add_field(
+                source_fields::FLD_ID,
+                $this->source?->name(),
+                sql_field_type::TEXT,
+                $sbx->source?->name(),
+                source_fields::FLD_NAME,
+                // null and not zero, because a removed source is saved as unset and no source has the id zero
+                $this->has_source() ? $this->source_id() : null,
+                $sbx->source?->id(),
+                sql_field_type::INT
+            );
         }
-        return $lst->merge($this->db_changed_sandbox_list($sbx, $sc_par_lst));
+        return $lst->merge($sbx_lst);
     }
 
 }

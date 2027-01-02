@@ -29,16 +29,22 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\phrase\phrase_list;
-use cfg\value\value_list;
-use cfg\word\triple_list;
-use cfg\word\word;
-use html\word\triple_list as triple_list_dsp;
-use shared\enum\foaf_direction;
-use shared\const\words;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\web\word\triple_list as triple_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_verbs;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class graph_tests
 {
@@ -46,11 +52,17 @@ class graph_tests
     function run(test_cleanup $t): void
     {
 
-        global $usr;
+        // init
+        $t_vrb = new test_verbs($t);
+        $msg = new user_message($t->usr1);  // a test is an entry point, so it creates the message the list add reports into
+        $msg_ui = new user_message_ui();
+        $base_url = THIS_URL;
+        $lan = languages::DEFAULT;
+        $url_arr = [url_var::MASK => views::WORD_ID, url_var::ID => word_names::ZH_ID];
 
-        $back = 0;
-
-        $t->header('Test the graph class (classes/triple_list.php)');
+        // start the test section (ts)
+        $ts = 'db write graph ';
+        $t->header($ts);
 
         // get values related to a phrase list
         // e.g. to get top 10 cities by the number of inhabitants
@@ -67,16 +79,16 @@ class graph_tests
         // request building
         // step 1: define the phrase list e.g. in this case only the test word for city
 
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::CITY));
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(word_names::CITY), $msg);
 
         // step 2: get all values related to the phrases
-        $val_lst = new value_list($usr);
-        $val_lst->load_by_phr_lst($phr_lst);
-        $wrd_lst_all = $val_lst->phr_lst()->wrd_lst_all();
+        $val_lst = new value_list($t->usr1);
+        $val_lst->load_by_phr_lst($phr_lst, $msg);
+        $wrd_lst_all = $val_lst->phr_lst($msg)->wrd_lst_all($msg);
 
         // step 3: get all phrases used for the value descriptions
-        $phr_lst_used = new phrase_list($usr);
+        $phr_lst_used = new phrase_list($t->usr1);
         foreach ($wrd_lst_all->lst() as $wrd) {
             if (!array_key_exists($wrd->id(), $phr_lst_used->id_lst())) {
                 $phr_lst_used->add($wrd->phrase());
@@ -84,50 +96,56 @@ class graph_tests
         }
         // step 4: get the word links for the used phrases
         //         these are the word links that are needed for a complete export
-        // TODO activate Prio 1
-        $lnk_lst = new triple_list($usr);
+        // TODO Prio 1 activate
+        $lnk_lst = new triple_list($t->usr1);
         //$lnk_lst->load_by_phr_lst($phr_lst_used, null, foaf_direction::UP);
         //$result = $lnk_lst->name();
         // check if at least the basic relations are in the database
         /*
         $target = '' . words::TN_CITY_AS_CATEGORY . ' has a balance sheet';
         $t->dsp_contains(', triple_list->load for ' . $phr_lst->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
-        $target = 'Company has a forecast';
+        $target = 'company has a forecast';
         $t->dsp_contains(', triple_list->load for ' . $phr_lst->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
-        $target = 'Company uses employee';
+        $target = 'company uses employee';
         $t->dsp_contains(', word ' . $phr_lst->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
         */
 
         // similar to above, but just for the zurich
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::ZH, words::INHABITANTS, words::MIO));
-        $lnk_lst = new triple_list($usr);
-        $lnk_lst->load_by_phr_lst($phr_lst, null, foaf_direction::UP);
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(word_names::ZH, word_names::INHABITANTS, word_names::MIO), $msg);
+        $lnk_lst = new triple_list($t->usr1);
+        $lnk_lst->load_by_phr_lst($phr_lst, $msg, null, foaf_direction::UP, $msg);
         //$lnk_lst->wrd_lst = $phr_lst->wrd_lst_all();
         $result = $lnk_lst->name();
-        // TODO to be reviewed
-        $target = words::ZH;
+        // TODO Prio 2 to be reviewed
+        $target = word_names::ZH;
         $t->dsp_contains(', triple_list->load for ' . $phr_lst->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
 
         $test_name = 'load the types of Zurich from the database: Zurich is a ';
         // load the word Zurich from the database
-        $ZH = new word($usr);
-        $ZH->load_by_name(words::ZH);
+        $ZH = new word($t->usr1);
+        $ZH->load_by_name(word_names::ZH, $msg);
         // load all types of Zurich e.g. Zurich Insurance
-        $zh_lst = new phrase_list($usr);
-        $zh_lst->load_by_phr($ZH->phrase(), $t->verb_is(), foaf_direction::UP);
-        // load the type names of the Zurich types e.g. Company
+        $zh_lst = new phrase_list($t->usr1);
+        $zh_lst->load_by_phr($ZH->phrase(), $msg, $t_vrb->verb_is(), foaf_direction::UP);
+        // load the type names of the Zurich types e.g. company
         $trp_lst = $zh_lst->triples();
         $zh_types = $trp_lst->phrase_parts();
         // create the HTML code to display the type names
         $api_json = json_decode($zh_types->api_json(), true);
-        $dsp_trp_list = new triple_list_dsp();
-        $dsp_trp_list->api_mapper($api_json);
-        $result = $dsp_trp_list->tbl($back);
-        $t->assert_text_contains($test_name . words::CITY, $result, words::COMPANY);
-        $t->assert_text_contains($test_name . words::CANTON, $result, words::COMPANY);
-        $t->assert_text_contains($test_name . words::COMPANY, $result, words::COMPANY);
+        $trp_lst_ui = new triple_list_ui();
+        $trp_lst_ui->api_mapper($api_json, $msg);
+        $result = $trp_lst_ui->tbl($msg_ui);
+        $t->assert_text_contains($test_name . word_names::CITY, $result, word_names::COMPANY);
+        $t->assert_text_contains($test_name . word_names::CANTON, $result, word_names::COMPANY);
+        $t->assert_text_contains($test_name . word_names::COMPANY, $result, word_names::COMPANY);
+
+        // negative: a list without triples has no phrase parts
+        $test_name = 'a triple list without triples has no phrase parts';
+        $trp_lst_empty = new triple_list($t->usr1);
+        $empty_parts = $trp_lst_empty->phrase_parts();
+        $t->assert($test_name, $empty_parts->names(), []);
 
     }
 

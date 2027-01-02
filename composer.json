@@ -1,0 +1,29 @@
+{
+  "name": "zukunft/zukunft.com",
+  "description": "Giant Global Graph Browser",
+  "require": {
+    "ext-pgsql": "*",
+    "ext-yaml": "*",
+    "ext-mysqli": "*",
+    "ext-pdo": "*",
+    "ext-curl": "*",
+    "ext-zip": "*",
+    "ext-mbstring": "*",
+    "ext-pcntl": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5"
+  },
+  "license": "AGPL-3.0-or-later",
+  "autoload": {
+    "psr-4": {
+      "Zukunft\\ZukunftCom\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Timon Zielonka",
+      "email": "timon@zukunft.com"
+    }
+  ]
+}

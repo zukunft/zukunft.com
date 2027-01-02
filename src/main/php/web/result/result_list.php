@@ -2,10 +2,10 @@
 
 /*
 
-    result_list_min_display.php - the display extension of the api result list object
-    ---------------------------
+    web/result/result_list.php - the display extension of the api result list object
+    --------------------------
 
-    to creat the HTML code to display a list of formula results
+    to create the HTML code to display a list of formula results
 
 
     This file is part of zukunft.com - calc with words
@@ -32,40 +32,67 @@
 
 */
 
-namespace html\result;
+namespace Zukunft\ZukunftCom\main\php\web\result;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'list_value.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::SANDBOX . 'sandbox_list_value.php';
+include_once html_paths::HELPER . 'config.php';
+include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'rest_call.php';
 //include_once html_paths::FORMULA . 'formula.php';
+include_once html_paths::GROUP . 'group.php';
 include_once html_paths::GROUP . 'group_list.php';
+include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
+include_once html_paths::PHRASE . 'term.php';
+include_once html_paths::REF . 'source.php';
+include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SANDBOX . 'sandbox_list.php';
+include_once html_paths::SANDBOX . 'sandbox_named.php';
+include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::USER . 'user_message.php';
-include_once html_paths::SYSTEM . 'back_trace.php';
-include_once paths::SHARED_HELPER . 'CombineObject.php';
-include_once paths::SHARED_HELPER . 'IdObject.php';
-include_once paths::SHARED_HELPER . 'TextIdObject.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED . 'library.php';
+include_once html_paths::VALUE . 'value.php';
+include_once html_paths::VALUE . 'value_list.php';
+include_once html_paths::WORD . 'triple.php';
+include_once html_paths::WORD . 'word.php';
+include_once html_paths::SHARED_HELPER . 'CombineObject.php';
+include_once html_paths::SHARED_HELPER . 'IdObject.php';
+include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\rest_ctrl as api_dsp;
-use html\html_base;
-use html\formula\formula;
-use html\group\group_list;
-use html\phrase\phrase_list;
-use html\sandbox\list_value;
-use html\system\back_trace;
-use html\user\user_message;
-use shared\api;
-use shared\helper\CombineObject;
-use shared\helper\IdObject;
-use shared\helper\TextIdObject;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\web\formula\formula;
+use Zukunft\ZukunftCom\main\php\web\group\group;
+use Zukunft\ZukunftCom\main\php\web\group\group_list;
+use Zukunft\ZukunftCom\main\php\web\helper\config;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
+use Zukunft\ZukunftCom\main\php\web\phrase\term;
+use Zukunft\ZukunftCom\main\php\web\ref\source;
+use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_list_value;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\value\value;
+use Zukunft\ZukunftCom\main\php\web\value\value_list;
+use Zukunft\ZukunftCom\main\php\web\word\triple;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-class result_list extends list_value
+class result_list extends sandbox_list_value
 {
 
     /*
@@ -79,7 +106,9 @@ class result_list extends list_value
      */
     function api_mapper(array $json_array): user_message
     {
-        return parent::api_mapper_list($json_array, new result());
+        $msg = new user_message(); // the message IS the return value, so the caller merges it
+        $this->api_mapper_with_phrases($json_array, json_fields::RESULTS, new result(), $msg);
+        return $msg;
     }
 
 
@@ -94,22 +123,79 @@ class result_list extends list_value
      * @param group_list $lst the group used for the selection
      * @return bool true if result has been loaded
      */
-    function load_by_formula_and_group_list(formula $frm, group_list $lst): bool
+    function load_by_formula_and_group_list(formula $frm, group_list $lst, user_message $msg): bool
+    {
+        $data = array();
+        $data[url_var::FORMULA] = $frm->id();
+        $data[url_var::GROUP] = $lst->ids();
+        return $this->load_by($data, $msg);
+    }
+
+    /**
+     * load a list of results linked to a formula
+     *
+     * @param formula $frm the formula to select the results
+     * @return bool true if value or phrases are found
+     */
+    function load_by_formula(formula $frm, user_message $msg): bool
+    {
+        $data = array();
+        $data[url_var::FORMULA] = $frm->id();
+        return $this->load_by($data, $msg);
+    }
+
+    /**
+     * add the results of any of the given phrases to this list
+     * e.g. the reward ratio of every global problem for the ranking table of the start page
+     *
+     * @param phrase_list $phr_lst the phrases whose results should be loaded
+     * @param user_message $msg to report a problem of the api message to the user
+     * @param array $ctx_ids the phrase ids that a loaded result may have at most, e.g. the context of the results of a table; empty for all results
+     * @return bool true if at least one result has been loaded
+     */
+    function load_by_phrase_list(phrase_list $phr_lst, user_message $msg, array $ctx_ids = []): bool
+    {
+        $data = array();
+        // comma separated like every other id list of the api e.g. url_var::ID_LST
+        $data[api::JSON_LIST_PHRASE_IDS] = implode(',', $phr_lst->ids());
+        if ($ctx_ids != []) {
+            $data[api::JSON_LIST_CONTEXT_IDS] = implode(',', $ctx_ids);
+        }
+        $this->load_pages(self::class, $data, $msg, $phr_lst->short_names());
+        return !$this->is_empty();
+    }
+
+    /**
+     * load a list of results linked to a phrase group
+     *
+     * @param group $grp a named object used for selection e.g. a formula
+     * @return bool true if value or phrases are found
+     */
+    function load_by_group(group $grp, user_message $msg): bool
+    {
+        $data = array();
+        $data[url_var::GROUP] = $grp->id();
+        return $this->load_by($data, $msg);
+    }
+
+    /**
+     * get a list of results via api from the backend
+     *
+     * @param array $data the array to select the results
+     * @param user_message $msg with the requesting user for whom the results are selected
+     * @return bool true if value or phrases are found
+     */
+    function load_by(array $data, user_message $msg): bool
     {
         $result = false;
-
-        $api = new api_dsp();
-        $data = array();
-        $data[api::URL_VAR_FORMULA] = $frm->id();
-        $data[api::URL_VAR_GROUP] = $lst->ids();
-        $json_body = $api->api_get(self::class, $data);
+        $api = new rest_call();
+        $json_body = $api->api_get(self::class, $data, $msg);
         $this->api_mapper($json_body);
         if (!$this->is_empty()) {
             $result = true;
         }
         return $result;
     }
-
 
 
     /*
@@ -120,35 +206,138 @@ class result_list extends list_value
      * add a formula result to the list
      * @returns bool true if the formula result has been added
      */
-    function add(result|IdObject|TextIdObject|CombineObject|null $to_add): bool
+    function add_result(
+        triple|phrase|term|sandbox_named|value|result|sandbox_value|IdObject|TextIdObject|CombineObject|null $to_add
+    ): bool
     {
         $result = false;
-        if (!in_array($to_add->id(), $this->id_lst())) {
+        // the id index of the list finds a double without scanning the list, and add_direct keeps
+        // it up to date
+        if (!$this->has_id($to_add->id() ?? 0)) {
             $this->add_direct($to_add);
-            $this->set_lst_dirty();
             $result = true;
         }
         return $result;
     }
 
-    /**
-     * load a list of results linked to
-     * a formula
-     * a phrase group
-     *   either of the source or the result
-     *   and with or without time selection
-     * a word or a triple
-     *
-     * @param object $obj a named object used for selection e.g. a formula
-     * @param bool $by_source set to true to force the selection e.g. by source phrase group id
-     * @return bool true if value or phrases are found
-     */
-    function load_by_obj(object $obj, bool $by_source = false): bool
+    function get_by_formula(formula $frm, user_message $msg): result_list
     {
-        global $db_con;
+        return $this->filter($msg, $frm);
+    }
 
-        $qp = $this->load_sql_by_obj_old($db_con, $obj, $by_source);
-        return $this->load($qp);
+    /**
+     * get a list with the results related directly to the given formula, word, triple or value
+     *
+     * a result carries no source, because it is calculated and not measured, so a source
+     * selects no result
+     *
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @param word|triple|value|formula|db_object|null $dbo to filter the results
+     * @return result_list with only the direct linked results
+     */
+    function filter(
+        user_message                                $msg,
+        word|triple|value|formula|db_object|null $dbo = null
+    ): result_list
+    {
+        $res_lst = new result_list();
+        if ($dbo !== null) {
+            if ($dbo::class == formula::class) {
+                foreach ($this->lst() as $res) {
+                    if ($res->calculated_by_formula($dbo)) {
+                        $res_lst->add_result($res);
+                    }
+                }
+            }
+            if ($dbo::class == word::class or $dbo::class == triple::class) {
+                foreach ($this->lst() as $res) {
+                    if ($res->has_phrase($dbo->phrase(), $msg)) {
+                        $res_lst->add_result($res);
+                    }
+                }
+            }
+            if ($dbo::class == value::class) {
+                // the results of a value are the results based on all its phrases, because the
+                // backend result_list::load_by_val selects them with 'and' (the default of
+                // load_by_phrase_list), unlike the similar values which share only one phrase
+                $phr_names = $dbo->grp->phr_lst()->names();
+                foreach ($this->lst() as $res) {
+                    if (array_diff($phr_names, $res->grp->phr_lst()->names()) == []) {
+                        $res_lst->add_result($res);
+                    }
+                }
+            }
+        }
+        return $res_lst;
+    }
+
+
+    /*
+     * sort
+     */
+
+    /**
+     * sort this result list in place in the preferred order of numbers (see sandbox_value::sorted),
+     * so the html order never depends on the api/db row order nor on the group id
+     *
+     * @param user_message $msg to report a problem of the phrase types that name the unit
+     * @return void
+     */
+    function sort_by_impact(user_message $msg): void
+    {
+        $this->set_lst($this->sorted_by_impact($msg));
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the phrase types that name the unit
+     * @return result[] the results of this list in the preferred order of numbers (see
+     *                  sandbox_value::sorted), the list itself unchanged, e.g. to number the
+     *                  sources of the operands of a page
+     */
+    function sorted_by_impact(user_message $msg): array
+    {
+        return sandbox_value::sorted($this->lst(), $msg);
+    }
+
+    /**
+     * the deterministically sorted list rendered by the generic ListBase::list(); overridden so the
+     * result list shown in a view (e.g. via ui_list) does not depend on the api/db row order
+     */
+    function list(
+        user_message $msg,
+        phrase_list  $context_phr_lst = new phrase_list(),
+        array        $url_arr = [],
+        string       $style = '',
+        ?int         $limit = null,
+        ?int         $page = null
+    ): string
+    {
+        $this->sort_by_impact($msg);
+        return parent::list($msg, $context_phr_lst, $url_arr, $style, $limit, $page);
+    }
+
+    /**
+     * the results grouped for a quick overview like the values of a phrase: a value list can hold
+     * results as well (see value_list::add_results), so the grouping, the page limit with the
+     * "... and n more" tail and the unit symbols behind the number are those of the value list
+     *
+     * @param phrase_list $context_phr_lst phrases assumed by the reader and left out of each result line
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @param string $style to define e.g. the list width
+     * @param bool $with_variance true to show the variance behind each number, false for the numbers only
+     * @return string the html code of the grouped results (see value_list::list_most_relevant)
+     */
+    function list_most_relevant(
+        user_message $msg,
+        phrase_list  $context_phr_lst = new phrase_list(),
+        array        $url_arr = [],
+        string       $style = '',
+        bool         $with_variance = false
+    ): string
+    {
+        $val_lst = new value_list();
+        $val_lst->set_lst($this->lst());
+        return $val_lst->list_most_relevant($msg, $context_phr_lst, $url_arr, $style, null, $with_variance);
     }
 
 
@@ -157,11 +346,13 @@ class result_list extends list_value
      */
 
     /**
+     * @param user_message $msg to report a problem of the phrase types that name the unit of the sort
      * @return string with a list of the result names with html links
      * ex. names_linked
      */
-    function display(): string
+    function display(user_message $msg): string
     {
+        $this->sort_by_impact($msg);
         $results = array();
         foreach ($this->lst() as $res) {
             $results[] = $res->display();
@@ -170,34 +361,47 @@ class result_list extends list_value
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url parameters of the calling page, which become the back part of the links
      * @return string with a list of the result names with html links
      * ex. names_linked
      */
-    function display_linked(string $back = ''): string
+    function display_linked(array $url_arr = []): string
     {
-        return implode(', ', $this->names_linked($back));
+        return implode(', ', $this->names_linked($url_arr));
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @param int $limit the max number of entries to show (kept compatible with the parent signature)
      * @return array with a list of the result names with html links
      */
-    function names_linked(string $back = ''): array
+    protected function names_linked(array $url_arr = [], int $limit = config::LIMIT_NAME_LIST): array
     {
+        // a name list like name_link of the parent, so sorted by name (docs/llm/frontend.md); sorted
+        // first so the limited subset and its order do not depend on the api/db row order
+        $this->sort_by_name();
         $result = array();
+        $i = 0;
         foreach ($this->lst() as $res) {
-            $result[] = $res->display_linked();
+            if ($i < $limit) {
+                $result[] = $res->display_linked();
+                $i++;
+            }
         }
         return $result;
     }
 
     /**
+     * @param user_message $msg to report a problem of the phrase types that name the unit of the sort
+     * @param phrase_list|null $context_phr_lst the phrases the reader assumes and that are left out of the header
      * @return string the html code to show the results as a table to the user
      */
-    function table(phrase_list $context_phr_lst = null, string $back = ''): string
+    function table(user_message $msg, ?phrase_list $context_phr_lst = null): string
     {
         $html = new html_base();
+
+        // sort in the preferred order of numbers, so the row order is always deterministic
+        $this->sort_by_impact($msg);
 
         // prepare to show where the user uses different word than a normal viewer
         $row_nbr = 0;
@@ -225,7 +429,7 @@ class result_list extends list_value
                 $header_rows = $html->tr($header);
             }
             $row = $html->td($res->display_linked($common_phrases));
-            $row .= $html->td($res->value_linked($back));
+            $row .= $html->td($res->value_linked());
             $rows .= $html->tr($row);
         }
 
@@ -233,58 +437,17 @@ class result_list extends list_value
     }
 
     /**
-     * create the html code to show the formula results to the user
-     * TODO move to result_list_min_display
-     */
-    function display_old(string $back = ''): string
-    {
-        $lib = new library();
-        $html = new html_base();
-
-        log_debug("res_lst->display (" . $lib->dsp_count($this->lst()) . ")");
-        $result = ''; // reset the html code var
-
-        // prepare to show where the user uses different word than a normal viewer
-        //$row_nbr = 0;
-        $result .= $html->dsp_tbl_start_half();
-        if (!$this->is_empty()) {
-            foreach ($this->lst() as $res) {
-                //$row_nbr++;
-                $result .= '<tr>';
-                /*if ($row_nbr == 1) {
-                  $result .= '<th>words</th>';
-                  $result .= '<th>value</th>';
-                } */
-                $res->load_phrases(); // load any missing objects if needed
-                $phr_lst = clone $res->grp->phr_lst;
-                if (isset($res->time_phr)) {
-                    log_debug("add time " . $res->time_phr->name() . ".");
-                    $phr_lst->add($res->time_phr);
-                }
-                $phr_lst_dsp = new phrase_list($phr_lst->api_json());
-                $result .= '</tr><tr>';
-                $result .= '<td>' . $phr_lst_dsp->name_link() . '</td>';
-                $result .= '<td>' . $res->display_linked($back) . '</td>';
-                $result .= '</tr>';
-            }
-        }
-        $result .= $html->dsp_tbl_end();
-
-        log_debug("done");
-        return $result;
-    }
-
-    /**
      * create the pure html (5) code for all formula links related to this value list
-     * @param back_trace|null $back list of past url calls of the session user
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return string the html code part with the formula links
      */
-    function frm_links_html(?back_trace $back = null): string
+    function frm_links_html(array $url_arr = []): string
     {
         $result = '';
+        $html = new html_base();
         $formula_links = '';
         foreach ($this->lst() as $res) {
-            $formula_links .= ' <a href="/http/formula_edit.php?id=' . $res->frm->id . '&back=' . $back->url_encode() . '">' . $res->number . '</a> ';
+            $formula_links .= ' ' . $html->ref($html->url_back(views::FORMULA_EDIT, $res->frm->id, $url_arr), $res->number) . ' ';
         }
         if ($formula_links <> '') {
             $result .= ' (or ' . $formula_links . ')';

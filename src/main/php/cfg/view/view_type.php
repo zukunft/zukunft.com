@@ -30,31 +30,38 @@
   
 */
 
-namespace cfg\view;
+namespace Zukunft\ZukunftCom\main\php\cfg\view;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_object.php';
 
-use cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 
 class view_type extends type_object
 {
 
-    // TODO used the const from the shared view_type
+    // TODO Prio 2 used the const from the shared view_type
     // list of the view types that have a coded functionality
-    const DEFAULT = "default";
-    const ENTRY = "entry";
-    const MASK_DEFAULT = "mask_default";
-    const PRESENT = "presentation";
-    const WORD_DEFAULT = "word_default";
-    const DETAIL = "detail_view";
-    const SYSTEM = "system";
+    const string DEFAULT = "default";
+    const string ENTRY = "entry";
+    const string MASK_DEFAULT = "mask_default";
+    const string PRESENT = "presentation";
+    const string WORD_DEFAULT = "word_default";
+    const string DETAIL = "detail_view";
+    const string SYSTEM = "system";
+    const string EDITOR = "editor";
+    const string IMPORT = "import";
+    const string SUB = "sub";
 
     // list of view types that are used by the system
     // and should not be assignable by users
-    const SYSTEM_TYPES = array(
-        self::SYSTEM
+    const array SYSTEM_TYPES = array(
+        self::SYSTEM,
+        self::MASK_DEFAULT,
+        self::EDITOR,
+        self::IMPORT,
+        self::SUB,
     );
 
 
@@ -63,6 +70,6 @@ class view_type extends type_object
      */
 
     // comments used for the database creation
-    const TBL_COMMENT = 'to assign predefined behaviour to a view';
+    const string TBL_COMMENT = 'to assign predefined behaviour to a view';
 
 }

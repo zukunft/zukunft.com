@@ -1,5 +1,6 @@
 {
   "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2025-01-31 17:42:00",
   "user": "tageloehner",
   "selection": [
@@ -73,7 +74,7 @@
       "name": "cent",
       "refs": [
         {
-          "name": "Cent (currency)",
+          "name": "Cent_(currency)",
           "type": "wikipedia"
         }
       ]
@@ -86,18 +87,33 @@
           "type": "wikipedia"
         }
       ]
+    },
+    {
+      "name": "currency"
+    },
+    {
+      "name": "g"
+    },
+    {
+      "name": "t"
+    },
+    {
+      "name": "CO2"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
     {
       "from": "Euro",
       "verb": "is a",
-      "to": "Currency"
+      "to": "currency"
     },
     {
-      "from": "cent",
-      "verb": "is used by",
-      "to": "Euro"
+      "from": "Euro",
+      "verb": "uses",
+      "to": "cent"
     },
     {
       "from": "€",
@@ -107,13 +123,13 @@
     {
       "name": "plastic porringer",
       "from": "porringer",
-      "verb": "can be made of",
+      "verb": "of",
       "to": "plastic"
     },
     {
       "name": "blueberry porringer",
       "from": "blueberry",
-      "verb": "can be packed in",
+      "verb": "in",
       "to": "plastic porringer"
     },
     {
@@ -125,8 +141,14 @@
     {
       "name": "jet fuel",
       "from": "fuel",
-      "verb": "used for",
+      "verb": "kind of",
       "to": "jet"
+    },
+    {
+      "name": "t CO2 / t",
+      "from": "CO2",
+      "verb": "per",
+      "to": "t"
     }
   ],
   "sources": [
@@ -147,15 +169,17 @@
     {
       "words": [
         "blueberry porringer",
-        "g"
+        "g",
+        "assumed"
       ],
       "number": 250
     },
     {
       "words": [
         "blueberry porringer",
-        "Diesel fuel",
-        "g"
+        "diesel fuel",
+        "g",
+        "assumed"
       ],
       "number": 250
     }

@@ -15,15 +15,15 @@
 
     - target is to executes all class methods and all functions at least once
     - in case of errors in the methods automatically a ticket is opened the the table sys_log
-    - with zukunft.com/error_update.php the tickets can be view and closed
+    - with zukunft.com/view.php?m=66 (views::ERROR_UPDATE_ID) the tickets can be viewed and closed
     - and compares the result with the expected result
     - in case of an unexpected result also a ticket is created
     - check the correct setup of the base words, numbers and formulas
     - always synthetic reserved words and values are used for testing that are defined in each class and are removed after the tests
 
-    TODO
+    TODO Prio 2
     - move the tests to classes and call all tests with test.php but stop in case of an error
-    - use for testing only data that is supposed never to be used by any user e.g. use "TestWord" instead of "Company"
+    - use for testing only data that is supposed never to be used by any user e.g. use "TestWord" instead of "company"
     - before starting the system test, check that really no user has used any test name and if create a warning and stop the test
     - use YAML export and import for testing the base sets
     - check that the order of the view items cannot be changed by another user
@@ -50,7 +50,6 @@
     element_group.php
     formula_list.php
     formula_link_list.php
-    parameter_type.php
     figure.php
     figure_list.php
     selector.php
@@ -133,62 +132,180 @@
 
 */
 
-namespace test;
+namespace Zukunft\ZukunftCom\test\php\utils;
 
+use Zukunft\ZukunftCom\main\php\web\user\user;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 // main test settings
-const ERROR_LIMIT = 0; // increase to 1 or more to detect more than one error message with one run
+const ERROR_LIMIT = 100; // the number of logged errors after which the next test sections are skipped; high, so that one run reports the errors of all sections, but a broken setup e.g. a database without connection still stops the run
 const ONLY_UNIT_TESTS = true; // set to true if only the unit tests should be performed
 const ONLY_UNIT_TESTS_DEV = false; // dito for development
 const RESET_DB = false; // if true the database is completely overwritten for testing; must always be false for UAT and PROD
 const RESET_DB_DEV = true; // dito for development
-const RESET_DB_ONLY = false; // true to force resetting the database without any other tests
 const QUICK_TEST_ONLY = false; // true to run only a single test for faster debugging
+const PARALLEL_TEST = true; // false to run all tests one after the other in one process e.g. to compare the timeouts
+const API_TEST = true; // perform also the api requests and check the results
+const FRONTEND_TEST = true; // create the HTML frontend pages b ase on the URLs
+const WORKFLOW_TEST = true; // perform also the workflow tests
 const WRITE_TEST = true; // perform also the db write tests
+const INTEGRATION_TEST = true; // perform also actual requests to external systems like wikidata and check if the responses are as expected
 
-include_once TEST_UNIT_WRITE_PATH . 'all_unit_write_tests.php';
-include_once TEST_UNIT_INT_PATH . 'all_integration_tests.php';
 
-use cfg\log_text\text_log_format;
-use unit_write\all_unit_write_tests;
-use integration\all_integration_tests;
+include_once test_paths::CONST . 'files.php';
+include_once test_paths::UNIT_WRITE . 'all_unit_write_tests.php';
+include_once test_paths::UNIT_API . 'all_api_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'all_workflow_tests.php';
+include_once test_paths::UNIT . 'coding_rule_tests.php';
+include_once test_paths::UTILS . 'test_processes.php';
 
-class all_tests extends all_integration_tests
+use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\unit\coding_rule_tests;
+use Zukunft\ZukunftCom\test\php\unit_api\all_api_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\all_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\all_workflow_tests;
+use Zukunft\ZukunftCom\test\php\unit_write\a_selected_test;
+use Zukunft\ZukunftCom\test\php\unit_write\all_unit_write_tests;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
+use Zukunft\ZukunftCom\main\php\web\frontend;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+
+class all_tests extends all_unit_write_tests
 {
 
     function run_all_tests(): void
     {
-        global $errors;
+        global $sys;
 
-        // init tests
-        $errors = 0;
-        $this->header('Start of all zukunft.com tests');
+        // route php notices, warnings and uncaught exceptions (incl. their stack traces) through the
+        // timestamped log writer so that every emitted line starts with a timestamp like the test lines
+        set_error_handler('log_php_error_timestamped');
+        set_exception_handler('log_php_exception_timestamped');
 
+        // init
+        $sys->errors = 0;
+        $sys->error_texts = [];
+        $t_db = new test_db_load($this);
+        $msg = new user_message(); // for testing
+        $map = new MapObject();
+        $usr_msg_ui = $map->convertMsgToUi($msg);
+
+        // start the test section (ts)
+        $ts = 'Start of all zukunft.com tests ';
+        $this->header($ts);
+        $this->set_users();
+        $msg->usr = $this->usr1;
+        // login so that the api calls of the test scripts are permitted
+        // also on a pod that blocks the changes of a user without login
+        $this->api_login();
+        // so that the cleanup closes the warnings of names without translation that the loads in German of this run write
+        $this->set_log_start();
+        $ui = new frontend('all tests');
+        $usr_ui = new user($this->usr1->api_json());
+        $msg_ui = new user_message_ui($usr_ui);
+        $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
+
+        // if requested only run some selected tests
         if (QUICK_TEST_ONLY) {
-            $this->run_single($this);
+            $t_sel = new a_selected_test();
+            $t_sel->run();
+        } else {
+            // ... otherwise run the test starting with internal unit test
+
+            // run the slow database read tests beside the unit tests
+            $prc = null;
+            if (PARALLEL_TEST) {
+                $prc = new test_processes();
+                $prc->start($this);
+            }
+
+            // first run the unit tests without database connection
+            $this->run_unit($ui);
+            $prc?->finish($this);
+
+            // run the database read tests also to check if the test results are influenced by any leftovers
+            if ($sys->errors <= ERROR_LIMIT) {
+                $this->run_unit_db_tests($this, $prc);
+            }
+
+            // check if database reading via api still produces the expected results
+            if ($sys->errors <= ERROR_LIMIT and API_TEST) {
+                $t_api = new all_api_tests();
+                $t_api->run_api_tests($this, $this->usr1, $usr_msg_ui);
+            }
+
+            // database reset is switched off here for better detection of leftovers
+            // it can be started via reset_db
+            if ($this->db_reset_allowed() and $sys->errors <= ERROR_LIMIT and !$this->only_unit_tests()) {
+                $this->run_db_recreate($msg);
+                // the recreated system log starts again with the entries of the setup
+                $this->set_log_start();
+            }
+
+            // html page creation based on the url
+            if ($sys->errors <= ERROR_LIMIT and FRONTEND_TEST) {
+                // test the html ui on localhost without api
+                $ui = new frontend('unit ui tests');
+                $usr_ui = new user($this->usr1->api_json());
+                $msg_ui = new user_message_ui($usr_ui);
+                $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
+                new all_ui_tests()->run($this, $ui);
+            }
+
+            // check the fixed csv files before the database tests for consistency, without the
+            // anonymous user that the ui tests above have created with their calls to localhost
+            if ($sys->errors <= ERROR_LIMIT) {
+                $this->cleanup_guest_users();
+                $t_db->csv_recreate($msg);
+            }
+
+            if ($sys->errors <= ERROR_LIMIT and WORKFLOW_TEST) {
+                $t_wf = new all_workflow_tests();
+                $t_wf->run($this, $this->usr1, $usr_msg_ui);
+            }
+
+            if ($sys->errors <= ERROR_LIMIT and WRITE_TEST) {
+                $this->run_db_write_tests($this);
+            }
+
+            // check after the write tests that they have removed all rows they have added and undone
+            // all changes, by comparing the fixed rows with the rows read before the write tests
+            if ($sys->errors <= ERROR_LIMIT and WRITE_TEST) {
+                $t_db->csv_leftover_check($msg);
+            }
+
+            // refresh the api test files that still contain database ids which are not yet fixed
+            // e.g. the word ids of the "is a" phrase list that shift with each added seed word,
+            // because a database recreate of this run moves them and the next api test run
+            // would report the shift instead of a real change (same as in reset_db.php)
+            $t_db->update_files_with_not_yet_fixed_db_id($this, $msg);
+
+            // recreate the type list api message based on the updated db
+            // because this json is used for the unit tests
+            $t_db->type_list_check($this, $msg);
+
+            // check the html snapshots after the ui and workflow tests have written them in this run;
+            // if an error has stopped these tests, their snapshots are from the last run, so a check
+            // would report the pages of the old code instead of a problem of this run
+            if ($sys->errors <= ERROR_LIMIT and FRONTEND_TEST and WORKFLOW_TEST and WRITE_TEST) {
+                // the file refresh and the type list check above have no assertion of their own, so
+                // their duration is not charged to the first snapshot check as a false timeout
+                $this->reset_section_timer();
+                new coding_rule_tests()->run_html_snapshots($this);
+            }
+
+            // only for the database that this run may recreate, so never on a test or prod pod
+            if ($this->db_reset_allowed() and !$this->only_unit_tests()) {
+                new import_write_tests()->run_v002_user_hash($this);
+            }
         }
 
-        // run the unit tests without database connection
-        if (!QUICK_TEST_ONLY) {
-            $this->run_unit();
-        }
-
-        // run the database read tests
-        if ($errors <= ERROR_LIMIT and !$this->only_unit_tests() and !RESET_DB_ONLY and !QUICK_TEST_ONLY) {
-            $this->run_unit_db_tests($this);
-        }
-
-        if ($this->db_reset_allowed() and $errors <= ERROR_LIMIT and !$this->only_unit_tests() and !QUICK_TEST_ONLY) {
-            $this->run_db_recreate();
-        }
-
-        if ($errors <= ERROR_LIMIT and !$this->only_unit_tests() and !RESET_DB_ONLY and !QUICK_TEST_ONLY and WRITE_TEST) {
-            $this->run_db_write_tests($this);
-        }
-
-        if ($errors <= ERROR_LIMIT and !ONLY_UNIT_TESTS and !RESET_DB_ONLY and !QUICK_TEST_ONLY and WRITE_TEST) {
-            $this->run_integration_tests($this);
-        }
+        // end the admin session used for the api calls of the test scripts
+        $this->api_logout();
 
         // display the test results
         if ($this->format == text_log_format::HTML) {

@@ -30,23 +30,21 @@
 
 */
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
 //include_once paths::MODEL_USER . 'user.php';
-//include_once paths::MODEL_VALUE . 'value_base.php';
 //include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_db.php';
 //include_once paths::MODEL_VALUE . 'value_text.php';
 //include_once paths::MODEL_VALUE . 'value_time.php';
 //include_once paths::MODEL_VALUE . 'value_geo.php';
 
-use cfg\user\user;
-use cfg\value\value;
-use cfg\value\value_base;
-use cfg\value\value_db;
-use cfg\value\value_geo;
-use cfg\value\value_text;
-use cfg\value\value_time;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_db;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_geo;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 
 class sql_type_list
 {
@@ -101,6 +99,30 @@ class sql_type_list
     /*
      * info sql type
      */
+
+    /**
+     * @return bool true if the changes should be added to the change log
+     */
+    function do_log(): bool
+    {
+        return in_array(sql_type::LOG, $this->lst);
+    }
+
+    /**
+     * @return bool true if the changes should never be added to the change log
+     */
+    function no_log(): bool
+    {
+        return in_array(sql_type::NO_LOG, $this->lst);
+    }
+
+    /**
+     * @return bool true if the field list should not include the id field e.g. because the field list is used for a pure insert statement
+     */
+    function no_id_field(): bool
+    {
+        return in_array(sql_type::NO_ID_FIELD, $this->lst);
+    }
 
     /**
      * @return bool true if only the sql function name should be created
@@ -159,7 +181,7 @@ class sql_type_list
     }
 
     /**
-     * @return bool true if
+     * @return bool true if the log of an exclusion is created, which skips the empty new value in the update part
      */
     public function exclude_name_only(): bool
     {
@@ -167,7 +189,7 @@ class sql_type_list
     }
 
     /**
-     * @return bool true if a delete sql statement should be created
+     * @return bool true if a select sql statement should be created
      */
     function is_select(): bool
     {
@@ -186,7 +208,7 @@ class sql_type_list
      */
 
     /**
-     * @return bool true to seelct the table for values and results linked to an average number of phrases
+     * @return bool true to select the table for values and results linked to an average number of phrases
      */
     function is_most(): bool
     {
@@ -194,7 +216,15 @@ class sql_type_list
     }
 
     /**
-     * @return bool true to seelct the table for values and results linked to only a few fields
+     * @return bool true to select the table for values and results linked to an a bit more number of phrases
+     */
+    function is_main(): bool
+    {
+        return in_array(sql_type::MAIN, $this->lst);
+    }
+
+    /**
+     * @return bool true to select the table for values and results linked to only a few fields
      */
     function is_prime(): bool
     {
@@ -202,7 +232,7 @@ class sql_type_list
     }
 
     /**
-     * @return bool true to seelct the table for values and results linked to many fields
+     * @return bool true to select the table for values and results linked to many fields
      */
     function is_big(): bool
     {
@@ -247,7 +277,7 @@ class sql_type_list
     }
 
     /**
-     * @return bool true if sql should return the normal values and not the user specific
+     * @return bool true if sql should return the normal values and not the user-specific
      */
     function is_norm(): bool
     {
@@ -332,6 +362,15 @@ class sql_type_list
     public function exclude_sql(): bool
     {
         return in_array(sql_type::EXCLUDE, $this->lst);
+    }
+
+    /**
+     * @return bool true if the delete must never write a user sandbox row e.g. because the row is
+     *              removed together with the phrase that is part of its key (see sql_type)
+     */
+    public function no_user_sandbox(): bool
+    {
+        return in_array(sql_type::NO_USER_SANDBOX, $this->lst);
     }
 
     /**
@@ -536,10 +575,8 @@ class sql_type_list
             } elseif ($this->get_all()) {
                 $ext .= sql::NAME_SEP;
             } else {
-                $sc = new sql_creator();
-                if (!$this->is_cur_not_l()) {
-                    $ext .= sql::NAME_SEP . sql::NAME_BY . sql::NAME_SEP;
-                }
+                // is_select excludes an insert, update or delete, so a select always gets the "by"
+                $ext .= sql::NAME_SEP . sql::NAME_BY . sql::NAME_SEP;
             }
         }
         return $ext;
@@ -558,7 +595,7 @@ class sql_type_list
         }
     }
 
-    // TODO use const overwrites
+    // TODO Prio 2 use const overwrites
     public function num_user_fields(): array
     {
         if (in_array(sql_type::TEXT, $this->lst)) {
@@ -572,7 +609,7 @@ class sql_type_list
         }
     }
 
-    // TODO use const overwrites
+    // TODO Prio 2 use const overwrites
     public function txt_user_fields(): array
     {
         if (in_array(sql_type::TEXT, $this->lst)) {
@@ -582,7 +619,7 @@ class sql_type_list
         }
     }
 
-    // TODO use const overwrites
+    // TODO Prio 2 use const overwrites
     public function geo_user_fields(): array
     {
         if (in_array(sql_type::GEO, $this->lst)) {
@@ -598,7 +635,7 @@ class sql_type_list
      */
 
     /**
-     * @return string with the paraneters in a human-readable format
+     * @return string with the parameters in a human-readable format
      */
     public function dsp_id(): string
     {

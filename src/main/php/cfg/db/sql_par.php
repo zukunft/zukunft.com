@@ -30,18 +30,20 @@
   
 */
 
-// TODO Check that calling the update function always expects a boolean as return value
-// TODO check that $db_con->get and $db_con->get1 always can handle a null row result
-// TODO check that for all update and insert statement the user id is set correctly (use word user config as an example)
-// TODO mainly for data from the internet use prepared statements to prevent SQL injections
+// TODO Prio 2 Check that calling the update function always expects a boolean as return value
+// TODO Prio 2 check that $db_con->get and $db_con->get1 always can handle a null row result
+// TODO Prio 2 check that for all update and insert statement the user id is set correctly (use word user config as an example)
+// TODO Prio 1 mainly for data from the internet use prepared statements to prevent SQL injections
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::SHARED . 'library.php';
 
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 /**
  * a query object to build and fill prepared queries
@@ -60,6 +62,7 @@ class sql_par
     public sql_par_field_list $par_fld_lst; //
     public string $ext;     // the extension used e.g. to decide if the index is int or string
     public sql_type $typ; // to handle table that does not have a bigint prime index
+    public string $status = ''; // what the status line of a slow call shows about this write e.g. the text of a warning (sys_log::status_text)
 
     /**
      * @param string $class the name of the calling class used for the unique query name
@@ -108,7 +111,7 @@ class sql_par
         // add extension that cannot be created by the sql_type_list e.g. "_0012" for the changed fields
         $name .= $ext;
 
-        // add "_user" to queries the handle user specific values
+        // add "_user" to queries the handle user-specific values
         if ($sc_par_lst->is_usr_tbl()) {
             $name .= sql::NAME_EXT_USER;
         }
@@ -123,6 +126,8 @@ class sql_par
         $this->call_name = '';
         $this->call = '';
         $this->obj_name = '';
+        $this->par_fld = new sql_par_field();
+        $this->par_fld_lst = new sql_par_field_list();
     }
 
     /**
@@ -141,7 +146,9 @@ class sql_par
      * merge two sql and the related parameters to one sql statement
      *
      * @param sql_par $qp
-     * @param bool $unique true if the parameters should be unique
+     * @param bool $unique true if the branches of the union reuse the placeholders e.g. $1 of postgres,
+     *                     so that the parameter of each position is used once and has the same value in each branch
+     * @param sql_type_list $sc_par_typ the sql type list for the sql statement creation
      * @return sql_par
      */
     function merge(
@@ -160,7 +167,8 @@ class sql_par
             }
         }
         if ($unique) {
-            $this->par = array_unique(array_merge($this->par, $qp->par));
+            // unique by the position and not by the value, which would drop e.g. the user id 1 after the phrase id 1
+            $this->par = $this->par + $qp->par;
         } else {
             $this->par = array_merge($this->par, $qp->par);
         }
@@ -184,6 +192,17 @@ class sql_par
             $this->par = array_merge($this->par, $qp->par);
         }
         return $this;
+    }
+
+
+    /*
+     * debug
+     */
+
+    function dsp_id(): string
+    {
+        return $this->name . ': "' . substr($this->sql, 0, def::DEBUG_SQL_LENGTH)
+            . '" with the parameters (' . implode(', ', $this->par) . ')';
     }
 
 }

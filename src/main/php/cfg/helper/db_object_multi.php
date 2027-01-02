@@ -32,9 +32,9 @@
 
 */
 
-namespace cfg\helper;
+namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'db_object_key.php';
 include_once paths::API_OBJECT . 'api_message.php';
@@ -47,16 +47,18 @@ include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED . 'library.php';
 
-use cfg\db\sql_creator;
-use cfg\db\sql_par;
-use cfg\group\group_id;
-use cfg\user\user;
-use cfg\user\user_message;
-use controller\api_message;
-use shared\enum\messages as msg_id;
-use shared\types\api_type_list;
-use shared\json_fields;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\api\api_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
 class db_object_multi extends db_object_key
 {
@@ -67,8 +69,20 @@ class db_object_multi extends db_object_key
 
     // database fields that are used in all model objects
     // the database id is the unique prime key
-    // TODO actually not needed on this level, because the id may be generated and remembered in a linked object e.g. the group
-    protected int|string $id;
+    // TODO Prio 3 actually not needed on this level, because the id may be generated and remembered in a linked object e.g. the group
+    public int|string $id {
+        // get @return int the database id which is not 0 if the object has been saved
+        // the internal null value is used to detect if database saving has been tried
+        get {
+            return $this->id;
+        }
+        // set the unique database id of a database object
+        // @param int $id used in the row mapper and to set a dummy database id for unit tests
+        set {
+            $this->id = $value;
+            $this->set_modified();
+        }
+    }
 
 
     /*
@@ -94,17 +108,23 @@ class db_object_multi extends db_object_key
      * @param bool $one_id_fld false if the unique database id is based on more than one field and due to that the database id should not be used for the object id
      * @return bool true if the user sandbox object is loaded and valid
      */
-    function row_mapper_multi(?array $db_row, string $ext, string $id_fld = '', bool $one_id_fld = true): bool
+    function row_mapper_multi(?array $db_row, user_message $msg, string $ext, string $id_fld = '', bool $one_id_fld = true): bool
     {
         $result = false;
-        if ($db_row != null) {
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
             if ($one_id_fld) {
                 if (array_key_exists($id_fld, $db_row)) {
-                    if ($db_row[$id_fld] != 0 or $db_row[$id_fld] != '') {
-                        if (substr($ext, 0, 2) == group_id::TBL_EXT_PHRASE_ID) {
-                            $this->set_id((int)$db_row[$id_fld]);
+                    // a row without a usable id is not a mapped row, because an object with the id 0
+                    // can never be selected, changed or deleted again (and 'or' was always true)
+                    if ($db_row[$id_fld] != 0 and $db_row[$id_fld] != '') {
+                        // the id of a prime row is an int, but only a numeric id can be cast, because
+                        // the text group id of a main or big row would become 0 and the object would
+                        // lose its key (see group::id_or_phrase_list_id)
+                        if (substr($ext, 0, 2) == group_id::TBL_EXT_PHRASE_ID
+                            and is_numeric($db_row[$id_fld])) {
+                            $this->id = (int)$db_row[$id_fld];
                         } else {
-                            $this->set_id($db_row[$id_fld]);
+                            $this->id = $db_row[$id_fld];
                         }
                         $result = true;
                     }
@@ -113,30 +133,11 @@ class db_object_multi extends db_object_key
                 $result = true;
             }
         }
+        // return if the row has been mapped, not $msg->is_ok(), because the callers gate the
+        // mapping of the remaining fields on this result and would either read fields of a
+        // missing row (row missing but $msg ok) or create a half mapped object (row ok but
+        // an unrelated error left on $msg by an earlier operation)
         return $result;
-    }
-
-
-    /*
-     * set and get
-     */
-
-    /**
-     * set the unique database id of a database object
-     * @param int|string $id used in the row mapper and to set a dummy database id for unit tests
-     */
-    function set_id(int|string $id): void
-    {
-        $this->id = $id;
-    }
-
-    /**
-     * @return int|string the database id which is not 0 if the object has been saved
-     * the internal null value is used to detect if database saving has been tried
-     */
-    function id(): int|string
-    {
-        return $this->id;
     }
 
 
@@ -149,7 +150,7 @@ class db_object_multi extends db_object_key
      *
      * @param sql_creator $sc with the target db_type set
      * @param int|string $id the id of the user sandbox object
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_id(
         sql_creator $sc,
@@ -164,9 +165,9 @@ class db_object_multi extends db_object_key
      * @param sql_par $qp the query parameters created by the calling function
      * @return int|string the id of the object found and zero if nothing is found
      */
-    protected function load(sql_par $qp): int|string
+    protected function load(sql_par $qp, user_message $msg): int|string
     {
-        parent::load_without_id_return($qp);
+        parent::load_without_id_return($qp, $msg);
         return $this->id();
     }
 
@@ -181,39 +182,32 @@ class db_object_multi extends db_object_key
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @returns string the api json message for the object as a string
      */
-    function api_json(api_type_list|array $typ_lst = [], user|null $usr = null): string
+    function api_json(api_type_list|array $typ_lst = [], user_message $msg = new user_message(), user|null $usr = null): string
     {
+        global $db_con;
+        $api_msg = new api_message();
+        $pod_name = $api_msg->api_site_name($db_con);
         if (is_array($typ_lst)) {
             $typ_lst = new api_type_list($typ_lst);
         }
-
-        // null values are not needed in the api message to the frontend
-        // but in the api message to the backend null values are relevant
-        // e.g. to remove empty string overwrites
-        $vars = $this->api_json_array($typ_lst, $usr);
-        $vars = array_filter($vars, fn($value) => !is_null($value) && $value !== '');
-
-        // add header if requested
-        if ($typ_lst->use_header()) {
-            global $db_con;
-            $api_msg = new api_message();
-            $msg = $api_msg->api_header_array($db_con, $this::class, $usr, $vars);
-        } else {
-            $msg = $vars;
-        }
-
-        return json_encode($msg);
+        $vars = $this->api_json_array($typ_lst, $msg, $usr);
+        return $api_msg->api_json($pod_name, $this::class, $vars, $typ_lst, $usr);
     }
 
     /**
      * create an array for the api json creation
      * differs from the export array by using the internal id instead of the names
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
+        if (is_array($typ_lst)) {
+            $typ_lst = new api_type_list($typ_lst);
+        }
+
         $vars = [];
         $vars[json_fields::ID] = $this->id();
         return $vars;
@@ -225,21 +219,85 @@ class db_object_multi extends db_object_key
      */
 
     /**
-     * general part to import a database object from a JSON array object
+     * general part to import a database multi table object from a JSON array object
      *
-     * @param object|null $test_obj if not null the unit test object to get a dummy seq id
-     * @return user_message the status of the import and if needed the error messages that should be shown to the user
+     * @param array $in_ex_json an array with the data of the json object
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto cache of the objects imported until now for the primary references
+     * @return bool true if everything was fine
      */
-    function import_db_obj(db_object_multi $db_obj, object $test_obj = null): user_message
+    function import_mapper(
+        array        $in_ex_json,
+        user_message $msg,
+        ?data_object $dto = null
+    ): bool
     {
-        $usr_msg = new user_message();
-        // add a dummy id for unit testing
-        if ($test_obj) {
-            $db_obj->set_id($test_obj->seq_id());
-        }
-        return $usr_msg;
+        $msg->start_time = microtime(true);
+        return $msg->is_ok();
     }
 
+    /*
+     * set and get
+     */
+
+    function id(): string|int
+    {
+        return $this->id;
+    }
+
+    /**
+     * set the unique database id of a multi table object
+     * overwritten e.g. by the value to set the id of its group as well
+     *
+     * @param int|string $id the database id of the object
+     */
+    function set_id(int|string $id): void
+    {
+        $this->id = $id;
+    }
+
+    /**
+     * @return bool true if the database id is set
+     *              the id of a main or big table row is a text such as '/x-06+0S+' that must
+     *              never be compared with a number, because php compares a non-numeric text with
+     *              0 as text and reports e.g. '/x-' <= 0 as true (see docs/llm/group_id.md)
+     */
+    function is_id_set(): bool
+    {
+        return $this->id() != 0 and $this->id() != '';
+    }
+
+
+    /*
+     * info
+     */
+
+    /**
+     * Create an object where only the vars are set
+     * where the var of this object differs from the var of the given object.
+     * Used to get the database fields that need to be updated in the user sandbox row
+     * E.g. if the user has renamed a word and changes the name now back to the standard name,
+     *      the name of the user sandbox row is supposed to be null
+     * $this is usually the target user object
+     * $obj is the norm object as saved in the database
+     * $result is the user object that should be used to write the user sandbox db row
+     *
+     *
+     * @param db_object_multi $std_obj the norm object as saved in the database
+     * @param db_object_multi $result empty clone of the target user object
+     * @return db_object_multi the object where only the vars are set that are changed compared to the given $obj
+     */
+    function delta(
+        db_object_multi $std_obj,
+        db_object_multi $result
+    ): db_object_multi
+    {
+        // TODO Prio 2 move to the calling function
+        // $result = $this->clone_reset(true);
+        // the database id mus always be identical to the original db row
+        $result->id = $std_obj->id();
+        return $result;
+    }
 
     /*
      * modify
@@ -257,15 +315,17 @@ class db_object_multi extends db_object_key
      */
     function fill(db_object_multi $obj, user $usr_req): user_message
     {
-        $usr_msg = new user_message();
+        // a local buffer, because this is one step of the recursive fill / diff_msg chain whose caller merges the result; see the evaluated decision in pending_prio_2.md
+        // not to thread the ~28 diff_msg / ~35 fill definitions through their 70+ callers
+        $msg = new user_message();
         if ($obj->id() !== 0 and $obj->id() !== '' ) {
             if ($this->id() === 0 or $this->id() === '') {
                 $this->set_id($obj->id());
             } elseif ($obj->id() != $this->id()) {
-                $usr_msg->add_id_with_vars(msg_id::CONFLICT_DB_ID, [msg_id::VAR_ID => $this->dsp_id()]);
+                $msg->add(msg_id::CONFLICT_DB_ID, [msg_id::VAR_ID => $this->dsp_id()]);
             }
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -304,15 +364,20 @@ class db_object_multi extends db_object_key
      */
     function diff_msg(db_object_multi $obj): user_message
     {
-        $usr_msg = new user_message();
+        // a local buffer, because this is one step of the recursive fill / diff_msg chain
+        // whose caller merges the result; see the evaluated decision in pending_prio_2.md
+        // not to thread the ~28 diff_msg / ~35 fill definitions through their 70+ callers
+        $msg = new user_message();
+        $lib = new library();
         if ($this->id() != $obj->id()) {
-            $usr_msg->add_id_with_vars(msg_id::DIFF_ID, [
+            $msg->add(msg_id::DIFF_ID, [
                 msg_id::VAR_ID => $obj->id(),
                 msg_id::VAR_ID_CHK => $this->id(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
                 msg_id::VAR_NAME => $this->dsp_id(),
             ]);
         }
-        return $usr_msg;
+        return $msg;
     }
 
 
@@ -327,7 +392,9 @@ class db_object_multi extends db_object_key
      */
     function name(): string
     {
-        return 'ERROR: name function not overwritten by child';
+        $msg = 'ERROR: name function not overwritten by child';
+        log_err($msg);
+        return $msg;
     }
 
     /**
@@ -337,13 +404,33 @@ class db_object_multi extends db_object_key
      */
     function load_by_id(
         int|string $id
-    ): int|string
+    , user_message $msg): int|string
     {
         global $db_con;
 
         log_debug($id);
+        // the requested id is applied to the object by the query creation of the child class
+        // (e.g. sandbox_value::load_sql_by_id sets the group id), because the table and the key
+        // fields of a multi table object are selected by the object vars and the row mapper needs
+        // the same id to know the key fields of the row, so never reset the id here
         $qp = $this->load_sql_by_id($db_con->sql_creator(), $id);
-        return $this->load($qp);
+        return $this->load($qp, $msg);
+    }
+
+    /**
+     * load a row by id like load_by_id, but also populate the "most often used related
+     * objects" view-models that the page-title renderer expects (e.g. the related phrases
+     * of a value shown in its title); the base implementation is a no-op beyond load_by_id
+     * so a multi-id object without such a view-model can be loaded polymorphically next to
+     * the db_object_seq_id types (mirrors db_object_seq_id::load_by_id_with_related, used
+     * e.g. by test_base::assert_view)
+     *
+     * @param int|string $id the id of the row to load
+     * @return int|string the id of the object found and zero if nothing is found
+     */
+    function load_by_id_with_related(int|string $id, user_message $msg): int|string
+    {
+        return $this->load_by_id($id, $msg);
     }
 
 
@@ -359,9 +446,9 @@ class db_object_multi extends db_object_key
         if ($this->id() != 0) {
             $id_fields = $this->id_field();
             if (is_array($id_fields)) {
-                $fld_dsp = ' (' . implode(', ', $id_fields);
-                $fld_dsp .= ' = ' . $this->id() . ')';
-                return $fld_dsp;
+                $fld_ui = ' (' . implode(', ', $id_fields);
+                $fld_ui .= ' = ' . $this->id() . ')';
+                return $fld_ui;
             } else {
                 return ' (' . $id_fields . ' ' . $this->id() . ')';
             }

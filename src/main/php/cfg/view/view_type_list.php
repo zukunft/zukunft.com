@@ -5,6 +5,7 @@
     model/view/view_type_list.php - to link coded functionality to a view
     -----------------------------
 
+    $msk_typ_lst is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -30,16 +31,16 @@
   
 */
 
-namespace cfg\view;
+namespace Zukunft\ZukunftCom\main\php\cfg\view;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
-include_once paths::SHARED_TYPES . 'view_type.php';
+include_once paths::SHARED_TYPES . 'view_types.php';
 
-use cfg\helper\type_list;
-use shared\types\view_type as view_type_shared;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types as view_type_shared;
 
 class view_type_list extends type_list
 {

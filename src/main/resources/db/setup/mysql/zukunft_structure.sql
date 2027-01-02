@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS config
     config_name varchar(255) DEFAULT NULL COMMENT 'short name of the configuration entry to be shown to the admin',
     code_id     varchar(255)     NOT NULL COMMENT 'unique id text to select a configuration value from the code',
     `value`     varchar(255) DEFAULT NULL COMMENT 'the configuration value as a string',
-    description text         DEFAULT NULL COMMENT 'text to explain the config value to an admin user'
+    description text         DEFAULT NULL COMMENT 'text to explain the config value to an admin user',
+    PRIMARY KEY (config_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -33,7 +34,7 @@ CREATE TABLE IF NOT EXISTS config
 -- AUTO_INCREMENT for table config
 --
 ALTER TABLE config
-    MODIFY config_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY config_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -41,22 +42,23 @@ ALTER TABLE config
 -- table structure for system log types e.g. info,warning and error
 --
 
-CREATE TABLE IF NOT EXISTS sys_log_types
+CREATE TABLE IF NOT EXISTS sys_log_levels
 (
-    sys_log_type_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
-    type_name         varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    sys_log_level_id  smallint         NOT NULL COMMENT 'the internal unique primary index',
+    level_name        varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id           varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description       text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description       text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (sys_log_level_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
     COMMENT 'for system log types e.g. info,warning and error';
 
 --
--- AUTO_INCREMENT for table sys_log_types
+-- AUTO_INCREMENT for table sys_log_levels
 --
-ALTER TABLE sys_log_types
-    MODIFY sys_log_type_id int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE sys_log_levels
+    MODIFY sys_log_level_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -64,23 +66,24 @@ ALTER TABLE sys_log_types
 -- table structure to define the status of internal errors
 --
 
-CREATE TABLE IF NOT EXISTS sys_log_status
+CREATE TABLE IF NOT EXISTS sys_log_statuum
 (
     sys_log_status_id smallint         NOT NULL COMMENT 'the internal unique primary index',
-    type_name         varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    status_name       varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id           varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
     description       text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
-    action            varchar(255) DEFAULT NULL COMMENT 'description of the action to get to this status'
+    action            varchar(255) DEFAULT NULL COMMENT 'human written description of the action to get to this status',
+    PRIMARY KEY (sys_log_status_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
     COMMENT 'to define the status of internal errors';
 
 --
--- AUTO_INCREMENT for table sys_log_status
+-- AUTO_INCREMENT for table sys_log_statuum
 --
-ALTER TABLE sys_log_status
-    MODIFY sys_log_status_id int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE sys_log_statuum
+    MODIFY sys_log_status_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -93,7 +96,8 @@ CREATE TABLE IF NOT EXISTS sys_log_functions
     sys_log_function_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
     sys_log_function_name varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id               varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description           text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description           text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (sys_log_function_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -103,7 +107,7 @@ CREATE TABLE IF NOT EXISTS sys_log_functions
 -- AUTO_INCREMENT for table sys_log_functions
 --
 ALTER TABLE sys_log_functions
-    MODIFY sys_log_function_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY sys_log_function_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -115,14 +119,16 @@ CREATE TABLE IF NOT EXISTS sys_log
 (
     sys_log_id          bigint     NOT NULL COMMENT 'the internal unique primary index',
     sys_log_time        timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'timestamp of the creation',
-    sys_log_type_id     smallint   NOT NULL COMMENT 'the level e.g. debug,info,warning,error or fatal',
+    user_id             bigint DEFAULT NULL COMMENT 'the id of the user who has caused the log entry',
     sys_log_function_id smallint   NOT NULL COMMENT 'the function or function group for the entry e.g. db_write to measure the db write times',
+    sys_log_trace       text   DEFAULT NULL COMMENT 'the generated code trace to local the path to the error cause',
+    sys_log_level_id    smallint   NOT NULL COMMENT 'the level e.g. debug,info,warning,error or fatal',
+    sys_log_update_time timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'timestamp of the last update of this system error',
     sys_log_text        text   DEFAULT NULL COMMENT 'the short text of the log entry to identify the error and to reduce the number of double entries',
     sys_log_description text   DEFAULT NULL COMMENT 'the long description with all details of the log entry to solve ti issue',
-    sys_log_trace       text   DEFAULT NULL COMMENT 'the generated code trace to local the path to the error cause',
-    user_id             bigint DEFAULT NULL COMMENT 'the id of the user who has caused the log entry',
     solver_id           bigint DEFAULT NULL COMMENT 'user id of the user that is trying to solve the problem',
-    sys_log_status_id   bigint     NOT NULL DEFAULT 1
+    sys_log_status_id   smallint   NOT NULL DEFAULT 1,
+    PRIMARY KEY (sys_log_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -132,7 +138,7 @@ CREATE TABLE IF NOT EXISTS sys_log
 -- AUTO_INCREMENT for table sys_log
 --
 ALTER TABLE sys_log
-    MODIFY sys_log_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY sys_log_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -145,7 +151,8 @@ CREATE TABLE IF NOT EXISTS system_time_types
     system_time_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name           varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id             varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description         text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description         text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (system_time_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -155,7 +162,7 @@ CREATE TABLE IF NOT EXISTS system_time_types
 -- AUTO_INCREMENT for table system_time_types
 --
 ALTER TABLE system_time_types
-    MODIFY system_time_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY system_time_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -169,7 +176,9 @@ CREATE TABLE IF NOT EXISTS system_times
     start_time          timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'start time of the monitoring period',
     end_time            timestamp DEFAULT NULL COMMENT 'end time of the monitoring period',
     system_time_type_id smallint      NOT NULL COMMENT 'the area of the execution time e.g. db write',
-    milliseconds        bigint        NOT NULL COMMENT 'the execution time in milliseconds'
+    `url`               text      DEFAULT NULL COMMENT 'the request url as received from the frontend by a user action',
+    milliseconds        bigint        NOT NULL COMMENT 'the execution time in milliseconds',
+    PRIMARY KEY (system_time_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -179,7 +188,131 @@ CREATE TABLE IF NOT EXISTS system_times
 -- AUTO_INCREMENT for table system_times
 --
 ALTER TABLE system_times
-    MODIFY system_time_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY system_time_id bigint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure for predefined database cache type e.g. system config or user config
+--
+
+CREATE TABLE IF NOT EXISTS db_cache_types
+(
+    type_id smallint    NOT NULL COMMENT 'the internal unique primary index',
+    type_name   varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    code_id     varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
+    description text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (type_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'for predefined database cache type e.g. system config or user config';
+
+--
+-- AUTO_INCREMENT for table db_cache_types
+--
+ALTER TABLE db_cache_types
+    MODIFY type_id smallint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure  for predefined database cache status e.g. dirty,updating or outdated
+--
+
+CREATE TABLE IF NOT EXISTS db_cache_statuum
+(
+    status_id smallint    NOT NULL COMMENT 'the internal unique primary index',
+    status_name   varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    code_id       varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
+    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (status_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'for predefined database cache status e.g. dirty,updating or outdated';
+
+--
+-- AUTO_INCREMENT for table db_cache_statuum
+--
+ALTER TABLE db_cache_statuum
+    MODIFY status_id smallint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure precollected data for faster response times in the json format
+--
+
+CREATE TABLE IF NOT EXISTS db_caches
+(
+    db_cache_id        bigint        NOT NULL COMMENT 'the internal unique primary index',
+    type_id   smallint      NOT NULL COMMENT 'to separate the system, user and frontend configuration',
+    data               text      DEFAULT NULL COMMENT 'the cached data as text',
+    user_id            bigint        NOT NULL COMMENT 'to link coded functionality to words e.g. to exclude measure words from a percent result',
+    status_id smallint      NOT NULL DEFAULT 1 COMMENT 'clean, dirty, updating, outdated or unused',
+    last_update        timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'timestamp of the last update of the cache',
+    PRIMARY KEY (db_cache_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'precollected data for faster response times in the json format';
+
+--
+-- AUTO_INCREMENT for table db_caches
+--
+ALTER TABLE db_caches
+    MODIFY db_cache_id bigint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure cached html pages of view-only requests keyed by the url for faster response times
+--
+
+CREATE TABLE IF NOT EXISTS db_cache_pages
+(
+    db_cache_page_id bigint        NOT NULL COMMENT 'the internal unique primary index',
+    `url`            text          NOT NULL COMMENT 'the request url that the cached html page belongs to',
+    html_page        text      DEFAULT NULL COMMENT 'the pre-rendered html page returned for the url',
+    user_id          bigint    DEFAULT NULL COMMENT 'the user of a personal page, zero for a page without login and empty if not known',
+    last_update      timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'timestamp of the last rendering of the cached html page',
+    PRIMARY KEY (db_cache_page_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'cached html pages of view-only requests keyed by the url for faster response times';
+
+--
+-- AUTO_INCREMENT for table db_cache_pages
+--
+ALTER TABLE db_cache_pages
+    MODIFY db_cache_page_id bigint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure predefined status of batch task as a database table e.g. so that admin can change the description
+--
+
+CREATE TABLE IF NOT EXISTS job_statuum
+(
+    job_status_id smallint         NOT NULL COMMENT 'the internal unique primary index',
+    status_name   varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    code_id       varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
+    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    priority      smallint     DEFAULT NULL COMMENT 'execution priority offset based on the job status',
+    PRIMARY KEY (job_status_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'predefined status of batch task as a database table e.g. so that admin can change the description';
+
+--
+-- AUTO_INCREMENT for table job_statuum
+--
+ALTER TABLE job_statuum
+    MODIFY job_status_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -192,7 +325,8 @@ CREATE TABLE IF NOT EXISTS job_types
     job_type_id smallint           NOT NULL COMMENT 'the internal unique primary index',
     type_name     varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id       varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (job_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -202,7 +336,7 @@ CREATE TABLE IF NOT EXISTS job_types
 -- AUTO_INCREMENT for table job_types
 --
 ALTER TABLE job_types
-    MODIFY job_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY job_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -217,7 +351,8 @@ CREATE TABLE IF NOT EXISTS job_times
     job_type_id smallint        NOT NULL COMMENT 'the id of the job type that should be started',
     user_id     bigint          NOT NULL COMMENT 'the id of the user who edit the scheduler the last time',
     start       timestamp   DEFAULT NULL COMMENT 'the last start of the job',
-    parameter   bigint      DEFAULT NULL COMMENT 'the phrase id that contains all parameters for the next job start'
+    parameter   bigint      DEFAULT NULL COMMENT 'the phrase id that contains all parameters for the next job start',
+    PRIMARY KEY (job_time_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -227,7 +362,7 @@ CREATE TABLE IF NOT EXISTS job_times
 -- AUTO_INCREMENT for table job_times
 --
 ALTER TABLE job_times
-    MODIFY job_time_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY job_time_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -240,14 +375,18 @@ CREATE TABLE IF NOT EXISTS jobs
     job_id          bigint        NOT NULL COMMENT 'the internal unique primary index',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the job by editing the scheduler the last time',
     job_type_id     smallint      NOT NULL COMMENT 'the id of the job type that should be started',
+    job_status_id   smallint      NOT NULL DEFAULT 1 COMMENT 'the id of the job status at the moment',
     request_time    timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'timestamp of the request for the job execution',
     start_time      timestamp DEFAULT NULL COMMENT 'timestamp when the system has started the execution',
     end_time        timestamp DEFAULT NULL COMMENT 'timestamp when the job has been completed or canceled',
     parameter       bigint    DEFAULT NULL COMMENT 'id of the phrase with the snapped parameter set for this job start',
     change_field_id smallint  DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the field that should be changed',
-    row_id          bigint    DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the row that should be changed',
+    row_id          text      DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the row that should be changed',
+    row_ids         text      DEFAULT NULL COMMENT 'the ids of the rows of a job for several rows as a json list e.g. the values of an import',
     source_id       bigint    DEFAULT NULL COMMENT 'used for import to link the source',
-    ref_id          bigint    DEFAULT NULL COMMENT 'used for import to link the reference'
+    ref_id          bigint    DEFAULT NULL COMMENT 'used for import to link the reference',
+    priority        smallint  DEFAULT NULL COMMENT 'the base priority of the job',
+    PRIMARY KEY (job_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -257,7 +396,7 @@ CREATE TABLE IF NOT EXISTS jobs
 -- AUTO_INCREMENT for table jobs
 --
 ALTER TABLE jobs
-    MODIFY job_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY job_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -270,7 +409,8 @@ CREATE TABLE IF NOT EXISTS user_types
     user_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name    varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id      varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (user_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -280,7 +420,7 @@ CREATE TABLE IF NOT EXISTS user_types
 -- AUTO_INCREMENT for table user_types
 --
 ALTER TABLE user_types
-    MODIFY user_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY user_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -290,11 +430,12 @@ ALTER TABLE user_types
 
 CREATE TABLE IF NOT EXISTS user_profiles
 (
-    user_profile_id smallint      NOT NULL COMMENT 'the internal unique primary index',
-    type_name    varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
-    code_id      varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
-    right_level  smallint     DEFAULT NULL COMMENT 'the access right level to prevent not permitted right gaining'
+    user_profile_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
+    user_profile_name varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    code_id           varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
+    description       text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    right_level       smallint     DEFAULT NULL COMMENT 'the access right level to prevent not permitted right gaining',
+    PRIMARY KEY (user_profile_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -304,7 +445,7 @@ CREATE TABLE IF NOT EXISTS user_profiles
 -- AUTO_INCREMENT for table user_profiles
 --
 ALTER TABLE user_profiles
-    MODIFY user_profile_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY user_profile_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -317,7 +458,8 @@ CREATE TABLE IF NOT EXISTS user_official_types
     user_official_type_id smallint NOT NULL COMMENT 'the internal unique primary index',
     type_name    varchar(255)      NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id      varchar(255)  DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description  text          DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description  text          DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (user_official_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -327,7 +469,31 @@ CREATE TABLE IF NOT EXISTS user_official_types
 -- AUTO_INCREMENT for table user_official_types
 --
 ALTER TABLE user_official_types
-    MODIFY user_official_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY user_official_type_id smallint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure to reduce short-term the internal permissions for a user without changing the profile
+--
+
+CREATE TABLE IF NOT EXISTS user_statuum
+(
+    user_status_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
+    user_status_name varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    code_id          varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
+    description      text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (user_status_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'to reduce short-term the internal permissions for a user without changing the profile';
+
+--
+-- AUTO_INCREMENT for table user_statuum
+--
+ALTER TABLE user_statuum
+    MODIFY user_status_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -343,8 +509,8 @@ CREATE TABLE IF NOT EXISTS users
     password           varchar(255) DEFAULT NULL COMMENT 'the hash value of the password',
     description        text         DEFAULT NULL COMMENT 'for system users the description to explain the profile to human users',
     code_id            varchar(100) DEFAULT NULL COMMENT 'to select e.g. the system batch user',
-    user_profile_id    bigint       DEFAULT NULL COMMENT 'to define the user roles and read and write rights',
-    user_type_id       bigint       DEFAULT NULL COMMENT 'to set the confirmation level of a user',
+    user_profile_id    smallint     DEFAULT NULL COMMENT 'to define the user roles and read and write rights',
+    user_type_id       smallint     DEFAULT NULL COMMENT 'to set the confirmation level of a user',
     excluded           smallint     DEFAULT NULL COMMENT 'true if the user is deactivated but cannot be deleted due to log entries',
     right_level        smallint     DEFAULT NULL COMMENT 'the access right level to prevent not permitted right gaining',
     email              varchar(255) DEFAULT NULL COMMENT 'the primary email for verification',
@@ -365,10 +531,13 @@ CREATE TABLE IF NOT EXISTS users
     term_id            bigint       DEFAULT NULL COMMENT 'the last term that the user had used',
     view_id            bigint       DEFAULT NULL COMMENT 'the last mask that the user has used',
     source_id          bigint       DEFAULT NULL COMMENT 'the last source used by this user to have a default for the next value',
+    verb_id            smallint     DEFAULT NULL COMMENT 'the last verb used by this user to have a default for the next triple',
     user_status_id     smallint     DEFAULT NULL COMMENT 'e.g. to exclude inactive users',
+    uses_sandbox       smallint     DEFAULT NULL COMMENT 'true if the user has changed any data, so the pages for this user cannot be served from the cache of the standard pages',
     created            timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     last_login         timestamp    DEFAULT NULL,
-    last_logoff        timestamp    DEFAULT NULL
+    last_logoff        timestamp    DEFAULT NULL,
+    PRIMARY KEY (user_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -378,7 +547,7 @@ CREATE TABLE IF NOT EXISTS users
 -- AUTO_INCREMENT for table users
 --
 ALTER TABLE users
-    MODIFY user_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY user_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -388,11 +557,13 @@ ALTER TABLE users
 
 CREATE TABLE IF NOT EXISTS ip_ranges
 (
-    ip_range_id bigint      NOT NULL COMMENT 'the internal unique primary index',
-    ip_from     varchar(46) NOT NULL,
-    ip_to       varchar(46) NOT NULL,
-    reason      text        NOT NULL,
-    is_active   smallint    NOT NULL DEFAULT 1
+    ip_range_id  bigint      NOT NULL COMMENT 'the internal unique primary index',
+    ip_range_key text        NOT NULL COMMENT 'combines the from and to ip address to one key',
+    ip_from      varchar(46)          DEFAULT NULL,
+    ip_to        varchar(46)          DEFAULT NULL,
+    reason       text                 DEFAULT NULL,
+    is_active    smallint    NOT NULL DEFAULT 1,
+    PRIMARY KEY (ip_range_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -403,7 +574,7 @@ CREATE TABLE IF NOT EXISTS ip_ranges
 -- AUTO_INCREMENT for table ip_ranges
 --
 ALTER TABLE ip_ranges
-    MODIFY ip_range_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY ip_range_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -419,7 +590,8 @@ CREATE TABLE IF NOT EXISTS sessions
     expire_date timestamp        NOT NULL,
     ip          varchar(46)      NOT NULL,
     agent       varchar(255) DEFAULT NULL,
-    cookie_crc  text         DEFAULT NULL
+    cookie_crc  text         DEFAULT NULL,
+    PRIMARY KEY (session_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -429,7 +601,35 @@ CREATE TABLE IF NOT EXISTS sessions
 -- AUTO_INCREMENT for table sessions
 --
 ALTER TABLE sessions
-    MODIFY session_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY session_id bigint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure for the sessions of the users with the number and the time of their api requests
+--
+
+CREATE TABLE IF NOT EXISTS user_log
+(
+    user_log_id   bigint    NOT NULL COMMENT 'the internal unique primary index',
+    user_id       bigint    NOT NULL COMMENT 'the user whose api requests are counted',
+    session_start timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'the start time of the first api request of the session',
+    session_end   timestamp DEFAULT NULL COMMENT 'the end time of the last api request of the session',
+    requests      bigint    NOT NULL COMMENT 'the number of api requests of the session',
+    updated       bigint    NOT NULL COMMENT 'the number of api requests of the session that have changed data',
+    request_time  bigint    NOT NULL COMMENT 'the sum of the milliseconds of all api requests of the session',
+    update_time   bigint    NOT NULL COMMENT 'the sum of the milliseconds of the api requests of the session that have changed data',
+    PRIMARY KEY (user_log_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'for the sessions of the users with the number and the time of their api requests';
+
+--
+-- AUTO_INCREMENT for table user_log
+--
+ALTER TABLE user_log
+    MODIFY user_log_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -442,7 +642,8 @@ CREATE TABLE IF NOT EXISTS change_actions
     change_action_id   smallint     NOT NULL COMMENT 'the internal unique primary index',
     change_action_name varchar(255) NOT NULL,
     code_id            varchar(255) NOT NULL,
-    description        text     DEFAULT NULL
+    description        text     DEFAULT NULL,
+    PRIMARY KEY (change_action_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -452,7 +653,7 @@ CREATE TABLE IF NOT EXISTS change_actions
 -- AUTO_INCREMENT for table change_actions
 --
 ALTER TABLE change_actions
-    MODIFY change_action_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_action_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -465,7 +666,8 @@ CREATE TABLE IF NOT EXISTS change_tables
     change_table_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
     change_table_name varchar(255)     NOT NULL COMMENT 'the real name',
     code_id           varchar(255) DEFAULT NULL COMMENT 'with this field tables can be combined in case of renaming',
-    description       text         DEFAULT NULL COMMENT 'the user readable name'
+    description       text         DEFAULT NULL COMMENT 'the user readable name',
+    PRIMARY KEY (change_table_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -475,7 +677,7 @@ CREATE TABLE IF NOT EXISTS change_tables
 -- AUTO_INCREMENT for table change_tables
 --
 ALTER TABLE change_tables
-    MODIFY change_table_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_table_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -486,10 +688,11 @@ ALTER TABLE change_tables
 CREATE TABLE IF NOT EXISTS change_fields
 (
     change_field_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
-    table_id          bigint           NOT NULL COMMENT 'because every field must only be unique within a table',
+    table_id          smallint         NOT NULL COMMENT 'because every field must only be unique within a table',
     change_field_name varchar(255)     NOT NULL COMMENT 'the real name',
     code_id           varchar(255) DEFAULT NULL COMMENT 'to display the change with some linked information',
-    description       text         DEFAULT NULL
+    description       text         DEFAULT NULL,
+    PRIMARY KEY (change_field_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -499,7 +702,7 @@ CREATE TABLE IF NOT EXISTS change_fields
 -- AUTO_INCREMENT for table change_fields
 --
 ALTER TABLE change_fields
-    MODIFY change_field_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_field_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -512,13 +715,15 @@ CREATE TABLE IF NOT EXISTS changes
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     row_id           bigint DEFAULT NULL COMMENT 'the prime id in the table with the change',
     change_field_id  smallint   NOT NULL,
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           bigint DEFAULT NULL COMMENT 'old value id',
-    new_id           bigint DEFAULT NULL COMMENT 'new value id'
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    language_id      smallint DEFAULT NULL COMMENT 'the language of a changed translation; null for the default language',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -528,7 +733,7 @@ CREATE TABLE IF NOT EXISTS changes
 -- AUTO_INCREMENT for table changes
 --
 ALTER TABLE changes
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -541,13 +746,15 @@ CREATE TABLE IF NOT EXISTS changes_norm
     change_id        bigint        NOT NULL COMMENT 'the prime key to identify the change changes_norm',
     change_time      timestamp     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint        NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint      NOT NULL COMMENT 'the curl action',
+    change_action_id smallint      NOT NULL COMMENT 'the crud action',
     row_id           char(112) DEFAULT NULL COMMENT 'the prime id in the table with the change',
     change_field_id  smallint      NOT NULL,
     old_value        text      DEFAULT NULL,
     new_value        text      DEFAULT NULL,
     old_id           char(112) DEFAULT NULL COMMENT 'old value id',
-    new_id           char(112) DEFAULT NULL COMMENT 'new value id'
+    new_id           char(112) DEFAULT NULL COMMENT 'new value id',
+    language_id      smallint  DEFAULT NULL COMMENT 'the language of a changed translation; null for the default language',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -557,7 +764,7 @@ CREATE TABLE IF NOT EXISTS changes_norm
 -- AUTO_INCREMENT for table changes_norm
 --
 ALTER TABLE changes_norm
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -570,13 +777,15 @@ CREATE TABLE IF NOT EXISTS changes_big
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change changes_big',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     row_id           text   DEFAULT NULL COMMENT 'the prime id in the table with the change',
     change_field_id  smallint   NOT NULL,
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           text   DEFAULT NULL COMMENT 'old value id',
-    new_id           text   DEFAULT NULL COMMENT 'new value id'
+    new_id           text   DEFAULT NULL COMMENT 'new value id',
+    language_id      smallint DEFAULT NULL COMMENT 'the language of a changed translation; null for the default language',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -586,7 +795,7 @@ CREATE TABLE IF NOT EXISTS changes_big
 -- AUTO_INCREMENT for table changes_big
 --
 ALTER TABLE changes_big
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -599,11 +808,14 @@ CREATE TABLE IF NOT EXISTS change_values_norm
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_norm',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         char(112)  NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        double DEFAULT NULL,
-    new_value        double DEFAULT NULL
+    old_value        double DEFAULT NULL COMMENT 'the value before the change',
+    new_value        double DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -613,7 +825,7 @@ CREATE TABLE IF NOT EXISTS change_values_norm
 -- AUTO_INCREMENT for table change_values_norm
 --
 ALTER TABLE change_values_norm
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -626,11 +838,14 @@ CREATE TABLE IF NOT EXISTS change_values_time_norm
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_time_norm',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         char(112)  NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        timestamp DEFAULT NULL,
-    new_value        timestamp DEFAULT NULL
+    old_value        timestamp DEFAULT NULL COMMENT 'the value before the change',
+    new_value        timestamp DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -640,7 +855,7 @@ COMMENT 'to log all time value changes done by any user on values with a standar
 -- AUTO_INCREMENT for table change_values_time_norm
 --
 ALTER TABLE change_values_time_norm
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -653,11 +868,14 @@ CREATE TABLE IF NOT EXISTS change_values_text_norm
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_text_norm',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         char(112)  NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        text DEFAULT NULL,
-    new_value        text DEFAULT NULL
+    old_value        text DEFAULT NULL COMMENT 'the value before the change',
+    new_value        text DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -667,7 +885,7 @@ COMMENT 'to log all text value changes done by any user on values with a standar
 -- AUTO_INCREMENT for table change_values_text_norm
 --
 ALTER TABLE change_values_text_norm
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -680,11 +898,14 @@ CREATE TABLE IF NOT EXISTS change_values_geo_norm
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_geo_norm',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         char(112)  NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        point  DEFAULT NULL,
-    new_value        point  DEFAULT NULL
+    old_value        point  DEFAULT NULL COMMENT 'the value before the change',
+    new_value        point  DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -694,7 +915,7 @@ COMMENT 'to log all geo value changes done by any user on values with a standard
 -- AUTO_INCREMENT for table change_values_geo_norm
 --
 ALTER TABLE change_values_geo_norm
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -707,11 +928,14 @@ CREATE TABLE IF NOT EXISTS change_values_prime
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_prime',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         bigint     NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        double DEFAULT NULL,
-    new_value        double DEFAULT NULL
+    old_value        double DEFAULT NULL COMMENT 'the value before the change',
+    new_value        double DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -721,7 +945,7 @@ CREATE TABLE IF NOT EXISTS change_values_prime
 -- AUTO_INCREMENT for table change_values_prime
 --
 ALTER TABLE change_values_prime
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -734,11 +958,14 @@ CREATE TABLE IF NOT EXISTS change_values_time_prime
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_time_prime',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         bigint     NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        timestamp DEFAULT NULL,
-    new_value        timestamp DEFAULT NULL
+    old_value        timestamp DEFAULT NULL COMMENT 'the value before the change',
+    new_value        timestamp DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -748,7 +975,7 @@ COMMENT 'to log all time value changes done by any user on values with a prime g
 -- AUTO_INCREMENT for table change_values_time_prime
 --
 ALTER TABLE change_values_time_prime
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -761,11 +988,14 @@ CREATE TABLE IF NOT EXISTS change_values_text_prime
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_text_prime',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         bigint     NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        text   DEFAULT NULL,
-    new_value        text   DEFAULT NULL
+    old_value        text   DEFAULT NULL COMMENT 'the value before the change',
+    new_value        text   DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -775,7 +1005,7 @@ COMMENT 'to log all text value changes done by any user on values with a prime g
 -- AUTO_INCREMENT for table change_values_text_prime
 --
 ALTER TABLE change_values_text_prime
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -788,11 +1018,14 @@ CREATE TABLE IF NOT EXISTS change_values_geo_prime
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_geo_prime',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         bigint     NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        point  DEFAULT NULL,
-    new_value        point  DEFAULT NULL
+    old_value        point  DEFAULT NULL COMMENT 'the value before the change',
+    new_value        point  DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -802,7 +1035,7 @@ COMMENT 'to log all geo value changes done by any user on values with a prime gr
 -- AUTO_INCREMENT for table change_values_geo_prime
 --
 ALTER TABLE change_values_geo_prime
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -815,11 +1048,14 @@ CREATE TABLE IF NOT EXISTS change_values_big
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_big',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         text       NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        double DEFAULT NULL,
-    new_value        double DEFAULT NULL
+    old_value        double DEFAULT NULL COMMENT 'the value before the change',
+    new_value        double DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -829,7 +1065,7 @@ CREATE TABLE IF NOT EXISTS change_values_big
 -- AUTO_INCREMENT for table change_values_big
 --
 ALTER TABLE change_values_big
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -842,11 +1078,14 @@ CREATE TABLE IF NOT EXISTS change_values_time_big
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_time_big',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         text       NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        timestamp DEFAULT NULL,
-    new_value        timestamp DEFAULT NULL
+    old_value        timestamp DEFAULT NULL COMMENT 'the value before the change',
+    new_value        timestamp DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -856,7 +1095,7 @@ COMMENT 'to log all time value changes done by any user on values with a big gro
 -- AUTO_INCREMENT for table change_values_time_big
 --
 ALTER TABLE change_values_time_big
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -869,11 +1108,14 @@ CREATE TABLE IF NOT EXISTS change_values_text_big
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_text_big',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         text       NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        text DEFAULT NULL,
-    new_value        text DEFAULT NULL
+    old_value        text DEFAULT NULL COMMENT 'the value before the change',
+    new_value        text DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -883,7 +1125,7 @@ COMMENT 'to log all text value changes done by any user on values with a big gro
 -- AUTO_INCREMENT for table change_values_text_big
 --
 ALTER TABLE change_values_text_big
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -896,11 +1138,14 @@ CREATE TABLE IF NOT EXISTS change_values_geo_big
     change_id        bigint     NOT NULL COMMENT 'the prime key to identify the change change_values_geo_big',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     group_id         text       NOT NULL,
     change_field_id  smallint   NOT NULL,
-    old_value        point  DEFAULT NULL,
-    new_value        point  DEFAULT NULL
+    old_value        point  DEFAULT NULL COMMENT 'the value before the change',
+    new_value        point  DEFAULT NULL COMMENT 'the value after the change',
+    old_id           bigint DEFAULT NULL COMMENT 'old value id',
+    new_id           bigint DEFAULT NULL COMMENT 'new value id',
+    PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -910,7 +1155,7 @@ COMMENT 'to log all geo value changes done by any user on values with a big grou
 -- AUTO_INCREMENT for table change_values_geo_big
 --
 ALTER TABLE change_values_geo_big
-    MODIFY change_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -923,9 +1168,9 @@ CREATE TABLE IF NOT EXISTS change_links
     change_link_id   bigint     NOT NULL COMMENT 'the prime key to identify the change change_link',
     change_time      timestamp  NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'time when the user has confirmed the change',
     user_id          bigint     NOT NULL COMMENT 'reference to the user who has done the change',
-    change_action_id smallint   NOT NULL COMMENT 'the curl action',
+    change_action_id smallint   NOT NULL COMMENT 'the crud action',
     row_id           bigint DEFAULT NULL COMMENT 'the prime id in the table with the change',
-    change_table_id  bigint     NOT NULL,
+    change_table_id  smallint   NOT NULL,
     old_from_id      bigint DEFAULT NULL,
     old_link_id      bigint DEFAULT NULL,
     old_to_id        bigint DEFAULT NULL,
@@ -937,7 +1182,8 @@ CREATE TABLE IF NOT EXISTS change_links
     new_to_id        bigint DEFAULT NULL COMMENT 'either internal row id or the ref type id of the external system e.g. 2 for wikidata',
     new_text_from    text   DEFAULT NULL,
     new_text_link    text   DEFAULT NULL,
-    new_text_to      text   DEFAULT NULL COMMENT 'the fixed text to display to the user or the external reference id e.g. Q1 (for universe) in case of wikidata'
+    new_text_to      text   DEFAULT NULL COMMENT 'the fixed text to display to the user or the external reference id e.g. Q1 (for universe) in case of wikidata',
+    PRIMARY KEY (change_link_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -947,7 +1193,7 @@ CREATE TABLE IF NOT EXISTS change_links
 -- AUTO_INCREMENT for table change_links
 --
 ALTER TABLE change_links
-    MODIFY change_link_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY change_link_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -960,7 +1206,8 @@ CREATE TABLE IF NOT EXISTS pod_types
     pod_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name   varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id     varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (pod_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -970,7 +1217,7 @@ CREATE TABLE IF NOT EXISTS pod_types
 -- AUTO_INCREMENT for table pod_types
 --
 ALTER TABLE pod_types
-    MODIFY pod_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY pod_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -983,7 +1230,8 @@ CREATE TABLE IF NOT EXISTS pod_status
     pod_status_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name     varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id       varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (pod_status_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -993,7 +1241,7 @@ CREATE TABLE IF NOT EXISTS pod_status
 -- AUTO_INCREMENT for table pod_status
 --
 ALTER TABLE pod_status
-    MODIFY pod_status_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY pod_status_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1010,7 +1258,8 @@ CREATE TABLE IF NOT EXISTS pods
     pod_type_id     smallint     DEFAULT NULL,
     pod_url         varchar(255)     NOT NULL,
     pod_status_id   smallint     DEFAULT NULL,
-    param_triple_id bigint       DEFAULT NULL
+    param_triple_id bigint       DEFAULT NULL,
+    PRIMARY KEY (pod_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1020,7 +1269,7 @@ CREATE TABLE IF NOT EXISTS pods
 -- AUTO_INCREMENT for table pods
 --
 ALTER TABLE pods
-    MODIFY pod_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY pod_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1033,7 +1282,8 @@ CREATE TABLE IF NOT EXISTS protection_types
     protection_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name          varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id            varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description        text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description        text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (protection_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1043,7 +1293,7 @@ CREATE TABLE IF NOT EXISTS protection_types
 -- AUTO_INCREMENT for table protection_types
 --
 ALTER TABLE protection_types
-    MODIFY protection_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY protection_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1056,7 +1306,8 @@ CREATE TABLE IF NOT EXISTS share_types
     share_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name     varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id       varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (share_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1066,7 +1317,7 @@ CREATE TABLE IF NOT EXISTS share_types
 -- AUTO_INCREMENT for table share_types
 --
 ALTER TABLE share_types
-    MODIFY share_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY share_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1077,10 +1328,13 @@ ALTER TABLE share_types
 CREATE TABLE IF NOT EXISTS languages
 (
     language_id    smallint         NOT NULL COMMENT 'the internal unique primary index',
-    language_name  varchar(255)     NOT NULL,
-    code_id        varchar(100) DEFAULT NULL,
+    language_name  varchar(255)     NOT NULL COMMENT 'the name of the language in the system language,which is English',
+    code_id        varchar(100) DEFAULT NULL COMMENT 'the ISO 639-1 language code plus BCP 47 plus additional language codes requested by zukunft.com users',
     description    text         DEFAULT NULL,
-    wikimedia_code varchar(100) DEFAULT NULL
+    wikimedia_code varchar(100) DEFAULT NULL COMMENT 'wikimedia language code e.g. no instead of nb (Norwegian Bokmål in ISO) for a full link to wikipedia',
+    local_name     varchar(255) DEFAULT NULL COMMENT 'the name of the language in the language',
+    `usage`        bigint       DEFAULT NULL COMMENT 'the number of speakers worldwide',
+    PRIMARY KEY (language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1090,7 +1344,7 @@ CREATE TABLE IF NOT EXISTS languages
 -- AUTO_INCREMENT for table languages
 --
 ALTER TABLE languages
-    MODIFY language_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY language_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1104,7 +1358,8 @@ CREATE TABLE IF NOT EXISTS language_forms
     language_form_name varchar(255) DEFAULT NULL COMMENT 'type of adjustment of a term in a language e.g. plural',
     code_id            varchar(100) DEFAULT NULL,
     description        text         DEFAULT NULL,
-    language_id        bigint       DEFAULT NULL
+    language_id        smallint     DEFAULT NULL,
+    PRIMARY KEY (language_form_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1114,7 +1369,7 @@ CREATE TABLE IF NOT EXISTS language_forms
 -- AUTO_INCREMENT for table language_forms
 --
 ALTER TABLE language_forms
-    MODIFY language_form_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY language_form_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1131,12 +1386,14 @@ CREATE TABLE IF NOT EXISTS words
     description    text         DEFAULT NULL COMMENT 'to be replaced by a language form entry',
     phrase_type_id smallint     DEFAULT NULL COMMENT 'to link coded functionality to words e.g. to exclude measure words from a percent result',
     view_id        bigint       DEFAULT NULL COMMENT 'the default mask for this word',
-    `values`       bigint       DEFAULT NULL COMMENT 'number of values linked to the word, which gives an indication of the importance',
+    `usage`        bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
+    impact         double       DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover  and is used as fallback value for sorting',
     inactive       smallint     DEFAULT NULL COMMENT 'true if the word is not yet active e.g. because it is moved to the prime words with a 16 bit id',
     code_id        varchar(255) DEFAULT NULL COMMENT 'to link coded functionality to a specific word e.g. to get the values of the system configuration',
     excluded       smallint     DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id  smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id     smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id     smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (word_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1146,26 +1403,28 @@ CREATE TABLE IF NOT EXISTS words
 -- AUTO_INCREMENT for table words
 --
 ALTER TABLE words
-    MODIFY word_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY word_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes for a short text, that can be used to search for values or results with a 64 bit database key because humans will never be able to use more than a few million words
+-- table structure to save user-specific changes for a short text, that can be used to search for values or results with a 64 bit database key because humans will never be able to use more than a few million words
 --
 
 CREATE TABLE IF NOT EXISTS user_words
 (
     word_id        bigint       NOT NULL              COMMENT 'with the user_id the internal unique primary index',
     user_id        bigint       NOT NULL              COMMENT 'the changer of the word',
-    language_id    bigint       NOT NULL DEFAULT 1    COMMENT 'the text used for searching',
+    language_id    smallint     NOT NULL DEFAULT 1    COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     word_name      varchar(255)          DEFAULT NULL COMMENT 'the text used for searching',
     plural         varchar(255)          DEFAULT NULL COMMENT 'to be replaced by a language form entry; TODO to be move to language forms',
     description    text                  DEFAULT NULL COMMENT 'to be replaced by a language form entry',
     phrase_type_id smallint              DEFAULT NULL COMMENT 'to link coded functionality to words e.g. to exclude measure words from a percent result',
     view_id        bigint                DEFAULT NULL COMMENT 'the default mask for this word',
-    `values`       bigint                DEFAULT NULL COMMENT 'number of values linked to the word, which gives an indication of the importance',
+    `usage`        bigint                DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
+    impact         double                DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover  and is used as fallback value for sorting',
     excluded       smallint              DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id  smallint              DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id     smallint              DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id     smallint              DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (word_id,user_id,language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1188,7 +1447,9 @@ CREATE TABLE IF NOT EXISTS verbs
     name_plural_reverse varchar(255) DEFAULT NULL COMMENT 'english description for the reverse list, e.g. Companies are ... TODO move to language forms',
     name_plural         varchar(255) DEFAULT NULL,
     name_reverse        varchar(255) DEFAULT NULL,
-    words               bigint       DEFAULT NULL COMMENT 'used for how many phrases or formulas'
+    `usage`             bigint       DEFAULT NULL COMMENT 'used for how many phrases or formulas',
+    impact              double       DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover and is used as fallback value for sorting',
+    PRIMARY KEY (verb_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1198,7 +1459,7 @@ CREATE TABLE IF NOT EXISTS verbs
 -- AUTO_INCREMENT for table verbs
 --
 ALTER TABLE verbs
-    MODIFY verb_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY verb_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1210,22 +1471,26 @@ CREATE TABLE IF NOT EXISTS triples
 (
     triple_id           bigint           NOT NULL COMMENT 'the internal unique primary index',
     from_phrase_id      bigint       DEFAULT NULL COMMENT 'the phrase_id that is linked which can be null e.g. if a symbol is assigned to a triple (m/s is symbol for meter per second)',
-    verb_id             bigint           NOT NULL COMMENT 'the verb_id that defines how the phrases are linked',
+    verb_id             smallint         NOT NULL COMMENT 'the verb_id that defines how the phrases are linked',
     to_phrase_id        bigint           NOT NULL COMMENT 'the phrase_id to which the first phrase is linked',
     user_id             bigint       DEFAULT NULL COMMENT 'the owner / creator of the triple',
     triple_name         varchar(255) DEFAULT NULL COMMENT 'the name used which must be unique within the terms of the user',
     name_given          varchar(255) DEFAULT NULL COMMENT 'the unique name manually set by the user,which can be null if the generated name should be used',
     name_generated      varchar(255) DEFAULT NULL COMMENT 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name',
+    plural              varchar(255) DEFAULT NULL COMMENT 'to be replaced by a language form entry; TODO to be move to language forms',
     description         text         DEFAULT NULL COMMENT 'text that should be shown to the user in case of mouseover on the triple name',
+    weight              double       DEFAULT NULL COMMENT 'the weight of this triple compared to others where 1 represents 100% weight',
     triple_condition_id bigint       DEFAULT NULL COMMENT 'formula_id of a formula with a boolean result; the term is only added if formula result is true',
     phrase_type_id      smallint     DEFAULT NULL COMMENT 'to link coded functionality to words e.g. to exclude measure words from a percent result',
     view_id             bigint       DEFAULT NULL COMMENT 'the default mask for this triple',
-    `values`            bigint       DEFAULT NULL COMMENT 'number of values linked to the word,which gives an indication of the importance',
+    `usage`             bigint       DEFAULT NULL COMMENT 'number of values,formulas and results linked to this triple,which gives an indication of the importance and is used for sorting if the impact calculation is incomplete or missing',
+    impact              double       DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover  and is used as fallback value for sorting',
     inactive            smallint     DEFAULT NULL COMMENT 'true if the word is not yet active e.g. because it is moved to the prime words with a 16 bit id',
     code_id             varchar(255) DEFAULT NULL COMMENT 'to link coded functionality to a specific triple e.g. to get the values of the system configuration',
     excluded            smallint     DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id       smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id          smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id          smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (triple_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1235,28 +1500,32 @@ CREATE TABLE IF NOT EXISTS triples
 -- AUTO_INCREMENT for table triples
 --
 ALTER TABLE triples
-    MODIFY triple_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY triple_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes to link one word or triple with a verb to another word or triple
+-- table structure to save user-specific changes to link one word or triple with a verb to another word or triple
 --
 
 CREATE TABLE IF NOT EXISTS user_triples
 (
-    triple_id           bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
-    user_id             bigint           NOT NULL COMMENT 'the changer of the triple',
-    language_id         bigint NOT NULL DEFAULT 1 COMMENT 'the name used which must be unique within the terms of the user',
-    triple_name         varchar(255) DEFAULT NULL COMMENT 'the name used which must be unique within the terms of the user',
-    name_given          varchar(255) DEFAULT NULL COMMENT 'the unique name manually set by the user,which can be null if the generated name should be used',
-    name_generated      varchar(255) DEFAULT NULL COMMENT 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name',
-    description         text         DEFAULT NULL COMMENT 'text that should be shown to the user in case of mouseover on the triple name',
-    triple_condition_id bigint       DEFAULT NULL COMMENT 'formula_id of a formula with a boolean result; the term is only added if formula result is true',
-    phrase_type_id      smallint     DEFAULT NULL COMMENT 'to link coded functionality to words e.g. to exclude measure words from a percent result',
-    view_id             bigint       DEFAULT NULL COMMENT 'the default mask for this triple',
-    `values`            bigint       DEFAULT NULL COMMENT 'number of values linked to the word,which gives an indication of the importance',
-    excluded            smallint     DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
-    share_type_id       smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id          smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    triple_id           bigint             NOT NULL COMMENT 'with the user_id the internal unique primary index',
+    user_id             bigint             NOT NULL COMMENT 'the changer of the triple',
+    language_id         smallint NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
+    triple_name         varchar(255)   DEFAULT NULL COMMENT 'the name used which must be unique within the terms of the user',
+    name_given          varchar(255)   DEFAULT NULL COMMENT 'the unique name manually set by the user,which can be null if the generated name should be used',
+    name_generated      varchar(255)   DEFAULT NULL COMMENT 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name',
+    plural              varchar(255)   DEFAULT NULL COMMENT 'to be replaced by a language form entry; TODO to be move to language forms',
+    description         text           DEFAULT NULL COMMENT 'text that should be shown to the user in case of mouseover on the triple name',
+    weight              double         DEFAULT NULL COMMENT 'the weight of this triple compared to others where 1 represents 100% weight',
+    triple_condition_id bigint         DEFAULT NULL COMMENT 'formula_id of a formula with a boolean result; the term is only added if formula result is true',
+    phrase_type_id      smallint       DEFAULT NULL COMMENT 'to link coded functionality to words e.g. to exclude measure words from a percent result',
+    view_id             bigint         DEFAULT NULL COMMENT 'the default mask for this triple',
+    `usage`             bigint         DEFAULT NULL COMMENT 'number of values,formulas and results linked to this triple,which gives an indication of the importance and is used for sorting if the impact calculation is incomplete or missing',
+    impact              double         DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover  and is used as fallback value for sorting',
+    excluded            smallint       DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
+    share_type_id       smallint       DEFAULT NULL COMMENT 'to restrict the access',
+    protect_id          smallint       DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (triple_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1273,7 +1542,8 @@ CREATE TABLE IF NOT EXISTS phrase_table_status
     phrase_table_status_id smallint NOT NULL COMMENT 'the internal unique primary index',
     type_name     varchar(255)      NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id       varchar(255)  DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description   text          DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description   text          DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (phrase_table_status_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1283,7 +1553,7 @@ CREATE TABLE IF NOT EXISTS phrase_table_status
 -- AUTO_INCREMENT for table phrase_table_status
 --
 ALTER TABLE phrase_table_status
-    MODIFY phrase_table_status_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY phrase_table_status_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1293,10 +1563,11 @@ ALTER TABLE phrase_table_status
 
 CREATE TABLE IF NOT EXISTS phrase_tables
 (
-    phrase_table_id        bigint NOT NULL COMMENT 'the internal unique primary index',
-    phrase_id              bigint NOT NULL COMMENT 'the values and results of this phrase are primary stored in dynamic tables on the given pod',
-    pod_id                 bigint NOT NULL COMMENT 'the primary pod where the values and results related to this phrase saved',
-    phrase_table_status_id bigint NOT NULL
+    phrase_table_id          bigint NOT NULL COMMENT 'the internal unique primary index',
+    phrase_id                bigint NOT NULL COMMENT 'the values and results of this phrase are primary stored in dynamic tables on the given pod',
+    pod_id                   bigint NOT NULL COMMENT 'the primary pod where the values and results related to this phrase saved',
+    phrase_table_status_id smallint NOT NULL,
+    PRIMARY KEY (phrase_table_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1306,7 +1577,7 @@ CREATE TABLE IF NOT EXISTS phrase_tables
 -- AUTO_INCREMENT for table phrase_tables
 --
 ALTER TABLE phrase_tables
-    MODIFY phrase_table_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY phrase_table_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1321,7 +1592,8 @@ CREATE TABLE IF NOT EXISTS phrase_types
     code_id        varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
     description    text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
     scaling_factor bigint       DEFAULT NULL COMMENT 'e.g. for percent the scaling factor is 100',
-    word_symbol    varchar(255) DEFAULT NULL COMMENT 'e.g. for percent the symbol is %'
+    symbol         varchar(255) DEFAULT NULL COMMENT 'e.g. for percent the symbol is %',
+    PRIMARY KEY (phrase_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1331,7 +1603,7 @@ CREATE TABLE IF NOT EXISTS phrase_types
 -- AUTO_INCREMENT for table phrase_types
 --
 ALTER TABLE phrase_types
-    MODIFY phrase_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY phrase_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1342,19 +1614,22 @@ ALTER TABLE phrase_types
 CREATE TABLE IF NOT EXISTS `groups` (
     group_id    char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the group',
     user_id     bigint    DEFAULT NULL COMMENT 'the owner / creator of the group',
-    group_name  text      DEFAULT NULL COMMENT 'the user specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
-    description text      DEFAULT NULL COMMENT 'the user specific description for mouse over helps'
+    group_name  text      DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
+    description text      DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order';
 
 --
--- table structure to save user specific changes to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order
+-- table structure to save user-specific changes to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order
 --
 
 CREATE TABLE IF NOT EXISTS user_groups (
     group_id    char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user group',
     user_id     bigint        NOT NULL COMMENT 'the changer of the group',
-    group_name  text      DEFAULT NULL COMMENT 'the user specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
-    description text      DEFAULT NULL COMMENT 'the user specific description for mouse over helps'
+    language_id smallint      NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
+    group_name  text      DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
+    description text      DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
+    PRIMARY KEY (group_id, user_id, language_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order';
 
 --
@@ -1364,19 +1639,22 @@ CREATE TABLE IF NOT EXISTS user_groups (
 CREATE TABLE IF NOT EXISTS groups_prime (
     group_id    bigint     NOT NULL COMMENT 'the 64-bit prime index to find the group',
     user_id     bigint DEFAULT NULL COMMENT 'the owner / creator of the group',
-    group_name  text   DEFAULT NULL COMMENT 'the user specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
-    description text   DEFAULT NULL COMMENT 'the user specific description for mouse over helps'
+    group_name  text   DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
+    description text   DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order';
 
 --
--- table structure to save user specific changes to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order
+-- table structure to save user-specific changes to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order
 --
 
 CREATE TABLE IF NOT EXISTS user_groups_prime (
     group_id    bigint     NOT NULL COMMENT 'the 64-bit prime index to find the user group',
     user_id     bigint     NOT NULL COMMENT 'the changer of the group',
-    group_name  text   DEFAULT NULL COMMENT 'the user specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
-    description text   DEFAULT NULL COMMENT 'the user specific description for mouse over helps'
+    language_id smallint   NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
+    group_name  text   DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
+    description text   DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
+    PRIMARY KEY (group_id, user_id, language_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order';
 
 --
@@ -1386,19 +1664,22 @@ CREATE TABLE IF NOT EXISTS user_groups_prime (
 CREATE TABLE IF NOT EXISTS groups_big (
     group_id    char(255)     NOT NULL COMMENT 'the variable text index to find group',
     user_id     bigint    DEFAULT NULL COMMENT 'the owner / creator of the group',
-    group_name  text      DEFAULT NULL COMMENT 'the user specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
-    description text      DEFAULT NULL COMMENT 'the user specific description for mouse over helps'
+    group_name  text      DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
+    description text      DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order';
 
 --
--- table structure to save user specific changes to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order
+-- table structure to save user-specific changes to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order
 --
 
 CREATE TABLE IF NOT EXISTS user_groups_big (
     group_id    char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the group',
     user_id     bigint        NOT NULL COMMENT 'the changer of the group',
-    group_name  text      DEFAULT NULL COMMENT 'the user specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
-    description text      DEFAULT NULL COMMENT 'the user specific description for mouse over helps'
+    language_id smallint      NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
+    group_name  text      DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
+    description text      DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
+    PRIMARY KEY (group_id, user_id, language_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order';
 
 -- --------------------------------------------------------
@@ -1412,7 +1693,10 @@ CREATE TABLE IF NOT EXISTS source_types
     source_type_id smallint        NOT NULL COMMENT 'the internal unique primary index',
     type_name     varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id       varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description   text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    group_msg_code_id varchar(255) DEFAULT NULL COMMENT 'the message id of the translatable name of the group e.g. structured data formats used to group the source types in a selector',
+    wikipedia     text         DEFAULT NULL COMMENT 'the url of the english wikipedia page that explains the format',
+    PRIMARY KEY (source_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1422,7 +1706,7 @@ CREATE TABLE IF NOT EXISTS source_types
 -- AUTO_INCREMENT for table source_types
 --
 ALTER TABLE source_types
-    MODIFY source_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY source_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1434,13 +1718,17 @@ CREATE TABLE IF NOT EXISTS sources (
     source_id      bigint           NOT NULL COMMENT 'the internal unique primary index',
     user_id        bigint       DEFAULT NULL COMMENT 'the owner / creator of the source',
     source_name    varchar(255)     NOT NULL COMMENT 'the unique name of the source used e.g. as the primary search key',
-    description    text         DEFAULT NULL COMMENT 'the user specific description of the source for mouse over helps',
+    description    text         DEFAULT NULL COMMENT 'the user-specific description of the source for mouse over helps',
     source_type_id smallint     DEFAULT NULL COMMENT 'link to the source type',
+    view_id        bigint       DEFAULT NULL COMMENT 'the default mask for this source',
     `url`          text         DEFAULT NULL COMMENT 'the url of the source',
+    doi            text         DEFAULT NULL COMMENT 'the digital object identifier of the source used to create the url to doi.org',
     code_id        varchar(100) DEFAULT NULL COMMENT 'to select sources used by this program',
+    `usage`        bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
     excluded       smallint     DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id  smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id     smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id     smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (source_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1450,23 +1738,28 @@ CREATE TABLE IF NOT EXISTS sources (
 -- AUTO_INCREMENT for table sources
 --
 ALTER TABLE sources
-    MODIFY source_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY source_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes for the original sources for the numeric, time and geo values
+-- table structure to save user-specific changes for the original sources for the numeric, time and geo values
 --
 
 CREATE TABLE IF NOT EXISTS user_sources (
     source_id      bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id        bigint           NOT NULL COMMENT 'the changer of the source',
+    language_id    smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     source_name    varchar(255) DEFAULT NULL COMMENT 'the unique name of the source used e.g. as the primary search key',
-    description    text         DEFAULT NULL COMMENT 'the user specific description of the source for mouse over helps',
+    description    text         DEFAULT NULL COMMENT 'the user-specific description of the source for mouse over helps',
     source_type_id smallint     DEFAULT NULL COMMENT 'link to the source type',
+    view_id        bigint       DEFAULT NULL COMMENT 'the default mask for this source',
     `url`          text         DEFAULT NULL COMMENT 'the url of the source',
+    doi            text         DEFAULT NULL COMMENT 'the digital object identifier of the source used to create the url to doi.org',
     code_id        varchar(100) DEFAULT NULL COMMENT 'to select sources used by this program',
+    `usage`        bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
     excluded       smallint     DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id  smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id     smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id     smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (source_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1484,7 +1777,8 @@ CREATE TABLE IF NOT EXISTS ref_types
     type_name   varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id     varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
     description text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
-    base_url    text         DEFAULT NULL COMMENT 'the base url to create the urls for the assigned references'
+    base_url    text         DEFAULT NULL COMMENT 'the base url to create the urls for the assigned references',
+    PRIMARY KEY (ref_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1494,7 +1788,7 @@ CREATE TABLE IF NOT EXISTS ref_types
 -- AUTO_INCREMENT for table ref_types
 --
 ALTER TABLE ref_types
-    MODIFY ref_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY ref_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -1504,17 +1798,20 @@ ALTER TABLE ref_types
 
 CREATE TABLE IF NOT EXISTS refs
 (
-    ref_id        bigint       NOT NULL COMMENT 'the internal unique primary index',
-    user_id       bigint   DEFAULT NULL COMMENT 'the owner / creator of the ref',
-    external_key  varchar(255) NOT NULL COMMENT 'the unique external key used in the other system',
-    `url`         text     DEFAULT NULL COMMENT 'the concrete url for the entry including the item id',
-    source_id     bigint   DEFAULT NULL COMMENT 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid',
-    description   text     DEFAULT NULL,
-    phrase_id     bigint   DEFAULT NULL COMMENT 'the phrase for which the external data should be synchronised',
-    ref_type_id   bigint       NOT NULL COMMENT 'to link code functionality to a list of references',
-    excluded      smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
-    share_type_id smallint DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    ref_id        bigint        NOT NULL COMMENT 'the internal unique primary index',
+    user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the ref',
+    external_key  varchar(255)  NOT NULL COMMENT 'the unique external key used in the other system',
+    `url`         text      DEFAULT NULL COMMENT 'the concrete url for the entry including the item id',
+    source_id     bigint    DEFAULT NULL COMMENT 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid',
+    description   text      DEFAULT NULL,
+    phrase_id     bigint    DEFAULT NULL COMMENT 'the phrase for which the external data should be synchronised',
+    ref_type_id   smallint      NOT NULL COMMENT 'to link code functionality to a list of references',
+    impact        double    DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover and is used as fallback value for sorting',
+    last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last successful update of the reference used to trigger the next refresh job',
+    excluded      smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
+    share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (ref_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1524,23 +1821,25 @@ CREATE TABLE IF NOT EXISTS refs
 -- AUTO_INCREMENT for table refs
 --
 ALTER TABLE refs
-    MODIFY ref_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY ref_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes to link external data to internal for synchronisation
+-- table structure to save user-specific changes to link external data to internal for synchronisation
 --
 
 CREATE TABLE IF NOT EXISTS user_refs
 (
     ref_id        bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id       bigint           NOT NULL COMMENT 'the changer of the ref',
+    language_id   smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     external_key  varchar(255) DEFAULT NULL COMMENT 'the unique external key used in the other system',
     `url`         text          DEFAULT NULL COMMENT 'the concrete url for the entry including the item id',
     source_id     bigint        DEFAULT NULL COMMENT 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid',
     description   text          DEFAULT NULL,
     excluded      smallint      DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id smallint      DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint      DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint      DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (ref_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -1559,7 +1858,8 @@ CREATE TABLE IF NOT EXISTS values_standard_prime
     phrase_id_3   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric value',
     phrase_id_4   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric value',
     numeric_value double       NOT NULL COMMENT 'the numeric value given by the user',
-    source_id     bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id     bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected numeric values related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -1570,7 +1870,8 @@ CREATE TABLE IF NOT EXISTS values_standard
 (
     group_id      char(112) NOT NULL COMMENT 'the 512-bit prime index to find the numeric value',
     numeric_value double    NOT NULL COMMENT 'the numeric value given by the user',
-    source_id     bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id     bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected numeric values that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -1588,24 +1889,26 @@ CREATE TABLE IF NOT EXISTS `values`
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for numeric values related to up to 16 phrases';
 
 --
--- table structure for user specific changes of numeric values related to up to 16 phrases
+-- table structure for user-specific changes of numeric values related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values
 (
     group_id      char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user numeric value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the numeric value',
-    numeric_value double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key numeric value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user specific changes of numeric values related to up to 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user-specific changes of numeric values related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -1625,11 +1928,12 @@ CREATE TABLE IF NOT EXISTS values_prime
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for the most often requested numeric values related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested numeric values related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested numeric values related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_values_prime
@@ -1639,13 +1943,14 @@ CREATE TABLE IF NOT EXISTS user_values_prime
     phrase_id_3   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a numeric value',
     phrase_id_4   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a numeric value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the numeric value',
-    numeric_value double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key numeric value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested numeric values related up to four prime phrase';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested numeric values related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -1662,24 +1967,26 @@ CREATE TABLE IF NOT EXISTS values_big
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for numeric values related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of numeric values related to more than 16 phrases
+-- table structure to store the user-specific changes of numeric values related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_big
 (
     group_id      char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the numeric value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the numeric value',
-    numeric_value double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key numeric value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of numeric values related to more than 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of numeric values related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -1694,7 +2001,8 @@ CREATE TABLE IF NOT EXISTS values_text_standard_prime
     phrase_id_3 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text value',
     phrase_id_4 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text value',
     text_value  text         NOT NULL COMMENT 'the text value given by the user',
-    source_id   bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id   bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected text values related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -1705,7 +2013,8 @@ CREATE TABLE IF NOT EXISTS values_text_standard
 (
     group_id   char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the text value',
     text_value text          NOT NULL COMMENT 'the text value given by the user',
-    source_id  bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id  bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected text values that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -1723,24 +2032,26 @@ CREATE TABLE IF NOT EXISTS values_text
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for text values related to up to 16 phrases';
 
 --
--- table structure for user specific changes of text values related to up to 16 phrases
+-- table structure for user-specific changes of text values related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_text
 (
     group_id      char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user text value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the text value',
-    text_value    text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value    text      DEFAULT NULL COMMENT 'the user-specific text value change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key text value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user specific changes of text values related to up to 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user-specific changes of text values related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -1760,11 +2071,12 @@ CREATE TABLE IF NOT EXISTS values_text_prime
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for the most often requested text values related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested text values related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested text values related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_values_text_prime
@@ -1774,13 +2086,14 @@ CREATE TABLE IF NOT EXISTS user_values_text_prime
     phrase_id_3   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a text value',
     phrase_id_4   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a text value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the text value',
-    text_value    text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value    text      DEFAULT NULL COMMENT 'the user-specific text value change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key text value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested text values related up to four prime phrase';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested text values related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -1797,24 +2110,26 @@ CREATE TABLE IF NOT EXISTS values_text_big
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for text values related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of text values related to more than 16 phrases
+-- table structure to store the user-specific changes of text values related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_text_big
 (
     group_id      char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the text value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the text value',
-    text_value    text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value    text      DEFAULT NULL COMMENT 'the user-specific text value change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key text value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of text values related to more than 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of text values related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -1829,7 +2144,8 @@ CREATE TABLE IF NOT EXISTS values_time_standard_prime
     phrase_id_3 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time value',
     phrase_id_4 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time value',
     time_value  timestamp    NOT NULL COMMENT 'the timestamp given by the user',
-    source_id   bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id   bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected time values related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -1840,7 +2156,8 @@ CREATE TABLE IF NOT EXISTS values_time_standard
 (
     group_id   char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the time value',
     time_value timestamp     NOT NULL COMMENT 'the timestamp given by the user',
-    source_id  bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id  bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected time values that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -1858,24 +2175,26 @@ CREATE TABLE IF NOT EXISTS values_time
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for time values related to up to 16 phrases';
 
 --
--- table structure for user specific changes of time values related to up to 16 phrases
+-- table structure for user-specific changes of time values related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_time
 (
     group_id      char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user time value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the time value',
-    time_value    timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value    timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key time value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user specific changes of time values related to up to 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user-specific changes of time values related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -1895,11 +2214,12 @@ CREATE TABLE IF NOT EXISTS values_time_prime
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for the most often requested time values related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested time values related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested time values related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_values_time_prime
@@ -1909,13 +2229,14 @@ CREATE TABLE IF NOT EXISTS user_values_time_prime
     phrase_id_3   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a time value',
     phrase_id_4   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a time value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the time value',
-    time_value    timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value    timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key time value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested time values related up to four prime phrase';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested time values related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -1932,24 +2253,26 @@ CREATE TABLE IF NOT EXISTS values_time_big
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for time values related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of time values related to more than 16 phrases
+-- table structure to store the user-specific changes of time values related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_time_big
 (
     group_id      char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the time value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the time value',
-    time_value    timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value    timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key time value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of time values related to more than 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of time values related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -1964,7 +2287,8 @@ CREATE TABLE IF NOT EXISTS values_geo_standard_prime
     phrase_id_3 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo value',
     phrase_id_4 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo value',
     geo_value   point        NOT NULL COMMENT 'the geolocation given by the user',
-    source_id   bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id   bigint   DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected geo values related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -1975,7 +2299,8 @@ CREATE TABLE IF NOT EXISTS values_geo_standard
 (
     group_id   char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the geo value',
     geo_value  point         NOT NULL COMMENT 'the geolocation given by the user',
-    source_id  bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user'
+    source_id  bigint    DEFAULT NULL COMMENT 'the source of the value as given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for public unprotected geo values that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -1993,24 +2318,26 @@ CREATE TABLE IF NOT EXISTS values_geo
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for geo values related to up to 16 phrases';
 
 --
--- table structure for user specific changes of geo values related to up to 16 phrases
+-- table structure for user-specific changes of geo values related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_geo
 (
     group_id      char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user geo value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the geo value',
-    geo_value     point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value     point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key geo value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user specific changes of geo values related to up to 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for user-specific changes of geo values related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2030,11 +2357,12 @@ CREATE TABLE IF NOT EXISTS values_geo_prime
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for the most often requested geo values related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested geo values related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested geo values related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_values_geo_prime
@@ -2044,13 +2372,14 @@ CREATE TABLE IF NOT EXISTS user_values_geo_prime
     phrase_id_3   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a geo value',
     phrase_id_4   smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id  part of the prime key for a geo value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the geo value',
-    geo_value     point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value     point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key geo value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested geo values related up to four prime phrase';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested geo values related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -2067,24 +2396,26 @@ CREATE TABLE IF NOT EXISTS values_geo_big
     user_id       bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'for geo values related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of geo values related to more than 16 phrases
+-- table structure to store the user-specific changes of geo values related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_values_geo_big
 (
     group_id      char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the geo value',
     user_id       bigint        NOT NULL COMMENT 'the changer of the geo value',
-    geo_value     point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value     point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     source_id     bigint    DEFAULT NULL COMMENT 'one user can add different values from different sources, that have the same group, but a different value, so the source should be included in the unique key geo value',
     last_update   timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded      smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of geo values related to more than 16 phrases';
+    protect_id    smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of geo values related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2101,7 +2432,8 @@ CREATE TABLE IF NOT EXISTS values_time_series
     user_id              bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded             smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2120,7 +2452,8 @@ CREATE TABLE IF NOT EXISTS user_values_time_series
     last_update          timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded             smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2144,7 +2477,8 @@ CREATE TABLE IF NOT EXISTS values_time_series_prime
     user_id              bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded             smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2166,7 +2500,8 @@ CREATE TABLE IF NOT EXISTS user_values_time_series_prime
     last_update          timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded             smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2187,7 +2522,8 @@ CREATE TABLE IF NOT EXISTS values_time_series_big
     user_id              bigint    DEFAULT NULL COMMENT 'the owner / creator of the value',
     excluded             smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2206,7 +2542,8 @@ CREATE TABLE IF NOT EXISTS user_values_time_series_big
     last_update          timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     excluded             smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (group_id, user_id, source_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2215,7 +2552,7 @@ CREATE TABLE IF NOT EXISTS user_values_time_series_big
 -- --------------------------------------------------------
 
 --
--- table structure for a single time series value data entry and efficient saving of daily or intra-day values
+-- table structure for a single time series value data entry and efficient saving of daily or intraday values
 --
 
 CREATE TABLE IF NOT EXISTS value_ts_data
@@ -2226,7 +2563,7 @@ CREATE TABLE IF NOT EXISTS value_ts_data
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
-    COMMENT 'for a single time series value data entry and efficient saving of daily or intra-day values';
+    COMMENT 'for a single time series value data entry and efficient saving of daily or intraday values';
 
 -- --------------------------------------------------------
 
@@ -2239,7 +2576,8 @@ CREATE TABLE IF NOT EXISTS element_types
     element_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name       varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id         varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description     text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description     text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (element_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2249,7 +2587,7 @@ CREATE TABLE IF NOT EXISTS element_types
 -- AUTO_INCREMENT for table element_types
 --
 ALTER TABLE element_types
-    MODIFY element_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY element_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -2261,11 +2599,11 @@ CREATE TABLE IF NOT EXISTS elements
 (
     element_id      bigint     NOT NULL COMMENT 'the internal unique primary index',
     formula_id      bigint     NOT NULL COMMENT 'each element can only be used for one formula',
-    order_nbr       bigint     NOT NULL,
     element_type_id smallint   NOT NULL,
     user_id         bigint DEFAULT NULL,
     ref_id          bigint DEFAULT NULL COMMENT 'either a term,verb or formula id',
-    resolved_text   varchar(255) DEFAULT NULL
+    resolved_text   varchar(255) DEFAULT NULL,
+    PRIMARY KEY (element_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2275,7 +2613,7 @@ CREATE TABLE IF NOT EXISTS elements
 -- AUTO_INCREMENT for table elements
 --
 ALTER TABLE elements
-    MODIFY element_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY element_id bigint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -2288,7 +2626,8 @@ CREATE TABLE IF NOT EXISTS formula_types
     formula_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name       varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id         varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description     text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description     text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (formula_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2298,7 +2637,7 @@ CREATE TABLE IF NOT EXISTS formula_types
 -- AUTO_INCREMENT for table formula_types
 --
 ALTER TABLE formula_types
-    MODIFY formula_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY formula_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -2313,15 +2652,18 @@ CREATE TABLE IF NOT EXISTS formulas
     formula_name      varchar(255)  NOT NULL COMMENT 'the text used to search for formulas that must also be unique for all terms (words, triples, verbs and formulas)',
     formula_text      text      DEFAULT NULL COMMENT 'the internal formula expression with the database references e.g. {f1} for formula with id 1',
     resolved_text     text      DEFAULT NULL COMMENT 'the formula expression in user readable format as shown to the user which can include formatting for better readability',
+    latex             text      DEFAULT NULL COMMENT 'the formula in latex format',
     description       text      DEFAULT NULL COMMENT 'text to be shown to the user for mouse over; to be replaced by a language form entry',
-    formula_type_id   bigint    DEFAULT NULL COMMENT 'the id of the formula type',
+    formula_type_id   smallint  DEFAULT NULL COMMENT 'the id of the formula type',
     all_values_needed smallint  DEFAULT NULL COMMENT 'the "calculate only if all values used in the formula exist" flag should be converted to "all needed for calculation" instead of just displaying "1"',
     last_update       timestamp DEFAULT NULL COMMENT 'time of the last calculation relevant update',
     view_id           bigint    DEFAULT NULL COMMENT 'the default mask for this formula',
     `usage`           bigint    DEFAULT NULL COMMENT 'number of results linked to this formula',
+    impact            double    DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover and is used as fallback value for sorting',
     excluded          smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id     smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id        smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id        smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (formula_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2331,28 +2673,32 @@ CREATE TABLE IF NOT EXISTS formulas
 -- AUTO_INCREMENT for table formulas
 --
 ALTER TABLE formulas
-    MODIFY formula_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY formula_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes the mathematical expression to calculate results based on values and results
+-- table structure to save user-specific changes the mathematical expression to calculate results based on values and results
 --
 
 CREATE TABLE IF NOT EXISTS user_formulas
 (
     formula_id        bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id           bigint           NOT NULL COMMENT 'the changer of the formula',
+    language_id       smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     formula_name      varchar(255) DEFAULT NULL COMMENT 'the text used to search for formulas that must also be unique for all terms (words, triples, verbs and formulas)',
     formula_text      text         DEFAULT NULL COMMENT 'the internal formula expression with the database references e.g. {f1} for formula with id 1',
     resolved_text     text         DEFAULT NULL COMMENT 'the formula expression in user readable format as shown to the user which can include formatting for better readability',
+    latex             text         DEFAULT NULL COMMENT 'the formula in latex format',
     description       text         DEFAULT NULL COMMENT 'text to be shown to the user for mouse over; to be replaced by a language form entry',
-    formula_type_id   bigint       DEFAULT NULL COMMENT 'the id of the formula type',
+    formula_type_id   smallint     DEFAULT NULL COMMENT 'the id of the formula type',
     all_values_needed smallint     DEFAULT NULL COMMENT 'the "calculate only if all values used in the formula exist" flag should be converted to "all needed for calculation" instead of just displaying "1"',
     last_update       timestamp    DEFAULT NULL COMMENT 'time of the last calculation relevant update',
     view_id           bigint       DEFAULT NULL COMMENT 'the default mask for this formula',
     `usage`           bigint       DEFAULT NULL COMMENT 'number of results linked to this formula',
+    impact            double       DEFAULT NULL COMMENT 'a cached number used for default sorting of objects and an indication of the importance as defined by the formula specified in the user config by the words "impact calculation" e.g. for math const the time of discovery is used or for currencies the average daily turnover and is used as fallback value for sorting',
     excluded          smallint     DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id     smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id        smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id        smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (formula_id,user_id,language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2370,8 +2716,9 @@ CREATE TABLE IF NOT EXISTS formula_link_types
     type_name      varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id        varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
     description    text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
-    formula_id     bigint           NOT NULL,
-    phrase_type_id smallint         NOT NULL
+    formula_id     bigint       DEFAULT NULL,
+    phrase_type_id smallint     DEFAULT NULL,
+    PRIMARY KEY (formula_link_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2381,7 +2728,7 @@ CREATE TABLE IF NOT EXISTS formula_link_types
 -- AUTO_INCREMENT for table formula_link_types
 --
 ALTER TABLE formula_link_types
-    MODIFY formula_link_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY formula_link_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -2395,11 +2742,13 @@ CREATE TABLE IF NOT EXISTS formula_links
     user_id              bigint   DEFAULT NULL COMMENT 'the owner / creator of the formula_link',
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
+    description          text     DEFAULT NULL,
     formula_id           bigint       NOT NULL,
     phrase_id            bigint       NOT NULL,
     excluded             smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (formula_link_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2409,21 +2758,24 @@ CREATE TABLE IF NOT EXISTS formula_links
 -- AUTO_INCREMENT for table formula_links
 --
 ALTER TABLE formula_links
-    MODIFY formula_link_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY formula_link_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes for the link of a formula to phrases e.g. if the term pattern of a value matches this term pattern
+-- table structure to save user-specific changes for the link of a formula to phrases e.g. if the term pattern of a value matches this term pattern
 --
 
 CREATE TABLE IF NOT EXISTS user_formula_links
 (
     formula_link_id      bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id              bigint       NOT NULL COMMENT 'the changer of the formula_link',
+    language_id          smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
+    description          text     DEFAULT NULL,
     excluded             smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id        smallint DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id           smallint DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id           smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (formula_link_id,user_id,language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -2441,7 +2793,8 @@ CREATE TABLE IF NOT EXISTS results_standard_prime
     phrase_id_1   smallint     NOT NULL COMMENT 'phrase id that is part of the prime key for a numeric result',
     phrase_id_2   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric result',
     phrase_id_3   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric result',
-    numeric_value double     NOT NULL COMMENT 'the numeric value given by the user'
+    numeric_value double     NOT NULL COMMENT 'the numeric value given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected numeric results related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -2458,7 +2811,8 @@ CREATE TABLE IF NOT EXISTS results_standard_main
     phrase_id_5   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric result',
     phrase_id_6   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric result',
     phrase_id_7   smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a numeric result',
-    numeric_value double     NOT NULL COMMENT 'the numeric value given by the user'
+    numeric_value double     NOT NULL COMMENT 'the numeric value given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected numeric results related up to eight prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -2468,7 +2822,8 @@ CREATE TABLE IF NOT EXISTS results_standard_main
 CREATE TABLE IF NOT EXISTS results_standard
 (
     group_id      char(112) NOT NULL COMMENT 'the 512-bit prime index to find the numeric result',
-    numeric_value double    NOT NULL COMMENT 'the numeric value given by the user'
+    numeric_value double    NOT NULL COMMENT 'the numeric value given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected numeric results that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -2487,11 +2842,13 @@ CREATE TABLE IF NOT EXISTS results
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula numeric results related to up to 16 phrases';
 
 --
--- table structure to cache the user specific changes of numeric results related to up to 16 phrases
+-- table structure to cache the user-specific changes of numeric results related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results
@@ -2499,13 +2856,15 @@ CREATE TABLE IF NOT EXISTS user_results
     group_id        char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user numeric result',
     source_group_id char(112) DEFAULT NULL COMMENT '512-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the numeric result',
-    numeric_value   double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value   double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user specific changes of numeric results related to up to 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of numeric results related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2526,11 +2885,13 @@ CREATE TABLE IF NOT EXISTS results_prime
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested numeric results related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested numeric results related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested numeric results related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_prime
@@ -2541,13 +2902,15 @@ CREATE TABLE IF NOT EXISTS user_results_prime
     phrase_id_4     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a numeric result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the numeric result',
-    numeric_value   double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value   double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested numeric results related up to four prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested numeric results related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -2572,11 +2935,13 @@ CREATE TABLE IF NOT EXISTS results_main
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested numeric results related up to eight prime phrase';
 
 --
--- table structure to store the user specific changes to cache the formula second most often requested numeric results related up to eight prime phrase
+-- table structure to store the user-specific changes to cache the formula second most often requested numeric results related up to eight prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_main
@@ -2591,13 +2956,15 @@ CREATE TABLE IF NOT EXISTS user_results_main
     phrase_id_8     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a numeric result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the numeric result',
-    numeric_value   double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value   double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes to cache the formula second most often requested numeric results related up to eight prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested numeric results related up to eight prime phrase';
 
 -- --------------------------------------------------------
 
@@ -2615,11 +2982,13 @@ CREATE TABLE IF NOT EXISTS results_big
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula numeric results related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of numeric results related to more than 16 phrases
+-- table structure to store the user-specific changes of numeric results related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_big
@@ -2627,13 +2996,15 @@ CREATE TABLE IF NOT EXISTS user_results_big
     group_id        char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the numeric result',
     source_group_id text      DEFAULT NULL COMMENT 'text reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the numeric result',
-    numeric_value   double    DEFAULT NULL COMMENT 'the user specific numeric value change',
+    numeric_value   double    DEFAULT NULL COMMENT 'the user-specific numeric value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of numeric results related to more than 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of numeric results related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2647,7 +3018,8 @@ CREATE TABLE IF NOT EXISTS results_text_standard_prime
     phrase_id_1 smallint     NOT NULL COMMENT 'phrase id that is part of the prime key for a text result',
     phrase_id_2 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text result',
     phrase_id_3 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text result',
-    text_value  text         NOT NULL COMMENT 'the text value given by the user'
+    text_value  text         NOT NULL COMMENT 'the text value given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected text results related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -2664,7 +3036,8 @@ CREATE TABLE IF NOT EXISTS results_text_standard_main
     phrase_id_5 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text result',
     phrase_id_6 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text result',
     phrase_id_7 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a text result',
-    text_value  text         NOT NULL COMMENT 'the text value given by the user'
+    text_value  text         NOT NULL COMMENT 'the text value given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected text results related up to eight prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -2674,7 +3047,8 @@ CREATE TABLE IF NOT EXISTS results_text_standard_main
 CREATE TABLE IF NOT EXISTS results_text_standard
 (
     group_id   char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the text result',
-    text_value text          NOT NULL COMMENT 'the text value given by the user'
+    text_value text          NOT NULL COMMENT 'the text value given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected text results that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -2693,11 +3067,13 @@ CREATE TABLE IF NOT EXISTS results_text
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula text results related to up to 16 phrases';
 
 --
--- table structure to cache the user specific changes of text results related to up to 16 phrases
+-- table structure to cache the user-specific changes of text results related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_text
@@ -2705,13 +3081,15 @@ CREATE TABLE IF NOT EXISTS user_results_text
     group_id        char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user text result',
     source_group_id char(112) DEFAULT NULL COMMENT '512-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the text result',
-    text_value      text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value      text      DEFAULT NULL COMMENT 'the user-specific text value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user specific changes of text results related to up to 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of text results related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2732,11 +3110,13 @@ CREATE TABLE IF NOT EXISTS results_text_prime
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested text results related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested text results related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested text results related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_text_prime
@@ -2747,13 +3127,15 @@ CREATE TABLE IF NOT EXISTS user_results_text_prime
     phrase_id_4     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a text result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the text result',
-    text_value      text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value      text      DEFAULT NULL COMMENT 'the user-specific text value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested text results related up to four prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested text results related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -2778,11 +3160,13 @@ CREATE TABLE IF NOT EXISTS results_text_main
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested text results related up to eight prime phrase';
 
 --
--- table structure to store the user specific changes to cache the formula second most often requested text results related up to eight prime phrase
+-- table structure to store the user-specific changes to cache the formula second most often requested text results related up to eight prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_text_main
@@ -2797,13 +3181,15 @@ CREATE TABLE IF NOT EXISTS user_results_text_main
     phrase_id_8     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a text result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the text result',
-    text_value      text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value      text      DEFAULT NULL COMMENT 'the user-specific text value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes to cache the formula second most often requested text results related up to eight prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested text results related up to eight prime phrase';
 
 -- --------------------------------------------------------
 
@@ -2821,11 +3207,13 @@ CREATE TABLE IF NOT EXISTS results_text_big
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula text results related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of text results related to more than 16 phrases
+-- table structure to store the user-specific changes of text results related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_text_big
@@ -2833,13 +3221,15 @@ CREATE TABLE IF NOT EXISTS user_results_text_big
     group_id        char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the text result',
     source_group_id text      DEFAULT NULL COMMENT 'text reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the text result',
-    text_value      text      DEFAULT NULL COMMENT 'the user specific text value change',
+    text_value      text      DEFAULT NULL COMMENT 'the user-specific text value change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of text results related to more than 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of text results related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2853,7 +3243,8 @@ CREATE TABLE IF NOT EXISTS results_time_standard_prime
     phrase_id_1 smallint     NOT NULL COMMENT 'phrase id that is part of the prime key for a time result',
     phrase_id_2 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time result',
     phrase_id_3 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time result',
-    time_value  timestamp     NOT NULL COMMENT 'the timestamp given by the user'
+    time_value  timestamp     NOT NULL COMMENT 'the timestamp given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected time results related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -2870,7 +3261,8 @@ CREATE TABLE IF NOT EXISTS results_time_standard_main
     phrase_id_5 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time result',
     phrase_id_6 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time result',
     phrase_id_7 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a time result',
-    time_value  timestamp     NOT NULL COMMENT 'the timestamp given by the user'
+    time_value  timestamp     NOT NULL COMMENT 'the timestamp given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected time results related up to eight prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -2880,7 +3272,8 @@ CREATE TABLE IF NOT EXISTS results_time_standard_main
 CREATE TABLE IF NOT EXISTS results_time_standard
 (
     group_id   char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the time result',
-    time_value timestamp     NOT NULL COMMENT 'the timestamp given by the user'
+    time_value timestamp     NOT NULL COMMENT 'the timestamp given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected time results that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -2899,11 +3292,13 @@ CREATE TABLE IF NOT EXISTS results_time
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula time results related to up to 16 phrases';
 
 --
--- table structure to cache the user specific changes of time results related to up to 16 phrases
+-- table structure to cache the user-specific changes of time results related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_time
@@ -2911,13 +3306,15 @@ CREATE TABLE IF NOT EXISTS user_results_time
     group_id        char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user time result',
     source_group_id char(112) DEFAULT NULL COMMENT '512-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the time result',
-    time_value      timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value      timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user specific changes of time results related to up to 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of time results related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -2938,11 +3335,13 @@ CREATE TABLE IF NOT EXISTS results_time_prime
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested time results related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested time results related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested time results related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_time_prime
@@ -2953,13 +3352,15 @@ CREATE TABLE IF NOT EXISTS user_results_time_prime
     phrase_id_4     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a time result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the time result',
-    time_value      timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value      timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested time results related up to four prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested time results related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -2984,11 +3385,13 @@ CREATE TABLE IF NOT EXISTS results_time_main
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested time results related up to eight prime phrase';
 
 --
--- table structure to store the user specific changes to cache the formula second most often requested time results related up to eight prime phrase
+-- table structure to store the user-specific changes to cache the formula second most often requested time results related up to eight prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_time_main
@@ -3003,13 +3406,15 @@ CREATE TABLE IF NOT EXISTS user_results_time_main
     phrase_id_8     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a time result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the time result',
-    time_value      timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value      timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes to cache the formula second most often requested time results related up to eight prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested time results related up to eight prime phrase';
 
 -- --------------------------------------------------------
 
@@ -3027,11 +3432,13 @@ CREATE TABLE IF NOT EXISTS results_time_big
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula time results related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of time results related to more than 16 phrases
+-- table structure to store the user-specific changes of time results related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_time_big
@@ -3039,13 +3446,15 @@ CREATE TABLE IF NOT EXISTS user_results_time_big
     group_id        char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the time result',
     source_group_id text      DEFAULT NULL COMMENT 'text reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the time result',
-    time_value      timestamp DEFAULT NULL COMMENT 'the user specific timestamp change',
+    time_value      timestamp DEFAULT NULL COMMENT 'the user-specific timestamp change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of time results related to more than 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of time results related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -3059,7 +3468,8 @@ CREATE TABLE IF NOT EXISTS results_geo_standard_prime
     phrase_id_1 smallint     NOT NULL COMMENT 'phrase id that is part of the prime key for a geo result',
     phrase_id_2 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo result',
     phrase_id_3 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo result',
-    geo_value   point         NOT NULL COMMENT 'the geolocation given by the user'
+    geo_value   point         NOT NULL COMMENT 'the geolocation given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected geo results related up to four prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -3076,7 +3486,8 @@ CREATE TABLE IF NOT EXISTS results_geo_standard_main
     phrase_id_5 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo result',
     phrase_id_6 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo result',
     phrase_id_7 smallint DEFAULT 0    COMMENT 'phrase id that is part of the prime key for a geo result',
-    geo_value   point         NOT NULL COMMENT 'the geolocation given by the user'
+    geo_value   point         NOT NULL COMMENT 'the geolocation given by the user',
+    PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected geo results related up to eight prime phrase that have never changed the owner, does not have a description and are rarely updated';
 
 --
@@ -3086,7 +3497,8 @@ CREATE TABLE IF NOT EXISTS results_geo_standard_main
 CREATE TABLE IF NOT EXISTS results_geo_standard
 (
     group_id   char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the geo result',
-    geo_value  point         NOT NULL COMMENT 'the geolocation given by the user'
+    geo_value  point         NOT NULL COMMENT 'the geolocation given by the user',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 COMMENT 'to cache the formula public unprotected geo results that have never changed the owner, does not have a description and are rarely updated';
 
 -- --------------------------------------------------------
@@ -3105,11 +3517,13 @@ CREATE TABLE IF NOT EXISTS results_geo
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula geo results related to up to 16 phrases';
 
 --
--- table structure to cache the user specific changes of geo results related to up to 16 phrases
+-- table structure to cache the user-specific changes of geo results related to up to 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_geo
@@ -3117,13 +3531,15 @@ CREATE TABLE IF NOT EXISTS user_results_geo
     group_id        char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user geo result',
     source_group_id char(112) DEFAULT NULL COMMENT '512-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the geo result',
-    geo_value       point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value       point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user specific changes of geo results related to up to 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of geo results related to up to 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -3144,11 +3560,13 @@ CREATE TABLE IF NOT EXISTS results_geo_prime
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested geo results related up to four prime phrase';
 
 --
--- table structure to store the user specific changes for the most often requested geo results related up to four prime phrase
+-- table structure to store the user-specific changes for the most often requested geo results related up to four prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_geo_prime
@@ -3159,13 +3577,15 @@ CREATE TABLE IF NOT EXISTS user_results_geo_prime
     phrase_id_4     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a geo result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the geo result',
-    geo_value       point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value       point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes for the most often requested geo results related up to four prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested geo results related up to four prime phrase';
 
 -- --------------------------------------------------------
 
@@ -3190,11 +3610,13 @@ CREATE TABLE IF NOT EXISTS results_geo_main
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested geo results related up to eight prime phrase';
 
 --
--- table structure to store the user specific changes to cache the formula second most often requested geo results related up to eight prime phrase
+-- table structure to store the user-specific changes to cache the formula second most often requested geo results related up to eight prime phrase
 --
 
 CREATE TABLE IF NOT EXISTS user_results_geo_main
@@ -3209,13 +3631,15 @@ CREATE TABLE IF NOT EXISTS user_results_geo_main
     phrase_id_8     smallint  DEFAULT 0    COMMENT 'phrase id that is with the user id part of the prime key for a geo result',
     source_group_id bigint    DEFAULT NULL COMMENT '64-bit reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the geo result',
-    geo_value       point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value       point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes to cache the formula second most often requested geo results related up to eight prime phrase';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested geo results related up to eight prime phrase';
 
 -- --------------------------------------------------------
 
@@ -3233,11 +3657,13 @@ CREATE TABLE IF NOT EXISTS results_geo_big
     user_id         bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula geo results related to more than 16 phrases';
 
 --
--- table structure to store the user specific changes of geo results related to more than 16 phrases
+-- table structure to store the user-specific changes of geo results related to more than 16 phrases
 --
 
 CREATE TABLE IF NOT EXISTS user_results_geo_big
@@ -3245,13 +3671,15 @@ CREATE TABLE IF NOT EXISTS user_results_geo_big
     group_id        char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the geo result',
     source_group_id text      DEFAULT NULL COMMENT 'text reference to the sorted phrase list used to calculate this result',
     user_id         bigint        NOT NULL COMMENT 'the id of the user who has requested the change of the geo result',
-    geo_value       point     DEFAULT NULL COMMENT 'the user specific geolocation change',
+    geo_value       point     DEFAULT NULL COMMENT 'the user-specific geolocation change',
     last_update     timestamp DEFAULT NULL COMMENT 'timestamp of the last update used also to trigger updates of depending values for fast recalculation for fast recalculation',
     formula_id      bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
-) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user specific changes of geo results related to more than 16 phrases';
+    protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
+) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of geo results related to more than 16 phrases';
 
 -- --------------------------------------------------------
 
@@ -3269,7 +3697,9 @@ CREATE TABLE IF NOT EXISTS results_time_series
     user_id               bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3289,7 +3719,9 @@ CREATE TABLE IF NOT EXISTS user_results_time_series
     formula_id            bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3314,7 +3746,9 @@ CREATE TABLE IF NOT EXISTS results_time_series_prime
     user_id               bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3337,7 +3771,9 @@ CREATE TABLE IF NOT EXISTS user_results_time_series_prime
     formula_id            bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3359,7 +3795,9 @@ CREATE TABLE IF NOT EXISTS results_time_series_big
     user_id               bigint    DEFAULT NULL COMMENT 'the id of the user who has requested the calculation',
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3379,7 +3817,9 @@ CREATE TABLE IF NOT EXISTS user_results_time_series_big
     formula_id            bigint        NOT NULL COMMENT 'the id of the formula which has been used to calculate this result',
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
+    PRIMARY KEY (group_id, user_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3396,7 +3836,8 @@ CREATE TABLE IF NOT EXISTS view_types
     view_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name    varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id      varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (view_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3406,7 +3847,7 @@ CREATE TABLE IF NOT EXISTS view_types
 -- AUTO_INCREMENT for table view_types
 --
 ALTER TABLE view_types
-    MODIFY view_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY view_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -3419,7 +3860,8 @@ CREATE TABLE IF NOT EXISTS view_styles
     view_style_id   smallint         NOT NULL COMMENT 'the internal unique primary index',
     view_style_name varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id         varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description     text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description     text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (view_style_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3429,7 +3871,7 @@ CREATE TABLE IF NOT EXISTS view_styles
 -- AUTO_INCREMENT for table view_styles
 --
 ALTER TABLE view_styles
-    MODIFY view_style_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY view_style_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -3445,10 +3887,12 @@ CREATE TABLE IF NOT EXISTS views
     description   text         DEFAULT NULL COMMENT 'to explain the view to the user with a mouse over text; to be replaced by a language form entry',
     view_type_id  smallint     DEFAULT NULL COMMENT 'to link coded functionality to views e.g. to use a view for the startup page',
     view_style_id smallint     DEFAULT NULL COMMENT 'the default display style for this view',
+    `usage`       bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
     code_id       varchar(255) DEFAULT NULL COMMENT 'to link coded functionality to a specific view e.g. define the internal system views',
     excluded      smallint     DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (view_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3458,24 +3902,26 @@ CREATE TABLE IF NOT EXISTS views
 -- AUTO_INCREMENT for table views
 --
 ALTER TABLE views
-    MODIFY view_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY view_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes to store all user interfaces entry points
+-- table structure to save user-specific changes to store all user interfaces entry points
 --
 
 CREATE TABLE IF NOT EXISTS user_views
 (
-    view_id       bigint NOT NULL              COMMENT 'with the user_id the internal unique primary index',
-    user_id       bigint NOT NULL              COMMENT 'the changer of the view',
-    language_id   bigint NOT NULL DEFAULT 1    COMMENT 'the name of the view used for searching',
+    view_id       bigint   NOT NULL            COMMENT 'with the user_id the internal unique primary index',
+    user_id       bigint   NOT NULL            COMMENT 'the changer of the view',
+    language_id   smallint NOT NULL DEFAULT 1  COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     view_name     varchar(255)    DEFAULT NULL COMMENT 'the name of the view used for searching',
     description   text            DEFAULT NULL COMMENT 'to explain the view to the user with a mouse over text; to be replaced by a language form entry',
     view_type_id  smallint        DEFAULT NULL COMMENT 'to link coded functionality to views e.g. to use a view for the startup page',
     view_style_id smallint        DEFAULT NULL COMMENT 'the default display style for this view',
+    `usage`       bigint          DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
     excluded      smallint        DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id smallint        DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id    smallint        DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id    smallint        DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (view_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3492,7 +3938,8 @@ CREATE TABLE IF NOT EXISTS view_link_types
     view_link_type_id smallint      NOT NULL COMMENT 'the internal unique primary index',
     type_name      varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id        varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description    text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description    text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (view_link_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3502,7 +3949,7 @@ CREATE TABLE IF NOT EXISTS view_link_types
 -- AUTO_INCREMENT for table view_link_types
 --
 ALTER TABLE view_link_types
-    MODIFY view_link_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY view_link_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -3512,15 +3959,18 @@ ALTER TABLE view_link_types
 
 CREATE TABLE IF NOT EXISTS term_views
 (
-    term_view_id bigint       NOT NULL COMMENT 'the internal unique primary index',
+    term_view_id      bigint       NOT NULL COMMENT 'the internal unique primary index',
     term_id           bigint       NOT NULL,
     view_id           bigint       NOT NULL,
     view_link_type_id smallint     NOT NULL DEFAULT 1 COMMENT '1 = from_term_id is link the terms table; 2=link to the term_links table;3=to term_groups',
     user_id           bigint   DEFAULT NULL COMMENT 'the owner / creator of the term_view',
+    order_nbr         bigint   DEFAULT NULL COMMENT 'to set the priority of the views linked to one term',
+    view_style_id     smallint DEFAULT NULL COMMENT 'the display style of the view if it is shown for this term',
     description       text     DEFAULT NULL,
     excluded          smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id     smallint DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id        smallint DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id        smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (term_view_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3530,25 +3980,103 @@ CREATE TABLE IF NOT EXISTS term_views
 -- AUTO_INCREMENT for table term_views
 --
 ALTER TABLE term_views
-    MODIFY term_view_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY term_view_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes to link view to a word,triple,verb or formula with an n:m relation
+-- table structure to save user-specific changes to link view to a word,triple,verb or formula with an n:m relation
 --
 
 CREATE TABLE IF NOT EXISTS user_term_views
 (
     term_view_id bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id           bigint       NOT NULL COMMENT 'the changer of the term_view',
+    language_id       smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     view_link_type_id smallint DEFAULT NULL,
+    order_nbr         bigint   DEFAULT NULL COMMENT 'to set the priority of the views linked to one term',
+    view_style_id     smallint DEFAULT NULL COMMENT 'the display style of the view if it is shown for this term',
     description       text     DEFAULT NULL,
     excluded          smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id     smallint DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id        smallint DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id        smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (term_view_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
     COMMENT 'to link view to a word,triple,verb or formula with an n:m relation';
+
+-- --------------------------------------------------------
+
+--
+-- table structure to define the behaviour of the relation between two views
+--
+
+CREATE TABLE IF NOT EXISTS view_relation_types
+(
+    view_relation_type_id smallint  NOT NULL COMMENT 'the internal unique primary index',
+    type_name      varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
+    code_id        varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
+    description    text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (view_relation_type_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'to define the behaviour of the relation between two views';
+
+--
+-- AUTO_INCREMENT for table view_relation_types
+--
+ALTER TABLE view_relation_types
+    MODIFY view_relation_type_id smallint NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- table structure to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view
+--
+
+CREATE TABLE IF NOT EXISTS view_relations
+(
+    view_relation_id      bigint       NOT NULL COMMENT 'the internal unique primary index',
+    parent_view_id        bigint       NOT NULL COMMENT 'the parent view that should be modified by the child view for the used view',
+    child_view_id         bigint       NOT NULL COMMENT 'the child view that should modify the parent view for the used view',
+    user_id               bigint   DEFAULT NULL COMMENT 'the owner / creator of the view_relation',
+    view_relation_type_id smallint     NOT NULL DEFAULT 1 COMMENT '1 = add components,2 = remove components as defined in view_relation_type',
+    start_pos             bigint   DEFAULT NULL,
+    description           text     DEFAULT NULL,
+    excluded              smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
+    share_type_id         smallint DEFAULT NULL COMMENT 'to restrict the access',
+    protect_id            smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (view_relation_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view';
+
+--
+-- AUTO_INCREMENT for table view_relations
+--
+ALTER TABLE view_relations
+    MODIFY view_relation_id bigint NOT NULL AUTO_INCREMENT;
+
+--
+-- table structure to save user-specific changes to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view
+--
+
+CREATE TABLE IF NOT EXISTS user_view_relations
+(
+    view_relation_id bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
+    user_id          bigint       NOT NULL COMMENT 'the changer of the view_relation',
+    language_id      smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
+    start_pos        bigint   DEFAULT NULL,
+    description      text     DEFAULT NULL,
+    excluded         smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
+    share_type_id    smallint DEFAULT NULL COMMENT 'to restrict the access',
+    protect_id       smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (view_relation_id, user_id, language_id)
+)
+    ENGINE = InnoDB
+    DEFAULT CHARSET = utf8
+    COMMENT 'to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view';
 
 -- --------------------------------------------------------
 
@@ -3561,7 +4089,8 @@ CREATE TABLE IF NOT EXISTS component_link_types
     component_link_type_id smallint         NOT NULL COMMENT 'the internal unique primary index',
     type_name              varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id                varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description            text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description            text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (component_link_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3571,7 +4100,7 @@ CREATE TABLE IF NOT EXISTS component_link_types
 -- AUTO_INCREMENT for table component_link_types
 --
 ALTER TABLE component_link_types
-    MODIFY component_link_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY component_link_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -3584,7 +4113,8 @@ CREATE TABLE IF NOT EXISTS position_types
     position_type_id smallint     NOT NULL COMMENT 'the internal unique primary index',
     type_name    varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id      varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (position_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3594,7 +4124,7 @@ CREATE TABLE IF NOT EXISTS position_types
 -- AUTO_INCREMENT for table position_types
 --
 ALTER TABLE position_types
-    MODIFY position_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY position_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -3607,7 +4137,8 @@ CREATE TABLE IF NOT EXISTS component_types
     component_type_id smallint    NOT NULL COMMENT 'the internal unique primary index',
     type_name    varchar(255)     NOT NULL COMMENT 'the unique type name as shown to the user and used for the selection',
     code_id      varchar(255) DEFAULT NULL COMMENT 'this id text is unique for all code links,is used for system im- and export and is used to link coded functionality to a specific word e.g. to get the values of the system configuration',
-    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry'
+    description  text         DEFAULT NULL COMMENT 'text to explain the type to the user as a tooltip; to be replaced by a language form entry',
+    PRIMARY KEY (component_type_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3617,7 +4148,7 @@ CREATE TABLE IF NOT EXISTS component_types
 -- AUTO_INCREMENT for table component_types
 --
 ALTER TABLE component_types
-    MODIFY component_type_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY component_type_id smallint NOT NULL AUTO_INCREMENT;
 
 -- --------------------------------------------------------
 
@@ -3627,24 +4158,29 @@ ALTER TABLE component_types
 
 CREATE TABLE IF NOT EXISTS components
 (
-    component_id           bigint           NOT NULL COMMENT 'the internal unique primary index',
-    user_id                bigint       DEFAULT NULL COMMENT 'the owner / creator of the component',
-    component_name         varchar(255)     NOT NULL COMMENT 'the unique name used to select a component by the user',
-    description            text         DEFAULT NULL COMMENT 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry',
-    component_type_id      smallint     DEFAULT NULL COMMENT 'to select the predefined functionality',
-    view_style_id          smallint     DEFAULT NULL COMMENT 'the default display style for this component',
-    word_id_row            bigint       DEFAULT NULL COMMENT 'for a tree the related value the start node',
-    formula_id             bigint       DEFAULT NULL COMMENT 'used for type 6',
-    word_id_col            bigint       DEFAULT NULL COMMENT 'to define the type for the table columns',
-    word_id_col2           bigint       DEFAULT NULL COMMENT 'e.g. "quarter" to show the quarters between the year columns or the second axis of a chart',
-    linked_component_id    bigint       DEFAULT NULL COMMENT 'to link this component to another component',
-    component_link_type_id smallint     DEFAULT NULL COMMENT 'to define how this entry links to the other entry',
-    link_type_id           smallint     DEFAULT NULL COMMENT 'e.g. for type 4 to select possible terms',
-    code_id                varchar(255) DEFAULT NULL COMMENT 'used for system components to select the component by the program code',
-    ui_msg_code_id         varchar(255) DEFAULT NULL COMMENT 'used for system components the id to select the language specific user interface message e.g. "add word"',
-    excluded               smallint     DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
-    share_type_id          smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id             smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    component_id             bigint           NOT NULL COMMENT 'the internal unique primary index',
+    user_id                  bigint       DEFAULT NULL COMMENT 'the owner / creator of the component',
+    component_name           varchar(255)     NOT NULL COMMENT 'the unique name used to select a component by the user',
+    description              text         DEFAULT NULL COMMENT 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry',
+    component_type_id        smallint     DEFAULT NULL COMMENT 'to select the predefined functionality',
+    view_style_id            smallint     DEFAULT NULL COMMENT 'the default display style for this component',
+    word_id_row              bigint       DEFAULT NULL COMMENT 'for a tree the related value the start node',
+    formula_id               bigint       DEFAULT NULL COMMENT 'used for type 6',
+    word_id_col              bigint       DEFAULT NULL COMMENT 'to define the type for the table columns',
+    word_id_col2             bigint       DEFAULT NULL COMMENT 'e.g. "quarter" to show the quarters between the year columns or the second axis of a chart',
+    linked_component_id      bigint       DEFAULT NULL COMMENT 'to link this component to another component',
+    component_link_type_id   smallint     DEFAULT NULL COMMENT 'to define how this entry links to the other entry',
+    link_type_id             smallint     DEFAULT NULL COMMENT 'e.g. for type 4 to select possible terms',
+    `usage`                  bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
+    code_id                  varchar(255) DEFAULT NULL COMMENT 'used for system components to select the component by the program code',
+    ui_msg_code_id           varchar(255) DEFAULT NULL COMMENT 'used for system components the id to select the language specific user interface message e.g. "add word"',
+    ui_msg_code_id_vars      varchar(255) DEFAULT NULL COMMENT 'used for system components the id to select the language specific user interface message where some variable placeholders are replaced with system values',
+    ui_msg_code_id_exception varchar(255) DEFAULT NULL COMMENT 'used for system components the id to select the language specific user interface exception message e.g. if the system value is zero',
+    ui_msg_value_exception   double       DEFAULT NULL COMMENT 'used for system components the value to select the exception message e.g. 0 (zero)',
+    excluded                 smallint     DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
+    share_type_id            smallint     DEFAULT NULL COMMENT 'to restrict the access',
+    protect_id               smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (component_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3654,16 +4190,17 @@ CREATE TABLE IF NOT EXISTS components
 -- AUTO_INCREMENT for table components
 --
 ALTER TABLE components
-    MODIFY component_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY component_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes for the single components of a view
+-- table structure to save user-specific changes for the single components of a view
 --
 
 CREATE TABLE IF NOT EXISTS user_components
 (
     component_id           bigint       NOT     NULL COMMENT 'with the user_id the internal unique primary index',
     user_id                bigint       NOT     NULL COMMENT 'the changer of the component',
+    language_id            smallint     NOT     NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     component_name         varchar(255) DEFAULT NULL COMMENT 'the unique name used to select a component by the user',
     description            text         DEFAULT NULL COMMENT 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry',
     component_type_id      smallint     DEFAULT NULL COMMENT 'to select the predefined functionality',
@@ -3675,9 +4212,11 @@ CREATE TABLE IF NOT EXISTS user_components
     linked_component_id    bigint       DEFAULT NULL COMMENT 'to link this component to another component',
     component_link_type_id smallint     DEFAULT NULL COMMENT 'to define how this entry links to the other entry',
     link_type_id           smallint     DEFAULT NULL COMMENT 'e.g. for type 4 to select possible terms',
+    `usage`                bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
     excluded               smallint     DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id          smallint     DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id             smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id             smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (component_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3696,12 +4235,13 @@ CREATE TABLE IF NOT EXISTS component_links
     component_id           bigint   NOT NULL,
     user_id                bigint            DEFAULT NULL COMMENT 'the owner / creator of the component_link',
     order_nbr              bigint   NOT NULL DEFAULT 1,
-    component_link_type_id smallint NOT NULL DEFAULT 1,
+    component_link_type_id smallint          DEFAULT NULL COMMENT 'if null the default type always is used',
     position_type_id       smallint NOT NULL DEFAULT 1 COMMENT 'the position of the component e.g. right or below',
     view_style_id          smallint          DEFAULT NULL COMMENT 'the display style for this component link',
     excluded               smallint          DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id          smallint          DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id             smallint          DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id             smallint          DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (component_link_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3711,10 +4251,10 @@ CREATE TABLE IF NOT EXISTS component_links
 -- AUTO_INCREMENT for table component_links
 --
 ALTER TABLE component_links
-    MODIFY component_link_id int(11) NOT NULL AUTO_INCREMENT;
+    MODIFY component_link_id bigint NOT NULL AUTO_INCREMENT;
 
 --
--- table structure to save user specific changes to link components to views with an n:m relation
+-- table structure to save user-specific changes to link components to views with an n:m relation
 --
 
 CREATE TABLE IF NOT EXISTS user_component_links
@@ -3727,7 +4267,8 @@ CREATE TABLE IF NOT EXISTS user_component_links
     view_style_id          smallint DEFAULT NULL COMMENT 'the display style for this component link',
     excluded               smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id          smallint DEFAULT NULL COMMENT 'to restrict the access',
-    protect_id             smallint DEFAULT NULL COMMENT 'to protect against unwanted changes'
+    protect_id             smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    PRIMARY KEY (component_link_id, user_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8
@@ -3744,14 +4285,15 @@ SELECT w.word_id AS phrase_id,
        w.user_id,
        w.word_name AS phrase_name,
        w.description,
-       w.`values`,
+       w.`usage`,
+       w.impact,
        w.phrase_type_id,
        w.excluded,
        w.share_type_id,
        w.protect_id
 FROM words AS w
 WHERE w.word_id < 32767
-UNION
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -3760,7 +4302,8 @@ SELECT t.triple_id * -1 AS phrase_id,
              t.name_given),
           t.triple_name) AS phrase_name,
        t.description,
-       t.`values`,
+       t.`usage`,
+       t.impact,
        t.phrase_type_id,
        t.excluded,
        t.share_type_id,
@@ -3777,13 +4320,14 @@ SELECT w.word_id AS phrase_id,
        w.user_id,
        w.word_name AS phrase_name,
        w.description,
-       w.`values`,
+       w.`usage`,
+       w.impact,
        w.phrase_type_id,
        w.excluded,
        w.share_type_id,
        w.protect_id
 FROM words AS w
-UNION
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -3792,7 +4336,8 @@ SELECT t.triple_id * -1 AS phrase_id,
              t.name_given),
           t.triple_name) AS phrase_name,
        t.description,
-       t.`values`,
+       t.`usage`,
+       t.impact,
        t.phrase_type_id,
        t.excluded,
        t.share_type_id,
@@ -3808,14 +4353,16 @@ SELECT w.word_id AS phrase_id,
        w.user_id,
        w.word_name AS phrase_name,
        w.description,
-       w.`values`,
+       w.`usage`,
+       w.impact,
        w.phrase_type_id,
        w.excluded,
        w.share_type_id,
        w.protect_id
 FROM user_words AS w
 WHERE w.word_id < 32767
-UNION
+  AND w.language_id = 1
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -3824,13 +4371,15 @@ SELECT t.triple_id * -1 AS phrase_id,
              t.name_given),
           t.triple_name) AS phrase_name,
        t.description,
-       t.`values`,
+       t.`usage`,
+       t.impact,
        t.phrase_type_id,
        t.excluded,
        t.share_type_id,
        t.protect_id
 FROM user_triples AS t
-WHERE t.triple_id < 32767;
+WHERE t.triple_id < 32767
+  AND t.language_id = 1;
 
 --
 -- structure for view user_phrases (phrases with an id that is not prime)
@@ -3841,13 +4390,15 @@ SELECT w.word_id AS phrase_id,
        w.user_id,
        w.word_name AS phrase_name,
        w.description,
-       w.`values`,
+       w.`usage`,
+       w.impact,
        w.phrase_type_id,
        w.excluded,
        w.share_type_id,
        w.protect_id
 FROM user_words AS w
-UNION
+WHERE w.language_id = 1
+UNION ALL
 SELECT t.triple_id * -1 AS phrase_id,
        t.user_id,
        IF(t.triple_name IS NULL,
@@ -3856,12 +4407,14 @@ SELECT t.triple_id * -1 AS phrase_id,
              t.name_given),
           t.triple_name) AS phrase_name,
        t.description,
-       t.`values`,
+       t.`usage`,
+       t.impact,
        t.phrase_type_id,
        t.excluded,
        t.share_type_id,
        t.protect_id
-FROM user_triples AS t;
+FROM user_triples AS t
+WHERE t.language_id = 1;
 
 -- --------------------------------------------------------
 
@@ -3874,17 +4427,19 @@ CREATE OR REPLACE VIEW prime_terms AS
            w.user_id,
            w.word_name       AS term_name,
            w.description,
-           w.`values`        AS `usage`,
+           w.`usage`,
+           w.impact,
            w.phrase_type_id  AS term_type_id,
            w.excluded,
            w.share_type_id,
            w.protect_id,
            ''                AS formula_text,
-           ''                AS resolved_text
+           ''                AS resolved_text,
+           ''                AS latex
       FROM words AS w
-     WHERE (w.phrase_type_id <> 10 OR w.phrase_type_id IS NULL)
+     WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
-UNION
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -3893,41 +4448,47 @@ UNION
                  t.name_given),
               t.triple_name)    AS term_name,
            t.description,
-           t.`values`           AS `usage`,
+           t.`usage`,
+           t.impact,
            t.phrase_type_id     AS term_type_id,
            t.excluded,
            t.share_type_id,
            t.protect_id,
            ''                   AS formula_text,
-           ''                   AS resolved_text
+           ''                   AS resolved_text,
+           ''                   AS latex
       FROM triples AS t
      WHERE t.triple_id < 32767
-UNION
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
            f.description,
-           f.`usage`         AS `usage`,
+           f.`usage`,
+           f.impact,
            f.formula_type_id AS term_type_id,
            f.excluded,
            f.share_type_id,
            f.protect_id,
            f.formula_text,
-           f.resolved_text
+           f.resolved_text,
+           f.latex
       FROM formulas AS f
      WHERE f.formula_id < 32767
-UNION
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
-           v.words        AS `usage`,
+           v.`usage`,
+           v.impact,
            NULL           AS term_type_id,
            NULL           AS excluded,
            1              AS share_type_id,
            3              AS protect_id,
            ''             AS formula_text,
-           ''             AS resolved_text
+           ''             AS resolved_text,
+           ''             AS latex
       FROM verbs AS v
      WHERE v.verb_id < 32767;
 
@@ -3940,16 +4501,18 @@ CREATE OR REPLACE VIEW terms AS
            w.user_id,
            w.word_name       AS term_name,
            w.description,
-           w.`values`        AS `usage`,
+           w.`usage`,
+           w.impact,
            w.phrase_type_id  AS term_type_id,
            w.excluded,
            w.share_type_id,
            w.protect_id,
            ''                AS formula_text,
-           ''                AS resolved_text
+           ''                AS resolved_text,
+           ''                AS latex
       FROM words AS w
-     WHERE (w.phrase_type_id <> 10 OR w.phrase_type_id IS NULL)
-UNION
+     WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -3958,39 +4521,45 @@ UNION
                  t.name_given),
               t.triple_name)    AS term_name,
            t.description,
-           t.`values`           AS `usage`,
+           t.`usage`,
+           t.impact,
            t.phrase_type_id     AS term_type_id,
            t.excluded,
            t.share_type_id,
            t.protect_id,
            ''                   AS formula_text,
-           ''                   AS resolved_text
+           ''                   AS resolved_text,
+           ''                   AS latex
       FROM triples AS t
-UNION
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
            f.description,
-           f.`usage`         AS `usage`,
+           f.`usage`,
+           f.impact,
            f.formula_type_id AS term_type_id,
            f.excluded,
            f.share_type_id,
            f.protect_id,
            f.formula_text,
-           f.resolved_text
+           f.resolved_text,
+           f.latex
       FROM formulas AS f
-UNION
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
-           v.words        AS `usage`,
+           v.`usage`,
+           v.impact,
            NULL           AS term_type_id,
            NULL           AS excluded,
            1              AS share_type_id,
            3              AS protect_id,
            ''             AS formula_text,
-           ''             AS resolved_text
+           ''             AS resolved_text,
+           ''             AS latex
       FROM verbs AS v;
 
 --
@@ -4002,17 +4571,20 @@ CREATE OR REPLACE VIEW user_prime_terms AS
            w.user_id,
            w.word_name       AS term_name,
            w.description,
-           w.`values`        AS `usage`,
+           w.`usage`,
+           w.impact,
            w.phrase_type_id  AS term_type_id,
            w.excluded,
            w.share_type_id,
            w.protect_id,
            ''                AS formula_text,
-           ''                AS resolved_text
+           ''                AS resolved_text,
+           ''                AS latex
       FROM user_words AS w
-     WHERE (w.phrase_type_id <> 10 OR w.phrase_type_id IS NULL)
+     WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
-UNION
+       AND w.language_id = 1
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -4021,41 +4593,49 @@ UNION
                  t.name_given),
               t.triple_name)    AS term_name,
            t.description,
-           t.`values`           AS `usage`,
+           t.`usage`,
+           t.impact,
            t.phrase_type_id     AS term_type_id,
            t.excluded,
            t.share_type_id,
            t.protect_id,
            ''                   AS formula_text,
-           ''                   AS resolved_text
+           ''                   AS resolved_text,
+           ''                   AS latex
       FROM user_triples AS t
      WHERE t.triple_id < 32767
-UNION
+       AND t.language_id = 1
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
            f.description,
-           f.`usage`         AS `usage`,
+           f.`usage`,
+           f.impact,
            f.formula_type_id AS term_type_id,
            f.excluded,
            f.share_type_id,
            f.protect_id,
            f.formula_text,
-           f.resolved_text
+           f.resolved_text,
+           f.latex
       FROM user_formulas AS f
      WHERE f.formula_id < 32767
-UNION
+       AND f.language_id = 1
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
-           v.words        AS `usage`,
+           v.`usage`,
+           v.impact,
            NULL           AS term_type_id,
            NULL           AS excluded,
            1              AS share_type_id,
            3              AS protect_id,
            ''             AS formula_text,
-           ''             AS resolved_text
+           ''             AS resolved_text,
+           ''             AS latex
       FROM verbs AS v
      WHERE v.verb_id < 32767;
 
@@ -4068,16 +4648,19 @@ CREATE OR REPLACE VIEW user_terms AS
            w.user_id,
            w.word_name       AS term_name,
            w.description,
-           w.`values`        AS `usage`,
+           w.`usage`,
+           w.impact,
            w.phrase_type_id  AS term_type_id,
            w.excluded,
            w.share_type_id,
            w.protect_id,
            ''                AS formula_text,
-           ''                AS resolved_text
+           ''                AS resolved_text,
+           ''                AS latex
       FROM user_words AS w
-     WHERE (w.phrase_type_id <> 10 OR w.phrase_type_id IS NULL)
-UNION
+     WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
+       AND w.language_id = 1
+UNION ALL
     SELECT t.triple_id * -2 + 1 AS term_id,
            t.user_id,
            IF(t.triple_name IS NULL,
@@ -4086,39 +4669,47 @@ UNION
                  t.name_given),
               t.triple_name)    AS term_name,
            t.description,
-           t.`values`           AS `usage`,
+           t.`usage`,
+           t.impact,
            t.phrase_type_id     AS term_type_id,
            t.excluded,
            t.share_type_id,
            t.protect_id,
            ''                   AS formula_text,
-           ''                   AS resolved_text
+           ''                   AS resolved_text,
+           ''                   AS latex
       FROM user_triples AS t
-UNION
+     WHERE t.language_id = 1
+UNION ALL
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
            f.formula_name    AS term_name,
            f.description,
-           f.`usage`         AS `usage`,
+           f.`usage`,
+           f.impact,
            f.formula_type_id AS term_type_id,
            f.excluded,
            f.share_type_id,
            f.protect_id,
            f.formula_text,
-           f.resolved_text
+           f.resolved_text,
+           f.latex
       FROM user_formulas AS f
-UNION
+     WHERE f.language_id = 1
+UNION ALL
     SELECT v.verb_id * -2 AS term_id,
            NULL           AS user_id,
            v.verb_name    AS term_name,
            v.description,
-           v.words        AS `usage`,
+           v.`usage`,
+           v.impact,
            NULL           AS term_type_id,
            NULL           AS excluded,
            1              AS share_type_id,
            3              AS protect_id,
            ''             AS formula_text,
-           ''             AS resolved_text
+           ''             AS resolved_text,
+           ''             AS latex
       FROM verbs AS v;
 
 
@@ -4148,29 +4739,26 @@ WHERE t.change_table_id = f.table_id;
 --
 
 ALTER TABLE config
-    ADD PRIMARY KEY (config_id),
     ADD KEY config_config_name_idx (config_name),
     ADD KEY config_code_idx (code_id);
 
 -- --------------------------------------------------------
 
 --
--- indexes for table sys_log_types
+-- indexes for table sys_log_levels
 --
 
-ALTER TABLE sys_log_types
-    ADD PRIMARY KEY (sys_log_type_id),
-    ADD KEY sys_log_types_type_name_idx (type_name);
+ALTER TABLE sys_log_levels
+    ADD KEY sys_log_levels_level_name_idx (level_name);
 
 -- --------------------------------------------------------
 
 --
--- indexes for table sys_log_status
+-- indexes for table sys_log_statuum
 --
 
-ALTER TABLE sys_log_status
-    ADD PRIMARY KEY (sys_log_status_id),
-    ADD KEY sys_log_status_type_name_idx (type_name);
+ALTER TABLE sys_log_statuum
+    ADD KEY sys_log_statuum_status_name_idx (status_name);
 
 -- --------------------------------------------------------
 
@@ -4179,7 +4767,6 @@ ALTER TABLE sys_log_status
 --
 
 ALTER TABLE sys_log_functions
-    ADD PRIMARY KEY (sys_log_function_id),
     ADD KEY sys_log_functions_sys_log_function_name_idx (sys_log_function_name);
 
 -- --------------------------------------------------------
@@ -4189,11 +4776,11 @@ ALTER TABLE sys_log_functions
 --
 
 ALTER TABLE sys_log
-    ADD PRIMARY KEY (sys_log_id),
     ADD KEY sys_log_sys_log_time_idx (sys_log_time),
-    ADD KEY sys_log_sys_log_type_idx (sys_log_type_id),
-    ADD KEY sys_log_sys_log_function_idx (sys_log_function_id),
     ADD KEY sys_log_user_idx (user_id),
+    ADD KEY sys_log_sys_log_function_idx (sys_log_function_id),
+    ADD KEY sys_log_sys_log_level_idx (sys_log_level_id),
+    ADD KEY sys_log_sys_log_update_time_idx (sys_log_update_time),
     ADD KEY sys_log_solver_idx (solver_id),
     ADD KEY sys_log_sys_log_status_idx (sys_log_status_id);
 
@@ -4204,7 +4791,6 @@ ALTER TABLE sys_log
 --
 
 ALTER TABLE system_time_types
-    ADD PRIMARY KEY (system_time_type_id),
     ADD KEY system_time_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4214,10 +4800,18 @@ ALTER TABLE system_time_types
 --
 
 ALTER TABLE system_times
-    ADD PRIMARY KEY (system_time_id),
     ADD KEY system_times_start_time_idx (start_time),
     ADD KEY system_times_end_time_idx (end_time),
     ADD KEY system_times_system_time_type_idx (system_time_type_id);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table job_statuum
+--
+
+ALTER TABLE job_statuum
+    ADD KEY job_statuum_status_name_idx (status_name);
 
 -- --------------------------------------------------------
 
@@ -4226,8 +4820,47 @@ ALTER TABLE system_times
 --
 
 ALTER TABLE job_types
-    ADD PRIMARY KEY (job_type_id),
     ADD KEY job_types_type_name_idx (type_name);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table db_cache_types
+--
+
+ALTER TABLE db_cache_types
+    ADD KEY db_cache_types_type_name_idx (type_name);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table db_cache_statuum
+--
+
+ALTER TABLE db_cache_statuum
+    ADD KEY db_cache_statuum_status_name_idx (status_name);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table db_caches
+--
+
+ALTER TABLE db_caches
+    ADD KEY db_caches_type_idx (type_id),
+    ADD KEY db_caches_user_idx (user_id),
+    ADD KEY db_caches_status_idx (status_id),
+    ADD KEY db_caches_last_update_idx (last_update);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table db_cache_pages
+--
+
+ALTER TABLE db_cache_pages
+    ADD KEY db_cache_pages_url_idx (url),
+    ADD KEY db_cache_pages_last_update_idx (last_update);
 
 -- --------------------------------------------------------
 
@@ -4236,7 +4869,6 @@ ALTER TABLE job_types
 --
 
 ALTER TABLE job_times
-    ADD PRIMARY KEY (job_time_id),
     ADD KEY job_times_schedule_idx (schedule),
     ADD KEY job_times_job_type_idx (job_type_id),
     ADD KEY job_times_user_idx (user_id),
@@ -4249,15 +4881,15 @@ ALTER TABLE job_times
 --
 
 ALTER TABLE jobs
-    ADD PRIMARY KEY (job_id),
     ADD KEY jobs_user_idx (user_id),
     ADD KEY jobs_job_type_idx (job_type_id),
+    ADD KEY jobs_job_status_idx (job_status_id),
     ADD KEY jobs_request_time_idx (request_time),
     ADD KEY jobs_start_time_idx (start_time),
     ADD KEY jobs_end_time_idx (end_time),
     ADD KEY jobs_parameter_idx (parameter),
     ADD KEY jobs_change_field_idx (change_field_id),
-    ADD KEY jobs_row_idx (row_id),
+    ADD KEY jobs_row_idx (row_id(255)),
     ADD KEY jobs_source_idx (source_id),
     ADD KEY jobs_ref_idx (ref_id);
 
@@ -4268,7 +4900,6 @@ ALTER TABLE jobs
 --
 
 ALTER TABLE user_types
-    ADD PRIMARY KEY (user_type_id),
     ADD KEY user_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4278,8 +4909,7 @@ ALTER TABLE user_types
 --
 
 ALTER TABLE user_profiles
-    ADD PRIMARY KEY (user_profile_id),
-    ADD KEY user_profiles_type_name_idx (type_name);
+    ADD KEY user_profiles_user_profile_name_idx (user_profile_name);
 
 -- --------------------------------------------------------
 
@@ -4288,8 +4918,16 @@ ALTER TABLE user_profiles
 --
 
 ALTER TABLE user_official_types
-    ADD PRIMARY KEY (user_official_type_id),
     ADD KEY user_official_types_type_name_idx (type_name);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table user_statuum
+--
+
+ALTER TABLE user_statuum
+    ADD KEY user_statuum_user_status_name_idx (user_status_name);
 
 -- --------------------------------------------------------
 
@@ -4298,7 +4936,6 @@ ALTER TABLE user_official_types
 --
 
 ALTER TABLE users
-    ADD PRIMARY KEY (user_id),
     ADD KEY users_user_name_idx (user_name),
     ADD KEY users_ip_address_idx (ip_address),
     ADD KEY users_code_idx (code_id),
@@ -4312,7 +4949,7 @@ ALTER TABLE users
 --
 
 ALTER TABLE ip_ranges
-    ADD PRIMARY KEY (ip_range_id),
+    ADD KEY ip_ranges_ip_range_key_idx (ip_range_key(255)),
     ADD KEY ip_ranges_ip_from_idx (ip_from),
     ADD KEY ip_ranges_ip_to_idx (ip_to);
 
@@ -4322,8 +4959,18 @@ ALTER TABLE ip_ranges
 --
 
 ALTER TABLE sessions
-    ADD PRIMARY KEY (session_id),
     ADD KEY sessions_uid_idx (uid);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table user_log
+--
+
+ALTER TABLE user_log
+    ADD KEY user_log_user_idx (user_id),
+    ADD KEY user_log_session_start_idx (session_start),
+    ADD KEY user_log_session_end_idx (session_end);
 
 -- --------------------------------------------------------
 
@@ -4332,7 +4979,6 @@ ALTER TABLE sessions
 --
 
 ALTER TABLE change_actions
-    ADD PRIMARY KEY (change_action_id),
     ADD KEY change_actions_change_action_name_idx (change_action_name);
 
 -- --------------------------------------------------------
@@ -4342,7 +4988,6 @@ ALTER TABLE change_actions
 --
 
 ALTER TABLE change_tables
-    ADD PRIMARY KEY (change_table_id),
     ADD KEY change_tables_change_table_name_idx (change_table_name);
 
 -- --------------------------------------------------------
@@ -4352,7 +4997,6 @@ ALTER TABLE change_tables
 --
 
 ALTER TABLE change_fields
-    ADD PRIMARY KEY (change_field_id),
     ADD UNIQUE KEY change_fields_unique_idx (table_id,change_field_name),
     ADD KEY change_fields_table_idx (table_id),
     ADD KEY change_fields_change_field_name_idx (change_field_name);
@@ -4364,7 +5008,6 @@ ALTER TABLE change_fields
 --
 
 ALTER TABLE changes
-    ADD PRIMARY KEY (change_id),
     ADD KEY changes_change_idx (change_id),
     ADD KEY changes_change_time_idx (change_time),
     ADD KEY changes_user_idx (user_id);
@@ -4376,7 +5019,6 @@ ALTER TABLE changes
 --
 
 ALTER TABLE changes_norm
-    ADD PRIMARY KEY (change_id),
     ADD KEY changes_norm_change_idx (change_id),
     ADD KEY changes_norm_change_time_idx (change_time),
     ADD KEY changes_norm_user_idx (user_id);
@@ -4388,7 +5030,6 @@ ALTER TABLE changes_norm
 --
 
 ALTER TABLE changes_big
-    ADD PRIMARY KEY (change_id),
     ADD KEY changes_big_change_idx (change_id),
     ADD KEY changes_big_change_time_idx (change_time),
     ADD KEY changes_big_user_idx (user_id);
@@ -4400,7 +5041,6 @@ ALTER TABLE changes_big
 --
 
 ALTER TABLE change_values_prime
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_prime_change_idx (change_id),
     ADD KEY change_values_prime_change_time_idx (change_time),
     ADD KEY change_values_prime_user_idx (user_id);
@@ -4412,7 +5052,6 @@ ALTER TABLE change_values_prime
 --
 
 ALTER TABLE change_values_time_prime
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_time_prime_change_idx (change_id),
     ADD KEY change_values_time_prime_change_time_idx (change_time),
     ADD KEY change_values_time_prime_user_idx (user_id);
@@ -4424,7 +5063,6 @@ ALTER TABLE change_values_time_prime
 --
 
 ALTER TABLE change_values_text_prime
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_text_prime_change_idx (change_id),
     ADD KEY change_values_text_prime_change_time_idx (change_time),
     ADD KEY change_values_text_prime_user_idx (user_id);
@@ -4436,7 +5074,6 @@ ALTER TABLE change_values_text_prime
 --
 
 ALTER TABLE change_values_geo_prime
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_geo_prime_change_idx (change_id),
     ADD KEY change_values_geo_prime_change_time_idx (change_time),
     ADD KEY change_values_geo_prime_user_idx (user_id);
@@ -4448,7 +5085,6 @@ ALTER TABLE change_values_geo_prime
 --
 
 ALTER TABLE change_values_norm
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_norm_change_idx (change_id),
     ADD KEY change_values_norm_change_time_idx (change_time),
     ADD KEY change_values_norm_user_idx (user_id);
@@ -4460,7 +5096,6 @@ ALTER TABLE change_values_norm
 --
 
 ALTER TABLE change_values_time_norm
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_time_norm_change_idx (change_id),
     ADD KEY change_values_time_norm_change_time_idx (change_time),
     ADD KEY change_values_time_norm_user_idx (user_id);
@@ -4472,7 +5107,6 @@ ALTER TABLE change_values_time_norm
 --
 
 ALTER TABLE change_values_text_norm
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_text_norm_change_idx (change_id),
     ADD KEY change_values_text_norm_change_time_idx (change_time),
     ADD KEY change_values_text_norm_user_idx (user_id);
@@ -4484,7 +5118,6 @@ ALTER TABLE change_values_text_norm
 --
 
 ALTER TABLE change_values_geo_norm
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_geo_norm_change_idx (change_id),
     ADD KEY change_values_geo_norm_change_time_idx (change_time),
     ADD KEY change_values_geo_norm_user_idx (user_id);
@@ -4496,7 +5129,6 @@ ALTER TABLE change_values_geo_norm
 --
 
 ALTER TABLE change_values_big
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_big_change_idx (change_id),
     ADD KEY change_values_big_change_time_idx (change_time),
     ADD KEY change_values_big_user_idx (user_id);
@@ -4508,7 +5140,6 @@ ALTER TABLE change_values_big
 --
 
 ALTER TABLE change_values_time_big
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_time_big_change_idx (change_id),
     ADD KEY change_values_time_big_change_time_idx (change_time),
     ADD KEY change_values_time_big_user_idx (user_id);
@@ -4520,7 +5151,6 @@ ALTER TABLE change_values_time_big
 --
 
 ALTER TABLE change_values_text_big
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_text_big_change_idx (change_id),
     ADD KEY change_values_text_big_change_time_idx (change_time),
     ADD KEY change_values_text_big_user_idx (user_id);
@@ -4532,7 +5162,6 @@ ALTER TABLE change_values_text_big
 --
 
 ALTER TABLE change_values_geo_big
-    ADD PRIMARY KEY (change_id),
     ADD KEY change_values_geo_big_change_idx (change_id),
     ADD KEY change_values_geo_big_change_time_idx (change_time),
     ADD KEY change_values_geo_big_user_idx (user_id);
@@ -4544,7 +5173,6 @@ ALTER TABLE change_values_geo_big
 --
 
 ALTER TABLE change_links
-    ADD PRIMARY KEY (change_link_id),
     ADD KEY change_links_change_link_idx (change_link_id),
     ADD KEY change_links_change_time_idx (change_time),
     ADD KEY change_links_user_idx (user_id);
@@ -4556,7 +5184,6 @@ ALTER TABLE change_links
 --
 
 ALTER TABLE pod_types
-    ADD PRIMARY KEY (pod_type_id),
     ADD KEY pod_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4566,7 +5193,6 @@ ALTER TABLE pod_types
 --
 
 ALTER TABLE pod_status
-    ADD PRIMARY KEY (pod_status_id),
     ADD KEY pod_status_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4575,7 +5201,6 @@ ALTER TABLE pod_status
 --
 
 ALTER TABLE pods
-    ADD PRIMARY KEY (pod_id),
     ADD KEY pods_type_name_idx (type_name),
     ADD KEY pods_pod_type_idx (pod_type_id),
     ADD KEY pods_pod_status_idx (pod_status_id);
@@ -4587,7 +5212,6 @@ ALTER TABLE pods
 --
 
 ALTER TABLE protection_types
-    ADD PRIMARY KEY (protection_type_id),
     ADD KEY protection_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4597,7 +5221,6 @@ ALTER TABLE protection_types
 --
 
 ALTER TABLE share_types
-    ADD PRIMARY KEY (share_type_id),
     ADD KEY share_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4607,8 +5230,8 @@ ALTER TABLE share_types
 --
 
 ALTER TABLE languages
-    ADD PRIMARY KEY (language_id),
-    ADD KEY languages_language_name_idx (language_name);
+    ADD KEY languages_language_name_idx (language_name),
+    ADD KEY languages_local_name_idx (local_name);
 
 -- --------------------------------------------------------
 
@@ -4617,7 +5240,6 @@ ALTER TABLE languages
 --
 
 ALTER TABLE language_forms
-    ADD PRIMARY KEY (language_form_id),
     ADD KEY language_forms_language_form_name_idx (language_form_name),
     ADD KEY language_forms_language_idx (language_id);
 
@@ -4627,7 +5249,6 @@ ALTER TABLE language_forms
 -- indexes for table words
 --
 ALTER TABLE words
-    ADD PRIMARY KEY (word_id),
     ADD KEY words_user_idx (user_id),
     ADD KEY words_word_name_idx (word_name),
     ADD KEY words_plural_idx (plural),
@@ -4638,7 +5259,6 @@ ALTER TABLE words
 -- indexes for table user_words
 --
 ALTER TABLE user_words
-    ADD PRIMARY KEY (word_id, user_id, language_id),
     ADD KEY user_words_word_idx (word_id),
     ADD KEY user_words_user_idx (user_id),
     ADD KEY user_words_language_idx (language_id),
@@ -4654,7 +5274,6 @@ ALTER TABLE user_words
 --
 
 ALTER TABLE verbs
-    ADD PRIMARY KEY (verb_id),
     ADD KEY verbs_verb_name_idx (verb_name);
 
 -- --------------------------------------------------------
@@ -4664,7 +5283,6 @@ ALTER TABLE verbs
 --
 
 ALTER TABLE triples
-    ADD PRIMARY KEY (triple_id),
     ADD UNIQUE KEY triples_unique_idx  (from_phrase_id, verb_id, to_phrase_id),
     ADD KEY triples_from_phrase_idx    (from_phrase_id),
     ADD KEY triples_verb_idx           (verb_id),
@@ -4673,6 +5291,8 @@ ALTER TABLE triples
     ADD KEY triples_triple_name_idx    (triple_name),
     ADD KEY triples_name_given_idx     (name_given),
     ADD KEY triples_name_generated_idx (name_generated),
+    ADD KEY triples_plural_idx         (plural),
+    ADD KEY triples_weight_idx         (weight),
     ADD KEY triples_phrase_type_idx    (phrase_type_id),
     ADD KEY triples_view_idx           (view_id);
 
@@ -4680,13 +5300,15 @@ ALTER TABLE triples
 -- indexes for table user_triples
 --
 
-ALTER TABLE user_triples ADD PRIMARY KEY (triple_id, user_id, language_id),
+ALTER TABLE user_triples
      ADD KEY user_triples_triple_idx         (triple_id),
      ADD KEY user_triples_user_idx           (user_id),
      ADD KEY user_triples_language_idx       (language_id),
      ADD KEY user_triples_triple_name_idx    (triple_name),
      ADD KEY user_triples_name_given_idx     (name_given),
      ADD KEY user_triples_name_generated_idx (name_generated),
+     ADD KEY user_triples_plural_idx         (plural),
+     ADD KEY user_triples_weight_idx         (weight),
      ADD KEY user_triples_phrase_type_idx    (phrase_type_id),
      ADD KEY user_triples_view_idx           (view_id);
 
@@ -4697,7 +5319,6 @@ ALTER TABLE user_triples ADD PRIMARY KEY (triple_id, user_id, language_id),
 --
 
 ALTER TABLE phrase_table_status
-    ADD PRIMARY KEY (phrase_table_status_id),
     ADD KEY phrase_table_status_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4707,7 +5328,6 @@ ALTER TABLE phrase_table_status
 --
 
 ALTER TABLE phrase_tables
-    ADD PRIMARY KEY (phrase_table_id),
     ADD KEY phrase_tables_phrase_idx (phrase_id),
     ADD KEY phrase_tables_pod_idx (pod_id),
     ADD KEY phrase_tables_phrase_table_status_idx (phrase_table_status_id);
@@ -4719,7 +5339,6 @@ ALTER TABLE phrase_tables
 --
 
 ALTER TABLE phrase_types
-    ADD PRIMARY KEY (phrase_type_id),
     ADD KEY phrase_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4728,43 +5347,40 @@ ALTER TABLE phrase_types
 -- indexes for table groups
 --
 ALTER TABLE `groups`
-    ADD PRIMARY KEY (group_id),
     ADD KEY groups_user_idx (user_id);
 
 --
 -- indexes for table user_groups
 --
 ALTER TABLE user_groups
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_groups_user_idx (user_id);
+    ADD KEY user_groups_user_idx (user_id),
+    ADD KEY user_groups_language_idx (language_id);
 
 --
 -- indexes for table groups_prime
 --
 ALTER TABLE groups_prime
-    ADD PRIMARY KEY (group_id),
     ADD KEY groups_prime_user_idx (user_id);
 
 --
 -- indexes for table user_groups_prime
 --
 ALTER TABLE user_groups_prime
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_groups_prime_user_idx (user_id);
+    ADD KEY user_groups_prime_user_idx (user_id),
+    ADD KEY user_groups_prime_language_idx (language_id);
 
 --
 -- indexes for table groups_big
 --
 ALTER TABLE groups_big
-    ADD PRIMARY KEY (group_id),
     ADD KEY groups_big_user_idx (user_id);
 
 --
 -- indexes for table user_groups_big
 --
 ALTER TABLE user_groups_big
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_groups_big_user_idx (user_id);
+    ADD KEY user_groups_big_user_idx (user_id),
+    ADD KEY user_groups_big_language_idx (language_id);
 
 -- --------------------------------------------------------
 
@@ -4773,7 +5389,6 @@ ALTER TABLE user_groups_big
 --
 
 ALTER TABLE source_types
-    ADD PRIMARY KEY (source_type_id),
     ADD KEY source_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4782,20 +5397,21 @@ ALTER TABLE source_types
 -- indexes for table sources
 --
 ALTER TABLE sources
-    ADD PRIMARY KEY (source_id),
     ADD KEY sources_user_idx (user_id),
     ADD KEY sources_source_name_idx (source_name),
-    ADD KEY sources_source_type_idx (source_type_id);
+    ADD KEY sources_source_type_idx (source_type_id),
+    ADD KEY sources_view_idx (view_id);
 
 --
 -- indexes for table user_sources
 --
 ALTER TABLE user_sources
-    ADD PRIMARY KEY (source_id, user_id),
     ADD KEY user_sources_source_idx (source_id),
     ADD KEY user_sources_user_idx (user_id),
+    ADD KEY user_sources_language_idx (language_id),
     ADD KEY user_sources_source_name_idx (source_name),
-    ADD KEY user_sources_source_type_idx (source_type_id);
+    ADD KEY user_sources_source_type_idx (source_type_id),
+    ADD KEY user_sources_view_idx (view_id);
 
 -- --------------------------------------------------------
 
@@ -4804,7 +5420,6 @@ ALTER TABLE user_sources
 --
 
 ALTER TABLE ref_types
-    ADD PRIMARY KEY (ref_type_id),
     ADD KEY ref_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -4814,7 +5429,6 @@ ALTER TABLE ref_types
 --
 
 ALTER TABLE refs
-    ADD PRIMARY KEY (ref_id),
     ADD KEY refs_user_idx (user_id),
     ADD KEY refs_external_key_idx (external_key),
     ADD KEY refs_source_idx (source_id),
@@ -4826,9 +5440,9 @@ ALTER TABLE refs
 --
 
 ALTER TABLE user_refs
-    ADD PRIMARY KEY (ref_id,user_id),
     ADD KEY user_refs_ref_idx (ref_id),
     ADD KEY user_refs_user_idx (user_id),
+    ADD KEY user_refs_language_idx (language_id),
     ADD KEY user_refs_external_key_idx (external_key),
     ADD KEY user_refs_source_idx (source_id);
 
@@ -4838,7 +5452,6 @@ ALTER TABLE user_refs
 -- indexes for table values_standard_prime
 --
 ALTER TABLE values_standard_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_standard_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_standard_prime_phrase_id_3_idx (phrase_id_3),
@@ -4849,14 +5462,12 @@ ALTER TABLE values_standard_prime
 -- indexes for table values_standard
 --
 ALTER TABLE values_standard
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_standard_source_idx (source_id);
 
 --
 -- indexes for table values
 --
 ALTER TABLE `values`
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_source_idx (source_id),
     ADD KEY values_user_idx (user_id);
 
@@ -4864,7 +5475,6 @@ ALTER TABLE `values`
 -- indexes for table user_values
 --
 ALTER TABLE user_values
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_user_idx (user_id),
     ADD KEY user_values_source_idx (source_id);
 
@@ -4872,7 +5482,6 @@ ALTER TABLE user_values
 -- indexes for table values_prime
 --
 ALTER TABLE values_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_prime_phrase_id_3_idx (phrase_id_3),
@@ -4884,7 +5493,6 @@ ALTER TABLE values_prime
 -- indexes for table user_values_prime
 --
 ALTER TABLE user_values_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id),
     ADD KEY user_values_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_values_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_values_prime_phrase_id_3_idx (phrase_id_3),
@@ -4896,7 +5504,6 @@ ALTER TABLE user_values_prime
 -- indexes for table values_big
 --
 ALTER TABLE values_big
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_big_source_idx (source_id),
     ADD KEY values_big_user_idx (user_id);
 
@@ -4904,7 +5511,6 @@ ALTER TABLE values_big
 -- indexes for table user_values_big
 --
 ALTER TABLE user_values_big
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_big_user_idx (user_id),
     ADD KEY user_values_big_source_idx (source_id);
 
@@ -4914,7 +5520,6 @@ ALTER TABLE user_values_big
 -- indexes for table values_text_standard_prime
 --
 ALTER TABLE values_text_standard_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_text_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_text_standard_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_text_standard_prime_phrase_id_3_idx (phrase_id_3),
@@ -4925,13 +5530,11 @@ ALTER TABLE values_text_standard_prime
 -- indexes for table values_text_standard
 --
 ALTER TABLE values_text_standard
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_text_standard_source_idx (source_id);
 --
 -- indexes for table values_text
 --
 ALTER TABLE values_text
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_text_source_idx (source_id),
     ADD KEY values_text_user_idx (user_id);
 
@@ -4939,7 +5542,6 @@ ALTER TABLE values_text
 -- indexes for table user_values_text
 --
 ALTER TABLE user_values_text
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_text_user_idx (user_id),
     ADD KEY user_values_text_source_idx (source_id);
 
@@ -4947,7 +5549,6 @@ ALTER TABLE user_values_text
 -- indexes for table values_text_prime
 --
 ALTER TABLE values_text_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_text_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_text_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_text_prime_phrase_id_3_idx (phrase_id_3),
@@ -4959,7 +5560,6 @@ ALTER TABLE values_text_prime
 -- indexes for table user_values_text_prime
 --
 ALTER TABLE user_values_text_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id),
     ADD KEY user_values_text_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_values_text_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_values_text_prime_phrase_id_3_idx (phrase_id_3),
@@ -4971,7 +5571,6 @@ ALTER TABLE user_values_text_prime
 -- indexes for table values_text_big
 --
 ALTER TABLE values_text_big
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_text_big_source_idx (source_id),
     ADD KEY values_text_big_user_idx (user_id);
 
@@ -4979,7 +5578,6 @@ ALTER TABLE values_text_big
 -- indexes for table user_values_text_big
 --
 ALTER TABLE user_values_text_big
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_text_big_user_idx (user_id),
     ADD KEY user_values_text_big_source_idx (source_id);
 
@@ -4989,7 +5587,6 @@ ALTER TABLE user_values_text_big
 -- indexes for table values_time_standard_prime
 --
 ALTER TABLE values_time_standard_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_time_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_time_standard_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_time_standard_prime_phrase_id_3_idx (phrase_id_3),
@@ -5000,14 +5597,12 @@ ALTER TABLE values_time_standard_prime
 -- indexes for table values_time_standard
 --
 ALTER TABLE values_time_standard
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_time_standard_source_idx (source_id);
 
 --
 -- indexes for table values_time
 --
 ALTER TABLE values_time
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_time_source_idx (source_id),
     ADD KEY values_time_user_idx (user_id);
 
@@ -5015,7 +5610,6 @@ ALTER TABLE values_time
 -- indexes for table user_values_time
 --
 ALTER TABLE user_values_time
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_time_user_idx (user_id),
     ADD KEY user_values_time_source_idx (source_id);
 
@@ -5023,7 +5617,6 @@ ALTER TABLE user_values_time
 -- indexes for table values_time_prime
 --
 ALTER TABLE values_time_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_time_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_time_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_time_prime_phrase_id_3_idx (phrase_id_3),
@@ -5035,7 +5628,6 @@ ALTER TABLE values_time_prime
 -- indexes for table user_values_time_prime
 --
 ALTER TABLE user_values_time_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id),
     ADD KEY user_values_time_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_values_time_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_values_time_prime_phrase_id_3_idx (phrase_id_3),
@@ -5047,7 +5639,6 @@ ALTER TABLE user_values_time_prime
 -- indexes for table values_time_big
 --
 ALTER TABLE values_time_big
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_time_big_source_idx (source_id),
     ADD KEY values_time_big_user_idx (user_id);
 
@@ -5055,7 +5646,6 @@ ALTER TABLE values_time_big
 -- indexes for table user_values_time_big
 --
 ALTER TABLE user_values_time_big
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_time_big_user_idx (user_id),
     ADD KEY user_values_time_big_source_idx (source_id);
 
@@ -5065,7 +5655,6 @@ ALTER TABLE user_values_time_big
 -- indexes for table values_geo_standard_prime
 --
 ALTER TABLE values_geo_standard_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_geo_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_geo_standard_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_geo_standard_prime_phrase_id_3_idx (phrase_id_3),
@@ -5076,14 +5665,12 @@ ALTER TABLE values_geo_standard_prime
 -- indexes for table values_geo_standard
 --
 ALTER TABLE values_geo_standard
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_geo_standard_source_idx (source_id);
 
 --
 -- indexes for table values_geo
 --
 ALTER TABLE values_geo
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_geo_source_idx (source_id),
     ADD KEY values_geo_user_idx (user_id);
 
@@ -5091,7 +5678,6 @@ ALTER TABLE values_geo
 -- indexes for table user_values_geo
 --
 ALTER TABLE user_values_geo
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_geo_user_idx (user_id),
     ADD KEY user_values_geo_source_idx (source_id);
 
@@ -5099,7 +5685,6 @@ ALTER TABLE user_values_geo
 -- indexes for table values_geo_prime
 --
 ALTER TABLE values_geo_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_geo_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_geo_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_geo_prime_phrase_id_3_idx (phrase_id_3),
@@ -5111,7 +5696,6 @@ ALTER TABLE values_geo_prime
 -- indexes for table user_values_geo_prime
 --
 ALTER TABLE user_values_geo_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id),
     ADD KEY user_values_geo_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_values_geo_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_values_geo_prime_phrase_id_3_idx (phrase_id_3),
@@ -5123,7 +5707,6 @@ ALTER TABLE user_values_geo_prime
 -- indexes for table values_geo_big
 --
 ALTER TABLE values_geo_big
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_geo_big_source_idx (source_id),
     ADD KEY values_geo_big_user_idx (user_id);
 
@@ -5131,7 +5714,6 @@ ALTER TABLE values_geo_big
 -- indexes for table user_values_geo_big
 --
 ALTER TABLE user_values_geo_big
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_geo_big_user_idx (user_id),
     ADD KEY user_values_geo_big_source_idx (source_id);
 
@@ -5141,7 +5723,6 @@ ALTER TABLE user_values_geo_big
 -- indexes for table values_time_series
 --
 ALTER TABLE values_time_series
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_time_series_value_time_series_idx (value_time_series_id),
     ADD KEY values_time_series_source_idx (source_id),
     ADD KEY values_time_series_user_idx (user_id);
@@ -5150,7 +5731,6 @@ ALTER TABLE values_time_series
 -- indexes for table user_values_time_series
 --
 ALTER TABLE user_values_time_series
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_time_series_user_idx (user_id),
     ADD KEY user_values_time_series_value_time_series_idx (value_time_series_id),
     ADD KEY user_values_time_series_source_idx (source_id);
@@ -5159,7 +5739,6 @@ ALTER TABLE user_values_time_series
 -- indexes for table values_time_series_prime
 --
 ALTER TABLE values_time_series_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY values_time_series_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY values_time_series_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY values_time_series_prime_phrase_id_3_idx (phrase_id_3),
@@ -5172,7 +5751,6 @@ ALTER TABLE values_time_series_prime
 -- indexes for table user_values_time_series_prime
 --
 ALTER TABLE user_values_time_series_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id, source_id),
     ADD KEY user_values_time_series_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_values_time_series_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_values_time_series_prime_phrase_id_3_idx (phrase_id_3),
@@ -5185,7 +5763,6 @@ ALTER TABLE user_values_time_series_prime
 -- indexes for table values_time_series_big
 --
 ALTER TABLE values_time_series_big
-    ADD PRIMARY KEY (group_id),
     ADD KEY values_time_series_big_value_time_series_idx (value_time_series_id),
     ADD KEY values_time_series_big_source_idx (source_id),
     ADD KEY values_time_series_big_user_idx (user_id);
@@ -5194,7 +5771,6 @@ ALTER TABLE values_time_series_big
 -- indexes for table user_values_time_series_big
 --
 ALTER TABLE user_values_time_series_big
-    ADD PRIMARY KEY (group_id, user_id, source_id),
     ADD KEY user_values_time_series_big_user_idx (user_id),
     ADD KEY user_values_time_series_big_value_time_series_idx (value_time_series_id),
     ADD KEY user_values_time_series_big_source_idx (source_id);
@@ -5215,7 +5791,6 @@ ALTER TABLE value_ts_data
 --
 
 ALTER TABLE element_types
-    ADD PRIMARY KEY (element_type_id),
     ADD KEY element_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5225,7 +5800,6 @@ ALTER TABLE element_types
 --
 
 ALTER TABLE elements
-    ADD PRIMARY KEY (element_id),
     ADD KEY elements_formula_idx (formula_id),
     ADD KEY elements_element_type_idx (element_type_id);
 
@@ -5236,7 +5810,6 @@ ALTER TABLE elements
 --
 
 ALTER TABLE formula_types
-    ADD PRIMARY KEY (formula_type_id),
     ADD KEY formula_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5245,7 +5818,6 @@ ALTER TABLE formula_types
 --
 
 ALTER TABLE formulas
-    ADD PRIMARY KEY (formula_id),
     ADD KEY formulas_user_idx (user_id),
     ADD KEY formulas_formula_name_idx (formula_name),
     ADD KEY formulas_formula_type_idx (formula_type_id),
@@ -5256,9 +5828,9 @@ ALTER TABLE formulas
 --
 
 ALTER TABLE user_formulas
-    ADD PRIMARY KEY (formula_id,user_id),
     ADD KEY user_formulas_formula_idx (formula_id),
     ADD KEY user_formulas_user_idx (user_id),
+    ADD KEY user_formulas_language_idx (language_id),
     ADD KEY user_formulas_formula_name_idx (formula_name),
     ADD KEY user_formulas_formula_type_idx (formula_type_id),
     ADD KEY user_formulas_view_idx (view_id);
@@ -5270,7 +5842,6 @@ ALTER TABLE user_formulas
 --
 
 ALTER TABLE formula_link_types
-    ADD PRIMARY KEY (formula_link_type_id),
     ADD KEY formula_link_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5280,7 +5851,6 @@ ALTER TABLE formula_link_types
 --
 
 ALTER TABLE formula_links
-    ADD PRIMARY KEY (formula_link_id),
     ADD KEY formula_links_user_idx (user_id),
     ADD KEY formula_links_formula_link_type_idx (formula_link_type_id),
     ADD KEY formula_links_formula_idx (formula_id),
@@ -5291,9 +5861,9 @@ ALTER TABLE formula_links
 --
 
 ALTER TABLE user_formula_links
-    ADD PRIMARY KEY (formula_link_id,user_id),
     ADD KEY user_formula_links_formula_link_idx (formula_link_id),
     ADD KEY user_formula_links_user_idx (user_id),
+    ADD KEY user_formula_links_language_idx (language_id),
     ADD KEY user_formula_links_formula_link_type_idx (formula_link_type_id);
 
 -- --------------------------------------------------------
@@ -5302,7 +5872,6 @@ ALTER TABLE user_formula_links
 -- indexes for table results_standard_prime
 --
 ALTER TABLE results_standard_prime
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3),
     ADD KEY results_standard_prime_formula_idx (formula_id),
     ADD KEY results_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_standard_prime_phrase_id_2_idx (phrase_id_2),
@@ -5312,7 +5881,6 @@ ALTER TABLE results_standard_prime
 -- indexes for table results_standard_main
 --
 ALTER TABLE results_standard_main
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7),
     ADD KEY results_standard_main_formula_idx (formula_id),
     ADD KEY results_standard_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_standard_main_phrase_id_2_idx (phrase_id_2),
@@ -5325,14 +5893,11 @@ ALTER TABLE results_standard_main
 --
 -- indexes for table results_standard
 --
-ALTER TABLE results_standard
-    ADD PRIMARY KEY (group_id);
 
 --
 -- indexes for table results
 --
 ALTER TABLE results
-    ADD PRIMARY KEY (group_id),
     ADD KEY results_source_group_idx (source_group_id),
     ADD KEY results_formula_idx (formula_id),
     ADD KEY results_user_idx (user_id);
@@ -5341,7 +5906,6 @@ ALTER TABLE results
 -- indexes for table user_results
 --
 ALTER TABLE user_results
-    ADD PRIMARY KEY (group_id, user_id),
     ADD KEY user_results_source_group_idx (source_group_id),
     ADD KEY user_results_user_idx (user_id),
     ADD KEY user_results_formula_idx (formula_id);
@@ -5350,7 +5914,6 @@ ALTER TABLE user_results
 -- indexes for table results_prime
 --
 ALTER TABLE results_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY results_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_prime_phrase_id_3_idx (phrase_id_3),
@@ -5363,7 +5926,6 @@ ALTER TABLE results_prime
 -- indexes for table user_results_prime
 --
 ALTER TABLE user_results_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id),
     ADD KEY user_results_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_prime_phrase_id_3_idx (phrase_id_3),
@@ -5376,7 +5938,6 @@ ALTER TABLE user_results_prime
 -- indexes for table results_main
 --
 ALTER TABLE results_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8),
     ADD KEY results_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_main_phrase_id_3_idx (phrase_id_3),
@@ -5393,7 +5954,6 @@ ALTER TABLE results_main
 -- indexes for table user_results_main
 --
 ALTER TABLE user_results_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id),
     ADD KEY user_results_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_main_phrase_id_3_idx (phrase_id_3),
@@ -5410,8 +5970,7 @@ ALTER TABLE user_results_main
 -- indexes for table results_big
 --
 ALTER TABLE results_big
-    ADD PRIMARY KEY (group_id),
-    ADD KEY results_big_source_group_idx (source_group_id),
+    ADD KEY results_big_source_group_idx (source_group_id(255)),
     ADD KEY results_big_formula_idx (formula_id),
     ADD KEY results_big_user_idx (user_id);
 
@@ -5419,8 +5978,7 @@ ALTER TABLE results_big
 -- indexes for table user_results_big
 --
 ALTER TABLE user_results_big
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_results_big_source_group_idx (source_group_id),
+    ADD KEY user_results_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_big_user_idx (user_id),
     ADD KEY user_results_big_formula_idx (formula_id);
 
@@ -5430,7 +5988,6 @@ ALTER TABLE user_results_big
 -- indexes for table results_text_standard_prime
 --
 ALTER TABLE results_text_standard_prime
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3),
     ADD KEY results_text_standard_prime_formula_idx (formula_id),
     ADD KEY results_text_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_text_standard_prime_phrase_id_2_idx (phrase_id_2),
@@ -5440,7 +5997,6 @@ ALTER TABLE results_text_standard_prime
 -- indexes for table results_text_standard_main
 --
 ALTER TABLE results_text_standard_main
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7),
     ADD KEY results_text_standard_main_formula_idx (formula_id),
     ADD KEY results_text_standard_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_text_standard_main_phrase_id_2_idx (phrase_id_2),
@@ -5453,14 +6009,11 @@ ALTER TABLE results_text_standard_main
 --
 -- indexes for table results_text_standard
 --
-ALTER TABLE results_text_standard
-    ADD PRIMARY KEY (group_id);
 
 --
 -- indexes for table results_text
 --
 ALTER TABLE results_text
-    ADD PRIMARY KEY (group_id),
     ADD KEY results_text_source_group_idx (source_group_id),
     ADD KEY results_text_formula_idx (formula_id),
     ADD KEY results_text_user_idx (user_id);
@@ -5469,7 +6022,6 @@ ALTER TABLE results_text
 -- indexes for table user_results_text
 --
 ALTER TABLE user_results_text
-    ADD PRIMARY KEY (group_id, user_id),
     ADD KEY user_results_text_source_group_idx (source_group_id),
     ADD KEY user_results_text_user_idx (user_id),
     ADD KEY user_results_text_formula_idx (formula_id);
@@ -5478,7 +6030,6 @@ ALTER TABLE user_results_text
 -- indexes for table results_text_prime
 --
 ALTER TABLE results_text_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY results_text_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_text_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_text_prime_phrase_id_3_idx (phrase_id_3),
@@ -5491,7 +6042,6 @@ ALTER TABLE results_text_prime
 -- indexes for table user_results_text_prime
 --
 ALTER TABLE user_results_text_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id),
     ADD KEY user_results_text_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_text_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_text_prime_phrase_id_3_idx (phrase_id_3),
@@ -5504,7 +6054,6 @@ ALTER TABLE user_results_text_prime
 -- indexes for table results_text_main
 --
 ALTER TABLE results_text_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8),
     ADD KEY results_text_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_text_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_text_main_phrase_id_3_idx (phrase_id_3),
@@ -5521,7 +6070,6 @@ ALTER TABLE results_text_main
 -- indexes for table user_results_text_main
 --
 ALTER TABLE user_results_text_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id),
     ADD KEY user_results_text_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_text_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_text_main_phrase_id_3_idx (phrase_id_3),
@@ -5538,8 +6086,7 @@ ALTER TABLE user_results_text_main
 -- indexes for table results_text_big
 --
 ALTER TABLE results_text_big
-    ADD PRIMARY KEY (group_id),
-    ADD KEY results_text_big_source_group_idx (source_group_id),
+    ADD KEY results_text_big_source_group_idx (source_group_id(255)),
     ADD KEY results_text_big_formula_idx (formula_id),
     ADD KEY results_text_big_user_idx (user_id);
 
@@ -5547,8 +6094,7 @@ ALTER TABLE results_text_big
 -- indexes for table user_results_text_big
 --
 ALTER TABLE user_results_text_big
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_results_text_big_source_group_idx (source_group_id),
+    ADD KEY user_results_text_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_text_big_user_idx (user_id),
     ADD KEY user_results_text_big_formula_idx (formula_id);
 
@@ -5558,7 +6104,6 @@ ALTER TABLE user_results_text_big
 -- indexes for table results_time_standard_prime
 --
 ALTER TABLE results_time_standard_prime
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3),
     ADD KEY results_time_standard_prime_formula_idx (formula_id),
     ADD KEY results_time_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_time_standard_prime_phrase_id_2_idx (phrase_id_2),
@@ -5568,7 +6113,6 @@ ALTER TABLE results_time_standard_prime
 -- indexes for table results_time_standard_main
 --
 ALTER TABLE results_time_standard_main
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7),
     ADD KEY results_time_standard_main_formula_idx (formula_id),
     ADD KEY results_time_standard_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_time_standard_main_phrase_id_2_idx (phrase_id_2),
@@ -5581,14 +6125,11 @@ ALTER TABLE results_time_standard_main
 --
 -- indexes for table results_time_standard
 --
-ALTER TABLE results_time_standard
-    ADD PRIMARY KEY (group_id);
 
 --
 -- indexes for table results_time
 --
 ALTER TABLE results_time
-    ADD PRIMARY KEY (group_id),
     ADD KEY results_time_source_group_idx (source_group_id),
     ADD KEY results_time_formula_idx (formula_id),
     ADD KEY results_time_user_idx (user_id);
@@ -5597,7 +6138,6 @@ ALTER TABLE results_time
 -- indexes for table user_results_time
 --
 ALTER TABLE user_results_time
-    ADD PRIMARY KEY (group_id, user_id),
     ADD KEY user_results_time_source_group_idx (source_group_id),
     ADD KEY user_results_time_user_idx (user_id),
     ADD KEY user_results_time_formula_idx (formula_id);
@@ -5606,7 +6146,6 @@ ALTER TABLE user_results_time
 -- indexes for table results_time_prime
 --
 ALTER TABLE results_time_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY results_time_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_time_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_time_prime_phrase_id_3_idx (phrase_id_3),
@@ -5619,7 +6158,6 @@ ALTER TABLE results_time_prime
 -- indexes for table user_results_time_prime
 --
 ALTER TABLE user_results_time_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id),
     ADD KEY user_results_time_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_time_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_time_prime_phrase_id_3_idx (phrase_id_3),
@@ -5632,7 +6170,6 @@ ALTER TABLE user_results_time_prime
 -- indexes for table results_time_main
 --
 ALTER TABLE results_time_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8),
     ADD KEY results_time_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_time_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_time_main_phrase_id_3_idx (phrase_id_3),
@@ -5649,7 +6186,6 @@ ALTER TABLE results_time_main
 -- indexes for table user_results_time_main
 --
 ALTER TABLE user_results_time_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id),
     ADD KEY user_results_time_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_time_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_time_main_phrase_id_3_idx (phrase_id_3),
@@ -5666,8 +6202,7 @@ ALTER TABLE user_results_time_main
 -- indexes for table results_time_big
 --
 ALTER TABLE results_time_big
-    ADD PRIMARY KEY (group_id),
-    ADD KEY results_time_big_source_group_idx (source_group_id),
+    ADD KEY results_time_big_source_group_idx (source_group_id(255)),
     ADD KEY results_time_big_formula_idx (formula_id),
     ADD KEY results_time_big_user_idx (user_id);
 
@@ -5675,8 +6210,7 @@ ALTER TABLE results_time_big
 -- indexes for table user_results_time_big
 --
 ALTER TABLE user_results_time_big
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_results_time_big_source_group_idx (source_group_id),
+    ADD KEY user_results_time_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_time_big_user_idx (user_id),
     ADD KEY user_results_time_big_formula_idx (formula_id);
 
@@ -5686,7 +6220,6 @@ ALTER TABLE user_results_time_big
 -- indexes for table results_geo_standard_prime
 --
 ALTER TABLE results_geo_standard_prime
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3),
     ADD KEY results_geo_standard_prime_formula_idx (formula_id),
     ADD KEY results_geo_standard_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_geo_standard_prime_phrase_id_2_idx (phrase_id_2),
@@ -5696,7 +6229,6 @@ ALTER TABLE results_geo_standard_prime
 -- indexes for table results_geo_standard_main
 --
 ALTER TABLE results_geo_standard_main
-    ADD PRIMARY KEY (formula_id, phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7),
     ADD KEY results_geo_standard_main_formula_idx (formula_id),
     ADD KEY results_geo_standard_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_geo_standard_main_phrase_id_2_idx (phrase_id_2),
@@ -5709,14 +6241,11 @@ ALTER TABLE results_geo_standard_main
 --
 -- indexes for table results_geo_standard
 --
-ALTER TABLE results_geo_standard
-    ADD PRIMARY KEY (group_id);
 
 --
 -- indexes for table results_geo
 --
 ALTER TABLE results_geo
-    ADD PRIMARY KEY (group_id),
     ADD KEY results_geo_source_group_idx (source_group_id),
     ADD KEY results_geo_formula_idx (formula_id),
     ADD KEY results_geo_user_idx (user_id);
@@ -5725,7 +6254,6 @@ ALTER TABLE results_geo
 -- indexes for table user_results_geo
 --
 ALTER TABLE user_results_geo
-    ADD PRIMARY KEY (group_id, user_id),
     ADD KEY user_results_geo_source_group_idx (source_group_id),
     ADD KEY user_results_geo_user_idx (user_id),
     ADD KEY user_results_geo_formula_idx (formula_id);
@@ -5734,7 +6262,6 @@ ALTER TABLE user_results_geo
 -- indexes for table results_geo_prime
 --
 ALTER TABLE results_geo_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY results_geo_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_geo_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_geo_prime_phrase_id_3_idx (phrase_id_3),
@@ -5747,7 +6274,6 @@ ALTER TABLE results_geo_prime
 -- indexes for table user_results_geo_prime
 --
 ALTER TABLE user_results_geo_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id),
     ADD KEY user_results_geo_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_geo_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_geo_prime_phrase_id_3_idx (phrase_id_3),
@@ -5760,7 +6286,6 @@ ALTER TABLE user_results_geo_prime
 -- indexes for table results_geo_main
 --
 ALTER TABLE results_geo_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8),
     ADD KEY results_geo_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_geo_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_geo_main_phrase_id_3_idx (phrase_id_3),
@@ -5777,7 +6302,6 @@ ALTER TABLE results_geo_main
 -- indexes for table user_results_geo_main
 --
 ALTER TABLE user_results_geo_main
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id),
     ADD KEY user_results_geo_main_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_geo_main_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_geo_main_phrase_id_3_idx (phrase_id_3),
@@ -5794,8 +6318,7 @@ ALTER TABLE user_results_geo_main
 -- indexes for table results_geo_big
 --
 ALTER TABLE results_geo_big
-    ADD PRIMARY KEY (group_id),
-    ADD KEY results_geo_big_source_group_idx (source_group_id),
+    ADD KEY results_geo_big_source_group_idx (source_group_id(255)),
     ADD KEY results_geo_big_formula_idx (formula_id),
     ADD KEY results_geo_big_user_idx (user_id);
 
@@ -5803,8 +6326,7 @@ ALTER TABLE results_geo_big
 -- indexes for table user_results_geo_big
 --
 ALTER TABLE user_results_geo_big
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_results_geo_big_source_group_idx (source_group_id),
+    ADD KEY user_results_geo_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_geo_big_user_idx (user_id),
     ADD KEY user_results_geo_big_formula_idx (formula_id);
 
@@ -5814,7 +6336,6 @@ ALTER TABLE user_results_geo_big
 -- indexes for table results_time_series
 --
 ALTER TABLE results_time_series
-    ADD PRIMARY KEY (group_id),
     ADD KEY results_time_series_source_group_idx (source_group_id),
     ADD KEY results_time_series_result_time_series_idx (result_time_series_id),
     ADD KEY results_time_series_formula_idx (formula_id),
@@ -5824,7 +6345,6 @@ ALTER TABLE results_time_series
 -- indexes for table user_results_time_series
 --
 ALTER TABLE user_results_time_series
-    ADD PRIMARY KEY (group_id, user_id),
     ADD KEY user_results_time_series_source_group_idx (source_group_id),
     ADD KEY user_results_time_series_user_idx (user_id),
     ADD KEY user_results_time_series_result_time_series_idx (result_time_series_id),
@@ -5834,7 +6354,6 @@ ALTER TABLE user_results_time_series
 -- indexes for table results_time_series_prime
 --
 ALTER TABLE results_time_series_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4),
     ADD KEY results_time_series_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY results_time_series_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY results_time_series_prime_phrase_id_3_idx (phrase_id_3),
@@ -5848,7 +6367,6 @@ ALTER TABLE results_time_series_prime
 -- indexes for table user_results_time_series_prime
 --
 ALTER TABLE user_results_time_series_prime
-    ADD PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id),
     ADD KEY user_results_time_series_prime_phrase_id_1_idx (phrase_id_1),
     ADD KEY user_results_time_series_prime_phrase_id_2_idx (phrase_id_2),
     ADD KEY user_results_time_series_prime_phrase_id_3_idx (phrase_id_3),
@@ -5862,8 +6380,7 @@ ALTER TABLE user_results_time_series_prime
 -- indexes for table results_time_series_big
 --
 ALTER TABLE results_time_series_big
-    ADD PRIMARY KEY (group_id),
-    ADD KEY results_time_series_big_source_group_idx (source_group_id),
+    ADD KEY results_time_series_big_source_group_idx (source_group_id(255)),
     ADD KEY results_time_series_big_result_time_series_idx (result_time_series_id),
     ADD KEY results_time_series_big_formula_idx (formula_id),
     ADD KEY results_time_series_big_user_idx (user_id);
@@ -5872,8 +6389,7 @@ ALTER TABLE results_time_series_big
 -- indexes for table user_results_time_series_big
 --
 ALTER TABLE user_results_time_series_big
-    ADD PRIMARY KEY (group_id, user_id),
-    ADD KEY user_results_time_series_big_source_group_idx (source_group_id),
+    ADD KEY user_results_time_series_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_time_series_big_user_idx (user_id),
     ADD KEY user_results_time_series_big_result_time_series_idx (result_time_series_id),
     ADD KEY user_results_time_series_big_formula_idx (formula_id);
@@ -5885,7 +6401,6 @@ ALTER TABLE user_results_time_series_big
 --
 
 ALTER TABLE view_types
-    ADD PRIMARY KEY (view_type_id),
     ADD KEY view_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5895,7 +6410,6 @@ ALTER TABLE view_types
 --
 
 ALTER TABLE view_styles
-    ADD PRIMARY KEY (view_style_id),
     ADD KEY view_styles_view_style_name_idx (view_style_name);
 
 -- --------------------------------------------------------
@@ -5905,7 +6419,6 @@ ALTER TABLE view_styles
 --
 
 ALTER TABLE views
-    ADD PRIMARY KEY (view_id),
     ADD KEY views_user_idx (user_id),
     ADD KEY views_view_name_idx (view_name),
     ADD KEY views_view_type_idx (view_type_id),
@@ -5916,7 +6429,6 @@ ALTER TABLE views
 --
 
 ALTER TABLE user_views
-    ADD PRIMARY KEY (view_id,user_id,language_id),
     ADD KEY user_views_view_idx (view_id),
     ADD KEY user_views_user_idx (user_id),
     ADD KEY user_views_language_idx (language_id),
@@ -5933,7 +6445,6 @@ ALTER TABLE user_views
 --
 
 ALTER TABLE view_link_types
-    ADD PRIMARY KEY (view_link_type_id),
     ADD KEY view_link_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5943,21 +6454,52 @@ ALTER TABLE view_link_types
 --
 
 ALTER TABLE term_views
-    ADD PRIMARY KEY (term_view_id),
     ADD KEY term_views_term_idx (term_id),
     ADD KEY term_views_view_idx (view_id),
     ADD KEY term_views_view_link_type_idx (view_link_type_id),
-    ADD KEY term_views_user_idx (user_id);
+    ADD KEY term_views_user_idx (user_id),
+    ADD KEY term_views_view_style_idx (view_style_id);
 
 --
 -- indexes for table user_term_views
 --
 
 ALTER TABLE user_term_views
-    ADD PRIMARY KEY (term_view_id,user_id),
     ADD KEY user_term_views_term_view_idx (term_view_id),
     ADD KEY user_term_views_user_idx (user_id),
-    ADD KEY user_term_views_view_link_type_idx (view_link_type_id);
+    ADD KEY user_term_views_language_idx (language_id),
+    ADD KEY user_term_views_view_link_type_idx (view_link_type_id),
+    ADD KEY user_term_views_view_style_idx (view_style_id);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table view_relation_types
+--
+
+ALTER TABLE view_relation_types
+    ADD KEY view_relation_types_type_name_idx (type_name);
+
+-- --------------------------------------------------------
+
+--
+-- indexes for table view_relations
+--
+
+ALTER TABLE view_relations
+    ADD KEY view_relations_parent_view_idx (parent_view_id),
+    ADD KEY view_relations_child_view_idx (child_view_id),
+    ADD KEY view_relations_user_idx (user_id),
+    ADD KEY view_relations_view_relation_type_idx (view_relation_type_id);
+
+--
+-- indexes for table user_view_relations
+--
+
+ALTER TABLE user_view_relations
+    ADD KEY user_view_relations_view_relation_idx (view_relation_id),
+    ADD KEY user_view_relations_user_idx (user_id),
+    ADD KEY user_view_relations_language_idx (language_id);
 
 -- --------------------------------------------------------
 
@@ -5966,7 +6508,6 @@ ALTER TABLE user_term_views
 --
 
 ALTER TABLE component_link_types
-    ADD PRIMARY KEY (component_link_type_id),
     ADD KEY component_link_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5976,7 +6517,6 @@ ALTER TABLE component_link_types
 --
 
 ALTER TABLE position_types
-    ADD PRIMARY KEY (position_type_id),
     ADD KEY position_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5986,7 +6526,6 @@ ALTER TABLE position_types
 --
 
 ALTER TABLE component_types
-    ADD PRIMARY KEY (component_type_id),
     ADD KEY component_types_type_name_idx (type_name);
 
 -- --------------------------------------------------------
@@ -5996,7 +6535,6 @@ ALTER TABLE component_types
 --
 
 ALTER TABLE components
-    ADD PRIMARY KEY (component_id),
     ADD KEY components_user_idx (user_id),
     ADD KEY components_component_name_idx (component_name),
     ADD KEY components_component_type_idx (component_type_id),
@@ -6014,9 +6552,9 @@ ALTER TABLE components
 --
 
 ALTER TABLE user_components
-    ADD PRIMARY KEY (component_id,user_id),
     ADD KEY user_components_component_idx (component_id),
     ADD KEY user_components_user_idx (user_id),
+    ADD KEY user_components_language_idx (language_id),
     ADD KEY user_components_component_name_idx (component_name),
     ADD KEY user_components_component_type_idx (component_type_id),
     ADD KEY user_components_view_style_idx (view_style_id),
@@ -6035,7 +6573,6 @@ ALTER TABLE user_components
 --
 
 ALTER TABLE component_links
-    ADD PRIMARY KEY (component_link_id),
     ADD KEY component_links_view_idx (view_id),
     ADD KEY component_links_component_idx (component_id),
     ADD KEY component_links_user_idx (user_id),
@@ -6048,7 +6585,6 @@ ALTER TABLE component_links
 --
 
 ALTER TABLE user_component_links
-    ADD PRIMARY KEY (component_link_id,user_id),
     ADD KEY user_component_links_component_link_idx (component_link_id),
     ADD KEY user_component_links_user_idx (user_id),
     ADD KEY user_component_links_component_link_type_idx (component_link_type_id),
@@ -6063,6 +6599,14 @@ ALTER TABLE user_component_links
 -- --------------------------------------------------------
 
 --
+-- constraints for table sys_log_functions
+--
+
+ALTER TABLE sys_log_functions
+    ADD CONSTRAINT sys_log_functions_sys_log_function_name_uk UNIQUE (sys_log_function_name),
+    ADD CONSTRAINT sys_log_functions_code_id_uk UNIQUE (code_id);
+
+--
 -- constraints for table system_times
 --
 
@@ -6074,10 +6618,20 @@ ALTER TABLE system_times
 --
 
 ALTER TABLE sys_log
-    ADD CONSTRAINT sys_log_sys_log_function_fk FOREIGN KEY (sys_log_function_id) REFERENCES sys_log_functions (sys_log_function_id),
     ADD CONSTRAINT sys_log_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT sys_log_sys_log_function_fk FOREIGN KEY (sys_log_function_id) REFERENCES sys_log_functions (sys_log_function_id),
+    ADD CONSTRAINT sys_log_sys_log_level_fk FOREIGN KEY (sys_log_level_id) REFERENCES sys_log_levels (sys_log_level_id),
     ADD CONSTRAINT sys_log_user2_fk FOREIGN KEY (solver_id) REFERENCES users (user_id),
-    ADD CONSTRAINT sys_log_sys_log_status_fk FOREIGN KEY (sys_log_status_id) REFERENCES sys_log_status (sys_log_status_id);
+    ADD CONSTRAINT sys_log_sys_log_status_fk FOREIGN KEY (sys_log_status_id) REFERENCES sys_log_statuum (sys_log_status_id);
+
+--
+-- constraints for table db_caches
+--
+
+ALTER TABLE db_caches
+    ADD CONSTRAINT db_caches_db_cache_type_fk   FOREIGN KEY (type_id)   REFERENCES db_cache_types   (type_id),
+    ADD CONSTRAINT db_caches_user_fk            FOREIGN KEY (user_id)            REFERENCES users            (user_id),
+    ADD CONSTRAINT db_caches_db_cache_status_fk FOREIGN KEY (status_id) REFERENCES db_cache_statuum (status_id);
 
 --
 -- constraints for table job_times
@@ -6094,6 +6648,7 @@ ALTER TABLE job_times
 ALTER TABLE jobs
     ADD CONSTRAINT jobs_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT jobs_job_type_fk FOREIGN KEY (job_type_id) REFERENCES job_types (job_type_id),
+    ADD CONSTRAINT jobs_job_status_fk FOREIGN KEY (job_status_id) REFERENCES job_statuum (job_status_id),
     ADD CONSTRAINT jobs_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id),
     ADD CONSTRAINT jobs_ref_fk FOREIGN KEY (ref_id) REFERENCES refs (ref_id);
 
@@ -6107,7 +6662,16 @@ ALTER TABLE users
     ADD CONSTRAINT users_triple_fk FOREIGN KEY (name_triple_id) REFERENCES triples (triple_id),
     ADD CONSTRAINT users_triple2_fk FOREIGN KEY (geo_triple_id) REFERENCES triples (triple_id),
     ADD CONSTRAINT users_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id),
-    ADD CONSTRAINT users_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id);
+    ADD CONSTRAINT users_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id),
+    ADD CONSTRAINT users_verb_fk FOREIGN KEY (verb_id) REFERENCES verbs (verb_id),
+    ADD CONSTRAINT users_user_status_fk FOREIGN KEY (user_status_id) REFERENCES user_statuum (user_status_id);
+
+--
+-- constraints for table user_log
+--
+
+ALTER TABLE user_log
+    ADD CONSTRAINT user_log_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
 
 --
 -- constraints for table change_fields
@@ -6126,7 +6690,8 @@ ALTER TABLE change_fields
 ALTER TABLE changes
     ADD CONSTRAINT changes_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -6137,7 +6702,8 @@ ALTER TABLE changes
 ALTER TABLE changes_norm
     ADD CONSTRAINT changes_norm_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_norm_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_norm_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_norm_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_norm_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -6148,7 +6714,8 @@ ALTER TABLE changes_norm
 ALTER TABLE changes_big
     ADD CONSTRAINT changes_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_big_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_big_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_big_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_big_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -6376,7 +6943,8 @@ ALTER TABLE `groups`
 -- constraints for table user_groups
 --
 ALTER TABLE user_groups
-    ADD CONSTRAINT user_groups_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 --
 -- constraints for table groups_prime
@@ -6388,7 +6956,8 @@ ALTER TABLE groups_prime
 -- constraints for table user_groups_prime
 --
 ALTER TABLE user_groups_prime
-    ADD CONSTRAINT user_groups_prime_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_prime_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_prime_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 --
 -- constraints for table groups_big
@@ -6400,7 +6969,8 @@ ALTER TABLE groups_big
 -- constraints for table user_groups_big
 --
 ALTER TABLE user_groups_big
-    ADD CONSTRAINT user_groups_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT user_groups_big_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_groups_big_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -6410,7 +6980,8 @@ ALTER TABLE user_groups_big
 ALTER TABLE sources
     ADD CONSTRAINT sources_source_name_uk UNIQUE (source_name),
     ADD CONSTRAINT sources_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
-    ADD CONSTRAINT sources_source_type_fk FOREIGN KEY (source_type_id) REFERENCES source_types (source_type_id);
+    ADD CONSTRAINT sources_source_type_fk FOREIGN KEY (source_type_id) REFERENCES source_types (source_type_id),
+    ADD CONSTRAINT sources_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
 --
 -- constraints for table user_sources
@@ -6418,7 +6989,9 @@ ALTER TABLE sources
 ALTER TABLE user_sources
     ADD CONSTRAINT user_sources_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id),
     ADD CONSTRAINT user_sources_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
-    ADD CONSTRAINT user_sources_source_type_fk FOREIGN KEY (source_type_id) REFERENCES source_types (source_type_id);
+    ADD CONSTRAINT user_sources_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
+    ADD CONSTRAINT user_sources_source_type_fk FOREIGN KEY (source_type_id) REFERENCES source_types (source_type_id),
+    ADD CONSTRAINT user_sources_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
 -- --------------------------------------------------------
 
@@ -6438,6 +7011,7 @@ ALTER TABLE refs
 ALTER TABLE user_refs
     ADD CONSTRAINT user_refs_ref_fk FOREIGN KEY (ref_id) REFERENCES refs (ref_id),
     ADD CONSTRAINT user_refs_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_refs_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_refs_source_fk FOREIGN KEY (source_id) REFERENCES sources (source_id);
 
 -- --------------------------------------------------------
@@ -6738,6 +7312,7 @@ ALTER TABLE formulas
 ALTER TABLE user_formulas
     ADD CONSTRAINT user_formulas_formula_fk FOREIGN KEY (formula_id) REFERENCES formulas (formula_id),
     ADD CONSTRAINT user_formulas_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_formulas_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_formulas_formula_type_fk FOREIGN KEY (formula_type_id) REFERENCES formula_types (formula_type_id),
     ADD CONSTRAINT user_formulas_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id);
 
@@ -6759,6 +7334,7 @@ ALTER TABLE formula_links
 ALTER TABLE user_formula_links
     ADD CONSTRAINT user_formula_links_formula_link_fk FOREIGN KEY (formula_link_id) REFERENCES formula_links (formula_link_id),
     ADD CONSTRAINT user_formula_links_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_formula_links_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_formula_links_formula_link_type_fk FOREIGN KEY (formula_link_type_id) REFERENCES formula_link_types (formula_link_type_id);
 
 -- --------------------------------------------------------
@@ -7070,7 +7646,8 @@ ALTER TABLE user_views
 ALTER TABLE term_views
     ADD CONSTRAINT term_views_view_fk FOREIGN KEY (view_id) REFERENCES views (view_id),
     ADD CONSTRAINT term_views_view_link_type_fk FOREIGN KEY (view_link_type_id) REFERENCES view_link_types (view_link_type_id),
-    ADD CONSTRAINT term_views_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id);
+    ADD CONSTRAINT term_views_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT term_views_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id);
 
 --
 -- constraints for table user_term_views
@@ -7079,7 +7656,30 @@ ALTER TABLE term_views
 ALTER TABLE user_term_views
     ADD CONSTRAINT user_term_views_term_view_fk FOREIGN KEY (term_view_id) REFERENCES term_views (term_view_id),
     ADD CONSTRAINT user_term_views_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
-    ADD CONSTRAINT user_term_views_view_link_type_fk FOREIGN KEY (view_link_type_id) REFERENCES view_link_types (view_link_type_id);
+    ADD CONSTRAINT user_term_views_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
+    ADD CONSTRAINT user_term_views_view_link_type_fk FOREIGN KEY (view_link_type_id) REFERENCES view_link_types (view_link_type_id),
+    ADD CONSTRAINT user_term_views_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id);
+
+-- --------------------------------------------------------
+
+--
+-- constraints for table view_relations
+--
+
+ALTER TABLE view_relations
+    ADD CONSTRAINT view_relations_view_fk FOREIGN KEY (parent_view_id) REFERENCES views (view_id),
+    ADD CONSTRAINT view_relations_view2_fk FOREIGN KEY (child_view_id) REFERENCES views (view_id),
+    ADD CONSTRAINT view_relations_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT view_relations_view_relation_type_fk FOREIGN KEY (view_relation_type_id) REFERENCES view_relation_types (view_relation_type_id);
+
+--
+-- constraints for table user_view_relations
+--
+
+ALTER TABLE user_view_relations
+    ADD CONSTRAINT user_view_relations_view_relation_fk FOREIGN KEY (view_relation_id) REFERENCES view_relations (view_relation_id),
+    ADD CONSTRAINT user_view_relations_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_view_relations_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 
@@ -7103,6 +7703,7 @@ ALTER TABLE components
 ALTER TABLE user_components
     ADD CONSTRAINT user_components_component_fk FOREIGN KEY (component_id) REFERENCES components (component_id),
     ADD CONSTRAINT user_components_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
+    ADD CONSTRAINT user_components_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id),
     ADD CONSTRAINT user_components_component_type_fk FOREIGN KEY (component_type_id) REFERENCES component_types (component_type_id),
     ADD CONSTRAINT user_components_view_style_fk FOREIGN KEY (view_style_id) REFERENCES view_styles (view_style_id),
     ADD CONSTRAINT user_components_formula_fk FOREIGN KEY (formula_id) REFERENCES formulas (formula_id);

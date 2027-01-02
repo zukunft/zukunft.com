@@ -30,15 +30,16 @@
 
 */
 
-namespace unit_read;
+namespace Zukunft\ZukunftCom\test\php\unit_read;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 
-include_once paths::SHARED_TYPES . 'protection_type.php';
+include_once paths::SHARED_TYPES . 'protection_types.php';
 
-use cfg\sandbox\protection_type_list;
-use shared\types\protection_type as protect_type_shared;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\protection_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\protection_types as protect_type_shared;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class protection_read_tests
 {
@@ -46,23 +47,26 @@ class protection_read_tests
     function run(test_cleanup $t): void
     {
 
+        global $sys;
         global $db_con;
-        global $ptc_typ_cac;
+        $msg = new user_message();
 
         // init
         $t->name = 'protection read db->';
 
-        $t->header('Unit database tests of the protection handling');
+        // start the test section (ts)
+        $ts = 'db read protection ';
+        $t->header($ts);
 
-        $t->subheader('Protection types tests');
+        $t->subheader($ts . 'types');
 
         // load the protection types
         $lst = new protection_type_list();
-        $result = $lst->load($db_con);
+        $result = $lst->load($db_con, $msg);
         $t->assert('load types', $result, true);
 
         // ... and check if at least the most critical is loaded
-        $result = $ptc_typ_cac->id(protect_type_shared::NO_PROTECT);
+        $result = $sys->typ_lst->ptc_typ->id(protect_type_shared::NO_PROTECT);
         $t->assert('check ' . protect_type_shared::NO_PROTECT, $result, 1);
     }
 

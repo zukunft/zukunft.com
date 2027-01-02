@@ -5,5 +5,4 @@
 --
 
 ALTER TABLE user_profiles
-    ADD PRIMARY KEY (user_profile_id),
-    ADD KEY user_profiles_type_name_idx (type_name);
+    ADD KEY user_profiles_user_profile_name_idx (user_profile_name);

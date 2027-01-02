@@ -13,14 +13,20 @@ BEGIN
     DELETE
       FROM user_words
      WHERE word_id = _word_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE word_delete_log_user_call
+        (bigint, smallint, smallint, text, bigint) AS
 SELECT word_delete_log_user
-       (1::bigint,
+        ($1,$2,$3,$4,$5);
+
+SELECT word_delete_log_user
+       (3::bigint,
         3::smallint,
-        10::smallint,
+        127::smallint,
         'mathematics'::text,
         1::bigint);

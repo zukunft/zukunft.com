@@ -5,6 +5,8 @@
     web/word/word.php - create HTML code to display a words based on the api json message
     -----------------
 
+    $wrd is the suggested var name
+
     The main sections of this object are
     - object vars:       the variables of this word object
     - set and get:       to capsule the vars from unexpected changes
@@ -46,81 +48,149 @@
   
 */
 
-namespace html\word;
+namespace Zukunft\ZukunftCom\main\php\web\word;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'sandbox_typed.php';
-include_once paths::API_OBJECT . 'api_message.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::TYPES . 'type_lists.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'html_selector.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
+include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::HTML . 'styles.php';
-include_once paths::SHARED_ENUM . 'foaf_direction.php';
-//include_once html_paths::FORMULA . 'formula.php';
-//include_once html_paths::HELPER . 'config.php';
+include_once html_paths::FORMULA . 'formula_list.php';
+include_once html_paths::REF . 'ref_list.php';
+include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::LOG . 'change_log_named.php';
+include_once html_paths::LOG . 'change_log_list.php';
 //include_once html_paths::LOG . 'user_log_display.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::PHRASE . 'term.php';
 include_once html_paths::SANDBOX . 'sandbox_code_id.php';
-include_once html_paths::SYSTEM . 'back_trace.php';
+include_once html_paths::SANDBOX . 'sandbox_typed.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::VERB . 'verb_list.php';
-//include_once html_paths::VIEW . 'view.php';
-include_once paths::SHARED_TYPES . 'phrase_type.php';
-include_once paths::SHARED_TYPES . 'view_styles.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED . 'json_fields.php';
-include_once paths::SHARED_CONST . 'views.php';
-include_once paths::SHARED_CONST . 'words.php';
-include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED . 'library.php';
+include_once html_paths::VIEW . 'view.php';
+include_once html_paths::VIEW . 'view_list.php';
+include_once html_paths::DB . 'sql_db.php';
+include_once html_paths::MODEL_WORD . 'word_db.php';
+// phrase.php is loaded elsewhere (kept as a commented placeholder like cfg word_db) to avoid
+// pulling the whole phrase class graph into the frontend just for the phrase_type_id field name
+//include_once html_paths::MODEL_PHRASE . 'phrase.php';
+include_once html_paths::MODEL_SANDBOX . 'sandbox.php';
+include_once html_paths::API_OBJECT . 'api_message.php';
+include_once html_paths::SHARED_CONST . 'def.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST . 'words.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'phrase_fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'word_fields.php';
+include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'phrase_types.php';
+include_once html_paths::SHARED_TYPES . 'ref_types.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED_TYPES . 'verbs.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'library.php';
 
-use controller\api_message;
-use html\button;
-use html\formula\formula;
-use html\helper\config;
-use html\html_base;
-use html\html_selector;
-use html\log\change_log_named;
-use html\log\user_log_display;
-use html\phrase\phrase;
-use html\phrase\phrase_list;
-use html\phrase\term;
-use html\rest_ctrl;
-use html\sandbox\sandbox_code_id;
-use html\styles;
-use html\system\back_trace;
-use html\user\user_message;
-use html\verb\verb_list;
-use html\view\view;
-use shared\api;
-use shared\enum\foaf_direction;
-use shared\json_fields;
-use shared\const\views;
-use shared\const\words;
-use shared\enum\messages as msg_id;
-use shared\types\phrase_type;
-use shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\api\api_message;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\button;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
+use Zukunft\ZukunftCom\main\php\web\log\change_log_named;
+use Zukunft\ZukunftCom\main\php\web\log\user_log_display;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\phrase\term;
+use Zukunft\ZukunftCom\main\php\web\ref\ref_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
+use Zukunft\ZukunftCom\main\php\web\html\html_selector;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value_list;
+use Zukunft\ZukunftCom\main\php\web\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\web\view\view;
+use Zukunft\ZukunftCom\main\php\web\view\view_list;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\phrase_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class word extends sandbox_code_id
 {
+
+    /*
+     * const
+     */
+
+    // crud views
+    const string VIEW_ADD = views::WORD_ADD_DETAIL;
+    const string VIEW_EDIT = views::WORD_EDIT;
+    const string VIEW_DEL = views::WORD_DEL;
+
+    // crud message id
+    const msg_id MSG_ADD = msg_id::WORD_ADD;
+    const msg_id MSG_EDIT = msg_id::WORD_EDIT;
+    const msg_id MSG_DEL = msg_id::WORD_DEL;
+
 
     /*
      * object vars
      */
 
     // the language specific forms
-    private ?string $plural = null;
+    public ?string $plural = null;
 
     // the main parent phrase
-    private ?phrase $parent = null;
+    public ?phrase $parent = null;
 
-    // the default view
-    private ?view $msk = null;
+    // the system calculated impact of this word used to sort the words by relevance
+    // (highest impact first); same field name as triple, formula and verb so a term can
+    // read the impact of its wrapped object without knowing the concrete class
+    public float $impact = 0.0;
+
+    // TODO Prio 2
+    // cache values that should later be moved to the general data_object cache
+
+    // the phrases connected to this word by a triple
+    public ?phrase_list $phr_lst = null;
+
+    // the values related to this word, e.g. for "Zurich" the inhabitant numbers;
+    // filled from the INCL_RELATED api message and shown by the related values component
+    public ?value_list $val_lst = null;
+    public ?formula_list $frm_lst = null;
+    // the formulas of the ancestor phrases grouped per ancestor (from the INCL_RELATED api message),
+    // each entry ['phrase' => phrase, 'formulas' => formula_list] to render 'assigned to <ancestor>'
+    public ?array $parent_formulas = null;
+    public ?ref_list $ref_lst = null;
+    // the 'is a' concepts that conceptnet suggests for a new word e.g. "city" for Hamburg (see suggestion_url)
+    public array $suggested_parents = [];
+    // the translated steps of the suggestions e.g. "get data from wikipedia 'https://en.wikipedia.org/wiki/Hamburg'"
+    public array $suggest_steps = [];
 
 
     /*
@@ -131,55 +201,239 @@ class word extends sandbox_code_id
      * set the vars of this word frontend object bases on the url array
      * public because it is reused e.g. by the phrase group display object
      * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
      * @return user_message ok or a warning e.g. if the server version does not match
      */
-    function url_mapper(array $url_array): user_message
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $usr_msg = parent::url_mapper($url_array);
-        if ($usr_msg->is_ok()) {
-            if (array_key_exists(api::URL_VAR_PLURAL, $url_array)) {
-                $this->set_plural($url_array[api::URL_VAR_PLURAL]);
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
+        parent::url_mapper($url_array, $map_msg, $dto);
+        $msg->merge($map_msg);
+        // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
+        if ($map_msg->is_ok()) {
+            if (array_key_exists(url_var::PLURAL, $url_array) and !is_array($url_array[url_var::PLURAL])) {
+                $this->plural = $url_array[url_var::PLURAL];
             } else {
-                $this->set_plural(null);
+                $this->plural = null;
             }
-            if (array_key_exists(api::URL_VAR_VIEW, $url_array)) {
-                if ($url_array[api::URL_VAR_VIEW] != null) {
-                    $this->set_view_id($url_array[api::URL_VAR_VIEW]);
+            if (array_key_exists(url_var::IMPACT, $url_array)) {
+                if (is_numeric($url_array[url_var::IMPACT])) {
+                    $this->impact = (float)$url_array[url_var::IMPACT];
+                }
+            }
+            if (array_key_exists(url_var::VIEW, $url_array)) {
+                if (is_numeric($url_array[url_var::VIEW])) {
+                    $this->view_id = (int)$url_array[url_var::VIEW];
+                }
+            }
+            // the phrase type field is posted as url_var::PHRASE_TYPE ('py'), not the generic
+            // url_var::TYPE the parent reads, so capture it here to persist a phrase type change
+            if (array_key_exists(url_var::PHRASE_TYPE, $url_array)) {
+                if (is_numeric($url_array[url_var::PHRASE_TYPE])) {
+                    $this->set_type_id((int)$url_array[url_var::PHRASE_TYPE]);
                 }
             }
         }
-        return $usr_msg;
+        return $msg;
+    }
+
+    /**
+     * besides the base checks a word that is still used by a value, formula or triple may not be
+     * deleted; if the user confirms the deletion of an in-use word a warning is shown the usual way
+     * and the deletion is not confirmed (mirrors the backend used_by_someone_else guard)
+     *
+     * @param user_message $msg with the requesting user and to enrich with a warning if in use
+     * @param string $action the crud action of the change; the in-use check only applies to a delete
+     * @param array $url_array the pending change url (unused here, kept for the common signature)
+     * @return bool true if the entered data can be confirmed
+     */
+    function input_valid(user_message $msg, string $action = '', array $url_array = []): bool
+    {
+        $result = parent::input_valid($msg, $action, $url_array);
+        if ($action == url_var::CRUD_DELETE) {
+            if ($this->is_in_use()) {
+                $msg->add_finding_with_vars(msg_id::DELETE_IN_USE, [
+                    msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
+                    msg_id::VAR_NAME => $this->name()
+                ]);
+                $result = false;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * TODO Prio 1 use also the field usage for detection
+     * true if this word is still used by another object (a value, formula or a triple that links it),
+     * so it must not be deleted; the usage is read from the INCL_RELATED api message which fills the
+     * related value, formula and phrase lists. loads onto this object, which is only the throw-away
+     * dbo built for the delete confirmation, so overwriting its fields here is harmless
+     *
+     * @return bool true if the word is still referenced by another object
+     */
+    function is_in_use(): bool
+    {
+        $result = false;
+        // TODO Prio 2 make sure that the backend always updates the usage
+        if ($this->usage > 0) {
+            $result = true;
+        } elseif ($this->id() != 0) {
+            // $this->load_by_id_with_related($this->id());
+            if (($this->phr_lst != null and !$this->phr_lst->is_empty())
+                or ($this->val_lst != null and !$this->val_lst->is_empty())
+                or ($this->frm_lst != null and !$this->frm_lst->is_empty())) {
+                $result = true;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array parent url array extended with the plural and view of this word, without empty strings
+     */
+    function to_url_array(user_message $msg): array
+    {
+        $url_arr = parent::to_url_array($msg);
+        $url_arr[url_var::PLURAL] = $this->plural;
+        $url_arr[url_var::VIEW] = $this->view_id;
+        if ($this->impact > 0) {
+            $url_arr[url_var::IMPACT] = $this->impact;
+        }
+        return array_filter($url_arr, fn($val) => !is_null($val) && $val !== '');
+    }
+
+    /**
+     * @return array the ordered db field names of a word used for the change preview order
+     */
+    function sandbox_fld_order(): array
+    {
+        return word_fields::ALL_NAMES;
+    }
+
+    /**
+     * @return array all sandbox word db field names mapped to their url var key so that the change
+     *              preview can show any changed field; the keys match word_fields::ALL_NAMES
+     */
+    function db_fld_to_url(): array
+    {
+        return [
+            word_fields::FLD_NAME => url_var::NAME,
+            word_fields::FLD_PLURAL => url_var::PLURAL,
+            fields::FLD_DESCRIPTION => url_var::DESCRIPTION,
+            phrase_fields::FLD_TYPE => url_var::PHRASE_TYPE,
+            fields::FLD_VIEW => url_var::VIEW,
+            fields::FLD_USAGE => url_var::USAGE,
+            fields::FLD_IMPACT => url_var::IMPACT,
+            fields::FLD_EXCLUDED => url_var::EXCLUDED,
+            fields::FLD_SHARE => url_var::SHARE,
+            fields::FLD_PROTECT => url_var::PROTECTION,
+        ];
     }
 
     /**
      * set the vars of this object bases on the api json array
      * public because it is reused e.g. by the phrase group display object
      * @param array $json_array an api json message
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
         // get body from message
         $api_msg = new api_message();
         $json_array = $api_msg->validate($json_array);
 
-        $usr_msg = parent::api_mapper($json_array);
+        parent::api_mapper($json_array, $msg);
         if (array_key_exists(json_fields::PLURAL, $json_array)) {
-            $this->set_plural($json_array[json_fields::PLURAL]);
+            $this->plural = $json_array[json_fields::PLURAL];
         } else {
-            $this->set_plural(null);
+            $this->plural = null;
         }
-        if (array_key_exists(json_fields::PLURAL, $json_array)) {
-            $this->set_plural($json_array[json_fields::PLURAL]);
+        if (array_key_exists(json_fields::IMPACT, $json_array)) {
+            if ($json_array[json_fields::IMPACT] != null) {
+                $this->impact = $json_array[json_fields::IMPACT];
+            } else {
+                $this->impact = 0.0;
+            }
         } else {
-            $this->set_plural(null);
+            $this->impact = 0.0;
         }
-        if (array_key_exists(json_fields::PARENT, $json_array)) {
-            $this->set_parent($json_array[json_fields::PARENT]);
+        if (array_key_exists(json_fields::PARENT, $json_array) and is_array($json_array[json_fields::PARENT])) {
+            $phr = new phrase();
+            $phr->api_mapper($json_array[json_fields::PARENT], $msg);
+            $this->parent = $phr;
         } else {
-            $this->set_parent(null);
+            $this->parent = null;
         }
-        return $usr_msg;
+        if (array_key_exists(json_fields::VIEW, $json_array)) {
+            $this->view_id = $json_array[json_fields::VIEW];
+        }
+        if (array_key_exists(json_fields::PHRASES_RELATED, $json_array)) {
+            $value = $json_array[json_fields::PHRASES_RELATED];
+            if (is_array($value)) {
+                $lst = new phrase_list();
+                $lst->api_mapper($value);
+                $this->phr_lst = $lst;
+            } else {
+                $this->phr_lst = null;
+            }
+        } else {
+            $this->phr_lst = null;
+        }
+        if (array_key_exists(json_fields::VALUES, $json_array)) {
+            $value = $json_array[json_fields::VALUES];
+            if (is_array($value)) {
+                $lst = new value_list();
+                $lst->api_mapper($value);
+                $this->val_lst = $lst;
+            } else {
+                $this->val_lst = null;
+            }
+        } else {
+            $this->val_lst = null;
+        }
+        if (array_key_exists(json_fields::FORMULAS, $json_array)) {
+            $formula = $json_array[json_fields::FORMULAS];
+            if (is_array($formula)) {
+                $lst = new formula_list();
+                $lst->api_mapper($formula);
+                $this->frm_lst = $lst;
+            } else {
+                $this->frm_lst = null;
+            }
+        } else {
+            $this->frm_lst = null;
+        }
+        if (array_key_exists(json_fields::PARENT_FORMULAS, $json_array)
+            and is_array($json_array[json_fields::PARENT_FORMULAS])) {
+            $groups = [];
+            foreach ($json_array[json_fields::PARENT_FORMULAS] as $grp) {
+                $phr = new phrase();
+                $phr->api_mapper($grp[json_fields::PHRASE] ?? [], $msg);
+                $frm = new formula_list();
+                $frm->api_mapper($grp[json_fields::FORMULAS] ?? []);
+                $groups[] = ['phrase' => $phr, 'formulas' => $frm];
+            }
+            $this->parent_formulas = $groups;
+        } else {
+            $this->parent_formulas = null;
+        }
+        if (array_key_exists(json_fields::REFERENCES, $json_array)) {
+            $reference = $json_array[json_fields::REFERENCES];
+            if (is_array($reference)) {
+                $lst = new ref_list();
+                $lst->api_mapper($reference);
+                $this->ref_lst = $lst;
+            } else {
+                $this->ref_lst = null;
+            }
+        } else {
+            $this->ref_lst = null;
+        }
+        $this->suggested_parents = $json_array[json_fields::SUGGESTED_PARENTS] ?? [];
+        $this->suggest_steps = $json_array[json_fields::SUGGEST_STEPS] ?? [];
+        return $msg->is_ok();
     }
 
 
@@ -190,17 +444,229 @@ class word extends sandbox_code_id
     /**
      * create an api json array for the backend based on this frontend object
      * @return array the json message array to send the updated data to the backend
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+     * an array is used (instead of a string) to enable combinations of api_array($msg) calls
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
-        $vars = parent::api_array();
+        $vars = parent::api_array($typ_lst, $msg);
 
-        $vars[json_fields::PLURAL] = $this->plural();
+        // usage and impact are not included here because this system value is never updated by the frontend
+        $vars[json_fields::PLURAL] = $this->plural;
         if ($this->has_parent()) {
-            $vars[json_fields::PARENT] = $this->parent()->api_array();
+            $vars[json_fields::PARENT] = $this->parent->api_array($typ_lst, $msg);
         }
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        // usage and impact are included here because to allow
+        // at least admin users to overwrite the impact and usage via GUI
+        $vars[json_fields::IMPACT] = $this->impact;
+        $vars[json_fields::VIEW] = $this->view_id;
+        if ($this->phr_lst != null and !$this->phr_lst->is_empty()) {
+            $vars[json_fields::PHRASES_RELATED] = $this->phr_lst->api_array($typ_lst, $msg);
+        }
+        return $this->api_array_set($vars);
+    }
+
+
+    /*
+     * load
+     */
+
+    /**
+     * the add view of a new word filled with the suggestions of wikipedia, conceptnet and wikidata, so that
+     * the user can adjust and confirm them (the add word button of a search, see system_page::add_word_button);
+     * each source is asked in its own request, so that the loading text shows each step while the user waits;
+     * wikidata is asked for the groups only if conceptnet knows none
+     *
+     * @param array $url_array the url of the add view with the name of the new word
+     * @param user_message $msg with the requesting user and to tell the user which suggestion is missing
+     * @return array the url of the add view with the description, the reference rows and the triple rows
+     */
+    function suggestion_url(array $url_array, user_message $msg): array
+    {
+        $name = (string)($url_array[url_var::NAME] ?? '');
+        // the wikipedia page has an underscore for each space of the name e.g. "New_York"
+        $page_url = ref_types::WIKIPEDIA_PAGE_URL . str_replace(' ', '_', $name);
+        $wiki_step = $this->step_text(msg_id::SUGGEST_READ_WIKIPEDIA, $page_url);
+        $wiki = $this->suggestion_of(url_var::REFRESH_SUGGEST_WIKIPEDIA, $name, $wiki_step, $msg);
+        $this->description = $wiki->description;
+        $this->ref_lst = $wiki->ref_lst;
+        $cpn_step = $this->step_text(msg_id::SUGGEST_READ_CONCEPTNET, $name);
+        $cpn = $this->suggestion_of(url_var::REFRESH_SUGGEST_CONCEPTNET, $name, $cpn_step, $msg);
+        $this->add_suggested_refs($cpn);
+        $this->suggested_parents = $cpn->suggested_parents;
+        $this->suggest_steps = array_merge($wiki->suggest_steps, $cpn->suggest_steps);
+        $wd_id = $this->suggested_wikidata_id();
+        if ($this->suggested_parents == [] and $wd_id != '') {
+            $wd_step = $this->step_text(msg_id::SUGGEST_READ_WIKIDATA, ref_types::WIKIDATA_ITEM_URL . $wd_id);
+            $wd_data = [url_var::EXTERNAL_KEY => $wd_id];
+            $wd = $this->suggestion_of(url_var::REFRESH_SUGGEST_WIKIDATA, $name, $wd_step, $msg, $wd_data);
+            $this->suggested_parents = $wd->suggested_parents;
+            $this->suggest_steps = array_merge($this->suggest_steps, $wd->suggest_steps);
+        }
+        return $this->url_with_suggestions($url_array, $msg);
+    }
+
+    /**
+     * ask the backend for the suggestions of one source and show the steps below the loading text
+     *
+     * @param string $source the source of the suggestions e.g. url_var::REFRESH_SUGGEST_WIKIPEDIA
+     * @param string $name the name of the new word e.g. "Hamburg"
+     * @param string $read_step the step shown while the backend reads the source
+     * @param user_message $msg with the requesting user
+     * @param array $data more parameters of the request e.g. the wikidata id for the groups of wikidata
+     * @return word the word with the suggestions and the result steps of this source
+     */
+    private function suggestion_of(string $source, string $name, string $read_step, user_message $msg, array $data = []): word
+    {
+        rest_call::send_loading_text($read_step);
+        $api = new rest_call();
+        $data[url_var::REFRESH] = $source;
+        $wrd = new word();
+        $wrd->api_mapper($api->api_call_name($this->api_class(), $name, $msg, $data), $msg);
+        foreach ($wrd->suggest_steps as $step) {
+            rest_call::send_loading_text($step);
+        }
+        return $wrd;
+    }
+
+    /**
+     * @param msg_id $msg_id the text of the step e.g. msg_id::SUGGEST_READ_WIKIPEDIA
+     * @param string $name the url or the name of the step e.g. "https://en.wikipedia.org/wiki/Hamburg"
+     * @return string the translated step
+     */
+    private function step_text(msg_id $msg_id, string $name): string
+    {
+        global $mtr;
+        return new library()->msg_var_text([[$msg_id, [msg_id::VAR_NAME => $name]]], $mtr);
+    }
+
+    /**
+     * @param word $wrd the suggestions of a later source e.g. the conceptnet reference
+     * @return void
+     */
+    private function add_suggested_refs(word $wrd): void
+    {
+        foreach ($wrd->ref_lst?->lst() ?? [] as $ref) {
+            $this->ref_lst ??= new ref_list();
+            // the suggested references have no id yet, so they are no double of each other
+            $this->ref_lst->add_obj($ref, true);
+        }
+    }
+
+    /**
+     * @return string the wikidata id of the suggested wikidata reference e.g. "Q1055", empty if wikipedia names none
+     */
+    private function suggested_wikidata_id(): string
+    {
+        global $ui_sys;
+        $wd_type_id = $ui_sys->typ_lst_cache->ref_typ->id(ref_types::WIKIDATA);
+        return $this->ref_lst?->get_by_type_id($wd_type_id)?->external_key() ?? '';
+    }
+
+    /**
+     * public only so that the unit tests can check it with given suggestions (see word_ui_tests)
+     *
+     * @param array $url_array the url of the add view with the name of the new word
+     * @param user_message $msg to tell the user what has not been found
+     * @return array the add view url with the suggested description, references and 'is a' triples
+     */
+    function url_with_suggestions(array $url_array, user_message $msg): array
+    {
+        $result = $url_array;
+        // the add view and not the confirm, so that the user can adjust the suggestions first
+        unset($result[url_var::STEP]);
+        // a description that the user has entered already is never replaced
+        if (($result[url_var::DESCRIPTION] ?? '') == '' and ($this->description ?? '') != '') {
+            $result[url_var::DESCRIPTION] = $this->description;
+        }
+        $this->add_missing_suggestions((string)($url_array[url_var::NAME] ?? ''), $msg);
+        // array_merge would renumber the keys with only digits e.g. the exclusion
+        $result = array_replace($result, url_var::ref_row_url_array($this->suggested_ref_rows()));
+        $triple_rows = $this->suggested_triple_rows();
+        return array_replace($result,url_var::ref_row_url_array($triple_rows, [], url_var::TRIPLE_ROW));
+    }
+
+    /**
+     * tell the user on the add view what has not been found, because that explains an empty field, whereas
+     * the steps of the collection are shown only below the loading text (see suggestion_of); as one info,
+     * because the page shows one notification
+     *
+     * @param string $name the name of the new word e.g. "Hamburg"
+     * @param user_message $msg that gets what has not been found as one info with a line each
+     * @return void
+     */
+    private function add_missing_suggestions(string $name, user_message $msg): void
+    {
+        global $ui_sys;
+        $html = new html_base();
+        $missing = [];
+        $wiki_type_id = $ui_sys->typ_lst_cache->ref_typ->id(ref_types::WIKIPEDIA);
+        if ($this->ref_lst?->get_by_type_id($wiki_type_id) == null) {
+            $missing[] = msg_id::SUGGEST_WIKIPEDIA_MISSING;
+        }
+        if ($this->suggested_parents == []) {
+            $missing[] = msg_id::SUGGEST_PARENTS_MISSING;
+        }
+        // the backend names the result of each source, so without any step no source has been read at all
+        if ($this->suggest_steps == []) {
+            $missing = [msg_id::SUGGEST_NO_ANSWER];
+        }
+        $lines = array_map(fn($msg_id) => $html->esc($this->step_text($msg_id, $name)), $missing);
+        $msg->add_info_html(implode('<' . html_base::BR . '>', $lines));
+    }
+
+    /**
+     * @return array a reference row to add each suggested reference e.g. [1 => ['a' => 'a', 'lt' => 3, 'ek' => 'Hamburg']]
+     */
+    private function suggested_ref_rows(): array
+    {
+        $result = [];
+        foreach ($this->ref_lst?->lst() ?? [] as $ref) {
+            $result[count($result) + 1] = [
+                url_var::ACTION => url_var::CRUD_CREATE,
+                url_var::REF_TYPE => $ref->predicate_id(),
+                url_var::EXTERNAL_KEY => $ref->external_key(),
+            ];
+        }
+        return $result;
+    }
+
+    /**
+     * @return array a triple row to add "is a" each suggested parent e.g. [1 => ['a' => 'a', 'b' => 2, 'pt' => 'city']]
+     */
+    private function suggested_triple_rows(): array
+    {
+        global $ui_sys;
+        $is_a_id = $ui_sys->typ_lst_cache->vrb->id(verbs::IS);
+        $result = [];
+        foreach ($this->suggested_parents as $parent) {
+            $result[count($result) + 1] = [
+                url_var::ACTION => url_var::CRUD_CREATE,
+                url_var::VERB => $is_a_id,
+                url_var::PHRASE_TO => $parent,
+            ];
+        }
+        return $result;
+    }
+
+    /**
+     * load the word by id AND ask the backend to include the related-phrases view-model
+     * (the connecting triples in both directions, capped by the per-verb config limit)
+     * so the page-title renderer can produce the category subtitle below the heading
+     * (e.g. for "CHF": "is symbol for Swiss Franc"; for "Zurich": "is a city, canton, ...")
+     *
+     * Overrides the no-op base implementation by attaching the ?incl_related=1 URL flag
+     * to the REST GET call. The backend handler (api/word/index.php) translates that flag
+     * into api_types::INCL_RELATED via api_type_list::from_url_array(), which makes
+     * word::api_json_array() emit the phrases_related array (each entry carrying its
+     * connecting verb_id), and the frontend api_mapper picks it up into $this->phrases_related
+     *
+     * @param int|string $id the word id to load
+     * @param int $usr_id the id of the session user to load the word for, 0 for the default
+     * @return bool true on a successful load (mirrors load_by_id)
+     */
+    function load_by_id_with_related(int|string $id, user_message $msg, int $usr_id = 0): bool
+    {
+        return $this->load_by_id($id, $msg, [url_var::INCL_RELATED => url_var::TRUE], $usr_id);
     }
 
 
@@ -208,54 +674,37 @@ class word extends sandbox_code_id
      * set and get
      */
 
-    function set_plural(?string $plural): void
-    {
-        $this->plural = $plural;
-    }
-
-    function plural(): ?string
-    {
-        return $this->plural;
-    }
-
-    function set_parent(?phrase $parent): void
-    {
-        $this->parent = $parent;
-    }
-
-    function parent(): ?phrase
-    {
-        return $this->parent;
-    }
-
-    function set_view_id(?int $view_id): void
-    {
-        $msk = new view();
-        $msk->load_by_id($view_id);
-        $this->set_view($msk);
-    }
-
-    function set_view(?view $view): void
-    {
-        $this->msk = $view;
-    }
-
-    function view(): ?view
-    {
-        return $this->msk;
-    }
-
     /**
-     * @param string|null $code_id the code id of the phrase type
+     * @param string|null $code_id the code id of the phrase type, null to reset the type
+     * @param user_message $msg to report a missing type cache, without which the code id
+     *                          cannot be resolved to the type id
      */
-    function set_type(?string $code_id): void
+    function set_type(?string $code_id, user_message $msg): void
     {
-        global $phr_typ_cac;
         if ($code_id == null) {
             $this->set_type_id();
         } else {
-            $this->set_type_id($phr_typ_cac->id($code_id));
+            $phr_typ = type_lists::phrase_types($msg);
+            if ($phr_typ != null) {
+                $this->set_type_id($phr_typ->id($code_id));
+            }
         }
+    }
+
+    /**
+     * @return float the impact value as a function to overwrite the parent function
+     */
+    function impact(): float
+    {
+        return $this->impact;
+    }
+
+    /**
+     * @return string|null the plural string as a function to overwrite the parent function
+     */
+    function get_plural(): ?string
+    {
+        return $this->plural;
     }
 
 
@@ -294,35 +743,40 @@ class word extends sandbox_code_id
 
 
     /*
-     * load
-     */
-
-    /*
      * related
      */
 
     /**
-     * get the parent phrases of the given phrase
-     * if a phrase list is given get only the parent phrases within the list
-     * if no phrase list is given get the phrases from the api
-     * e.g. for Zurich the list is City and Canton based on a phrase list with City, Canton and Country
-     * but  for Zurich the list is City, Canton and Company based on a phrase list with Company, City, Canton and Country
-     * @param phrase_list|null $phr_lst
+     * get the parent phrases of this word e.g. for Zurich the city and the canton
+     * @param phrase_list|null $phr_lst optional pre-loaded list to filter against, avoiding an api call
      * @param int $levels the number of parent levels
-     * @return phrase_list
+     * @return phrase_list capped by the user-specific frontend config limit
      */
-    function parents(?phrase_list $phr_lst = null, int $levels = 1): phrase_list
+    function parents(user_message $msg, ?phrase_list $phr_lst = null, int $levels = 1): phrase_list
     {
-        $lst = new phrase_list();
-        $lst->load_related($this->phrase(), foaf_direction::UP);
-        return $lst;
+        return $this->phrase()->parents($msg, $phr_lst, $levels);
     }
 
-    function children(): phrase_list
+    /**
+     * get all child phrases of this word e.g. for city at least Zurich, Bern and Geneva
+     * @param phrase_list|null $phr_lst optional pre-loaded list to filter against, avoiding an api call
+     * @param int $levels the number of child levels
+     * @return phrase_list capped by the user-specific frontend config limit
+     */
+    function children(user_message $msg, ?phrase_list $phr_lst = null, int $levels = 1): phrase_list
     {
-        $lst = new phrase_list();
-        $lst->load_related($this->phrase(), foaf_direction::DOWN);
-        return $lst;
+        return $this->phrase()->children($msg, $phr_lst, $levels);
+    }
+
+    /**
+     * get the other phrases that share an "is a" parent with this word
+     * e.g. for "Euro" (which is a "currency") the Swiss franc and the US dollar
+     * @param phrase_list|null $phr_lst optional pre-loaded list to filter against, avoiding an api call
+     * @return phrase_list the sibling phrases without this word
+     */
+    function similar(user_message $msg, ?phrase_list $phr_lst = null): phrase_list
+    {
+        return $this->phrase()->similar($msg, $phr_lst);
     }
 
 
@@ -332,14 +786,35 @@ class word extends sandbox_code_id
 
     /**
      * display a word with a link to the main page for the word
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url parameters of the calling page, which become the back part of the link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
-    function name_link(?string $back = '', string $style = '', int $msk_id = views::WORD_ID): string
+    function name_link(
+        array  $url_arr = [],
+        string $style = '',
+        int|string $msk_id = views::WORD,
+        string $base_url = ''
+    ): string
     {
-        return parent::name_link($back, $style, $msk_id);
+        return parent::name_link($url_arr, $style, $msk_id, $base_url);
+    }
+
+    /**
+     * display a word in the plural with a link to the main page for the word
+     * @param string $lan the code of the user interface language e.g. "en"
+     * @returns string the html code
+     */
+    function name_link_plural(
+        string  $lan = languages::DEFAULT,
+        array   $url_arr = [],
+        string  $style = '',
+        int|string $msk_id = views::WORD,
+        string  $base_url = ''
+    ): string
+    {
+        return parent::name_link_plural($lan, $url_arr, $style, $msk_id, $base_url);
     }
 
 
@@ -348,49 +823,16 @@ class word extends sandbox_code_id
      */
 
     /**
-     * @return string the html code for a bottom
-     * to create a new word for the current user
-     */
-    function btn_add(string $back = ''): string
-    {
-        return parent::btn_add_sbx(
-            views::WORD_ADD,
-            msg_id::WORD_ADD,
-            $back);
-    }
-
-    /**
-     * @return string the html code for a bottom
-     * to change a word e.g. the name or the type
-     */
-    function btn_edit(string $back = ''): string
-    {
-        return parent::btn_edit_sbx(
-            views::WORD_EDIT,
-            msg_id::WORD_EDIT,
-            $back);
-    }
-
-    /**
-     * @return string the html code for a bottom
-     * to exclude the word for the current user
-     * or if no one uses the word delete the complete word
-     */
-    function btn_del(string $back = ''): string
-    {
-        return parent::btn_del_sbx(
-            views::WORD_DEL,
-            msg_id::WORD_DEL,
-            $back);
-    }
-
-    /**
+     * @param int $link_id the id of the triple that should be removed
+     * @param array $url_arr the url vars of the calling page for the back link
      * @returns string the html code to display a bottom to edit the word link in a table cell
      */
-    function btn_unlink(int $link_id, string $back = ''): string
+    function btn_unlink(int $link_id, array $url_arr = []): string
     {
-        $url = (new html_base())->url(rest_ctrl::LINK . rest_ctrl::REMOVE, $link_id, $this->id());
-        return (new button($url, $back))->del(msg_id::WORD_UNLINK);
+        // after the unlink the user returns to this word
+        $url = new html_base()->url_back(views::TRIPLE_DEL, $link_id,
+            [url_var::MASK => html_base::view_for_url(views::PHRASE), url_var::ID => $this->id()]);
+        return new button($url, $url_arr)->del(msg_id::WORD_UNLINK);
     }
 
 
@@ -403,16 +845,18 @@ class word extends sandbox_code_id
      * to prevent type changes of internal formula words
      * as a second line of defence
      * @param string $form the name of the html form
+     * @param string $style the CSS style that should be used
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
      * @return string the html code to select the phrase type
      */
-    function dsp_type_selector(string $form): string
+    function dsp_type_selector(string $form, user_message $msg, string $style = '', ?type_lists $typ_lst = null): string
     {
-        global $phr_typ_cac;
         $result = '';
-        if ($phr_typ_cac->code_id($this->type_id()) == phrase_type::FORMULA_LINK) {
-            $result .= ' type: ' . $phr_typ_cac->name($this->type_id());
+        $phr_typ = type_lists::phrase_types($msg);
+        if ($phr_typ?->get_code_id($this->type_id($msg)) == phrase_types::FORMULA_LINK) {
+            $result .= ' type: ' . $phr_typ->name($this->type_id($msg));
         } else {
-            $result .= $this->phrase_type_selector($form);
+            $result .= $this->phrase_type_selector($form, $msg, $typ_lst);
         }
         return $result;
     }
@@ -421,16 +865,27 @@ class word extends sandbox_code_id
      * create the HTML code to select a phrase type
      * and select the phrase type of this word
      * @param string $form the name of the html form
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
      * @return string the html code to select the phrase type
      */
-    public function phrase_type_selector(string $form): string
+    public function phrase_type_selector(string $form, user_message $msg, ?type_lists $typ_lst): string
     {
-        global $html_phrase_types;
-        $used_phrase_id = $this->type_id();
-        if ($used_phrase_id == null) {
-            $used_phrase_id = $html_phrase_types->default_id();
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list,
+        // like dsp_type_selector above which reads $ui_sys->typ_lst_cache directly
+        if ($typ_lst == null) {
+            log_err_msg_ui('type list cache missing, falling back to the request cache', $msg);
+            $typ_lst = $ui_sys->typ_lst_cache;
         }
-        return $html_phrase_types->selector($form, $used_phrase_id);
+        // e.g. a cache that has not got the phrase types from the backend, which the user cannot fix
+        if (!$typ_lst->has_phrase_types()) {
+            log_err_msg_ui('the phrase types are missing in the type list cache, so the phrase type of '
+                . $this->name() . ' cannot be selected', $msg);
+            $result = '';
+        } else {
+            $result = $this->type_selector_with_pre($typ_lst->phr_typ, $form, $this->type_id($msg));
+        }
+        return $result;
     }
 
 
@@ -439,13 +894,13 @@ class word extends sandbox_code_id
      */
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
      * @returns string the word as a table cell
      */
-    function th(string $back = '', string $style = ''): string
+    function th(array $url_arr = [], string $style = ''): string
     {
-        return (new html_base)->th($this->name_link($back, $style));
+        return (new html_base)->th($this->name_link($url_arr, $style));
     }
 
     /**
@@ -453,17 +908,17 @@ class word extends sandbox_code_id
      */
     function tr(): string
     {
-        return (new html_base())->tr($this->td());
+        return new html_base()->tr($this->td());
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
      * @returns string the word as a table cell
      */
-    function td(string $back = '', string $style = '', int $intent = 0): string
+    function td(array $url_arr = [], string $style = '', int $intent = 0): string
     {
-        $cell_text = $this->name_link($back, $style);
+        $cell_text = $this->name_link($url_arr, $style);
         return (new html_base)->td($cell_text, '', $intent);
     }
 
@@ -500,12 +955,12 @@ class word extends sandbox_code_id
      */
 
     /**
-     * @param back_trace $back the last changes to allow undo actions by the user
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return string with the HTML code to show the last changes of the view of this word
      */
-    function log_view(back_trace $back): string
+    function log_view(array $url_arr = []): string
     {
-        $log_dsp = new change_log_named();
+        $log_ui = new change_log_named();
         return '';
     }
 
@@ -521,14 +976,14 @@ class word extends sandbox_code_id
      *
      * @param string $type the ENUM string of the fixed type
      * @returns bool true if the word has the given type
-     * TODO Switch to php 8.1 and real ENUM
+     * TODO Prio 2 Switch to php 8.1 and real ENUM
      */
-    function is_type(string $type): bool
+    function is_type(string $type, user_message $msg): bool
     {
-        global $phr_typ_cac;
         $result = false;
-        if ($this->type_id() != Null) {
-            if ($this->type_id() == $phr_typ_cac->id($type)) {
+        $phr_typ = type_lists::phrase_types($msg);
+        if ($this->type_id($msg) != Null and $phr_typ != null) {
+            if ($this->type_id($msg) == $phr_typ->id($type)) {
                 $result = true;
             }
         }
@@ -538,64 +993,102 @@ class word extends sandbox_code_id
     /**
      * @return bool true if the word has the type "time" e.g. "2022 (year)"
      */
-    function is_time(): bool
+    function is_time(user_message $msg): bool
     {
-        return $this->is_type(phrase_type::TIME);
+        return $this->is_type(phrase_types::TIME, $msg);
+    }
+
+    /**
+     * @return bool true if the word says how a number has been found e.g. "assumed" or "modelled"
+     */
+    function is_quality(user_message $msg): bool
+    {
+        return $this->is_type(phrase_types::VALUE_QUALITY, $msg);
     }
 
     /**
      * @return bool true if the word has the type "time" e.g. "monthly"
      */
-    function is_time_jump(): bool
+    function is_time_jump(user_message $msg): bool
     {
-        return $this->is_type(phrase_type::TIME_JUMP);
+        return $this->is_type(phrase_types::TIME_JUMP, $msg);
     }
 
     /**
-     * @return bool true if the word has the type "measure" (e.g. "meter" or "CHF")
+     * @return bool true if the word has the type "measure unit" (e.g. "metre" or "CHF")
      * in case of a division, these words are excluded from the result
      * in case of add, it is checked that the added value does not have a different measure
      */
-    function is_measure(): bool
+    function is_measure(user_message $msg): bool
     {
-        return $this->is_type(phrase_type::MEASURE);
+        return $this->is_type(phrase_types::MEASURE, $msg);
+    }
+
+    /**
+     * @return bool true if the word has the type "information" (e.g. "1967 (year of definition)")
+     * if used for a value these phrases are shown only as a tooltip
+     */
+    function is_info(user_message $msg): bool
+    {
+        return $this->is_type(phrase_types::INFO, $msg);
     }
 
     /**
      * @return bool true if the word has the type "scaling" (e.g. "million", "million" or "one"; "one" is a hidden scaling type)
      */
-    function is_scaling(): bool
+    function is_scaling(user_message $msg): bool
     {
         $result = false;
-        if ($this->is_type(phrase_type::SCALING)
-            or $this->is_type(phrase_type::SCALING_HIDDEN)) {
+        if ($this->is_type(phrase_types::SCALING, $msg)
+            or $this->is_type(phrase_types::SCALING_HIDDEN, $msg)) {
             $result = true;
         }
         return $result;
     }
 
     /**
-     * @return bool true if the word has the type "scaling_percent" (e.g. "percent")
+     * @return bool true if the word has the type "percent" (e.g. "percent")
      */
-    function is_percent(): bool
+    function is_percent(user_message $msg): bool
     {
-        return $this->is_type(phrase_type::PERCENT);
+        return $this->is_type(phrase_types::PERCENT, $msg);
+    }
+
+    /**
+     * @return bool true if the word has the type "factor" (e.g. "factor")
+     */
+    function is_factor(user_message $msg): bool
+    {
+        return $this->is_type(phrase_types::FACTOR, $msg);
+    }
+
+    /**
+     * @return bool true if the word names what is measured (e.g. "GDP"), which is no unit
+     */
+    function is_measure_non_unit(user_message $msg): bool
+    {
+        return $this->is_type(phrase_types::MEASURE_NON_UNIT, $msg);
+    }
+
+    /**
+     * @param user_message $msg to report a missing phrase type list
+     * @return bool true if the word says how a number has been found e.g. "assumed"
+     */
+    function is_value_quality(user_message $msg): bool
+    {
+        return $this->is_type(phrase_types::VALUE_QUALITY, $msg);
     }
 
     /**
      * @return bool true if the word is normally not shown to the user e.g. scaling of one is assumed
      */
-    function is_hidden(): bool
+    function is_hidden(user_message $msg): bool
     {
-        $result = false;
-        if ($this->is_type(phrase_type::SCALING_HIDDEN)) {
-            $result = true;
-        }
-        return $result;
+        return $this->is_type(phrase_types::SCALING_HIDDEN, $msg);
     }
 
     /*
-     * TODO deprecate the following functions
+     * TODO Prio 2 deprecate the following functions
      */
 
 
@@ -606,11 +1099,11 @@ class word extends sandbox_code_id
     /**
      * display a word as the view header
      * @param phrase|null $is_part_of the word group as a hint to the user
-     *        e.g. City Zurich because in many cases if just the word Zurich is given the assumption is,
-     *             that the Zurich (City) is the phrase to select
+     *        e.g. city Zurich because in many cases if just the word Zurich is given the assumption is,
+     *             that the Zurich (city) is the phrase to select
      * @returns string the HTML code to display a word
      */
-    function header(?phrase $is_part_of = null): string
+    function header(user_message $msg, ?phrase $is_part_of = null): string
     {
         $html = new html_base();
 
@@ -621,311 +1114,127 @@ class word extends sandbox_code_id
         } else {
             // load the word parameters if not yet done
             if ($this->name == "") {
-                log_err('Name for word with id ' . $this->id() . ' is empty', 'word_dsp->dsp_header');
+                log_err('Name for word with id ' . $this->id() . ' is empty', 'word_ui->ui_header');
             }
 
             //$default_view_id = cl(DBL_VIEW_WORD);
             $title = '';
             if ($is_part_of != null) {
                 if ($is_part_of->name() <> '' and $is_part_of->name() <> 'not set') {
-                    $url = $html->url(rest_ctrl::VIEW, $is_part_of->id(), '', api::URL_VAR_WORDS);
+                    $url = $is_part_of->phrase_page_url();
                     $title .= ' (' . $html->ref($url, $is_part_of->name()) . ')';
                 }
             }
-            $url = $html->url(rest_ctrl::WORD . rest_ctrl::UPDATE, $this->id(), $this->id());
-            $title .= $html->ref($url, $html->span($this->name(), styles::STYLE_GLYPH), 'Rename word');
+            $url = $this->url_edit($msg);
+            $title .= $html->ref($url, $html->span($html->esc($this->name()), styles::STYLE_GLYPH), 'Rename word', '', true);
             $result .= $html->dsp_text_h1($title);
         }
 
         return $result;
     }
 
-    /*
-     * TODO to be replaced by a system view
-     */
-
     /**
-     * HTML code to edit all word fields
-     * @param string $dsp_graph the html code of the related phrases
-     * @param string $dsp_log the html code of the change log
-     * @param string $dsp_frm the html code of the linked formulas
-     * @param string $dsp_type the html code of the type selector formulas
-     * @param string $back the html code to be opened in case of a back action
-     * @return string the html code to display the edit page
+     * the url to open the edit (change) word view, including the '8'-prefixed baseline
+     * of the current database field values so that on save only the fields the user
+     * actually changed are written and a concurrent change by another user is not
+     * overwritten. See docs/llm/state-and-messages.md.
+     * the '9'-prefixed back params point to the word default view so the edit mask
+     * can return to the word e.g. on cancel or if the pod blocks the change of an ip user
+     *
+     * @return string the url to the change word view e.g. /http/view.php?m=3&id=1&9m=90&9id=1&8k=USD&8o=...
      */
-    function form_edit(string $dsp_graph, string $dsp_log, string $dsp_frm, string $dsp_type, string $back = ''): string
+    private function url_edit(user_message $msg): string
     {
         $html = new html_base();
-        $result = '';
-
-        if ($this->id() > 0) {
-            $header = $html->text_h2('Change "' . $this->name . '"');
-            $hidden_fields = $html->form_hidden("id", $this->id());
-            $hidden_fields .= $html->form_hidden("back", $back);
-            $hidden_fields .= $html->form_hidden("confirm", '1');
-            $detail_fields = $dsp_frm;
-            $detail_fields .= $html->form_text("plural", $this->plural());
-            $detail_fields .= $html->form_text("description", $this->description());
-            $detail_fields .= $dsp_type;
-            $detail_row = $html->fr($detail_fields) . '<br>';
-            $result = $header
-                . $html->form(views::WORD_EDIT, $hidden_fields . $detail_row)
-                . '<br>' . $dsp_graph;
+        $url = $html->url_with_back(
+            $html->url_back(views::WORD_EDIT, $this->id()),
+            [url_var::MASK => html_base::view_for_url(views::WORD), url_var::ID => $this->id()]
+        );
+        $pre = $html->pre_url_part([
+            url_var::NAME => $this->name(),
+            url_var::PLURAL => $this->plural,
+            url_var::DESCRIPTION => $this->get_description(),
+            url_var::PHRASE_TYPE => $this->type_id($msg),
+        ]);
+        if ($pre != '') {
+            $url .= '&' . $pre;
         }
-
-        $result .= $dsp_log;
-
-        return $result;
+        return $url;
     }
 
-
-    /**
-     * @return string HTML code to edit all word fields
-     */
-    function dsp_add(int $wrd_id, int $wrd_to, int $vrb_id, $back): string
-    {
-        log_debug('word_dsp->dsp_add ' . $this->dsp_id() . ' or link the existing word with id ' . $wrd_id . ' to ' . $wrd_to . ' by verb ' . $vrb_id . ' (called by ' . $back . ')');
-        $result = '';
-        $html = new html_base();
-
-        $form = "word_add";
-        $result .= $html->dsp_text_h2('Add a new word');
-        $result .= $html->dsp_form_start($form);
-        $result .= $html->dsp_form_hidden("back", $back);
-        $result .= $html->dsp_form_hidden("confirm", '1');
-        $result .= '<div class="form-row">';
-        $result .= $html->dsp_form_text("word_name", $this->name, "Name:", view_styles::COL_SM_4);
-        $result .= $this->dsp_type_selector($form, view_styles::COL_SM_4);
-        $result .= $this->selector_add($wrd_id, $form, "form-row") . ' ';
-        $result .= '</div>';
-        $result .= 'which ';
-        $result .= '<div class="form-row">';
-        $result .= $this->selector_link($vrb_id, $form, $back);
-        $result .= $this->selector_word($wrd_to, 0, $form);
-        $result .= '</div>';
-        $result .= $html->dsp_form_end('', $back);
-
-        log_debug('word_dsp->dsp_add ... done');
-        return $result;
-    }
-
-    /**
-     * HTML code to edit all word fields
-     */
-    function dsp_edit(string $back = ''): string
-    {
-        $cfg = new config();
-        $row_limit = $cfg->get_by([words::ROW, words::LIMIT]);
-        $html = new html_base();
-        $phr_lst_up = $this->parents();
-        $phr_lst_down = $this->children();
-        $dsp_graph = $phr_lst_up->dsp_graph($this->phrase(), $back);
-        $dsp_graph .= $phr_lst_down->dsp_graph($this->phrase(), $back);
-        $wrd_dsp = $this;
-        // collect the display code for the user changes
-        $dsp_log = '';
-        $changes = $this->dsp_hist(1, $row_limit, '', $back);
-        if (trim($changes) <> "") {
-            $dsp_log .= $html->dsp_text_h3("Latest changes related to this word", "change_hist");
-            $dsp_log .= $changes;
-        }
-        $changes = $this->dsp_hist_links(0, $row_limit, '', $back);
-        if (trim($changes) <> "") {
-            $dsp_log .= $html->dsp_text_h3("Latest link changes related to this word", "change_hist");
-            $dsp_log .= $changes;
-        }
-        return $wrd_dsp->form_edit(
-            $dsp_graph,
-            $dsp_log,
-            $this->dsp_formula($back),
-            $this->dsp_type_selector(views::WORD_EDIT, $back),
-            $back);
-    }
 
     /*
      * to review
      */
 
-    function dsp_graph(foaf_direction $direction, verb_list $link_types, string $back = ''): string
+    function dsp_graph(foaf_direction $direction, user_message $msg, verb_list $link_types, array $url_arr = []): string
     {
-        return $this->phrase()->dsp_graph($direction, $link_types, $back);
+        return $this->phrase()->dsp_graph($direction, $msg, $link_types, $url_arr);
     }
 
-    /**
-     * returns the html code to select a word link type
-     * database link must be open
-     * TODO: similar to verb->dsp_selector maybe combine???
-     */
-    function selector_link($id, $form, $back): string
-    {
-        /*
-        log_debug('verb id ' . $id);
-        global $db_con;
-
-        $result = '';
-
-        $sql_name = "";
-        if ($db_con->get_type() == sql_db::POSTGRES) {
-            $sql_name = "CASE WHEN (name_reverse  <> '' IS NOT TRUE AND name_reverse <> verb_name) THEN CONCAT(verb_name, ' (', name_reverse, ')') ELSE verb_name END AS name";
-        } elseif ($db_con->get_type() == sql_db::MYSQL) {
-            $sql_name = "IF (name_reverse <> '' AND name_reverse <> verb_name, CONCAT(verb_name, ' (', name_reverse, ')'), verb_name) AS name";
-        } else {
-            log_err('Unknown db type ' . $db_con->get_type());
-        }
-        $sql_avoid_code_check_prefix = "SELECT";
-        $sql = $sql_avoid_code_check_prefix . " * FROM (
-            SELECT verb_id AS id, 
-                   " . $sql_name . ",
-                   words
-              FROM verbs 
-      UNION SELECT verb_id * -1 AS id, 
-                   CONCAT(name_reverse, ' (', verb_name, ')') AS name,
-                   words
-              FROM verbs 
-             WHERE name_reverse <> '' 
-               AND name_reverse <> verb_name) AS links
-          ORDER BY words DESC, name;";
-        $sel = new html_selector;
-        $sel->form = $form;
-        $sel->name = 'verb';
-        $sel->sql = $sql;
-        $sel->selected = $id;
-        $sel->dummy_text = '';
-        */
-        global $usr;
-        global $html_verbs;
-        // TODO add $id to the parameters
-        $result = $html_verbs->selector($form);
-
-        if ($usr->is_admin()) {
-            // admin users should always have the possibility to create a new link type
-            $result .= \html\btn_add('add new link type', '/http/verb_add.php?back=' . $back);
-        }
-
-        return $result;
-    }
-
-    /**
-     * to select an existing word to be added
-     */
-    private function selector_add($id, $form, $bs_class): string
-    {
-        $pattern = '';
-        $phr_lst = new word_list();
-        $phr_lst->load_like($pattern);
-        $field_name = 'add';
-        $label = "Word:";
-        //$sel->bs_class = $bs_class;
-        //$sel->dummy_text = '... or select an existing word to link it';
-        return $phr_lst->selector($form, $id, $field_name, $label, '');
-    }
 
     /*
-     * select
+     * selectors
      */
 
     /**
-     * TODO review
-     *
-     * select a phrase based on a given context
-     *
-     * @param string $name the unique name inside the form for this selector
+     * create the HTML code to select a view
      * @param string $form the name of the html form
-     * @param string $label the text show to the user
-     * @param string $col_class the formatting code to adjust the formatting
-     * @param int $selected the id of the preselected phrase
-     * @param string $pattern the pattern to filter the phrases
-     * @param phrase|null $phr the context to select the phrases, which is until now just the phrase
-     * @return string the html code to select a phrase
+     * @param view_list $msk_lst with the suggested views
+     * @param string $name the unique html field name for the selection of the view
+     * @return string the html code to select a view
      */
-    public function phrase_selector_old(
+    public function phrase_selector(
+        phrase_list $phr_lst,
         string      $name,
         string      $form,
-        string      $label = '',
-        string      $col_class = '',
-        int         $selected = 0,
+        ?int        $selected = null,
         string      $pattern = '',
-        ?phrase $phr = null
+        msg_id      $label_id = msg_id::FORM_SELECT_PHRASE,
+        string      $style = view_styles::COL_SM_4
     ): string
     {
-        $result = '';
-        $phr_lst = new phrase_list();
-        if ($pattern != '') {
-            $phr_lst->load_like($pattern);
-            $result = $phr_lst->selector($form, $selected, $name, $label, view_styles::COL_SM_4, html_selector::TYPE_DATALIST);
-        } else {
-            $result = $this->name();
-        }
-        return $result;
+        return $phr_lst->selector($form, $selected, $name, $label_id, $style, html_selector::TYPE_DATALIST);
     }
 
     /**
-     * @returns string the html code to select a word
+     * @param view_list $msk_lst with the suggested views
+     * @param string $name the unique html field name for the selection of the view
+     * @return string the html code to select a view
      */
-    function selector_word(int $id, int $pos, string $form_name): string
+    public function view_selector(
+        string       $form,
+        view_list    $msk_lst,
+        user_message $msg,
+        string       $name = url_var::VIEW,
+        msg_id       $msg_id = msg_id::FORM_SELECT_VIEW
+    ): string
     {
-        $pattern = '';
-        $phr_lst = new word_list();
-        $phr_lst->load_like($pattern);
-
-        if ($pos > 0) {
-            $field_name = "word" . $pos;
-        } else {
-            $field_name = "word";
+        $view_id = $this->view_id();
+        if ($view_id == null) {
+            $view_id = $msk_lst->default_id($this);
         }
-        return $phr_lst->selector($form_name, $id, $field_name, '');
+        $msk_lst = $msk_lst->ex_system($msg);
+        $msk_lst = $msk_lst->ex_non_phrase($msg);
+        // the opening view is sent as the pre value so the confirm view can show the existing view
+        $sel_html = $msk_lst->selector($form, $view_id, $name, $msg_id);
+        return $this->add_pre_value($sel_html, $name, (string)$view_id);
     }
 
-    /**
-     * display the history of a word
-     * maybe move this to a new object user_log_display
-     * because this is very similar to a value linked function
+
+    /*
+     * fixed
      */
-    function dsp_hist(int $page = 1, int $size = 20, string $call = '', string $back = ''): string
+
+    // TODO Prio 1 review because is it really needed?
+    function math(): word
     {
-        $log_dsp = new user_log_display();
-        return $log_dsp->dsp_hist(word::class, $this->id(), $size, $page, '', null);
+        $wrd = new word();
+        $wrd->id = words::MATH_ID;
+        $wrd->name = words::MATH;
+        return $wrd;
     }
 
-    /**
-     * display the history of a word
-     */
-    function dsp_hist_links($page, $size, $call, $back): string
-    {
-        log_debug($this->id() . ",size" . $size . ",b" . $size);
-        $result = ''; // reset the html code var
-
-        $log_dsp = new user_log_display();
-        $log_dsp->id = $this->id();
-        $log_dsp->type = word::class;
-        $log_dsp->page = $page;
-        $log_dsp->size = $size;
-        $log_dsp->call = $call;
-        $log_dsp->back = $back;
-        $result .= $log_dsp->dsp_hist_links();
-
-        log_debug('done');
-        return $result;
-    }
-
-    function dsp_formula(string $back = ''): string
-    {
-        global $phr_typ_cac;
-        $html = new html_base();
-
-        $result = '';
-        if ($this->type_id() == $phr_typ_cac->id(phrase_type::FORMULA_LINK)) {
-            $result .= $html->dsp_form_hidden("name", $this->name);
-            $result .= '  to change the name of "' . $this->name . '" rename the ';
-            $frm = new formula();
-            $frm->load_by_name($this->name());
-            $result .= $frm->name_link($back);
-            $result .= '.<br> ';
-        } else {
-            $result .= $html->dsp_form_text("name", $this->name, "Name:", view_styles::COL_SM_4);
-        }
-        return $result;
-    }
 
     /*
      * internal
@@ -933,7 +1242,7 @@ class word extends sandbox_code_id
 
     private function has_parent(): bool
     {
-        if ($this->parent() == null) {
+        if ($this->parent == null) {
             return false;
         } else {
             return true;

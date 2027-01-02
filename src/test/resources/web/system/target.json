@@ -284,7 +284,7 @@
       },
       {
         "id": 2,
-        "code_id": "view_select",
+        "code_id": "select_view",
         "name": "view selector",
         "comment": "to select an existing mask e.g. to set the default view"
       },
@@ -316,7 +316,7 @@
         "id": 7,
         "code_id": "word_list_up",
         "name": "word list up",
-        "comment": "Show a list of words related with a specified verb e.g. for the triple <Canton of Zurich> show the word <canton>, because they are linked with verb <is a>"
+        "comment": "Show a list of words related with a specified verb e.g. for the triple <canton of Zurich> show the word <canton>, because they are linked with verb <is a>"
       },
       {
         "id": 8,
@@ -328,7 +328,7 @@
         "id": 9,
         "code_id": "word_list_down",
         "name": "word list down",
-        "comment": "Show a list of words related with a specified verb e.g. for word <canton> list <Canton of Zurich> and others, because they are linked with verb <is a>"
+        "comment": "Show a list of words related with a specified verb e.g. for word <canton> list <canton of Zurich> and others, because they are linked with verb <is a>"
       },
       {
         "id": 10,
@@ -356,20 +356,20 @@
       },
       {
         "id": 14,
-        "code_id": "xml_export",
-        "name": "XML export",
+        "code_id": "export_xml",
+        "name": "Export XML",
         "comment": "offer to configure and start the XML export of a phrase and all related words, numbers and formulas"
       },
       {
         "id": 15,
-        "code_id": "csv_export",
-        "name": "CSV export",
+        "code_id": "export_csv",
+        "name": "Export CSV",
         "comment": "to define the main phrase, the column and row for the CSV export"
       },
       {
         "id": 16,
-        "code_id": "json_export",
-        "name": "JSON Export",
+        "code_id": "export_json",
+        "name": "Export JSON",
         "comment": "To start or configure the JSON export"
       },
       {
@@ -556,7 +556,7 @@
         "id": 3,
         "code_id": "de",
         "name": "German",
-        "comment": "a normal translation to German"
+        "comment": "a translation to standard German"
       }
     ],
     "language_forms": [
@@ -567,7 +567,7 @@
         "comment": ""
       }
     ],
-    "sys_log_stati": [
+    "sys_log_statuum": [
       {
         "id": 1,
         "code_id": "new",
@@ -1212,7 +1212,7 @@
         "id": 2,
         "code_id": "is",
         "name": "is a",
-        "comment": "the main child to parent relation e.g. Zurich is a Canton. The reverse is valid and usually plural is used e.g. Cantons are Zurich, Bern, ..."
+        "comment": "the main child to parent relation e.g. Zurich is a canton. The reverse is valid and usually plural is used e.g. cantons are Zurich, Bern, ..."
       },
       {
         "id": 3,

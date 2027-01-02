@@ -1,4 +1,1 @@
-PREPARE triple_delete_excluded_user (bigint) AS
-    DELETE FROM user_triples
-          WHERE triple_id = $1
-            AND excluded = 1;
+PREPARE triple_delete_excluded_user (bigint) AS DELETE FROM user_triples WHERE triple_id = $1 AND language_id = 1 AND excluded = 1; 

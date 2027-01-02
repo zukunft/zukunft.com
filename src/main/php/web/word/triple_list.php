@@ -2,8 +2,8 @@
 
 /*
 
-    web/word/triple_list_dsp.php - a list function to create the HTML code to display a triple list
-    ----------------------------
+    web/word/triple_list.php - a list function to create the HTML code to display a triple list
+    ------------------------
 
     This file is part of zukunft.com - calc with words
 
@@ -29,35 +29,47 @@
 
 */
 
-namespace html\word;
+namespace Zukunft\ZukunftCom\main\php\web\word;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'list_dsp.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::SANDBOX . 'ListBase.php';
+// only used by instanceof, which needs no loaded class
+//include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
-include_once html_paths::SANDBOX . 'list_dsp.php';
+include_once html_paths::SANDBOX . 'ListBase.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::VERB . 'verb.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'triple_list.php';
-include_once paths::SHARED_ENUM . 'foaf_direction.php';
-include_once paths::SHARED_TYPES . 'phrase_type.php';
-include_once paths::SHARED_TYPES . 'verbs.php';
+include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'phrase_types.php';
+include_once html_paths::SHARED_TYPES . 'verbs.php';
 
-use html\html_base;
-use html\phrase\phrase_list as phrase_list_dsp;
-use html\sandbox\list_dsp;
-use html\styles;
-use html\user\user_message;
-use html\word\triple as triple_dsp;
-use html\word\triple_list as triple_list_dsp;
-use shared\enum\foaf_direction;
-use shared\types\phrase_type as phrase_type_shared;
-use shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
+use Zukunft\ZukunftCom\main\php\web\sandbox\ListBase;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\verb\verb;
+use Zukunft\ZukunftCom\main\php\web\word\triple as triple_ui;
+use Zukunft\ZukunftCom\main\php\web\word\triple_list as triple_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 
-class triple_list extends list_dsp
+class triple_list extends ListBase
 {
+
+    // the loops over many triples e.g. of the verb page, which the test log names while they run (step_progress)
+    const string STEP_BY_VERB = 'triples of a verb';
+    const string STEP_NAMES = 'triple names';
+
 
     /*
      * set and get
@@ -70,7 +82,31 @@ class triple_list extends list_dsp
      */
     function api_mapper(array $json_array): user_message
     {
-        return parent::api_mapper_list($json_array, new triple_dsp());
+        return parent::api_mapper_list($json_array, new triple_ui());
+    }
+
+
+    /*
+     * filter
+     */
+
+    /**
+     * select the references that are linked to the given phrase
+     * @param verb|null $vrb
+     * @return triple_list
+     */
+    function get_by_verb(verb|null $vrb, user_message $msg): triple_list
+    {
+        $trp_lst = new triple_list();
+        if ($vrb != null) {
+            foreach ($this->lst() as $trp) {
+                $this->step_progress(self::STEP_BY_VERB);
+                if ($trp->has_verb($vrb)) {
+                    $trp_lst->add($trp, $msg);
+                }
+            }
+        }
+        return $trp_lst;
     }
 
 
@@ -79,185 +115,81 @@ class triple_list extends list_dsp
      */
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * the names are separated by a blank and not by a comma, because each name is already a link
+     * and so stands out on its own, whereas a comma between two links adds a line to the page
+     *
+     * @param array $url_arr the url parameters of the calling page, which become the back part of the links
+     * @param int|null $limit the max number of triples to show, null for all of them
      * @return string with a list of the triple names with html links
      * ex. names_linked
      */
-    function display(string $back = ''): string
+    function display(user_message $msg, array $url_arr = [], ?int $limit = null): string
     {
-        return implode(', ', $this->names_linked($back));
+        $names = $this->names_linked($msg, $url_arr);
+        $result = implode(' ', array_slice($names, 0, $limit ?? count($names)));
+        // never cut silently: tell the user that the list continues, but without a number, because
+        // the list itself is already cut by the read limit (see cfg/verb/verb::triples_read_limit)
+        // and so the true number of the remaining triples is not known here
+        if ($limit != null and count($names) > $limit) {
+            $result .= ' ' . msg_id::THREE_POINTS->text();
+        }
+        return $result;
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return array with a list of the triple names with html links
      */
-    function names_linked(string $back = ''): array
+    function names_linked(user_message $msg, array $url_arr = []): array
     {
         $result = array();
-        foreach ($this->lst() as $wrd) {
-            if (!$wrd->is_hidden()) {
-                $result[] = $wrd->name_linked($back);
+        foreach ($this->lst() as $trp) {
+            $this->step_progress(self::STEP_NAMES);
+            if (!$trp->is_hidden($msg)) {
+                $result[] = $trp->name_link($url_arr);
             }
         }
         return $result;
+    }
+
+    /**
+     * name the loop that runs, so that the test log gets a line while a long list is looped (data_object::progress)
+     *
+     * @param string $step the name of the loop e.g. self::STEP_NAMES
+     * @return void
+     */
+    private function step_progress(string $step): void
+    {
+        global $ui_sys;
+        if ($ui_sys instanceof data_object) {
+            $ui_sys->progress($step);
+        }
     }
 
     /**
      * show all triples of the list as table row (ex display)
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param bool $add_btn set to true for eas allow of similar triples
      * @return string the html code with all triples of the list
      */
-    function tbl(string $back = '', bool $add_btn = false): string
+    function tbl(user_message $msg, array $url_arr = [], bool $add_btn = false): string
     {
         $html = new html_base();
         $cols = '';
         $last_trp = null;
-        // TODO check if and why the next line makes sense
+        // TODO Prio 2 check if and why the next line makes sense
         // $cols = $html->td('');
         foreach ($this->lst() as $trp) {
-            $lnk = $trp->name_link($back);
+            $lnk = $trp->name_link($url_arr);
             $cols .= $html->td($lnk);
             $last_trp = $trp;
         }
         if ($add_btn) {
-            $add_trp = $this->suggested();
-            $add_url = $add_trp->btn_add($back);
+            $add_trp = $this->suggested($msg);
+            $add_url = $add_trp->btn_add($url_arr);
             $cols .= $html->td($add_url);
         }
         return $html->tbl($html->tr($cols), styles::STYLE_BORDERLESS);
-    }
-
-    /**
-     * TODO move the relevant parts to other functions
-     * shows all words the link to the given word
-     * returns the html code to select a word that can be edited
-     */
-    function graph(string $back = ''): string
-    {
-        global $vrb_cac;
-
-        $html = new html_base();
-        $result = '';
-
-        // check the all minimal input parameters
-        if (isset($this->wrd)) {
-            log_debug('graph->display for ' . $this->wrd->name() . ' called from ' . $back);
-        }
-        $prev_verb_id = 0;
-
-        // loop over the graph elements
-        foreach (array_keys($this->lst()) as $lnk_id) {
-            // reset the vars
-            $directional_link_type_id = 0;
-
-            $lnk = $this->get($lnk_id);
-            // get the next link to detect if there is more than one word linked with the same link type
-            // TODO check with a unit test if last element is used
-            if ($this->count() - 1 > $lnk_id) {
-                $next_lnk = $this->get($lnk_id + 1);
-            } else {
-                $next_lnk = $lnk;
-            }
-
-            // display type header
-            if (!$lnk->has_verb()) {
-                log_warning('graph->display type is missing');
-            } else {
-                if ($lnk->verb_id() <> $prev_verb_id) {
-                    log_debug('graph->display type "' . $lnk->verb()->name() . '"');
-
-                    // select the same side of the verb
-                    if ($this->direction == foaf_direction::DOWN) {
-                        $directional_link_type_id = $lnk->verb()->id();
-                    } else {
-                        $directional_link_type_id = $lnk->verb()->id() * -1;
-                    }
-
-                    // display the link type
-                    if ($lnk->verb()->id() == $next_lnk->verb()->id()) {
-                        if ($this->wrd != null) {
-                            $result .= $this->wrd->plural();
-                        }
-                        if ($this->direction == foaf_direction::DOWN) {
-                            $result .= " " . $lnk->verb()->rev_plural;
-                        } else {
-                            $result .= " " . $lnk->verb()->plural();
-                        }
-                    } else {
-                        $result .= $this->wrd->name();
-                        if ($this->direction == foaf_direction::DOWN) {
-                            $result .= " " . $lnk->verb()->reverse();
-                        } else {
-                            $result .= " " . $lnk->verb()->name;
-                        }
-                    }
-                }
-                $result .= $html->dsp_tbl_start_half();
-                $prev_verb_id = $lnk->verb()->id();
-
-                // display the word
-                if ($lnk->fob() == null) {
-                    log_warning('graph->display from is missing');
-                } else {
-                    log_debug('word->dsp_graph display word ' . $lnk->from_name());
-                    $result .= '  <tr>' . "\n";
-                    if ($lnk->tob() != null) {
-                        $dsp_obj = $lnk->tob()->get_dsp_obj();
-                        $result .= $dsp_obj->dsp_tbl_cell(0);
-                    }
-                    $lnk_dsp = new triple_dsp($lnk->api_json());
-                    $result .= $lnk_dsp->btn_edit($lnk->fob()->dsp_obj());
-                    if ($lnk->fob() != null) {
-                        $dsp_obj = $lnk->fob()->get_dsp_obj();
-                        $result .= $dsp_obj->dsp_unlink($lnk->id());
-                    }
-                    $result .= '  </tr>' . "\n";
-                }
-
-                // use the last word as a sample for the new word type
-                $last_linked_word_id = 0;
-                if ($lnk->verb()->id() == $vrb_cac->id(verbs::FOLLOW)) {
-                    $last_linked_word_id = $lnk->to()->id();
-                }
-
-                // in case of the verb "following" continue the series after the last element
-                $start_id = 0;
-                if ($lnk->verb()->id() == $vrb_cac->id(verbs::FOLLOW)) {
-                    $start_id = $last_linked_word_id;
-                    // and link with the same direction (looks like not needed!)
-                    /* if ($directional_link_type_id > 0) {
-                      $directional_link_type_id = $directional_link_type_id * -1;
-                    } */
-                } else {
-                    if ($lnk->fob() == null) {
-                        log_warning('graph->display from is missing');
-                    } else {
-                        $start_id = $lnk->fob()->id(); // to select a similar word for the verb following
-                    }
-                }
-
-                if ($lnk->verb()->id() <> $next_lnk->verb()->id()) {
-                    if ($lnk->fob() == null) {
-                        log_warning('graph->display from is missing');
-                    } else {
-                        $start_id = $lnk->fob()->id();
-                    }
-                    // give the user the possibility to add a similar word
-                    $result .= '  <tr>';
-                    $result .= '    <td>';
-                    $result .= '      ' . \html\btn_add("Add similar word", '/http/word_add.php?verb=' .
-                            $directional_link_type_id . '&word=' . $start_id . '&type=' . $lnk->tob()->type_id . '&back=' . $start_id);
-                    $result .= '    </td>';
-                    $result .= '  </tr>';
-
-                    $result .= $html->dsp_tbl_end();
-                    $result .= '<br>';
-                }
-            }
-        }
-        return $result;
     }
 
 
@@ -272,15 +204,15 @@ class triple_list extends list_dsp
      * and delete list of "2016", "2017","2018"
      * the result is "2014", "2015"
      *
-     * @param triple_list_dsp $del_lst is the list of phrases that should be removed from this list object
+     * @param triple_list_ui $del_lst is the list of phrases that should be removed from this list object
      */
-    private function diff(triple_list_dsp $del_lst): void
+    private function remove(triple_list_ui $del_lst): void
     {
-        if (!$this->is_empty()) {
+        if (!$this->is_empty() and !$del_lst->is_empty()) {
             $result = array();
-            $lst_ids = $del_lst->id_lst();
+            $del_ids = array_flip($del_lst->id_lst());
             foreach ($this->lst() as $wrd) {
-                if (!in_array($wrd->id(), $lst_ids)) {
+                if (!isset($del_ids[$wrd->id()])) {
                     $result[] = $wrd;
                 }
             }
@@ -290,14 +222,14 @@ class triple_list extends list_dsp
 
     /**
      * @param string $type the ENUM string of the fixed type
-     * @return triple_list_dsp with the all triples of the give type
+     * @return triple_list_ui with the all triples of the give type
      */
-    private function filter(string $type): triple_list_dsp
+    private function filter(string $type, user_message $msg): triple_list_ui
     {
-        $result = new triple_list_dsp();
+        $result = new triple_list_ui();
         foreach ($this->lst() as $wrd) {
-            if ($wrd->is_type($type)) {
-                $result->add($wrd);
+            if ($wrd->is_type($type, $msg)) {
+                $result->add($wrd, $msg);
             }
         }
         return $result;
@@ -306,28 +238,28 @@ class triple_list extends list_dsp
     /**
      * get all time triples from this list of triples
      */
-    function time_lst(): triple_list_dsp
+    function time_lst(user_message $msg): triple_list_ui
     {
-        return $this->filter(phrase_type_shared::TIME);
+        return $this->filter(phrase_type_shared::TIME, $msg);
     }
 
     /**
      * get all measure triples from this list of triples
      */
-    function measure_lst(): triple_list_dsp
+    function measure_lst(user_message $msg): triple_list_ui
     {
-        return $this->filter(phrase_type_shared::MEASURE);
+        return $this->filter(phrase_type_shared::MEASURE, $msg);
     }
 
     /**
      * get all scaling triples from this list of triples
      */
-    function scaling_lst(): triple_list_dsp
+    function scaling_lst(user_message $msg): triple_list_ui
     {
-        $result = new triple_list_dsp();
+        $result = new triple_list_ui();
         foreach ($this->lst() as $wrd) {
-            if ($wrd->is_scaling()) {
-                $result->add($wrd);
+            if ($wrd->is_scaling($msg)) {
+                $result->add($wrd, $msg);
             }
         }
         return $result;
@@ -335,106 +267,122 @@ class triple_list extends list_dsp
 
     /**
      * get all measure and scaling triples from this list of triples
-     * @returns triple_list_dsp triples that are usually shown after a number
+     * @returns triple_list_ui triples that are usually shown after a number
      */
-    function measure_scale_lst(): triple_list_dsp
+    function measure_scale_lst(user_message $msg): triple_list_ui
     {
-        $scale_lst = $this->scaling_lst();
-        $measure_lst = $this->measure_lst();
-        $measure_lst->merge($scale_lst);
+        $scale_lst = $this->scaling_lst($msg);
+        $measure_lst = $this->measure_lst($msg);
+        $measure_lst->merge($scale_lst, $msg);
         return $measure_lst;
     }
 
     /**
      * get all measure triples from this list of triples
      */
-    function percent_lst(): triple_list_dsp
+    function percent_lst(user_message $msg): triple_list_ui
     {
-        return $this->filter(phrase_type_shared::PERCENT);
+        return $this->filter(phrase_type_shared::PERCENT, $msg);
     }
 
     /**
      * like names_linked, but without measure and time triples
      * because measure triples are usually shown after the number
-     * TODO call this from the display object t o avoid casting again
-     * @returns triple_list_dsp a triple
+     * TODO Prio 2 call this from the display object t o avoid casting again
+     * @returns triple_list_ui a triple
      */
-    function ex_measure_and_time_lst(): triple_list_dsp
+    function ex_measure_and_time_lst(user_message $msg): triple_list_ui
     {
-        $wrd_lst_ex = clone $this;
-        $wrd_lst_ex->ex_time();
-        $wrd_lst_ex->ex_measure();
-        $wrd_lst_ex->ex_scaling();
-        $wrd_lst_ex->ex_percent(); // the percent sign is normally added to the value
-        return $wrd_lst_ex;
+        $trp_lst = new triple_list_ui();
+        foreach ($this->lst() as $trp) {
+            if (!$trp->is_type(phrase_type_shared::TIME, $msg)
+                and !$trp->is_type(phrase_type_shared::MEASURE, $msg)
+                and !$trp->is_scaling($msg)
+                and !$trp->is_type(phrase_type_shared::PERCENT, $msg)) {
+                $trp_lst->add($trp, $msg);
+            }
+        }
+        return $trp_lst;
     }
 
     /**
      * Exclude all time triples from this triple list
      */
-    function ex_time(): void
+    function ex_time(user_message $msg): void
     {
-        $this->diff($this->time_lst());
+        $this->remove($this->time_lst($msg));
     }
 
     /**
      * Exclude all measure triples from this triple list
      */
-    function ex_measure(): void
+    function ex_measure(user_message $msg): void
     {
-        $this->diff($this->measure_lst());
+        $this->remove($this->measure_lst($msg));
     }
 
     /**
      * Exclude all measure triples from this triple list
      */
-    function ex_scaling(): void
+    function ex_scaling(user_message $msg): void
     {
-        $this->diff($this->scaling_lst());
+        $this->remove($this->scaling_lst($msg));
     }
 
     /**
      * Exclude all measure triples from this triple list
      */
-    function ex_percent(): void
+    function ex_percent(user_message $msg): void
     {
-        $this->diff($this->percent_lst());
+        $this->remove($this->percent_lst($msg));
     }
 
     /**
-     * @return phrase_list_dsp with all from phrases
+     * @return phrase_list_ui with all from phrases
      */
-    function from_phrase_list(): phrase_list_dsp
+    function phrase_list(user_message $msg): phrase_list_ui
     {
-        $lst = new phrase_list_dsp();
+        $lst = new phrase_list_ui();
         foreach ($this->lst() as $trp) {
-            $lst->add($trp->from);
+            $lst->add($trp->phrase(), $msg);
         }
         return $lst;
     }
 
     /**
-     * @return phrase_list_dsp with all from phrases
+     * @return phrase_list_ui with all from phrases
      */
-    function to_phrase_list(): phrase_list_dsp
+    function from_phrase_list(user_message $msg): phrase_list_ui
     {
-        $lst = new phrase_list_dsp();
+        $lst = new phrase_list_ui();
         foreach ($this->lst() as $trp) {
-            $lst->add($trp->to);
+            $lst->add($trp->get_from(), $msg);
         }
         return $lst;
     }
 
-    function suggested(): triple_dsp
+    /**
+     * @return phrase_list_ui with all from phrases
+     */
+    function to_phrase_list(user_message $msg): phrase_list_ui
     {
-        $trp = new triple_dsp();
-        $from_lst = $this->from_phrase_list();
+        $lst = new phrase_list_ui();
+        foreach ($this->lst() as $trp) {
+            $lst->add($trp->get_to(), $msg);
+        }
+        return $lst;
+    }
+
+    function suggested(user_message $msg): triple_ui
+    {
+        $trp = new triple_ui();
+        $from_lst = $this->from_phrase_list($msg);
         $from_phr = $from_lst->mainly();
         if ($from_phr != null) {
             $trp->set_from($from_phr);
         }
-        // TODO preset verb
-        $to_lst = $this->to_phrase_list();
+        // TODO Prio 3 preset verb
+        $to_lst = $this->to_phrase_list($msg);
         $to_phr = $to_lst->mainly();
         if ($to_phr != null) {
             $trp->set_to($to_phr);
@@ -445,18 +393,21 @@ class triple_list extends list_dsp
     /**
      * @return array with all triple names in alphabetic order
      * this function is called from dsp_id, so no call of another function is allowed
-     * TODO move to a parent object for triple list and term list
+     * TODO Prio 2 move to a parent object for triple list and term list
      */
     function names(): array
     {
         $name_lst = array();
         foreach ($this->lst() as $phr) {
             if ($phr != null) {
-                $name_lst[] = $phr->name();
+                $name = $phr->name();
+                if ($name != '') {
+                    $name_lst[] = $name;
+                }
             }
         }
-        // TODO allow to fix the order
-        asort($name_lst);
+        // TODO Prio 3 allow to fix the order
+        // asort($name_lst);
         return $name_lst;
     }
 

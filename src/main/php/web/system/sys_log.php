@@ -2,8 +2,8 @@
 
 /*
 
-    web/log/sys_log.php - create the html code to display on system log entry
-    -------------------
+    web/system/sys_log.php - create the html code to display on system log entry
+    ----------------------
 
     This file is part of the frontend of zukunft.com - calc with words
 
@@ -29,41 +29,58 @@
   
 */
 
-namespace html\system;
+namespace Zukunft\ZukunftCom\main\php\web\system;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
 include_once html_paths::LOG . 'log.php';
 include_once html_paths::HTML . 'html_base.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
-include_once paths::SHARED_ENUM . 'sys_log_statuus.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_ENUM . 'sys_log_statuum.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'library.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\html_base;
-use html\log\log as log_dsp;
-use html\rest_ctrl;
-use html\user\user;
-use html\user\user_message;
-use shared\enum\sys_log_statuus;
-use shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\log\log;
+use Zukunft\ZukunftCom\main\php\web\user\user;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use DateTimeInterface;
+use DateTime;
 
-class sys_log extends log_dsp
+class sys_log extends log
 {
 
     /*
      * object vars
      */
 
-    private string $trace;
-    public ?string $prg_part;
+    public ?DateTime $log_time = null;
+    public int $user_id = 0;
+    public ?int $function_id = null;
+    private ?string $trace = null;
+    public ?int $level_id = null;
+    public ?DateTime $update_time = null;
+    public ?string $description = null;
+    // TODO Prio 2 use a simple user object instead of the id
     // the user or user group who is supposed to fix the issue
-    // TODO use a simple user object instead of the id
-    public ?int $owner_id = null;
-    public ?string $description;
+    public ?int $solver_id = null;
+    // the solver name transported in the api message so the frontend needs no db lookup to show it
+    public ?string $solver_name = null;
+    public ?int $status_id = null;
 
 
     /*
@@ -71,38 +88,63 @@ class sys_log extends log_dsp
      */
 
     /**
-     * set the vars of this system log html object bases on the api json array
+     * set the vars of this system log html object base on the api json array
      * @param array $json_array an api json message including the api message header
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg OK or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
-        $usr_msg = parent::api_mapper($json_array);
+        $lib = new library();
+        parent::api_mapper($json_array, $msg);
+        if (array_key_exists(json_fields::TIME, $json_array)) {
+            $this->log_time = $lib->get_datetime($json_array[json_fields::TIME]);
+        }
+        if (array_key_exists(json_fields::USER_ID, $json_array)) {
+            if (is_numeric($json_array[json_fields::USER_ID])) {
+                $this->user_id = $json_array[json_fields::USER_ID];
+            } else {
+                // TODO Prio 1 create the user object based of the json message
+                $this->user_id = 0;
+            }
+        } else {
+            $this->user_id = 0;
+        }
+        if (array_key_exists(json_fields::FUNCTION_ID, $json_array)) {
+            $this->set_function_id($json_array[json_fields::FUNCTION_ID]);
+        }
         if (array_key_exists(json_fields::TRACE, $json_array)) {
             $this->set_trace($json_array[json_fields::TRACE]);
-        } else {
-            $this->set_trace('');
+        }
+        if (array_key_exists(json_fields::TYPE, $json_array)) {
+            $this->level_id = $json_array[json_fields::TYPE];
+        }
+        if (array_key_exists(json_fields::TIME_UPDATE, $json_array)) {
+            $this->update_time = $lib->get_datetime($json_array[json_fields::TIME_UPDATE]);
+        }
+        if (array_key_exists(json_fields::TEXT, $json_array)) {
+            $this->text = $json_array[json_fields::TEXT];
         }
         if (array_key_exists(json_fields::DESCRIPTION, $json_array)) {
             $this->description = $json_array[json_fields::DESCRIPTION];
-        } else {
-            $this->description = '';
         }
-        if (array_key_exists(json_fields::PRG_PART, $json_array)) {
-            $this->set_prg_part($json_array[json_fields::PRG_PART]);
-        } else {
-            $this->set_prg_part('');
-        }
-        if (array_key_exists(json_fields::OWNER, $json_array)) {
-            if (is_numeric($json_array[json_fields::OWNER])) {
-                $this->set_owner_id($json_array[json_fields::OWNER]);
+        if (array_key_exists(json_fields::SOLVER, $json_array)) {
+            if (is_numeric($json_array[json_fields::SOLVER])) {
+                $this->set_solver_id($json_array[json_fields::SOLVER]);
             } else {
-                $this->set_owner_id(0);
+                $this->set_solver_id(0);
             }
         } else {
-            $this->set_owner_id(0);
+            $this->set_solver_id(0);
         }
-        return $usr_msg;
+        if (array_key_exists(json_fields::SOLVER_NAME, $json_array)) {
+            $this->solver_name = $json_array[json_fields::SOLVER_NAME];
+        }
+        if (array_key_exists(json_fields::STATUS, $json_array)) {
+            $this->status_id = $json_array[json_fields::STATUS];
+        }
+
+        return $msg->is_ok();
     }
 
     function set_trace(string $trace): void
@@ -115,26 +157,70 @@ class sys_log extends log_dsp
         return $this->trace;
     }
 
-    function set_prg_part(string $prg_part): void
+    function set_function_id(string $function_id): void
     {
-        $this->prg_part = $prg_part;
+        $this->function_id = $function_id;
     }
 
     function prg_part(): string
     {
-        return $this->prg_part;
+        return $this->function_id;
     }
 
-    function set_owner_id(int|null $owner_id): void
+    function set_solver_id(int|null $solver_id): void
     {
-        $this->owner_id = $owner_id;
+        $this->solver_id = $solver_id;
     }
 
     function owner_id(): int|null
     {
-        return $this->owner_id;
+        return $this->solver_id;
     }
 
+
+    /*
+     * interface
+     */
+
+    /**
+     * @return array the json message array to send the updated data to the backend
+     * an array is used (instead of a string) to enable combinations of api_array($msg) calls
+     */
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
+    {
+        $vars = parent::api_array($typ_lst, $msg);
+        $vars[json_fields::TIME] = $this->time?->format(DateTimeInterface::ATOM);
+        if ($this->user_id() > 0) {
+            $vars[json_fields::USER_ID] = $this->user_id();
+        }
+        if ($this->function_id != null) {
+            $vars[json_fields::FUNCTION_ID] = $this->function_id;
+        }
+        if ($this->trace != null) {
+            $vars[json_fields::TRACE] = $this->trace;
+        }
+        if ($this->level_id != null) {
+            $vars[json_fields::TYPE] = $this->level_id;
+        }
+
+        if ($this->update_time != null) {
+            $vars[json_fields::TIME_UPDATE] = $this->update_time?->format(DateTimeInterface::ATOM);
+        }
+        if ($this->text != null) {
+            $vars[json_fields::TEXT] = $this->text();
+        }
+        if ($this->description != null) {
+            $vars[json_fields::DESCRIPTION] = $this->description;
+        }
+        if ($this->solver_id > 0) {
+            $vars[json_fields::SOLVER] = $this->solver_id;
+        }
+        if ($this->solver_name != null && $this->solver_name != '') {
+            $vars[json_fields::SOLVER_NAME] = $this->solver_name;
+        }
+        $vars[json_fields::STATUS] = $this->status();
+        return $vars;
+    }
 
 
     /*
@@ -149,15 +235,17 @@ class sys_log extends log_dsp
     {
         $html = new html_base();
         $row = '';
-        // TODO replace with the user date format setting,
+        // TODO Prio 2 replace with the user date format setting,
         //      which can also be the local system setting
         //      or the pod setting
         $row .= $html->td($this->time()->format('Y-m-d H:i:s'));
-        // TODO show the username instead of the id
-        $row .= $html->td($this->user_id());
-        $row .= $html->td($this->text());
-        $row .= $html->td($this->owner_id());
-        $row .= $html->td($this->status());
+        // the user name is user-controlled, so it is escaped like the log text (stored xss)
+        $row .= $html->td($html->esc($this->user_text()));
+        // the log text can embed request-derived strings (e.g. a blocked url), so escape it before
+        // it is rendered into the admin error-log page (stored xss otherwise, see html_base::td)
+        $row .= $html->td($html->esc($this->text()));
+        $row .= $html->td($html->esc($this->owner_text()));
+        $row .= $html->td($html->esc($this->status_text()));
         return $html->tr($row);
     }
 
@@ -172,13 +260,14 @@ class sys_log extends log_dsp
 
         $result .= $html->dsp_text_h2("Status of error #"
             . $this->id() . ': ' . $this->status_text());
-        $result .= '"' . $this->text() . '" <br>';
+        // escape the request-derived log fields before they reach the html body (stored xss)
+        $result .= '"' . $html->esc($this->text()) . '" <br>';
         if ($this->description <> 'NULL') {
-            $result .= '"' . $this->description . '" <br>';
+            $result .= '"' . $html->esc($this->description) . '" <br>';
         }
         $result .= '<br>';
         $result .= 'Program trace:<br>';
-        $result .= $this->trace() . ' ';
+        $result .= $html->esc($this->trace()) . ' ';
         //echo "<style color=green>OK</style>" .$test_text;
         //echo "<style color=red>Error</style>".$test_text;
 
@@ -187,31 +276,33 @@ class sys_log extends log_dsp
 
     /**
      * display a sys_log with a link to the main page for the sys_log
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link of the close link
      * @param string $style the CSS style that should be used
      * @returns string the html code to show one system log entry for admin users
      */
-    function display_admin(user $usr, ?string $back = '', string $style = ''): string
+    function display_admin(user $usr, array $url_arr = [], string $style = ''): string
     {
-        global $sys_log_sta_cac;
+        global $mtr, $ui_sys;
 
         $html = new html_base();
         $row = '';
-        // TODO replace with the user date format setting,
+        // TODO Prio 2 replace with the user date format setting,
         //      which can also be the local system setting
         //      or the pod setting
         $row .= $html->td($this->time()->format(DateTimeInterface::ATOM));
-        // TODO show the user name instead of the id
-        $row .= $html->td($this->user_name());
-        $row .= $html->td($this->text());
-        $row .= $html->td($this->trace());
-        $row .= $html->td($this->prg_part());
-        $row .= $html->td($this->owner_id());
-        $row .= $html->td($this->status());
+        // escape the user-controlled name and the request-derived log fields (stored xss)
+        // TODO Prio 2 show the user name instead of the id
+        $row .= $html->td($html->esc($this->user_name()));
+        $row .= $html->td($html->esc($this->text()));
+        $row .= $html->td($html->esc($this->trace()));
+        $row .= $html->td($html->esc($this->prg_part()));
+        $row .= $html->td($html->esc($this->owner_text()));
+        $row .= $html->td($html->esc($this->status_text()));
         if ($usr->is_admin() or $usr->is_system()) {
-            $par_status = rest_ctrl::PAR_LOG_STATUS . '=' . $sys_log_sta_cac->id(sys_log_statuus::CLOSED);
-            $url = $html->url(rest_ctrl::ERROR_UPDATE, $this->id, $back, '', $par_status);
-            $row .= $html->td($html->ref($url, 'close'));
+            $par_status = rest_ctrl::PAR_LOG_STATUS . '=' . $ui_sys->typ_lst_cache->sys_log_sta->id(sys_log_statuum::CLOSED);
+            // error_update acts on a plain get, so the link carries the anti-csrf token (see request_token_valid)
+            $url = $html->url_with_token($html->url_back(views::ERROR_UPDATE, $this->id, $url_arr, $par_status));
+            $row .= $html->td($html->ref($url, $mtr->txt(msg_id::CLOSE)));
         }
         return $html->tr($row);
     }
@@ -222,7 +313,7 @@ class sys_log extends log_dsp
     function header(): string
     {
         $html = new html_base();
-        // TODO replace with language specific headers
+        // TODO Prio 2 replace with language specific headers
         $result = $html->th('creation time');
         $result .= $html->th('user');
         $result .= $html->th('issue description');
@@ -237,7 +328,7 @@ class sys_log extends log_dsp
     function header_admin(): string
     {
         $html = new html_base();
-        // TODO replace with language specific headers
+        // TODO Prio 2 replace with language specific headers
         $result = $html->th('creation time');
         $result .= $html->th('user');
         $result .= $html->th('issue description');
@@ -248,76 +339,80 @@ class sys_log extends log_dsp
         return $html->tr($result);
     }
 
-    function get_html(user $usr = null, string $back = ''): string
+    /**
+     * @param user|null $usr e.g. an admin user to allow closing the system log entry
+     * @param array $url_arr the url vars of the calling page for the back link of the close link
+     */
+    function get_html(user_message $msg, ?user $usr = null, array $url_arr = []): string
     {
-        global $sys_log_sta_cac;
+        global $mtr, $ui_sys;
 
         $html = new html_base();
         $row_text = $html->td($this->time->format(DateTimeInterface::ATOM));
+        // escape the user-controlled names and the request-derived log fields (stored xss); the
+        // sys_log text/description/trace embed strings from log_err/log_warning (e.g. a blocked url)
         if ($this->user_id() > 0) {
-            $row_text .= $html->td($this->user()->name());
+            $row_text .= $html->td($html->esc($this->user_name() ?? $this->user($msg)->name()));
         } else {
             $row_text .= $html->td();
         }
-        $row_text .= $html->td($this->text);
-        $row_text .= $html->td($this->description);
-        $row_text .= $html->td($this->trace);
-        $row_text .= $html->td($this->prg_part);
+        $row_text .= $html->td($html->esc($this->text));
+        $row_text .= $html->td($html->esc($this->description));
+        $row_text .= $html->td($html->esc($this->trace));
+        $row_text .= $html->td($html->esc($this->function_id));
         if ($this->owner_id() > 0) {
-            $row_text .= $html->td($this->owner()->name());
+            $row_text .= $html->td($html->esc($this->owner_name($msg)));
         } else {
             $row_text .= $html->td();
         }
-        $row_text .= $html->td($this->status_name());
+        $row_text .= $html->td($html->esc($this->status_name()));
         if ($usr != null) {
             if ($usr->is_admin() or $usr->is_system()) {
-                $par_status = rest_ctrl::PAR_LOG_STATUS. '=' . $sys_log_sta_cac->id(sys_log_statuus::CLOSED);
-                $url = $html->url(rest_ctrl::ERROR_UPDATE, $this->id, $back, '', $par_status);
-                $row_text .= $html->td($html->ref($url, 'close'));
+                $par_status = rest_ctrl::PAR_LOG_STATUS . '=' . $ui_sys->typ_lst_cache->sys_log_sta->id(sys_log_statuum::CLOSED);
+                // error_update acts on a plain get, so the link carries the anti-csrf token (see request_token_valid)
+                $url = $html->url_with_token($html->url_back(views::ERROR_UPDATE, $this->id, $url_arr, $par_status));
+                $row_text .= $html->td($html->ref($url, $mtr->txt(msg_id::CLOSE)));
             }
         }
 
         return $html->tr($row_text);
     }
 
-    function user(): user
+    function user(user_message $msg): user
     {
         $usr = new user();
-        $usr->load_by_id($this->user_id);
+        $usr->load_by_id($this->user_id, $msg);
         return $usr;
     }
 
-    function owner(): user
+    function owner(user_message $msg): user
     {
         $usr = new user();
-        $usr->load_by_id($this->owner_id());
+        $usr->load_by_id($this->owner_id(), $msg);
         return $usr;
     }
 
-    // TODO review
+    /** the owner (solver) name to show; the name from the api message, else a db lookup by id */
+    function owner_name(user_message $msg): string
+    {
+        if ($this->solver_name !== null && $this->solver_name !== '') {
+            return $this->solver_name;
+        }
+        return $this->owner($msg)->name();
+    }
+
+    // TODO Prio 2 review
     function status_name(): string
     {
-        return '"'. $this->status . '"';
+        return '"' . $this->status . '"';
     }
 
-
-    /*
-     * interface
-     */
-
     /**
-     * @return array the json message array to send the updated data to the backend
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+     * @return string empty, because a log entry has no name, so e.g. the page title shows only the view name
      */
-    function api_array(): array
+    function name(): string
     {
-        $vars = parent::api_array();
-        $vars[json_fields::TRACE] = $this->trace();
-        $vars[json_fields::PRG_PART] = $this->prg_part();
-        if ($this->owner_id() != null) {
-            $vars[json_fields::OWNER] = $this->owner_id();
-        }
-        return $vars;
+        return '';
     }
 
 
@@ -325,10 +420,42 @@ class sys_log extends log_dsp
      * internal helper
      */
 
+    /**
+     * @return string the name of the user who has caused the entry as sent by the api or the id if the name is missing
+     */
+    private function user_text(): string
+    {
+        $result = $this->user_name() ?? '';
+        if ($result == '') {
+            $result = (string)$this->user_id();
+        }
+        return $result;
+    }
+
+    /**
+     * the owner (solver) for a table cell without a database lookup, unlike owner_name
+     * @return string the name of the owner as sent by the api, the id if the name is missing or empty without an owner
+     */
+    private function owner_text(): string
+    {
+        $result = $this->solver_name ?? '';
+        if ($result == '' and ($this->owner_id() ?? 0) > 0) {
+            $result = (string)$this->owner_id();
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the name of the status e.g. "new" or the id if the status is not in the type cache
+     */
     private function status_text(): string
     {
-        global $sys_log_sta_cac;
-        return $sys_log_sta_cac->name($this->status());
+        global $ui_sys;
+        $result = $ui_sys?->typ_lst_cache?->sys_log_sta?->name($this->status()) ?? '';
+        if ($result == '') {
+            $result = (string)$this->status();
+        }
+        return $result;
     }
 
 }

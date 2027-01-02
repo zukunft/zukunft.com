@@ -30,17 +30,24 @@
 
 */
 
-use cfg\word\word_list;
-use shared\const\words;
-use test\all_tests;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\service\math\calc_internal;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 function run_math_test(all_tests $t): void
 {
+        $msg = new user_message();
 
-    global $usr;
 
-    $t->header('Test the internal math function (which should be replaced by RESTful R-Project call)');
+    // init
+    $t_db = new test_db_load($t);
 
+    // start the test section (ts)
+    $ts = 'db write math ';
+    $t->header($ts);
 
     // calculate the target price for nestle:
     // if there is a word with the formula name assume that this word is added to the result
@@ -48,7 +55,7 @@ function run_math_test(all_tests $t): void
 
     // build a list of all formula results that needs to be update
 
-    $calc = new math();
+    $calc = new calc_internal();
 
     // test zuc_parse
     /*$formula_id = $result;
@@ -57,64 +64,64 @@ function run_math_test(all_tests $t): void
     $word_ids = zut_sql_ids(array($word_abb,$word_revenues,$word_CHF, $word_2013));
     $debug = false;
     $result = zuc_parse($formula_id, ZUP_RESULT_TYPE_VALUE, $word_ids);
-    $t->display(", zuc_parse: the result for formula with id ".$formula_id, $target, $result); */
+    $t->assert(", zuc_parse: the result for formula with id ".$formula_id, $result, $target); */
 
     // test zuc_is_text_only
-    $formula = "\"' . words::THIS_NAME . ' is just a text\"";
+    $formula = "\"' . word_names::THIS_NAME . ' is just a text\"";
     $target = true;
     $result = $calc->is_text_only($formula);
-    $t->display(", zuc_is_text_only: a text like " . $formula, $target, $result);
+    $t->assert(", zuc_is_text_only: a text like " . $formula, $result, $target);
 
     // test zuc_pos_separator
     $formula = "1+(2-1)";
     $separator = "+";
     $target = 1;
     $result = $calc->pos_separator($formula, $separator, 0);
-    $t->display(", zuc_pos_separator: separator " . $separator . " is in " . $formula . " at ", $target, $result);
+    $t->assert(", zuc_pos_separator: separator " . $separator . " is in " . $formula . " at ", $result, $target);
 
     // test zuc_has_formula
     $formula = "{f4} / {f5}";
     $result = $calc->has_formula($formula);
-    $t->display(", zuc_has_formula: the result for formula \"" . $formula . "\"", true, $result);
+    $t->assert(", zuc_has_formula: the result for formula \"" . $formula . "\"", $result, true);
 
     // test zuc_is_date
     $date_text = "01.02.2013";
     $result = $calc->is_date($date_text);
-    $t->display(", zuc_is_date: the result for \"" . $date_text . "\"", true, $result);
+    $t->assert(", zuc_is_date: the result for \"" . $date_text . "\"", $result, true);
 
 
     // test zuc_pos_word
     $formula_text = "{w6}";
     $target = "0";
     $result = $calc->pos_word($formula_text);
-    $t->display(", zuc_pos_word: the result for formula \"" . $formula_text . "\"", $target, $result);
+    $t->assert(", zuc_pos_word: the result for formula \"" . $formula_text . "\"", $result, $target);
 
     // test zut_keep_only_specific
     /*$word_array = array();
     $word_array[] = $word_revenues;
     $word_array[] = $word_nesn;
     $word_array[] = $word_ch;
-    $target = $word_array; // because 83 (Country) should be excluded
+    $target = $word_array; // because 83 (country) should be excluded
     $word_array[] = $word_country;
     $result = zut_keep_only_specific($word_array);
-    $t->display(", zut_keep_only_specific: the result for word array \"".implode(",",$word_array)."\"", $target, $result);
+    $t->assert(", zut_keep_only_specific: the result for word array \"".implode(",",$word_array)."\"", $result, $target);
     */
 
-    $time_phr = $t->load_phrase(words::YEAR_2020);
+    $time_phr = $t_db->load_phrase(word_names::YEAR_2020, $msg);
 
     // test zuc_is_math_symbol_or_num
     $formula_part_text = "/{f19}";
-    $wrd_lst = new word_list($usr);
-    $wrd_lst->load_by_names(array(words::ABB, words::SALES, words::MIO));
+    $wrd_lst = new word_list($t->usr1);
+    $wrd_lst->load_by_names(array(word_names::ABB, word_names::SALES, word_names::MIO), $msg);
     $target = 1;
     $result = $calc->is_math_symbol_or_num($formula_part_text);
-    $t->display(", zuc_is_math_symbol_or_num: the result for formula \"" . $formula_part_text . "\"", $target, $result);
+    $t->assert(", zuc_is_math_symbol_or_num: the result for formula \"" . $formula_part_text . "\"", $result, $target);
 
     // test zuc_get_math_symbol
     $formula_part_text = "/{f19}";
     $target = "/";
     $result = $calc->get_math_symbol($formula_part_text);
-    $t->display(", zuc_get_math_symbol: the result for formula \"" . $formula_part_text . "\"", $target, $result);
+    $t->assert(", zuc_get_math_symbol: the result for formula \"" . $formula_part_text . "\"", $result, $target);
 
 
     /*
@@ -154,12 +161,12 @@ function run_math_test(all_tests $t): void
     */
     /*
     $frm_id = 31;
-    $frm_text = zuf_text($frm_id, $usr->id());
-    zuf_element_refresh($frm_id, $frm_text, $usr->id(), 20);
+    $frm_text = zuf_text($frm_id, $t->usr1->id());
+    zuf_element_refresh($frm_id, $frm_text, $t->usr1->id(), 20);
     */
 
 
-    $t->header('Calculate value update ...');
+    $t->subheader($ts . 'value update');
 
     /*$val_ids_upd = array(348);
     zuc_upd_val_lst($val_ids_upd, 14); */

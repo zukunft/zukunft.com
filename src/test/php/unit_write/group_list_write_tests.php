@@ -30,80 +30,84 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\group\group_list;
-use cfg\phrase\phrase_list;
-use cfg\word\word_list;
-use shared\const\words;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class group_list_write_tests
 {
 
     function run(test_cleanup $t): void
     {
+        $msg = new user_message();
 
-        global $usr;
 
-        $t->header('Test the phrase group list class (src/main/php/model/phrase/group_list.php)');
+        // start the test section (ts)
+        $ts = 'db write group list ';
+        $t->header($ts);
 
         // define some phrase groups for testing
 
         // Switzerland inhabitants
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::CH, words::INHABITANTS, words::MIO));
-        $country_grp = $phr_lst->get_grp_id();
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(words::CH, word_names::INHABITANTS, word_names::MIO), $msg);
+        $country_grp = $phr_lst->get_grp_id($msg);
 
-        // Canton of Zurich inhabitants
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::ZH, words::CANTON, words::INHABITANTS, words::MIO));
-        $canton_grp = $phr_lst->get_grp_id();
+        // canton of Zurich inhabitants
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(word_names::ZH, word_names::CANTON, word_names::INHABITANTS, word_names::MIO), $msg);
+        $canton_grp = $phr_lst->get_grp_id($msg);
 
-        // City of Zurich inhabitants
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::ZH, words::CITY, words::INHABITANTS, words::MIO));
-        $city_grp = $phr_lst->get_grp_id();
+        // city of Zurich inhabitants
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(word_names::ZH, word_names::CITY, word_names::INHABITANTS, word_names::MIO), $msg);
+        $city_grp = $phr_lst->get_grp_id($msg);
 
         // test add a phrase group to a phrase group list
-        $grp_lst = new group_list($usr);
+        $grp_lst = new group_list($t->usr1);
         $grp_lst->add($country_grp);
         $grp_lst->add($canton_grp);
         $grp_lst->add($city_grp);
         $result = $grp_lst->name();
-        $target = words::INHABITANTS . ','
-            . words::MIO . ','
+        $target = word_names::INHABITANTS . ','
+            . word_names::MIO . ','
             . words::CH
             . ' and '
-            . words::CANTON . ','
-            . words::INHABITANTS . ','
-            . words::MIO . ','
-            . words::ZH
+            . word_names::CANTON . ','
+            . word_names::INHABITANTS . ','
+            . word_names::MIO . ','
+            . word_names::ZH
             . ' and '
-            . words::CITY . ','
-            . words::INHABITANTS . ','
-            . words::MIO . ','
-            . words::ZH;
-        $t->display('phrase_group_list->add of ' . $country_grp->dsp_id() . ', ' . $country_grp->dsp_id() . ', ' . $city_grp->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
+            . word_names::CITY . ','
+            . word_names::INHABITANTS . ','
+            . word_names::MIO . ','
+            . word_names::ZH;
+        $t->assert('phrase_group_list->add of ' . $country_grp->dsp_id() . ', ' . $country_grp->dsp_id() . ', ' . $city_grp->dsp_id(), $result, $target, $t::TIMEOUT_LIMIT_PAGE);
 
 
         // test getting the common phrases of several group
-        $grp_lst = new group_list($usr);
+        $grp_lst = new group_list($t->usr1);
 
-        $wrd_lst = new word_list($usr);
-        $wrd_lst->load_by_names(array(words::CH, words::INHABITANTS, words::MIO));
-        $country_grp = $wrd_lst->get_grp();
+        $wrd_lst = new word_list($t->usr1);
+        $wrd_lst->load_by_names(array(words::CH, word_names::INHABITANTS, word_names::MIO), $msg);
+        $country_grp = $wrd_lst->get_grp($msg);
         $grp_lst->add($country_grp);
 
-        $wrd_lst = new word_list($usr);
-        $wrd_lst->load_by_names(array(words::ZH, words::CANTON, words::INHABITANTS, words::MIO));
-        $canton_grp = $wrd_lst->get_grp();
+        $wrd_lst = new word_list($t->usr1);
+        $wrd_lst->load_by_names(array(word_names::ZH, word_names::CANTON, word_names::INHABITANTS, word_names::MIO), $msg);
+        $canton_grp = $wrd_lst->get_grp($msg);
         $grp_lst->add($canton_grp);
 
         $phr_lst = $grp_lst->common_phrases();
         $result = $phr_lst->dsp_name();
-        $target = '"' . words::INHABITANTS . '","' . words::MIO . '"';
-        $t->display('phrase_group_list->common_phrases of ' . $grp_lst->dsp_id(), $target, $result);
+        $target = '"' . word_names::INHABITANTS . '","' . word_names::MIO . '"';
+        $t->assert('phrase_group_list->common_phrases of ' . $grp_lst->dsp_id(), $result, $target);
 
     }
 

@@ -44,9 +44,9 @@
   
 */
 
-namespace cfg\log;
+namespace Zukunft\ZukunftCom\main\php\cfg\log;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::DB . 'sql.php';
@@ -62,34 +62,40 @@ include_once paths::DB . 'sql_type_list.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_link.php';
 //include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_LOG . 'change_log.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_TYPES . 'api_type_list.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\db\sql_par;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_par_type;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\sandbox\sandbox_link;
-use cfg\ref\source;
-use cfg\helper\type_object;
-use cfg\user\user;
-use cfg\user\user_db;
-use cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Exception;
-use shared\enum\change_actions;
-use shared\enum\change_tables;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 
 class change_link extends change_log
 {
@@ -99,27 +105,27 @@ class change_link extends change_log
      */
 
     // user log database and JSON object field names for link user sandbox objects
-    const TBL_COMMENT = 'to log the link changes done by the users';
-    const FLD_ID = 'change_link_id';
-    const FLD_TABLE_ID = 'change_table_id';
-    const FLD_OLD_FROM_TEXT = 'old_text_from';
-    const FLD_OLD_FROM_ID = 'old_from_id';
-    const FLD_OLD_LINK_TEXT = 'old_text_link';
-    const FLD_OLD_LINK_ID = 'old_link_id';
-    const FLD_OLD_TO_TEXT = 'old_text_to';
-    const FLD_OLD_TO_ID = 'old_to_id';
-    const FLD_NEW_FROM_TEXT = 'new_text_from';
-    const FLD_NEW_FROM_ID = 'new_from_id';
-    const FLD_NEW_LINK_TEXT = 'new_text_link';
-    const FLD_NEW_LINK_ID = 'new_link_id';
-    const FLD_NEW_TO_TEXT_COM = 'the fixed text to display to the user or the external reference id e.g. Q1 (for universe) in case of wikidata';
-    const FLD_NEW_TO_TEXT = 'new_text_to';
-    const FLD_NEW_TO_ID_COM = 'either internal row id or the ref type id of the external system e.g. 2 for wikidata';
-    const FLD_NEW_TO_ID = 'new_to_id';
+    const string TBL_COMMENT = 'to log the link changes done by the users';
+    const string FLD_ID = 'change_link_id';
+    const string FLD_TABLE_ID = 'change_table_id';
+    const string FLD_OLD_FROM_TEXT = 'old_text_from';
+    const string FLD_OLD_FROM_ID = 'old_from_id';
+    const string FLD_OLD_LINK_TEXT = 'old_text_link';
+    const string FLD_OLD_LINK_ID = 'old_link_id';
+    const string FLD_OLD_TO_TEXT = 'old_text_to';
+    const string FLD_OLD_TO_ID = 'old_to_id';
+    const string FLD_NEW_FROM_TEXT = 'new_text_from';
+    const string FLD_NEW_FROM_ID = 'new_from_id';
+    const string FLD_NEW_LINK_TEXT = 'new_text_link';
+    const string FLD_NEW_LINK_ID = 'new_link_id';
+    const string FLD_NEW_TO_TEXT_COM = 'the fixed text to display to the user or the external reference id e.g. Q1 (for universe) in case of wikidata';
+    const string FLD_NEW_TO_TEXT = 'new_text_to';
+    const string FLD_NEW_TO_ID_COM = 'either internal row id or the ref type id of the external system e.g. 2 for wikidata';
+    const string FLD_NEW_TO_ID = 'new_to_id';
 
     // all database field names
-    const FLD_NAMES = array(
-        user::FLD_ID,
+    const array FLD_NAMES = array(
+        user_db::FLD_ID,
         self::FLD_TABLE_ID,
         self::FLD_TIME,
         self::FLD_OLD_FROM_TEXT,
@@ -137,15 +143,15 @@ class change_link extends change_log
     );
 
     // field lists for the sql table creation that are used for all change logs (incl. value and link changes)
-    const FLD_LST_KEY = array(
+    const array FLD_LST_KEY = array(
         [self::FLD_ID, sql_field_type::KEY_INT, sql_field_default::NOT_NULL, sql::INDEX, '', self::FLD_ID_COM],
         [self::FLD_TIME, sql_field_type::TIME, sql_field_default::TIME_NOT_NULL, sql::INDEX, '', self::FLD_TIME_COM],
-        [user::FLD_ID, sql_field_type::INT, sql_field_default::NOT_NULL, sql::INDEX, user::class, self::FLD_USER_COM],
+        [user_db::FLD_ID, sql_field_type::INT, sql_field_default::NOT_NULL, sql::INDEX, user::class, self::FLD_USER_COM],
         [self::FLD_ACTION, sql_field_type::INT_SMALL, sql_field_default::NOT_NULL, '', change_action::class, self::FLD_ACTION_COM],
     );
     // field list to log the actual change of the value with a standard group id
-    const FLD_LST_CHANGE = array(
-        [self::FLD_TABLE_ID, sql_field_type::INT, sql_field_default::NOT_NULL, '', change_table::class, ''],
+    const array FLD_LST_CHANGE = array(
+        [self::FLD_TABLE_ID, sql_field_type::INT_SMALL, sql_field_default::NOT_NULL, '', change_table::class, ''],
         [self::FLD_OLD_FROM_ID, sql_field_type::INT, sql_field_default::NULL, '', '', ''],
         [self::FLD_OLD_LINK_ID, sql_field_type::INT, sql_field_default::NULL, '', '', ''],
         [self::FLD_OLD_TO_ID, sql_field_type::INT, sql_field_default::NULL, '', '', ''],
@@ -195,9 +201,9 @@ class change_link extends change_log
      * @param string $id_fld the name of the id field as set in the child class
      * @return bool true if a change log entry is found
      */
-    function row_mapper(?array $db_row, string $id_fld = ''): bool
+    function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
     {
-        $result = parent::row_mapper($db_row, self::FLD_ID);
+        $result = parent::row_mapper($db_row, $msg, self::FLD_ID);
         if ($result) {
             $this->table_id = $db_row[self::FLD_TABLE_ID];
             $this->set_time_str($db_row[self::FLD_TIME]);
@@ -213,23 +219,52 @@ class change_link extends change_log
             $this->new_link_id = $db_row[self::FLD_NEW_LINK_ID];
             $this->new_text_to = $db_row[self::FLD_NEW_TO_TEXT];
             $this->new_to_id = $db_row[self::FLD_NEW_TO_ID];
-            // TODO check if not the complete user should be loaded
+            if (array_key_exists(self::FLD_ROW_ID, $db_row)) {
+                $this->row_id = $db_row[self::FLD_ROW_ID];
+            }
+            // TODO Prio 3 check if not the complete user should be loaded
             $usr = new user();
-            $usr->set_id($db_row[user::FLD_ID]);
+            $usr->id = $db_row[user_db::FLD_ID];
             $usr->name = $db_row[user_db::FLD_NAME];
             $this->set_user($usr);
         }
-        return $result;
+        return $msg->is_ok();
+    }
+
+
+    /*
+     * api
+     */
+
+    /**
+     * add the link change fields to the api json message of one change log entry
+     * the relevant link side is sent as old/new value so the frontend can show it without the db ids
+     *
+     * @param api_type_list|array $typ_lst configuration for the api message
+     * @param user_message $msg to collect the mapping problems for the requesting user
+     * @param user|null $usr the user for whom the api message should be created
+     * @return array with the json fields of one link change
+     */
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
+    {
+        if (is_array($typ_lst)) {
+            $typ_lst = new api_type_list($typ_lst);
+        }
+        $vars = parent::api_json_array($typ_lst, $msg, $usr);
+        $vars[json_fields::ID] = $this->id();
+        $vars[json_fields::OLD_VALUE] = $this->old_text_to;
+        $vars[json_fields::NEW_VALUE] = $this->new_text_to;
+        return $vars;
     }
 
     /**
-     * TODO make sure that always a order is defined to allow page views
-     * TODO use always limit queries to avoid long runners
+     * TODO Prio 2 make sure that always a order is defined to allow page views
+     * TODO Prio 2 use always limit queries to avoid long runners
      * create an SQL statement to retrieve a change long entry for links by the changing user
      *
      * @param sql_creator $sc with the target db_type set
      * @param user $usr the id of the user sandbox object
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_user(sql_creator $sc, user $usr): sql_par
     {
@@ -238,18 +273,18 @@ class change_link extends change_log
         $sc->set_class(change_link::class);
 
         $sc->set_name($qp->name);
-        $sc->set_usr($usr->id());
+        $sc->set_usr($usr->id);
         $sc->set_fields(self::FLD_NAMES);
         $sc->set_join_fields(array(user_db::FLD_NAME), user::class);
 
-        $sc->add_where(user::FLD_ID, $usr->id());
+        $sc->add_where(user_db::FLD_ID, $usr->id);
         $sc->set_order(self::FLD_ID, sql::ORDER_DESC);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
         return $qp;
     }
 
-    function load_sql_by_vars(sql_db $db_con, int $table_id): sql_par
+    function load_sql_by_table(sql_db $db_con, int $table_id): sql_par
     {
         $qp = new sql_par(self::class);
         $qp->name .= 'table';
@@ -271,7 +306,7 @@ class change_link extends change_log
             $values[] = $this->old_to_id;
         }
         if ($this->new_from_id > 0) {
-            $qp->name .= '_old_to';
+            $qp->name .= '_new_from';
             $fields[] = self::FLD_NEW_FROM_ID;
             $values[] = $this->new_from_id;
         }
@@ -282,7 +317,7 @@ class change_link extends change_log
         }
 
         $db_con->set_name($qp->name);
-        $db_con->set_usr($this->user()->id());
+        $db_con->set_usr($this->get_user()->id);
         $db_con->set_fields(self::FLD_NAMES);
         $db_con->set_join_fields(array(user_db::FLD_NAME), user::class);
 
@@ -296,160 +331,65 @@ class change_link extends change_log
 
     /**
      * get the last link changed by a user
-     * TODO check the permission of the view user
+     * TODO Prio 1 check the permission of the view user
      * @param user $usr the user
+     * @param user_message $msg
      * @return int
      */
-    function load_last_by_user(user $usr): int
+    function load_last_by_user(user $usr, user_message $msg): int
     {
         global $db_con;
-        $qp = $this->load_sql_by_user($db_con, $usr);
-        return $this->load($qp);
-    }
-
-    // identical to the functions in user_log (maybe move to a common object??)
-    protected function add_table(sql_db $db_con, string $table_name = ''): int
-    {
-        // check parameter
-        if ($table_name == "") {
-            log_err("missing table name", "user_log_link->set_table");
-        }
-        if ($this->user()->id() <= 0) {
-            log_err("missing user", "user_log_link->set_table");
-        }
-
-        // if e.g. a "value" is changed $table_name is "values" and the reference 1 is saved in the log to save space
-        $db_type = $db_con->get_class();
-        $db_con->set_class(change_table::class);
-        $table_id = $db_con->get_id($table_name);
-
-        // add new table name if needed
-        if ($table_id <= 0) {
-            $table_id = $db_con->add_id($table_name);
-        }
-        if ($table_id > 0) {
-            $this->table_id = $table_id;
-        } else {
-            log_fatal("Insert to change log failed due to table id failure.", "user_log->add");
-        }
-        // restore the type before saving the log
-        $db_con->set_class($db_type);
-        return $table_id;
+        $qp = $this->load_sql_by_user($db_con->sql_creator(), $usr);
+        return $this->load($qp, $msg);
     }
 
     // functions used utils each call is done with the object instead of the id
-    private function set_usr(): void
+
+    /**
+     * reload the full user object of this change log link from the database based on the user id
+     * @param user_message $msg to collect any problem that happens while loading the user
+     * @return void
+     */
+    private function set_usr(user_message $msg): void
     {
-        log_debug('user_log_link->set_usr for ' . $this->user()->dsp_id());
-        if ($this->user() != null) {
+        log_debug('user_log_link->set_usr for ' . $this->get_user()->dsp_id());
+        if ($this->get_user() != null) {
             $usr = new user;
-            $usr->load_by_id($this->user()->id());
+            $usr->load_by_id($this->get_user()->id, $msg);
             $this->set_user($usr);
-            log_debug('user_log_link->set_usr got ' . $this->user()->name);
+            log_debug('user_log_link->set_usr got ' . $this->get_user()->name);
         }
     }
 
-    private function word_name($id): string
+    /**
+     * load the name of the changed word to show it in the change log
+     * @param int $id the database id of the word that has been changed
+     * @param user_message $msg to collect any problem while loading the user and the word
+     * @return string the name of the word or an empty string if the id is not set
+     */
+    private function word_name(int $id, user_message $msg): string
     {
         log_debug('user_log_link->word_name for ' . $id);
         $result = '';
         if ($id > 0) {
-            $this->set_usr();
-            $wrd = new word($this->user());
-            $wrd->load_by_id($id);
+            $this->set_usr($msg);
+            $wrd = new word($this->get_user());
+            $wrd->load_by_id($id, $msg);
             $result = $wrd->name();
             log_debug('user_log_link->word_name got ' . $result);
         }
         return $result;
     }
 
-    private function source_name($id): string
-    {
-        global $db_con;
-        $result = '';
-        //$db_con = new mysql;
-        $db_con->set_class(source::class);
-        $result .= $db_con->get_name($id);
-        return $result;
-    }
-
-
-    // this should be dismissed
-    function add_link_ref(): bool
-    {
-        return $this->add();
-    }
-
-    // log a user change of a link / verb
-    // this should be dismissed, instead use add, which also save the text reference for fast and reliable displaying
-    function add_link(): bool
-    {
-        global $db_con;
-        log_debug("user_log_link->add_link (u" . $this->user()->id() . " " . $this->action() . " " . $this->table() .
-            ",of" . $this->old_from . ",ol" . $this->old_link . ",ot" . $this->old_to .
-            ",nf" . $this->new_from . ",nl" . $this->new_link . ",nt" . $this->new_to . ",r" . $this->row_id . ")");
-
-        global $db_con;
-
-        $this->add_table($db_con);
-
-        $sql_fields = array();
-        $sql_values = array();
-        $sql_fields[] = user::FLD_ID;
-        $sql_values[] = $this->user()->id();
-        $sql_fields[] = change_action::FLD_ID;
-        $sql_values[] = $this->action_id;
-        $sql_fields[] = change_table::FLD_ID;
-        $sql_values[] = $this->table_id;
-
-        $sql_fields[] = change_link::FLD_OLD_FROM_ID;
-        $sql_values[] = $this->old_from;
-        $sql_fields[] = change_link::FLD_OLD_LINK_ID;
-        $sql_values[] = $this->old_link;
-        $sql_fields[] = change_link::FLD_OLD_TO_ID;
-        $sql_values[] = $this->old_to;
-
-        $sql_fields[] = change_link::FLD_NEW_FROM_ID;
-        $sql_values[] = $this->new_from;
-        $sql_fields[] = change_link::FLD_NEW_LINK_ID;
-        $sql_values[] = $this->new_link;
-        $sql_fields[] = change_link::FLD_NEW_TO_ID;
-        $sql_values[] = $this->new_to;
-
-        $sql_fields[] = change_log::FLD_LST_ROW_ID;
-        $sql_values[] = $this->row_id;
-
-        //$db_con = new mysql;
-        $db_type = $db_con->get_class();
-        $db_con->set_class(change_link::class);
-        $db_con->set_usr($this->user()->id());
-        $log_id = $db_con->insert_old($sql_fields, $sql_values);
-
-        if ($log_id <= 0) {
-            // write the error message in steps to get at least some message if the parameters has caused the error
-            $func_name = 'user_log_link->add_link';
-            $msg_text = 'Insert to link log failed';
-            $traceback = (new Exception)->getTraceAsString();
-            log_fatal($msg_text, $func_name, '', $traceback, $this->user());
-            $msg_description = $msg_text . ' with ' . $this->dsp_id();
-            log_fatal($msg_text, $func_name, $msg_description, $traceback, $this->user());
-            $result = False;
-        } else {
-            $this->set_id($log_id);
-            $result = True;
-        }
-        // restore the type before saving the log
-        $db_con->set_class($db_type);
-
-        log_debug(zu_dsp_bool($result));
-        return $result;
-    }
 
     /**
      * display the last change related to one object (word, formula, value, verb, ...)
      * mainly used for testing
+     * @param user_message $msg to collect any problem while loading and mapping the last change
+     * @param bool $ex_time true to exclude the change time from the returned text
+     * @return string the human-readable text of the last change
      */
-    function dsp_last($ex_time = false): string
+    function dsp_last(user_message $msg, bool $ex_time = false): string
     {
 
         global $db_con;
@@ -458,20 +398,20 @@ class change_link extends change_log
         //$this->add_table();
 
         $db_type = $db_con->get_class();
-        $qp = $this->load_sql_by_vars($db_con, $this->table_id);
-        $db_row = $db_con->get1($qp);
-        $this->row_mapper($db_row);
-        if ($db_row != null) {
+        $qp = $this->load_sql_by_table($db_con, $this->table_id);
+        $db_row = $db_con->get1($qp, $msg);
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            $this->row_mapper($db_row, $msg);
             if (!$ex_time) {
-                $result .= $db_row['change_time'] . ' ';
+                $result .= $db_row[self::FLD_TIME] . ' ';
             }
             if ($db_row[user_db::FLD_NAME] <> '') {
                 $result .= $db_row[user_db::FLD_NAME] . ' ';
             }
-            if ($db_row['new_text_from'] <> '' and $db_row['new_text_to'] <> '') {
-                $result .= 'linked ' . $db_row['new_text_from'] . ' to ' . $db_row['new_text_to'];
-            } elseif ($db_row['old_text_from'] <> '' and $db_row['old_text_to'] <> '') {
-                $result .= 'unlinked ' . $db_row['old_text_from'] . ' from ' . $db_row['old_text_to'];
+            if ($db_row[self::FLD_NEW_FROM_TEXT] <> '' and $db_row[self::FLD_NEW_TO_TEXT] <> '') {
+                $result .= 'linked ' . $db_row[self::FLD_NEW_FROM_TEXT] . ' to ' . $db_row[self::FLD_NEW_TO_TEXT];
+            } elseif ($db_row[self::FLD_OLD_FROM_TEXT] <> '' and $db_row[self::FLD_OLD_TO_TEXT] <> '') {
+                $result .= 'unlinked ' . $db_row[self::FLD_OLD_FROM_TEXT] . ' from ' . $db_row[self::FLD_OLD_TO_TEXT];
             }
         }
         // restore the type before saving the log
@@ -481,13 +421,15 @@ class change_link extends change_log
 
     /**
      * similar to add_link, but additional fix the references as a text for fast displaying
+     * @param user_message $msg ok or the error message for the user with the suggested solution
      * $link_text is used for fixed links such as the source for values
      */
-    function add(): bool
+    function add(user_message $msg): bool
     {
-        log_debug('do "' . $this->action() . '" of "' . $this->table() . '" for user ' . $this->user()->dsp_id());
+        log_debug('do "' . $this->action() . '" of "' . $this->table() . '" for user ' . $this->get_user()->dsp_id());
 
         global $db_con;
+        $lib = new library();
 
         // set the table specific references
         log_debug('set fields');
@@ -502,7 +444,7 @@ class change_link extends change_log
                     $this->new_link_id = $this->new_link->id();
                     $this->new_to_id = $this->new_to->id();
                 } else {
-                    log_err('Object(s) missing when trying to log a triple add action');
+                    log_err_msg('Object(s) missing when trying to log a triple add action', $msg);
                 }
             }
             if ($this->action() == change_actions::DELETE or $this->action() == change_actions::UPDATE) {
@@ -514,7 +456,7 @@ class change_link extends change_log
                     $this->old_link_id = $this->old_link->id();
                     $this->old_to_id = $this->old_to->id();
                 } else {
-                    log_err('Object(s) missing when trying to log a triple del action');
+                    log_err_msg('Object(s) missing when trying to log a triple del action', $msg);
                 }
             }
         }
@@ -523,24 +465,24 @@ class change_link extends change_log
                 if ($this->new_from != null and $this->new_link != null and $this->new_to != null) {
                     $this->new_text_from = $this->new_from->name();
                     $this->new_text_link = $this->new_link->name();
-                    $this->new_text_to = $this->new_to->external_key();
+                    $this->new_text_to = $this->new_to->get_external_key();
                     $this->new_from_id = $this->new_from->id();
                     $this->new_link_id = $this->new_link->id();
                     $this->new_to_id = $this->new_to->id();
                 } else {
-                    log_err('Object(s) missing when trying to log a ref add action');
+                    log_err_msg('Object(s) missing when trying to log a ref add action', $msg);
                 }
             }
             if ($this->action() == change_actions::DELETE or $this->action() == change_actions::UPDATE) {
                 if ($this->old_from != null and $this->old_link != null and $this->old_to != null) {
                     $this->old_text_from = $this->old_from->name();
                     $this->old_text_link = $this->old_link->name();
-                    $this->old_text_to = $this->old_to->external_key();
+                    $this->old_text_to = $this->old_to->get_external_key();
                     $this->old_from_id = $this->old_from->id();
                     $this->old_link_id = $this->old_link->id();
                     $this->old_to_id = $this->old_to->id();
                 } else {
-                    log_err('Object(s) missing when trying to log a ref del action');
+                    log_err_msg('Object(s) missing when trying to log a ref del action', $msg);
                 }
             }
         }
@@ -553,7 +495,7 @@ class change_link extends change_log
                     $this->new_from_id = $this->new_from->id();
                     $this->new_to_id = $this->new_to->id();
                 } else {
-                    log_err('Object(s) missing when trying to log an add action');
+                    log_err_msg('Object(s) missing when trying to log an add action', $msg);
                 }
             }
             if ($this->action() == change_actions::DELETE or $this->action() == change_actions::UPDATE) {
@@ -563,112 +505,42 @@ class change_link extends change_log
                     $this->old_from_id = $this->old_from->id();
                     $this->old_to_id = $this->old_to->id();
                 } else {
-                    log_err('Object(s) missing when trying to log an del action');
+                    log_err_msg('Object(s) missing when trying to log an del action', $msg);
                 }
-            }
-        }
-        if ($this->table() == change_tables::VALUE and $this->link_text == 'source') {
-            if ($this->old_to > 0) {
-                $this->old_text_to = $this->source_name($this->old_to);
-            }
-            if ($this->new_to > 0) {
-                $this->new_text_to = $this->source_name($this->new_to);
             }
         }
         log_debug('set fields done');
 
-        $sql_fields = array();
-        $sql_values = array();
-        $sql_fields[] = user::FLD_ID;
-        $sql_values[] = $this->user()->id();
-        $sql_fields[] = change_action::FLD_ID;
-        $sql_values[] = $this->action_id;
-        $sql_fields[] = change_table::FLD_ID;
-        $sql_values[] = $this->table_id;
-
-        $sql_fields[] = change_link::FLD_OLD_FROM_ID;
-        $sql_values[] = $this->old_from_id;
-        $sql_fields[] = change_link::FLD_OLD_LINK_ID;
-        $sql_values[] = $this->old_link_id;
-        $sql_fields[] = change_link::FLD_OLD_TO_ID;
-        $sql_values[] = $this->old_to_id;
-
-        $sql_fields[] = change_link::FLD_NEW_FROM_ID;
-        $sql_values[] = $this->new_from_id;
-        $sql_fields[] = change_link::FLD_NEW_LINK_ID;
-        $sql_values[] = $this->new_link_id;
-        $sql_fields[] = change_link::FLD_NEW_TO_ID;
-        $sql_values[] = $this->new_to_id;
-
-        $sql_fields[] = change_link::FLD_OLD_FROM_TEXT;
-        $sql_values[] = $this->old_text_from;
-        $sql_fields[] = change_link::FLD_OLD_LINK_TEXT;
-        $sql_values[] = $this->old_text_link;
-        $sql_fields[] = change_link::FLD_OLD_TO_TEXT;
-        $sql_values[] = $this->old_text_to;
-
-        $sql_fields[] = change_link::FLD_NEW_FROM_TEXT;
-        $sql_values[] = $this->new_text_from;
-        $sql_fields[] = change_link::FLD_NEW_LINK_TEXT;
-        $sql_values[] = $this->new_text_link;
-        $sql_fields[] = change_link::FLD_NEW_TO_TEXT;
-        $sql_values[] = $this->new_text_to;
-
-        $sql_fields[] = change_log::FLD_ROW_ID;
-        $sql_values[] = $this->row_id;
-
-        //$db_con = new mysql;
         $db_type = $db_con->get_class();
         $db_con->set_class(change_link::class);
-        $db_con->set_usr($this->user()->id());
-        $log_id = $db_con->insert_old($sql_fields, $sql_values);
+        $db_con->set_usr($this->get_user()->id);
+        $sc = $db_con->sql_creator();
+        $qp = $this->sql_insert_log($sc, $msg);
+        $log_id = 0;
+        if ($db_con->insert($qp, 'insert log link ' . $this->dsp_id(), $msg)) {
+            $log_id = $msg->get_row_id();
+        }
 
         if ($log_id <= 0) {
             // write the error message in steps to get at least some message if the parameters causes an additional the error
             $func_name = 'user_log_link->add';
             $msg_text = 'Insert to change log failed';
             $traceback = (new Exception)->getTraceAsString();
-            log_fatal($msg_text, $func_name, '', $traceback, $this->user());
+            log_fatal($msg_text, $func_name, '', $traceback, $this->get_user());
             $msg_description = $msg_text . ' with ' . $this->dsp_id();
-            log_fatal($msg_text, $func_name, $msg_description, $traceback, $this->user());
+            log_fatal($msg_text, $func_name, $msg_description, $traceback, $this->get_user());
             $result = False;
         } else {
-            $this->set_id($log_id);
+            $this->id = $log_id;
             $result = True;
         }
         // restore the type before saving the log
         $db_con->set_class($db_type);
 
-        log_debug(zu_dsp_bool($result));
+        log_debug($lib->dsp_bool($result));
         return $result;
     }
 
-    // add the row id to an existing log entry
-    // e.g. because the row id is known after the adding of the real record,
-    // but the log entry has been created upfront to make sure that logging is complete
-    function add_ref($row_id): bool
-    {
-        log_debug($row_id . " to " . $this->id() . " for user " . $this->user()->dsp_id());
-
-        global $db_con;
-
-        $result = true;
-        $db_type = $db_con->get_class();
-        $db_con->set_class(change_link::class);
-        $db_con->set_usr($this->user()->id());
-        if (!$db_con->update_old($this->id(), 'row_id', $row_id)) {
-            // write the error message in steps to get at least some message if the parameters causes an additional the error
-            $func_name = 'user_log_link->add_ref';
-            $msg_text = 'Insert to change ref log failed';
-            $traceback = (new Exception)->getTraceAsString();
-            $msg_description = $msg_text . ' with ' . $this->dsp_id();
-            log_fatal($msg_text, $func_name, $msg_description, $traceback, $this->user());
-            $result = False;
-        }
-        // restore the type before saving the log
-        $db_con->set_class($db_type);
-        return $result;
-    }
 
     /*
      * debug
@@ -681,8 +553,8 @@ class change_link extends change_log
     {
         $result = '';
 
-        if ($this->user() != null) {
-            $result .= 'user_log_link for user ' . $this->user()->dsp_id();
+        if ($this->get_user() != null) {
+            $result .= 'user_log_link for user ' . $this->get_user()->dsp_id();
         }
         $result .= ' action ' . $this->action() . ' (' . $this->action_id . ')';
         $result .= ' table ' . $this->table() . ' (' . $this->table_id . ')';
@@ -719,14 +591,21 @@ class change_link extends change_log
      * @param sql_creator $sc with the target db_type set
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @param sandbox_link|null $sbx the sandbox link object used to get the sql parameter names e.g. "_from_phrase_id" instead of "_new_from_id"
-     * @return sql_par the SQL insert statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL insert statement, the name of the SQL statement, and the parameter list
      */
     function sql_insert_link(
         sql_creator   $sc,
         sql_type_list $sc_par_lst,
+        user_message  $msg,
         ?sandbox_link $sbx = null
     ): sql_par
     {
+        $lib = new library();
+
+        $fvt_lst = $this->db_field_values_link_types($sc, $sc_par_lst, $sbx);
+        $fld_lst_all = $this->db_fields();
+        $ext = sql::NAME_SEP . $lib->sql_field_ext($fvt_lst, $fld_lst_all, $msg);
+
         $sc_par_lst->add(sql_type::INSERT);
         // do not use the user extension for the change table name
         $sc_par_lst_chg = $sc_par_lst->remove(sql_type::USER);
@@ -736,9 +615,16 @@ class change_link extends change_log
             $lib = new library();
             $qp->name = $lib->class_to_name($this::class);
         }
+        $qp->name .= $ext;
+        // the old and the new ids use the same number of fields, so without the extension
+        // the prepared statement of an add would be used for a delete;
+        // the to id, because the from can be missing, and not only > 0, because the id of a triple is negative
+        if ($sbx == null and $this->old_to_id != 0) {
+            $qp->name .= sql::NAME_SEP . self::FLD_OLD_TO_ID;
+        }
         $sc->set_name($qp->name);
-        $qp->sql = $sc->create_sql_insert($this->db_field_values_link_types($sc, $sc_par_lst, $sbx), $sc_par_lst);
-        $qp->par = $this->db_values();
+        $qp->sql = $sc->create_sql_insert($fvt_lst, $sc_par_lst);
+        $qp->par = $fvt_lst->values();
 
         return $qp;
     }
@@ -764,10 +650,11 @@ class change_link extends change_log
     ): sql_par_field_list
     {
         $fvt_lst = new sql_par_field_list();
-        $fvt_lst->add_field(user::FLD_ID, $this->user()->id(), user_db::FLD_ID_SQL_TYP);
+        $fvt_lst->add_field(user_db::FLD_ID, $this->get_user()->id, user_db::FLD_ID_SQL_TYP);
         $fvt_lst->add_field(change_action::FLD_ID, $this->action_id, type_object::FLD_ID_SQL_TYP);
         $fvt_lst->add_field(change_table::FLD_ID, $this->table_id, type_object::FLD_ID_SQL_TYP);
 
+        // old text
         if ($this->old_text_from !== null) {
             $fvt_lst->add_field(self::FLD_OLD_FROM_TEXT, $this->old_text_from, $sc->get_sql_par_type($this->old_text_from));
         }
@@ -777,6 +664,8 @@ class change_link extends change_log
         if ($this->old_text_to !== null) {
             $fvt_lst->add_field(self::FLD_OLD_TO_TEXT, $this->old_text_to, $sc->get_sql_par_type($this->old_text_to));
         }
+
+        // new text
         if ($this->new_text_from !== null) {
             $fvt_lst->add_field(self::FLD_NEW_FROM_TEXT, $this->new_text_from, $sc->get_sql_par_type($this->new_text_from));
         }
@@ -787,6 +676,7 @@ class change_link extends change_log
             $fvt_lst->add_field(self::FLD_NEW_TO_TEXT, $this->new_text_to, $sc->get_sql_par_type($this->new_text_to));
         }
 
+        // old id
         if ($this->old_from_id != 0) {
             $fvt_lst->add_field(self::FLD_OLD_FROM_ID, $this->old_from_id, sql_par_type::INT);
         }
@@ -796,6 +686,8 @@ class change_link extends change_log
         if ($this->old_to_id != 0) {
             $fvt_lst->add_field(self::FLD_OLD_TO_ID, $this->old_to_id, sql_par_type::INT);
         }
+
+        // new id
         if ($this->new_from_id != 0) {
             $par_name = '';
             if ($sbx != null) {
@@ -803,7 +695,7 @@ class change_link extends change_log
             }
             $fvt_lst->add_field(self::FLD_NEW_FROM_ID, $this->new_from_id, sql_par_type::INT, null, $par_name);
         } else {
-            if ($sbx->is_excluded() and !$sc_par_lst->is_delete()) {
+            if ($sbx != null and $sbx->is_excluded() and !$sc_par_lst->is_delete()) {
                 $par_name = '_' . $sbx->from_field();
                 $fvt_lst->add_field(self::FLD_NEW_FROM_ID, $this->new_from_id, sql_par_type::INT, null, $par_name);
             }
@@ -815,7 +707,7 @@ class change_link extends change_log
             }
             $fvt_lst->add_field(self::FLD_NEW_LINK_ID, $this->new_link_id, sql_par_type::INT, null, $par_name);
         } else {
-            if ($sbx->is_excluded() and !$sc_par_lst->is_delete()) {
+            if ($sbx != null and $sbx->is_excluded() and !$sc_par_lst->is_delete()) {
                 $par_name = '_' . $sbx->type_field();
                 $fvt_lst->add_field(self::FLD_NEW_LINK_ID, $this->new_link_id, sql_par_type::INT, null, $par_name);
             }
@@ -827,7 +719,7 @@ class change_link extends change_log
             }
             $fvt_lst->add_field(self::FLD_NEW_TO_ID, $this->new_to_id, sql_par_type::INT, null, $par_name);
         } else {
-            if ($sbx->is_excluded() and !$sc_par_lst->is_delete()) {
+            if ($sbx != null and $sbx->is_excluded() and !$sc_par_lst->is_delete()) {
                 $par_name = '_' . $sbx->to_field();
                 $fvt_lst->add_field(self::FLD_NEW_TO_ID, $this->new_to_id, sql_par_type::INT, null, $par_name);
             }
@@ -848,16 +740,15 @@ class change_link extends change_log
     /**
      * get a list of all database fields
      * list must be corresponding to the db_values fields
-     * TODO deprecate
      *
      * @return array list of the database field names
      */
     function db_fields(): array
     {
         $sql_fields = array();
-        $sql_fields[] = user::FLD_ID;
+        $sql_fields[] = user_db::FLD_ID;
         $sql_fields[] = change_action::FLD_ID;
-        $sql_fields[] = change_field::FLD_ID;
+        $sql_fields[] = change_table::FLD_ID;
 
         if ($this->old_text_from !== null) {
             $sql_fields[] = self::FLD_OLD_FROM_TEXT;
@@ -868,6 +759,7 @@ class change_link extends change_log
         if ($this->old_text_to !== null) {
             $sql_fields[] = self::FLD_OLD_TO_TEXT;
         }
+
         if ($this->new_text_from !== null) {
             $sql_fields[] = self::FLD_NEW_FROM_TEXT;
         }
@@ -887,6 +779,7 @@ class change_link extends change_log
         if ($this->old_to_id > 0) {
             $sql_fields[] = self::FLD_OLD_TO_ID;
         }
+
         if ($this->new_from_id > 0) {
             $sql_fields[] = self::FLD_NEW_FROM_ID;
         }
@@ -909,9 +802,9 @@ class change_link extends change_log
     function db_values(): array
     {
         $sql_values = array();
-        $sql_values[] = $this->user()->id();
+        $sql_values[] = $this->get_user()->id;
         $sql_values[] = $this->action_id;
-        $sql_values[] = $this->field_id;
+        $sql_values[] = $this->table_id;
 
         if ($this->old_text_from !== null) {
             $sql_values[] = $this->old_text_from;
@@ -922,6 +815,7 @@ class change_link extends change_log
         if ($this->old_text_to !== null) {
             $sql_values[] = $this->old_text_to;
         }
+
         if ($this->new_text_from !== null) {
             $sql_values[] = $this->new_text_from;
         }
@@ -941,6 +835,7 @@ class change_link extends change_log
         if ($this->old_to_id > 0) {
             $sql_values[] = $this->old_to_id;
         }
+
         if ($this->new_from_id > 0) {
             $sql_values[] = $this->new_from_id;
         }

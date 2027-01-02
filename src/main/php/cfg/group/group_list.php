@@ -30,35 +30,53 @@
 
 */
 
-namespace cfg\group;
+namespace Zukunft\ZukunftCom\main\php\cfg\group;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_type_list.php';
+include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_list.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_list_named.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'Message.php';
+include_once paths::SHARED_HELPER . 'TextIdObject.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_par;
-use cfg\db\sql_par_type;
-use cfg\db\sql_type_list;
-use cfg\phrase\phrase;
-use cfg\phrase\phrase_list;
-use cfg\phrase\term_list;
-use cfg\sandbox\sandbox_list;
-use cfg\user\user_message;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_list_named;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 
-class group_list extends sandbox_list
+class group_list extends sandbox_list_named
 {
 
     public array $time_lst = [];     // the list of the time phrase (the add function)
@@ -73,14 +91,15 @@ class group_list extends sandbox_list
      */
 
     /**
-     * fill the grou list based on a database records
+     * fill the group list based on a database records
      * @param array $db_rows is an array of an array with the database values
+     * @param user_message $msg to enrich with problems and suggested solutions
      * @param bool $load_all force to include also the excluded phrases e.g. for admins
      * @return bool true if at least one formula link has been added
      */
-    protected function rows_mapper(array $db_rows, bool $load_all = false): bool
+    protected function rows_mapper(array $db_rows, user_message $msg, bool $load_all = false): bool
     {
-        return parent::rows_mapper_obj(new group($this->user()), $db_rows, $load_all);
+        return parent::rows_mapper_obj(new group($this->get_user()), $db_rows, $msg, $load_all);
     }
 
 
@@ -91,9 +110,10 @@ class group_list extends sandbox_list
     /**
      * load all phrase groups that contain the given phrase
      * @param phrase $phr
+     * @param user_message $msg to collect the load warnings for the user
      * @return bool true if at least one phrase group has been found
      */
-    function load_by_phr(phrase $phr): bool
+    function load_by_phr(phrase $phr, user_message $msg): bool
     {
         global $db_con;
         $result = false;
@@ -101,13 +121,16 @@ class group_list extends sandbox_list
         $qp = $this->load_sql_by_phr($db_con->sql_creator(), $phr);
 
         // similar statement used in triple_list->load, check if changes should be repeated in triple_list.php
-        $db_rows = $db_con->get($qp);
+        $db_rows = $db_con->get($qp, $msg, 'group list');
         if ($db_rows != null) {
             foreach ($db_rows as $db_row) {
-                $phr_grp = new group($this->user());
-                $phr_grp->row_mapper($db_row);
-                $this->add_obj($phr_grp);
-                $result = true;
+                $phr_grp = new group($this->get_user());
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($phr_grp->row_mapper($db_row, $row_msg)) {
+                    $this->add_obj($phr_grp, false, $row_msg);
+                    $result = true;
+                }
+                $msg->merge($row_msg);
             }
         }
 
@@ -116,11 +139,11 @@ class group_list extends sandbox_list
 
     /**
      * create an SQL statement to retrieve a list of groups linked to the given phrase from the database
-     * TODO review to load the prime group by id
+     * TODO Prio 2 review to load the prime group by id
      *
      * @param sql_creator $sc with the target db_type set
      * @param phrase $phr if set to get all values for this phrase
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_phr(
         sql_creator $sc,
@@ -134,7 +157,7 @@ class group_list extends sandbox_list
         $qp->name = $lib->class_to_name(group_list::class) . '_by_phr';
         $par_types = array();
         // loop over the possible tables where the group name overwrite might be stored in this pod
-        foreach (group::TBL_LIST as $tbl_typ) {
+        foreach (group_db::TBL_LIST as $tbl_typ) {
             $sc->reset();
             $qp_tbl = $this->load_sql_by_phr_single($sc, $phr, $tbl_typ);
             if ($sc->db_type() != sql_db::MYSQL) {
@@ -168,13 +191,13 @@ class group_list extends sandbox_list
      * @param sql_creator $sc with the target db_type set
      * @param phrase $phr if set to get all values for this phrase
      * @param array $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_phr_single(sql_creator $sc, phrase $phr, array $sc_par_lst): sql_par
     {
         $qp = $this->load_sql_init($sc, group::class, 'phr', $sc_par_lst);
         $grp_id = new group_id();
-        $sc->add_where(group::FLD_ID, $grp_id->int2alpha_num($phr->id()), sql_par_type::LIKE);
+        $sc->add_where(group_fields::FLD_ID, $grp_id->int2alpha_num($phr->id()), sql_par_type::LIKE_KEY);
         $qp->sql = $sc->sql(0, true, false);
         $qp->par = $sc->get_par();
 
@@ -188,7 +211,7 @@ class group_list extends sandbox_list
      * @param sql_creator $sc with the target db_type set
      * @param string $class the value or result class name
      * @param string $query_name the name extension to make the query name unique
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_init(
         sql_creator $sc,
@@ -205,13 +228,13 @@ class group_list extends sandbox_list
 
         $tbl_ext = $this->table_extension($tbl_types);
         $sc->set_class($class, new sql_type_list(), $tbl_ext);
-        // TODO add pattern filter for the prime group id
-        $grp = new group($this->user());
+        // TODO Prio 2 add pattern filter for the prime group id
+        $grp = new group($this->get_user());
         $sc->set_id_field($grp->id_field());
         $sc->set_name($qp->name);
 
-        $sc->set_usr($this->user()->id());
-        $sc->set_fields(group::FLD_NAMES);
+        $sc->set_usr($this->get_user()->id);
+        $sc->set_fields(group_db::FLD_NAMES);
         return $qp;
     }
 
@@ -220,11 +243,11 @@ class group_list extends sandbox_list
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $class the name of the child class from where the call has been triggered
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     protected function load_names_sql(sql_creator $sc, string $query_name, string $class = self::class): sql_par
     {
-        $grp = new group($this->user());
+        $grp = new group($this->get_user());
         return $grp->load_sql($sc, $query_name, $class);
     }
 
@@ -234,7 +257,7 @@ class group_list extends sandbox_list
      * @param array $grp_ids a list of int values with the group ids
      * @param int $limit the number of rows to return
      * @param int $offset jump over these number of pages
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_names_sql_by_ids(sql_creator $sc, array $grp_ids, int $limit = 0, int $offset = 0): sql_par
     {
@@ -246,8 +269,8 @@ class group_list extends sandbox_list
         $qp->name = $class . '_by_ids_fast';
         $sc->set_name($qp->name);
 
-        $sc->add_where(group::FLD_ID, $grp_ids);
-        $sc->set_order(group::FLD_ID);
+        $sc->add_where(group_fields::FLD_ID, $grp_ids);
+        $sc->set_order(group_fields::FLD_ID);
         $sc->set_page($limit, $offset);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -256,16 +279,16 @@ class group_list extends sandbox_list
 
     /**
      * create the common part of an SQL statement to get a list of phrase groups from the database
-     * TODO combine standard with prime and big
+     * TODO Prio 2 combine standard with prime and big
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $query_name the name extension to make the query name unique
      * @param string $class the name of the child class from where the call has been triggered
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     protected function load_sql(sql_creator $sc, string $query_name, string $class = self::class): sql_par
     {
-        $grp = new group($this->user());
+        $grp = new group($this->get_user());
         $qp = $grp->load_sql($sc, $query_name);
 
         // change query name from group to group_list
@@ -279,15 +302,15 @@ class group_list extends sandbox_list
 
     /**
      * set the SQL query parameters to load a list of phrase groups by the ids
-     * TODO combine standard with prime and big
-     * TODO add load test to compare like matching with link table matching
-     * TODO for prime use binary key like matching
+     * TODO Prio 2 combine standard with prime and big
+     * TODO Prio 2 add load test to compare like matching with link table matching
+     * TODO Prio 2 for prime use binary key like matching
      *
      * @param sql_creator $sc with the target db_type set
      * @param array $grp_ids a list of int values with the group ids
      * @param int $limit the number of rows to return
      * @param int $offset jump over these number of pages
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_ids(
         sql_creator $sc,
@@ -297,8 +320,8 @@ class group_list extends sandbox_list
     ): sql_par
     {
         $qp = $this->load_sql($sc, 'ids');
-        $sc->add_where(group::FLD_ID, $grp_ids);
-        $sc->set_order(group::FLD_ID);
+        $sc->add_where(group_fields::FLD_ID, $grp_ids);
+        $sc->set_order(group_fields::FLD_ID);
         $sc->set_page($limit, $offset);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -307,16 +330,15 @@ class group_list extends sandbox_list
 
     /**
      * delete all loaded phrase groups e.g. to delete al the phrase groups linked to a phrase
-     * @return user_message
+     * @param user_message $msg
+     * @return bool true if all groups of the list have been deleted
      */
-    function del(): user_message
+    function del(user_message $msg): bool
     {
-        $usr_msg = new user_message();
-
         foreach ($this->lst() as $phr_grp) {
-            $usr_msg->add($phr_grp->del());
+            $phr_grp->del($msg);
         }
-        return new user_message();
+        return $msg->is_ok();
     }
 
 
@@ -331,9 +353,9 @@ class group_list extends sandbox_list
     {
         $id = '';
         if (isset($grp)) {
-            $grp_id = $grp->id();
-            if ($grp_id > 0) {
-                $id = $grp_id;
+            // the id is an integer or a text key, so the group checks it and not a number compare
+            if ($grp->is_id_set()) {
+                $id = $grp->id();
             }
         }
         if (isset($time)) {
@@ -351,29 +373,43 @@ class group_list extends sandbox_list
 
     /**
      * add a phrase group if it is not yet part of the list
-     * @param group $grp
+     * @param group|sandbox_named|triple|phrase|term|null $to_add
+     * @param bool $allow_duplicates true if the list can contain the same entry twice e.g. for the components
+     * @param Message $msg to report which entry is double
+     * @return bool true if the group has been added
      */
-    function add(group $grp): void
+    function add(
+        group|sandbox_named|triple|phrase|term|null $to_add,
+        bool                                        $allow_duplicates = false,
+        Message                                     $msg = new Message()
+    ): bool
     {
-        log_debug($grp->id());
-        $do_add = false;
-        if ($grp->is_id_set()) {
-            if ($this->grp_ids == null) {
-                $do_add = true;
+        // the type is the one of the parent, but a group list holds only groups;
+        // reported to the caller like the other list rejections e.g. LIST_DOUBLE_ENTRY
+        if ($to_add != null and !($to_add instanceof group)) {
+            $msg->add(msg_id::LIST_CLASS_NOT_EXPECTED, [
+                msg_id::VAR_NAME => $to_add->name(),
+                msg_id::VAR_TYPE => library::class_to_name($to_add::class),
+                msg_id::VAR_CLASS_NAME => library::class_to_name($this::class)
+            ]);
+            return false;
+        }
+        $result = false;
+        if ($to_add != null) {
+            log_debug($to_add->id());
+            // add_obj checks and reports a double, so the caller decides by $allow_duplicates
+            if ($to_add->is_id_set()) {
+                $result = $this->add_obj($to_add, $allow_duplicates, $msg);
+            }
+            if ($result) {
+                $this->grp_ids[] = $to_add->id();
+                $this->time_lst[] = null;
+                log_debug($to_add->dsp_id() . ' added to list ' . $this->dsp_id());
             } else {
-                if (!in_array($grp->id(), $this->grp_ids)) {
-                    $do_add = true;
-                }
+                log_debug($to_add->dsp_id() . ' skipped, because it has no id or is already in list ' . $this->dsp_id());
             }
         }
-        if ($do_add) {
-            $this->add_obj($grp);
-            $this->grp_ids[] = $grp->id();
-            $this->time_lst[] = null;
-            log_debug($grp->dsp_id() . ' added to list ' . $this->dsp_id());
-        } else {
-            log_debug($grp->dsp_id() . ' skipped, because is already in list ' . $this->dsp_id());
-        }
+        return $result;
     }
 
     /*
@@ -382,14 +418,14 @@ class group_list extends sandbox_list
     add all phrase groups to the list that have a value with at least one word in each word list
 
     add all formula results to the list for ONE formula based on
-    - $frm_linked: the words and triples assigned to the formula e.g. "Year" for "increase"
+    - $frm_linked: the words and triples assigned to the formula e.g. "year" for "increase"
     - $frm_used:   the words and triples that are used in the formula e.g. "this" and "next" for "increase"
 
     the function is should be based on the group table which is supposed to be always up to date
-    including the user specific exceptions based on the formula expression
+    including the user-specific exceptions based on the formula expression
 
     used to request an update for a formula result for each phrase group
-    e.g. the formula is assigned to "Company" ($frm_linked) and the "operating income" formula result should be calculated
+    e.g. the formula is assigned to "company" ($frm_linked) and the "operating income" formula result should be calculated
          so "sales" and "Cost" are words of the formula
          if "sales" and "Cost" for 2016 and 2017 and EUR and CHF are in the database for one company (e.g. "ABB")
          the "ABB" "operating income" for "2016" and "2017" should be calculated in "EUR" and "CHF"
@@ -408,155 +444,100 @@ class group_list extends sandbox_list
     - if a formula is only uses normal words e.g. "Net profit"           only the group selection should be used and all times          should be included
     - if a formula is only uses both         e.g. "Net profit next year" only the group selection should be used and the time selection should be used
 
-    - if a formula is assigned to "Year" and "2018" all value and result that have "Year" OR "2018" should be updated
-    - if a formula is assigned to the triple "2018 (Year)" only the value and result for the "Year" "2018" should be updated
+    - if a formula is assigned to "year" and "2018" all value and result that have "year" OR "2018" should be updated
+    - if a formula is assigned to the triple "2018 (year)" only the value and result for the "year" "2018" should be updated
 
     - if a normal phrase is assigned but not used no value should be selected
     - if a   time word   is assigned but not used no value should be selected
 
-    TODO: check if a value is used in the formula
+    TODO Prio 2 check if a value is used in the formula
           exclude the time word and if needed loop over the time words
           if the value has been update, create a calculation request
     */
 
     /**
-     * query to get the value or formula result phrase groups and time words that contains at least one phrase of two lists based on the user sandbox
+     * get the value or formula result groups that contain at least one phrase of each of two lists
      * e.g. which value that have "sales" and "2016"?
+     * not implemented for the current group tables, whose group id contains the phrase ids
+     * (docs/llm/pending_prio_2.md), so it reports this and returns no rows
+     *
+     * @param string $type 'value' or 'formula result' to select the values or the results
+     * @param phrase_list $phr_linked the phrases that the formula is assigned to
+     * @param phrase_list $phr_used the phrases that the formula uses
+     * @param user_message $msg to report that the selection is not implemented
+     * @return array the database rows with the group id, always empty for now
      */
-    private function get_grp_by_phr($type, $phr_linked, $phr_used): array
+    private function get_grp_by_phr(string $type, phrase_list $phr_linked, phrase_list $phr_used, user_message $msg): array
     {
-        log_debug('get values because formula is assigned to phrases ' . $phr_linked->name() . ' and phrases ' . $phr_used->name() . ' are used in the formula');
-
-        global $db_con;
-
-        // separate the time words from the phrases
-        $time_linked = $phr_linked->time_lst();
-        log_debug('time words linked ' . $time_linked->name());
-        $time_used = $phr_used->time_lst();
-        log_debug('time words used ' . $time_used->name());
-        $phr_linked_ex = clone $phr_linked;
-        $phr_linked_ex->ex_time();
-        log_debug('linked ex time ' . $phr_linked_ex->name());
-        $phr_used_ex = clone $phr_used;
-        $phr_used_ex->ex_time();
-        log_debug('used ex time ' . $phr_used_ex->name());
-
-        // create the group selection
-        $sql_group = '';
-        if (count($phr_linked->ids) > 0 and count($phr_used->ids) > 0) {
-            $sql_group = 'SELECT l1.group_id
-                      FROM group_phrase_links l1
-                 LEFT JOIN user_group_phrase_links u1 ON u1.group_phrase_link_id = l1.group_phrase_link_id 
-                                                            AND u1.user_id = ' . $this->user()->id() . ',
-                           group_phrase_links l2
-                 LEFT JOIN user_group_phrase_links u2 ON u2.group_phrase_link_id = l2.group_phrase_link_id 
-                                                            AND u2.user_id = ' . $this->user()->id() . '
-                     WHERE l1.phrase_id IN (' . $phr_linked_ex->ids_txt() . ')  
-                       AND l2.phrase_id IN (' . $phr_used_ex->ids_txt() . ')
-                       AND l1.group_id = l2.group_id
-                       AND COALESCE(u1.excluded, 0) <> 1
-                       AND COALESCE(u2.excluded, 0) <> 1
-                  GROUP BY l1.group_id';
-        } else {
-            log_warning('Phrases missing while loading the phrase groups');
-            // e.g. if "sales" is assigned, but never  used in the formula no value needs to be calculated, so no group should be used
-            //   or if "sales" is used, but never  assigned to the formula no value needs to be calculated, so no group should be used
-            //   or if "sales" is not used and not assigned to the formula no value needs to be calculated, so no group should be used
-            // in all these cases only value selected by time needs to be updated
-        }
-
-        // create the time selection
-        /*
-        $sql_time = '';
-        if (count($time_linked->ids) > 0 and count($time_used->ids) > 0) {
-            $sql_time = 'v.time_word_id IN (' . sql_array($time_linked->ids) . ')
-               AND v.time_word_id IN (' . sql_array($time_used->ids) . ')';
-        } else {
-            // dito group
-            log_warning('Phrases missing while loading the phrase groups');
-        }
-        */
-
-        // create the value or result selection
-        // TODO use sql builder
-        if ($type == 'value') {
-            $sql_select = 'SELECT v.group_id,
-                            v.group_id
-                       FROM values v';
-        } else {
-            $sql_select = 'SELECT v.group_id AS group_id,
-                            v.group_id
-                       FROM results v';
-        }
-
-        // combine the selections
-        $sql = '';
-        $sql_group_by = ' GROUP BY group_id, group_id LIMIT 500'; // limit is only set for testing: remove for release!
-        if ($sql_group <> '') {
-            // select values only by the group
-            $sql = $sql_select . ', ( ' . $sql_group . ') AS g WHERE v.group_id = g.group_id' . $sql_group_by . ';';
-        }
-
-        log_debug('sql "' . $sql . '"');
-        //$db_con = New mysql;
-        $db_con->usr_id = $this->user()->id();
-        return $db_con->get_old($sql);
+        log_err_msg('the selection of the ' . $type . ' groups by the assigned phrases ' . $phr_linked->dsp_id()
+            . ' and the used phrases ' . $phr_used->dsp_id() . ' is not implemented for the current group tables', $msg);
+        return [];
     }
 
-    // combined code to add values assigned by a word or a predefined formula like "this", "prior" or "next"
-    private function add_grp_by_phr($type, $frm_linked, $frm_used, $phr_frm, $phr_lst_res): int
+    /**
+     * combined code to add values assigned by a word or a predefined formula like "this", "prior" or "next"
+     *
+     * @param string $type 'value' or 'formula result' to select the values or the results
+     * @param phrase_list $frm_linked the phrases that the formula is assigned to
+     * @param phrase_list $frm_used the phrases that the formula uses
+     * @param phrase_list $phr_frm the phrase of the formula name, removed from the selected groups to avoid loops
+     * @param phrase_list|null $phr_lst_res the result phrases of the formula, removed like the formula phrase if set
+     * @param user_message $msg to report the missing parameters and that the selection is not implemented
+     * @return int the number of added groups
+     */
+    private function add_grp_by_phr($type, $frm_linked, $frm_used, $phr_frm, $phr_lst_res, user_message $msg): int
     {
         $lib = new library();
 
         // check the parameters
         if ($type == '') {
-            log_err('Type is missing.', 'phr_grp_lst->add_grp_by_phr');
+            log_err_msg('Type is missing.', $msg);
         }
         if (!isset($frm_linked)) {
-            log_err('Linked formula is missing.', 'phr_grp_lst->add_grp_by_phr');
+            log_err_msg('Linked formula is missing.', $msg);
         }
         if (!isset($frm_used)) {
-            log_err('Used formula is missing.', 'phr_grp_lst->add_grp_by_phr');
+            log_err_msg('Used formula is missing.', $msg);
         }
         if (!isset($phr_frm)) {
-            log_err('Formula phrase is missing.', 'phr_grp_lst->add_grp_by_phr');
+            log_err_msg('Formula phrase is missing.', $msg);
         }
 
-        log_debug($frm_linked->name() . ' related ' . $type . 's found for ' . $frm_used->name() . ' and user ' . $this->user()->name);
+        log_debug($frm_linked->name() . ' related ' . $type . 's found for ' . $frm_used->name() . ' and user ' . $this->get_user()->name);
         $added = 0;
         $changed = 0;
 
         // select is using the phrase groups because this is faster than checking all values or formula result
         // and there cannot be any value or formula result without phrase group
         if (!empty($frm_linked->ids)) {
-            $val_rows = $this->get_grp_by_phr($type, $frm_linked, $frm_used);
+            $val_rows = $this->get_grp_by_phr($type, $frm_linked, $frm_used, $msg);
             foreach ($val_rows as $val_row) {
                 // add the phrase group of the value or formula result add the time using a combined index
                 // because a time word should never be part of a phrase group to have a useful number of groups
-                log_debug('add id ' . $val_row[group::FLD_ID]);
+                log_debug('add id ' . $val_row[group_fields::FLD_ID]);
                 // log_debug('add time id ' . $val_row[value_db::FLD_TIME_WORD]);
                 // remove the formula name phrase and the result phrases from the value phrases to avoid potentials loops and
-                $val_grp = new group($this->user());
-                $val_grp->load_by_id($val_row[group::FLD_ID]);
+                $val_grp = new group($this->get_user());
+                $val_grp->load_by_id($val_row[group_fields::FLD_ID], $msg);
                 $used_phr_lst = clone $val_grp->phrase_list();
                 log_debug('used_phr_lst ' . $used_phr_lst->dsp_id());
                 // exclude the formula name
-                $used_phr_lst->del($phr_frm);
+                $used_phr_lst->del($phr_frm, $msg);
                 log_debug('removed formula phrase ' . $phr_frm->dsp_id() . ' from used_phr_lst ' . $used_phr_lst->dsp_id());
                 // exclude the result phrases
                 $phr_lst_res_name = '';
                 if (isset($phr_lst_res)) {
-                    $used_phr_lst->diff($phr_lst_res);
+                    $used_phr_lst->remove($phr_lst_res);
                     log_debug('removed result phrases ' . $phr_lst_res->dsp_id() . ' from used_phr_lst ' . $used_phr_lst->dsp_id());
                     $phr_lst_res_name = $phr_lst_res->dsp_id();
                 }
                 // add the group to the calculation list if the group is not yet in the list
-                $grp_to_add = $used_phr_lst->get_grp_id();
+                $grp_to_add = $used_phr_lst->get_grp_id($msg);
                 if ($grp_to_add->id() <> $val_grp->id()) {
                     log_debug('group ' . $grp_to_add->dsp_id() . ' used instead of ' . $val_grp->dsp_id() . ' because ' . $phr_frm->dsp_id() . ' and  ' . $phr_lst_res_name . ' are part of the formula and have been remove from the phrase group selection');
                     $changed++;
                 }
-                /* TODO deprecate now
+                /* TODO Prio 2 deprecate now
                 if ($this->add_grp_time_id($grp_to_add->id(), $val_row[value_db::FLD_TIME_WORD])) {
                     $added++;
                     $changed++;
@@ -570,25 +551,25 @@ class group_list extends sandbox_list
         return $added;
     }
 
-    function get_by_val_with_one_phr_each($frm_linked, $frm_used, $phr_frm, $phr_lst_res): int
+    function get_by_val_with_one_phr_each(phrase_list $frm_linked, phrase_list $frm_used, phrase_list $phr_frm, phrase_list $phr_lst_res, user_message $msg): int
     {
-        return $this->add_grp_by_phr('value', $frm_linked, $frm_used, $phr_frm, $phr_lst_res);
+        return $this->add_grp_by_phr('value', $frm_linked, $frm_used, $phr_frm, $phr_lst_res, $msg);
     }
 
-    function get_by_val_special($frm_linked, $frm_used_fixed, $phr_frm, $phr_lst_res): int
+    function get_by_val_special(phrase_list $frm_linked, phrase_list $frm_used_fixed, phrase_list $phr_frm, phrase_list $phr_lst_res, user_message $msg): int
     {
-        return $this->add_grp_by_phr('value', $frm_linked, $frm_used_fixed, $phr_frm, $phr_lst_res);
+        return $this->add_grp_by_phr('value', $frm_linked, $frm_used_fixed, $phr_frm, $phr_lst_res, $msg);
     }
 
-    function get_by_res_with_one_phr_each($frm_linked, $frm_used, $phr_frm, $phr_lst_res): int
+    function get_by_res_with_one_phr_each(phrase_list $frm_linked, phrase_list $frm_used, phrase_list $phr_frm, phrase_list $phr_lst_res, user_message $msg): int
     {
-        return $this->add_grp_by_phr('formula result', $frm_linked, $frm_used, $phr_frm, $phr_lst_res);
+        return $this->add_grp_by_phr('formula result', $frm_linked, $frm_used, $phr_frm, $phr_lst_res, $msg);
     }
 
     //
-    function get_by_res_special($frm_linked, $frm_used_fixed, $phr_frm, $phr_lst_res): int
+    function get_by_res_special(phrase_list $frm_linked, phrase_list $frm_used_fixed, phrase_list $phr_frm, phrase_list $phr_lst_res, user_message $msg): int
     {
-        return $this->add_grp_by_phr('formula result', $frm_linked, $frm_used_fixed, $phr_frm, $phr_lst_res);
+        return $this->add_grp_by_phr('formula result', $frm_linked, $frm_used_fixed, $phr_frm, $phr_lst_res, $msg);
     }
 
     /*
@@ -616,7 +597,7 @@ class group_list extends sandbox_list
     /**
      * get the common phrases of a groups
      * assumes that each group is fully loaded
-     * TODO add a check if a group the phrase list of a group is incomplete
+     * TODO Prio 1 add a check if a group the phrase list of a group is incomplete
      *
      * @return phrase_list|null with all phrases that are part of each phrase group of the list
      */
@@ -624,7 +605,7 @@ class group_list extends sandbox_list
     {
         log_debug();
         $lib = new library();
-        $result = new phrase_list($this->user());
+        $result = new phrase_list($this->get_user());
         $pos = 0;
         foreach ($this->lst() as $grp) {
             //$grp->load_by_obj_vars();
@@ -661,8 +642,8 @@ class group_list extends sandbox_list
 
         // show at least 4 elements by name
         $min_names = $debug;
-        if ($min_names < LIST_MIN_NAMES) {
-            $min_names = LIST_MIN_NAMES;
+        if ($min_names < def::LIST_MIN_NAMES) {
+            $min_names = def::LIST_MIN_NAMES;
         }
 
         $result = '';
@@ -698,7 +679,7 @@ class group_list extends sandbox_list
     /**
      * create a useful (but not unique!) name of the phrase group list mainly used for debugging
      */
-    function name(int $limit = null): string
+    function name(?int $limit = null): string
     {
         global $debug;
         $lib = new library();
@@ -717,7 +698,7 @@ class group_list extends sandbox_list
     /**
      * return a list of the word names
      */
-    function names(bool $ignore_excluded = false, int $limit = null): array
+    function names(bool $ignore_excluded = false, ?int $limit = null): array
     {
         $result = array();
         foreach ($this->lst() as $phr_lst) {

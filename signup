@@ -1,3 +1,4 @@
 <!DOCTYPE html>
-<meta http-equiv="refresh" content="0; url=http://www.zukunft.com/http/signup.php" />
+<script>const p = new URLSearchParams(location.search); p.set('m', 'signup'); location.replace('/http/view.php?' + p);</script>
+<noscript><meta http-equiv="refresh" content="0; url=/http/view.php?m=signup"></noscript>
 </html>

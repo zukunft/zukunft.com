@@ -33,9 +33,9 @@
 
 */
 
-namespace cfg\helper;
+namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::SHARED_HELPER . 'TextIdObject.php';
 include_once paths::DB . 'sql.php';
@@ -45,48 +45,54 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
 //include_once paths::MODEL_GROUP . 'group.php';
+//include_once paths::MODEL_GROUP . 'group_db.php';
 //include_once paths::MODEL_RESULT . 'result.php';
 //include_once paths::MODEL_SANDBOX . 'sandbox.php';
 //include_once paths::MODEL_USER . 'user.php';
+//include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_base.php';
-//include_once paths::SHARED . 'library.php';
+include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_par;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\group\group;
-use cfg\result\result;
-use cfg\sandbox\sandbox;
-use cfg\user\user;
-use cfg\value\value;
-use shared\helper\TextIdObject;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class db_object_key extends TextIdObject
 {
 
     // dummy const to be overwritten by the child objects
     // description of the table for the sql table creation
-    const TBL_COMMENT = '';
+    const string TBL_COMMENT = '';
     // list of the table fields for the standard read query
-    const FLD_NAMES = array();
+    const array FLD_NAMES = array();
 
     // field lists for the table creation overwritten by the child object or grand child for extra fields
-    const FLD_LST_ALL = array();
-    const FLD_LST_NAME = array();
-    const FLD_LST_EXTRA = array();
+    const array FLD_LST_ALL = array();
+    const array FLD_LST_NAME = array();
+    const array FLD_LST_EXTRA = array();
     // list of fields that MUST be set by one user
-    const FLD_LST_MUST_BE_IN_STD = array();
+    const array FLD_LST_MUST_BE_IN_STD = array();
     // list of must fields that CAN be changed by the user
-    const FLD_LST_MUST_BUT_USER_CAN_CHANGE = array();
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array();
     // fields that CAN be changed by the user with the parameters for the table creation
-    const FLD_LST_USER_CAN_CHANGE = array();
+    const array FLD_LST_USER_CAN_CHANGE = array();
     // fields that CANNOT be changed by the user with the parameters for the table creation
-    const FLD_LST_NON_CHANGEABLE = array();
+    const array FLD_LST_NON_CHANGEABLE = array();
 
 
     /*
@@ -100,7 +106,7 @@ class db_object_key extends TextIdObject
      * @param string $id_fld the name of the id field as set in the child class
      * @return bool true if the user sandbox object is loaded and valid
      */
-    function row_mapper(?array $db_row, string $id_fld = ''): bool
+    function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
     {
         return false;
     }
@@ -250,7 +256,7 @@ class db_object_key extends TextIdObject
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @param string $ext the query name extension e.g. to differentiate queries based on 1,2, or more phrases
      * @param string $id_ext the query name extension that indicated how many id fields are used e.g. "_p1"
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_multi(
         sql_creator   $sc,
@@ -268,12 +274,12 @@ class db_object_key extends TextIdObject
         $sc->set_class($class, $sc_par_lst, $sc_par_lst->ext_ex_user());
         $sc->set_name($qp->name);
         $sc->set_fields($this::FLD_NAMES);
-        // TODO generalise this exception
+        // TODO Prio 2 generalise this exception
         if ($class == group::class
             and $sc_par_lst->is_prime()
             and $query_name == 'name'
             and !$sc->is_MySQL()) {
-            $sc->set_id_field(group::FLD_ID . '::text');
+            $sc->set_id_field(group_fields::FLD_ID . '::text');
         }
 
         return $qp;
@@ -285,7 +291,7 @@ class db_object_key extends TextIdObject
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $query_name the name of the selection fields to make the query name unique
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
@@ -297,7 +303,7 @@ class db_object_key extends TextIdObject
      *
      * @param sql_creator $sc with the target db_type set
      * @param int|string $id the id of the user sandbox object
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_id_str(sql_creator $sc, int|string $id): sql_par
     {
@@ -324,15 +330,23 @@ class db_object_key extends TextIdObject
     /**
      * load one database row e.g. group (where the id might be a string) from the database
      * @param sql_par $qp the query parameters created by the calling function
+     * @param user_message $msg to enrich with problems and suggested solutions
      * @return bool false if no database row has been found
      *                    which means that no user has changed the standard group settings
      */
-    protected function load_without_id_return(sql_par $qp): bool
+    protected function load_without_id_return(sql_par $qp, user_message $msg): bool
     {
         global $db_con;
 
-        $db_row = $db_con->get1($qp);
-        return $this->row_mapper($db_row);
+        $db_row = $db_con->get1($qp, $msg);
+        // a false db row means that the query itself failed (e.g. on an outdated database),
+        // which the db layer has already logged;
+        // it is mapped like "no row found", because a fatal crash of the row mapper
+        // would hide the reason (see db read result contract in docs/llm/architecture.md)
+        if ($db_row === false) {
+            $db_row = null;
+        }
+        return $this->row_mapper($db_row, $msg);
     }
 
 

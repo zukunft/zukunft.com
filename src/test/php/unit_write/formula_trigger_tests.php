@@ -30,16 +30,23 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\phrase\phrase_list;
-use cfg\value\value;
-use html\result\result;
-use shared\const\formulas;
-use shared\const\values;
-use shared\const\words;
-use shared\types\api_type;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\web\result\result as result_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class formula_trigger_tests
 {
@@ -47,88 +54,103 @@ class formula_trigger_tests
     function run(test_cleanup $t): void
     {
 
-        global $usr;
 
-        $t->header('Test the formula calculation triggers');
+        // init
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
+        $msg_ui = new user_message_ui();
+
+        // start the test section (ts)
+        $ts = 'db write formula trigger ';
+        $t->header($ts);
 
         // prepare the calculation trigger test
-        $phr_names_ch_19 = [words::CH, words::INHABITANTS, words::MIO, words::YEAR_2019];
-        $phr_ch_19 = new phrase_list($usr);
-        $phr_ch_19->load_by_names($phr_names_ch_19);
-        $phr_names_ch_20 = [words::CH, words::INHABITANTS, words::MIO, words::YEAR_2020];
-        $phr_ch_20 = new phrase_list($usr);
-        $phr_ch_20->load_by_names($phr_names_ch_20);
-        $phr_lst1 = new phrase_list($usr);
-        $phr_lst1->add_name(words::CH);
-        $phr_lst1->add_name(words::INHABITANTS);
-        $phr_lst1->add_name(words::MIO);
+        $phr_names_ch_19 = [words::CH, word_names::INHABITANTS, word_names::MIO, word_names::YEAR_2019];
+        $phr_ch_19 = new phrase_list($t->usr1);
+        $phr_ch_19->load_by_names($phr_names_ch_19, $msg);
+        $phr_names_ch_20 = [words::CH, word_names::INHABITANTS, word_names::MIO, word_names::YEAR_2020];
+        $phr_ch_20 = new phrase_list($t->usr1);
+        $phr_ch_20->load_by_names($phr_names_ch_20, $msg);
+        $phr_lst1 = new phrase_list($t->usr1);
+        $phr_lst1->add_name(words::CH, $msg);
+        $phr_lst1->add_name(word_names::INHABITANTS, $msg);
+        $phr_lst1->add_name(word_names::MIO, $msg);
         $phr_lst2 = clone $phr_lst1;
-        $phr_lst1->add_name(words::YEAR_2019);
-        $phr_lst2->add_name(words::YEAR_2020);
-        $frm = $t->load_formula(formulas::INCREASE);
+        $phr_lst1->add_name(word_names::YEAR_2019, $msg);
+        $phr_lst2->add_name(word_names::YEAR_2020, $msg);
+        $frm = $t_db->load_formula(formula_names::INCREASE);
 
-        // add a number to the test word
-        $val_add1 = new value($usr);
-        $val_add1->set_grp($phr_lst1->get_grp_id());
-        $val_add1->set_number(values::CH_INHABITANTS_2019_IN_MIO);
-        $result = $val_add1->save()->get_last_message();
-        // add a second number to the test word
-        $val_add2 = new value($usr);
-        $val_add2->set_grp($phr_lst2->get_grp_id());
-        $val_add2->set_number(values::CH_INHABITANTS_2020_IN_MIO);
-        $result = $val_add2->save()->get_last_message();
-
-        // check if the first number have been saved correctly
-        $added_val = new value($usr);
-        $added_val->load_by_grp($phr_lst1->get_grp_id());
+        // TODO Prio 1 add some alternative add a number tests that does not impact other tests
+        // the numbers for 2019 and 2020 are seed values (country.json) shared with the read tests,
+        // so this test only reads them: a delete by the test user would exclude them for all later tests
+        // check if the first number is in the database
+        $added_val = new value($t->usr1);
+        $added_val->load_by_grp($phr_lst1->get_grp_id($msg), $msg);
         $result = $added_val->number();
         $target = values::CH_INHABITANTS_2019_IN_MIO;
-        $t->display('value->check added test value for "' . $phr_lst1->dsp_id() . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert('value->check added test value for "' . $phr_lst1->dsp_id() . '"', $result, $target, $t::TIMEOUT_LIMIT_DB_MULTI);
         // check if the second number have been saved correctly
-        $added_val2 = new value($usr);
-        $added_val2->load_by_grp($phr_lst2->get_grp_id());
+        $added_val2 = new value($t->usr1);
+        $added_val2->load_by_grp($phr_lst2->get_grp_id($msg), $msg);
         $result = $added_val2->number();
         $target = values::CH_INHABITANTS_2020_IN_MIO;
-        $t->display('value->check added test value for "' . $phr_lst2->dsp_id() . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert('value->check added test value for "' . $phr_lst2->dsp_id() . '"', $result, $target, $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // check if requesting the best number for the first number returns a useful value
-        $best_val = new value($usr);
-        $best_val->load_best($phr_ch_19);
+        $best_val = new value($t->usr1);
+        $best_val->load_best($phr_ch_19, $msg);
         $result = $best_val->number();
         $target = values::CH_INHABITANTS_2019_IN_MIO;
-        $t->display('value->check best value for "' . $phr_lst1->dsp_id() . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert('value->check best value for "' . $phr_lst1->dsp_id() . '"', $result, $target, $t::TIMEOUT_LIMIT_DB_MULTI);
         // check if requesting the best number for the second number returns a useful value
-        $best_val2 = new value($usr);
-        $best_val2->load_best($phr_ch_20);
+        $best_val2 = new value($t->usr1);
+        $best_val2->load_best($phr_ch_20, $msg);
         $result = $best_val2->number();
         $target = values::CH_INHABITANTS_2020_IN_MIO;
-        $t->display('value->check best value for "' . $phr_lst2->dsp_id() . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert('value->check best value for "' . $phr_lst2->dsp_id() . '"', $result, $target, $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // calculate the increase and check the result
-        $res_lst = $frm->calc($phr_lst2);
+        // the calc saves the result of the seed formula, which is no seed row, so the test removes it again
+        $res = null;
+        $res_lst = $frm->calc($phr_lst2, $msg);
         if ($res_lst != null) {
             if (count($res_lst) > 0) {
                 $res = $res_lst[0];
-                $res_dsp = new result($res->api_json([api_type::INCL_PHRASES]));
-                $result = trim($res_dsp->val_formatted());
+                $res_ui = new result_ui($res->api_json([api_types::INCL_PHRASES]));
+                $result = trim($res_ui->val_formatted($msg_ui));
             } else {
                 $result = '';
             }
         } else {
             $result = '';
         }
-        // TODO check why the data in PROD is strange
-        if ($result == values::SALES_INCREASE_2017_FORM) {
-            $target = values::SALES_INCREASE_2017_FORM;
-        } else {
-            $target = "0.79%";
+        $target = '0.75' . result_ui::UNIT_SEPARATOR . word_names::PERCENT_SYMBOL;
+        $t->assert('formula result for ' . $frm->dsp_id() . ' from ' . $phr_lst1->dsp_id() . ' to ' . $phr_lst2->dsp_id() . '', $result, $target, $t::TIMEOUT_LIMIT_LONG);
+        // a result is derived data without change log, so it is removed like formula::delete_results does
+        // and not by result::del, which deletes only values (see sandbox_multi::del_exe)
+        // the result is selected by its own group e.g. with "percent" instead of the scaling word of the source group,
+        // because load_by_grp selects by the result group and not by the source phrases of the calc
+        // result::save_if_updated also saves a copy without the year, which is removed the same way
+        if ($res != null) {
+            $no_time_lst = clone $res->grp()->phrase_list();
+            $no_time_lst->ex_time($msg);
+            $added_grp_lst = [$res->grp(), $no_time_lst->get_grp_id($msg)];
+            foreach ($added_grp_lst as $added_grp) {
+                $res_added = new result($t->usr1);
+                if ($res_added->load_by_grp($added_grp, $msg)) {
+                    $res_del_lst = new result_list($t->usr1);
+                    $res_del_lst->add($res_added);
+                    $res_del_lst->db_delete_no_log($msg, new import(), result::class);
+                }
+            }
+            $res_check = new result($t->usr1);
+            $test_name = 'the result that the calc of ' . $frm->dsp_id() . ' has added is removed';
+            $t->assert_false($test_name, $res_check->load_by_grp($res->grp(), $msg));
+            $test_name = '... and also its copy without the year';
+            $t->assert_false($test_name, $res_check->load_by_grp($no_time_lst->get_grp_id($msg), $msg));
         }
-        $t->display('formula result for ' . $frm->dsp_id() . ' from ' . $phr_lst1->dsp_id() . ' to ' . $phr_lst2->dsp_id() . '', $target, $result, $t::TIMEOUT_LIMIT_LONG);
 
-        // remove the test values
-        $val_add1->del();
-        // TODO activate Prio 1
-        //$val_add2->del();
+        // TODO Prio 1 remove the previous added numbers
 
         // change the second number and test if the result has been updated
         // a second user changes the value back to the original value and check if for the second number the result is updated

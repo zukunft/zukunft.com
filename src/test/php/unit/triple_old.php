@@ -30,28 +30,27 @@
 
 */
 
-namespace unit;
+namespace Zukunft\ZukunftCom\test\php\unit;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::SHARED_CONST . 'triples.php';
 
-// TODO combine with triple_unit_test
+// TODO Prio 2 combine with triple_unit_test
 
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\verb\verb;
-use cfg\word\triple;
-use cfg\word\word;
-use shared\const\triples;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class triple_old
 {
     function run(test_cleanup $t): void
     {
 
-        global $usr;
 
         // init
         $db_con = new sql_db();
@@ -66,31 +65,31 @@ class triple_old
         $t->subheader($ts . 'sql statement');
 
         // sql to load a triple by id
-        $trp = new triple($usr);
-        $trp->set_id(1);
+        $trp = new triple($t->usr1);
+        $trp->id = 1;
         $t->assert_sql_by_obj_vars($db_con, $trp);
         $t->assert_sql_standard($sc, $trp);
 
         // sql to load a triple by name
-        $trp = new triple($usr);
-        $trp->set_name(triples::COMPANY_ZURICH);
+        $trp = new triple($t->usr1);
+        $trp->set_name(triple_names::COMPANY_ZURICH);
         $t->assert_sql_by_obj_vars($db_con, $trp);
         $t->assert_sql_standard($sc, $trp);
 
         // sql to load a triple by link ids
-        $trp = new triple($usr);
-        $wrd_from = new word($usr);
-        $wrd_from->set_id(2);
+        $trp = new triple($t->usr1);
+        $wrd_from = new word($t->usr1);
+        $wrd_from->id = 2;
         $vrb = new verb();
-        $vrb->set_id(3);
-        $wrd_to = new word($usr);
-        $wrd_to->set_id(4);
+        $vrb->id = 3;
+        $wrd_to = new word($t->usr1);
+        $wrd_to->id = 4;
         $trp->set_from($wrd_from->phrase());
         $trp->set_verb($vrb);
         $trp->set_to($wrd_to->phrase());
         $t->assert_sql_by_obj_vars($db_con, $trp);
         $t->assert_sql_standard($sc, $trp);
-        $trp->set_id(5);
+        $trp->id = 5;
         $t->assert_sql_not_changed($sc, $trp);
         $t->assert_sql_user_changes($sc, $trp);
 
@@ -98,7 +97,7 @@ class triple_old
 
         $t->subheader($ts . 'im- and export');
         $json_file = 'unit/triple/pi.json';
-        $t->assert_json_file(new triple($usr), $json_file);
+        $t->assert_json_file(new triple($t->usr1), $json_file);
     }
 
 }

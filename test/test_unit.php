@@ -2,7 +2,7 @@
 
 /*
 
-    test_unit.php - run the interlal unit tests without db read or write
+    test_unit.php - run the internal unit tests without db read or write
     -------------
 
     checks that only developers and local admin can start the tests
@@ -32,51 +32,73 @@
 
 */
 
-// standard zukunft header for callable php files to allow debugging and use of the library
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('This script may only be run from the command line.');
+}
 
-// path for the general tests and test setup
-const TEST_PHP_UTIL_PATH = TEST_PHP_PATH . 'utils' . DIRECTORY_SEPARATOR;
+include_once 'test_const.php';
+
+// load the main test class to get the test environment
+include_once TEST_PHP_PATH . 'test_app.php';
+
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+
+use Zukunft\ZukunftCom\main\php\web\frontend;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\test\php\test_app;
 
 // load the base testing functions
-include_once TEST_PHP_UTIL_PATH . 'test_base.php';
+include_once test_paths::UTILS . 'test_base.php';
 
 // load the main test control class
-include_once TEST_PHP_UTIL_PATH . 'all_tests.php';
+include_once test_paths::UTILS . 'all_tests.php';
 
-use cfg\log_text\text_log_format;
-use cfg\user\user;
-use test\all_tests;
-
+use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 global $db_con;
+global $cac;
 
 // open database and display header
-$db_con = prg_start("unit tests", '', false);
+$app = new test_app();
+$msg = new user_message();
+$db_con = $app->start(test_app::UNIT_TESTS, $msg);
 
 if ($db_con->is_open()) {
 
     // load the session user parameters
     $start_usr = new user;
-    $result = $start_usr->get();
+    $result = $start_usr->get($msg);
+    $cac->set_user($start_usr);
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
     if ($start_usr->id() > 0) {
         if ($start_usr->is_admin()) {
 
-            global $errors;
+            global $t_cac;
 
             // init tests
-            $errors = 0;
             $t = new all_tests();
+            $t->set_users();
             $t->header('Start zukunft.com unit tests');
+            // login so that the api calls of the test scripts are permitted
+            // also on a pod that blocks the changes of a user without login
+            $t->api_login();
+            $ui = new frontend('unit tests');
+            $usr_ui = new user_ui($t->usr1->api_json());
+            $msg_ui = new user_message_ui($usr_ui);
+            $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
 
             // run a list of selected tests
-            $t->run_unit();
+            $t->run_unit($ui);
+
+            // end the admin session used for the api calls of the test scripts
+            $t->api_logout();
 
             // display the test results
             if ($t->format == text_log_format::HTML) {
@@ -91,6 +113,6 @@ if ($db_con->is_open()) {
     }
 
     // Closing connection
-    prg_end($db_con, false);
+    $app->end($db_con, false);
 
 }

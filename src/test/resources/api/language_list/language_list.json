@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "name": "English",
+        "code_id": "en",
+        "description": "the system language, so each word must be unique for all users in this language",
+        "wiki_code": null,
+        "local_name": "English",
+        "wikimedia_code": null
+    },
+    {
+        "id": 3,
+        "name": "German",
+        "code_id": "de",
+        "description": "a translation to standard German",
+        "wiki_code": "de",
+        "local_name": "Deutsch",
+        "wikimedia_code": "de"
+    },
+    {
+        "id": 5,
+        "name": "French",
+        "code_id": "fr",
+        "description": "Le français est une langue indo-européenne de la famille des langues romanes dont les locuteurs sont appelés francophones",
+        "wiki_code": null,
+        "local_name": "Français",
+        "wikimedia_code": null
+    },
+    {
+        "id": 6,
+        "name": "Spanish",
+        "code_id": "es",
+        "description": "El español o castellano es una lengua romance procedente del latín hablado, perteneciente a la familia de lenguas indoeuropeas",
+        "wiki_code": null,
+        "local_name": "Español",
+        "wikimedia_code": null
+    },
+    {
+        "id": 7,
+        "name": "Chinese",
+        "code_id": "zh",
+        "description": "漢語又稱中文 是源自东亚的一类分析语，为汉民族的母语",
+        "wiki_code": null,
+        "local_name": "漢語",
+        "wikimedia_code": null
+    },
+    {
+        "id": 8,
+        "name": "Arabic",
+        "code_id": "ar",
+        "description": "ٱللُّغَةُ ٱلْعَرَبِيَّة هي أكثر اللغات السامية تحدثًا، وإحدى أكثر اللغات انتشاراً في العالم، يتحدثها أكثر من 467 مليون نسمة.",
+        "wiki_code": null,
+        "local_name": "العربية",
+        "wikimedia_code": null
+    }
+]

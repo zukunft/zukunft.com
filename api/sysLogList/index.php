@@ -29,54 +29,78 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_HELPER . 'server_guard.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_list.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
+include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'Config.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
+include_once paths::SHARED . 'url_var.php';
 
-use cfg\system\sys_log_list;
-use cfg\user\user;
-use controller\controller;
-use shared\types\api_type;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/log", "", false);
+// read the request parameters once at the top of the entry-point script
+$dsp_type = $_GET[url_var::LOG_STATUS] ?? sys_log_list::DSP_ALL;
+$page = (int)($_GET[url_var::LOG_PAGE] ?? 0);
+$size = (int)($_GET[url_var::LOG_SIZE] ?? shared_config::ROW_LIMIT);
+
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("log", $msg);
 
 if ($db_con->is_open()) {
 
-    // load the session user parameters
+    // load the session user parameters store the requesting user on the single message
     $usr = new user;
-    $msg = $usr->get();
+    $usr->get($msg);
+    $msg->usr = $usr;
 
     $result = ''; // reset the json message string
 
-    // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    // the system log holds the internal code trace, text and description of every error, so it is
+    // admin-only data; an anonymous visitor always gets an auto created ip user with id > 0, so the
+    // former id > 0 check let anyone read the full log - restrict it to an admin or system user,
+    // matching the frontend that only shows the log to admins (web/system/sys_log.php);
+    // the own html frontend calls this api server-to-server without the browser session, so like
+    // api/jobList the browsing user it has validated is the data user in url_var::USER, which is
+    // only trusted for a call of this pod itself (see user::data_user and server_guard::from_own_pod)
+    $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
+    if ($load_usr->is_admin() or $load_usr->is_system()) {
+
+        $allowed_dsp = [sys_log_list::DSP_ALL, sys_log_list::DSP_MY, sys_log_list::DSP_OTHER];
+        if (!in_array($dsp_type, $allowed_dsp, true)) {
+            $dsp_type = sys_log_list::DSP_ALL;
+        }
+        $page = max(0, $page);
+        $size = max(1, min($size, sys_log_list::MAX_SIZE));
 
         $lst = new sys_log_list();
-        $lst->set_user($usr);
-        $lst->dsp_type = sys_log_list::DSP_ALL;
-        $lst->page = 0;
-        $lst->size = 20;
-        $lst->load_all();
-        $result = $lst->api_json([api_type::HEADER], $usr);
+        $lst->set_user($load_usr);
+        $lst->dsp_type = $dsp_type;
+        $lst->page = $page;
+        $lst->size = $size;
+        $lst->load($msg);
+        $result = $lst->api_json([api_types::HEADER], $msg, $load_usr);
+    } else {
+        $msg->add(msg_id::SYS_LOG_LIST_ONLY_ADMIN, []);
     }
 
     $ctrl = new controller();
     $ctrl->get_json($result, $msg);
 
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

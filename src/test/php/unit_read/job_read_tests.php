@@ -30,13 +30,15 @@
 
 */
 
-namespace unit_read;
+namespace Zukunft\ZukunftCom\test\php\unit_read;
 
-use cfg\system\job_list;
-use cfg\system\job_type_list;
-use cfg\user\user;
-use shared\const\users;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\types\job_types;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class job_read_tests
 {
@@ -45,28 +47,39 @@ class job_read_tests
     {
 
         global $db_con;
+        $msg = new user_message();
 
         // init
         $t->name = 'batch job read db->';
 
-        $t->header('Unit database tests of the batch job classes (src/main/php/model/log/* and src/main/php/model/user/log_*)');
+        // start the test section (ts)
+        $ts = 'db read job ';
+        $t->header($ts);
 
-        $t->subheader('Load batch job tests');
+        $t->subheader($ts . 'load batch');
 
         // use the system user for the database updates
         $sys_usr = new user;
-        $sys_usr->load_by_id(users::SYSTEM_ID);
+        $sys_usr->load_by_id(users::SYSTEM_ID, $msg);
 
-        // check if loading of the first entry is the adding of the word name
+        $test_name = 'check if at least one batch job has the base import id ' . job_types::BASE_IMPORT_ID;
         $job_lst = new job_list($sys_usr);
-        $job_lst->load_by_type(job_type_list::BASE_IMPORT);
+        $job_lst->load_by_type(job_types::BASE_IMPORT, $msg);
         $first_job = $job_lst->lst()[0];
-        $t->assert('first batch job change is adding', $first_job->type_id(), '11');
+        $t->assert($test_name, $first_job->type_id($msg), job_types::BASE_IMPORT_ID);
+        $test_name = 'the setup has completed its import job';
+        $t->assert_true($test_name, $first_job->end_time !== null);
+        // negative: no code executes an import job, so the job runner would report it as an error
+        $test_name = '... so the job runner has no import job to start';
+        $jobs = new job_list($sys_usr);
+        $jobs->load_next($msg);
+        $next_types = array_map(fn(job $job) => $job->type_code_id(), $jobs->lst());
+        $t->assert_false($test_name, in_array(job_types::BASE_IMPORT, $next_types));
 
 
-        $t->subheader('API unit db tests');
+        $t->subheader($ts . 'api');
 
-        $t->assert_api($job_lst);
+        $t->assert_api($job_lst, 'job_list_setup');
 
     }
 

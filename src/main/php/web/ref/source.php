@@ -5,6 +5,8 @@
     web/ref/source.php - the extension of the source API objects to create source base html code
     ------------------
 
+    $src is the suggested var name
+
     The main sections of this object are
     - object vars:       the variables of this word object
     - set and get:       to capsule the vars from unexpected changes
@@ -37,47 +39,193 @@
   
 */
 
-namespace html\ref;
+namespace Zukunft\ZukunftCom\main\php\web\ref;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::SANDBOX . 'sandbox_code_id.php';
+include_once html_paths::TYPES . 'type_lists.php';
 include_once html_paths::HTML . 'html_base.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
+include_once html_paths::VALUE . 'value_list.php';
+include_once html_paths::VIEW . 'view_list.php';
 include_once html_paths::USER . 'user_message.php';
-include_once paths::SHARED_CONST . 'views.php';
-include_once paths::SHARED_TYPES . 'view_styles.php';
-include_once paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED_CONST . 'def.php';
+include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'source_fields.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED_TYPES . 'view_types.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::DB . 'sql_db.php';
+include_once html_paths::MODEL_REF . 'source_db.php';
 
-use html\html_base;
-use html\sandbox\sandbox_code_id;
-use html\user\user_message;
-use shared\const\views;
-use shared\json_fields;
-use shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id;
+use Zukunft\ZukunftCom\main\php\web\value\value_list;
+use Zukunft\ZukunftCom\main\php\web\view\view_list;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_db;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
 
 class source extends sandbox_code_id
 {
 
     /*
+     * const
+     */
+
+    // crud views
+    const string VIEW_ADD = views::SOURCE_ADD;
+    const string VIEW_EDIT = views::SOURCE_EDIT;
+    const string VIEW_DEL = views::SOURCE_DEL;
+
+    // crud message id
+    const msg_id MSG_ADD = msg_id::SOURCE_ADD;
+    const msg_id MSG_EDIT = msg_id::SOURCE_EDIT;
+    const msg_id MSG_DEL = msg_id::SOURCE_DEL;
+
+
+    /*
      * object vars
      */
 
-    private ?string $url;
+    private ?string $url = null;
+    private ?string $doi = null;
+    // the values that name this source, filled only if the source has been loaded for its page
+    // (see load_by_id_with_related), otherwise null
+    public ?value_list $val_lst = null;
+
+
+    /*
+     * construct and map
+     */
+
+    /**
+     * set the vars of this source frontend object bases on the url array
+     * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
+     * @return user_message ok or a warning e.g. if the server version does not match
+     */
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
+    {
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
+        parent::url_mapper($url_array, $map_msg, $dto);
+        $msg->merge($map_msg);
+        // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
+        if ($map_msg->is_ok()) {
+            if ($this->has_text($url_array, url_var::URL, $msg)) {
+                $this->url = $url_array[url_var::URL];
+            } else {
+                $this->url = null;
+            }
+            if ($this->has_text($url_array, url_var::DOI, $msg)) {
+                $this->doi = $url_array[url_var::DOI];
+            } else {
+                $this->doi = null;
+            }
+            if ($this->has_number($url_array, url_var::VIEW, $msg)) {
+                $this->view_id = (int)$url_array[url_var::VIEW];
+            }
+            // the source type field is posted as url_var::SOURCE_TYPE ('st'), not the generic
+            // url_var::TYPE the parent reads, so capture it here to persist the type of the add form
+            // (like the phrase type of a word)
+            if ($this->has_number($url_array, url_var::SOURCE_TYPE, $msg)) {
+                $this->set_type_id((int)$url_array[url_var::SOURCE_TYPE]);
+            }
+        }
+        return $msg;
+    }
 
 
     /*
      * set and get
      */
 
-    function set_url(?string $url): void
-    {
-        $this->url = $url;
-    }
-
+    /**
+     * as a function to overwrite the parent function
+     * @return string|null
+     */
     function url(): ?string
     {
         return $this->url;
+    }
+
+    /**
+     * as a function to overwrite the parent function
+     * @return string|null the digital object identifier e.g. 10.5281/zenodo.19443909
+     */
+    function doi(): ?string
+    {
+        return $this->doi;
+    }
+
+    /**
+     * @return string|null the doi.org url of the doi or null if this source has no doi
+     */
+    function doi_url(): ?string
+    {
+        if ($this->doi == null or $this->doi == '') {
+            $result = null;
+        } else {
+            $result = def::LINK_DOI . $this->doi;
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the url of the source or else the doi.org url of its doi, empty if it has neither
+     */
+    function url_or_doi(): string
+    {
+        $result = $this->url ?? '';
+        if ($result == '') {
+            $result = $this->doi_url() ?? '';
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the ordered db field names of a source used for the change preview order
+     */
+    function sandbox_fld_order(): array
+    {
+        return source_fields::ALL_NAMES;
+    }
+
+    /**
+     * @return array the user-editable source db field names mapped to their url var key
+     */
+    function db_fld_to_url(): array
+    {
+        return [
+            source_fields::FLD_NAME => url_var::NAME,
+            fields::FLD_DESCRIPTION => url_var::DESCRIPTION,
+            fields::FLD_URL => url_var::URL,
+            fields::FLD_DOI => url_var::DOI,
+            // the type selector of the source form posts the source type url var, not the
+            // generic type var, so the change preview and the undo link must use it too
+            source_fields::FLD_TYPE => url_var::SOURCE_TYPE,
+            fields::FLD_VIEW => url_var::VIEW,
+            fields::FLD_CODE_ID => url_var::CODE_ID,
+        ];
     }
 
 
@@ -86,30 +234,83 @@ class source extends sandbox_code_id
      */
 
     /**
+     * load the source by id AND ask the backend to include the views that can show this source,
+     * the change log and the user overwrites, which the tabs of the source page show
+     *
+     * the api handler sets api_types::INCL_RELATED and source::api_json_array() emits the views,
+     * changes and overwrites that the frontend api_mapper picks up into view_lst, chg_log,
+     * user_overwrites and other_overwrites
+     *
+     * @param int|string $id the source id to load
+     * @param int $usr_id the id of the session user to load the source for, 0 for the default
+     * @return bool true on a successful load (mirrors load_by_id)
+     */
+    function load_by_id_with_related(int|string $id, user_message $msg, int $usr_id = 0): bool
+    {
+        return $this->load_by_id($id, $msg, [url_var::INCL_RELATED => url_var::TRUE], $usr_id);
+    }
+
+    /**
      * set the vars of this source frontend object bases on the api json array
      * @param array $json_array an api json message
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
-        $usr_msg = parent::api_mapper($json_array);
+        parent::api_mapper($json_array, $msg);
         if (array_key_exists(json_fields::URL, $json_array)) {
-            $this->set_url($json_array[json_fields::URL]);
+            $this->url = $json_array[json_fields::URL];
         } else {
-            $this->set_url(null);
+            $this->url = null;
         }
-        return $usr_msg;
+        if (array_key_exists(json_fields::DOI, $json_array)) {
+            $this->doi = $json_array[json_fields::DOI];
+        } else {
+            $this->doi = null;
+        }
+        $this->view_id = $json_array[json_fields::VIEW] ?? null;
+        // only the source page asks for the values, so a missing list is not an empty list
+        if (is_array($json_array[json_fields::VALUES] ?? null)) {
+            $val_lst = new value_list();
+            $val_lst->api_mapper($json_array[json_fields::VALUES]);
+            $this->val_lst = $val_lst;
+        } else {
+            $this->val_lst = null;
+        }
+        return $msg->is_ok();
     }
 
     /**
      * @return array the json message array to send the updated data to the backend
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+     * an array is used (instead of a string) to enable combinations of api_array($msg) calls
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
-        $vars = parent::api_array();
-        $vars[json_fields::URL] = $this->url();
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        $vars = parent::api_array($typ_lst, $msg);
+        $vars[json_fields::URL] = $this->url;
+        $vars[json_fields::DOI] = $this->doi;
+        $vars[json_fields::VIEW] = $this->view_id;
+        return $this->api_array_set($vars);
+    }
+
+
+    /*
+     * url
+     */
+
+    /**
+     * @return array parent url array extended with the default view of this source, without empty strings
+     */
+    function to_url_array(user_message $msg): array
+    {
+        $url_array = parent::to_url_array($msg);
+        unset($url_array[url_var::TYPE]);
+        $url_array[url_var::SOURCE_TYPE] = $this->type_id($msg);
+        $url_array[url_var::URL] = $this->url;
+        $url_array[url_var::DOI] = $this->doi;
+        $url_array[url_var::VIEW] = $this->view_id;
+        return array_filter($url_array, fn($val) => !is_null($val) && $val !== '');
     }
 
 
@@ -123,18 +324,25 @@ class source extends sandbox_code_id
      */
     function name_tip(): string
     {
-        return $this->name();
+        // escape the user-settable name: the name_tip base contract returns html-safe output, so a
+        // generic name_tip caller that renders it into a list would otherwise be stored xss
+        return htmlspecialchars($this->name(), ENT_QUOTES);
     }
 
     /**
      * display the source name with a link to the main page for the source
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
      * @returns string the html code
      */
-    function name_link(?string $back = '', string $style = '', int $msk_id = views::SOURCE_ID): string
+    function name_link(
+        array  $url_arr = [],
+        string $style = '',
+        int|string $msk_id = views::SOURCE,
+        string $base_url = ''
+    ): string
     {
-        return parent::name_link($back, $style, $msk_id);
+        return parent::name_link($url_arr, $style, $msk_id, $base_url);
     }
 
 
@@ -143,91 +351,60 @@ class source extends sandbox_code_id
      */
 
     /**
-     * @param string $form_name the name of the html form
-     * @return string the html code to select the source type
-     */
-    private function dsp_select_type(string $form_name): string
-    {
-        global $html_source_types;
-        return $html_source_types->selector($form_name);
-    }
-
-    /**
-     * @param string $form_name
+     * @param string $form
+     * @param user_message $msg with the requesting user for whom the sources are selected
      * @param string $pattern
+     * @param source_list|null $src_lst the frontend cache with the configuration, the preloaded source and the cached objects
+     * @param bool $test_mode true to offer only the cached sources, because a snapshot is created without a backend call
      * @return string
      */
-    private function source_selector(string $form_name, string $pattern): string
+    function source_selector(string $form, user_message $msg, string $pattern, ?source_list $src_lst, bool $test_mode = false): string
     {
-        $src_lst = new source_list();
-        $src_lst->load_like($pattern);
-        return $src_lst->selector($form_name, $this->id(), 'source', 'please define a source', '');
-    }
-
-
-    /*
-     * to review
-     */
-
-    // display a html view to change the source name and url
-    function dsp_edit(string $back = ''): string
-    {
-        log_debug($this->dsp_id());
-        $html = new html_base();
-        $result = '';
-
-        if ($this->id() <= 0) {
-            $script = "source_add";
-            $result .= $html->dsp_text_h2("Add source");
-        } else {
-            $script = "source_edit";
-            $result .= $html->dsp_text_h2('Edit source "' . $this->name . '"');
-        }
-        $result .= $html->dsp_form_start($script);
-        //$result .= dsp_tbl_start();
-        $result .= $html->dsp_form_hidden("id", $this->id());
-        $result .= $html->dsp_form_hidden("back", $back);
-        $result .= $html->dsp_form_hidden("confirm", 1);
-        $result .= $html->dsp_form_fld("name", $this->name, "Source name:");
-        $result .= '<tr><td>type   </td><td>' . $this->dsp_select_type($script, $back) . '</td></tr>';
-        $result .= $html->dsp_form_fld("url", $this->url(), "URL:");
-        $result .= $html->dsp_form_fld("comment", $this->description, "Comment:");
-        //$result .= dsp_tbl_end ();
-        $result .= $html->dsp_form_end('', $back);
-
-        log_debug('done');
-        return $result;
+        $src_lst = $src_lst ?? new source_list();
+        $src_lst->load_for_selector($pattern, $msg, $test_mode);
+        return $src_lst->selector($form, $this->id(), url_var::SOURCE, msg_id::FORM_SELECT_SOURCE);
     }
 
     /**
-     * display a selector for the value source
+     * called from \web\component\execute\system_form to select the source type
+     * @param string $form name of the html form where the type selector should be added
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
+     * @return string the html code to select the source type within a form
      */
-    function dsp_select(string $form_name, string $back): string
+    function source_type_selector(string $form, ?type_lists $typ_lst, user_message $msg): string
     {
-        global $usr;
-        log_debug($this->dsp_id());
-        $result = ''; // reset the html code var
-
-        // for new values assume the last source used, but not for existing values to enable only changing the value, but not setting the source
-        if ($this->id() <= 0 and $form_name == "value_add") {
-            $this->id = $usr->source_id();
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
         }
-
-        log_debug("source id used (" . $this->id() . ")");
-        $result .= '      taken from ' . $this->source_selector($form_name, '') . ' ';
-        $result .= '    <td>' . \html\btn_edit("Rename " . $this->name, '/http/source_edit.php?id=' . $this->id() . '&back=' . $back) . '</td>';
-        $result .= '    <td>' . \html\btn_add("Add new source", '/http/source_add.php?back=' . $back) . '</td>';
-        return $result;
+        return $this->type_selector_with_pre($typ_lst->src_typ, $form, $this->type_id($msg));
     }
 
-    public function source_type_selector(string $form_name): string
+    /**
+     * create the HTML code to select a view usable for a source
+     * @param string $form the name of the html form
+     * @param view_list $msk_lst with all suggested views
+     * @param string $name the unique html field name for the selection of the view
+     * @return string the html code to select a view
+     */
+    public function view_selector(
+        string       $form,
+        view_list    $msk_lst,
+        user_message $msg,
+        string       $name = url_var::VIEW,
+        msg_id       $msg_id = msg_id::FORM_SELECT_VIEW
+    ): string
     {
-        global $html_source_types;
-        $used_source_type_id = $this->type_id();
-        if ($used_source_type_id == null) {
-            $used_source_type_id = $html_source_types->default_id();
+        $view_id = $this->view_id();
+        if ($view_id == null) {
+            $view_id = $msk_lst->default_id($this);
         }
-        return $html_source_types->selector($form_name, $used_source_type_id, 'type', view_styles::COL_SM_4, 'type:');
+        $msk_lst = $msk_lst->only_type(view_types::SOURCE, $msg);
+        // the opening view is sent as the pre value so the confirm view can show the existing view
+        $sel_html = $msk_lst->selector($form, $view_id, $name, $msg_id);
+        return $this->add_pre_value($sel_html, $name, (string)$view_id);
     }
 
 }

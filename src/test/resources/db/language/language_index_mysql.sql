@@ -5,5 +5,5 @@
 --
 
 ALTER TABLE languages
-    ADD PRIMARY KEY (language_id),
-    ADD KEY languages_language_name_idx (language_name);
+    ADD KEY languages_language_name_idx (language_name),
+    ADD KEY languages_local_name_idx (local_name);

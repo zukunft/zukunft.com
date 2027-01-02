@@ -1,0 +1,8 @@
+PREPARE element_list_by_frm_all_users FROM
+    'SELECT element_id,
+            formula_id,
+            user_id,
+            element_type_id,
+            ref_id
+       FROM elements
+      WHERE formula_id = ?';

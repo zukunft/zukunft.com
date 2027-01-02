@@ -1,0 +1,30 @@
+---
+# the web application firewall ModSecurity as an apache module with the rules of the OWASP core rule set
+- name: Check the mode of the web application firewall
+  ansible.builtin.assert:
+    that: zukunft_waf in ['off', 'detect', 'block']
+    fail_msg: "zukunft_waf must be 'off' (with quotes, because yaml reads off as false), detect or block"
+
+- name: Install the web application firewall
+  ansible.builtin.apt:
+    name: [libapache2-mod-security2, modsecurity-crs]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  when:
+    - zukunft_waf != 'off'
+    - zukunft_manage_packages | bool
+
+- name: Add the zukunft.com rules of the web application firewall
+  ansible.builtin.template:
+    src: modsecurity_zukunft.conf.j2
+    dest: /etc/modsecurity/zukunft.conf
+    mode: "0644"
+  when: zukunft_waf != 'off'
+  notify: Reload apache
+
+- name: Switch the web application firewall on or off
+  community.general.apache2_module:
+    name: security2
+    state: "{{ 'absent' if zukunft_waf == 'off' else 'present' }}"
+  notify: Reload apache

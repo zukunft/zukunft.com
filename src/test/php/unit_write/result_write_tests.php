@@ -5,8 +5,8 @@
     test/php/unit_write/result_tests.php - write test RESULTS to the database and check the results
     ------------------------------------
 
-    TODO allow users to overwrite results
-    TODO allow user to convert words or triples to formula names
+    TODO Prio 2 allow users to overwrite results
+    TODO Prio 2 allow user to convert words or triples to formula names
         e.g. if one user creates the word increase and adds a number
              and later another user wants to create a formula, he should be allowed to do it
              the first user should see than a suggestion to calculate the increase instead of having it fixed
@@ -32,17 +32,21 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\formula\formula;
-use cfg\phrase\phrase_list;
-use cfg\result\result;
-use cfg\result\result_list;
-use cfg\result\results;
-use cfg\value\value;
-use shared\const\formulas;
-use shared\const\words;
-use test\test_cleanup;
+use DateTime;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\shared\const\results;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class result_write_tests
 {
@@ -50,130 +54,168 @@ class result_write_tests
     function run(test_cleanup $t): void
     {
 
-        global $usr;
 
-        $t->header('result database write tests');
+        // init
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
+
+        // start the test section (ts)
+        $ts = 'db write result ';
+        $t->header($ts);
 
         /*
          * prepare
          */
 
-        // test adding of one formula
+        $test_name = 'add of formula ' . formula_names::INCREASE_EXP . ' with name ' . formula_names::SYSTEM_TEST_ADD;
         $frm = new formula($t->usr1);
-        $frm->set_name(formulas::SYSTEM_TEST_ADD);
-        $frm->usr_text = formulas::INCREASE_EXP;
-        $result = $frm->save()->get_last_message();
-        if ($frm->id() > 0) {
-            $result = $frm->usr_text;
-        }
-        $target = formulas::INCREASE_EXP;
-        $t->display('formula->save for adding "' . $frm->name() . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $frm->set_name(formula_names::SYSTEM_TEST_ADD);
+        $frm->usr_text = formula_names::INCREASE_EXP;
+        $t->assert_true($test_name, $frm->save($msg), $t::TIMEOUT_LIMIT_DB_MULTI);
 
+        $test_name = 'rename formula to ' . formula_names::SYSTEM_TEST_RENAMED;
         // check if the formula can be renamed
-        $frm = $t->load_formula(formulas::SYSTEM_TEST_ADD);
-        $frm->set_name(formulas::SYSTEM_TEST_RENAMED);
-        $result = $frm->save()->get_last_message();
-        $target = '';
-        $t->display('formula->save rename "' . formulas::SYSTEM_TEST_ADD . '" to "' . formulas::SYSTEM_TEST_RENAMED . '".', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $frm = $t_db->load_formula(formula_names::SYSTEM_TEST_ADD);
+        $frm->set_name(formula_names::SYSTEM_TEST_RENAMED);
+        $t->assert_true($test_name, $frm->save($msg), $t::TIMEOUT_LIMIT_DB_MULTI);
+
+        // a result of a year is also saved without the year e.g. to show the inhabitants of a country without a year;
+        // with the name of the test formula, so that no seed result is overwritten and the copy is removed with
+        // the results of the test formula
+        $test_name = 'a result of a year is also saved without the year';
+        $no_time_lst = new phrase_list($t->usr1);
+        $no_time_lst->add_name(words::CH, $msg);
+        $no_time_lst->add_name(formula_names::SYSTEM_TEST_RENAMED, $msg);
+        $no_time_lst->add_name(word_names::INHABITANTS, $msg);
+        $year_lst = clone $no_time_lst;
+        $year_lst->add_name(word_names::YEAR_2020, $msg);
+        $res_year = new result($t->usr1);
+        $res_year->set_formula($frm);
+        $res_year->set_grp($year_lst->get_grp_id($msg));
+        $res_year->set_src_grp($year_lst->get_grp_id($msg));
+        $res_year->set_number(results::TV_PCT);
+        $res_year->last_val_update = new DateTime();
+        $res_year->save_if_updated($msg, true);
+        $res_no_time = new result($t->usr1);
+        $res_no_time->load_by_grp($no_time_lst->get_grp_id($msg), $msg);
+        $t->assert($test_name, $res_no_time->number(), results::TV_PCT);
+
+        // negative: the result of another year, which is not the newest one, does not overwrite the result without year
+        $test_name = 'a result of an older year does not overwrite the result without year';
+        $old_lst = clone $no_time_lst;
+        $old_lst->add_name(word_names::YEAR_2019, $msg);
+        $res_old = new result($t->usr1);
+        $res_old->set_formula($frm);
+        $res_old->set_grp($old_lst->get_grp_id($msg));
+        $res_old->set_src_grp($old_lst->get_grp_id($msg));
+        $res_old->set_number(results::TV_FLOAT);
+        $res_old->last_val_update = new DateTime();
+        $res_old->save_if_updated($msg, true);
+        $res_no_time->load_by_grp($no_time_lst->get_grp_id($msg), $msg);
+        $t->assert($test_name, $res_no_time->number(), results::TV_PCT);
+        // the owner of a result is, unlike its number, not calculated again, so its change is logged
+        $t->write_multi_owner($res_no_time, 'the result without year');
+        // the change of a result is logged in the tables of the values by the group
+        $t->cleanup_change_log_value($res_no_time->grp(), $no_time_lst, [formula_names::SYSTEM_TEST_RENAMED]);
 
 
         // test load result without time
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->add_name(words::CH);
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->add_name(words::CH, $msg);
         //$phr_lst->add_name(formulas::TN_ADD);
-        $phr_lst->add_name(formulas::SYSTEM_TEST_RENAMED);
-        $phr_lst->add_name(words::PCT);
-        $phr_lst->add_name(words::INHABITANTS);
-        $ch_up_grp = $phr_lst->get_grp_id();
+        $phr_lst->add_name(formula_names::SYSTEM_TEST_RENAMED, $msg);
+        $phr_lst->add_name(words::PCT, $msg);
+        $phr_lst->add_name(word_names::INHABITANTS, $msg);
+        $ch_up_grp = $phr_lst->get_grp_id($msg);
         if ($ch_up_grp->is_id_set()) {
-            $ch_increase = new result($usr);
-            $ch_increase->load_by_grp($ch_up_grp);
+            $ch_increase = new result($t->usr1);
+            $ch_increase->load_by_grp($ch_up_grp, $msg);
             $result = $ch_increase->number();
             if ($result == null) {
                 $result = '';
             }
         } else {
-            $result = 'no ' . words::INHABITANTS . ' ' . formulas::INCREASE . ' value found for ' . words::CH;
+            $result = 'no ' . word_names::INHABITANTS . ' ' . formula_names::INCREASE . ' value found for ' . words::CH;
         }
-        // TODO review
+        // TODO Prio 2 review
         $target = results::TV_INCREASE_LONG;
-        // TODO activate Prio 1
-        //$t->display('value->val_formatted ex time for ' . $phr_lst->dsp_id() . ' (group id ' . $ch_up_grp->id() . ')', $target, $result, $t::TIMEOUT_LIMIT_LONG);
+        // TODO Prio 1 activate
+        //$t->assert('value->val_formatted ex time for ' . $phr_lst->dsp_id() . ' (group id ' . $ch_up_grp->id() . ')', $result, $target, $t::TIMEOUT_LIMIT_LONG);
 
         // test load result with time
-        $phr_lst->add_name(words::YEAR_2020);
-        $time_phr = $phr_lst->time_useful();
-        $phr_lst->ex_time();
-        $ch_up_grp = $phr_lst->get_grp_id();
+        $phr_lst->add_name(word_names::YEAR_2020, $msg);
+        $time_phr = $phr_lst->time_useful($msg);
+        $phr_lst->ex_time($msg);
+        $ch_up_grp = $phr_lst->get_grp_id($msg);
         if ($ch_up_grp->is_id_set()) {
-            $ch_increase = new result($usr);
-            $ch_increase->load_by_grp($ch_up_grp, true);
+            $ch_increase = new result($t->usr1);
+            $ch_increase->load_by_grp( $ch_up_grp, $msg, true );
             $result = $ch_increase->number();
             if ($result == null) {
                 $result = '';
             }
         } else {
-            $result = 'no ' . words::YEAR_2020 . ' ' . words::INHABITANTS . ' ' . formulas::INCREASE . ' value found for ' . words::CH;
+            $result = 'no ' . word_names::YEAR_2020 . ' ' . word_names::INHABITANTS . ' ' . formula_names::INCREASE . ' value found for ' . words::CH;
         }
         //$result = $ch_increase->phr_grp_id;
         if (isset($time_phr)) {
-            // TODO activate Prio 1
-            //$t->display('value->val_formatted incl time (' . $time_phr->dsp_id() . ') for ' . $phr_lst->dsp_id() . ' (group id ' . $ch_up_grp->id() . ')', $target, $result);
+            // TODO Prio 1 activate
+            //$t->assert('value->val_formatted incl time (' . $time_phr->dsp_id() . ') for ' . $phr_lst->dsp_id() . ' (group id ' . $ch_up_grp->id() . ')', $result, $target);
         } else {
-            $t->display('value->val_formatted incl time for ', $target, $result);
+            $t->assert('value->val_formatted incl time for ', $result, $target);
         }
 
         // test the scaling
         // test the scaling of a value
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::CH, words::INHABITANTS, words::YEAR_2020, words::TEST_IN_K));
-        $phr_lst->ex_time();
-        $ch_k_grp = $phr_lst->get_grp_id();
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(words::CH, word_names::INHABITANTS, word_names::YEAR_2020, word_names::TEST_IN_K), $msg);
+        $phr_lst->ex_time($msg);
+        $ch_k_grp = $phr_lst->get_grp_id($msg);
         /*
-        $dest_wrd_lst = new word_list($usr);
+        $dest_wrd_lst = new word_list($t->usr1);
         $dest_wrd_lst->add_name(words::TN_INHABITANTS);
         $dest_wrd_lst->load();
-        $mio_val = new value($usr);
+        $mio_val = new value($t->usr1);
         $mio_val->ids = $wrd_lst->ids;
         $mio_val->load();
         log_debug('value->scale value loaded');
         $result = $mio_val->scale($dest_wrd_lst);
         $result = $mio_val->scale($dest_wrd_lst);
         */
-        $k_val = new result($usr);
+        $k_val = new result($t->usr1);
         //$result = $mio_val->check();
-        $k_val->load_by_grp($ch_k_grp);
+        $k_val->load_by_grp($ch_k_grp, $msg);
         $result = $k_val->number();
         if ($result == null) {
             $result = '';
         }
-        $target = 8505.251;
-        // TODO activate Prio 1
-        //$t->display('value->val_scaling for a tern list ' . $phr_lst->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
+        $target = 8670.3;
+        // TODO Prio 1 activate
+        //$t->assert('value->val_scaling for a tern list ' . $phr_lst->dsp_id(), $result, $target, $t::TIMEOUT_LIMIT_PAGE);
 
         // test getting the "best guess" value
         // e.g. if ABB,sales,2014 is requested, but there is only a value for ABB,sales,2014,CHF,million get it
         //      based
-        $phr_lst = new phrase_list($usr);
-        $phr_lst->load_by_names(array(words::CH, words::INHABITANTS, words::YEAR_2020));
-        $phr_lst->ex_time();
-        $val_best_guess = new value($usr);
-        $val_best_guess->load_by_grp($phr_lst->get_grp_id());
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_names(array(words::CH, word_names::INHABITANTS, word_names::YEAR_2020), $msg);
+        $phr_lst->ex_time($msg);
+        $val_best_guess = new value($t->usr1);
+        $val_best_guess->load_by_grp($phr_lst->get_grp_id($msg), $msg);
         $result = $val_best_guess->number();
-        // TODO check why this value sometimes switch
+        // TODO Prio 1 check why this value sometimes switch
         /*
         $target = 0.18264281677284;
         if ($result != $target) {
-            $target = 0.007871833296164;
+            $target = 0.00746766832058385;
         }
-        $t->display('value->load the best guess for ' . $phr_lst->dsp_id(), $target, $result, $t::TIMEOUT_LIMIT_PAGE);
+        $t->assert('value->load the best guess for ' . $phr_lst->dsp_id(), $result, $target, $t::TIMEOUT_LIMIT_PAGE);
         */
 
         /*
 
         Additional test cases for formula result
 
-        if a user changes a value the result for him should be updated and the result should be user specific
+        if a user changes a value the result for him should be updated and the result should be user-specific
         but the result for other user should not be changed
         if the user undo the value change, the result should be updated
 
@@ -181,86 +223,107 @@ class result_write_tests
 
         */
 
-        // cleanup - fallback delete
-        $frm = new formula($t->usr1);
-        $frm->set_user($t->usr1);
-        $frm->load_by_name(formulas::SYSTEM_TEST_ADD);
-        $frm->del();
-        $frm->set_user($t->usr2);
-        $frm->load_by_name(formulas::SYSTEM_TEST_ADD);
-        $frm->del();
-        $frm->set_user($t->usr1);
-        $frm->load_by_name(formulas::SYSTEM_TEST_RENAMED);
-        $frm->del();
-        $frm->set_user($t->usr2);
-        $frm->load_by_name(formulas::SYSTEM_TEST_RENAMED);
-        $frm->del();
+        // the fallback delete of the test formulas is done at the end of run_list,
+        // because the result list tests load the results of the renamed test formula
 
 
     }
 
     function run_list(test_cleanup $t): void
     {
+        // with the requesting user, because the fallback delete at the end needs it
+        $msg = new user_message($t->usr1);
 
-        global $usr;
 
-        $t->header('result list database write tests');
+        $t_db = new test_db_load($t);
+
+        // start the test section (ts)
+        $ts = 'db write result list ';
+        $t->header($ts);
 
         // load results by formula
-        $frm = $t->load_formula(formulas::SYSTEM_TEST_RENAMED);
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($frm);
+        $frm = $t_db->load_formula(formula_names::SYSTEM_TEST_RENAMED);
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_formula($frm, $msg);
         $result = $res_lst->dsp_id();
-        $target = '0.0078';
+        $target = '0.0074';
         $t->dsp_contains(', result_list->load of the formula results for ' . $frm->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
         // load results by phrase group
-        $grp = $t->load_phrase_group(array(words::CH, words::INHABITANTS, words::TEST_IN_K));
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($grp);
+        $grp = $t_db->load_phrase_group(array(words::CH, word_names::INHABITANTS, word_names::TEST_IN_K));
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_grp($grp, $msg);
         $result = $res_lst->dsp_id();
-        $target = '8505.251';
+        $target = '8670.3';
         $t->dsp_contains(', result_list->load of the formula results for ' . $grp->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
         // ... and also with time selection
-        $grp = $t->load_phrase_group(array(words::CH, words::INHABITANTS, words::TEST_IN_K, words::YEAR_2020));
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($grp);
+        $grp = $t_db->load_phrase_group(array(words::CH, word_names::INHABITANTS, word_names::TEST_IN_K, word_names::YEAR_2020));
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_grp($grp, $msg);
         $result = $res_lst->dsp_id();
         $t->dsp_contains(', result_list->load of the formula results for ' . $grp->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
         // load results by source phrase group
-        $grp = $t->load_phrase_group(array(words::CH, words::INHABITANTS, words::MIO));
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($grp, true);
+        $grp = $t_db->load_phrase_group(array(words::CH, word_names::INHABITANTS, word_names::MIO));
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_grp( $grp, $msg, true );
         $result = $res_lst->dsp_id();
-        $target = '0.0078';
+        $target = '0.0074';
         $t->dsp_contains(', result_list->load of the formula results for source ' . $grp->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
         // ... and also with time selection
-        $time_phr = $t->load_phrase(words::YEAR_2020);
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($grp, true);
+        $time_phr = $t_db->load_phrase(word_names::YEAR_2020, $msg);
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_grp( $grp, $msg, true );
         $result = $res_lst->dsp_id();
         $t->dsp_contains(', result_list->load of the formula results for ' . $grp->dsp_id() . ' and ' . $time_phr->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
-        // load results by word id
-        $wrd = $t->load_word(words::INHABITANTS);
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($wrd);
+        // load results by word (via its phrase)
+        $wrd = $t_db->load_word($msg, word_names::INHABITANTS);
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_phrase($wrd->phrase(), $msg);
         $result = $res_lst->dsp_id();
-        $target = '0.0078';
+        $target = '0.0074';
         $t->dsp_contains(', result_list->load of the formula results for ' . $grp->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
-        // TODO add PE frm test
-        //$frm = $t->load_formula(TF_PE);
-        $frm = $t->load_formula(formulas::INCREASE);
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($frm);
+        // TODO Prio 2 add PE frm test
+        //$frm = $t_db->load_formula(TF_PE);
+        $frm = $t_db->load_formula(formula_names::INCREASE);
+        $res_lst = new result_list($t->usr1);
+        $res_lst->load_by_formula($frm, $msg);
         $result = $res_lst->dsp_id();
-        $target = '"sales","' . words::PCT . '","increase","' . words::TEST_RENAMED . '","2017"';
-        $target = words::INHABITANTS;
+        $target = '"sales","' . words::PCT . '","increase","' . word_names::TEST_RENAMED . '","2017"';
+        $target = word_names::INHABITANTS;
         $t->dsp_contains(', result_list->load of the formula results for ' . $frm->dsp_id() . ' is ' . $result . ' and should contain', $target, $result, $t::TIMEOUT_LIMIT_PAGE);
+        // the phrases of all results are loaded with one query for the whole list, also the source phrases
+        $test_name = '... and each result of the list has the names of its source phrases';
+        $src_named = true;
+        foreach ($res_lst->lst() as $res) {
+            if ($res->src_grp->is_id_set() and in_array('', $res->src_grp->phrase_list()->names())) {
+                $src_named = false;
+            }
+            if ($res->src_grp->is_id_set() and $res->src_grp->phrase_list()->is_empty()) {
+                $src_named = false;
+            }
+        }
+        $t->assert_true($test_name, $src_named);
+
+        // cleanup - fallback delete (done here and not at the end of run,
+        // because the result list tests above load the results of the renamed test formula)
+        $frm = new formula($t->usr1);
+        $frm->set_user($t->usr1);
+        $frm->load_by_name(formula_names::SYSTEM_TEST_ADD, $msg);
+        $frm->del($msg);
+        $frm->set_user($t->usr2);
+        $frm->load_by_name(formula_names::SYSTEM_TEST_ADD, $msg);
+        $frm->del($msg);
+        $frm->set_user($t->usr1);
+        $frm->load_by_name(formula_names::SYSTEM_TEST_RENAMED, $msg);
+        $frm->del($msg);
+        $frm->set_user($t->usr2);
+        $frm->load_by_name(formula_names::SYSTEM_TEST_RENAMED, $msg);
+        $frm->del($msg);
 
     }
 

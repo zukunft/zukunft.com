@@ -1,0 +1,15 @@
+---
+# the packages that are new since the first task of the role (main.yml) for script/uninstall.sh, like rememberPackages
+# of script/install.sh
+- name: Remember the new packages for the uninstall
+  ansible.builtin.shell:
+    cmd: |
+      before=$(LC_ALL=C sort -u)
+      mkdir -p /var/lib/zukunft
+      dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '/^.[^nc]/ {print $2}' | LC_ALL=C sort -u \
+        | LC_ALL=C comm -13 <(echo "$before") - >> /var/lib/zukunft/installed_packages
+      LC_ALL=C sort -u -o /var/lib/zukunft/installed_packages /var/lib/zukunft/installed_packages
+    stdin: "{{ zukunft_packages_before.stdout }}"
+    executable: /bin/bash
+  changed_when: false
+  when: zukunft_packages_before.stdout | default('') != ''

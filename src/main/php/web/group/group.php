@@ -5,6 +5,8 @@
     web/group/group.php - the extension of the phrase group api object to create the HTML code to display a word or triple
     -------------------
 
+    $grp is the suggested var name
+
     mainly links to the word and triple display functions
 
     The main sections of this object are
@@ -40,28 +42,38 @@
 
 */
 
-namespace html\group;
+namespace Zukunft\ZukunftCom\main\php\web\group;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'sandbox_named.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::HELPER . 'data_object.php';
+//include_once html_paths::SANDBOX . 'sandbox_named.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::USER . 'user_message.php';
-include_once html_paths::WORD . 'triple.php';
+//include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
-include_once paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\phrase\phrase as phrase;
-use html\phrase\phrase_list as phrase_list;
-use html\sandbox\sandbox_named as sandbox_named;
-use html\user\user_message;
-use html\word\triple as triple;
-use html\word\word as word;
-use shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase as phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_named as sandbox_named;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\word\triple as triple;
+use Zukunft\ZukunftCom\main\php\web\word\word as word;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class group extends sandbox_named
 {
+
+    // a group has no edit view of its own (see sandbox::HAS_EDIT_VIEW)
+    // TODO Prio 1 create a edit view for groups
+    const bool HAS_EDIT_VIEW = false;
 
     /*
      * object vars
@@ -77,6 +89,8 @@ class group extends sandbox_named
     private bool $name_tip_dirty;
     private string $name_link;
     private bool $name_link_dirty;
+    // the phrases as a list with its id index, built once per change of the phrases (see phr_lst)
+    private ?phrase_list $phr_lst_cache = null;
 
 
     /*
@@ -118,6 +132,7 @@ class group extends sandbox_named
         $this->lst_dirty = true;
         $this->name_tip_dirty = true;
         $this->name_link_dirty = true;
+        $this->phr_lst_cache = null;
     }
 
     function unset_name_tip_dirty(): void
@@ -136,15 +151,6 @@ class group extends sandbox_named
     function lst(): array
     {
         return $this->lst;
-    }
-
-    function set_lst_dsp(array $lst): void
-    {
-        $phr_lst_dsp = array();
-        foreach ($lst as $phr) {
-            $phr_lst_dsp[] = $phr->dsp_obj();
-        }
-        $this->set_lst($phr_lst_dsp);
     }
 
     /**
@@ -172,9 +178,15 @@ class group extends sandbox_named
      */
     function phr_lst(): phrase_list
     {
-        $result = new phrase_list();
-        $result->set_lst($this->lst());
-        return $result;
+        if ($this->phr_lst_cache == null) {
+            $this->phr_lst_cache = new phrase_list();
+            $this->phr_lst_cache->set_lst($this->lst());
+            // the first id check builds the id index, so that each copy has it and the has_id of
+            // a caller does not build it again e.g. a table asks every value for its phrases
+            $this->phr_lst_cache->has_id('');
+        }
+        // a copy, because a caller may change the list e.g. by remove()
+        return clone $this->phr_lst_cache;
     }
 
 
@@ -185,33 +197,52 @@ class group extends sandbox_named
     /**
      * set the vars of this phrase list bases on the api json array
      * @param array $json_array an api json message
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
         if (array_key_exists(json_fields::ID, $json_array)) {
-            $usr_msg = parent::api_mapper($json_array);
+            parent::api_mapper($json_array, $msg);
             if (array_key_exists(json_fields::PHRASES, $json_array)) {
                 $phr_lst = $json_array[json_fields::PHRASES];
                 foreach ($phr_lst as $phr_json) {
-                    $this->set_phrase_from_json_array($phr_json);
+                    $this->set_phrase_from_json_array($phr_json, $msg);
                 }
             }
         } else {
-            $usr_msg = new user_message();
             // create phrase group based on the phrase list as fallback
             foreach ($json_array as $phr_json) {
-                $this->set_phrase_from_json_array($phr_json);
+                $this->set_phrase_from_json_array($phr_json, $msg);
             }
         }
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
     /**
+     * set the vars of this group frontend object bases on the url array
+     * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
+     * @return user_message ok or a warning e.g. if the server version does not match
+     */
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
+    {
+        parent::url_mapper($url_array, $msg, $dto);
+        // even if the group is added set already the id
+        if (array_key_exists(url_var::ID, $url_array)) {
+            $this->set_id($url_array[url_var::ID]);
+        }
+        return $msg;
+    }
+
+
+    /**
      * @param array $phr_json the json array of a phrase
+     * @param user_message $msg the threaded message so an invalid phrase in the group surfaces to the user
      * @return void
      */
-    private function set_phrase_from_json_array(array $phr_json): void
+    private function set_phrase_from_json_array(array $phr_json, user_message $msg): void
     {
         $wrd_or_trp = new word();
         if (array_key_exists(json_fields::OBJECT_CLASS, $phr_json)) {
@@ -219,25 +250,29 @@ class group extends sandbox_named
                 $wrd_or_trp = new triple();
             }
         }
-        $wrd_or_trp->api_mapper($phr_json);
+        $wrd_or_trp->api_mapper($phr_json, $msg);
         $phr = new phrase();
         $phr->set_obj($wrd_or_trp);
         $this->lst[] = $phr;
+        $this->set_dirty();
     }
 
     /**
      * @return array the json message array to send the updated data to the backend
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
-        //$vars = array();
-        $phr_lst_vars = array();
-        //$vars[json_fields::ID] = $this->id();
-        foreach ($this->lst as $phr) {
-            $phr_lst_vars[] = $phr->api_array();
+        $vars = parent::api_array($typ_lst, $msg);
+        $vars[json_fields::ID] = $this->id();
+        $vars[json_fields::PHRASES] = $this->phr_lst()->api_array($typ_lst, $msg);
+        // the stored and not the shown text of a regional variant (sandbox_named::name_to_edit)
+        if ($this->description != null) {
+            $vars[json_fields::NAME] = $this->name_to_edit();
         }
-        //$vars[json_fields::PHRASES] = $phr_lst_vars;
-        return $phr_lst_vars;
+        if ($this->description != null) {
+            $vars[json_fields::DESCRIPTION] = $this->description_to_edit();
+        }
+        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
     }
 
 
@@ -252,10 +287,28 @@ class group extends sandbox_named
     function add(phrase $phr): bool
     {
         $result = false;
-        if (!in_array($phr->id(), $this->name_pos_lst())) {
+        if (!$this->has_phrase_id($phr->id())) {
             $this->lst[] = $phr;
             $this->set_dirty();
             $result = true;
+        }
+        return $result;
+    }
+
+    /**
+     * @param int $id the id of the phrase that should be added
+     * @return bool true if a phrase with this id is already part of the group;
+     *              a phrase without id is not yet in the database, so it is never a double
+     */
+    private function has_phrase_id(int $id): bool
+    {
+        $result = false;
+        if ($id != 0) {
+            foreach ($this->lst as $grp_phr) {
+                if ($grp_phr->id() == $id) {
+                    $result = true;
+                }
+            }
         }
         return $result;
     }
@@ -265,9 +318,9 @@ class group extends sandbox_named
      * info
      */
 
-    function has_percent(): bool
+    function has_percent(user_message $msg): bool
     {
-        return $this->phr_lst()->has_percent();
+        return $this->phr_lst()->has_percent($msg);
     }
 
     /**
@@ -288,70 +341,153 @@ class group extends sandbox_named
      */
 
     /**
-     * the name of the phrase group with the tooltip 
-     * or the names of the phrases with the tooltip
+     * the name of the phrase group as pure text
+     * e.g. for form fields
      * @param phrase_list|null $phr_lst_exclude list of phrases already shown in the header and should be excluded
      * @param string $sep the separator between the phrase names
      * @return string the html code to show the group name
      */
-    function name_tip(phrase_list $phr_lst_exclude = null, string $sep = ', '): string
+    function name(?phrase_list $phr_lst_exclude = null, string $sep = ', '): string|null
     {
-        $result = '';
-        if ($this->name_tip_dirty or $phr_lst_exclude != null) {
-            if ($this->name() <> '') {
-                $result .= parent::name_tip();
-            } else {
-                $lst_to_show = $this->phr_lst();
-                if ($phr_lst_exclude != null) {
-                    if (!$phr_lst_exclude->is_empty()) {
-                        $lst_to_show->remove($phr_lst_exclude);
-                    }
-                }
-                foreach ($lst_to_show->lst() as $phr) {
-                    if ($result <> '') {
-                        $result .= $sep;
-                    }
-                    $result .= $phr->name_tip();
-                }
-            }
-            $this->name_tip = $result;
-            $this->name_tip_dirty = false;
+        if (parent::name() <> null) {
+            $result = parent::name();
         } else {
-            $result = $this->name();
+            $result = $this->phrase_names($phr_lst_exclude, $sep);
         }
         return $result;
     }
 
     /**
-     * @param phrase_list|null $phr_lst_header list of phrases already shown in the header and don't need to be include in the result
+     * the names of the phrases of the group as pure text, or the given name if no phrase has a name (see name_only),
+     * e.g. for a value, which is shown by its phrases
+     * @param phrase_list|null $phr_lst_exclude list of phrases already shown in the header and should be excluded
+     * @param string $sep the separator between the phrase names
+     * @return string the phrase names separated by $sep
+     */
+    function phrase_names(?phrase_list $phr_lst_exclude = null, string $sep = ', '): string
+    {
+        if ($this->name_only()) {
+            return $this->name;
+        }
+        $result = '';
+        $lst_to_show = $this->phr_lst();
+        if ($phr_lst_exclude != null) {
+            if (!$phr_lst_exclude->is_empty()) {
+                $lst_to_show->remove($phr_lst_exclude);
+            }
+        }
+        // a phrase that carries only its id e.g. of a value built from a url adds no separator
+        foreach ($lst_to_show->lst() as $phr) {
+            if ($phr->name() != '') {
+                if ($result <> '') {
+                    $result .= $sep;
+                }
+                $result .= $phr->name();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the name of the phrase group with the tooltip
+     * or the names of the phrases with the tooltip
+     * @param phrase_list|null $phr_lst_exclude list of phrases already shown in the header and should be excluded
+     * @param string $sep the separator between the phrase names
+     * @return string the html code to show the group name
+     */
+    function name_tip(?phrase_list $phr_lst_exclude = null, string $sep = ', '): string
+    {
+        $result = '';
+        if ($this->name_tip_dirty or $phr_lst_exclude != null) {
+            if ($this->name <> '') {
+                $result .= parent::name_tip();
+            } else {
+                $result .= $this->phrase_name_tip($phr_lst_exclude, $sep);
+            }
+            $this->name_tip = $result;
+            $this->name_tip_dirty = false;
+        } else {
+            $result = $this->name_tip;
+        }
+        return $result;
+    }
+
+    /**
+     * the names of the phrases of the group with the tooltip, or the given name if no phrase has a name (see name_only),
+     * e.g. for a value, which is shown by its phrases
+     * @param phrase_list|null $phr_lst_exclude list of phrases already shown in the header and should be excluded
+     * @param string $sep the separator between the phrase names
+     * @return string the html code of the phrase names with their tooltips
+     */
+    function phrase_name_tip(?phrase_list $phr_lst_exclude = null, string $sep = ', '): string
+    {
+        if ($this->name_only()) {
+            return parent::name_tip();
+        }
+        $result = '';
+        $lst_to_show = $this->phr_lst();
+        if ($phr_lst_exclude != null) {
+            if (!$phr_lst_exclude->is_empty()) {
+                $lst_to_show->remove($phr_lst_exclude);
+            }
+        }
+        foreach ($lst_to_show->lst() as $phr) {
+            if ($phr->name() != '') {
+                if ($result <> '') {
+                    $result .= $sep;
+                }
+                $result .= $phr->name_tip();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase_list|null $phr_lst_header list of phrases already shown in the header and don't need to be included in the result
      * @return string
      */
-    function name_link_list(phrase_list $phr_lst_header = null): string
+    function name_link_list(?phrase_list $phr_lst_header = null): string
     {
         $result = '';
         if ($this->name_link_dirty or $phr_lst_header != null) {
-            if ($this->name() <> '') {
+            if ($this->name <> '') {
                 $result .= $this->name_link();
             } else {
-                $lst_to_show = $this->phr_lst();
-                if ($phr_lst_header != null) {
-                    if (!$phr_lst_header->is_empty()) {
-                        $lst_to_show->remove($phr_lst_header);
-                    }
-                }
-                foreach ($lst_to_show->lst() as $phr) {
-                    if ($result <> '') {
-                        $result .= ', ';
-                    }
-                    $result .= $phr->name_link();
-                }
+                $result .= $this->phrase_link_list($phr_lst_header);
             }
             $this->name_link = $result;
             $this->name_link_dirty = false;
         } else {
-            $result = $this->name();
+            $result = $this->name_link;
         }
         return $result;
+    }
+
+    /**
+     * the phrases of the group as links, or the given name if no phrase has a name (see name_only),
+     * e.g. for a value, which is shown by its phrases
+     * TODO Prio 2 decide if the given group name should have priority over the phrases (then use name_link_list)
+     * @param phrase_list|null $phr_lst_header list of phrases already shown in the header and don't need to be included in the result
+     * @return string the html code of the phrase links
+     */
+    function phrase_link_list(?phrase_list $phr_lst_header = null): string
+    {
+        if ($this->name_only()) {
+            $result = $this->name_link();
+        } else {
+            $result = $this->phr_lst()->name_link_list($phr_lst_header);
+        }
+        return $result;
+    }
+
+    /**
+     * @return bool true if the name given to the group is the only name that can be shown,
+     *              because the phrases carry only their id e.g. of a value built from a url
+     */
+    private function name_only(): bool
+    {
+        $named = array_filter($this->lst(), fn($phr) => $phr->name() != '');
+        return ($named == [] and $this->name <> '');
     }
 
 }

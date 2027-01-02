@@ -30,20 +30,22 @@
 
 */
 
-namespace unit_read;
+namespace Zukunft\ZukunftCom\test\php\unit_read;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'triples.php';
 
-use cfg\verb\verb;
-use cfg\verb\verb_list;
-use cfg\word\word;
-use shared\const\triples;
-use shared\const\words;
-use shared\types\verbs;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class verb_read_tests
 {
@@ -52,71 +54,75 @@ class verb_read_tests
     {
 
         global $db_con;
-        global $vrb_cac;
+        global $sys;
+        $msg = new user_message();
 
         // init
         $t->name = 'verb read db->';
 
-        $t->header('verb database read tests');
+        // start the test section (ts)
+        $ts = 'db read verb ';
+        $t->header($ts);
 
-        $t->subheader('Verb tests');
+        $t->subheader($ts . 'load');
 
         // test if loading by code id and id result in the same name
         $vrb = new verb();
-        $vrb->load_by_code_id(verbs::IS);
+        $vrb->load_by_code_id(verbs::IS, $msg);
         $vrb_id = new verb();
-        $vrb_id->load_by_id($vrb->id());
+        $vrb_id->load_by_id($vrb->id(), $msg);
         $t->assert('load' . verbs::IS, $vrb->name(), $vrb_id->name());
 
         // prepare the words for testing
         $country = new word($t->usr1);
-        $country->load_by_name(words::COUNTRY);
+        $country->load_by_name(words::COUNTRY, $msg);
         $switzerland = new word($t->usr1);
-        $switzerland->load_by_name(words::CH);
+        $switzerland->load_by_name(words::CH, $msg);
 
         // 'is a' - test the selection of the members via 'is a' verb
-        $countries = $country->children();
+        $countries = $country->children($msg);
         $t->assert_contains('is a based on ' . words::COUNTRY,
             $countries->names(),
-            array(words::CH, words::GERMANY)
+            array(words::CH, word_names::GERMANY)
         );
 
         // 'is part of' - test the direct selection of the members via 'is part of' verb
-        //                e.g. for Switzerland get at least 'Zurich (Canton)' but not 'Zurich (City)'
-        $parts = $switzerland->direct_parts();
+        //                e.g. for Switzerland get at least 'Zurich (canton)' but not 'Zurich (city)'
+        $parts = $switzerland->direct_parts($msg);
         $t->assert_contains('direct parts of ' . words::CH,
             $parts->names(),
-            array(triples::CANTON_ZURICH)
+            array(triple_names::CANTON_ZURICH)
         );
         $t->assert_contains_not('direct parts of ' . words::CH,
             $parts->names(),
-            array(triples::CITY_ZH)
+            array(triple_names::CITY_ZH)
         );
 
         // 'is part of' - test the recursive selection of the members via 'is part of' verb
-        //                e.g. for Switzerland get at least 'Zurich (Canton)' and 'Zurich (City)'
-        $parts = $switzerland->parts();
+        //                e.g. for Switzerland get at least 'Zurich (canton)' and 'Zurich (city)'
+        $parts = $switzerland->parts($msg);
         $t->assert_contains('parts of ' . words::CH . ' and parts of the parts',
             $parts->names(),
-            array(triples::CANTON_ZURICH, triples::CITY_ZH)
+            array(triple_names::CANTON_ZURICH, triple_names::CITY_ZH)
         );
 
 
-        // TODO add to phrase and triple the methode
-        //      ->all_parents to get Canton, City and Company for Zurich (Canton)
-        //      whereas ->parents just return Canton for Zurich (Canton) because the word splitting is not done
+        // TODO Prio 2 add to phrase and triple the methode
+        //      ->all_parents to get canton, city and company for Zurich (canton)
+        //      whereas ->parents just return canton for Zurich (canton) because the word splitting is not done
 
 
-        $t->subheader('Verb list tests');
+        $t->subheader($ts . 'list');
         $t->name = 'verb list read db->';
 
-        // load the verb types
+        // load the verbs
         $lst = new verb_list($t->usr1);
-        $result = $lst->load($db_con);
-        $t->assert('load', $result, true);
+        $result = $lst->load($db_con, $msg);
+        // the first verb list load also warms up the type list cache, so a multi db timeout is used
+        $t->assert('load', $result, true, $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // ... and check if at least the most critical verb is loaded
-        $result = $vrb_cac->id(verbs::IS);
+        $result = $sys->typ_lst->vrb->id(verbs::IS);
         // just check if the verb is around, because the position may vary depending on the historic creation of the database
         $target = 0;
         if ($result > 0) {
@@ -127,7 +133,7 @@ class verb_read_tests
         $select_list = $lst->selector_list();
         $top_verb = $select_list[0]; // the most often verb should be on the top
         $result = $top_verb[1]; // the name of the verb is always on second place
-        // TODO check why this differs depending on the database used
+        // TODO Prio 2 check why this differs depending on the database used
         if ($result == 'is an acronym for') {
             $target = 'is an acronym for';
         } elseif ($result == verbs::IS_NAME) {

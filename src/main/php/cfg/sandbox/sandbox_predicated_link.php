@@ -2,8 +2,8 @@
 
 /*
 
-    model/sandbox/sandbox_link_with_type.php - adding the type field to the user sandbox link superclass
-    ----------------------------------------
+    model/sandbox/sandbox_predicated_link.php - adding the type field to the user sandbox link superclass
+    -----------------------------------------
 
     similar to sandbox_link_named, but for links without name
 
@@ -32,9 +32,9 @@
 
 */
 
-namespace cfg\sandbox;
+namespace Zukunft\ZukunftCom\main\php\cfg\sandbox;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_link.php';
 
@@ -52,10 +52,11 @@ class sandbox_predicated_link extends sandbox_link
 
     /**
      * reset the type of the link object
+     * @param bool $keep_user set to true to keep the original user
      */
-    function reset(): void
+    function reset(bool $keep_user = false): void
     {
-        parent::reset();
+        parent::reset($keep_user);
     }
 
 
@@ -82,8 +83,7 @@ class sandbox_predicated_link extends sandbox_link
      */
     function predicate_name(): string
     {
-        $msg = 'ERROR: the type name function should have been overwritten by the child object';
-        return log_err($msg);
+        return log_missing_overwrite('predicate_name', $this::class);
     }
 
 }

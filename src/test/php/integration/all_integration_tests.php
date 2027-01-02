@@ -2,9 +2,9 @@
 
 /*
 
-    test/php/integration/all_integration_tests.php - add all integration tests to the test class
-    ---------------------------------------
-
+  test_import.php - TESTing of the IMPORT functions by loading the sample import files
+  ---------------
+  
 
     This file is part of zukunft.com - calc with words
 
@@ -30,27 +30,30 @@
 
 */
 
-namespace integration;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
-include_once SHARED_ENUM_PATH . 'user_profiles.php';
-include_once SERVICE_PATH . 'config.php';
-include_once TEST_CONST_PATH . 'files.php';
+include_once test_paths::CONST . 'files.php';
 
-use test\all_tests;
-use unit_write\all_unit_write_tests;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
-class all_integration_tests extends all_unit_write_tests
+function run_import_test($file_list, test_cleanup $t): void
 {
 
-    function run_integration_tests(all_tests $t): void
-    {
-        // start the test section (ts)
-        $ts = 'integration ';
-        $t->header($ts);
+    // start the test section (ts)
+    $ts = 'integration import ';
+    $t->header($ts);
 
-        // do the database unit tests
-        (new import_tests)->run($this);
+    $import_path = test_paths::IMPORT;
 
+    foreach ($file_list as $json_test_filename) {
+        $imf = new import_file();
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file($import_path . $json_test_filename, $t->usr1, $imp_msg);
+        $target = 'done';
+        $t->dsp_contains(', import of ' . $json_test_filename . ' contains at least ' . $target, $target,
+            $imp_msg->get_last_message(), $t::TIMEOUT_LIMIT_IMPORT);
     }
 
 }

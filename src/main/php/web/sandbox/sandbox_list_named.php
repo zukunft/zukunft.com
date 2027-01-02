@@ -30,30 +30,46 @@
 
 */
 
-namespace html\sandbox;
+namespace Zukunft\ZukunftCom\main\php\web\sandbox;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+//include_once html_paths::HELPER . 'config.php';
+//include_once html_paths::RESULT . 'result.php';
 include_once html_paths::SANDBOX . 'sandbox_list.php';
 include_once html_paths::PHRASE . 'phrase.php';
+include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::PHRASE . 'term.php';
 include_once html_paths::USER . 'user_message.php';
+//include_once html_paths::VALUE . 'value.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
-include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED_HELPER . 'IdObject.php';
-include_once paths::SHARED_HELPER . 'TextIdObject.php';
-include_once paths::SHARED_HELPER . 'CombineObject.php';
+include_once html_paths::HTML . 'rest_call.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_ENUM . 'value_types.php';
+include_once html_paths::SHARED_HELPER . 'IdObject.php';
+include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
+include_once html_paths::SHARED_HELPER . 'CombineObject.php';
+include_once html_paths::SHARED_HELPER . 'Message.php';
 
-use html\phrase\phrase;
-use html\phrase\term;
-use html\user\user_message;
-use html\word\triple;
-use html\word\word;
-use shared\enum\messages as msg_id;
-use shared\helper\CombineObject;
-use shared\helper\IdObject;
-use shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\web\helper\config;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\phrase\term;
+use Zukunft\ZukunftCom\main\php\web\result\result;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value;
+use Zukunft\ZukunftCom\main\php\web\word\triple;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 
 class sandbox_list_named extends sandbox_list
 {
@@ -87,9 +103,9 @@ class sandbox_list_named extends sandbox_list
      * to be called after the lists have been updated
      * but the index list have not yet been updated
      */
-    public function set_lst_dirty(): void
+    public function set_hash_dirty(): void
     {
-        parent::set_lst_dirty();
+        parent::set_hash_dirty();
         $this->lst_name_dirty = true;
     }
 
@@ -100,18 +116,92 @@ class sandbox_list_named extends sandbox_list
      */
     function set_from_json(string $json_api_msg): user_message
     {
-        $usr_msg = $this->api_mapper(json_decode($json_api_msg, true));
-        $this->set_lst_dirty();
-        return $usr_msg;
+        $msg = parent::set_from_json($json_api_msg);
+        $this->set_hash_dirty();
+        return $msg;
     }
 
     /**
      * to be called after the lists have been updated
      * but the index list have not yet been updated
      */
-    protected function set_lst_clean(): void
+    protected function set_hash_clean(): void
     {
         $this->lst_name_dirty = false;
+    }
+
+
+    /*
+     * base
+     */
+
+    /**
+     * show the most relevant names of the list as one string
+     * @param int $limit the number of initial entries to show in the list
+     * @return string with a list of the names with html links
+     * ex. names_linked
+     */
+    function name_tip(int $limit = config::LIMIT_NAME_LIST): string
+    {
+        $arr = array();
+        $this->sort_by_relevance();
+        $lst = $this->lst();
+        $max = $limit;
+        if ($this->count() < $max) {
+            $max = $this->count();
+        }
+        for ($i = 0; $i < $max; $i++) {
+            $sbx = $lst[$i];
+            $arr[] = $sbx->name_tip();
+        }
+        $msg = '';
+        if ($i < $this->count()) {
+            $msg .= $this->more_text($this->count() - $i);
+        }
+        return implode(', ', $arr) . $msg;
+    }
+
+    /**
+     * @param int $rest the number of entries that are not named
+     * @return string the tail of a shortened name list e.g. "... and 18 more"
+     */
+    protected function more_text(int $rest): string
+    {
+        $dots = msg_id::THREE_POINTS->text();
+        $and_txt = msg_id::AND_MORE_BEFORE->text();
+        $more_txt = msg_id::MORE->text();
+        return $dots . ' ' . $and_txt . ' ' . $rest . ' ' . $more_txt;
+    }
+
+    /**
+     * create the html code to display the e.g. the phrases with the most useful link
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @return string with a list of the component names with html links
+     * ex. names_linked
+     */
+    function name_link(array $url_arr = [], $limit = config::LIMIT_NAME_LIST): string
+    {
+        $this->sort_by_name();
+        return implode(', ', $this->names_linked($url_arr, $limit));
+    }
+
+    /**
+     * an array of the names with a http link
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @param int $limit the max number of entries to show
+     * @return array with a list of the component names with html links
+     */
+    protected function names_linked(array $url_arr = [], int $limit = config::LIMIT_NAME_LIST): array
+    {
+        $result = array();
+        $i = 0;
+        foreach ($this->lst() as $sbx) {
+            if ($i < $limit) {
+                $result[] = $sbx->name_link($url_arr);
+                $i++;
+            }
+        }
+        return $result;
     }
 
 
@@ -121,72 +211,119 @@ class sandbox_list_named extends sandbox_list
 
     /**
      * add one named object e.g. a word to the list, but only if it is not yet part of the list
-     * @param sandbox_named|triple|phrase|term|IdObject|TextIdObject|CombineObject|null $to_add the named object e.g. a word object that should be added
+     * @param sandbox_named|triple|phrase|term|sandbox_value|value|result|IdObject|TextIdObject|CombineObject|null $to_add the named object e.g. a word object that should be added
+     * @param bool $allow_duplicates set it to true if duplicate db id should be allowed
+     * @param user_message $msg to report which entry is double
      * @returns bool true the object has been added
      */
-    function add(sandbox_named|triple|phrase|term|IdObject|TextIdObject|CombineObject|null $to_add): bool
+    function add(
+        triple|phrase|term|sandbox_named|value|result|sandbox_value|IdObject|TextIdObject|CombineObject|null $to_add,
+        user_message                                                                                         $msg,
+        bool                                                                                                 $allow_duplicates = false
+    ): bool
     {
-        $result = false;
+        $added = false;
         if ($to_add != null) {
             if ($this->is_empty()) {
-                $result = $this->add_obj($to_add)->is_ok();
+                $added = $this->add_and_report($to_add, $allow_duplicates, $msg);
             } else {
                 if (!in_array($to_add->id(), $this->ids())) {
                     if ($to_add->id() != 0) {
-                        $result = $this->add_obj($to_add)->is_ok();
+                        $added = $this->add_and_report($to_add, $allow_duplicates, $msg);
                     }
                 }
             }
         }
-        return $result;
+        return $added;
+    }
+
+    /**
+     * add the object to the list and tell the caller's message if the entry is a double
+     * @param triple|phrase|term|sandbox_named|value|result|sandbox_value|IdObject|TextIdObject|CombineObject $to_add the named object that should be added
+     * @param bool $allow_duplicates set it to true if duplicate db id should be allowed
+     * @param user_message $msg to report which entry is double
+     * @returns bool true if the object has been added
+     */
+    private function add_and_report(
+        triple|phrase|term|sandbox_named|value|result|sandbox_value|IdObject|TextIdObject|CombineObject $to_add,
+        bool                                                                                            $allow_duplicates,
+        user_message                                                                                    $msg
+    ): bool
+    {
+        $add_msg = new user_message(); // add_obj returns is_ok(), so the double check must judge only this add
+        $added = $this->add_obj($to_add, $allow_duplicates, $add_msg);
+        $msg->merge($add_msg);
+        return $added;
     }
 
     /**
      * add a named object to the list that does not yet have an id but has a name
-     * @param sandbox_named|triple|phrase|term|null $to_add the named user sandbox object that should be added
+     * @param sandbox_named|triple|phrase|term|IdObject|TextIdObject|null $to_add the named user sandbox object that should be added
      * @param bool $allow_duplicates true if the list can contain the same entry twice e.g. for the components
+     * @param Message $msg to report which entry is double
      * @returns bool true if the object has been added
      */
-    function add_by_name(sandbox_named|triple|phrase|term|null $to_add, bool $allow_duplicates = false): bool
+    function add_by_key(
+        sandbox_named|triple|phrase|term|IdObject|TextIdObject|null $to_add,
+        bool                                                        $allow_duplicates = false,
+        Message                                                     $msg = new Message()
+    ): bool
     {
-        $result = false;
         if (!in_array($to_add->name(), array_keys($this->name_pos_lst())) or $allow_duplicates) {
             // if a sandbox object has a name, but not (yet) an id, add it nevertheless to the list
             if ($to_add->id() == null) {
-                $this->set_lst_dirty();
+                $this->set_hash_dirty();
             }
-            $result = parent::add_obj($to_add, $allow_duplicates);
+            parent::add_obj($to_add, $allow_duplicates, $msg);
         }
-        return $result;
+        return $msg->is_ok();
+    }
+
+    /**
+     * add the object to the list without duplicate check
+     * and add the id to the id hash
+     *
+     * @param sandbox_named|IdObject|TextIdObject|CombineObject|value_types $obj_to_add
+     * @return void
+     */
+    protected function add_direct(sandbox_named|IdObject|TextIdObject|CombineObject|value_types $obj_to_add): void
+    {
+        parent::add_direct($obj_to_add);
+        // like the rebuild of the index the first entry of a name is kept;
+        // the key of the appended entry and not the count, which is lower after an unset left a gap
+        if (!$this->lst_name_dirty and !array_key_exists($obj_to_add->name(), $this->name_pos_lst)) {
+            $this->name_pos_lst[$obj_to_add->name()] = array_key_last($this->lst());
+        }
     }
 
     /**
      * add the names and other variables from the given list and add missing words, triples, ...
      * select the related object by the id
      *
-     * @param sandbox_list_named $lst_new a list of sandbox object e.g. that might have more vars set e.g. the name
+     * @param phrase_list|sandbox_list_named $lst_new a list of sandbox object e.g. that might have more vars set e.g. the name
      * @return user_message a warning in case of a conflict e.g. due to a missing change time
      */
-    function fill_by_id(sandbox_list_named $lst_new): user_message
+    function fill_by_id(phrase_list|sandbox_list_named $lst_new): user_message
     {
-        global $usr;
+        global $ui_sys;
+        $usr = $ui_sys->usr;
 
-        $usr_msg = new user_message();
+        $msg = new user_message(); // the message IS the return value, so the caller merges it
         foreach ($lst_new->lst() as $sbx_new) {
             if ($sbx_new->id() != 0 and $sbx_new->name() != '') {
-                $sbx_old = $this->get_by_id($sbx_new->id());
+                $sbx_old = $this->get($sbx_new->id());
                 if ($sbx_old != null) {
                     $sbx_old->fill($sbx_new, $usr);
                 } else {
-                    $this->add($sbx_new);
+                    $this->add($sbx_new, $msg);
                 }
             } else {
-                $usr_msg->add_id_with_vars(msg_id::ID_AND_NAME_MISSING, [
+                $msg->add(msg_id::ID_AND_NAME_MISSING, [
                     msg_id::VAR_ID => $sbx_new->dsp_id()
                 ]);
             }
         }
-        return $usr_msg;
+        return $msg;
     }
 
     /**
@@ -198,21 +335,21 @@ class sandbox_list_named extends sandbox_list
      */
     function fill_by_name(sandbox_list_named $lst_new): user_message
     {
-        $usr_msg = new user_message();
+        $msg = new user_message(); // the message IS the return value, so the caller merges it
         foreach ($lst_new->lst() as $sbx_new) {
             if ($sbx_new->id() != 0 and $sbx_new->name() != '') {
-                $sbx_old = $this->get_by_name($sbx_new->name());
-                // TODO check if and how a sync of the objects can be done
+                $sbx_old = $this->get_by_name($sbx_new->name(), $msg);
+                // TODO Prio 2 check if and how a sync of the objects can be done
                 if ($sbx_old == null) {
-                    $this->add($sbx_new);
+                    $this->add($sbx_new, $msg);
                 }
             } else {
-                $usr_msg->add_id_with_vars(msg_id::ID_AND_NAME_MISSING, [
+                $msg->add(msg_id::ID_AND_NAME_MISSING, [
                     msg_id::VAR_ID => $sbx_new->dsp_id()
                 ]);
             }
         }
-        return $usr_msg;
+        return $msg;
     }
 
     /**
@@ -242,7 +379,10 @@ class sandbox_list_named extends sandbox_list
      * @param string $name the unique name of the object that should be returned
      * @return IdObject|TextIdObject|CombineObject|term|phrase|triple|word|null the found user sandbox object or null if no name is found
      */
-    function get_by_name(string $name): IdObject|TextIdObject|CombineObject|term|phrase|triple|word|null
+    function get_by_name(
+        string               $name,
+        user_message|Message $msg
+    ): IdObject|TextIdObject|CombineObject|term|phrase|triple|word|null
     {
         $key_lst = $this->name_pos_lst();
         $pos = null;
@@ -250,10 +390,33 @@ class sandbox_list_named extends sandbox_list
             $pos = $key_lst[$name];
         }
         if ($pos !== null) {
-            return $this->get($pos);
+            return $this->get_by_key($pos, $msg);
         } else {
             return null;
         }
+    }
+
+    /**
+     * get the named objects (e.g. the terms) that match the given name pattern
+     * from the backend via the api and add them to this list
+     * the frontend (api based) counterpart of the backend load_by_pattern / load_like
+     *
+     * @param user_message $msg with the requesting user for whom the named objects are selected
+     * @param string $pattern the text part used to select the named objects e.g. "sec" to find "second"
+     * @return bool true if at least one matching object has been received from the backend
+     */
+    function get_by_pattern(user_message $msg, string $pattern = '%'): bool
+    {
+        $result = false;
+
+        $data = array(url_var::PATTERN => $pattern);
+        $rest = new rest_call();
+        $json_body = $rest->api_get($this::class, $data, $msg);
+        $this->api_mapper($json_body);
+        if (!$this->is_empty()) {
+            $result = true;
+        }
+        return $result;
     }
 
 
@@ -262,7 +425,7 @@ class sandbox_list_named extends sandbox_list
      */
 
     /**
-     * TODO add a unit test
+     * TODO Prio 2 add a unit test
      * @returns array with all unique names of this list with the keys within this list
      */
     protected function name_pos_lst(): array

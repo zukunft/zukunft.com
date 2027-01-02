@@ -29,25 +29,37 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
+$start_time = microtime(true);
+
+include_once 'const.php';
+
+include_once WEB . 'frontend.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\web\frontend;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+
+// open database
+$app = new frontend();
+$msg_ui = new user_message_ui(); // frontend entry point
+global $mtr;
+$mtr = new Translator();
+global $sys;
+global $ui_sys;
 global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
-
-if ($debug > 0) {
-    echo 'libs loaded<br>';
-}
-
-use html\html_base;
-
-// open database 
-$db_con = prg_start("about", "center_form", false);
+$db_con = $app->start("about", $msg_ui, $_GET);
+// the links read the known language of the url from the cache
+$ui_sys = $app->start_cache($msg_ui);
+// the session user for the user menu of the navbar
+[$usr_name, $usr_role, $is_admin] = $app->page_user($db_con, $msg_ui, (int)$debug);
 
 // display the view
 $html = new html_base();
-echo $html->about();
+$page = $html->about_page($msg_ui, $usr_name, $usr_role, $is_admin);
+// with the message e.g. that the language of the url is not known
+echo db_cache_page::add_user_msg($page, $app->user_msg_html($msg_ui));
 
-// close the database  
-prg_end_api($db_con);
+// close the database and measure the script loading time before the frontend has been created
+$app->end($db_con, $start_time);

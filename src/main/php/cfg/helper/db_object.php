@@ -5,6 +5,8 @@
     model/helper/db_object.php - a base object for all model database objects contains the table and index creation
     --------------------------
 
+    The main sections of this object are
+    - debug:             internal support functions for debugging
 
     This file is part of zukunft.com - calc with words
 
@@ -30,77 +32,70 @@
 
 */
 
-namespace cfg\helper;
+namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::SHARED_HELPER . 'IdObject.php';
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
-include_once paths::DB . 'sql_db.php';
+//include_once paths::DB . 'sql_db.php';
 //include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
 //include_once paths::MODEL_GROUP . 'group.php';
+//include_once paths::MODEL_GROUP . 'group_db.php';
 //include_once paths::MODEL_RESULT . 'result.php';
 //include_once paths::MODEL_SANDBOX . 'sandbox.php';
 //include_once paths::MODEL_USER . 'user.php';
+//include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_base.php';
-//include_once paths::SHARED . 'library.php';
+include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_par;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\group\group;
-use cfg\result\result;
-use cfg\sandbox\sandbox;
-use cfg\user\user;
-use cfg\value\value;
-use shared\helper\IdObject;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class db_object extends IdObject
 {
 
     // dummy const to be overwritten by the child objects
     // description of the table for the sql table creation
-    const TBL_COMMENT = '';
+    const string TBL_COMMENT = '';
     // list of the table fields for the standard read query
-    const FLD_NAMES = array();
+    const array FLD_NAMES = array();
 
     // field lists for the table creation overwritten by the child object or grand child for extra fields
-    const FLD_LST_ALL = array();
-    const FLD_LST_NAME = array();
-    const FLD_LST_EXTRA = array();
+    const array FLD_LST_ALL = array();
+    const array FLD_LST_NAME = array();
+    const array FLD_LST_EXTRA = array();
     // list of fields that MUST be set by one user
-    const FLD_LST_MUST_BE_IN_STD = array();
+    const array FLD_LST_MUST_BE_IN_STD = array();
     // list of must fields that CAN be changed by the user
-    const FLD_LST_MUST_BUT_USER_CAN_CHANGE = array();
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array();
     // fields that CAN be changed by the user with the parameters for the table creation
-    const FLD_LST_USER_CAN_CHANGE = array();
+    const array FLD_LST_USER_CAN_CHANGE = array();
     // fields that CANNOT be changed by the user with the parameters for the table creation
-    const FLD_LST_NON_CHANGEABLE = array();
-
-
-    /*
-     * construct and map
-     */
-
-    /**
-     * dummy map function to be overwritten by the child object
-     *
-     * @param array|null $db_row with the data directly from the database
-     * @param string $id_fld the name of the id field as set in the child class
-     * @return bool true if the user sandbox object is loaded and valid
-     */
-    function row_mapper(?array $db_row, string $id_fld = ''): bool
-    {
-        return false;
-    }
+    const array FLD_LST_NON_CHANGEABLE = array();
 
 
     /*
@@ -234,6 +229,26 @@ class db_object extends IdObject
 
 
     /*
+     * map
+     */
+
+    /**
+     * just reset the modified flag; the field mapping is done by the child objects
+     * moved from the shared IdObject because mapping a database row is a backend only task
+     *
+     * @param array|null $db_row with the data directly from the database
+     * @param user_message $msg to enrich with any mapping problem; a missing row is normal-empty and adds no message
+     * @param string $id_fld the name of the id field as set in the child class
+     * @return bool true if no mapping problem has been reported on $msg
+     */
+    function row_mapper(?array $db_row, user_message $msg, string $id_fld = ''): bool
+    {
+        $this->unset_modified();
+        return $msg->is_ok();
+    }
+
+
+    /*
      * load
      */
 
@@ -247,7 +262,7 @@ class db_object extends IdObject
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @param string $ext the query name extension e.g. to differentiate queries based on 1,2, or more phrases
      * @param string $id_ext the query name extension that indicated how many id fields are used e.g. "_p1"
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_multi(
         sql_creator   $sc,
@@ -265,12 +280,12 @@ class db_object extends IdObject
         $sc->set_class($class, $sc_par_lst, $sc_par_lst->ext_ex_user());
         $sc->set_name($qp->name);
         $sc->set_fields($this::FLD_NAMES);
-        // TODO generalise this exception
+        // TODO Prio 2 generalise this exception
         if ($class == group::class
             and $sc_par_lst->is_prime()
             and $query_name == 'name'
             and !$sc->is_MySQL()) {
-            $sc->set_id_field(group::FLD_ID . '::text');
+            $sc->set_id_field(group_fields::FLD_ID . '::text');
         }
 
         return $qp;
@@ -282,7 +297,7 @@ class db_object extends IdObject
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $query_name the name of the selection fields to make the query name unique
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
@@ -294,7 +309,7 @@ class db_object extends IdObject
      *
      * @param sql_creator $sc with the target db_type set
      * @param int|string $id the id of the user sandbox object
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_id_str(sql_creator $sc, int|string $id): sql_par
     {
@@ -324,12 +339,16 @@ class db_object extends IdObject
      * @return bool false if no database row has been found
      *                    which means that no user has changed the standard group settings
      */
-    protected function load_without_id_return(sql_par $qp): bool
+    protected function load_without_id_return(sql_par $qp, user_message $msg): bool
     {
         global $db_con;
 
-        $db_row = $db_con->get1($qp);
-        return $this->row_mapper($db_row);
+        $db_row = $db_con->get1($qp, $msg);
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            return $this->row_mapper($db_row, $msg);
+        } else {
+            return false;
+        }
     }
 
 
@@ -338,7 +357,7 @@ class db_object extends IdObject
      */
 
     /**
-     * name of prime index field of the table
+     * name of the prime index field of the table
      * function that can be overwritten by the child object
      * e.g. if the object name does not match the generated id field name
      * e.g. to group_id for values and results
@@ -348,6 +367,109 @@ class db_object extends IdObject
     {
         $lib = new library();
         return $lib->class_to_name($this::class) . sql_db::FLD_EXT_ID;
+    }
+
+    /**
+     * name of log entry used shown to the user which entry has been deleted
+     * e.g. for the user it can be the name, the ip-address, or as fallback the database id
+     * @return string the field name(s) of the prime database index of the object
+     */
+    function log_name_field(): string
+    {
+        return '';
+    }
+
+    /**
+     * TODO Prio 1 make sure that this function is always called before tying to delete a database row
+     * prevent critical rows such as user from completely being deleted
+     * but allow the system to remove test users
+     * and
+     * prevent critical rows such as language from completely being deleted
+     * but allow the admin users to remove user mistakes
+     *
+     * @param user_message $msg
+     * @return bool
+     */
+    protected function can_delete(user_message $msg): bool
+    {
+        $can_del = false;
+
+        if (in_array($this::class, def::NO_DELETE_CLASSES)) {
+            if ($msg->usr === null) {
+                log_err_reported('user not set in user_message', 'can_delete');
+                $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+            } else {
+                if ($msg->usr->is_system()) {
+                    $can_del = true;
+                }
+            }
+        } elseif (in_array($this::class, def::ONLY_ADMIN_CAN_DELETE_CLASSES)) {
+            if ($msg->usr === null) {
+                log_err_reported('user not set in user_message', 'can_delete');
+                $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+            } else {
+                if ($msg->usr->is_admin()) {
+                    $can_del = true;
+                }
+            }
+        } else {
+            $can_del = true;
+        }
+
+        return $can_del;
+    }
+
+    /**
+     * TODO Prio 1 make sure that this function is always called before tying to update a database row
+     * prevent critical rows such as log rows from completely being deleted
+     * but allow the system to remove test users
+     * and
+     * prevent critical rows such as language from completely being deleted
+     * but allow the admin users to remove user mistakes
+     *
+     * @param user_message $msg
+     * @return bool
+     */
+    protected function can_update(user_message $msg): bool
+    {
+        $can_upd = false;
+
+
+        if (in_array($this::class, def::NO_UPDATE_CLASSES)) {
+            if ($msg->usr === null) {
+                log_err_reported('user not set in user_message', 'can_update');
+                $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+            } else {
+                if ($msg->usr->is_system()) {
+                    $can_upd = true;
+                }
+            }
+        } elseif (in_array($this::class, def::ONLY_ADMIN_CAN_UPDATE_CLASSES)) {
+            if ($msg->usr === null) {
+                log_err_reported('user not set in user_message', 'can_update');
+                $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+            } else {
+                if ($msg->usr->is_admin()) {
+                    $can_upd = true;
+                }
+            }
+        } else {
+            $can_upd = true;
+        }
+
+        return $can_upd;
+    }
+
+
+    /*
+     * debug
+     */
+
+    function dsp_id(): string
+    {
+        $lib = new library();
+        $class = $lib->class_to_name($this::class);
+        return $class . ' with ' . $this->id_field() . '=' . $this->id();
     }
 
 }

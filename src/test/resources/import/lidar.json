@@ -1,0 +1,1301 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.2",
+  "time": "2026-12-26 12:00:00",
+  "user": "timon",
+  "selection": [
+    "lidar"
+  ],
+  "description": "Evidence whether and how a lidar improves the safety of automated vehicles and an estimate of the value of one lidar in a passenger car in Switzerland based on the value of a statistical life",
+  "words": [
+    {
+      "name": "percent",
+      "type": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "preprint"
+    },
+    {
+      "name": "lidar",
+      "description": "a method for determining ranges by targeting an object or a surface with a laser and measuring the time for the reflected light to return"
+    },
+    {
+      "name": "radar"
+    },
+    {
+      "name": "camera"
+    },
+    {
+      "name": "sensor"
+    },
+    {
+      "name": "vehicle"
+    },
+    {
+      "name": "safety"
+    },
+    {
+      "name": "detection"
+    },
+    {
+      "name": "precision"
+    },
+    {
+      "name": "average"
+    },
+    {
+      "name": "snow"
+    },
+    {
+      "name": "heavy"
+    },
+    {
+      "name": "pedestrian"
+    },
+    {
+      "name": "darkness"
+    },
+    {
+      "name": "braking"
+    },
+    {
+      "name": "emergency"
+    },
+    {
+      "name": "crash"
+    },
+    {
+      "name": "injury"
+    },
+    {
+      "name": "intersection"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "score"
+    },
+    {
+      "name": "ADAC"
+    },
+    {
+      "name": "Waymo"
+    },
+    {
+      "name": "CRN",
+      "description": "camera radar fusion network for 3D object detection"
+    },
+    {
+      "name": "RobuRCDet",
+      "description": "camera radar fusion method for robust 3D object detection"
+    },
+    {
+      "name": "K-Radar",
+      "description": "public driving dataset with radar, lidar and camera recordings in several weather conditions"
+    },
+    {
+      "name": "Nio"
+    },
+    {
+      "name": "EL6"
+    },
+    {
+      "name": "Mercedes"
+    },
+    {
+      "name": "CLA"
+    },
+    {
+      "name": "Tesla"
+    },
+    {
+      "name": "2025",
+      "type": "time"
+    },
+    {
+      "name": "2026",
+      "type": "time"
+    },
+    {
+      "name": "Model Y"
+    },
+    {
+      "name": "Switzerland"
+    },
+    {
+      "name": "CHF"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "road"
+    },
+    {
+      "name": "death"
+    },
+    {
+      "name": "life"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "car"
+    },
+    {
+      "name": "stock"
+    },
+    {
+      "name": "lifetime"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "cost"
+    },
+    {
+      "name": "price"
+    },
+    {
+      "name": "weight"
+    },
+    {
+      "name": "equivalent"
+    },
+    {
+      "name": "statistical"
+    },
+    {
+      "name": "serious"
+    },
+    {
+      "name": "addressable"
+    },
+    {
+      "name": "effectiveness"
+    },
+    {
+      "name": "accident"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "chosen",
+      "description": "selected by the user as the starting point of the estimate"
+    },
+    {
+      "name": "2018",
+      "type": "time"
+    }
+  ],
+  "triples": [
+    {
+      "from": "lidar",
+      "verb": "is a",
+      "to": "sensor"
+    },
+    {
+      "from": "radar",
+      "verb": "is a",
+      "to": "sensor"
+    },
+    {
+      "from": "camera",
+      "verb": "is a",
+      "to": "sensor"
+    },
+    {
+      "name": "average precision",
+      "from": "precision",
+      "verb": "kind of",
+      "to": "average"
+    },
+    {
+      "name": "heavy snow",
+      "from": "snow",
+      "verb": "kind of",
+      "to": "heavy"
+    },
+    {
+      "name": "emergency braking",
+      "from": "braking",
+      "verb": "kind of",
+      "to": "emergency"
+    },
+    {
+      "name": "Nio EL6",
+      "from": "EL6",
+      "verb": "of",
+      "to": "Nio"
+    },
+    {
+      "name": "Mercedes CLA",
+      "from": "CLA",
+      "verb": "of",
+      "to": "Mercedes"
+    },
+    {
+      "name": "Tesla Model Y",
+      "from": "Model Y",
+      "verb": "of",
+      "to": "Tesla"
+    },
+    {
+      "name": "Nio EL6 uses lidar",
+      "from": "Nio EL6",
+      "verb": "uses",
+      "to": "lidar"
+    },
+    {
+      "from": "Waymo",
+      "verb": "uses",
+      "to": "lidar"
+    },
+    {
+      "name": "vehicle safety",
+      "from": "safety",
+      "verb": "of",
+      "to": "vehicle"
+    },
+    {
+      "name": "detection influences vehicle safety",
+      "from": "detection",
+      "verb": "influences",
+      "to": "vehicle safety"
+    },
+    {
+      "name": "camera and radar",
+      "from": "camera",
+      "verb": "and",
+      "to": "radar"
+    },
+    {
+      "name": "camera, radar and lidar",
+      "from": "camera and radar",
+      "verb": "and",
+      "to": "lidar"
+    },
+    {
+      "name": "lidar improves detection",
+      "from": "lidar",
+      "verb": "influences",
+      "to": "detection",
+      "description": "adding a lidar raises the detection accuracy of the perception"
+    },
+    {
+      "name": "lidar reduces crashes",
+      "from": "lidar",
+      "verb": "reduces",
+      "to": "crash",
+      "description": "adding a lidar lowers the crash rate of an otherwise identical vehicle; no controlled road study was found"
+    },
+    {
+      "from": "2018",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2025",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2026",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "road death",
+      "from": "death",
+      "verb": "on",
+      "to": "road",
+      "description": "person killed in a road accident"
+    },
+    {
+      "name": "serious injury",
+      "from": "injury",
+      "verb": "kind of",
+      "to": "serious",
+      "description": "person seriously injured in a road accident as reported by the police"
+    },
+    {
+      "name": "statistical life",
+      "from": "life",
+      "verb": "kind of",
+      "to": "statistical"
+    },
+    {
+      "name": "value of a statistical life",
+      "from": "value",
+      "verb": "of",
+      "to": "statistical life",
+      "description": "the willingness to pay for the prevention of one death"
+    },
+    {
+      "name": "car stock",
+      "from": "stock",
+      "verb": "of",
+      "to": "car",
+      "description": "number of registered passenger cars"
+    },
+    {
+      "name": "car lifetime",
+      "from": "lifetime",
+      "verb": "of",
+      "to": "car"
+    },
+    {
+      "name": "accident cost",
+      "from": "cost",
+      "verb": "of",
+      "to": "accident"
+    },
+    {
+      "name": "lifetime accident cost",
+      "from": "accident cost",
+      "verb": "of",
+      "to": "car lifetime",
+      "description": "statistical cost of the road casualties per passenger car over its lifetime"
+    },
+    {
+      "name": "addressable share",
+      "from": "share",
+      "verb": "kind of",
+      "to": "addressable",
+      "description": "share of the casualties that a better perception of a passenger car could influence at all"
+    },
+    {
+      "name": "lidar effectiveness",
+      "from": "effectiveness",
+      "verb": "of",
+      "to": "lidar",
+      "description": "share of the addressable casualties prevented by adding a lidar to a car that already has camera, radar and automatic braking"
+    },
+    {
+      "name": "serious injury weight",
+      "from": "weight",
+      "verb": "of",
+      "to": "serious injury",
+      "description": "value of one prevented serious injury relative to the value of a statistical life"
+    },
+    {
+      "name": "death equivalent",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "death",
+      "description": "road deaths plus the weighted serious injuries"
+    },
+    {
+      "name": "lidar value",
+      "from": "value",
+      "verb": "of",
+      "to": "lidar",
+      "description": "expected value of the casualties prevented by one lidar over the lifetime of one passenger car"
+    },
+    {
+      "name": "lidar price",
+      "from": "price",
+      "verb": "of",
+      "to": "lidar"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "weighted casualties",
+      "expression": "\"death equivalent\" = \"road death\" + \"serious injury\" * \"serious injury weight\"",
+      "assigned": [
+        "road death",
+        "serious injury"
+      ]
+    },
+    {
+      "name": "lifetime cost by deaths",
+      "expression": "\"lifetime accident cost\" = \"road death\" * \"value of a statistical life\" * \"car lifetime\" / \"car stock\"",
+      "assigned": [
+        "road death",
+        "car stock"
+      ]
+    },
+    {
+      "name": "lifetime cost by death equivalents",
+      "expression": "\"lifetime accident cost\" = \"death equivalent\" * \"value of a statistical life\" * \"car lifetime\" / \"car stock\"",
+      "assigned": [
+        "death equivalent",
+        "car stock"
+      ]
+    },
+    {
+      "name": "expected prevention value",
+      "expression": "\"lidar value\" = \"lifetime accident cost\" * \"addressable share\" * \"lidar effectiveness\" * \"confidence\"",
+      "assigned": [
+        "lifetime accident cost",
+        "lidar effectiveness"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Park, Jeong & Yoon 2026",
+      "description": "Park H, Jeong J, Yoon KJ (2026). RAF: Reliability-Aware Fusion of Camera, LiDAR, and 4D RADAR for Robust 3D Object Detection in Adverse Weather. arXiv preprint 2607.04587",
+      "url": "https://arxiv.org/abs/2607.04587"
+    },
+    {
+      "name": "Kusano et al. 2025",
+      "description": "Kusano KD, Scanlon JM, Chen YH, McMurry TL, Gode T, Victor T (2025). Comparison of Waymo Rider-Only crash rates by crash type to human benchmarks at 56.7 million miles. Traffic Injury Prevention 26(sup1):S8-S20; written by Waymo",
+      "doi": "10.1080/15389588.2025.2499887"
+    },
+    {
+      "name": "ADAC sensors in the fog 2026",
+      "description": "ADAC e.V., comparison of six vehicles in the AVL weather hall in Roding, published 2026-04-14",
+      "url": "https://presse.adac.de/meldungen/adac-ev/tests/sensoren-im-nebel.html"
+    },
+    {
+      "name": "IIHS pedestrian crash avoidance 2022",
+      "description": "Cicchino JB, Insurance Institute for Highway Safety, about 1500 police-reported crashes of vehicles of the model years 2017 to 2020; numbers taken from the news release",
+      "url": "https://media.motorbox.com/media/7/4/6/746993/746993.pdf"
+    },
+    {
+      "name": "IIHS Waymo crash rates 2026",
+      "description": "Insurance Institute for Highway Safety, July 2026, about 50 million driverless miles from 2021 to 2024 compared to human drivers in the same areas and years; numbers taken from a press report",
+      "url": "https://www.smartcitiesdive.com/news/waymo-robotaxis-safer-than-human-drivers-iihs-report/826320/"
+    },
+    {
+      "name": "ASTRA road accidents 2025",
+      "description": "Swiss Federal Roads Office, road accident statistics 2025, published 2026-03-19",
+      "url": "https://www.astra.admin.ch/de/newnsb/1YsXu8Ku_fjsEph3gSrMp"
+    },
+    {
+      "name": "BFS mobility key figures 2025",
+      "description": "Swiss Federal Statistical Office, mobility and transport, key figures",
+      "url": "http://www.transport-stat.admin.ch/"
+    },
+    {
+      "name": "Blick external transport costs 2021",
+      "description": "press report on the external costs of transport in Switzerland 2018",
+      "url": "https://www.blick.ch/wirtschaft/nur-fussverkehr-rentiert-2018-stiegen-externe-verkehrskosten-wegen-auto-und-flugverkehr-id16656665.html"
+    },
+    {
+      "name": "LightSource autonomy BOM 2026",
+      "description": "LightSource blog on the hardware cost of self-driving systems",
+      "url": "https://lightsource.ai/blog/autonomy-bom-hardware-cost-self-driving-systems"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "Waymo",
+        "crash",
+        "reduction",
+        "percent",
+        "2026"
+      ],
+      "number": "0.68",
+      "source": "IIHS Waymo crash rates 2026",
+      "description": "police-reportable crashes, 1.28 compared to 4.06 per million miles; effect of the complete system, not of the lidar"
+    },
+    {
+      "words": [
+        "CRN",
+        "K-Radar",
+        "camera and radar",
+        "average precision",
+        "preprint",
+        "percent"
+      ],
+      "number": "0.415",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "bird's eye view average precision of the sedan class at an overlap of 0.5, all weather conditions"
+    },
+    {
+      "words": [
+        "CRN",
+        "K-Radar",
+        "camera and radar",
+        "average precision",
+        "preprint",
+        "percent",
+        "heavy snow"
+      ],
+      "number": "0.404",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "same measure, heavy snow only"
+    },
+    {
+      "words": [
+        "CRN",
+        "K-Radar",
+        "camera, radar and lidar",
+        "average precision",
+        "preprint",
+        "percent"
+      ],
+      "number": "0.664",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "bird's eye view average precision of the sedan class at an overlap of 0.5, all weather conditions"
+    },
+    {
+      "words": [
+        "CRN",
+        "K-Radar",
+        "camera, radar and lidar",
+        "average precision",
+        "preprint",
+        "percent",
+        "heavy snow"
+      ],
+      "number": "0.491",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "same measure, heavy snow only"
+    },
+    {
+      "words": [
+        "RobuRCDet",
+        "K-Radar",
+        "camera and radar",
+        "average precision",
+        "preprint",
+        "percent"
+      ],
+      "number": "0.467",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "bird's eye view average precision of the sedan class at an overlap of 0.5, all weather conditions"
+    },
+    {
+      "words": [
+        "RobuRCDet",
+        "K-Radar",
+        "camera and radar",
+        "average precision",
+        "preprint",
+        "percent",
+        "heavy snow"
+      ],
+      "number": "0.451",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "same measure, heavy snow only"
+    },
+    {
+      "words": [
+        "RobuRCDet",
+        "K-Radar",
+        "camera, radar and lidar",
+        "average precision",
+        "preprint",
+        "percent"
+      ],
+      "number": "0.649",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "bird's eye view average precision of the sedan class at an overlap of 0.5, all weather conditions"
+    },
+    {
+      "words": [
+        "RobuRCDet",
+        "K-Radar",
+        "camera, radar and lidar",
+        "average precision",
+        "preprint",
+        "percent",
+        "heavy snow"
+      ],
+      "number": "0.6",
+      "source": "Park, Jeong & Yoon 2026",
+      "description": "same measure, heavy snow only"
+    },
+    {
+      "words": [
+        "Waymo",
+        "injury",
+        "crash",
+        "intersection",
+        "reduction",
+        "percent",
+        "2025"
+      ],
+      "number": "0.96",
+      "source": "Kusano et al. 2025",
+      "description": "any-injury-reported vehicle to vehicle intersection crashes compared to the human benchmark; effect of the complete system, not of the lidar"
+    },
+    {
+      "words": [
+        "Waymo",
+        "injury",
+        "crash",
+        "intersection",
+        "reduction",
+        "percent",
+        "2025",
+        "minimum"
+      ],
+      "number": "0.87",
+      "source": "Kusano et al. 2025",
+      "description": "lower bound of the 95 percent confidence interval"
+    },
+    {
+      "words": [
+        "Waymo",
+        "injury",
+        "crash",
+        "intersection",
+        "reduction",
+        "percent",
+        "2025",
+        "maximum"
+      ],
+      "number": "0.99",
+      "source": "Kusano et al. 2025",
+      "description": "upper bound of the 95 percent confidence interval"
+    },
+    {
+      "words": [
+        "Mercedes CLA",
+        "ADAC",
+        "emergency braking",
+        "score",
+        "2026",
+        "percent"
+      ],
+      "number": "0.92",
+      "source": "ADAC sensors in the fog 2026",
+      "description": "degree of fulfilment in rain, fog and glare at 30 km/h"
+    },
+    {
+      "words": [
+        "Nio EL6",
+        "ADAC",
+        "emergency braking",
+        "score",
+        "2026",
+        "percent"
+      ],
+      "number": "0.88",
+      "source": "ADAC sensors in the fog 2026",
+      "description": "degree of fulfilment in rain, fog and glare at 30 km/h"
+    },
+    {
+      "words": [
+        "Tesla Model Y",
+        "ADAC",
+        "emergency braking",
+        "score",
+        "2026",
+        "percent"
+      ],
+      "number": "0.78",
+      "source": "ADAC sensors in the fog 2026",
+      "description": "degree of fulfilment in rain, fog and glare at 30 km/h"
+    },
+    {
+      "words": [
+        "pedestrian",
+        "emergency braking",
+        "crash",
+        "reduction",
+        "percent"
+      ],
+      "number": "0.27",
+      "source": "IIHS pedestrian crash avoidance 2022",
+      "description": "all light conditions, vehicles with compared to without the system"
+    },
+    {
+      "words": [
+        "pedestrian",
+        "emergency braking",
+        "crash",
+        "reduction",
+        "darkness",
+        "percent"
+      ],
+      "number": "0",
+      "source": "IIHS pedestrian crash avoidance 2022",
+      "description": "night on roads without streetlights, no difference in crash risk"
+    },
+    {
+      "words": [
+        "lidar improves detection",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.9",
+      "description": "own judgement based on the consistent gain in the sensor comparison"
+    },
+    {
+      "words": [
+        "lidar reduces crashes",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.65",
+      "description": "own judgement: plausible by better detection, but the crash data compare complete systems and not the sensor"
+    },
+    {
+      "words": [
+        "value of a statistical life",
+        "chosen",
+        "CHF",
+        "assumed"
+      ],
+      "number": "30000000",
+      "description": "starting point chosen by the user; the currency was not stated and is taken as CHF"
+    },
+    {
+      "words": [
+        "value of a statistical life",
+        "Switzerland",
+        "2018",
+        "CHF"
+      ],
+      "number": "7000000",
+      "source": "Blick external transport costs 2021",
+      "description": "value used for the external costs of transport in Switzerland"
+    },
+    {
+      "words": [
+        "road death",
+        "Switzerland",
+        "2025"
+      ],
+      "number": "214",
+      "source": "ASTRA road accidents 2025"
+    },
+    {
+      "words": [
+        "serious injury",
+        "Switzerland",
+        "2025"
+      ],
+      "number": "3935",
+      "source": "ASTRA road accidents 2025"
+    },
+    {
+      "words": [
+        "car stock",
+        "Switzerland",
+        "2025"
+      ],
+      "number": "4839465",
+      "source": "BFS mobility key figures 2025"
+    },
+    {
+      "words": [
+        "car lifetime",
+        "year",
+        "assumed"
+      ],
+      "number": "15",
+      "description": "rounded own assumption"
+    },
+    {
+      "words": [
+        "serious injury weight",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.1",
+      "description": "own assumption; a Swiss study uses 750103 CHF per serious injury and 6.9 million CHF per life, which is about 0.11"
+    },
+    {
+      "words": [
+        "addressable share",
+        "minimum",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3",
+      "description": "own judgement, no source found"
+    },
+    {
+      "words": [
+        "lidar effectiveness",
+        "minimum",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.03",
+      "description": "own judgement, no controlled road study found"
+    },
+    {
+      "words": [
+        "addressable share",
+        "base",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "own judgement, no source found"
+    },
+    {
+      "words": [
+        "lidar effectiveness",
+        "base",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.1",
+      "description": "own judgement, no controlled road study found"
+    },
+    {
+      "words": [
+        "addressable share",
+        "maximum",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "own judgement, no source found"
+    },
+    {
+      "words": [
+        "lidar effectiveness",
+        "maximum",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.25",
+      "description": "own judgement, no controlled road study found"
+    },
+    {
+      "words": [
+        "lidar price",
+        "2026",
+        "USD"
+      ],
+      "number": "200",
+      "source": "LightSource autonomy BOM 2026",
+      "description": "forward-facing automotive lidar such as the Hesai ATX, sensor only, without integration"
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "road death",
+        "serious injury",
+        "serious injury weight",
+        "percent",
+        "assumed",
+        "Switzerland",
+        "2025"
+      ],
+      "formula": "weighted casualties",
+      "words": [
+        "death equivalent",
+        "assumed",
+        "Switzerland",
+        "2025"
+      ],
+      "number": "607.5"
+    },
+    {
+      "context": [
+        "road death",
+        "value of a statistical life",
+        "car lifetime",
+        "car stock",
+        "CHF",
+        "year",
+        "assumed",
+        "Switzerland",
+        "2025",
+        "chosen"
+      ],
+      "formula": "lifetime cost by deaths",
+      "words": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "19898.89"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "chosen",
+        "addressable share",
+        "lidar effectiveness",
+        "minimum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "road death",
+        "minimum",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "116.41"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "chosen",
+        "addressable share",
+        "lidar effectiveness",
+        "base",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "road death",
+        "base",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "646.71"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "chosen",
+        "addressable share",
+        "lidar effectiveness",
+        "maximum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "road death",
+        "maximum",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "2263.5"
+    },
+    {
+      "context": [
+        "death equivalent",
+        "value of a statistical life",
+        "car lifetime",
+        "car stock",
+        "CHF",
+        "year",
+        "assumed",
+        "Switzerland",
+        "2025",
+        "chosen"
+      ],
+      "formula": "lifetime cost by death equivalents",
+      "words": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "56488.68"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "chosen",
+        "addressable share",
+        "lidar effectiveness",
+        "minimum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "death equivalent",
+        "minimum",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "330.46"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "chosen",
+        "addressable share",
+        "lidar effectiveness",
+        "base",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "death equivalent",
+        "base",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "1835.88"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "chosen",
+        "addressable share",
+        "lidar effectiveness",
+        "maximum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "death equivalent",
+        "maximum",
+        "CHF",
+        "assumed",
+        "chosen"
+      ],
+      "number": "6425.59"
+    },
+    {
+      "context": [
+        "road death",
+        "value of a statistical life",
+        "car lifetime",
+        "car stock",
+        "CHF",
+        "year",
+        "assumed",
+        "Switzerland",
+        "2025",
+        "2018"
+      ],
+      "formula": "lifetime cost by deaths",
+      "words": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "4643.08"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "2018",
+        "addressable share",
+        "lidar effectiveness",
+        "minimum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "road death",
+        "minimum",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "27.16"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "2018",
+        "addressable share",
+        "lidar effectiveness",
+        "base",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "road death",
+        "base",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "150.9"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "road death",
+        "CHF",
+        "assumed",
+        "2018",
+        "addressable share",
+        "lidar effectiveness",
+        "maximum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "road death",
+        "maximum",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "528.15"
+    },
+    {
+      "context": [
+        "death equivalent",
+        "value of a statistical life",
+        "car lifetime",
+        "car stock",
+        "CHF",
+        "year",
+        "assumed",
+        "Switzerland",
+        "2025",
+        "2018"
+      ],
+      "formula": "lifetime cost by death equivalents",
+      "words": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "13180.69"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "2018",
+        "addressable share",
+        "lidar effectiveness",
+        "minimum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "death equivalent",
+        "minimum",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "77.11"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "2018",
+        "addressable share",
+        "lidar effectiveness",
+        "base",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "death equivalent",
+        "base",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "428.37"
+    },
+    {
+      "context": [
+        "lifetime accident cost",
+        "death equivalent",
+        "CHF",
+        "assumed",
+        "2018",
+        "addressable share",
+        "lidar effectiveness",
+        "maximum",
+        "percent",
+        "lidar reduces crashes",
+        "confidence"
+      ],
+      "formula": "expected prevention value",
+      "words": [
+        "lidar value",
+        "death equivalent",
+        "maximum",
+        "CHF",
+        "assumed",
+        "2018"
+      ],
+      "number": "1499.3"
+    }
+  ]
+}

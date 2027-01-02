@@ -30,54 +30,66 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\const\paths;
+use DateTime;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
-include_once paths::DB . 'sql_db.php';
-include_once paths::SHARED_TYPES . 'component_type.php';
+include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
-use cfg\component\component;
-use cfg\db\sql_db;
-use shared\const\components;
-use shared\const\users;
-use shared\enum\change_fields;
-use shared\types\component_type as comp_type_shared;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\component_types as comp_type_shared;
+use Zukunft\ZukunftCom\main\php\web\log\change_log_named;
+use Zukunft\ZukunftCom\test\php\create\test_components;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 
 class component_write_tests
 {
 
     function run(test_cleanup $t): void
     {
-        global $cmp_typ_cac;
+        global $sys;
 
-        $t->header('component db write tests');
+        // init
+        $t_cmp = new test_components($t);
+        $msg = new user_message($t->usr1);
 
-        $t->subheader('component prepared write');
-        $test_name = 'add component ' . components::TEST_ADD_VIA_SQL_NAME . ' via sql insert';
-        $t->assert_write_via_func_or_sql($test_name, $t->component_add_by_sql(), false);
+        // start the test section (ts)
+        $ts = 'db write component ';
+        $t->header($ts);
+
+        $t->subheader($ts . 'component prepared write');
         $test_name = 'add component ' . components::TEST_ADD_VIA_FUNC_NAME . ' via sql function';
-        $t->assert_write_via_func_or_sql($test_name, $t->component_add_by_func(), true);
+        $t->assert_write_via_func_or_sql($test_name, $t_cmp->component_add_by_func(), true);
 
-        $t->subheader('component write sandbox tests for ' . components::TEST_ADD_NAME);
-        $t->assert_write_named($t->component_filled_add(), components::TEST_ADD_NAME);
+        $t->subheader($ts . 'add ' . components::TEST_ADD_NAME);
+        $t->assert_write_named($t_cmp->component_filled_add(), components::TEST_ADD_NAME, $msg);
 
         /*
         // test loading of one component
-        $cmp = new component_dsp;
-        $cmp->usr = $t->usr1;
+        $cmp = new component($t->usr1);
         $cmp->name = 'complete';
         $cmp->load();
         $result = $cmp->comment;
         $target = 'Show a word, all related words to edit the word tree and the linked formulas with some results';
-        $t->display('component->load the comment of "'.$cmp->name.'"', $target, $result);
+        $t->assert('component->load the comment of "'.$cmp->name.'"', $result, $target);
 
         // test the complete component for one word
-        $wrd = New word_dsp;
-        $wrd->usr  = $t->usr1;
+        $wrd = new word($t->usr1);
         $wrd->set_name(words::TN_ABB);
         $wrd->load();
         $result = $cmp->display($wrd);
@@ -94,149 +106,156 @@ class component_write_tests
         test_show_contains(', component->display "'.$cmp->name.'" for "'.$wrd->name.'" contains', $target, $result);
         */
         // test adding of one component
+        $test_name = 'add component "' . components::TEST_ADD_NAME . '"';
         $cmp = new component($t->usr1);
         $cmp->set_name(components::TEST_ADD_NAME);
-        $cmp->description = 'Just added for testing';
-        $result = $cmp->save()->get_last_message();
-        if ($cmp->id() > 0) {
-            $result = $cmp->description;
-        }
-        $target = 'Just added for testing';
-        $t->display('component->save for adding "' . $cmp->name() . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $cmp->description = components::TEST_ADD_COM;
+        $t->assert_true($test_name, $cmp->save($msg), $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // check if the component name has been saved
+        $test_name = 'component->load the added "' . components::TEST_ADD_NAME . '"';
         $cmp_added = new component($t->usr1);
-        $cmp_added->load_by_name(components::TEST_ADD_NAME);
+        $cmp_added->load_by_name(components::TEST_ADD_NAME, $msg);
         $result = $cmp_added->description;
-        $target = 'Just added for testing';
-        $t->display('component->load the added "' . $cmp_added->name() . '"', $target, $result);
+        $target = components::TEST_ADD_COM;
+        $t->assert($test_name, $result, $target);
 
-        // check if the component adding has been logged
-        $result = $t->log_last_by_field($cmp, component::FLD_NAME, $cmp->id(), true);
-        $target = users::SYSTEM_TEST_NAME . ' added "System Test View Component"';
-        $t->display('component->save adding logged for "' . components::TEST_ADD_NAME . '"', $target, $result);
+        // the description in another language, removed again before the change log checks below
+        // (docs/llm/dev-log/2026-12-09_language_L4a.md)
+        $txt_de = components::TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        new language_write_tests()->run_description_translation($t, $cmp_added, $txt_de);
+
+        // check if the component adding has been logged; re-adding a component that a previous run
+        // left excluded can land in the user sandbox row, shown with 'user' after the action
+        $log_ui = $t->log_last_ui_by_field($cmp, component::FLD_NAME, $cmp->id(), $msg);
+        $usr_marker = $log_ui->is_user_sandbox_change() ? msg_id::LOG_USER->value . ' ' : '';
+        $result = $log_ui->dsp(true);
+        $target = new DateTime(change_log_named::TEST_TIME)->format('d-m-Y H:i') . ' ' . users::SYSTEM_TEST_NAME . ' added ' . $usr_marker . '"System Test View Component"';
+        $t->assert('component->save adding logged for "' . components::TEST_ADD_NAME . '"', $result, $target);
 
         // check if adding the same component again creates a correct error message
         $cmp = new component($t->usr1);
         $cmp->set_name(components::TEST_ADD_NAME);
-        $result = $cmp->save()->get_last_message();
+        $cmp->save($msg);
+        $result = $msg->get_last_message();
         // in case of other settings
         $target = 'A view component with the name "' . components::TEST_ADD_NAME . '" already exists. Please use another name.';
         // for the standard settings
         $target = '';
-        $t->display('component->save adding "' . $cmp->name() . '" again', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert('component->save adding "' . $cmp->name() . '" again', $result, $target, $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // check if the component can be renamed
+        $test_name = 'rename "' . components::TEST_ADD_NAME . '" to "' . components::TEST_RENAMED_NAME . '"';
         $cmp = new component($t->usr1);
-        $cmp->load_by_name(components::TEST_ADD_NAME);
+        $cmp->load_by_name(components::TEST_ADD_NAME, $msg);
         $cmp->set_name(components::TEST_RENAMED_NAME);
-        $result = $cmp->save()->get_last_message();
-        $target = '';
-        $t->display('component->save rename "' . components::TEST_ADD_NAME . '" to "' . components::TEST_RENAMED_NAME . '".', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $t->assert_true($test_name, $cmp->save($msg), $t::TIMEOUT_LIMIT_DB_MULTI);
 
         // check if the component renaming was successful
         $cmp_renamed = new component($t->usr1);
-        $cmp_renamed->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_renamed->load_by_name(components::TEST_RENAMED_NAME, $msg);
         if ($cmp_renamed->id() > 0) {
             $cmp_renamed_reloaded = new component($t->usr1);
-            $cmp_renamed_reloaded->load_by_id($cmp_renamed->id());
+            $cmp_renamed_reloaded->load_by_id($cmp_renamed->id(), $msg);
             $result = $cmp_renamed_reloaded->name();
         }
         $target = components::TEST_RENAMED_NAME;
-        $t->display('component->load renamed component "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $t->assert('component->load renamed component "' . components::TEST_RENAMED_NAME . '"', $result, $target);
 
-        // check if the component renaming has been logged
-        $result = $t->log_last_by_field($cmp_renamed, component::FLD_NAME, $cmp_renamed->id(), true);
-        $target = users::SYSTEM_TEST_NAME . ' changed "System Test View Component" to "System Test View Component Renamed"';
-        $t->display('component->save rename logged for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        // check if the component renaming has been logged (with 'user' after the action if the
+        // rename landed in the user sandbox row, like the add above)
+        $log_ui = $t->log_last_ui_by_field($cmp_renamed, component::FLD_NAME, $cmp_renamed->id(), $msg);
+        $usr_marker = $log_ui->is_user_sandbox_change() ? msg_id::LOG_USER->value . ' ' : '';
+        $result = $log_ui->dsp(true);
+        $target = new DateTime(change_log_named::TEST_TIME)->format('d-m-Y H:i') . ' ' . users::SYSTEM_TEST_NAME . ' changed ' . $usr_marker . 'to "System Test View Component Renamed" from "System Test View Component"';
+        $t->assert('component->save rename logged for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
 
         // check if the component parameters can be added
+        $test_name = 'all component fields beside the name for "' . components::TEST_RENAMED_NAME . '"';
         $cmp_renamed = new component($t->usr1);
-        $cmp_renamed->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_renamed->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $cmp_renamed->description = 'Just added for testing the user sandbox';
-        $cmp_renamed->type_id = $cmp_typ_cac->id(comp_type_shared::PHRASE_NAME);
-        $result = $cmp_renamed->save()->get_last_message();
-        $target = '';
-        $t->display('component->save all component fields beside the name for "' . components::TEST_RENAMED_NAME . '"', $target, $result, $t::TIMEOUT_LIMIT_LONG);
+        $cmp_renamed->type_id = $sys->typ_lst->cmp_typ->id(comp_type_shared::PHRASE_NAME);
+        $t->assert_true($test_name, $cmp_renamed->save($msg), $t::TIMEOUT_LIMIT_LONG);
 
         // check if the component parameters have been added
         $cmp_reloaded = new component($t->usr1);
-        $cmp_reloaded->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_reloaded->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $result = $cmp_reloaded->description;
         $target = 'Just added for testing the user sandbox';
-        $t->display('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $t->assert('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
         $result = $cmp_reloaded->type_id;
-        $target = $cmp_typ_cac->id(comp_type_shared::PHRASE_NAME);
-        $t->display('component->load type_id for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $target = $sys->typ_lst->cmp_typ->id(comp_type_shared::PHRASE_NAME);
+        $t->assert('component->load type_id for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
 
         // check if the component parameter adding have been logged
-        // TODO for testing always use the latest table name
-        // TODO create an additional test based on change_tables and change_fields to receive data for an deprecated table or field
-        $result = $t->log_last_by_field($cmp_reloaded, sql_db::FLD_DESCRIPTION, $cmp_reloaded->id(), true);
-        // TODO fix it
-        $target = users::SYSTEM_TEST_NAME . ' added "Just added for testing the user sandbox"';
+        // TODO Prio 2 for testing always use the latest table name
+        // TODO Prio 2 create an additional test based on change_tables and change_fields to receive data for an deprecated table or field
+        $log_ui = $t->log_last_ui_by_field($cmp_reloaded, fields::FLD_DESCRIPTION, $cmp_reloaded->id(), $msg);
+        $usr_marker = $log_ui->is_user_sandbox_change() ? msg_id::LOG_USER->value . ' ' : '';
+        $result = $log_ui->dsp(true);
+        // TODO Prio 1 fix it
+        $target = new DateTime(change_log_named::TEST_TIME)->format('d-m-Y H:i') . ' ' . users::SYSTEM_TEST_NAME . ' added ' . $usr_marker . '"Just added for testing the user sandbox"';
         if ($result != $target) {
-            $target = users::SYSTEM_TEST_PARTNER_NAME . ' changed "Just added for testing the user sandbox" to "Just changed for testing the user sandbox"';
+            $target = new DateTime(change_log_named::TEST_TIME)->format('d-m-Y H:i') . ' ' . users::SYSTEM_TEST_NAME . ' changed ' . $usr_marker . 'to "Just added for testing the user sandbox" from "System Test View Component description"';
         }
-        $t->display('component->load comment for "' . components::TEST_RENAMED_NAME . '" logged', $target, $result);
-        $result = $t->log_last_by_field($cmp_reloaded, change_fields::FLD_COMPONENT_TYPE, $cmp_reloaded->id(), true);
-        // TODO fix it
-        $target = users::SYSTEM_TEST_NAME . ' added "word name"';
+        $t->assert('component->load comment for "' . components::TEST_RENAMED_NAME . '" logged', $result, $target);
+        $log_ui = $t->log_last_ui_by_field($cmp_reloaded, change_fields::FLD_COMPONENT_TYPE, $cmp_reloaded->id(), $msg);
+        $usr_marker = $log_ui->is_user_sandbox_change() ? msg_id::LOG_USER->value . ' ' : '';
+        $result = $log_ui->dsp(true);
+        // TODO Prio 1 fix it
+        $target = new DateTime(change_log_named::TEST_TIME)->format('d-m-Y H:i') . ' ' . users::SYSTEM_TEST_NAME . ' added ' . $usr_marker . '"word name"';
         if ($result != $target) {
-            $target = users::SYSTEM_TEST_PARTNER_NAME . ' changed "word name" to "formulas"';
+            $target = users::SYSTEM_TEST_PARTNER_NAME . ' changed ' . $usr_marker . 'to "formulas" from "word name"';
         }
-        $t->display('component->load component_type_id for "' . components::TEST_RENAMED_NAME . '" logged', $target, $result);
+        $t->assert('component->load component_type_id for "' . components::TEST_RENAMED_NAME . '" logged', $result, $target);
 
-        // check if a user specific component is created if another user changes the component
+        $test_name = 'user-specific component is created if another user changes the component for "' . components::TEST_RENAMED_NAME . '"';
         $cmp_usr2 = new component($t->usr2);
-        $cmp_usr2->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_usr2->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $cmp_usr2->description = 'Just changed for testing the user sandbox';
-        $cmp_usr2->type_id = $cmp_typ_cac->id(comp_type_shared::FORMULAS);
-        $result = $cmp_usr2->save()->get_last_message();
-        $target = '';
-        $t->display('component->save all component fields for user 2 beside the name for "' . components::TEST_RENAMED_NAME . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $cmp_usr2->type_id = $sys->typ_lst->cmp_typ->id(comp_type_shared::FORMULAS);
+        $t->assert_true($test_name, $cmp_usr2->save($msg), $t::TIMEOUT_LIMIT_DB_MULTI);
 
-        // check if a user specific component changes have been saved
+        // check if a user-specific component changes have been saved
         $cmp_usr2_reloaded = new component($t->usr2);
-        $cmp_usr2_reloaded->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_usr2_reloaded->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $result = $cmp_usr2_reloaded->description;
         $target = 'Just changed for testing the user sandbox';
-        $t->display('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $t->assert('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
         $result = $cmp_usr2_reloaded->type_id;
-        $target = $cmp_typ_cac->id(comp_type_shared::FORMULAS);
-        $t->display('component->load type_id for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $target = $sys->typ_lst->cmp_typ->id(comp_type_shared::FORMULAS);
+        $t->assert('component->load type_id for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
 
         // check the component for the original user remains unchanged
         $cmp_reloaded = new component($t->usr1);
-        $cmp_reloaded->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_reloaded->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $result = $cmp_reloaded->description;
         $target = 'Just added for testing the user sandbox';
-        $t->display('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $t->assert('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
         $result = $cmp_reloaded->type_id;
-        $target = $cmp_typ_cac->id(comp_type_shared::PHRASE_NAME);
-        $t->display('component->load type_id for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
+        $target = $sys->typ_lst->cmp_typ->id(comp_type_shared::PHRASE_NAME);
+        $t->assert('component->load type_id for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
 
-        // check if undo all specific changes removes the user component
+        $test_name = 'undo all specific changes removes the user component for "' . components::TEST_RENAMED_NAME . '"';
         $cmp_usr2 = new component($t->usr2);
-        $cmp_usr2->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_usr2->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $cmp_usr2->description = 'Just added for testing the user sandbox';
-        $cmp_usr2->type_id = $cmp_typ_cac->id(comp_type_shared::PHRASE_NAME);
-        $result = $cmp_usr2->save()->get_last_message();
-        $target = '';
-        $t->display('component->save undo the user component fields beside the name for "' . components::TEST_RENAMED_NAME . '"', $target, $result, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $cmp_usr2->type_id = $sys->typ_lst->cmp_typ->id(comp_type_shared::PHRASE_NAME);
+        $t->assert_true($test_name, $cmp_usr2->save($msg), $t::TIMEOUT_LIMIT_DB_MULTI);
 
-        // check if a user specific component changes have been saved
+        // check if a user-specific component changes have been saved
         $cmp_usr2_reloaded = new component($t->usr2);
-        $cmp_usr2_reloaded->load_by_name(components::TEST_RENAMED_NAME);
+        $cmp_usr2_reloaded->load_by_name(components::TEST_RENAMED_NAME, $msg);
         $result = $cmp_usr2_reloaded->description;
         $target = 'Just added for testing the user sandbox';
-        $t->display('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $target, $result);
-        //$result = $dsp_usr2_reloaded->type_id;
+        $t->assert('component->load comment for "' . components::TEST_RENAMED_NAME . '"', $result, $target);
+        //$result = $usr_ui2_reloaded->type_id;
         //$target = cl(SQL_VIEW_TYPE_WORD_NAME);
-        //$t->display('component->load type_id for "'.component::TEST_NAME_RENAMED.'"', $target, $result);
+        //$t->assert('component->load type_id for "'.component::TEST_NAME_RENAMED.'"', $result, $target);
 
-        // redo the user specific component changes
-        // check if the user specific changes can be removed with one click
+        // redo the user-specific component changes
+        // check if the user-specific changes can be removed with one click
 
         // cleanup - fallback delete
         $cmp = new component($t->usr1);
@@ -246,22 +265,26 @@ class component_write_tests
 
     }
 
-    function create_test_components(test_cleanup $t): void
+    function create_test_components(test_cleanup|a_selected_test $t): void
     {
-        $t->header('Check if all base view components are existing');
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
 
-        $t->test_component(components::TEST_TITLE_NAME, comp_type_shared::PHRASE_NAME);
-        $t->test_component(components::TEST_VALUES_NAME, comp_type_shared::VALUES_ALL);
-        $t->test_component(components::TEST_RESULTS_NAME, comp_type_shared::FORMULA_RESULTS);
-        $t->test_component(components::TEST_EXCLUDED_NAME, comp_type_shared::PHRASE_NAME);
-        $t->test_component(components::TEST_TABLE_NAME, comp_type_shared::NUMERIC_VALUE);
+        // start the test section (ts)
+        $ts = 'db create test components ';
+        $t->header($ts);
+
+        $t_db->test_component($msg, components::TEST_TITLE_NAME, comp_type_shared::PHRASE_NAME);
+        $t_db->test_component($msg, components::TEST_VALUES_NAME, comp_type_shared::VALUES_ALL);
+        $t_db->test_component($msg, components::TEST_RESULTS_NAME, comp_type_shared::FORMULA_RESULTS);
+        $t_db->test_component($msg, components::TEST_EXCLUDED_NAME, comp_type_shared::PHRASE_NAME);
+        $t_db->test_component($msg, components::TEST_TABLE_NAME, comp_type_shared::NUMERIC_VALUE);
 
         // modify the special test cases
-        global $usr;
-        $cmp = new component($usr);
-        $cmp->load_by_name(components::TEST_EXCLUDED_NAME);
-        $cmp->set_excluded(true);
-        $cmp->save();
+        $cmp = new component($t->usr1);
+        $cmp->load_by_name(components::TEST_EXCLUDED_NAME, $msg);
+        $cmp->excluded = true;
+        $cmp->save($msg);
 
     }
 

@@ -29,59 +29,90 @@
 
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_SYSTEM . 'job_status.php';
 include_once paths::MODEL_SYSTEM . 'job_type.php';
 include_once paths::MODEL_SYSTEM . 'job_time.php';
 include_once paths::MODEL_SYSTEM . 'job.php';
+include_once paths::MODEL_HELPER . 'server_guard.php';
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 
-use controller\controller;
-use cfg\user\user;
-use cfg\system\job;
-use shared\api;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-// open database
-$db_con = prg_start("api/job", "", false);
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("job", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $job_id = $_GET[api::URL_VAR_ID] ?? 0;
-
-    $msg = '';
-    $result = ''; // reset the json message string
-
-    // load the session user parameters
+    // load the session user parameters store the requesting user on the single message
     $usr = new user;
-    $msg .= $usr->get();
+    $usr->get($msg);
+    $msg->usr = $usr;
+
+    $result = ''; // reset the json message string
+    $ctrl = new controller();
+
+    // get the parameters; a put changes the priority of the job or cancels it e.g. {"id": 1, "action": "ajc"} (url_var: aju, ajd, ajc)
+    $method = $_SERVER[rest_ctrl::REQUEST_METHOD] ?? rest_ctrl::GET;
+    $job_id = $_GET[url_var::ID] ?? 0;
+    $action = '';
+    $chg_usr_id = 0;
+    if ($method === rest_ctrl::PUT) {
+        $json_body = $ctrl->request_json($msg);
+        $job_id = $json_body[json_fields::ID] ?? 0;
+        $action = $json_body[json_fields::ACTION] ?? '';
+        $chg_usr_id = $json_body[json_fields::USER_ID] ?? 0;
+    }
+
+    // a refused write is answered by change_permitted itself
+    $permitted = true;
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    if ($usr->id > 0) {
 
-        if ($job_id > 0) {
-            $job = new job($usr);
-            $job->load_by_id($job_id);
-            $result = $job->api_json();
+        if ($job_id <= 0) {
+            $msg->add(msg_id::JOB_ROW_MISSING, [msg_id::VAR_NAME => (string)$job_id]);
+        } elseif ($method !== rest_ctrl::PUT) {
+            $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
+            $job = new job($load_usr);
+            $job->load_by_id($job_id, $msg);
+            if ($job->id() > 0 and ($load_usr->is_admin() or $load_usr->is_system() or $job->owner?->id == $load_usr->id)) {
+                $result = $job->api_json([], $msg);
+            } else {
+                $msg->add(msg_id::JOB_ROW_MISSING, [msg_id::VAR_NAME => (string)$job_id]);
+            }
         } else {
-            $msg = 'job id is missing';
+            $permitted = $ctrl->change_permitted($msg);
+            if ($permitted) {
+                // the own html frontend changes the job for the browsing user whose session it has validated
+                $chg_usr = $usr->data_user($chg_usr_id, $msg, server_guard::from_own_frontend());
+                $job = new job($chg_usr);
+                $job->load_by_id($job_id, $msg);
+                $job->change_by_user($action, $chg_usr, $msg);
+                $result = $job->api_json([], $msg);
+            }
         }
     }
 
-    $ctrl = new controller();
-    $ctrl->get_json($result, $msg);
+    if ($permitted) {
+        $ctrl->get_json($result, $msg);
+    }
 
 
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

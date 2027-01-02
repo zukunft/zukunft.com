@@ -5,7 +5,9 @@
     web/formula/formula.php - the display extension of the api formula object
     -----------------------
 
-    to creat the HTML code to display a formula
+    $frm is the suggested var name
+
+    to create the HTML code to display a formula
 
     The main sections of this object are
     - object vars:       the variables of this word object
@@ -41,61 +43,103 @@
 
 */
 
-namespace html\formula;
+namespace Zukunft\ZukunftCom\main\php\web\formula;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'sandbox_typed.php';
-include_once paths::DB . 'sql_db.php';
+use Zukunft\ZukunftCom\main\php\shared\enum\messages;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::DB . 'sql_db.php';
+include_once html_paths::MODEL_FORMULA . 'formula_db.php';
+//include_once html_paths::SANDBOX . 'sandbox_typed.php';
+//include_once html_paths::TYPES . 'type_lists.php';
+include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'html_selector.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
+include_once html_paths::HTML . 'styles.php';
 include_once html_paths::FORMULA . 'expression.php';
+include_once html_paths::FORMULA . 'formula_link.php';
+//include_once html_paths::FORMULA . 'formula_link_list.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::PHRASE . 'term_list.php';
 include_once html_paths::RESULT . 'result.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::ELEMENT . 'element.php';
+include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::LOG . 'user_log_display.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::PHRASE . 'term.php';
 include_once html_paths::RESULT . 'result.php';
 include_once html_paths::SANDBOX . 'sandbox_code_id.php';
-include_once html_paths::SYSTEM . 'back_trace.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::VERB . 'verb.php';
+include_once html_paths::VIEW . 'view_list.php';
 include_once html_paths::WORD . 'word.php';
-include_once paths::SHARED_CONST . 'views.php';
-include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED_TYPES . 'view_styles.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED . 'json_fields.php';
-include_once paths::SHARED . 'library.php';
+include_once html_paths::SHARED_CONST . 'chars.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'formula_fields.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED_TYPES . 'view_types.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'library.php';
 
-use cfg\db\sql_db;
-use html\phrase\phrase;
-use html\phrase\phrase_list;
-use html\phrase\term_list;
-use html\result\result_list;
-use html\button;
-use html\html_base;
-use html\html_selector;
-use html\log\user_log_display;
-use html\phrase\term;
-use html\rest_ctrl as api_dsp;
-use html\sandbox\sandbox_code_id;
-use html\system\back_trace;
-use html\user\user_message;
-use shared\api;
-use shared\const\views;
-use shared\json_fields;
-use shared\types\view_styles;
-use shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
+use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
+use Zukunft\ZukunftCom\main\php\web\log\user_log_display;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\phrase\term;
+use Zukunft\ZukunftCom\main\php\web\phrase\term_list;
+use Zukunft\ZukunftCom\main\php\web\result\result_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\verb\verb;
+use Zukunft\ZukunftCom\main\php\web\view\view_list;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use DateTime;
 
 class formula extends sandbox_code_id
 {
+
+    /*
+     * const
+     */
+
+    // curl views
+    const string VIEW_ADD = views::FORMULA_ADD;
+    const string VIEW_EDIT = views::FORMULA_EDIT;
+    const string VIEW_DEL = views::FORMULA_DEL;
+
+    // curl message id
+    const msg_id MSG_ADD = msg_id::FORMULA_ADD;
+    const msg_id MSG_EDIT = msg_id::FORMULA_EDIT;
+    const msg_id MSG_DEL = msg_id::FORMULA_DEL;
+
 
     /*
      * object vars
@@ -104,8 +148,254 @@ class formula extends sandbox_code_id
     // the formula expression as shown to the user
     private string $usr_text = '';
     private string $ref_text = '';
+    private string $latex = '';            // the formula in latex format
     public ?bool $need_all_val = false;    // calculate and save the result only if all used values are not null
+    // the time when a field that may influence the calculated results has been updated,
+    // sent by the api for a page request so that the formula default page can show it
+    public ?DateTime $last_update = null;
     public ?phrase $name_wrd = null;         // the triple object for the formula name:
+    // the impact used to sort the triples
+    public float $impact = 0.0;
+
+    // the phrases this formula is assigned to; filled from the INCL_RELATED api message and
+    // shown in the subtitle of the "Formula title" component (like a word's related phrases)
+    public ?phrase_list $phr_lst = null;
+
+    // the terms used in the formula expression; filled from the api message and used to create
+    // the term links of the "expression_latex_link" component (web has no direct db access)
+    public ?term_list $trm_lst = null;
+
+
+    /*
+     * construct and map
+     */
+
+    /**
+     * set the vars of this formula frontend object bases on the url array
+     * public because it is reused e.g. by the phrase group display object
+     * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
+     * @return user_message ok or a warning e.g. if the server version does not match
+     */
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
+    {
+        $map_msg = $msg->clone_reset(); // the problems of the parent mapping, merged into $msg right away
+        parent::url_mapper($url_array, $map_msg, $dto);
+        $msg->merge($map_msg);
+        // the own fields depend on the parent mapping e.g. of the id, not on an unrelated earlier error
+        if ($map_msg->is_ok()) {
+            // the field that the user has asked to refresh has just been recalculated by the
+            // backend (see api_par_from_url), so the url value of that field is outdated
+            $refresh = $url_array[url_var::REFRESH] ?? '';
+            if (array_key_exists(url_var::USER_EXPRESSION, $url_array)
+                and $refresh != url_var::REFRESH_EXPRESSION) {
+                if ($this->has_text($url_array, url_var::USER_EXPRESSION, $msg)) {
+                    $this->set_usr_text($url_array[url_var::USER_EXPRESSION]);
+                }
+            }
+            if (array_key_exists(url_var::LATEX, $url_array)
+                and $refresh != url_var::REFRESH_LATEX) {
+                if ($this->has_text($url_array, url_var::LATEX, $msg)) {
+                    $this->set_latex($url_array[url_var::LATEX]);
+                }
+            }
+            if (array_key_exists(url_var::NEED_ALL, $url_array)) {
+                if ($this->has_text($url_array, url_var::NEED_ALL, $msg)) {
+                    $this->need_all_val = (bool)$url_array[url_var::NEED_ALL];
+                } else {
+                    $this->need_all_val = false;
+                }
+            }
+            if (array_key_exists(url_var::IMPACT, $url_array)) {
+                if ($this->has_number($url_array, url_var::IMPACT, $msg)) {
+                    $this->impact = (float)$url_array[url_var::IMPACT];
+                } else {
+                    $this->impact = 0.0;
+                }
+            } else {
+                $this->impact = 0.0;
+            }
+            if (array_key_exists(url_var::VIEW, $url_array)) {
+                if ($this->has_number($url_array, url_var::VIEW, $msg)) {
+                    $this->view_id = (int)$url_array[url_var::VIEW];
+                }
+            }
+            // the formula type field is posted as url_var::FORMULA_TYPE ('fy'), not the generic
+            // url_var::TYPE the parent reads, so capture it here to persist a formula type change
+            if (array_key_exists(url_var::FORMULA_TYPE, $url_array)) {
+                if ($this->has_number($url_array, url_var::FORMULA_TYPE, $msg)) {
+                    $this->set_type_id((int)$url_array[url_var::FORMULA_TYPE]);
+                }
+            }
+        }
+        return $msg;
+    }
+
+    /**
+     * @return array the ordered db field names of a formula used for the change preview order
+     */
+    function sandbox_fld_order(): array
+    {
+        return formula_fields::ALL_NAMES;
+    }
+
+    /**
+     * @return array the user-editable formula db field names mapped to their url var key;
+     *               the internal and the user expression both map to the posted user expression,
+     *               because both db fields are derived from it on save; only the system-set
+     *               last_update has no url var, because no form may post it
+     */
+    function db_fld_to_url(): array
+    {
+        return [
+            formula_fields::FLD_NAME => url_var::NAME,
+            formula_fields::FLD_FORMULA_TEXT => url_var::USER_EXPRESSION,
+            formula_fields::FLD_FORMULA_USER_TEXT => url_var::USER_EXPRESSION,
+            formula_fields::FLD_LATEX => url_var::LATEX,
+            fields::FLD_DESCRIPTION => url_var::DESCRIPTION,
+            formula_fields::FLD_TYPE => url_var::FORMULA_TYPE,
+            formula_fields::FLD_ALL_NEEDED => url_var::NEED_ALL,
+            fields::FLD_EXCLUDED => url_var::EXCLUDED,
+            fields::FLD_SHARE => url_var::SHARE,
+            fields::FLD_PROTECT => url_var::PROTECTION,
+        ];
+    }
+
+    /**
+     * @return array parent url array extended with the formula fields that url_mapper reads back
+     */
+    function to_url_array(user_message $msg): array
+    {
+        $url_array = parent::to_url_array($msg);
+        // the formula form posts the type as url_var::FORMULA_TYPE, so the generic type key of the
+        // parent is replaced, just like in component::to_url_array
+        unset($url_array[url_var::TYPE]);
+        $url_array[url_var::FORMULA_TYPE] = $this->type_id($msg);
+        // an unset field is left out (not sent as an empty value) like the triple weight
+        if ($this->usr_text != '') {
+            $url_array[url_var::USER_EXPRESSION] = $this->usr_text;
+        }
+        if ($this->latex != '') {
+            $url_array[url_var::LATEX] = $this->latex;
+        }
+        if ($this->need_all_val) {
+            $url_array[url_var::NEED_ALL] = '1';
+        }
+        if ($this->impact > 0) {
+            $url_array[url_var::IMPACT] = $this->impact;
+        }
+        return $url_array;
+    }
+
+    /**
+     * set the vars this formula bases on the api json array
+     * public because it is reused e.g. by the phrase group display object
+     * @param array $json_array an api json message
+     * @param user_message $msg , ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
+     */
+    function api_mapper(array $json_array, user_message $msg): bool
+    {
+        parent::api_mapper($json_array, $msg);
+        if (array_key_exists(json_fields::USER_TEXT, $json_array)) {
+            $this->set_usr_text($json_array[json_fields::USER_TEXT]);
+        } else {
+            $this->set_usr_text(null);
+        }
+        if (array_key_exists(json_fields::REF_TEXT, $json_array)) {
+            $this->set_ref_text($json_array[json_fields::REF_TEXT]);
+        } else {
+            $this->set_ref_text(null);
+        }
+        if (array_key_exists(json_fields::LATEX, $json_array)) {
+            $this->set_latex($json_array[json_fields::LATEX]);
+        } else {
+            $this->set_latex(null);
+        }
+        $this->need_all_val = (bool)($json_array[json_fields::NEED_ALL_VAL] ?? false);
+        if (array_key_exists(json_fields::LAST_UPDATE, $json_array)) {
+            $lib = new library();
+            $this->last_update = $lib->get_datetime(
+                $json_array[json_fields::LAST_UPDATE], $this->dsp_id(), 'formula api mapping');
+        }
+        if (array_key_exists(json_fields::FORMULA_NAME_PHRASE, $json_array)) {
+            $name_phr = $json_array[json_fields::FORMULA_NAME_PHRASE];
+            if (is_string($name_phr)) {
+                $this->name_wrd = new phrase($name_phr);
+            } elseif ($this->has_array($json_array, json_fields::FORMULA_NAME_PHRASE, $msg)) {
+                $phr = new phrase();
+                $phr->api_mapper($name_phr, $msg);
+                $this->name_wrd = $phr;
+            } else {
+                $this->name_wrd = null;
+            }
+        } else {
+            $this->name_wrd = null;
+        }
+        if (array_key_exists(json_fields::IMPACT, $json_array)) {
+            if ($json_array[json_fields::IMPACT] != null) {
+                $this->impact = $json_array[json_fields::IMPACT];
+            } else {
+                $this->impact = 0.0;
+            }
+        } else {
+            $this->impact = 0.0;
+        }
+        if (array_key_exists(json_fields::PHRASES_RELATED, $json_array)) {
+            $value = $json_array[json_fields::PHRASES_RELATED];
+            if (is_array($value)) {
+                $lst = new phrase_list();
+                $lst->api_mapper($value);
+                $this->phr_lst = $lst;
+            } else {
+                $this->phr_lst = null;
+            }
+        } else {
+            $this->phr_lst = null;
+        }
+        if (array_key_exists(json_fields::LATEX_TERMS, $json_array)) {
+            $value = $json_array[json_fields::LATEX_TERMS];
+            if (is_array($value)) {
+                $lst = new term_list();
+                $lst->api_mapper($value);
+                $this->trm_lst = $lst;
+            } else {
+                $this->trm_lst = null;
+            }
+        } else {
+            $this->trm_lst = null;
+        }
+        return $msg->is_ok();
+    }
+
+
+    /*
+     * link
+     */
+
+    /**
+     * the formula link that is created together with this new formula, e.g. to the word page that has
+     * opened the formula add view (see url_var::LINK)
+     *
+     * @param array $url_array the url with the '7'-prefixed link vars
+     * @param user_message $msg to report a problem of the link mapping
+     * @param data_object|null $dto the request cache with the names of the linked phrases
+     * @return formula_link|null the link to create or null if the url carries no link vars
+     */
+    function link_of_new(array $url_array, user_message $msg, ?data_object $dto): ?formula_link
+    {
+        $link_vars = html_base::link_vars($url_array);
+        $lnk = null;
+        if ($link_vars != []) {
+            $lnk = new formula_link();
+            // the link is created together with the new formula, so it has no id yet
+            $link_vars[url_var::ACTION] = url_var::CRUD_CREATE;
+            $lnk->url_mapper($link_vars, $msg, $dto);
+            $lnk->set_formula($this);
+        }
+        return $lnk;
+    }
 
 
     /*
@@ -119,7 +409,7 @@ class formula extends sandbox_code_id
         }
     }
 
-    function usr_text(): string
+    function get_usr_text(): string
     {
         return $this->usr_text;
     }
@@ -136,53 +426,55 @@ class formula extends sandbox_code_id
         return $this->ref_text;
     }
 
+    function set_latex(?string $latex): void
+    {
+        if ($latex != null) {
+            $this->latex = $latex;
+        }
+    }
+
+    function get_latex(): string
+    {
+        return $this->latex;
+    }
+
+    function impact(): float
+    {
+        return $this->impact;
+    }
+
+    function has_verb(verb $vrb): bool
+    {
+        $ref_txt = $this->ref_text();
+        $vrb_maker = chars::TERM_START . chars::VERB_SYMBOL . $vrb->id() . chars::TERM_END;
+        if (str_contains($ref_txt, $vrb_maker)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
 
     /*
      * api
      */
 
     /**
-     * set the vars this formula bases on the api json array
-     * public because it is reused e.g. by the phrase group display object
-     * @param array $json_array an api json message
-     * @return user_message ok or a warning e.g. if the server version does not match
-     */
-    function api_mapper(array $json_array): user_message
-    {
-        $usr_msg = parent::api_mapper($json_array);
-        if (array_key_exists(json_fields::USER_TEXT, $json_array)) {
-            $this->set_usr_text($json_array[json_fields::USER_TEXT]);
-        } else {
-            $this->set_usr_text(null);
-        }
-        if (array_key_exists(json_fields::REF_TEXT, $json_array)) {
-            $this->set_ref_text($json_array[json_fields::REF_TEXT]);
-        } else {
-            $this->set_ref_text(null);
-        }
-        if (array_key_exists(json_fields::NEED_ALL_VAL, $json_array)) {
-            $this->need_all_val = $json_array[json_fields::NEED_ALL_VAL];
-        } else {
-            $this->need_all_val = false;
-        }
-        if (array_key_exists(json_fields::FORMULA_NAME_PHRASE, $json_array)) {
-            $this->name_wrd = new phrase($json_array[json_fields::FORMULA_NAME_PHRASE]);
-        } else {
-            $this->name_wrd = null;
-        }
-        return $usr_msg;
-    }
-
-    /**
      * @return array the json message array to send the updated data to the backend
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+     * an array is used (instead of a string) to enable combinations of api_array($msg) calls
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
-        $vars = parent::api_array();
+        $vars = parent::api_array($typ_lst, $msg);
 
-        $vars[json_fields::USER_TEXT] = $this->usr_text();
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        $vars[json_fields::USER_TEXT] = $this->get_usr_text();
+        $vars[json_fields::LATEX] = $this->get_latex();
+        $vars[json_fields::NEED_ALL_VAL] = $this->need_all_val;
+        $vars[json_fields::VIEW] = $this->view_id;
+        // usage and impact are included here because to allow
+        // at least admin users to overwrite the impact and usage via GUI
+        $vars[json_fields::IMPACT] = $this->impact;
+        return $this->api_array_set($vars);
     }
 
 
@@ -204,70 +496,30 @@ class formula extends sandbox_code_id
 
     /**
      * display the formula name with a link to the main page for the formula
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
      * @returns string the html code
      */
-    function name_link(?string $back = '', string $style = '', int $msk_id = views::FORMULA_ID): string
+    function name_link(
+        array  $url_arr = [],
+        string $style = '',
+        int|string $msk_id = views::FORMULA,
+        string $base_url = ''
+    ): string
     {
-        return parent::name_link($back, $style, $msk_id);
+        return parent::name_link($url_arr, $style, $msk_id, $base_url);
     }
 
     /**
      * display the formula name with a link to change the formula
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @returns string the html code
      */
-    function edit_link(?string $back = ''): string
+    function edit_link(array $url_arr = []): string
     {
-        $url = $this->obj_url(views::FORMULA_EDIT, $back);
-        return (new html_base())->ref($url, $this->name(), $this->name());
-    }
-
-
-    /*
-     * buttons
-     */
-
-    /**
-     * create the HTML code for a button to create a new formula
-     * @param string $back the stack trace for the undo functionality
-     * @return string html code to change to formula
-     */
-    function btn_add(string $back = ''): string
-    {
-        return parent::btn_add_sbx(
-            views::VALUE_ADD,
-            msg_id::FORMULA_ADD,
-            $back);
-    }
-
-    /**
-     * create the HTML code for a button to change the formula
-     * @param string $back the stack trace for the undo functionality
-     * @return string html code to change to formula
-     */
-    function btn_edit(string $back = ''): string
-    {
-        global $mtr;
-        return parent::btn_edit_sbx(
-            views::FORMULA_EDIT,
-            msg_id::FORMULA_EDIT,
-            $back, $mtr->txt(msg_id::FOR) . $this->name);
-    }
-
-    /**
-     * create the HTML code for a button to delete or exclude this formula
-     * @param string $back the stack trace for the undo functionality
-     * @return string html code to change to formula
-     */
-    function btn_del(string $back = ''): string
-    {
-        global $mtr;
-        return parent::btn_del_sbx(
-            views::FORMULA_DEL,
-            msg_id::FORMULA_DEL,
-            $back, $mtr->txt(msg_id::OF) . $this->name);
+        $url = $this->obj_url(views::FORMULA_EDIT, $url_arr);
+        $html = new html_base();
+        return $html->ref($url, $this->name(), $this->name());
     }
 
 
@@ -276,23 +528,34 @@ class formula extends sandbox_code_id
      */
 
     /**
-     * @param string $form_name the name of the html form
+     * @param string $form the name of the html form
      * @return string the html code to select the formula type
      */
-    function dsp_type_selector(string $form_name): string
+    function dsp_type_selector(string $form, ?type_lists $typ_lst): string
     {
-        global $html_formula_types;
-        return $html_formula_types->selector($form_name);
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
+        }
+        return $typ_lst->frm_typ->selector($form);
     }
 
-    public function formula_type_selector(string $form_name): string
+    /**
+     * @param string $form
+     * @param type_lists|null $typ_lst the frontend cache with the configuration, the preloaded types and the cached objects
+     * @return string
+     */
+    public function formula_type_selector(string $form, user_message $msg, ?type_lists $typ_lst): string
     {
-        global $html_formula_types;
-        $used_formula_type_id = $this->type_id();
-        if ($used_formula_type_id == null) {
-            $used_formula_type_id = $html_formula_types->default_id();
+        global $ui_sys;
+        // fall back to the frontend request cache if the caller has no type list
+        if ($typ_lst == null) {
+            log_err('type list cache missing, falling back to the request cache');
+            $typ_lst = $ui_sys->typ_lst_cache;
         }
-        return $html_formula_types->selector($form_name, $used_formula_type_id);
+        return $this->type_selector_with_pre($typ_lst->frm_typ, $form, $this->type_id($msg));
     }
 
 
@@ -305,7 +568,233 @@ class formula extends sandbox_code_id
      */
     function user_expression(): string
     {
-        return str_replace('"', '&quot;', $this->usr_text);
+        // the expression is user input rendered as element text, so escape it fully (the previous
+        // quote-only replacement left "<" / ">" through and allowed stored xss via the expression)
+        return htmlspecialchars($this->usr_text, ENT_QUOTES);
+    }
+
+    /**
+     * load the formula incl. its related view-models by adding the ?incl_related=1 url flag so
+     * the api handler sets api_types::INCL_RELATED and the backend formula::api_json_array() emits
+     * the assigned phrases (for the "Formula title" subtitle), the latex terms (for the
+     * "expression_latex_link" component) and the views, changes and user overwrites (for the
+     * "view tab box" component); the frontend api_mapper picks them up into phr_lst, trm_lst,
+     * view_lst, chg_log and the user_overwrites / other_overwrites of the sandbox parent
+     * @param int|string $id the formula id to load
+     * @param int $usr_id the id of the session user to load the formula for, 0 for the default
+     * @return bool true on a successful load (mirrors load_by_id)
+     */
+    function load_by_id_with_related(int|string $id, user_message $msg, int $usr_id = 0): bool
+    {
+        return $this->load_by_id($id, $msg, [url_var::INCL_RELATED => url_var::TRUE], $usr_id);
+    }
+
+    /**
+     * ask the backend to recalculate a part of the formula form based on the values that the user
+     * has entered but not yet saved, e.g. the latex based on the changed expression
+     *
+     * the terms are always included, because the validated expression and the validated latex
+     * beside the fields link the terms that the entered text selects
+     *
+     * @param array $url_array the url parameters of the page request
+     * @return array the api parameters of the refresh, empty if the user has not asked for one
+     */
+    function api_par_from_url(array $url_array): array
+    {
+        $result = [];
+        if (array_key_exists(url_var::REFRESH, $url_array)) {
+            $result = [
+                url_var::INCL_RELATED => url_var::TRUE,
+                url_var::REFRESH => $url_array[url_var::REFRESH],
+                url_var::USER_EXPRESSION => $url_array[url_var::USER_EXPRESSION] ?? '',
+                url_var::LATEX => $url_array[url_var::LATEX] ?? '',
+                url_var::PRE . url_var::LATEX => $url_array[url_var::PRE . url_var::LATEX] ?? '',
+            ];
+        }
+        return $result;
+    }
+
+    /**
+     * the formula expression in the latex format rendered as html without term links,
+     * e.g. for the increase formula "percent" = ( "this" - "prior" ) / "prior"
+     * @return string the html code of the latex expression on one line
+     */
+    function expression_latex(): string
+    {
+        // escape the user latex before the latex->html transforms emit it raw into a span; the
+        // math markup ("\frac", "^", "<") survives html-escaping and renders the same (stored xss)
+        return $this->latex_html(htmlspecialchars($this->get_latex(), ENT_QUOTES));
+    }
+
+    /**
+     * the formula expression in the latex format with each term shown as a link to the term
+     * that displays the term description as a tooltip; each "\text{<term>}" token in the latex
+     * is replaced by the term link, so the latex must wrap each term in "\text{}"; the terms are
+     * taken from the preloaded term list because the frontend has no direct database access
+     * @return string the latex expression with the term tokens replaced by the term links
+     */
+    function expression_latex_link(): string
+    {
+        $latex = $this->get_latex();
+        // escape the user latex first, so only the trusted term-link html inserted below stays
+        // unescaped in the rendered expression; the term name in the search is escaped to match
+        // the now-escaped latex, name_link() returns the safe anchor html (stored xss via latex)
+        $latex = htmlspecialchars($latex, ENT_QUOTES);
+        // link each "\text{<term>}" token to its term, keeping the latex layout; the link incl.
+        // the description as tooltip stays inside the \text{} wrapper that latex_to_html unwraps
+        if ($this->trm_lst != null) {
+            foreach ($this->trm_lst->lst() as $trm) {
+                $latex = str_replace(
+                    '\text{' . htmlspecialchars($trm->name(), ENT_QUOTES) . '}',
+                    '\text{' . $trm->name_link() . '}',
+                    $latex
+                );
+            }
+        }
+        return $this->latex_html($latex);
+    }
+
+    /**
+     * the user expression with each term shown as a link to the term that displays the term
+     * description as a tooltip, e.g. '"second (time)" = "minute" * 60' with both names linked;
+     * shown beside the expression field of the formula edit form, so that the user can check
+     * which term the name in the expression actually selects
+     *
+     * a term name is wrapped in double quotes in the expression, so only a quoted name is
+     * replaced and a name that also appears as plain text stays untouched; the terms are taken
+     * from the preloaded term list because the frontend has no direct database access
+     *
+     * @return string the expression with the term names replaced by the term links
+     */
+    function expression_link(): string
+    {
+        // escape the user expression first, so that only the trusted term-link html inserted
+        // below stays unescaped; the term name in the search is escaped to match the now
+        // escaped expression, name_link() returns the safe anchor html (stored xss via the text).
+        // ENT_NOQUOTES, because the expression is element text and its double quotes are the term
+        // delimiter that the replace below looks for, so they must stay literal
+        $exp = htmlspecialchars($this->usr_text ?? '', ENT_NOQUOTES);
+        if ($this->trm_lst != null) {
+            foreach ($this->trm_lst->lst() as $trm) {
+                $name = htmlspecialchars($trm->name(), ENT_NOQUOTES);
+                $exp = str_replace(
+                    chars::TERM_DELIMITER . $name . chars::TERM_DELIMITER,
+                    chars::TERM_DELIMITER . $trm->name_link() . chars::TERM_DELIMITER,
+                    $exp
+                );
+            }
+        }
+        $result = '';
+        if ($exp != '') {
+            $html = new html_base();
+            $result = $html->span($exp, styles::TEXT_NOWRAP);
+        }
+        return $result;
+    }
+
+    /**
+     * the user expression with each term shown as a link to the term that displays the term
+     * description as a tooltip and without the double quotes that delimit a term name in the
+     * expression, e.g. 'second (time) = minute * 60' with both names linked; shown on the
+     * formula page below the expression subtitle, where the link marks the term instead of the
+     * quotes; a name that matches no term of the preloaded term list keeps its quotes, so the
+     * user sees which name is not resolved
+     *
+     * @return string the expression with the quoted term names replaced by the term links
+     */
+    function expression_named_link(): string
+    {
+        // escape the user expression first, so that only the trusted term-link html inserted
+        // below stays unescaped; ENT_NOQUOTES, because the double quotes are the term delimiter
+        // that the replace below looks for, so they must stay literal (see expression_link)
+        $exp = htmlspecialchars($this->usr_text ?? '', ENT_NOQUOTES);
+        if ($this->trm_lst != null) {
+            foreach ($this->trm_lst->lst() as $trm) {
+                $name = htmlspecialchars($trm->name(), ENT_NOQUOTES);
+                $exp = str_replace(
+                    chars::TERM_DELIMITER . $name . chars::TERM_DELIMITER,
+                    $trm->name_link(),
+                    $exp
+                );
+            }
+        }
+        return $exp;
+    }
+
+    /**
+     * render the given latex math markup as html and keep the whole expression on one line with
+     * the "text-nowrap" wrapper; shared by expression_latex and expression_latex_link
+     * @param string $latex the latex expression, the term names already replaced by links if wanted
+     * @return string the html code or an empty string if the latex is empty
+     */
+    private function latex_html(string $latex): string
+    {
+        $result = '';
+        if ($latex != '') {
+            $html = new html_base();
+            $result = $html->span($this->latex_to_html($latex), styles::TEXT_NOWRAP);
+        }
+        return $result;
+    }
+
+    /**
+     * convert the supported latex math markup to html so the expression can be shown without a
+     * latex engine: the "\text{...}" wrapper is unwrapped to plain text, an exponent "^2" or
+     * "^{n}" becomes a superscript, an index "_i" or "_{i=1}" a subscript, the product "\cdot"
+     * a middle dot, "\approx" the almost equal sign, "\sum" and "\partial" their symbols, a
+     * "\left" or "\right" size hint is dropped so that the bracket itself stays, a function name
+     * such as "\ln" loses its backslash, a root "\sqrt{a}" becomes the root sign with the
+     * argument in brackets and a fraction "\frac{a}{b}" (or the display variant "\dfrac{a}{b}")
+     * becomes a numerator-over-denominator block styled by css; any other latex command is
+     * shown as it is written
+     * @param string $latex the latex expression with the term names already replaced by their links
+     * @return string the html code that renders the expression with the same layout as latex
+     */
+    private function latex_to_html(string $latex): string
+    {
+        $html = new html_base();
+        // unwrap the "\text{...}" wrapper so the symbol or name is shown as plain text and its
+        // braces do not interfere with the fraction conversion below
+        $result = preg_replace('/\\\\text\{([^{}]*)}/', '$1', $latex);
+        // an exponent "^{n+1}" or "^2" becomes a superscript "<sup>2</sup>" and an index "_{i=1}"
+        // or "_i" a subscript "<sub>i</sub>"; the lookahead skips a "^" or "_" inside a html tag,
+        // e.g. in the title of a term link, because the link html has been inserted before
+        $result = preg_replace_callback('/\^\{([^{}]*)}(?![^<]*>)/', fn($m) => $html->sup($m[1]), $result);
+        $result = preg_replace_callback('/\^(\w+)(?![^<]*>)/', fn($m) => $html->sup($m[1]), $result);
+        $result = preg_replace_callback('/_\{([^{}]*)}(?![^<]*>)/', fn($m) => $html->sub($m[1]), $result);
+        $result = preg_replace_callback('/_(\w+)(?![^<]*>)/', fn($m) => $html->sub($m[1]), $result);
+        // the latex product "\cdot" becomes the html middle dot and "\approx" the almost equal
+        // sign; the sum and the partial derivative signs are shown as their html entities
+        $result = str_replace(
+            ['\cdot', '\approx', '\sum', '\partial'],
+            ['&middot;', '&asymp;', '&sum;', '&part;'],
+            $result);
+        // the "\left" and "\right" size hints of a bracket or bar are dropped, the bracket stays
+        $result = preg_replace('/\\\\(left|right)\s*/', '', $result);
+        // a function name such as "\ln" or "\cos" is shown as the plain function name
+        $result = preg_replace('/\\\\(ln|log|exp|sin|cos|tan|sec)\b/', '$1', $result);
+        // a fraction "\frac{a}{b}" or the display variant "\dfrac{a}{b}" becomes the numerator
+        // shown above the denominator and a root "\sqrt{a}" the root sign with the argument in
+        // brackets; both accept no braces inside, so a nested markup e.g. a fraction inside a
+        // root is converted from the inside out until nothing is left to convert
+        do {
+            $before = $result;
+            $result = preg_replace_callback(
+                '/\\\\d?frac\{([^{}]*)}\{([^{}]*)}/',
+                function ($m) use ($html) {
+                    $num = $html->span(trim($m[1]), styles::FRAC_NUM);
+                    $den = $html->span(trim($m[2]), styles::FRAC_DEN);
+                    return $html->span($num . $den, styles::FRAC);
+                },
+                $result
+            );
+            $result = preg_replace_callback(
+                '/\\\\sqrt\{([^{}]*)}/',
+                fn($m) => '&radic;(' . trim($m[1]) . ')',
+                $result
+            );
+        } while ($result != $before);
+        return $result;
     }
 
     /**
@@ -313,7 +802,35 @@ class formula extends sandbox_code_id
      */
     function need_all(): bool
     {
-        return $this->need_all_val;
+        return (bool)$this->need_all_val;
+    }
+
+
+    /*
+     * select
+     */
+
+    /**
+     * create the HTML code to select a view usable for a formula
+     * @param string $form the name of the html form
+     * @param view_list $msk_lst with all suggested views
+     * @param string $name the unique html field name for the selection of the view
+     * @return string the html code to select a view
+     */
+    public function view_selector(
+        string       $form,
+        view_list    $msk_lst,
+        user_message $msg,
+        string       $name = url_var::VIEW,
+        msg_id       $msg_id = msg_id::FORM_SELECT_VIEW
+    ): string
+    {
+        $view_id = $this->view_id();
+        if ($view_id == null) {
+            $view_id = $msk_lst->default_id($this);
+        }
+        $msk_lst = $msk_lst->only_type(view_types::FORMULA, $msg);
+        return $msk_lst->selector($form, $view_id, $name, $msg_id);
     }
 
 
@@ -321,17 +838,22 @@ class formula extends sandbox_code_id
      * to review
      */
 
-    // create the HTML code to display the formula text in the human-readable format including links to the formula elements
-    function dsp_text(string $back = '', term_list|null $trm_lst = null): string
+    /**
+     * create the HTML code to display the formula text in the human-readable format including links to the formula elements
+     * @param array $url_arr the url vars of the calling page for the back link
+     * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
+     */
+    function dsp_text(user_message $msg, array $url_arr = [], term_list|null $trm_lst = null): string
     {
         log_debug();
-        $result = $this->usr_text;
+        $result = htmlspecialchars($this->usr_text ?? '', ENT_NOQUOTES);
 
-        $exp = $this->expression($trm_lst);
-        $elm_lst = $exp->element_list($trm_lst);
+        $exp = $this->expression($msg, $trm_lst);
+        $elm_lst = $exp->element_list($msg, $trm_lst);
         foreach ($elm_lst->lst() as $elm) {
-            log_debug("replace " . $elm->name() . " with " . $elm->link($back) . ".");
-            $result = str_replace('"' . $elm->name() . '"', $elm->link($back), $result);
+            $name = htmlspecialchars($elm->name(), ENT_NOQUOTES);
+            log_debug("replace " . $elm->name() . " with " . $elm->link($url_arr) . ".");
+            $result = str_replace(chars::TERM_DELIMITER . $name . chars::TERM_DELIMITER, $elm->link($url_arr), $result);
         }
 
         log_debug($result);
@@ -339,139 +861,13 @@ class formula extends sandbox_code_id
     }
 
     /**
-     * display the history of a formula
-     */
-    function dsp_hist(
-        int        $page,
-        int        $size,
-        string     $call = '',
-        back_trace $back = null
-    ): string
-    {
-        $log_dsp = new user_log_display();
-        return $log_dsp->dsp_hist(formula::class, $this->id(), $size, $page, $call, $back);
-    }
-
-    // display the history of a formula
-    private function dsp_hist_log($page, $size, $call, $back): user_log_display
-    {
-        $log_dsp = new user_log_display();
-        $log_dsp->id = $this->id();
-        $log_dsp->type = formula::class;
-        $log_dsp->page = $page;
-        $log_dsp->size = $size;
-        $log_dsp->call = $call;
-        $log_dsp->back = $back;
-        return $log_dsp;
-    }
-
-    /**
-     * display the link history of a formula
-     */
-    function dsp_hist_links($page, $size, $call, $back): string
-    {
-        log_debug("for id " . $this->id() . " page " . $size . ", size " . $size . ", call " . $call . ", back " . $back . ".");
-        $result = ''; // reset the html code var
-
-        $log_dsp = $this->dsp_hist_log($page, $size, $call, $back);
-        $result .= $log_dsp->dsp_hist_links();
-
-        log_debug("done");
-        return $result;
-    }
-
-    // create the HTML code for the form to adjust a formula
-    // $add is the number of new words to be linked
-    // $wrd is the word that should be linked (used for a new formula)
-    function dsp_edit($add, $wrd, $back): string
-    {
-        global $usr;
-
-        log_debug(" for " . $wrd->name() . ", back:" . $back);
-        $result = '';
-        $html = new html_base();
-
-        $resolved_text = str_replace('"', '&quot;', $this->usr_text);
-
-        // add new or change an existing formula
-        if ($this->id() <= 0) {
-            $script = "formula_add";
-            $result .= $html->dsp_text_h2('Add new formula for ' . $wrd->dsp_tbl_row() . ' ');
-        } else {
-            $script = "formula_edit";
-            $result .= $html->dsp_text_h2('Formula "' . $this->name . '"');
-        }
-        $result .= '<div class="row">';
-
-        // when changing a view show the fields only on the left side
-        if ($this->id() > 0) {
-            $result .= '<div class="' . view_styles::COL_SM_7 . '">';
-        }
-
-        // formula fields
-        $result .= $html->dsp_form_start($script);
-        $result .= $html->dsp_form_hidden("id", $this->id());
-        $result .= $html->dsp_form_hidden("word", $wrd->id());
-        $result .= $html->dsp_form_hidden("confirm", 1);
-        if (trim($back) <> '') {
-            $result .= $html->dsp_form_hidden("back", $back);
-        }
-        $result .= '<div class="form-row">';
-        $result .= $html->dsp_form_fld("formula_name", $this->name, "Formula name:", view_styles::COL_SM_8);
-        $result .= $this->dsp_type_selector($script);
-        $result .= '</div>';
-        $result .= $html->dsp_form_fld("description", $this->description, "Description:", view_styles::COL_SM_8);
-        // predefined formulas like "this" or "next" should only be changed by an admin
-        // TODO check if formula user or login user should be used
-        if (!$this->is_special() or $usr->is_admin()) {
-            $result .= $html->dsp_form_fld(api::URL_VAR_USER_EXPRESSION, $resolved_text, "Expression:", view_styles::COL_SM_12);
-        }
-        $result .= $html->dsp_form_fld_checkbox(api::URL_VAR_NEED_ALL, $this->need_all_val, "calculate only if all values used in the formula exist");
-        $result .= '<br><br>';
-        $result .= $html->dsp_form_end('', $back);
-
-        // list the assigned words
-        if ($this->id() > 0) {
-            $result .= '</div>';
-
-            // list all words linked to the formula and allow to unlink or add new words
-            $comp_html = $this->dsp_used4words($add, $wrd, $back);
-            // allow to test and refresh the formula and show some sample values
-            $numbers_html = $this->dsp_test_and_samples($back);
-            // display the user changes
-            $changes = $this->dsp_hist(0, sql_db::ROW_LIMIT, '', $back);
-            if (trim($changes) <> "") {
-                $hist_html = $changes;
-            } else {
-                $hist_html = 'Nothing changed yet.';
-            }
-            $changes = $this->dsp_hist_links(0, sql_db::ROW_LIMIT, '', $back);
-            if (trim($changes) <> "") {
-                $link_html = $changes;
-            } else {
-                $link_html = 'No word have been added or removed yet.';
-            }
-            $result .= $html->dsp_link_hist_box('Usage', $comp_html,
-                'Test', $numbers_html,
-                'Changes', $hist_html,
-                'Link changes', $link_html);
-        }
-
-        $result .= '</div>';   // of row
-        $result .= '<br><br>'; // this a usually a small for, so the footer can be moved away
-
-        log_debug("done");
-        return $result;
-    }
-
-    /**
      * return the true if the formula has a special type and the result is a kind of hardcoded
      * e.g. "this" or "next" where the value of this or the following time word is returned
      */
-    function is_special(): bool
+    function is_special(user_message $msg): bool
     {
         $result = false;
-        if ($this->type_id() != null) {
+        if ($this->type_id($msg) != null) {
             $result = true;
             log_debug($this->dsp_id());
         }
@@ -479,105 +875,28 @@ class formula extends sandbox_code_id
     }
 
     /**
-     * list all words linked to the formula and allow to unlink or add new words
+     * test and refresh the formula and show some sample values by returning the HTML code
+     * @param array $url_arr the url vars of the calling page for the back link
      */
-    function dsp_used4words($add, $wrd, $back): string
+    function dsp_test_and_samples(user_message $msg, array $url_arr = []): string
     {
-        log_debug($this->ref_text . " for " . $wrd->name() . ",back:" . $back);
-        $result = '';
-
-        $html = new html_base();
-
-        $phr_lst = $this->direct_assigned_phrases();
-        log_debug("words linked loaded");
-
-        // list all linked words
-        $result .= $html->dsp_tbl_start_half();
-        if ($phr_lst != null) {
-            foreach ($phr_lst->lst() as $phr_linked) {
-                $result .= '  <tr>' . "\n";
-                $result .= $phr_linked->dsp_tbl(0);
-                $result .= $this->dsp_unlink_phr($phr_linked->id(), $back);
-                $result .= '  </tr>' . "\n";
-            }
-        }
-
-        // give the user the possibility to add a similar word
-        log_debug("user");
-        $result .= '  <tr>';
-        $result .= '    <td>';
-        if ($add == 1 or $wrd->id() > 0) {
-            //$sel->dummy_text = 'select a word where the formula should also be used';
-            if ($wrd->id() > 0) {
-                $selected = $wrd->id();
-            } else {
-                $selected = 0;
-            }
-            $result .= $this->phrase_selector_old('link_phrase', "formula_edit",
-                    '', $selected) . ' ';
-        } else {
-            if ($this->id() > 0) {
-                $url = $this->obj_url(views::FORMULA_ADD);
-                // TODO check if 'add_link=1' is needed
-                $result .= (new button($url, $back))->add(msg_id::FORMULA_ADD);
-            }
-        }
-        $result .= '    </td>';
-        $result .= '  </tr>';
-
-        $result .= $html->dsp_tbl_end();
-
-        log_debug("done");
-        return $result;
-    }
-
-    /**
-     * HTML code of a phrase selector
-     * TODO move load to calling function
-     *
-     * @param string $name the unique name inside the form for this selector
-     * @param string $form the name of the html form
-     * @param string $label the text show to the user
-     * @param string $col_class the formatting code to adjust the formatting
-     * @param int $selected the id of the preselected phrase
-     * @param string $pattern the pattern to filter the phrases
-     * @param phrase|null $phr phrase to preselect the phrases e.g. use Country to narrow the selection
-     * @return string with the HTML code to show the phrase selector
-     */
-    public function phrase_selector_old(
-        string      $name,
-        string      $form,
-        string      $label = '',
-        string      $col_class = '',
-        int         $selected = 0,
-        string      $pattern = '',
-        ?phrase $phr = null
-    ): string
-    {
-        $phr_lst = new phrase_list();
-        $phr_lst->load_like($pattern);
-        return $phr_lst->selector($form, $selected, $name, $label, '', html_selector::TYPE_DATALIST);
-    }
-
-    // test and refresh the formula and show some sample values by returning the HTML code
-
-    function dsp_test_and_samples(string $back = ''): string
-    {
-        global $usr;
+        global $ui_sys;
+        $usr = $ui_sys->usr;
         log_debug($this->ref_text);
         $result = '<br>';
         $html = new html_base();
 
-        $result .= $html->dsp_btn_text("Test", '/http/formula_test.php?id=' . $this->id() . '&user=' . $usr->id() . '&back=' . $back);
-        $result .= $html->dsp_btn_text("Refresh results", '/http/formula_test.php?id=' . $this->id() . '&user=' . $usr->id() . '&back=' . $back . '&refresh=1');
+        $test_url = rest_ctrl::PATH_FIXED . 'formula_test.php?id=' . $this->id() . '&user=' . $usr->id();
+        $result .= $html->dsp_btn_text("Test", $html->url_with_back($test_url, $url_arr));
+        $result .= $html->dsp_btn_text("Refresh results", $html->url_with_back($test_url . '&refresh=1', $url_arr));
 
         $result .= '<br><br>';
 
         // display some sample values
         log_debug("value list");
-        $res_lst = new result_list($usr);
-        $res_lst->load_by_obj($this);
-        $sample_val = $res_lst->display();
+        $res_lst = new result_list();
+        $res_lst->load_by_formula($this, $msg);
+        $sample_val = $res_lst->display($msg);
         if (trim($sample_val) <> "") {
             if ($this->name_wrd != null) {
                 $name_wrd_dsp = $this->name_wrd;
@@ -595,35 +914,13 @@ class formula extends sandbox_code_id
      * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
      * @return expression the formula expression as an expression element
      */
-    function expression(?term_list $trm_lst = null): expression
+    function expression(user_message $msg, ?term_list $trm_lst = null): expression
     {
         $exp = new expression();
-        $exp->set_ref_text($this->ref_text(), $trm_lst);
-        $exp->set_user_text($this->usr_text(), $trm_lst);
-        log_debug('->expression ' . $exp->ref_text());
+        $exp->set_ref_text($this->ref_text(), $msg, $trm_lst);
+        $exp->set_user_text($this->get_usr_text(), $msg, $trm_lst);
+        log_debug('->expression ' . $exp->ref_text_ui($msg));
         return $exp;
-    }
-
-    /**
-     * the user specific list of a phrases assigned to a formula
-     */
-    function direct_assigned_phrases(): ?phrase_list
-    {
-        $phr_lst = new phrase_list();
-        $phr_lst->load_by_formula($this);
-        return $phr_lst;
-    }
-
-
-    // allow the user to unlink a word
-    function dsp_unlink_phr($phr_id, $back): string
-    {
-        log_debug($phr_id);
-        $result = '    <td>' . "\n";
-        $url = api_dsp::PATH_FIXED . self::class . api_dsp::UPDATE . api_dsp::EXT . '?id=' . $this->id() . '&unlink_phrase=' . $phr_id . '&back=' . $back;
-        $result .= (new button($url, $back))->del(msg_id::FORMULA_UNLINK);
-        $result .= '    </td>' . "\n";
-        return $result;
     }
 
 }

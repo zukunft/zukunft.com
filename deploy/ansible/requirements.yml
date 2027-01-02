@@ -1,0 +1,14 @@
+---
+# the ansible collections that the role uses, with their own version numbers (the php version is checked by the role)
+# install with: ansible-galaxy collection install -r requirements.yml
+collections:
+  # 3.4.1 (bundled with some ansible packages) fails on postgres 17 with: column daticulocale does not exist
+  # 4.1.0 is the version of the ansible of Debian 13, so no download is needed; it knows the column datlocale of postgres 17
+  - name: community.postgresql
+    version: ">=4.1.0"
+  # only used for zukunft_db mariadb
+  - name: community.mysql
+    version: ">=3.0.0"
+  # 8.1.0 is the first collection version with the option add_mode of the module git_config
+  - name: community.general
+    version: ">=8.1.0"

@@ -2,10 +2,12 @@
 
 /*
 
-    model/db/sql_field_value.php - combine a sql parameter field name with the value and the parameter type
+    model/db/sql_par_field.php - combine a sql parameter field name with the value and the parameter type
     --------------------------
 
-    TODO split to a sql_par_field_log and a sql_par_field object
+    $fld is the suggested var name
+
+    TODO Prio 2 split to a sql_par_field_log and a sql_par_field object
 
 
     This file is part of zukunft.com - calc with words
@@ -32,7 +34,7 @@
 
 */
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
 use DateTime;
 
@@ -41,12 +43,13 @@ class sql_par_field
 
     public string $name;  // the name of the sql field
     public string|int|float|DateTime|null $value;  // the value that should be used e.g. for a function
-    public string|int|float|DateTime|null $old;  // the value that is in the database until now
+    public string|int|float|DateTime|null $old = null;  // the value that is in the database until now
     public string|int|null $id = null;  // the id related to the value e.g. in case of a type
     public string|int|null $old_id = null;  // the old id related to the value e.g. in case of a type
     public sql_par_type|string $type;  // the type of the sql field
     public sql_par_type|string|null $type_id = null;  // the type of the id sql field
     public string $par_name = '';  // the parameter name of the field used from the change log e.g. for the sql field name "new_from_id" the parameter name is "_new_phrase_id"
+    public bool $increment = false;  // true if an update adds the value to the database value e.g. to count requests that are written at the same time
 
 }
 

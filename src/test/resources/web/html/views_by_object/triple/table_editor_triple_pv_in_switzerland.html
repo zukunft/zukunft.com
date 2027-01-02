@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            PV in Switzerland - Table editor - zukunft.com
+        </title>
+        <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
+    </head>
+    <body>
+        <nav  class="navbar site-header fixed-top">
+            <a href="http://localhost/" title="zukunft.com" class="navbar-brand">
+                <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+            </a>
+            <form action="http://localhost/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                <input type="hidden" name="m" value="107">
+                <label for="kp" class="visually-hidden">
+                    Search
+                </label>
+                <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+                <button class="btn btn-outline-primary" type="submit">
+                    Get numbers
+                </button>
+            </form>
+            <div class="col-md-2">
+                <ul class="nav navbar-nav">
+                    <li class="active">
+                        <details class="view-menu">
+                            <summary>
+                                <i class="fas fa-edit">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="?view=more" title="show more views">
+                                        ... more
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    customize
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=85&amp;id=1" title="call the view editor to customize this view">
+                                        change this view
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=84" title="create a new named view editor">
+                                        add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="lang-menu">
+                            <summary>
+                                <i class="fas fa-globe">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=en">
+                                        English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=en_us">
+                                        US English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=de" title="German">
+                                        Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=fr" title="French">
+                                        Français
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=es" title="Spanish">
+                                        Español
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=zh" title="Chinese">
+                                        漢語
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=1&amp;q=ar" title="Arabic">
+                                        العربية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=language_select">
+                                        ... more
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="user-menu">
+                            <summary>
+                                <i class="fas fa-user-circle">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=11">
+                                        Log in
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=13">
+                                        Signup
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/settings">
+                                        Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="main-container">
+            <div class="row col-md-12">
+                <h4>
+                    Table editor for PV in Switzerland
+                </h4>
+            </div>
+            <div class="row col-md-12">
+                <div class="form-group col-md-4">
+                    <label for="p_form_select_phrase">
+                        word or triple
+                    </label>
+                    <input type="text" list="p_form_select_phrase_list" class="form-control" name="p" form="table_editor" id="p_form_select_phrase" >
+                    <datalist id="p_form_select_phrase_list">
+                        <option value="PV in Switzerland field value phrase" data-value="-3897">
+                        </option>
+                        <option value="PV in Switzerland input year" data-value="-3846">
+                        </option>
+                        <option value="PV installation assumption PV in Switzerland" data-value="-3920">
+                        </option>
+                        <option value="column confidence" data-value="-363">
+                        </option>
+                        <option value="column consumption mix" data-value="-3019">
+                        </option>
+                        <option value="column cost" data-value="-355">
+                        </option>
+                        <option value="column cost is explaining column for column problem (high prio)" data-value="-392">
+                        </option>
+                        <option value="column displacement mix" data-value="-3020">
+                        </option>
+                        <option value="column displacement mix is next main column after column consumption mix" data-value="-3021">
+                        </option>
+                        <option value="column effort" data-value="-360">
+                        </option>
+                        <option value="column effort is explaining column for column solution (high prio)" data-value="-396">
+                        </option>
+                        <option value="column expected return" data-value="-359">
+                        </option>
+                        <option value="column expected return is explaining column for column solution (high prio)" data-value="-398">
+                        </option>
+                        <option value="column first child portfolio" data-value="-4925">
+                        </option>
+                        <option value="column first child portfolio is next main column after column parent portfolio" data-value="-4973">
+                        </option>
+                        <option value="column initial effort" data-value="-368">
+                        </option>
+                        <option value="column loss reduction" data-value="-367">
+                        </option>
+                        <option value="column parent portfolio" data-value="-4861">
+                        </option>
+                        <option value="column percent" data-value="-361">
+                        </option>
+                        <option value="column percent is explaining column for column problem (high prio)" data-value="-394">
+                        </option>
+                        <option value="column potential gain" data-value="-353">
+                        </option>
+                        <option value="column potential gain in EUR" data-value="-362">
+                        </option>
+                        <option value="column potential gain in EUR is explaining column for column solution (high prio)" data-value="-391">
+                        </option>
+                        <option value="column potential gain in HTP" data-value="-366">
+                        </option>
+                        <option value="column potential gain in HTP is explaining column for column solution (high prio)" data-value="-395">
+                        </option>
+                        <option value="column potential gain is explaining column for column solution (high prio)" data-value="-397">
+                        </option>
+                        <option value="column potential loss" data-value="-351">
+                        </option>
+                        <option value="column potential loss is explaining column for column problem (high prio)" data-value="-393">
+                        </option>
+                        <option value="column potential loss of reason" data-value="-385">
+                        </option>
+                        <option value="column potential loss of reason is explaining column for column reason" data-value="-404">
+                        </option>
+                        <option value="column priority" data-value="-356">
+                        </option>
+                        <option value="column probability" data-value="-357">
+                        </option>
+                        <option value="column probability is explaining column for column priority" data-value="-388">
+                        </option>
+                        <option value="column probability range" data-value="-370">
+                        </option>
+                        <option value="column problem (high prio)" data-value="-350">
+                        </option>
+                        <option value="column problem (high prio) is next main column after column priority" data-value="-387">
+                        </option>
+                        <option value="column ranking" data-value="-354">
+                        </option>
+                        <option value="column ranking is explaining column for column priority" data-value="-390">
+                        </option>
+                        <option value="column reason" data-value="-384">
+                        </option>
+                        <option value="column reason is next main column after column problem (high prio)" data-value="-403">
+                        </option>
+                        <option value="column reward ratio" data-value="-369">
+                        </option>
+                        <option value="column second child portfolio" data-value="-4926">
+                        </option>
+                        <option value="column second child portfolio is next main column after column first child portfolio" data-value="-4974">
+                        </option>
+                        <option value="column solution (high prio)" data-value="-352">
+                        </option>
+                        <option value="column solution (high prio) is next main column after column reason" data-value="-405">
+                        </option>
+                        <option value="column standard deviation" data-value="-358">
+                        </option>
+                        <option value="column standard deviation is explaining column for column priority" data-value="-389">
+                        </option>
+                        <option value="default sort order (system)" data-value="-382">
+                        </option>
+                        <option value="main column (system)" data-value="-303">
+                        </option>
+                        <option value="major column (system)" data-value="-302">
+                        </option>
+                        <option value="marginal column (system)" data-value="-305">
+                        </option>
+                        <option value="minor column (system)" data-value="-304">
+                        </option>
+                        <option value="sort numeric descending of potential loss" data-value="-402">
+                        </option>
+                    </datalist>
+                </div>
+            </div>
+            <div class="row col-md-12">
+                <form action="http://localhost/http/view.php" id="table_editor">
+                    <input type="hidden" name="m" value="table_editor">
+                    <input type="hidden" name="id" value="-3014">
+                    <button type="submit" class="btn btn-outline-primary btn-space">
+                        show
+                    </button>
+                </form>
+            </div>
+            <div class="row col-md-12">
+                <div class="row ">
+                    <div class="col" style="min-width: min(700px, 100%)">
+                        <h6>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=302" title="keyword for columns that should be shown in a table even if the screen is small">
+                                major column (system)
+                            </a>
+                        </h6>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=3019" title="the table column &#039;consumption mix&#039; with the figures of the comparison without the displacement concept, shown on every screen">
+                                column consumption mix
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=3019" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=3020" title="the table column &#039;displacement mix&#039; with the figures of the comparison with the displacement concept, shown on every screen">
+                                column displacement mix
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=3020" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=4925" title="the table column with the numbers of the first child portfolio">
+                                column first child portfolio
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=4925" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=4861" title="the table column with the numbers of the parent portfolio">
+                                column parent portfolio
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=4861" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=353" title="the table column &#039;potential gain&#039; with the gain of the solution as a share of the global happy time points; a major column, so the simple start page shows it">
+                                column potential gain
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=353" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=362" title="the table column &#039;potential gain&#039; with the gain of the solution in EUR, the unit of the potential loss; a major column, so the simple start page shows it">
+                                column potential gain in EUR
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=362" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=351" title="the table column &#039;potential loss&#039; with the loss of the problem as a share of the world GDP or of the global happy time points; a major column, so the simple start page shows it">
+                                column potential loss
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=351" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=350" title="the table column &#039;problem&#039; that should be shown also on small screens">
+                                column problem (high prio)
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=350" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=4926" title="the table column with the numbers of the second child portfolio">
+                                column second child portfolio
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=4926" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=352" title="the table column &#039;solution&#039; that should be shown also on small screens">
+                                column solution (high prio)
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=352" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=22&amp;pt=-302&amp;b=22" title="add new word" class="heading-icon-inline">
+                                <i class="far fa-square-plus">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col" style="min-width: min(700px, 100%)">
+                        <h6>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=303" title="keyword for columns that should always be shown if the screen not small">
+                                main column (system)
+                            </a>
+                        </h6>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=385" title="the table column with the potential loss that the reason causes, shown beside the reason column and hidden on a small screen">
+                                column potential loss of reason
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=385" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=384" title="the table column &#039;reason&#039; with the cause of the problem row, hidden on a small screen">
+                                column reason
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=384" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=22&amp;pt=-303&amp;b=22" title="add new word" class="heading-icon-inline">
+                                <i class="far fa-square-plus">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col" style="min-width: min(700px, 100%)">
+                        <h6>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=304" title="keyword for columns that should always be shown if the screen wide">
+                                minor column (system)
+                            </a>
+                        </h6>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=363" title="the table column &#039;confidence&#039; that tells how well the number of the row is backed">
+                                column confidence
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=363" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=355" title="the table column &#039;cost&#039; with the cost of the problem in a currency, which explains the loss column and is therefore shown on a wide screen only">
+                                column cost
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=355" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=360" title="the table column &#039;effort&#039; with the effort needed to implement the solution, the counterpart of the gain column">
+                                column effort
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=360" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=359" title="the table column &#039;expected return&#039; that should not be shown on small screens">
+                                column expected return
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=359" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=368">
+                                column initial effort
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=368" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=367">
+                                column loss reduction
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=367" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=361" title="the table column &#039;percent&#039; with the loss as a share of the world GDP or of the global happy time points, the relative counterpart of the absolute cost column">
+                                column percent
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=361" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=366" title="the table column &#039;potential gain&#039; with the gain of the solution in happy time points; a minor column, so only the wide table shows it">
+                                column potential gain in HTP
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=366" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=356" title="the table column &#039;priority&#039; that should not be shown on small screens">
+                                column priority
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=356" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=357" title="the table column &#039;probability&#039; that should not be shown on small screens">
+                                column probability
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=357" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=370">
+                                column probability range
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=370" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=354" title="the table column &#039;ranking&#039; that should not be shown on small screens">
+                                column ranking
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=354" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                            ,
+                            <a href="http://localhost/http/view.php?m=4&amp;id=358" title="the table column &#039;standard deviation&#039; that should not be shown on small screens">
+                                column standard deviation
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=358" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=22&amp;pt=-304&amp;b=22" title="add new word" class="heading-icon-inline">
+                                <i class="far fa-square-plus">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col" style="min-width: min(700px, 100%)">
+                        <h6>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=305" title="keyword for columns that should be shown only if the screen is very wide">
+                                marginal column (system)
+                            </a>
+                        </h6>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=369">
+                                column reward ratio
+                            </a>
+                            <a href="http://localhost/http/view.php?m=52&amp;id=369" title="delete word" class="heading-icon-inline">
+                                <i class="fas fa-times-circle">
+                                </i>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="http://localhost/http/view.php?m=22&amp;pt=-305&amp;b=22" title="add new word" class="heading-icon-inline">
+                                <i class="far fa-square-plus">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <table class="table table-borderless" style="--bs-table-color: var(--page-grey);">
+                <tr>
+                    <th>
+                    </th>
+                    <th>
+                        <a href="http://localhost/http/view.php?m=4&amp;id=3015" title="the average mix of the electricity consumed in a country including the imports; the reference of the classic comparison without the displacement concept">
+                            consumption mix
+                        </a>
+                        in
+                        <a href="http://localhost/http/view.php?m=4&amp;id=106" title="the unit of the emission intensity of electricity">
+                            gram per kWh
+                        </a>
+                        <a href="http://localhost/http/view.php?dlo=-3015.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="http://localhost/http/view.php?dlo=-3015.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="http://localhost/http/view.php?m=4&amp;id=3017" title="the FfE concept &#039;EU-Verdrängungsmix&#039;: a simplified marginal approach that takes the generation an additional kWh displaces in the coupled European market, mostly fossil plants, as the reference for the environmental effect of a new source instead of the average mix">
+                            displacement mix
+                        </a>
+                        in
+                        <a href="http://localhost/http/view.php?m=4&amp;id=106" title="the unit of the emission intensity of electricity">
+                            gram per kWh
+                        </a>
+                        <a href="http://localhost/http/view.php?dlo=-3017.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="http://localhost/http/view.php?dlo=-3017.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="http://localhost/http/view.php?m=4&amp;id=1391" title="carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.">
+                            CO
+                            <sub>
+                                2
+                            </sub>
+                            -eq
+                        </a>
+                        in
+                        <a href="http://localhost/http/view.php?m=4&amp;id=106" title="the unit of the emission intensity of electricity">
+                            gram per kWh
+                        </a>
+                        <a href="http://localhost/http/view.php?dlo=-1391.numeric_asc" title="sort by this column, the smallest number or the first name on top" class="sort-icon">
+                            <i class="fas fa-sort-up">
+                            </i>
+                        </a>
+                        <a href="http://localhost/http/view.php?dlo=-1391.numeric_desc" title="sort by this column, the biggest number or the last name on top" class="sort-icon">
+                            <i class="fas fa-sort-down">
+                            </i>
+                        </a>
+                    </th>
+                    <th>
+                        Values
+                    </th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=4&amp;id=3674" title="the increment of the number of the field">
+                            field step
+                        </a>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=5&amp;id=2345045594">
+                            0.1
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=4&amp;id=1391" title="carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.">
+                            CO
+                            <sub>
+                                2
+                            </sub>
+                            -eq
+                        </a>
+                        ,
+                        <a href="http://localhost/http/view.php?m=4&amp;id=1402" title="the emission of the reference mix minus the emission of the new source, so the climate benefit of one kWh of the new source">
+                            avoided emission
+                        </a>
+                    </td>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=9&amp;id=j5-j4-Ju-Jj-%2Fe-" title="&quot;81.2&quot; = 128 - 46.8
+&quot;avoided emission&quot; = &quot;consumption mix&quot; - &quot;PV in Switzerland&quot;
+click for more details">
+                            81.2
+                        </a>
+                        ,
+                        <a href="http://localhost/http/view.php?m=5&amp;id=j5-j4-Ju-Jj-%2Fe-4c_">
+                            79.2
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=5&amp;id=j7-j4-Ju-Jj-%2Fe-4c_">
+                            939.2
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                        ,
+                        <a href="http://localhost/http/view.php?m=9&amp;id=j7-j4-Ju-Jj-%2Fe-" title="&quot;939.2&quot; = 986 - 46.8
+&quot;avoided emission&quot; = &quot;displacement mix&quot; - &quot;PV in Switzerland&quot;
+click for more details">
+                            939.2
+                        </a>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=3&amp;id=482">
+                            2018
+                        </a>
+                        ,
+                        <a href="http://localhost/http/view.php?m=4&amp;id=3018" title="the whole life of a product from the raw materials over the use to the disposal, the scope of a life cycle assessment">
+                            life cycle
+                        </a>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=5&amp;id=j8-j4-Jj-%2Fe-5W_" title="KBOB energy systems 2022
+https://www.ecobau.ch/resources/uploads/Oekobilanzdaten/Hintergrundberichte/KBOB_BAFU_AHB_2022_Energiesysteme_v1_0.pdf">
+                            46.8
+                        </a>
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=3&amp;id=751" title="the year 2023">
+                            2023
+                        </a>
+                        ,
+                        <a href="http://localhost/http/view.php?m=4&amp;id=3018" title="the whole life of a product from the raw materials over the use to the disposal, the scope of a life cycle assessment">
+                            life cycle
+                        </a>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                    </td>
+                    <td>
+                        <a href="http://localhost/http/view.php?m=5&amp;id=j8-j4-Jj-%2Fe-9j_" title="Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update
+https://iea-pvps.org/wp-content/uploads/2024/09/Task-12-Fact-Sheet-Stucki.pdf">
+                            35.8
+                        </a>
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+            </table>
+        </main>
+        <!--usr_msg-->
+        <footer class="site-footer">
+            <p>
+                <a href="http://localhost/http/about.php">
+                    About
+                </a>
+                &middot;
+                <a href="http://localhost/http/docs.php?doc=privacy_policy">
+                    Privacy Policy
+                </a>
+                &middot; 
+All structured data is available under the
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">
+                    Creative Commons CC0
+                </a>
+                Licence unless otherwise stated and the
+                <a href="https://github.com/zukunft/zukunft.com">
+                    program code
+                </a>
+                of this version 0.0.3
+under the
+                <a href="https://www.gnu.org/licenses/agpl.html">
+                    AGPL3
+                </a>
+                Licence.
+            </p>
+        </footer>
+    </body>
+</html>

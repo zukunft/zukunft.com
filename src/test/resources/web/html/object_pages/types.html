@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            test types - zukunft.com
+        </title>
+        <link rel="stylesheet" href="/external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
+    </head>
+    <body>
+        <nav  class="navbar site-header fixed-top">
+            <a href="/" title="zukunft.com" class="navbar-brand">
+                <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+            </a>
+            <form action="/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                <input type="hidden" name="m" value="107">
+                <label for="kp" class="visually-hidden">
+                    Search
+                </label>
+                <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+                <button class="btn btn-outline-primary" type="submit">
+                    Get numbers
+                </button>
+            </form>
+            <div class="col-md-2">
+                <ul class="nav navbar-nav">
+                    <li class="active">
+                        <details class="view-menu">
+                            <summary>
+                                <i class="fas fa-edit">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="?view=more" title="show more views">
+                                        ... more
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    customize
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=85&amp;id=1" title="call the view editor to customize this view">
+                                        change this view
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=84" title="create a new named view editor">
+                                        add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="lang-menu">
+                            <summary>
+                                <i class="fas fa-globe">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=en">
+                                        English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=en_us">
+                                        US English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=de" title="German">
+                                        Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=it" title="Italian">
+                                        Italiano
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=fr" title="French">
+                                        Français
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=es" title="Spanish">
+                                        Español
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=zh" title="Chinese">
+                                        漢語
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=1&amp;q=ar" title="Arabic">
+                                        العربية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=language_select">
+                                        ... more
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="user-menu">
+                            <summary>
+                                <i class="fas fa-user-circle">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="/http/view.php?m=11">
+                                        Log in
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/http/view.php?m=13">
+                                        Signup
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/settings">
+                                        Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="main-container">
+            <div class="row col-md-12">
+                All type selectors
+            </div>
+            <div class="container text-center">
+                <h4>
+                    <a href="/http/view.php?m=4&amp;id=197">
+                        global problems
+                    </a>
+                    ,
+                    <a href="/http/view.php?m=3&amp;id=316">
+                        potential
+                    </a>
+                </h4>
+            </div>
+            <table class="table">
+                <tr>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=287">
+                            problem
+                        </a>
+                    </th>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=319">
+                            loss
+                        </a>
+                        in
+                        <a href="/http/view.php?m=3&amp;id=365">
+                            trillion
+                        </a>
+                        <a href="/http/view.php?m=3&amp;id=369">
+                            EUR
+                        </a>
+                    </th>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=308">
+                            solution
+                        </a>
+                    </th>
+                    <th>
+                        <a href="/http/view.php?m=3&amp;id=317">
+                            gain
+                        </a>
+                        in
+                        <a href="/http/view.php?m=3&amp;id=226">
+                            billion
+                        </a>
+                        <a href="/http/view.php?m=3&amp;id=364">
+                            HTP
+                        </a>
+                    </th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=225" title="the long-term rise in Earth&#039;s average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.">
+                            global warming
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1m-1V-3h_3l_">
+                            31.5
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=364" title="a transparent, publicly calculated climate tariff that prices the emissions of imports and exports and thereby stops carbon leakage (concept paper section 3)">
+                            reduce climate gas emissions
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=3g-1n-1V-1W_3g_">
+                            35.2
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=327" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+                            populism
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1m-35_3h_3l_">
+                            23.8
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=4&amp;id=311" title="decisions based on precise and neutral knowledge instead of the emotional impulse of the group (concept paper section 4)">
+                            avoid wrong decisions
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=2r-1n-1W_35_3g_">
+                            34.1
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=345" title="the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.">
+                            poverty
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1m-3N_3h_3l_">
+                            20.4
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=344" title="systematic investigation to discover new knowledge">
+                            research
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3M_3N_3g_">
+                            34.1
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=343" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+                            health
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1m-3L_3h_3l_">
+                            13.6
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=346" title="A tax is a mandatory financial charge imposed on a taxpayer by a governmental organisation to fund government spending and public expenditures.">
+                            taxes
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3L_3O_3g_">
+                            8.8
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=347" title="process of teaching and learning">
+                            education
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1m-3P_3h_3l_">
+                            9.4
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=3&amp;id=348" title="an outlay of money for goods or services">
+                            spending
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/http/view.php?m=5&amp;id=1n-1W_3P_3Q_3g_">
+                            14.3
+                        </a>
+                        <sup>
+                            <span class="grey" title="the source of this number is missing" data-toggle="tooltip">
+                                -
+                            </span>
+                        </sup>
+                    </td>
+                </tr>
+            </table>
+            <br>
+            <br>
+            <form action="/http/view.php" id="view">
+                <input type="hidden" name="token" value="5e18d78c56c5ccb645631d7e5c6657d02a2f7c579cd01d36d3f5539ba07a6c13">
+                <div class="form-group col-md-4">
+                    <label for="up_form_select_user_profile">
+                        user profile
+                    </label>
+                    <select class="form-control" name="up" form="view" id="up_form_select_user_profile" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            ip only
+                        </option>
+                        <option value="2"  >
+                            username selected
+                        </option>
+                        <option value="3"  >
+                            email verified
+                        </option>
+                        <option value="4"  >
+                            user creator
+                        </option>
+                        <option value="5"  >
+                            system link
+                        </option>
+                        <option value="6"  >
+                            bot
+                        </option>
+                        <option value="7"  >
+                            human identity
+                        </option>
+                        <option value="8"  >
+                            publisher
+                        </option>
+                        <option value="9"  >
+                            voter
+                        </option>
+                        <option value="10"  >
+                            link admin
+                        </option>
+                        <option value="11"  >
+                            bureaucrat
+                        </option>
+                        <option value="12"  >
+                            admin
+                        </option>
+                        <option value="13"  >
+                            juror
+                        </option>
+                        <option value="14"  >
+                            developer
+                        </option>
+                        <option value="15"  >
+                            judge
+                        </option>
+                        <option value="16"  >
+                            system log
+                        </option>
+                        <option value="17"  >
+                            system test
+                        </option>
+                        <option value="18"  >
+                            benevolent dictator
+                        </option>
+                        <option value="19"  >
+                            system
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="b_form_select_verb">
+                        Verb
+                    </label>
+                    <select class="form-control" name="b" form="view" id="b_form_select_verb" >
+                        <option value="44"  >
+                            adds to
+                        </option>
+                        <option value="46"  >
+                            aims to trigger
+                        </option>
+                        <option value="12"  >
+                            and
+                        </option>
+                        <option value="16"  >
+                            between
+                        </option>
+                        <option value="17"  >
+                            by parts
+                        </option>
+                        <option value="24"  >
+                            can
+                        </option>
+                        <option value="22"  >
+                            can be
+                        </option>
+                        <option value="53"  >
+                            can be made of
+                        </option>
+                        <option value="54"  >
+                            can be packed in
+                        </option>
+                        <option value="7"  >
+                            can be part of
+                        </option>
+                        <option value="8"  >
+                            can be used as a differentiator for
+                        </option>
+                        <option value="39"  >
+                            can cause
+                        </option>
+                        <option value="26"  >
+                            can get
+                        </option>
+                        <option value="25"  >
+                            can have
+                        </option>
+                        <option value="48"  >
+                            can use
+                        </option>
+                        <option value="45"  >
+                            competes with
+                        </option>
+                        <option value="43"  >
+                            enables
+                        </option>
+                        <option value="32"  >
+                            expected from
+                        </option>
+                        <option value="56"  >
+                            explains
+                        </option>
+                        <option value="23"  >
+                            has a
+                        </option>
+                        <option value="11"  >
+                            in
+                        </option>
+                        <option value="40"  >
+                            influences
+                        </option>
+                        <option value="2"  >
+                            is a
+                        </option>
+                        <option value="19"  >
+                            is alias of
+                        </option>
+                        <option value="62"  >
+                            is alternative follower of
+                        </option>
+                        <option value="20"  >
+                            is an acronym for
+                        </option>
+                        <option value="59"  >
+                            is analogous to
+                        </option>
+                        <option value="58"  >
+                            is evidence for
+                        </option>
+                        <option value="34"  >
+                            is explaining column for
+                        </option>
+                        <option value="33"  >
+                            is follower of
+                        </option>
+                        <option value="29"  >
+                            is measure type for
+                        </option>
+                        <option value="35"  >
+                            is next main column after
+                        </option>
+                        <option value="3"  >
+                            is part of
+                        </option>
+                        <option value="36"  >
+                            is ranked by
+                        </option>
+                        <option value="9"  >
+                            is selector for
+                        </option>
+                        <option value="60"  >
+                            is single attempt in
+                        </option>
+                        <option value="52"  >
+                            issue
+                        </option>
+                        <option value="18"  >
+                            is symbol for
+                        </option>
+                        <option value="38"  >
+                            is term jump for
+                        </option>
+                        <option value="37"  >
+                            is time jump for
+                        </option>
+                        <option value="50"  >
+                            is used by
+                        </option>
+                        <option value="4"  >
+                            kind of
+                        </option>
+                        <option value="42"  >
+                            limits
+                        </option>
+                        <option value="47"  >
+                            lowers barrier for
+                        </option>
+                        <option value="6"  >
+                            must be one of
+                        </option>
+                        <option value="5"  >
+                            name of
+                        </option>
+                        <option value="1"  selected >
+                            not set
+                        </option>
+                        <option value="10"  >
+                            of
+                        </option>
+                        <option value="14"  >
+                            on
+                        </option>
+                        <option value="27"  >
+                            per
+                        </option>
+                        <option value="41"  >
+                            reduces
+                        </option>
+                        <option value="57"  >
+                            refines
+                        </option>
+                        <option value="30"  >
+                            scaled by
+                        </option>
+                        <option value="55"  >
+                            supports
+                        </option>
+                        <option value="61"  >
+                            term type needed
+                        </option>
+                        <option value="28"  >
+                            times
+                        </option>
+                        <option value="13"  >
+                            to
+                        </option>
+                        <option value="51"  >
+                            used for
+                        </option>
+                        <option value="49"  >
+                            uses
+                        </option>
+                        <option value="31"  >
+                            weighted by
+                        </option>
+                        <option value="15"  >
+                            with
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="py_form_select_phrase_type">
+                        Type of word or triple
+                    </label>
+                    <select class="form-control" name="py" form="view" id="py_form_select_phrase_type" >
+                        <option value="1"  selected >
+                            standard
+                        </option>
+                        <option value="0"  >
+                            ---
+                        </option>
+                        <option value="22"  >
+                            calc
+                        </option>
+                        <option value="34"  >
+                            chemical formula
+                        </option>
+                        <option value="27"  >
+                            differentiator filler
+                        </option>
+                        <option value="9"  >
+                            format percent
+                        </option>
+                        <option value="21"  >
+                            formula link
+                        </option>
+                        <option value="26"  >
+                            group and select
+                        </option>
+                        <option value="7"  >
+                            hidden scaling
+                        </option>
+                        <option value="29"  >
+                            hidden system
+                        </option>
+                        <option value="28"  >
+                            hidden triple
+                        </option>
+                        <option value="33"  >
+                            ignore
+                        </option>
+                        <option value="25"  >
+                            information
+                        </option>
+                        <option value="24"  >
+                            key
+                        </option>
+                        <option value="14"  >
+                            latest
+                        </option>
+                        <option value="20"  >
+                            math constant
+                        </option>
+                        <option value="4"  >
+                            measure divisor
+                        </option>
+                        <option value="3"  >
+                            measure non unit
+                        </option>
+                        <option value="2"  >
+                            measure unit
+                        </option>
+                        <option value="16"  >
+                            next
+                        </option>
+                        <option value="17"  >
+                            prior
+                        </option>
+                        <option value="32"  >
+                            rank
+                        </option>
+                        <option value="5"  >
+                            scaled measure
+                        </option>
+                        <option value="6"  >
+                            scaling
+                        </option>
+                        <option value="8"  >
+                            scaling factor
+                        </option>
+                        <option value="10"  >
+                            scaling word percent
+                        </option>
+                        <option value="31"  >
+                            symbol
+                        </option>
+                        <option value="15"  >
+                            this
+                        </option>
+                        <option value="11"  >
+                            time
+                        </option>
+                        <option value="13"  >
+                            time jump
+                        </option>
+                        <option value="12"  >
+                            time number
+                        </option>
+                        <option value="23"  >
+                            unique key
+                        </option>
+                        <option value="18"  >
+                            value quality
+                        </option>
+                        <option value="19"  >
+                            value status
+                        </option>
+                        <option value="30"  >
+                            view / layer
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="fy_form_select_formula_type">
+                        Formula type
+                    </label>
+                    <select class="form-control" name="fy" form="view" id="fy_form_select_formula_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            calc
+                        </option>
+                        <option value="0"  >
+                            ---
+                        </option>
+                        <option value="7"  >
+                            calc with R
+                        </option>
+                        <option value="2"  >
+                            next
+                        </option>
+                        <option value="3"  >
+                            prior
+                        </option>
+                        <option value="5"  >
+                            reversible
+                        </option>
+                        <option value="6"  >
+                            scaling
+                        </option>
+                        <option value="4"  >
+                            this
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="ft_form_select_formula_link_type">
+                        Link type
+                    </label>
+                    <select class="form-control" name="ft" form="view" id="ft_form_select_formula_link_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            default
+                        </option>
+                        <option value="0"  >
+                            ---
+                        </option>
+                        <option value="2"  >
+                            time period based
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="dt_form_select_view_type">
+                        View type
+                    </label>
+                    <select class="form-control" name="dt" form="view" id="dt_form_select_view_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            standard
+                        </option>
+                        <option value="0"  >
+                            ---
+                        </option>
+                        <option value="9"  >
+                            child
+                        </option>
+                        <option value="6"  >
+                            details
+                        </option>
+                        <option value="3"  >
+                            edit
+                        </option>
+                        <option value="26"  >
+                            editor
+                        </option>
+                        <option value="2"  >
+                            entry view
+                        </option>
+                        <option value="10"  >
+                            export
+                        </option>
+                        <option value="24"  >
+                            for component links only
+                        </option>
+                        <option value="21"  >
+                            for components only
+                        </option>
+                        <option value="22"  >
+                            for formula links only
+                        </option>
+                        <option value="18"  >
+                            for formulas only
+                        </option>
+                        <option value="16"  >
+                            for languages only
+                        </option>
+                        <option value="28"  >
+                            for phrases only
+                        </option>
+                        <option value="15"  >
+                            for references only
+                        </option>
+                        <option value="19"  >
+                            for results only
+                        </option>
+                        <option value="14"  >
+                            for sources only
+                        </option>
+                        <option value="23"  >
+                            for term views only
+                        </option>
+                        <option value="13"  >
+                            for triples only
+                        </option>
+                        <option value="17"  >
+                            for values only
+                        </option>
+                        <option value="12"  >
+                            for verbs only
+                        </option>
+                        <option value="25"  >
+                            for view relations only
+                        </option>
+                        <option value="20"  >
+                            for views only
+                        </option>
+                        <option value="11"  >
+                            for words only
+                        </option>
+                        <option value="27"  >
+                            import
+                        </option>
+                        <option value="4"  >
+                            presentation
+                        </option>
+                        <option value="8"  >
+                            sub
+                        </option>
+                        <option value="7"  >
+                            system
+                        </option>
+                        <option value="5"  >
+                            word default
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="cs_form_select_view_style">
+                        View style
+                    </label>
+                    <select class="form-control" name="cs" form="view" id="cs_form_select_view_style" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            1/3 width
+                        </option>
+                        <option value="2"  >
+                            2/3 width
+                        </option>
+                        <option value="3"  >
+                            half width
+                        </option>
+                        <option value="4"  >
+                            full width
+                        </option>
+                        <option value="5"  >
+                            left aligned
+                        </option>
+                        <option value="6"  >
+                            fields in one line
+                        </option>
+                        <option value="7"  >
+                            all rows
+                        </option>
+                        <option value="8"  >
+                            use case page
+                        </option>
+                        <option value="9"  >
+                            quarter width
+                        </option>
+                        <option value="10"  >
+                            twelfth width
+                        </option>
+                        <option value="11"  >
+                            simple use case page
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="ct_form_select_component_type">
+                        Component type
+                    </label>
+                    <select class="form-control" name="ct" form="view" id="ct_form_select_component_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="220"  >
+                            CSV export
+                        </option>
+                        <option value="218"  >
+                            JSON Export
+                        </option>
+                        <option value="219"  >
+                            XML export
+                        </option>
+                        <option value="259"  >
+                            admin form field language symbol
+                        </option>
+                        <option value="256"  >
+                            admin form field user email
+                        </option>
+                        <option value="255"  >
+                            admin form field username
+                        </option>
+                        <option value="257"  >
+                            admin form field user password
+                        </option>
+                        <option value="258"  >
+                            admin form field user uses sandbox
+                        </option>
+                        <option value="60"  >
+                            all relations
+                        </option>
+                        <option value="31"  >
+                            all user overwrites
+                        </option>
+                        <option value="284"  >
+                            assumption fields
+                        </option>
+                        <option value="16"  >
+                            button cancel
+                        </option>
+                        <option value="17"  >
+                            button confirm
+                        </option>
+                        <option value="18"  >
+                            button delete
+                        </option>
+                        <option value="20"  >
+                            button request new
+                        </option>
+                        <option value="15"  >
+                            button save
+                        </option>
+                        <option value="289"  >
+                            calculation result
+                        </option>
+                        <option value="290"  >
+                            calculator editor
+                        </option>
+                        <option value="288"  >
+                            calculator input
+                        </option>
+                        <option value="287"  >
+                            calculator title
+                        </option>
+                        <option value="27"  >
+                            change log table pure
+                        </option>
+                        <option value="294"  >
+                            child triples
+                        </option>
+                        <option value="128"  >
+                            code id field
+                        </option>
+                        <option value="195"  >
+                            component views
+                        </option>
+                        <option value="225"  >
+                            context for table import
+                        </option>
+                        <option value="279"  >
+                            description text
+                        </option>
+                        <option value="281"  >
+                            details end
+                        </option>
+                        <option value="280"  >
+                            details start
+                        </option>
+                        <option value="226"  >
+                            drop area for data import
+                        </option>
+                        <option value="216"  >
+                            export csv
+                        </option>
+                        <option value="214"  >
+                            export json
+                        </option>
+                        <option value="217"  >
+                            export ods
+                        </option>
+                        <option value="215"  >
+                            export xml
+                        </option>
+                        <option value="85"  >
+                            expression
+                        </option>
+                        <option value="87"  >
+                            expression latex link
+                        </option>
+                        <option value="86"  >
+                            expression with links
+                        </option>
+                        <option value="120"  >
+                            field language symbol
+                        </option>
+                        <option value="33"  >
+                            fixed word
+                        </option>
+                        <option value="22"  >
+                            formatter row center
+                        </option>
+                        <option value="19"  >
+                            form end
+                        </option>
+                        <option value="122"  >
+                            form field description
+                        </option>
+                        <option value="140"  >
+                            form field external key of reference
+                        </option>
+                        <option value="126"  >
+                            form field formula name
+                        </option>
+                        <option value="121"  >
+                            form field name
+                        </option>
+                        <option value="132"  >
+                            form field name formula all
+                        </option>
+                        <option value="169"  >
+                            form field phrase type
+                        </option>
+                        <option value="123"  >
+                            form field plural
+                        </option>
+                        <option value="125"  >
+                            form field plural reverse
+                        </option>
+                        <option value="171"  >
+                            form field protection type
+                        </option>
+                        <option value="124"  >
+                            form field reverse
+                        </option>
+                        <option value="170"  >
+                            form field share type
+                        </option>
+                        <option value="172"  >
+                            form field value type
+                        </option>
+                        <option value="127"  >
+                            form field weight
+                        </option>
+                        <option value="295"  >
+                            form reference rows
+                        </option>
+                        <option value="160"  >
+                            form select multi ref
+                        </option>
+                        <option value="158"  >
+                            form select multi source
+                        </option>
+                        <option value="144"  >
+                            form select phrase
+                        </option>
+                        <option value="159"  >
+                            form select ref
+                        </option>
+                        <option value="157"  >
+                            form select source
+                        </option>
+                        <option value="147"  >
+                            form select verb
+                        </option>
+                        <option value="298"  >
+                            form triple rows
+                        </option>
+                        <option value="291"  >
+                            formula editor
+                        </option>
+                        <option value="82"  >
+                            formula list
+                        </option>
+                        <option value="285"  >
+                            formula notes
+                        </option>
+                        <option value="293"  >
+                            formula result compare
+                        </option>
+                        <option value="71"  >
+                            formula results
+                        </option>
+                        <option value="81"  >
+                            formulas
+                        </option>
+                        <option value="83"  >
+                            formulas by verb
+                        </option>
+                        <option value="292"  >
+                            formula selector
+                        </option>
+                        <option value="84"  >
+                            formulas of parents
+                        </option>
+                        <option value="75"  >
+                            formulas used
+                        </option>
+                        <option value="276"  >
+                            geolocator by place name / post code
+                        </option>
+                        <option value="66"  >
+                            group name
+                        </option>
+                        <option value="67"  >
+                            group or phrase list
+                        </option>
+                        <option value="41"  >
+                            language name
+                        </option>
+                        <option value="88"  >
+                            latex with links in a form
+                        </option>
+                        <option value="34"  >
+                            linked word
+                        </option>
+                        <option value="11"  >
+                            link title
+                        </option>
+                        <option value="59"  >
+                            main value
+                        </option>
+                        <option value="57"  >
+                            most relevant values
+                        </option>
+                        <option value="278"  >
+                            name sub title
+                        </option>
+                        <option value="65"  >
+                            numeric value
+                        </option>
+                        <option value="47"  >
+                            parents of this word
+                        </option>
+                        <option value="42"  >
+                            phrase aliases
+                        </option>
+                        <option value="45"  >
+                            phrases with details on 1/3 screen
+                        </option>
+                        <option value="44"  >
+                            phrases with details related to
+                        </option>
+                        <option value="43"  >
+                            phrase symbols
+                        </option>
+                        <option value="7"  >
+                            phrase title
+                        </option>
+                        <option value="206"  >
+                            popup changes
+                        </option>
+                        <option value="207"  >
+                            popup impact
+                        </option>
+                        <option value="205"  >
+                            popup object
+                        </option>
+                        <option value="204"  >
+                            popup title
+                        </option>
+                        <option value="274"  >
+                            process catch button back
+                        </option>
+                        <option value="273"  >
+                            process catch button next
+                        </option>
+                        <option value="275"  >
+                            process catch button refresh
+                        </option>
+                        <option value="271"  >
+                            process catch fields
+                        </option>
+                        <option value="272"  >
+                            process catch tab
+                        </option>
+                        <option value="229"  >
+                            ranking list
+                        </option>
+                        <option value="230"  >
+                            ranking parameters
+                        </option>
+                        <option value="40"  >
+                            reference name
+                        </option>
+                        <option value="49"  >
+                            related phrases without subtitles
+                        </option>
+                        <option value="48"  >
+                            related phrases without symbols
+                        </option>
+                        <option value="12"  >
+                            related system view selector
+                        </option>
+                        <option value="46"  >
+                            related triples
+                        </option>
+                        <option value="72"  >
+                            result list
+                        </option>
+                        <option value="73"  >
+                            results of value
+                        </option>
+                        <option value="69"  >
+                            results related to
+                        </option>
+                        <option value="80"  >
+                            results that changes
+                        </option>
+                        <option value="76"  >
+                            results used
+                        </option>
+                        <option value="24"  >
+                            row end
+                        </option>
+                        <option value="23"  >
+                            row right
+                        </option>
+                        <option value="21"  >
+                            row start
+                        </option>
+                        <option value="228"  >
+                            selection name
+                        </option>
+                        <option value="227"  >
+                            selection page
+                        </option>
+                        <option value="112"  >
+                            show all values needed
+                        </option>
+                        <option value="110"  >
+                            show column phrase
+                        </option>
+                        <option value="100"  >
+                            show condition formula
+                        </option>
+                        <option value="91"  >
+                            show description
+                        </option>
+                        <option value="114"  >
+                            show external key
+                        </option>
+                        <option value="108"  >
+                            show formula
+                        </option>
+                        <option value="103"  >
+                            show impact
+                        </option>
+                        <option value="102"  >
+                            show last update
+                        </option>
+                        <option value="107"  >
+                            show linked component
+                        </option>
+                        <option value="105"  >
+                            show link type
+                        </option>
+                        <option value="89"  >
+                            show name
+                        </option>
+                        <option value="90"  >
+                            show name center
+                        </option>
+                        <option value="95"  >
+                            show name in formulas
+                        </option>
+                        <option value="106"  >
+                            show order number
+                        </option>
+                        <option value="98"  >
+                            show owner
+                        </option>
+                        <option value="96"  >
+                            show phrase type
+                        </option>
+                        <option value="92"  >
+                            show plural
+                        </option>
+                        <option value="94"  >
+                            show plural reverse
+                        </option>
+                        <option value="117"  >
+                            show reference phrase
+                        </option>
+                        <option value="115"  >
+                            show reference source
+                        </option>
+                        <option value="113"  >
+                            show reference type
+                        </option>
+                        <option value="116"  >
+                            show reference url
+                        </option>
+                        <option value="79"  >
+                            show result expression
+                        </option>
+                        <option value="78"  >
+                            show result formula
+                        </option>
+                        <option value="77"  >
+                            show result value
+                        </option>
+                        <option value="93"  >
+                            show reverse
+                        </option>
+                        <option value="109"  >
+                            show row phrase
+                        </option>
+                        <option value="101"  >
+                            show source
+                        </option>
+                        <option value="97"  >
+                            show style
+                        </option>
+                        <option value="111"  >
+                            show sub column phrase
+                        </option>
+                        <option value="99"  >
+                            show weight
+                        </option>
+                        <option value="301"  >
+                            simple calculation result
+                        </option>
+                        <option value="300"  >
+                            simple calculator input
+                        </option>
+                        <option value="299"  >
+                            simple calculator title
+                        </option>
+                        <option value="119"  >
+                            source doi link
+                        </option>
+                        <option value="39"  >
+                            source name
+                        </option>
+                        <option value="283"  >
+                            sources used
+                        </option>
+                        <option value="118"  >
+                            source url link
+                        </option>
+                        <option value="68"  >
+                            spreadsheet
+                        </option>
+                        <option value="231"  >
+                            system about
+                        </option>
+                        <option value="235"  >
+                            system activate
+                        </option>
+                        <option value="264"  >
+                            system admin delayed jobs
+                        </option>
+                        <option value="261"  >
+                            system admin failed logins
+                        </option>
+                        <option value="263"  >
+                            system admin pending error fixes
+                        </option>
+                        <option value="260"  >
+                            system admin response times
+                        </option>
+                        <option value="266"  >
+                            system admin subtitle
+                        </option>
+                        <option value="262"  >
+                            system admin unassigned errors
+                        </option>
+                        <option value="267"  >
+                            system admin user load
+                        </option>
+                        <option value="252"  >
+                            system body all jobs
+                        </option>
+                        <option value="265"  >
+                            system body config tree
+                        </option>
+                        <option value="246"  >
+                            system body error log
+                        </option>
+                        <option value="247"  >
+                            system body error update
+                        </option>
+                        <option value="296"  >
+                            system body import preview
+                        </option>
+                        <option value="253"  >
+                            system body not yet available
+                        </option>
+                        <option value="250"  >
+                            system body process list
+                        </option>
+                        <option value="249"  >
+                            system body process progress
+                        </option>
+                        <option value="251"  >
+                            system body user jobs
+                        </option>
+                        <option value="222"  >
+                            system button export
+                        </option>
+                        <option value="224"  >
+                            system button import
+                        </option>
+                        <option value="26"  >
+                            system change log
+                        </option>
+                        <option value="197"  >
+                            system field child view
+                        </option>
+                        <option value="196"  >
+                            system field parent view
+                        </option>
+                        <option value="198"  >
+                            system field relation type
+                        </option>
+                        <option value="199"  >
+                            system field view modification start position
+                        </option>
+                        <option value="186"  >
+                            system form component link position
+                        </option>
+                        <option value="14"  >
+                            system form confirm status
+                        </option>
+                        <option value="139"  >
+                            system form field doi
+                        </option>
+                        <option value="130"  >
+                            system form field formula text
+                        </option>
+                        <option value="134"  >
+                            system form field group
+                        </option>
+                        <option value="135"  >
+                            system form field group or phrase list
+                        </option>
+                        <option value="131"  >
+                            system form field latex
+                        </option>
+                        <option value="142"  >
+                            system form field selection description
+                        </option>
+                        <option value="141"  >
+                            system form field selection name
+                        </option>
+                        <option value="143"  >
+                            system form field selection text
+                        </option>
+                        <option value="136"  >
+                            system form field source group
+                        </option>
+                        <option value="137"  >
+                            system form field source group or phrase list
+                        </option>
+                        <option value="138"  >
+                            system form field url
+                        </option>
+                        <option value="133"  >
+                            system form field value
+                        </option>
+                        <option value="13"  >
+                            system form hidden back stack
+                        </option>
+                        <option value="190"  >
+                            system form link list
+                        </option>
+                        <option value="189"  >
+                            system form link table
+                        </option>
+                        <option value="211"  >
+                            system form phrase steps
+                        </option>
+                        <option value="212"  >
+                            system form phrase value line
+                        </option>
+                        <option value="200"  >
+                            system form preview
+                        </option>
+                        <option value="191"  >
+                            system form ref list
+                        </option>
+                        <option value="168"  >
+                            system form select child view
+                        </option>
+                        <option value="165"  >
+                            system form select component
+                        </option>
+                        <option value="180"  >
+                            system form select component link type
+                        </option>
+                        <option value="183"  >
+                            system form select component position type
+                        </option>
+                        <option value="179"  >
+                            system form select component style
+                        </option>
+                        <option value="178"  >
+                            system form select component type
+                        </option>
+                        <option value="221"  >
+                            system form select export format
+                        </option>
+                        <option value="223"  >
+                            system form select file
+                        </option>
+                        <option value="151"  >
+                            system form select formula
+                        </option>
+                        <option value="187"  >
+                            system form select formula link priority
+                        </option>
+                        <option value="181"  >
+                            system form select formula link type
+                        </option>
+                        <option value="175"  >
+                            system form select formula type
+                        </option>
+                        <option value="166"  >
+                            system form select multi components
+                        </option>
+                        <option value="152"  >
+                            system form select multi formulas
+                        </option>
+                        <option value="145"  >
+                            system form select multi phrases
+                        </option>
+                        <option value="156"  >
+                            system form select multi results
+                        </option>
+                        <option value="150"  >
+                            system form select multi terms
+                        </option>
+                        <option value="154"  >
+                            system form select multi values
+                        </option>
+                        <option value="148"  >
+                            system form select multi verbs
+                        </option>
+                        <option value="164"  >
+                            system form select multi views
+                        </option>
+                        <option value="167"  >
+                            system form select parent view
+                        </option>
+                        <option value="174"  >
+                            system form select reference type
+                        </option>
+                        <option value="155"  >
+                            system form select result
+                        </option>
+                        <option value="173"  >
+                            system form select source type
+                        </option>
+                        <option value="149"  >
+                            system form select term
+                        </option>
+                        <option value="153"  >
+                            system form select value
+                        </option>
+                        <option value="161"  >
+                            system form select view
+                        </option>
+                        <option value="163"  >
+                            system form select view default
+                        </option>
+                        <option value="182"  >
+                            system form select view link type
+                        </option>
+                        <option value="188"  >
+                            system form select view relation start position
+                        </option>
+                        <option value="184"  >
+                            system form select view relation type
+                        </option>
+                        <option value="177"  >
+                            system form select view style
+                        </option>
+                        <option value="176"  >
+                            system form select view type
+                        </option>
+                        <option value="2"  >
+                            system form title
+                        </option>
+                        <option value="209"  >
+                            system form triple add simple
+                        </option>
+                        <option value="243"  >
+                            system formula test
+                        </option>
+                        <option value="210"  >
+                            system form value add simple
+                        </option>
+                        <option value="213"  >
+                            system form value overwrite
+                        </option>
+                        <option value="185"  >
+                            system form view link priority
+                        </option>
+                        <option value="297"  >
+                            system form wikidata id
+                        </option>
+                        <option value="208"  >
+                            system form word add simple
+                        </option>
+                        <option value="234"  >
+                            system login
+                        </option>
+                        <option value="237"  >
+                            system logout
+                        </option>
+                        <option value="202"  >
+                            system preview after change
+                        </option>
+                        <option value="248"  >
+                            system process
+                        </option>
+                        <option value="236"  >
+                            system reset
+                        </option>
+                        <option value="242"  >
+                            system result explain
+                        </option>
+                        <option value="244"  >
+                            system sandbox
+                        </option>
+                        <option value="239"  >
+                            system search
+                        </option>
+                        <option value="240"  >
+                            system search full
+                        </option>
+                        <option value="232"  >
+                            system setup
+                        </option>
+                        <option value="104"  >
+                            system show field usage
+                        </option>
+                        <option value="233"  >
+                            system signup
+                        </option>
+                        <option value="3"  >
+                            system sub title
+                        </option>
+                        <option value="4"  >
+                            system sub title var
+                        </option>
+                        <option value="270"  >
+                            system text explain
+                        </option>
+                        <option value="1"  >
+                            system title
+                        </option>
+                        <option value="268"  >
+                            system title for phrase
+                        </option>
+                        <option value="5"  >
+                            system title with object name
+                        </option>
+                        <option value="245"  >
+                            system undo
+                        </option>
+                        <option value="28"  >
+                            system usage
+                        </option>
+                        <option value="238"  >
+                            system user settings
+                        </option>
+                        <option value="241"  >
+                            system value detail
+                        </option>
+                        <option value="201"  >
+                            system view before change
+                        </option>
+                        <option value="286"  >
+                            table with own columns
+                        </option>
+                        <option value="55"  >
+                            table with related columns
+                        </option>
+                        <option value="36"  >
+                            term name
+                        </option>
+                        <option value="193"  >
+                            terms of view
+                        </option>
+                        <option value="35"  >
+                            text
+                        </option>
+                        <option value="9"  >
+                            title of formula with edit link
+                        </option>
+                        <option value="6"  >
+                            title of named with edit link
+                        </option>
+                        <option value="8"  >
+                            title of triple with edit link
+                        </option>
+                        <option value="10"  >
+                            title of value with edit link
+                        </option>
+                        <option value="269"  >
+                            triple list
+                        </option>
+                        <option value="37"  >
+                            triple name
+                        </option>
+                        <option value="129"  >
+                            ui message fields
+                        </option>
+                        <option value="29"  >
+                            used in as text
+                        </option>
+                        <option value="30"  >
+                            used in as text with link
+                        </option>
+                        <option value="254"  >
+                            user system errors
+                        </option>
+                        <option value="58"  >
+                            value chart
+                        </option>
+                        <option value="282"  >
+                            value input fields
+                        </option>
+                        <option value="63"  >
+                            values by source
+                        </option>
+                        <option value="62"  >
+                            values by triple
+                        </option>
+                        <option value="56"  >
+                            values in columns
+                        </option>
+                        <option value="54"  >
+                            values related to
+                        </option>
+                        <option value="64"  >
+                            values similar
+                        </option>
+                        <option value="74"  >
+                            values used
+                        </option>
+                        <option value="38"  >
+                            verb name
+                        </option>
+                        <option value="52"  >
+                            verb usage
+                        </option>
+                        <option value="194"  >
+                            view components
+                        </option>
+                        <option value="203"  >
+                            view differences
+                        </option>
+                        <option value="192"  >
+                            views
+                        </option>
+                        <option value="162"  >
+                            view selector
+                        </option>
+                        <option value="25"  >
+                            view tab box
+                        </option>
+                        <option value="277"  >
+                            view title
+                        </option>
+                        <option value="51"  >
+                            word list down
+                        </option>
+                        <option value="50"  >
+                            word list up
+                        </option>
+                        <option value="32"  >
+                            word name
+                        </option>
+                        <option value="70"  >
+                            word results
+                        </option>
+                        <option value="146"  >
+                            word selector
+                        </option>
+                        <option value="53"  >
+                            words or triples linked to formula
+                        </option>
+                        <option value="61"  >
+                            word value list
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="lt_form_select_ref_type">
+                        Reference type
+                    </label>
+                    <select class="form-control" name="lt" form="view" id="lt_form_select_ref_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            wikipedia
+                        </option>
+                        <option value="2"  >
+                            wikidata
+                        </option>
+                        <option value="3"  >
+                            conceptnet
+                        </option>
+                        <option value="4"  >
+                            wikidata property
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="st_form_select_source_type">
+                        Source type
+                    </label>
+                    <select class="form-control" name="st" form="view" id="st_form_select_source_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            JSON
+                        </option>
+                        <option value="2"  >
+                            YAML
+                        </option>
+                        <option value="3"  >
+                            PDF
+                        </option>
+                        <option value="4"  >
+                            MD
+                        </option>
+                        <option value="5"  >
+                            TXT
+                        </option>
+                        <option value="6"  >
+                            TOML
+                        </option>
+                        <option value="7"  >
+                            XML
+                        </option>
+                        <option value="8"  >
+                            XBRL
+                        </option>
+                        <option value="9"  >
+                            CSV
+                        </option>
+                        <option value="10"  >
+                            TSV
+                        </option>
+                        <option value="11"  >
+                            XLSX
+                        </option>
+                        <option value="12"  >
+                            ODS
+                        </option>
+                        <option value="13"  >
+                            API
+                        </option>
+                        <option value="14"  >
+                            OData
+                        </option>
+                        <option value="15"  >
+                            JSON-LD
+                        </option>
+                        <option value="16"  >
+                            RDF
+                        </option>
+                        <option value="17"  >
+                            SPARQL
+                        </option>
+                        <option value="18"  >
+                            SDMX
+                        </option>
+                        <option value="19"  >
+                            JSON-stat
+                        </option>
+                        <option value="20"  >
+                            GeoJSON
+                        </option>
+                        <option value="21"  >
+                            Parquet
+                        </option>
+                        <option value="22"  >
+                            Avro
+                        </option>
+                        <option value="23"  >
+                            NetCDF
+                        </option>
+                        <option value="24"  >
+                            HDF5
+                        </option>
+                        <option value="25"  >
+                            SQL
+                        </option>
+                        <option value="26"  >
+                            HTML
+                        </option>
+                        <option value="27"  >
+                            SQLite
+                        </option>
+                        <option value="28"  >
+                            WARC
+                        </option>
+                        <option value="29"  >
+                            RSS
+                        </option>
+                        <option value="30"  >
+                            Atom
+                        </option>
+                        <option value="31"  >
+                            Turtle
+                        </option>
+                        <option value="32"  >
+                            N-Triples
+                        </option>
+                        <option value="33"  >
+                            Arrow
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="sp_form_select_protection_type">
+                        Protection
+                    </label>
+                    <select class="form-control" name="sp" form="view" id="sp_form_select_protection_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            no protection
+                        </option>
+                        <option value="2"  >
+                            user
+                        </option>
+                        <option value="3"  >
+                            admin
+                        </option>
+                        <option value="4"  >
+                            no change
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <div class="form-group col-md-4">
+                    <label for="s_form_select_share_type">
+                        Share
+                    </label>
+                    <select class="form-control" name="s" form="view" id="s_form_select_share_type" >
+                        <option value="0" selected>
+                            please select ...
+                        </option>
+                        <option value="1"  >
+                            public
+                        </option>
+                        <option value="2"  >
+                            personal
+                        </option>
+                        <option value="3"  >
+                            group
+                        </option>
+                        <option value="4"  >
+                            private
+                        </option>
+                        <option value="5"  >
+                            personal log
+                        </option>
+                        <option value="6"  >
+                            group log
+                        </option>
+                        <option value="7"  >
+                            private log
+                        </option>
+                    </select>
+                </div>
+                <br>
+                <button type="submit" class="btn btn-outline-success btn-space">
+                    view
+                </button>
+            </form>
+        </main>
+        <!--usr_msg-->
+        <footer class="site-footer">
+            <p>
+                <a href="/http/about.php">
+                    About
+                </a>
+                &middot;
+                <a href="/http/docs.php?doc=privacy_policy">
+                    Privacy Policy
+                </a>
+                &middot; 
+All structured data is available under the
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">
+                    Creative Commons CC0
+                </a>
+                Licence unless otherwise stated and the
+                <a href="https://github.com/zukunft/zukunft.com">
+                    program code
+                </a>
+                of this version 0.0.3
+under the
+                <a href="https://www.gnu.org/licenses/agpl.html">
+                    AGPL3
+                </a>
+                Licence.
+            </p>
+        </footer>
+    </body>
+</html>

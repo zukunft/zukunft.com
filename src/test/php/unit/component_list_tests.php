@@ -30,25 +30,30 @@
 
 */
 
-namespace unit;
+namespace Zukunft\ZukunftCom\test\php\unit;
 
-use cfg\component\component;
-use cfg\component\component_list;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use shared\const\components;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\component\component_list as component_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\test\php\create\test_components;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class component_list_tests
 {
     function run(test_cleanup $t): void
     {
 
-        global $usr;
-
         // init
         $db_con = new sql_db();
         $sc = new sql_creator();
+        $html = new html_base();
+        $t_cmp = new test_components($t);
         $t->name = 'component_list->';
         $t->resource_path = 'db/component/';
 
@@ -59,12 +64,39 @@ class component_list_tests
         $t->subheader($ts . 'database query creation');
 
         // load only the names
-        $phr_lst = new component_list($usr);
-        $t->assert_sql_names($sc, $phr_lst, new component($usr));
-        $t->assert_sql_names($sc, $phr_lst, new component($usr), components::WORD_NAME);
+        $phr_lst = new component_list($t->usr1);
+        $t->assert_sql_names($sc, $phr_lst, new component($t->usr1));
+        $t->assert_sql_names($sc, $phr_lst, new component($t->usr1), components::WORD_NAME);
 
-        $cmp_lst = new component_list($usr);
+        $cmp_lst = new component_list($t->usr1);
         $this->assert_sql_by_view_id($t, $db_con, $cmp_lst);
+
+        $t->subheader($ts . 'export');
+        $msg = new user_message($t->usr1);
+
+        // a component list exports one entry per component
+        $test_name = 'export second component';
+        $cmp_lst = $t_cmp->component_list();
+        $exp = $cmp_lst->export_json($msg, [], false);
+        $second = $exp[1];
+        $t->assert($test_name, $second[json_fields::NAME], components::FORM_SHARE_TYPE_NAME);
+        $msg->reset();
+
+        // negative: a component list exports no entry beyond its components
+        $test_name = 'export no third component';
+        $cmp_lst = $t_cmp->component_list();
+        $exp = $cmp_lst->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, 2, $exp);
+        $msg->reset();
+
+        // TODO Prio 2 move to ui tests
+        /*
+        $lst = new component_list_ui($t_cmp->component_list()->api_json());
+        $test_page = $html->text_h2('component list display test pre');
+        $test_page .= 'component list with tooltip: ' . $lst->dis() . '<br>';
+        $t->html_page_test($test_page, 'component_list_pre', 'component_list_pre', $t);
+        */
+
 
     }
 

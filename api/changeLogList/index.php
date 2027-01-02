@@ -29,74 +29,93 @@
   
 */
 
-// standard zukunft header for callable php files to allow debugging and lib loading
-global $debug;
-$debug = $_GET['debug'] ?? 0;
-const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
-const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
-include_once PHP_PATH . 'zu_lib.php';
+include_once __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api_const.php';
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED . 'library.php';
-include_once paths::SHARED_TYPES . 'api_type.php';
-include_once paths::API_OBJECT . 'controller.php';
-include_once paths::API_OBJECT . 'api_message.php';
-include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_WORD . 'word.php';
+include_once paths::SHARED . 'group_id_url.php';
+include_once paths::SHARED . 'library.php';
 
-use controller\controller;
-use cfg\user\user;
-use cfg\log\change_log_list;
-use cfg\word\word;
-use shared\api;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\api\controller;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
-// open database
-$db_con = prg_start("api/log", "", false);
+// init api app and open database
+$app = new application();
+$msg = new user_message(); // for api
+$db_con = $app->start_api("change log entries", $msg);
 
 if ($db_con->is_open()) {
 
-    // get the parameters
-    $class = $_GET[api::URL_VAR_CLASS] ?? '';
-    $id = $_GET[api::URL_VAR_ID] ?? 0;
-    $fld = $_GET[api::URL_VAR_FIELD] ?? '';
+    // load the session user parameters store the requesting user on the single message
+    $usr = new user;
+    $usr->get($msg);
+    $msg->usr = $usr;
 
-    // TODO deprecate
-    $wrd_id = $_GET[api::URL_VAR_WORD_ID] ?? 0;
-    $wrd_fld = $_GET[api::URL_VAR_WORD_FLD] ?? '';
-
-    $msg = '';
     $result = ''; // reset the json message string
 
-    // load the session user parameters
-    $usr = new user;
-    $msg .= $usr->get();
+    // get the parameters
+    $class = $_GET[url_var::LOG_CLASS] ?? '';
+    // the frontend names the group of a value or result in its short form
+    $id = group_id_url::from_url($_GET[url_var::ID] ?? 0);
+    $fld = $_GET[url_var::LOG_FIELD] ?? '';
+    // the user whose changes should be listed e.g. for the user page
+    $chg_usr_id = $_GET[url_var::USER] ?? 0;
+    // the number of log entries the frontend wants to show, so that the backend does not read and
+    // send the complete change log of a user just to fill a list of a few rows
+    $log_size = (int)($_GET[url_var::LOG_SIZE] ?? 0);
+
+    // TODO Prio 2 deprecate
+    $wrd_id = $_GET[url_var::WORD] ?? 0;
+    $wrd_fld = $_GET[url_var::LOG_FIELD] ?? '';
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
-    if ($usr->id() > 0) {
+    if ($usr->id > 0) {
 
-        if ($class != '') {
+        if ($chg_usr_id != 0) {
+            // the overwrites done by one user e.g. for the all user overwrites
+            // column of the user page; the change log is public like on the
+            // object pages, so no extra permission check is needed here
+            $chg_usr = new user();
+            $chg_usr->load_by_id((int)$chg_usr_id, $msg);
+            $lst = new change_log_list();
+            if ($log_size > 0) {
+                $lst->limit = $log_size;
+            }
+            $lst->load_by_user($chg_usr, $msg);
+            // this change log spans the objects of the user, so unlike the change log of one object
+            // it must name the changed object and show the value of the shared standard object;
+            // the names are the ones the requesting user may see
+            $lst->load_changed_objects($usr, $msg);
+            $result = $lst->api_json([], $msg);
+        } elseif ($class != '') {
             $lib = new library();
             $class = $lib->api_name_to_class($class);
             $lst = new change_log_list();
             if (is_numeric($id)) {
                 $id = (int)$id;
             }
-            $lst->load_by_obj_fld($class, $id, $usr, $fld);
-            $result = $lst->api_json();
+            // the changes in the language of the request, because a translation is no change of the object
+            $lst->load_by_obj_fld($class, $msg, $id, $usr, $fld, $msg->lan_id);
+            $result = $lst->api_json([], $msg);
         } else {
-            // TODO deprecate
+            // TODO Prio 2 deprecate
             if ($wrd_id != 0) {
                 $wrd = new word($usr);
-                $wrd->load_by_id($wrd_id);
+                $wrd->load_by_id($wrd_id, $msg);
                 $lst = new change_log_list();
                 $lst->load_by_fld_of_wrd($wrd, $usr, $wrd_fld);
-                $result = $lst->api_json();
+                $result = $lst->api_json([], $msg);
             } else {
-                $msg = 'word id missing';
+                $msg->add_message_text('word id missing');
             }
         }
     }
@@ -104,6 +123,5 @@ if ($db_con->is_open()) {
     $ctrl = new controller();
     $ctrl->get_json($result, $msg);
 
-
-    prg_end_api($db_con);
+    $app->end_api($db_con, $msg);
 }

@@ -30,48 +30,49 @@
 
 */
 
-namespace unit_read;
+namespace Zukunft\ZukunftCom\test\php\unit_read;
 
-use cfg\component\component_list;
-use shared\library;
-use shared\const\components;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class component_list_read_tests
 {
 
     function run(test_cleanup $t): void
     {
-
-        global $usr;
-        $lib = new library();
+        $msg = new user_message();
 
         // init
         $t->name = 'component list read db->';
 
-        $t->header('component list database read tests');
+        // start the test section (ts)
+        $ts = 'db read component list ';
+        $t->header($ts);
 
         // test loading component names
         $test_name = 'loading component names with pattern return the expected component';
         $pattern = substr(components::WORD_NAME, 0, -1);
         $cmp_lst = new component_list($t->usr1);
-        $cmp_lst->load_names($pattern);
+        $cmp_lst->load_names($pattern, $msg);
         $t->assert_contains($test_name, $cmp_lst->names(), components::WORD_NAME);
         $test_name = 'system component are not included in the normal component list';
         $cmp_lst = new component_list($t->usr1);
-        $cmp_lst->load_names(components::FORM_TITLE_NAME);
+        $cmp_lst->load_names(components::FORM_TITLE_NAME, $msg);
         $t->assert_contains_not($test_name, $cmp_lst->names(), components::FORM_TITLE_NAME);
 
 
         $test_name = 'loading by component list by view id ';
         $cmp_lst = new component_list($t->usr1);
-        $cmp_lst->load_by_view_id(1);
+        $cmp_lst->load_by_view_id(1, $msg);
         $result = $cmp_lst->name();
         $target = '"' . components::WORD_NAME . '"';
         $t->assert_text_contains($test_name . '1', $result, $target);
 
         $test_name = 'loading the api message creation of the api index file for ';
-        // TODO add this to all db read tests for all API call functions
+        // TODO Prio 2 add this to all db read tests for all API call functions
         $result = json_decode($cmp_lst->api_json(), true);
         $class_for_file = $t->class_without_namespace(component_list::class);
         $target = json_decode($t->api_json_expected($class_for_file), true);
@@ -80,11 +81,11 @@ class component_list_read_tests
         $test_name = 'loading by component list by pattern ';
         $cmp_lst = new component_list($t->usr1);
         $pattern = substr(components::WORD_NAME, 0, -1);
-        $cmp_lst->load_names($pattern);
+        $cmp_lst->load_names($pattern, $msg);
         $t->assert_contains($test_name, $cmp_lst->names(), components::WORD_NAME);
 
         // test load by component list by ids
-        /* TODO activate
+        /* TODO Prio 1 activate
         $test_name = 'load components by ids';
         $wrd_lst = new component_list($t->usr1);
         $wrd_lst->load_by_ids(array(1,3));

@@ -1,0 +1,19 @@
+{
+  "version": "0.0.3",
+  "time": "2026-12-07 12:00:00",
+  "user": "zukunft.com system batch job",
+  "description": "test file to verify that a json key given twice, here the language of a translation, is reported via msg_id::IMPORT_JSON_KEY_DOUBLE and that nothing of the file is imported, because json_decode would keep only the last of the two translations",
+  "words": [
+    {
+      "name": "System Test Word Translation Double",
+      "translations": {
+        "de": {
+          "name": "Systemtestwort doppelte Übersetzung A"
+        },
+        "de": {
+          "name": "Systemtestwort doppelte Übersetzung B"
+        }
+      }
+    }
+  ]
+}

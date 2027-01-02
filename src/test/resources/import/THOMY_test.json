@@ -1,5 +1,6 @@
 {
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "pod": "zukunft.com",
   "time": "2020-02-22 14:25:52",
   "user": "77.59.176.91",
@@ -8,40 +9,108 @@
   ],
   "words": [
     {
-      "name": "100ml",
-      "type": "scaled_measure"
+      "name": "100"
+    },
+    {
+      "name": "ml",
+      "type": "measure_unit"
     },
     {
       "name": "gram",
-      "type": "measure"
+      "type": "measure_unit"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "THOMY"
+    },
+    {
+      "name": "Nestlé"
+    },
+    {
+      "name": "product"
+    },
+    {
+      "name": "brand"
+    },
+    {
+      "name": "company"
+    },
+    {
+      "name": "sauce"
+    },
+    {
+      "name": "hollandaise"
+    },
+    {
+      "name": "vegan"
+    },
+    {
+      "name": "fat"
+    },
+    {
+      "name": "2020",
+      "type": "time"
+    },
+    {
+      "name": "ingredients"
+    },
+    {
+      "name": "food"
+    },
+    {
+      "name": "ingredient"
+    },
+    {
+      "name": "units"
     }
   ],
   "triples": [
     {
-      "name": "Nestlé (Company)",
+      "name": "100ml",
+      "from": "100",
+      "verb": "times",
+      "to": "ml",
+      "type": "scaled_measure"
+    },
+    {
+      "name": "sauce hollandaise",
+      "from": "sauce",
+      "verb": "kind of",
+      "to": "hollandaise"
+    },
+    {
+      "name": "food ingredient",
+      "from": "ingredient",
+      "verb": "kind of",
+      "to": "food"
+    },
+    {
+      "name": "Nestlé (company)",
       "from": "Nestlé",
       "verb": "is a",
-      "to": "Company"
+      "to": "company"
     },
     {
       "from": "Nestlé",
       "verb": "uses",
-      "to": "Brand"
+      "to": "brand"
     },
     {
       "from": "THOMY",
       "verb": "issue",
-      "to": "Product"
+      "to": "product"
     },
     {
-      "from": "Sauce Hollandaise",
+      "from": "sauce hollandaise",
       "verb": "is a",
-      "to": "Product"
+      "to": "product"
     },
     {
       "from": "THOMY",
       "verb": "has a",
-      "to": "Sauce Hollandaise"
+      "to": "sauce hollandaise"
     },
     {
       "from": "THOMY",
@@ -49,54 +118,78 @@
       "to": "Nestlé"
     },
     {
-      "name": "THOMY (Brand)",
       "from": "THOMY",
       "verb": "is a",
-      "to": "Brand"
+      "to": "brand"
+    },
+    {
+      "name": "food ingredient units",
+      "from": "units",
+      "verb": "of",
+      "to": "food ingredient"
     }
   ],
-  "formulas": [
-  ],
+  "formulas": [],
   "values": [
     {
       "words": [
-        "Sauce Hollandaise",
+        "sauce hollandaise",
         "THOMY",
         "vegan",
         "fat",
         "100ml",
         "gram",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "22"
+    }
+  ],
+  "components": [
+    {
+      "name": "Word",
+      "description": "simply show the word or triple name",
+      "type": "phrase_name"
+    },
+    {
+      "name": "ingredient list",
+      "description": "list of ingredients with their food ingredient units for the current product",
+      "type": "values_related",
+      "row": "ingredients",
+      "column": "food ingredient units"
+    },
+    {
+      "name": "formulas",
+      "description": "simply show all related formulas",
+      "type": "formula_list"
+    },
+    {
+      "name": "Export JSON",
+      "description": "export this word and the related value in the JSON format",
+      "type": "export_json"
     }
   ],
   "views": [
     {
       "name": "Food ingredients",
-      "comment": "List the ingredients of one product",
+      "description": "List the ingredients of one product",
       "type": "detail_view",
       "components": [
         {
           "position": "1",
-          "name": "Name",
-          "type": "phrase_name"
+          "name": "Word"
         },
         {
           "position": "2",
-          "name": "ingredient list",
-          "code_id": "values_related",
-          "row": "ingredients",
-          "column": "food ingredient units"
+          "name": "ingredient list"
         },
         {
           "position": "3",
-          "name": "formulas",
-          "type": "formula_list"
+          "name": "formulas"
         },
         {
           "position": "4",
-          "name": "JSON Export"
+          "name": "Export JSON"
         }
       ]
     }

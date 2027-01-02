@@ -32,293 +32,286 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\application;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\job_types;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\test_app;
+use Zukunft\ZukunftCom\test\php\unit\lib_tests;
+use Zukunft\ZukunftCom\test\php\unit_read\all_unit_read_tests;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
+use const Zukunft\ZukunftCom\test\php\utils\ERROR_LIMIT;
+use const Zukunft\ZukunftCom\test\php\utils\INTEGRATION_TEST;
 
+include_once paths::DB . 'db_check.php';
+include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_IMPORT . 'import_file.php';
+include_once paths::MODEL_SYSTEM . 'ip_range.php';
+include_once paths::MODEL_SYSTEM . 'job.php';
+include_once paths::MODEL_SYSTEM . 'job_type_list.php';
+include_once paths::MODEL_USER . 'user.php';
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
+include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
-include_once paths::SERVICE . 'config.php';
-include_once TEST_CONST_PATH . 'files.php';
-
-use cfg\import\import_file;
-use cfg\system\ip_range;
-use cfg\system\job;
-use cfg\system\job_type_list;
-use cfg\user\user;
-use const\files as test_files;
-use shared\const\users;
-use shared\enum\user_profiles;
-use shared\library;
-use test\all_tests;
-use unit\lib_tests;
-use unit_read\all_unit_read_tests;
-use const test\ERROR_LIMIT;
+include_once paths::SHARED . 'library.php';
+include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_db_load.php';
+include_once TEST_PHP_PATH . 'test_app.php';
+//include_once test_paths::UTILS . 'all_tests.php';
+include_once test_paths::UNIT . 'lib_tests.php';
+include_once test_paths::UNIT_READ . 'all_unit_read_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'word_url_tests.php';
+include_once test_paths::UNIT_WRITE . 'horizontal_write_tests.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
 class all_unit_write_tests extends all_unit_read_tests
 {
 
     function run_db_write_tests(all_tests $t): void
     {
-        global $usr;
         global $db_con;
-        global $errors;
+        global $sys;
 
-        $this->header('Start the zukunft.com database write tests');
+        // init
+        $t_db = new test_db_load($this);
+        $msg = new user_message();
+
+        // start the test section (ts)
+        $ts = 'db write start ';
+        $this->header($ts);
 
         // switch to the test user
         // create the system user before the local user and admin to get the desired database id
-        $usr->load_by_profile_code(user_profiles::TEST);
-        if ($usr->id() <= 0) {
+        $usr = new user();
+        $usr->load_by_profile_code(user_profiles::TEST, $msg);
+        if ($usr->id <= 0) {
+
+            // the first load intentionally fails on a fresh database
+            // (the test user does not exist yet), so reset the message before the retry
+            $msg->reset();
 
             // but only from localhost
             $ip_addr = '';
-            if (array_key_exists("REMOTE_ADDR", $_SERVER)) {
-                $ip_addr = $_SERVER['REMOTE_ADDR'];
+            if (array_key_exists(rest_ctrl::REMOTE_ADDR, $_SERVER)) {
+                $ip_addr = $_SERVER[rest_ctrl::REMOTE_ADDR];
             }
             if ($ip_addr == users::SYSTEM_ADMIN_IP) {
-                $db_con->import_system_users();
+                $db_con->import_system_users($msg);
             }
 
-            $usr->load_by_profile_code(user_profiles::TEST);
+            $usr->load_by_profile_code(user_profiles::TEST, $msg);
         }
 
-        if ($usr->id() > 0) {
+        if ($usr->id > 0) {
 
             // --------------------------------------
             // start testing the system functionality
             // --------------------------------------
 
-            if ($errors <= ERROR_LIMIT) {
+            if ($sys->errors <= ERROR_LIMIT) {
                 run_system_test($t);
                 run_user_test($t);
             }
 
             // test the api write functionality
-            // TODO activate Prio 2
+            // TODO Prio 2 activate
             //$this->test_api_write_no_rest_all();
             //$this->test_api_write_all();
 
-            if ($errors <= ERROR_LIMIT) {
+            if ($sys->errors <= ERROR_LIMIT) {
                 run_db_link_test($t);
                 run_sandbox_test($t);
             }
 
-            if ($errors <= ERROR_LIMIT) {
-                (new lib_tests)->run($t); // test functions not yet split into single unit tests
+            if ($sys->errors <= ERROR_LIMIT) {
+                new lib_tests()->run($t); // test functions not yet split into single unit tests
 
                 // create the test dataset to check the basic write functions
                 $t->set_users();
-                $t->create_test_db_entries($t);
-                // run the db write tests
-                (new user_write_tests)->run($t);
-                (new word_write_tests)->run($t);
-                (new word_list_write_tests)->run($t);
-                (new verb_write_tests)->run($t);
-                (new triple_write_tests)->run($t);
-                (new phrase_write_tests)->run($t);
-                (new phrase_list_write_tests)->run($t);
-                (new group_write_tests)->run($t);
-                (new group_list_write_tests)->run($t);
-                (new graph_tests)->run($t);
-                (new term_write_tests)->run($t);
-                //(new term_list_tests)->run($t);
-                (new value_write_tests)->run($t);
-                (new source_write_tests)->run($t);
-                (new ref_write_tests)->run($t);
-                (new expression_write_tests)->run($t);
-                (new formula_write_tests)->run($t);
-                (new formula_write_tests)->run_list($t);
-                (new formula_link_write_tests)->run($t);
-                (new formula_link_write_tests)->run_list($t);
-                (new formula_trigger_tests)->run($t);
-                (new result_write_tests)->run($t);
-                // TODO activate Prio 1
-                //(new result_write_tests)->run_list($t);
-                (new element_write_tests)->run($t);
-                (new element_write_tests)->run_list($t);
-                (new element_group_write_tests)->run($t);
-                (new job_write_tests)->run($t);
-                (new job_write_tests)->run_list($t);
-                (new view_write_tests)->run($t);
-                (new view_link_write_tests)->run($this);
-                (new component_write_tests)->run($t);
-                (new component_link_write_tests)->run($t);
+                // creating the complete test dataset is a known one-time heavy operation, so reset the
+                // section timer to avoid charging its duration to the first write test as a false timeout
+                $t->reset_section_timer();
 
-                (new import_write_tests())->run($t);
+                // run the general db write tests
+                new user_write_tests()->run($t);
+                new user_log_write_tests()->run($t);
+                new sys_log_write_tests()->run($t);
+                new db_cache_page_write_tests()->run($t);
+                new horizontal_write_tests()->run($t);
 
-                // TODO activate Prio 2
+                // run object specific db write tests
+                $t_db->create_test_db_entries($t);
+                new word_write_tests()->run($t);
+                new word_list_write_tests()->run($t);
+                new verb_write_tests()->run($t);
+                new triple_write_tests()->run($t);
+                new phrase_write_tests()->run($t);
+                new phrase_list_write_tests()->run($t);
+                new group_write_tests()->run($t);
+                new group_list_write_tests()->run($t);
+                new graph_tests()->run($t);
+                new term_write_tests()->run($t);
+                //new term_list_tests()->run($t);
+                new source_write_tests()->run($t);
+                new ref_write_tests()->run($t);
+                new value_write_tests()->run($t);
+                //new value_list_write_tests()->run($t);
+                new expression_write_tests()->run($t);
+                new element_write_tests()->run($t);
+                new element_write_tests()->run_list($t);
+                new element_group_write_tests()->run($t);
+                new formula_write_tests()->run($t);
+                new formula_write_tests()->run_list($t);
+                new formula_link_write_tests()->run($t);
+                new formula_link_write_tests()->run_list($t);
+                new formula_trigger_tests()->run($t);
+                new result_write_tests()->run($t);
+                // TODO Prio 1 activate
+                //new result_write_tests()->run_list($t);
+                new job_write_tests()->run($t);
+                new job_write_tests()->run_list($t);
+                new job_write_tests()->run_value_chain($t);
+                new job_write_tests()->run_status_report($t);
+                new view_write_tests()->run($t);
+                new view_relation_write_tests()->run($this);
+                new view_link_write_tests()->run($this);
+                new component_write_tests()->run($t);
+                new component_link_write_tests()->run($t);
+
+                new api_write_tests()->run($t);
+                new import_write_tests()->run($t);
+                new xbrl_write_tests()->run($t);
+                new import_upload_write_tests()->run($t);
+                // the translations that are not part of the write test of one object
+                new language_write_tests()->run($t);
+                new export_write_tests()->run($t);
+                // reads the live wikidata and refreshes the captured json of the wikidata cache folder
+                if (INTEGRATION_TEST) {
+                    new wikidata_write_tests()->run($t);
+                }
+                new update_put_write_tests()->run($t);
+
+                // TODO Prio 2 activate
                 // run_export_test($t);
                 // run_permission_test ($t);
 
-                // TODO add a test the checks if import returns the expected error messages e.g. if a triple has the name of a word
+                // TODO Prio 2 add a test the checks if import returns the expected error messages e.g. if a triple has the name of a word
 
                 run_legacy_test($t);
                 run_math_test($t);
                 //run_value_ui_test($t);
                 //run_formula_ui_test($t);
 
-                // TODO activate Prio 2
+                // TODO Prio 2 activate
                 //$this->run_api_test();
                 //run_word_ui_test($t);
-                // TODO add a test to merge a separate opened phrase Canton Zürich with Zurich (Canton)
+                // TODO Prio 2 add a test to merge a separate opened phrase canton Zürich with Zurich (canton)
                 run_word_display_test($t);
 
-                $import = new import_file();
-                $import->import_base_config($usr);
-                $this->import_test_files($usr);
+                // import_test_data() and import_base_data($usr) is intentionally not called here to keep test.php fast
+                // run test_full_load.php to load all test data into the database
             }
 
             // testing cleanup to remove any remaining test records
-            $t->cleanup();
+            $msg->usr = $usr;
+            $t->cleanup($msg);
+            // final check that no test row is left in any table incl. the change log
+            $t->check_cleanup($msg, library::class_to_name(sandbox::class));
 
             // start the integration tests by loading the base and sample data
-            // TODO activate Prio 1
+            // TODO Prio 1 activate
             //run_import_test(unserialize(TEST_IMPORT_FILE_LIST), $t);
 
         }
     }
 
     /**
-     * recreate the database to test the database setup script
-     * TODO make sure that this can never be called in PROD
+     * recreate the database to test the database setup script or end the script if the database may not be reset
      *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
      * @return void
      */
-    function run_db_recreate(): void
+    function run_db_recreate(user_message $msg): void
     {
         global $db_con;
-        global $usr;
 
-        $this->header('Start database recreation');
+        if (new db_check()->check_reset($db_con, $msg)) {
+            $this->db_recreate($msg);
+        } else {
+            test_app::stop_refused_reset($msg);
+        }
+    }
+
+    /**
+     * recreate the database without a check, so called only by run_db_recreate
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return void
+     */
+    private function db_recreate(user_message $msg): void
+    {
+        global $db_con;
+        global $sys;
+
+        // start the test section (ts)
+        $ts = 'db write database recreation ';
+        $this->header($ts);
 
         // create the testing users (needed for the reset db only run)
         $this->set_users();
-        $usr = $this->usr1;
 
-        // check if at least some database tables still exists
-        $lib = new library();
-        $ip_tbl_name = $lib->class_to_name(ip_range::class);
-        if ($db_con->has_table($ip_tbl_name)) {
-            $result = $usr->get();
-        } else {
-            $usr->set_id(users::SYSTEM_ID);
-            $usr->set_profile(user_profiles::ADMIN);
-        }
+        // drop all old database tables (the least dependent tables first), also of the sys_log, whose entries go to
+        // the text error log until setup_db has filled it again
+        $sys->sys_log_ready = false;
+        $db_con->drop_table_list(def::DB_TABLE_LIST, $msg);
+        // recreate the database as the virtual system user,
+        // because this is a system call
+        $setup_msg = new user_message(user::system());
+        $db_con->setup_db($setup_msg);
 
-        // remember the user
-        $test_usr = clone $usr;
+        // the converted XBRL fileset of ABB 2013 is imported by setup_db itself as its last import
+        // (import_file::import_xbrl_data), so a pod and every development reset have the same data
+        // and the workflow tests do not depend on whether reset_db.php or test.php has run before
 
-        // use the system user for the database updates
-        if ($db_con->has_table($ip_tbl_name)) {
-            $usr->load_by_id(users::SYSTEM_ID);
-        } else {
-            $usr->set_id(users::SYSTEM_ID);
-            $usr->set_profile(user_profiles::ADMIN);
-        }
+        // the 0.0.2 sample is part of every reset, so that the tests before and after the reset of the next run
+        // e.g. the pages with all phrases of the unit tests read the same data
+        new import_write_tests()->run_v002_sample($this);
 
-        // drop all old database tables
-        foreach (DB_TABLE_LIST as $table_name) {
-            $db_con->drop_table($table_name);
-        }
-        $db_con->setup_db();
-
-        // restore the test user
-        $usr = clone $test_usr;
-
-    }
-
-    function reset_db(): void
-    {
-        global $usr;
-        global $db_con;
-        global $errors;
-
-        // use the system user for the database updates
-        $usr = new user;
-        $usr->load_by_id(users::SYSTEM_ID);
-        $sys_usr = $usr;
-
-        // run reset the main database tables
-        $db_con->run_db_truncate($sys_usr);
-        $db_con->truncate_table_all();
-        $db_con->reset_seq_all();
-        $db_con->reset_config();
-        $db_con->import_system_users();
-
-        // recreate the code link database rows
-        $db_con->db_fill_code_links();
-        $db_con->import_verbs($usr);
-
-        // reopen the database to reload the list cache
-        $db_con->close();
-        $db_con = prg_restart("test_reset_db");
-
-        // reload the session user parameters
-        $usr = new user;
-        $result = $usr->get();
-
-        // reopen the database to reload the verb cache
-        $db_con->close();
-        $db_con = prg_restart("test_reset_db");
-
-        // reload the base configuration
-        $job = new job($sys_usr);
-        $job_id = $job->add(job_type_list::BASE_IMPORT);
-
-        $import = new import_file();
-        $import->import_base_config($sys_usr);
-        $import->import_config_yaml($usr);
-
-        // use the system user again to create the database test datasets
-        global $usr;
-        $usr = new user;
-        $usr->load_by_id(users::SYSTEM_ID);
-        $sys_usr = $usr;
-
-        // create the test dataset to check the basic write functions
-        $t = new all_tests();
-        $t->set_users();
-        $t->create_test_db_entries($t);
-
-        // remove the test dataset for a clean database
-        // TODO use the user message object instead of a string
-        $cleanup_result = $t->cleanup();
-        if (!$cleanup_result) {
-            log_err('Cleanup not successful, because ...');
-        } else {
-            if (!$t->cleanup_check()) {
-                log_err('Cleanup check not successful.');
-            }
-        }
-
-        // reload the session user parameters
-        $usr = new user;
-        $result = $usr->get();
-
-        /*
-         * For testing the system setup
-         */
-
-        // drop the database
-
-        // create the database from the sql structure file
-
-        // reload the system database rows (all db rows, that have a code id)
-
-        echo "\n";
-        echo $errors . ' internal errors';
+        // the complete database recreation above is a known one-time heavy operation, so reset the
+        // section timer to avoid charging its duration to the next test section as a false timeout
+        $this->reset_section_timer();
 
     }
 
     /**
-     * TODO move HTML code to frontend
-     * import some zukunft.com test json files
+     * TODO Prio 1 add $msg parameter and fill the user_message with the warning and error messages and return true if successful
+     * import all zukunft.com data via json files for the unit and db read testing
+     * @param user $usr the user who should be owner of the data
+     * @return string any error or warning message during import
      */
-    function import_test_files(user $usr): string
+    function import_base_data(user $usr): string
     {
         $result = '';
         log_info('test import',
-            'import_test_files',
+            sys_log_functions::IMPORT_TEST_CONFIG_NAME,
             'import of the some test json files',
             'import_test_files',
             $usr, true
@@ -326,17 +319,83 @@ class all_unit_write_tests extends all_unit_read_tests
 
         $imf = new import_file();
 
-        foreach (test_files::TEST_IMPORT_FILE_LIST as $filename) {
-            $result .= $imf->json_file($filename, $usr, false)->get_last_message();
+        // import initial data used for the main demo pages e.g. the start page
+        // the bare file names need the message path prepended (as in import_system_data)
+        foreach (files::BASE_DATA_FILES as $filename) {
+            $imp_msg = new user_message($usr); // a buffer per file, because only its last message is returned
+            $imf->json_file(files::MESSAGE_PATH . $filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
+            // TODO Prio 1 merge to the $msg parameter
+            $result .= $imp_msg->get_last_message();
         }
-        foreach (test_files::TEST_DIRECT_IMPORT_FILE_LIST as $filename) {
-            $result .= $imf->json_file($filename, $usr)->get_last_message();
+
+        // import initial data used for the main demo pages e.g. the start page
+        foreach (files::BASE_DATA_PATH_FILES as $filename) {
+            $imp_msg = new user_message($usr); // a buffer per file, because only its last message is returned
+            $imf->json_file($filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
+            // TODO Prio 1 merge to the $msg parameter
+            $result .= $imp_msg->get_last_message();
+        }
+
+        log_debug('import test data ... done');
+
+        return $result;
+    }
+
+    /**
+     * import all zukunft.com initial setup data vie json files
+     * should not include data used for system testing to prevent volatile test data
+     * @param user $usr the user who should be owner of the data
+     * @param user_message $msg to collect the warning and error messages of all files
+     * @return bool true if all files have been imported without error
+     */
+    function import_test_data(user $usr, user_message $msg): bool
+    {
+        log_info('test import',
+            sys_log_functions::IMPORT_TEST_CONFIG_NAME,
+            'import of the some test json files',
+            'import_test_files',
+            $usr, true
+        );
+
+        $imf = new import_file();
+
+        // import json files to test the import and fill the database with initial data
+        foreach (test_files::TEST_DATA_FILES as $filename) {
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            $imf->json_file($filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
+            $msg->merge($imp_msg);
+        }
+
+        // TODO Prio 3 test the import and if fine move these file to TEST_IMPORT_FILES
+        // import JSON files that are not jet reviewed
+        foreach (test_files::TEST_DATA_FILES_NOT_REVIEWED as $filename) {
+            $imp_msg = $msg->clone_reset(); // a buffer per file, because an error of one file must not stop the next
+            $imf->json_file($filename, $usr, $imp_msg, false);
+            $this->count_import_warning($filename, $imp_msg);
+            $msg->merge($imp_msg);
         }
 
 
         log_debug('import test ... done');
 
-        return $result;
+        return $msg->is_ok();
+    }
+
+    /**
+     * count a file that is imported with a warning like a failed file, so that script/install.sh reports it
+     *
+     * @param string $filename the path of the imported file
+     * @param user_message $imp_msg the messages of only this file
+     */
+    private function count_import_warning(string $filename, user_message $imp_msg): void
+    {
+        $txt = $this->import_warning_text($filename, $imp_msg);
+        if ($txt != '') {
+            log_err($txt);
+        }
     }
 
     /**

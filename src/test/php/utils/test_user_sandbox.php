@@ -30,50 +30,55 @@
 
 */
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED_TYPES . 'phrase_type.php';
+include_once paths::SHARED_TYPES . 'phrase_types.php';
 
-use cfg\ref\source;
-use cfg\word\word;
-use shared\const\sources;
-use shared\const\words;
-use shared\types\phrase_type as phrase_type_shared;
-use test\all_tests;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
 
 function run_sandbox_test(all_tests $t): void
 {
+    global $sys;
 
-    global $phr_typ_cac;
+    // start the test section (ts)
+    $ts = 'db write sandbox ';
+    $t->header($ts);
+    $msg = new user_message($t->usr1);
+    $msg->usr = $t->usr1;
 
-    $t->header('sandbox unit tests');
-
-    $t->subheader('Test the is_same and is_similar function');
+    $t->subheader($ts . 'is_same and is_similar');
 
     // a word is not the same as the same word that represents a formula
     $wrd1 = new word($t->usr1);
-    $wrd1->type_id = $phr_typ_cac->id(phrase_type_shared::FORMULA_LINK);
-    $wrd1->set_name(words::MIO);
+    $wrd1->type_id = $sys->typ_lst->phr_typ->id(phrase_type_shared::FORMULA_LINK);
+    $wrd1->set_name(word_names::MIO);
     $wrd2 = new word($t->usr1);
-    $wrd2->type_id = $phr_typ_cac->default_id();
-    $wrd2->set_name(words::MIO);
+    $wrd2->type_id = $sys->typ_lst->phr_typ->default_id();
+    $wrd2->set_name(word_names::MIO);
     $target = false;
     $result = $wrd1->is_same($wrd2);
-    $t->display("a word is not the same as the same word that represents a formula", $target, $result);
+    $t->assert("a word is not the same as the same word that represents a formula", $result, $target);
 
     // ... but it is similar
     $target = true;
     $result = $wrd1->is_similar_named($wrd2);
-    $t->display("... but it is similar", $target, $result);
+    $t->assert("... but it is similar", $result, $target);
 
-    $t->subheader('Test the saving function');
+    $t->subheader($ts . 'saving');
 
     // create a new source (_sandbox->save case 1)
     $src = new source($t->usr1);
     $src->set_name(sources::IPCC_AR6_SYNTHESIS);
-    $result = $src->save()->get_last_message();
+    $src->save($msg);
+    $result = $msg->get_last_message();
     $target = '';
-    $t->display('_sandbox->save create a new source', $target, $result);
+    $t->assert('_sandbox->save create a new source', $result, $target);
 
     // remember the id
     $src_id = 0;
@@ -83,19 +88,20 @@ function run_sandbox_test(all_tests $t): void
 
     // check if the source has been saved (check _sandbox->save case 1)
     $src = new source($t->usr1);
-    if ($src->load_by_id($src_id)) {
+    if ($src->load_by_id($src_id, $msg)) {
         $result = $src->name();
     }
     $target = sources::IPCC_AR6_SYNTHESIS;
-    $t->display('_sandbox->save check created source', $target, $result);
+    $t->assert('_sandbox->save check created source', $result, $target);
 
     // update the source url by name (_sandbox->save case 2)
     $src = new source($t->usr1);
     $src->set_name(sources::IPCC_AR6_SYNTHESIS);
-    $src->set_url(sources::IPCC_AR6_SYNTHESIS_URL);
-    $result = $src->save()->get_last_message();
+    $src->url = sources::IPCC_AR6_SYNTHESIS_URL;
+    $src->save($msg);
+    $result = $msg->get_last_message();
     $target = '';
-    $t->display('_sandbox->save update the source url by name', $target, $result);
+    $t->assert('_sandbox->save update the source url by name', $result, $target);
 
     // remember the id
     $src_id = 0;
@@ -105,11 +111,19 @@ function run_sandbox_test(all_tests $t): void
 
     // check if the source url has been updates (check _sandbox->save case 2)
     $src = new source($t->usr1);
-    if ($src->load_by_id($src_id)) {
-        $result = $src->url();
+    if ($src->load_by_id($src_id, $msg)) {
+        $result = $src->url;
     }
     $target = sources::IPCC_AR6_SYNTHESIS_URL;
-    $t->display('_sandbox->save check if the source url has been updates', $target, $result);
+    $t->assert('_sandbox->save check if the source url has been updates', $result, $target);
+
+    // remove the source again, so that the sandbox test does not leave a row behind
+    $src->del($msg);
+    $src = new source($t->usr1);
+    $src->load_by_name(sources::IPCC_AR6_SYNTHESIS, $msg);
+    $t->assert('_sandbox->save check if the created source has been removed', $src->id(), 0);
+    // fallback cleanup e.g. of an overlay row of a previous run
+    $t->write_named_cleanup($src, sources::IPCC_AR6_SYNTHESIS);
 
 }
 

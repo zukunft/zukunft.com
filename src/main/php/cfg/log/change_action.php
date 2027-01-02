@@ -30,9 +30,9 @@
 
 */
 
-namespace cfg\log;
+namespace Zukunft\ZukunftCom\main\php\cfg\log;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::DB . 'sql.php';
@@ -40,19 +40,21 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_db;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\helper\type_object;
-use shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 
 class change_action extends type_object
 {
 
     // list of all log actions allowed in this program version
-    const ACTION_LIST = array(
+    const array ACTION_LIST = array(
         change_actions::ADD,
         change_actions::UPDATE,
         change_actions::DELETE
@@ -64,17 +66,27 @@ class change_action extends type_object
      */
 
     // comments used for the database creation
-    const TBL_COMMENT = 'for add, change, delete, undo and redo actions';
-    const FLD_ID = 'change_action_id';
-    const FLD_NAME = 'change_action_name';
+    const string TBL_COMMENT = 'for add, change, delete, undo and redo actions';
+    const string FLD_ID = 'change_action_id';
+    const string FLD_NAME = 'change_action_name';
 
     // field lists for the table creation
-    const FLD_LST_NAME = array(
+    const array FLD_LST_NAME = array(
         [self::FLD_NAME, sql_field_type::NAME_UNIQUE, sql_field_default::NOT_NULL, sql::INDEX, '', ''],
     );
-    const FLD_LST_ALL = array(
-        [sql_db::FLD_CODE_ID, sql_field_type::NAME_UNIQUE, sql_field_default::NOT_NULL, '', '', ''],
-        [sql_db::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', ''],
+    const array FLD_LST_ALL = array(
+        [fields::FLD_CODE_ID, sql_field_type::NAME_UNIQUE, sql_field_default::NOT_NULL, '', '', ''],
+        [fields::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', ''],
     );
+
+
+    /*
+     * sql fields
+     */
+
+    function name_field(): string
+    {
+        return self::FLD_NAME;
+    }
 
 }

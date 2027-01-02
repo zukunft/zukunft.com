@@ -30,12 +30,12 @@
 
 */
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
 enum sql_type: string
 {
 
-    // curl sql statement types
+    // crud sql statement types
     case NULL = 'null'; // an empty type as a placeholder
     case INSERT = 'insert';
     case UPDATE = 'update';
@@ -65,15 +65,17 @@ enum sql_type: string
 
     // the fixed table subtypes
     case STANDARD = 'standard'; // value or result that is public and unprotected
-    case USER = 'user'; // for user specific values and results
-    case USER_TBL = 'user_table'; // to select the table for the user specific values without selecting the user
+    case USER = 'user'; // for user-specific values and results
+    case USER_TBL = 'user_table'; // to select the table for the user-specific values without selecting the user
 
     // sql builder parameters
     case FUNCTION = 'function'; // create a function that combines a list of sql statements
     case SUB = 'sub'; // the created sql statement should be used as part of another prepared sql statement
     case LIST = 'list'; // the created sql statement should be used as part of with sql statement
     case LOG = 'log'; // the created sql statement should include statements for logging the changes
+    case NO_LOG = 'no_log'; // do not created sql statement to log the changes
     case NO_ID_RETURN = 'no_id_return'; // the created sql statement does not need to return the id
+    case NO_ID_FIELD = 'no_id_field'; // the field list should not include the id field e.g. because the field list is used for a pure insert statement
     case NAMED_PAR = 'named_par'; // to use named parameters in the prepared query e.g. _user_id instead od $1
     case CALL_AND_PAR_ONLY = 'call_and_par_only'; // get only the sql call with the parameters and the sql function name
     case VALUE_SELECT = 'value_select'; // use a select statement for the insert values
@@ -81,6 +83,11 @@ enum sql_type: string
     case UPDATE_PART = 'update_part'; // the sql statement is part of an update action which implies that no new db row id is added
     case DELETE_PART = 'delete_part'; // the sql statement is part of a delete function which implies that only old fields are used
     case EXCLUDE = 'exclude'; // instead of delete create a sql to exclude one row and log the deletion
+    // a delete that must never write a user sandbox row, because the row cannot be addressed any
+    // more afterwards e.g. the values of a phrase that is deleted (see sandbox_multi::del);
+    // if such a row is still used by another user the delete is refused and reported, because
+    // the caller should have checked the usage before (second line of defence)
+    case NO_USER_SANDBOX = 'no_user_sandbox';
     case EXCL_NAME_ONLY = 'excl_name_only';
     case SANDBOX = 'sandbox'; // to include the standard sandbox fields in the sql statement
     case KEY_SMALL_INT = 'key_small_int'; // use a smallint as the prime db key e.g. for types

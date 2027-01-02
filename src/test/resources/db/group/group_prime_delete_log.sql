@@ -1,23 +1,30 @@
 CREATE OR REPLACE FUNCTION group_prime_delete_log
-    (_user_id bigint,
-     _change_action_id smallint,
+    (_user_id             bigint,
+     _change_action_id    smallint,
      _field_id_group_name smallint,
-     _group_name text,
-     _group_id bigint) RETURNS void AS
+     _group_name          text,
+     _group_id            bigint) RETURNS void AS
+$$
+BEGIN
 
-$$ BEGIN
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,     old_value,  row_id)
+         SELECT          _user_id,_change_action_id,_field_id_group_name,_group_name,_group_id ;
 
-    INSERT INTO changes (user_id,change_action_id,change_field_id,old_value,row_id)
-         SELECT _user_id,_change_action_id,_field_id_group_name,_group_name,_group_id ;
+    DELETE
+      FROM groups_prime
+     WHERE group_id = _group_id;
 
-    DELETE FROM groups_prime
-          WHERE group_id = _group_id;
+END
+$$ LANGUAGE plpgsql;
 
-END $$ LANGUAGE plpgsql;
+PREPARE group_prime_delete_log_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT group_prime_delete_log
+        ($1,$2,$3,$4,$5);
 
 SELECT group_prime_delete_log
-    (1::bigint,
-     3::smallint,
-     320::smallint,
-     'Pi'::text,
-     562956395970562::bigint);
+       (3::bigint,
+        3::smallint,
+        250::smallint,
+        'π (unit symbol)'::text,
+        5::bigint);

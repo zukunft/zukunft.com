@@ -30,35 +30,39 @@
 
 */
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 
 include_once paths::SHARED_CONST . 'words.php';
 
-use cfg\phrase\phrase_list;
-use cfg\export\json_io;
-use shared\const\words;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\export\xml;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\service\export\json_io;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 function run_export_test(test_cleanup $t): void
 {
+        $msg = new user_message();
 
-    global $usr;
+    // start the test section (ts)
+    $ts = 'integration export ';
+    $t->header($ts);
 
-    $t->header('Test the xml export class (classes/xml.php)');
+    $t->subheader($ts . 'xml');
 
-    $phr_lst = new phrase_list($usr);
-    $phr_lst->load_by_names(array(words::MATH));
-    $xml_export = new xml_io;
-    $xml_export->usr = $usr;
-    $xml_export->phr_lst = $phr_lst;
-    $result = $xml_export->export();
+    $phr_lst = new phrase_list($t->usr1);
+    $phr_lst->load_by_names(array(word_names::MATH), $msg);
+    $xml_export = new xml($t->usr1);
+    $result = $xml_export->export_by_phrase_list($phr_lst, $msg, $t->usr1);
     $target = 'mathematics';
-    $t->dsp_contains(', xml->export for ' . $phr_lst->dsp_id() . ' contains at least ' . $target, $target, $result, $t::TIMEOUT_LIMIT_PAGE);
+    // the xml export reads the phrases from the database, so a semi page timeout is used to avoid a false timeout
+    $t->dsp_contains(', xml->export for ' . $phr_lst->dsp_id() . ' contains at least ' . $target, $target, $result, $t::TIMEOUT_LIMIT_PAGE_SEMI);
 
-    $t->header('Test the json export class (classes/json.php)');
+    $t->subheader($ts . 'json');
 
-    $json_export = new json_io($usr, $phr_lst);
-    $result = $json_export->export();
+    $json_export = new json_io($t->usr1, $phr_lst);
+    $result = $json_export->export($msg);
     $target = 'mathematics';
     $t->dsp_contains(', json->export for ' . $phr_lst->dsp_id() . ' contains at least ' . $target, $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 

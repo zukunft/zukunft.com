@@ -2,9 +2,10 @@
 
 /*
 
-    web/formula/figure.php - to create the html code to display a value or result
-    ----------------------
+    web/figure/figure.php - to create the html code to display a value or result
+    ---------------------
 
+    $fig is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -30,35 +31,40 @@
 
 */
 
-namespace html\figure;
+namespace Zukunft\ZukunftCom\main\php\web\figure;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
 include_once html_paths::HTML . 'html_base.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::API_OBJECT . 'controller.php';
+include_once html_paths::API_OBJECT . 'controller.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::GROUP . 'group.php';
 include_once html_paths::RESULT . 'result.php';
 include_once html_paths::SANDBOX . 'combine_named.php';
 include_once html_paths::VALUE . 'value.php';
 include_once html_paths::USER . 'user_message.php';
-include_once paths::SHARED . 'json_fields.php';
-include_once paths::SHARED . 'library.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED . 'group_id_url.php';
+include_once html_paths::SHARED . 'library.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\group\group;
-use html\html_base;
-use html\phrase\phrase_list;
-use html\rest_ctrl as api_dsp;
-use html\result\result;
-use html\sandbox\combine_named as combine_named_dsp;
-use html\user\user_message;
-use html\value\value;
-use shared\json_fields;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\web\group\group;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\result\result;
+use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
-class figure extends combine_named_dsp
+class figure extends combine_named
 {
 
     /*
@@ -68,44 +74,43 @@ class figure extends combine_named_dsp
     /**
      * set the vars of this figure html display object bases on the api message
      * @param array $json_array an api json message as a string
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $json_array): user_message
+    function api_mapper(array $json_array, user_message $msg): bool
     {
-        $usr_msg = new user_message();
         if (array_key_exists(json_fields::OBJECT_CLASS, $json_array)) {
             if ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_RESULT) {
-                $res_dsp = new result();
-                $res_dsp->api_mapper($json_array);
-                $this->set_obj($res_dsp);
+                $res_ui = new result();
+                $res_ui->api_mapper($json_array, $msg);
+                $this->set_obj($res_ui);
             } elseif ($json_array[json_fields::OBJECT_CLASS] == json_fields::CLASS_VALUE) {
                 $val = new value();
-                $val->api_mapper($json_array);
+                $val->api_mapper($json_array, $msg);
                 $this->set_obj($val);
             } else {
-                $usr_msg->add_err('Json class ' . $json_array[json_fields::OBJECT_CLASS] . ' not expected for a figure');
+                $msg->add_error_text('Json class ' . $json_array[json_fields::OBJECT_CLASS] . ' not expected for a figure');
             }
         } else {
-            $usr_msg->add_err('Json class missing, but expected for a figure');
+            $msg->add_error_text('Json class missing, but expected for a figure');
         }
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
     /**
-     * @return int the figure id based on the value or result id
-     * must have the same logic as the database view and the frontend
+     * the figure id based on the value or result id: the result id is negated, and a text key,
+     * which cannot be negated, gets a leading "-" (see group_id_url::FIGURE_RESULT_PREFIX)
+     * must have the same logic as the database view and the backend
+     *
+     * @return int|string the unique id of the value or result within the figure list
      */
-    function id(): int
+    function id(): int|string
     {
-        if ($this->obj() == null) {
-            return 0;
-        } else {
-            if ($this->is_result()) {
-                return $this->obj_id() * -1;
-            } else {
-                return $this->obj_id();
-            }
+        $id = $this->obj_id() ?? 0;
+        if ($this->obj() != null and $this->is_result()) {
+            $id = is_string($id) ? group_id_url::FIGURE_RESULT_PREFIX . $id : $id * -1;
         }
+        return $id;
     }
 
     /**
@@ -123,7 +128,7 @@ class figure extends combine_named_dsp
 
     function grp(): group
     {
-        return $this->obj()->grp();
+        return $this->obj()->grp;
     }
 
     function number(): float|null
@@ -140,7 +145,7 @@ class figure extends combine_named_dsp
      * @return array the json message array to send the updated data to the backend
      * an array is used (instead of a string ) to enable combinations of api_message() calls
      */
-    function api_array(): array
+    function api_array(api_type_list|array $typ_lst, user_message $msg): array
     {
         $lib = new library();
         $vars = array();
@@ -151,7 +156,14 @@ class figure extends combine_named_dsp
         }
         $vars[json_fields::ID] = $this->obj_id();
         $vars[json_fields::NUMBER] = $this->number();
-        $vars[json_fields::PHRASES] = $this->obj->grp()->api_array();
+        // TODO Prio 3 create function for easier code read
+        // only the name given to the group like the backend sends it (see value_base::api_json_array)
+        $vars[json_fields::NAME] = $this->obj->grp->name;
+        // the description of the group like the value sends it (see value::api_array)
+        $vars[json_fields::DESCRIPTION] = $this->obj->grp->get_description();
+        if (!$this->obj->grp->phr_lst()->is_empty()) {
+            $vars[json_fields::PHRASES] = $this->obj->grp->phr_lst()->api_array($typ_lst, $msg);
+        }
         return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
     }
 
@@ -182,43 +194,48 @@ class figure extends combine_named_dsp
      * base
      */
 
-    function val_formatted(): string
+    function val_formatted(user_message $msg): string
     {
-        return $this->obj()->val_formatted();
+        return $this->obj()->val_formatted($msg);
     }
 
     /**
      * @param phrase_list|null $phr_lst_header list of phrases that are shown already in the context e.g. the table header and that should not be shown again
      * @returns string the html code to display the phrase group with reference links
      */
-    function name_linked(phrase_list $phr_lst_header = null): string
+    function name_linked(?phrase_list $phr_lst_header = null): string
     {
-        return $this->grp()->name_link_list($phr_lst_header);
+        return $this->grp()->phrase_link_list($phr_lst_header);
     }
 
 
     /**
-     * return the html code to display a value
-     * this is the opposite of the convert function
+     * the number of the value or the result in the format of the user, so that a figure shows
+     * e.g. a percent as "-32%" and not as the raw ratio (see sandbox_value::val_formatted)
+     *
+     * @param user_message $msg to report a problem while formatting the number
+     * @return string the html code to display the number
      */
-    function display(): string
+    function display(user_message $msg): string
     {
-        return round($this->number(), 2);
+        return $this->val_formatted($msg);
     }
 
     /**
      * html code to show the value with the possibility to click for the result explanation
      */
-    function display_linked(string $back = ''): string
+    function display_linked(user_message $msg, array $url_arr = []): string
     {
-        // TODO check if $result .= $this->obj->display_linked($back) can be used
+        // TODO Prio 3 check if $result .= $this->obj->display_linked($url_arr) can be used
         $html = new html_base();
+        // a result opens the result edit view and a value the value edit view, like the overwrite
+        // form of system_form::form_value_overwrite_fields
         if ($this->is_result()) {
-            $url = $html->url(api_dsp::VALUE_EDIT, $this->obj_id(), $back);
+            $url = $html->url_back(views::RESULT_EDIT, $this->obj_id(), $url_arr);
         } else {
-            $url = $html->url(api_dsp::RESULT_EDIT, $this->obj_id(), $back);
+            $url = $html->url_back(views::VALUE_EDIT, $this->obj_id(), $url_arr);
         }
-        return $html->ref($url, $this->val_formatted());
+        return $html->ref($url, $this->val_formatted($msg));
     }
 
 }

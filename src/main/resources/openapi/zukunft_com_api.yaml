@@ -4,13 +4,15 @@ info:
   description: |-
     the open API for zukunft.com that includes the user AND admin interface
     WARNING: this API is a alpha release and is not yet fully implemented and will change overtime
+    each path is a directory of the pod, so a client calls it with the trailing slash e.g. POST /api/updatePut/;
+    without the slash the web server redirects to the directory and a redirected POST arrives as a GET without its body
     TODO: add the missing find APIs e.g. get Word by Name
     TODO: combine external (without id) and internal objects (with id)
     TODO: add multi defence layer security levels (valueList for normal user but user only for admin)
     TODO: add the missing types
     TODO: add the missing lists e.g. sysLogList
     TODO: add list saving functions
-  version: "0.0.2.7"
+  version: "0.0.3.0"
   contact:
     name: Timon Zielonka
     email: timon@zukunft.com
@@ -21,9 +23,9 @@ info:
     url: https://www.gnu.org/licenses/agpl-3.0
 externalDocs:
   description: The main Idea of zukunft.com "calc with words"
-  url: https://gitlab.com/zukunft.com/zukunft-com/-/wikis/home
+  url: https://github.com/zukunft/zukunft.com
 servers:
-  - url: https://zukunft.com/
+  - url: https://zukunft.com/api
 tags:
   - name: word
     description: the base element select values or create triples
@@ -35,6 +37,10 @@ tags:
     description: a single word or triple
   - name: phraseList
     description: get a list of words or triples by id or related phrase or phrase list
+  - name: phraseData
+    description: get all data of one phrase in the import format with the database ids
+  - name: updatePut
+    description: save the changes of a message in the import format with the database ids
   - name: termList
     description: get a list of words, triples, verbs or formulas either id or name
   - name: value
@@ -114,34 +120,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /word/{id}:
-    get:
-      tags:
-        - word
-      summary: get word by id
-      description: Returns a user based on a single ID, if the user does not have access to the word
-      operationId: find word by id
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to fetch
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '200':
-          description: word response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Word'
-        default:
-          description: unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
     put:
       tags:
         - word
@@ -150,7 +128,7 @@ paths:
       operationId: updateWord
       parameters:
         - name: id
-          in: path
+          in: query
           description: ID of word to update
           required: true
           schema:
@@ -169,16 +147,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Word'
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/Word'
+                $ref: '#/components/schemas/Id'
         '400':
-          description: Invalid ID supplied
-        '404':
-          description: Word not found
-        '405':
-          description: Validation exception
+          description: ID missing or invalid, word not found or change not possible
     delete:
       tags:
         - word
@@ -187,15 +158,53 @@ paths:
       operationId: deleteWord
       parameters:
         - name: id
-          in: path
+          in: query
           description: ID of word to delete
           required: true
           schema:
             type: integer
             format: int64
       responses:
-        '204':
+        '200':
           description: word deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /word/{id}:
+    get:
+      tags:
+        - word
+      summary: get word by id
+      description: Returns a user based on a single ID, if the user does not have access to the word
+      operationId: find word by id
+      parameters:
+        - name: id
+          in: path
+          description: ID of word to fetch
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: language
+          in: query
+          description: the code_id of the language e.g. de of the name, plural and description; an unknown code is a warning and the default language is used
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: word response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Word'
         default:
           description: unexpected error
           content:
@@ -214,6 +223,12 @@ paths:
           in: path
           description: name of word to fetch
           required: true
+          schema:
+            type: string
+        - name: language
+          in: query
+          description: the code_id of the language e.g. de of the name, which also selects the word by its name in that language; an unknown code is a warning and the default language is used
+          required: false
           schema:
             type: string
       responses:
@@ -538,6 +553,80 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PhraseList'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /phraseData:
+    get:
+      tags:
+        - phraseData
+      summary: get all data of one phrase
+      description: the words, triples, formulas, sources and values of one phrase with their database ids e.g. for a calculator page
+      operationId: getPhraseData
+      parameters:
+        - name: id
+          in: query
+          description: the phrase id, negative for a triple; required if the name is not given
+          required: false
+          schema:
+            type: integer
+        - name: k
+          in: query
+          description: the name of the phrase in the language of the request, used if the id is not given
+          required: false
+          schema:
+            type: string
+        - name: pw
+          in: query
+          description: the walk, pwv for the values of the phrase (default) or pwf for the triples on its from side
+          required: false
+          schema:
+            type: string
+            enum: [pwv, pwf]
+        - name: is
+          in: query
+          description: 1 to add the results
+          required: false
+          schema:
+            type: string
+            enum: ['1']
+      responses:
+        '200':
+          description: the phrase data in the import format
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /updatePut:
+    post:
+      tags:
+        - updatePut
+      summary: save the changes of a message
+      description: add or update the words, triples and values and delete or exclude the objects of the message e.g. of the calculator editor; the database id of an object, a phrase, a verb or a type is used if given
+      operationId: updatePut
+      requestBody:
+        description: the message with the api header and the changes in the import format with the database ids
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: the message with the database id of each saved object and what the save has done, confirmed by the reload of the saved row - the action (added, changed, unchanged or removed), the changes with the field, the old and the new value, user_overwrite if the user has an own version of the object after the save and the warnings of the save
+          content:
+            application/json:
+              schema:
+                type: object
         default:
           description: unexpected error
           content:
@@ -1405,6 +1494,7 @@ paths:
           the json contains the complete business logic of on business case including the self consistency check
           but everything just for one user, so the import should not change data of other user 
           if not explicitly requested
+          a json with a top level field that the import does not read is refused and nothing is imported
         required: true
         content:
           application/json:
@@ -1413,8 +1503,36 @@ paths:
     get:
       tags:
         - export
-      description: for the json based import to a zukunft.com pod
+      description: the export of the phrases given by name or by id with all related phrases that the user may read, as json for the import to a zukunft.com pod or as xml, or the csv of the results of the formulas given by name
       operationId: exportJson
+      parameters:
+        - name: wl
+          in: query
+          description: the names of the phrases as one csv line e.g. Pi,"one, two"; for the csv format the names of the formulas
+          required: false
+          schema:
+            type: string
+        - name: pl
+          in: query
+          description: the comma separated ids of the phrases, negative for a triple
+          required: false
+          schema:
+            type: string
+        - name: ef
+          in: query
+          description: the format, efj for json (default), efx for xml or efc for the csv of the formula results
+          required: false
+          schema:
+            type: string
+            enum: [efj, efx, efc]
+        - name: language
+          in: query
+          description: |-
+            the code_id of the language of the request e.g. de, which every api reads; the export ignores it and always writes
+            the names in the default language and the other languages as translations, so that the export can be imported again
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: |-
@@ -1434,50 +1552,14 @@ paths:
                 type: string
                 description: Error message
   /job:
-    post:
+    put:
       tags:
         - job
-      description: request to start a job process
-      operationId: JobAdd
+      description: change the priority of a job or cancel it
+      operationId: JobUpdate
       responses:
         "200":
-          description: Ok
-          content:
-            application/json:
-              schema:
-                type: string
-                example: ""
-        "500":
-          description: internal server error
-          content:
-            application/json:
-              schema:
-                type: string
-                description: Error message
-      requestBody:
-        description: the batch job that should be added
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Job'
-  /job/{id}:
-    get:
-      tags:
-        - job
-      description: get the status of a batch job
-      operationId: JobGet
-      parameters:
-        - name: id
-          in: path
-          description: ID of reference to fetch
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        "200":
-          description: the status and the times of a given batch job
+          description: the updated batch job
           content:
             application/json:
               schema:
@@ -1489,27 +1571,52 @@ paths:
               schema:
                 type: string
                 description: Error message
-  /changeLog/{id}:
+      requestBody:
+        description: 'job update action e.g. {"id": 1, "action": "ajc"}'
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - action
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                action:
+                  type: string
+                  enum:
+                    - aju
+                    - ajd
+                    - ajc
+                  description: 'action code from url_var: aju (increase priority, admin only), ajd (reduce priority), ajc (cancel the job)'
+                  example: ajc
+                user_id:
+                  type: integer
+                  format: int64
+  /job/{id}:
     get:
       tags:
-        - log
-      description: get a single log entry with all details by id
-      operationId: changeLog
+        - job
+      description: get the status of a batch job
+      operationId: JobGet
       parameters:
         - name: id
           in: path
-          description: ID of reference to fetch
+          description: ID of job to fetch
           required: true
           schema:
             type: integer
             format: int64
       responses:
         "200":
-          description: the user change with all details either of a name change or a link change
+          description: the status and the times of a given batch job
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChangeLog'
+                $ref: '#/components/schemas/Job'
         "500":
           description: internal server error
           content:
@@ -2144,7 +2251,7 @@ paths:
       summary: get the system settings
       description: |-
         a value list with the backend, frontend and user settings
-      operationId: allTypeLists
+      operationId: getConfig
       responses:
         '200':
           description: all code linked object types
@@ -2164,6 +2271,168 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /changeLogLinkList/:
+    get:
+      tags:
+        - log
+      summary: get link change log entries for an object
+      operationId: getChangeLogLinkList
+      responses:
+        '200':
+          description: JSON list of link change log entries
+  /componentLink/:
+    get:
+      tags:
+        - component
+      summary: get a component link by query id
+      operationId: getComponentLink
+      responses:
+        '200':
+          description: component link JSON
+  /componentList/:
+    get:
+      tags:
+        - component
+      summary: get a list of view components
+      operationId: getComponentList
+      responses:
+        '200':
+          description: component list JSON
+  /figure/:
+    get:
+      tags:
+        - figure
+      summary: get a figure (value or result) by query parameters
+      operationId: getFigure
+      responses:
+        '200':
+          description: figure JSON
+  /formulaLink/:
+    get:
+      tags:
+        - formula
+      summary: get a formula link by query id
+      operationId: getFormulaLink
+      responses:
+        '200':
+          description: formula link JSON
+  /formulaLinkList/:
+    get:
+      tags:
+        - formula
+      summary: get a list of formula links
+      operationId: getFormulaLinkList
+      responses:
+        '200':
+          description: formula link list JSON
+  /group/:
+    get:
+      tags:
+        - phrase
+      summary: get a phrase group by query id
+      operationId: getGroup
+      responses:
+        '200':
+          description: group JSON
+  /jobList/:
+    get:
+      tags:
+        - job
+      summary: get a list of background jobs
+      operationId: getJobList
+      responses:
+        '200':
+          description: job list JSON
+  /result/:
+    get:
+      tags:
+        - value
+      summary: get a calculated result by query id
+      operationId: getResult
+      responses:
+        '200':
+          description: result JSON
+  /resultList/:
+    get:
+      tags:
+        - value
+      summary: get a list of calculated results
+      operationId: getResultList
+      responses:
+        '200':
+          description: result list JSON
+  /systemTimeList/:
+    get:
+      tags:
+        - log
+      summary: get recorded system timing entries (admin/system only)
+      operationId: getSystemTimeList
+      responses:
+        '200':
+          description: system time list JSON
+  /termView/:
+    get:
+      tags:
+        - view
+      summary: get a term-to-view link by query id
+      operationId: getTermView
+      responses:
+        '200':
+          description: term view link JSON
+  /userLogSumList/:
+    get:
+      tags:
+        - log
+      summary: get summarized user session logs (admin/system only)
+      operationId: getUserLogSumList
+      responses:
+        '200':
+          description: user log summary list JSON
+  /valueList/:
+    get:
+      tags:
+        - value
+      summary: get a list of values
+      operationId: getValueList
+      responses:
+        '200':
+          description: value list JSON
+  /viewList/:
+    get:
+      tags:
+        - view
+      summary: get a list of views
+      operationId: getViewList
+      responses:
+        '200':
+          description: view list JSON
+  /viewRelation/:
+    get:
+      tags:
+        - view
+      summary: get a view relation by query id
+      operationId: getViewRelation
+      responses:
+        '200':
+          description: view relation JSON
+  /wikidataImport/:
+    get:
+      tags:
+        - import
+      summary: preview a Wikidata import for a phrase or Wikidata item ID
+      operationId: getWikidataImportPreview
+      responses:
+        '200':
+          description: import preview JSON
+  /wordList/:
+    get:
+      tags:
+        - word
+      summary: get a list of words
+      operationId: getWordList
+      responses:
+        '200':
+          description: word list JSON
 
 components:
   schemas:
@@ -2217,6 +2486,35 @@ components:
           $ref: '#/components/schemas/ViewRef'
         refs:
           $ref: '#/components/schemas/RefList'
+        translations:
+          $ref: '#/components/schemas/Translations'
+    Translations:
+      type: object
+      description: |-
+        the texts in the other languages keyed by the code_id of the language in languages.csv e.g. de, never the default language en;
+        the export writes per language the own translation of the exporting user, else the standard translation of the owner
+        and no translations key for an object without translation; an empty entry in an import removes the translation of the importing user
+      additionalProperties:
+        $ref: '#/components/schemas/Translation'
+      example:
+        de:
+          name: Zürich
+    Translation:
+      type: object
+      description: the texts of an object in one language; a field that is not given is not changed by the import and shown in the default language
+      properties:
+        name:
+          type: string
+          description: the name in the language, which is unique within the language
+          example: Problem
+        description:
+          type: string
+          description: the description in the language
+          example: Ein Problem ist ...
+        plural:
+          type: string
+          description: the plural of a word or triple in the language
+          example: Probleme
     Verb:
       type: object
       required:
@@ -2231,9 +2529,9 @@ components:
           description: a more detailed description of the verb that is shown to the user on mouseover
           example: |-
             with the predicate "is a" a word can be assign to several words e.g. 
-            - Zurich is a City
-            - Zurich is a Canton
-            - Zurich is a Company
+            - Zurich is a city
+            - Zurich is a canton
+            - Zurich is a company
     TripleList:
       type: array
       description: list of words
@@ -2249,7 +2547,11 @@ components:
         triple_name:
           type: string
           description: the unique name used for the triple; if not set the automatic created name based on the verb settings is used
-          example: Canton of Zurich
+          example: canton of Zurich
+        plural:
+          type: string
+          description: the name used for several items of the triple e.g. in the header of a table
+          example: global problems
         description:
           type: string
           description: a more detailed description of the triple that is shown to the user on mouseover
@@ -2269,7 +2571,7 @@ components:
         to:
           type: string
           description: the unique phrase name
-          example: Canton
+          example: canton
         share:
           $ref: '#/components/schemas/Share'
         protection:
@@ -2288,11 +2590,11 @@ components:
         name:
           type: string
           description: the unique name of a word or triple
-          example: Canton of Zurich
+          example: canton of Zurich
     TermList:
       type: array
       description: a complete list of all objects that can be used within a formula with the unique name
-      example: Zurich, Canton of Zurich, contains, City of Zurich, increase
+      example: Zurich, canton of Zurich, contains, city of Zurich, increase
       items:
         $ref: '#/components/schemas/Term'
     Term:
@@ -2357,7 +2659,7 @@ components:
         expression:
           type: string
           description: following the syntax of r-project, but using words and the "and" condition to select the value
-          example: percent = ( "is a" "Year" - "prior" "Year" ) / "prior" "Year"
+          example: percent = ( "is a" "year" - "prior" "year" ) / "prior" "year"
         type:
           type: string
           description: reference to the formula type that is used to assign a predefined behavior to the formula
@@ -2421,6 +2723,10 @@ components:
           type: string
           description: url to the original data source
           example: https://visionofhumanity.org/app/uploads/2019/06/GPI-2019-web003.pdf
+        doi:
+          type: string
+          description: the digital object identifier of the source used to create the url to doi.org
+          example: 10.1016/j.biopsych.2005.04.012
         comment:
           type: string
           description: the name of the source that must be unique within a pod
@@ -2669,6 +2975,14 @@ components:
             - dev
             - test
             - system
+        source_id:
+          type: integer
+          description: the source that the user has used last, preselected for a new value without a source
+          example: 3
+        verb_id:
+          type: integer
+          description: the verb that the user has used last, preselected for a new triple without a verb
+          example: 2
     ChangeLog:
       type: object
       required:

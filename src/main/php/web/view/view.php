@@ -2,8 +2,10 @@
 
 /*
 
-    web/view/view_navbar.php - add the navigation bar to the view object to finish the frontend view object
-    ------------------------
+    web/view/view.php - the main frontend object to create the html code
+    -----------------
+
+    $msk is the suggested var name
 
     add the function to create a navigation bar to the html frontend view object
 
@@ -35,62 +37,175 @@
 
 */
 
-namespace html\view;
+namespace Zukunft\ZukunftCom\main\php\web\view;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
 include_once html_paths::VIEW . 'view_exe.php';
+include_once html_paths::CONST . 'icons.php';
+include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::HELPER . 'config.php';
+include_once html_paths::TYPES . 'type_lists.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'display_list.php';
-include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::LOG . 'user_log_display.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
-include_once html_paths::SYSTEM . 'back_trace.php';
+include_once html_paths::USER . 'user.php';
+include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'word.php';
-include_once paths::SHARED_HELPER . 'Config.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED . 'library.php';
-include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED_TYPES . 'view_styles.php';
-include_once paths::SHARED_TYPES . 'view_type.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once html_paths::SHARED_CONST_FIELDS . 'view_fields.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'Config.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED_TYPES . 'view_types.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'url_var.php';
+include_once html_paths::SHARED . 'library.php';
 
-use html\button;
-use html\display_list;
-use html\html_base;
-use html\log\user_log_display;
-use html\rest_ctrl as api_dsp;
-use html\styles;
-use html\system\back_trace;
-use html\word\word;
-use shared\api;
-use shared\library;
-use shared\types\view_styles;
-use shared\types\view_type;
-use shared\enum\messages as msg_id;
-use shared\helper\Config as shared_config;
+use Zukunft\ZukunftCom\main\php\web\const\icons;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\html\button;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\log\user_log_display;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
+use Zukunft\ZukunftCom\main\php\web\user\user;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class view extends view_exe
 {
 
+    /*
+     * const
+     */
+
+    // curl views
+    const string VIEW_ADD = views::VIEW_ADD;
+    const string VIEW_EDIT = views::VIEW_EDIT;
+    const string VIEW_DEL = views::VIEW_DEL;
+
+    // curl message id
+    const msg_id MSG_ADD = msg_id::VIEW_ADD;
+    const msg_id MSG_EDIT = msg_id::VIEW_EDIT;
+    const msg_id MSG_DEL = msg_id::VIEW_DEL;
+
+
+    /*
+     * api
+     */
+
     /**
-     * show the navigation bar, which allow the user to search, to login or change the settings
+     * load the view by id AND ask the backend to include the owner, the change log and the user
+     * overwrites, which the tabs of the view page show
+     *
+     * the api handler sets api_types::INCL_RELATED and view::api_json_array() emits the changes
+     * and overwrites that the frontend api_mapper picks up into chg_log, user_overwrites and
+     * other_overwrites
+     *
+     * @param int|string $id the view id to load
+     * @param int $usr_id the id of the session user to load the view for, 0 for the default
+     * @return bool true on a successful load (mirrors load_by_id)
+     */
+    function load_by_id_with_related(int|string $id, user_message $msg, int $usr_id = 0): bool
+    {
+        return $this->load_by_id($id, $msg, [url_var::INCL_RELATED => url_var::TRUE], $usr_id);
+    }
+
+    /**
+     * set the vars of this view bases on the url array
+     * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
+     * @return user_message ok or a warning e.g. if the server version does not match
+     */
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
+    {
+        parent::url_mapper($url_array, $msg, $dto);
+        // the view form posts the type as url_var::VIEW_TYPE (see to_url_array), which the parent
+        // does not read, so without this branch an added or changed view loses its type
+        if (array_key_exists(url_var::VIEW_TYPE, $url_array)) {
+            $this->set_type_id($url_array[url_var::VIEW_TYPE]);
+        }
+        return $msg;
+    }
+
+    /**
+     * @return array parent url array with the type and the style url vars of the view form,
+     *         without empty values, so that a form submission can be built from a view object
+     *         (e.g. by the add_view workflow test) and the undo link of the 'my' tab finds the
+     *         current type and style (see ui_preview::overwrite_confirm_link); the view form
+     *         posts the type as url_var::VIEW_TYPE, so the generic type key of the parent is
+     *         replaced (unlike term_view, whose type is the predicate of url_var::TYPE)
+     */
+    function to_url_array(user_message $msg): array
+    {
+        $url_array = parent::to_url_array($msg);
+        unset($url_array[url_var::TYPE]);
+        $url_array[url_var::VIEW_TYPE] = $this->type_id($msg);
+        $url_array[url_var::STYLE] = $this->get_style_id();
+        return array_filter($url_array, fn($val) => !is_null($val) && $val !== '');
+    }
+
+    /**
+     * @return array the ordered db field names of a view used for the change preview order
+     */
+    function sandbox_fld_order(): array
+    {
+        return view_fields::ALL_NAMES;
+    }
+
+    /**
+     * @return array all sandbox view db field names mapped to their url var key so that the undo
+     *              link of the 'my' tab can change any overwritten field (see
+     *              ui_preview::overwrite_confirm_link); the keys match view_fields::ALL_NAMES
+     */
+    function db_fld_to_url(): array
+    {
+        return [
+            view_fields::FLD_NAME => url_var::NAME,
+            fields::FLD_DESCRIPTION => url_var::DESCRIPTION,
+            view_fields::FLD_TYPE => url_var::VIEW_TYPE,
+            fields::FLD_STYLE => url_var::STYLE,
+            fields::FLD_USAGE => url_var::USAGE,
+            fields::FLD_EXCLUDED => url_var::EXCLUDED,
+            fields::FLD_SHARE => url_var::SHARE,
+            fields::FLD_PROTECT => url_var::PROTECTION,
+        ];
+    }
+
+
+    /**
+     * show the navigation bar, which allow the user to search, to log in or change the settings
      * without javascript this is the top right corner
      * with    javascript this is a bar on the top
+     * @param data_object|null $cfg the context used to create the view
+     * @param array $url_arr the url vars of the page that shows the navbar for the back links
      */
-    function dsp_navbar(string $back = ''): string
+    function dsp_navbar(?data_object $cfg = null, array $url_arr = []): string
     {
         $result = '';
 
         // check the all minimal input parameters are set
         if ($this->id() <= 0) {
-            $this->log_err("The display ID (" . $this->id() . ") must be set to display a view.", "view_dsp->dsp_navbar");
+            $this->log_err("The display ID (" . $this->id() . ") must be set to display a view.", "view_ui->dsp_navbar");
         } else {
             if (html_base::UI_USE_BOOTSTRAP) {
-                $result = $this->dsp_navbar_bs(TRUE, $back);
+                if ($cfg !== null and $cfg->usr !== null) {
+                    $result = $this->dsp_navbar_bs(TRUE, $cfg->usr, $url_arr);
+                }
             } else {
-                $result = $this->dsp_navbar_html($back);
+                $result = $this->dsp_navbar_html($url_arr);
             }
         }
 
@@ -98,46 +213,47 @@ class view extends view_exe
     }
 
     /**
+     * TODO Prio 1 use const and html functions where ever possible
      * same as dsp_navbar_html, but using bootstrap
      * JavaScript functions using bootstrap
+     * @param array $url_arr the url vars of the page that shows the navbar for the back links
      */
-    private function dsp_navbar_bs(bool $show_view, string $back): string
+    private function dsp_navbar_bs(bool $show_view, user $usr, array $url_arr): string
     {
-        $lib = new library();
         $html = new html_base();
         $result = '<nav class="navbar bg-light fixed-top">';
         $result .= $html->logo();
-        $result .= '  <form action="/http/find.php" class="form-inline my-2 my-lg-0">';
-        $result .= '<label for="pattern"></label>';
+        $result .= '  <form action="' . api::MAIN_SCRIPT . '" class="form-inline my-2 my-lg-0">';
+        // submit the search to the find view as a hidden field so the GET call is e.g. /http/view.php?m=67&pattern=ABB
+        $result .= $html->form_view_hidden(views::WORD_FIND);
+        $result .= $html->form_user();
+        $result .= $html->label('', url_var::PATTERN);
         $result .= $this->input_search_pattern();
         $result .= '    <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Get numbers</button>';
         $result .= '  </form>';
         $result .= '  <div class="' . view_styles::COL_SM_2 . '">';
         $result .= '    <ul class="nav navbar-nav">';
         $result .= '      <li class="active">';
-        $result .= $this->dsp_user($back);
+        $result .= $this->dsp_user($usr);
         $result .= '      </li>';
         $result .= '      <li class="active">';
         $result .= $this->dsp_logout();
         $result .= '      </li>';
         if ($show_view) {
             $result .= '      <li class="active">';
-            $result .= $this->dsp_view_name($back);
-            $class = $lib->class_to_name(view::class);
-            //$url_edit = $html->url($class . api_dsp::UPDATE, $this->id(), $back, '', word::class . '=' . $back);
-            $url_edit = $html->url($class . api_dsp::UPDATE, $this->id(), '', '');
-            // TODO fix for frontend based version
+            $result .= $this->dsp_view_name($url_arr);
+            //$url_edit = $html->url_back(views::VIEW_EDIT, $this->id(), $url_arr);
+            // TODO Prio 2 fix for frontend based version
             //echo 'button init';
             $result .= $this->btn_edit();
             //echo 'button_dsp init' . $url_edit;
             //$btn = new button_dsp($url_edit, '');
-            // TODO fix for frontend based version
+            // TODO Prio 2 fix for frontend based version
             //$result .= $btn->edit(messages::VIEW_EDIT);
-            //$url_add = $html->url($class . api_dsp::CREATE, 0, $back, '', word::class . '=' . $back);
-            $url_add = $html->url($class . api_dsp::CREATE, 0, '', '');
-            // TODO fix for frontend based version
+            //$url_add = $html->url_back(views::VIEW_ADD, 0, $url_arr);
+            // TODO Prio 2 fix for frontend based version
             //$result .= (new button_dsp($url_add))->add(messages::VIEW_ADD);
-            $result .= $this->btn_add();
+            $result .= $this->btn_add($url_arr);
             $result .= '      </li>';
         }
         $result .= '    </ul>';
@@ -148,15 +264,15 @@ class view extends view_exe
         $result .= '  </button>';
         $result .= '  <div class="collapse navbar-collapse" id="navbarSupportedContent">';
         $result .= '    <ul class="navbar-nav mr-auto">';
-        // $result .= '      <li><a href="/http/find.php?word='.$back).'"><span class="glyphicon glyphicon-search"></span></a></li>';
+        // $result .= '      <li><a href="' . $html->url_with_back(api::FIND_SCRIPT, $url_arr) . '"><span class="glyphicon glyphicon-search"></span></a></li>';
         $result .= '      <li class="nav-item dropdown">';
         $result .= '        <a class="nav-link dropdown-toggle" ';
-        $result .= '          href="/http/view_select.php?id='.$this->id.'&word='.$back.'&back='.$back.'"';
+        $result .= '          href="#"';
         $result .= '          id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">';
         $result .= '          '.$this->name.'';
         $result .= '        </a>';
         $result .= '        <div class="dropdown-menu" aria-labelledby="navbarDropdown">';
-        $result .= '          <a class="dropdown-item" href="/http/view_edit.php?id='.$this->id.'&word='.$back.'&back='.$back.'">Edit</a>';
+        $result .= '          <a class="dropdown-item" href="' . $html->url_back(views::VIEW_EDIT, $this->id, $url_arr) . '">Edit</a>';
         $result .= '          <a class="dropdown-item" href="#">New</a>';
         $result .= '        </div>';
         $result .= '      </li>';
@@ -175,31 +291,34 @@ class view extends view_exe
 
     /**
      * same as dsp_navbar, but without the view change used for the view editors
+     * @param array $url_arr the url vars of the page that shows the navbar for the back links
      */
-    function dsp_navbar_no_view(string $back = ''): string
+    function dsp_navbar_no_view(array $url_arr = []): string
     {
         $result = '';
 
         // check the all minimal input parameters are set
         if ($this->user() == null) {
-            $this->log_err("The user id must be set to display a view.", "view_dsp->dsp_navbar");
+            $this->log_err("The user id must be set to display a view.", "view_ui->dsp_navbar");
         } else {
             if (html_base::UI_USE_BOOTSTRAP) {
-                $result .= $this->dsp_navbar_bs(FALSE, $back);
+                $usr = new user();
+                $result .= $this->dsp_navbar_bs(FALSE, $usr, $url_arr);
             } else {
-                $result .= $this->dsp_navbar_html_no_view($back);
+                $result .= $this->dsp_navbar_html_no_view($url_arr);
             }
         }
         return $result;
     }
 
     /**
-     * the basic zukunft top elements that should be show always
+     * the basic zukunft top elements that should be shown always
      */
     function dsp_navbar_simple(): string
     {
         if (html_base::UI_USE_BOOTSTRAP) {
-            $result = $this->dsp_navbar_bs(FALSE, 0);
+            $usr = new user();
+            $result = $this->dsp_navbar_bs(FALSE, $usr, []);
         } else {
             $result = $this->html_navbar_start();
             $result .= $this->html_navbar_end();
@@ -216,7 +335,7 @@ class view extends view_exe
     {
         $html = new html_base();
         return $html->input(
-            'pattern', '',
+            url_var::PATTERN, msg_id::FORM_FIELD_PATTERN, '',
             html_base::INPUT_SEARCH,
             view_styles::BS_SM_2,
             'word or formula');
@@ -224,31 +343,31 @@ class view extends view_exe
 
     /**
      * show the standard top right corner, where the user can log in or change the settings
-     * @param string $back the id of the word from which the page has been called (TODO to be replace with the back trace object)
+     * @param array $url_arr the url vars of the page that shows the navbar for the back links
      * @returns string the HTML code to display the navigation bar on top of the page
      */
-    private function dsp_navbar_html(string $back = ''): string
+    private function dsp_navbar_html(array $url_arr = []): string
     {
-        global $usr;
+        global $ui_sys;
         $html = new html_base();
 
         $result = $this->html_navbar_start();
         $result .= '<td class="' . styles::STYLE_RIGHT . '">';
-        if ($this->is_system() and !$usr->is_admin()) {
-            $url = $html->url(api_dsp::SEARCH);
-            $result .= (new button($url, $back))->find(msg_id::SEARCH_MAIN) . ' - ';
+        if ($this->is_system() and !$ui_sys->usr->is_admin()) {
+            $url = $html->view_url(views::WORD_FIND);
+            $result .= new button($url, $url_arr)->find(msg_id::SEARCH_MAIN) . ' - ';
             $result .= $this->name . ' ';
         } else {
-            $url = '/http/find.php?word=' . $back;
-            $result .= (new button($url, $back))->find(msg_id::SEARCH_MAIN) . ' - ';
-            $result .= $this->dsp_view_name($back);
-            $url = $html->url(api::DSP_VIEW_EDIT, $this->id());
-            $result .= (new button($url, $back))->edit(msg_id::VIEW_EDIT, $this->name) . ' ';
-            $url = $html->url(api::DSP_VIEW_ADD);
-            $result .= (new button($url, $back))->add(msg_id::VIEW_ADD);
+            $url = $html->view_url(views::WORD_FIND);
+            $result .= new button($url, $url_arr)->find(msg_id::SEARCH_MAIN) . ' - ';
+            $result .= $this->dsp_view_name($url_arr);
+            $url = $html->url_back(views::VIEW_EDIT, $this->id(), $url_arr);
+            $result .= new button($url, $url_arr)->edit(msg_id::VIEW_EDIT, $this->name) . ' ';
+            $url = $html->url_back(views::VIEW_ADD, 0, $url_arr);
+            $result .= new button($url, $url_arr)->add(msg_id::VIEW_ADD);
         }
         $result .= ' - ';
-        $result .= $this->dsp_user($back);
+        $result .= $this->dsp_user($ui_sys->usr);
         $result .= ' ';
         $result .= $this->dsp_logout();
         $result .= '</td>';
@@ -270,7 +389,7 @@ class view extends view_exe
     }
 
     /**
-     * the zukunft logo that should be show always
+     * the zukunft logo that should be always shown
      */
     private function html_navbar_end(): string
     {
@@ -281,7 +400,7 @@ class view extends view_exe
     }
 
     /**
-     * TODO fill
+     * TODO Prio 2 fill
      * @return string
      */
     private function dsp_logout(): string
@@ -290,16 +409,16 @@ class view extends view_exe
     }
 
     /**
-     * TODO fill
+     * TODO Prio 2 fill
      * @return string
      */
-    private function dsp_view_name($back): string
+    private function dsp_view_name(array $url_arr = []): string
     {
         return '';
     }
 
     /**
-     * TODO fill
+     * TODO Prio 2 fill
      * @return bool
      */
     private function is_system(): bool
@@ -308,7 +427,7 @@ class view extends view_exe
     }
 
     /**
-     * TODO fill
+     * TODO Prio 2 fill
      * @return string
      */
     protected function user(): string
@@ -323,13 +442,15 @@ class view extends view_exe
 
     /**
      * same as dsp_navbar, but without the view change used for the view editors
+     * @param array $url_arr the url vars of the page that shows the navbar for the back links
      */
-    function dsp_navbar_html_no_view(string $back = ''): string
+    function dsp_navbar_html_no_view(array $url_arr = []): string
     {
-
+        global $ui_sys;
+        $usr = $ui_sys->usr;
         $result = $this->html_navbar_start();
         $result .= '<td class="' . styles::STYLE_RIGHT . '">';
-        $result .= $this->dsp_user($back);
+        $result .= $this->dsp_user($usr);
         $result .= $this->dsp_logout();
         $result .= '</td>';
         $result .= $this->html_navbar_end();
@@ -343,236 +464,143 @@ class view extends view_exe
      */
 
     /**
-     * HTML code to edit all word fields
-     */
-    function dsp_edit($add_cmp, $wrd, $back): string
-    {
-        global $usr;
-        global $msk_typ_cac;
-
-        $result = '';
-        $html = new html_base();
-
-        // use the default settings if needed
-        if ($this->type_id() <= 0) {
-            $this->set_type_id($msk_typ_cac->id(view_type::DEFAULT));
-        }
-
-        // the header to add or change a view
-        if ($this->id() <= 0) {
-            $script = "view_add";
-            $result .= $html->dsp_text_h2('Create a new view (for <a href="/http/view.php?words=' . $wrd->id() . '">' . $wrd->name() . '</a>)');
-        } else {
-            $script = "view_edit";
-            $result .= $html->dsp_text_h2('Edit view "' . $this->name . '" (used for <a href="/http/view.php?words=' . $wrd->id() . '">' . $wrd->name() . '</a>)');
-        }
-        $result .= '<div class="row">';
-
-        // when changing a view show the fields only on the left side
-        if ($this->id() > 0) {
-            $result .= '<div class="' . view_styles::COL_SM_7 . '">';
-        }
-
-        // show the edit fields
-        $result .= $html->dsp_form_start($script);
-        $result .= $html->dsp_form_id($this->id());
-        $result .= $html->dsp_form_hidden("word", $wrd->id);
-        $result .= $html->dsp_form_hidden("back", $back);
-        $result .= $html->dsp_form_hidden("confirm", '1');
-        $result .= '<div class="form-row">';
-        if ($add_cmp < 0 or $add_cmp > 0) {
-            // show the fields inactive, because the assign fields are active
-            $result .= $html->dsp_form_text("name", $this->name, "Name:", view_styles::COL_SM_8, "disabled");
-            $result .= $this->dsp_type_selector($script, view_styles::COL_SM_4, "disabled");
-            $result .= '</div>';
-            $result .= $html->dsp_form_text_big("description", $this->description, "Comment:", "", "disabled");
-        } else {
-            // show the fields inactive, because the assign fields are active
-            $result .= $html->dsp_form_text("name", $this->name, "Name:", view_styles::COL_SM_8);
-            $result .= $this->dsp_type_selector($script, view_styles::COL_SM_4, "");
-            $result .= '</div>';
-            $result .= $html->dsp_form_text_big("description", $this->description, "Comment:");
-            $result .= $html->dsp_form_end('', $back, "/http/view_del.php?id=" . $this->id() . "&back=" . $back);
-        }
-
-        // in edit mode show the assigned words and the hist on the right
-        if ($this->id() > 0) {
-            $result .= '</div>';
-
-            $comp_html = $this->linked_components($add_cmp, $wrd, $script, $back);
-
-            // collect the history
-            $changes = $this->dsp_hist(0, shared_config::ROW_LIMIT, '', $back);
-            if (trim($changes) <> "") {
-                $hist_html = $changes;
-            } else {
-                $hist_html = 'Nothing changed yet.';
-            }
-            $changes = $this->dsp_hist_links(0, shared_config::ROW_LIMIT, '', $back);
-            if (trim($changes) <> "") {
-                $link_html = $changes;
-            } else {
-                $link_html = 'No component have been added or removed yet.';
-            }
-
-            // display the tab box with the links and changes
-            $result .= $html->dsp_link_hist_box('Components', $comp_html,
-                '', '',
-                'Changes', $hist_html,
-                'Component changes', $link_html);
-        }
-
-        $result .= '</div>';   // of row
-        $result .= '<br><br>'; // this a usually a small for, so the footer can be moved away
-
-        return $result;
-    }
-
-    /**
-     * @param string $script the name of the html form
-     * @return string the html code for the view type selector
-     */
-    private function dsp_type_selector(string $script, string $class, string $attribute): string
-    {
-        global $html_view_types;
-        //$sel->bs_class = $class;
-        //$sel->attribute = $attribute;
-        return $html_view_types->selector($script);
-    }
-
-    /**
-     * lists of all view components which are used by this view
-     */
-    private function linked_components($add_cmp, $wrd, string $script, $back): string
-    {
-        $html = new html_base();
-
-        $result = '';
-
-        if (html_base::UI_USE_BOOTSTRAP) {
-            $result .= $html->dsp_tbl_start_hist();
-        }
-
-        // show the view elements and allow the user to change them
-        if (!$this->load_components()) {
-            $this->log_err('Loading of view components for ' . $this->dsp_id() . ' failed');
-        } else {
-            $dsp_list = new display_list;
-            $dsp_list->lst = $this->cmp_lst->lst();
-            $dsp_list->script_name = "view_edit.php";
-            $dsp_list->class_edit = view::class;
-            $dsp_list->script_parameter = $this->id() . "&back=" . $back . "&word=" . $wrd->id();
-            $result .= $dsp_list->display($back);
-            if (html_base::UI_USE_BOOTSTRAP) {
-                $result .= '<tr><td>';
-            }
-
-            // check if the add button has been pressed and ask the user what to add
-            if ($add_cmp > 0) {
-                $result .= 'View component to add: ';
-                $url = $html->url(api::DSP_VIEW_ADD, $this->id(), $back, '', word::class . '=' . $wrd->id() . '&add_entry=-1&');
-                $result .= (new button($url, $back))->add(msg_id::COMPONENT_ADD);
-                $id_selected = 0; // no default view component to add defined yet, maybe use the last???
-                $result .= $this->component_selector($script, '', $id_selected);
-
-                $result .= $html->dsp_form_end('', "/http/view_edit.php?id=" . $this->id() . "&word=" . $wrd->id() . "&back=" . $back);
-            } elseif ($add_cmp < 0) {
-                $result .= 'Name of the new display element: ';
-                $result .= $html->input('entry_name', '', html_base::INPUT_TEXT);
-                // TODO ??? should this not be the default entry type
-                $result .= $this->component_selector($script, '', $this->type_id());
-                $result .= $html->dsp_form_end('', "/http/view_edit.php?id=" . $this->id() . "&word=" . $wrd->id() . "&back=" . $back);
-            } else {
-                $url = $html->url(api::DSP_COMPONENT_LINK, $this->id(), $back, '', word::class . '=' . $wrd->id() . '&add_entry=1');
-                $result .= (new button($url, $back))->add(msg_id::COMPONENT_ADD);
-            }
-        }
-        if (html_base::UI_USE_BOOTSTRAP) {
-            $result .= '</td></tr>';
-        }
-
-        if (html_base::UI_USE_BOOTSTRAP) {
-            $result .= $html->dsp_tbl_end();
-        }
-
-        return $result;
-    }
-
-    /**
      * display the history of a view
+     * @param array $url_arr the url vars of the calling page for the back link of the undo buttons
      */
     function dsp_hist(
-        int        $page,
-        int        $size,
-        string     $call,
-        back_trace $back = null
+        int          $page,
+        int          $size,
+        string       $call,
+        user_message $msg,
+        array        $url_arr = []
     ): string
     {
-        $log_dsp = new user_log_display();
-        return $log_dsp->dsp_hist(view::class, $this->id(), $size, $page, '', $back);
+        $log_ui = new user_log_display();
+        return $log_ui->dsp_hist(view::class, $this->id(), $size, $page, $msg, '', $url_arr);
     }
 
     /**
      * display the link history of a view
+     * @param array $url_arr the url vars of the calling page for the back link of the undo buttons
      */
-    function dsp_hist_links($page, $size, $call, $back): string
+    function dsp_hist_links($page, $size, $call, array $url_arr, user_message $msg): string
     {
-        global $usr;
+        global $ui_sys;
+        $usr = $ui_sys->usr;
         $result = ''; // reset the html code var
 
-        $log_dsp = new user_log_display($usr);
-        $log_dsp->id = $this->id();
-        $log_dsp->type = view::class;
-        $log_dsp->page = $page;
-        $log_dsp->size = $size;
-        $log_dsp->call = $call;
-        $log_dsp->back = $back;
-        $result .= $log_dsp->dsp_hist_links();
+        $log_ui = new user_log_display($usr);
+        $log_ui->id = $this->id();
+        $log_ui->type = view::class;
+        $log_ui->page = $page;
+        $log_ui->size = $size;
+        $log_ui->call = $call;
+        $log_ui->url_arr = $url_arr;
+        $result .= $log_ui->dsp_hist_links($msg);
 
         return $result;
     }
 
-    private function load_components(): bool
+    function log_err(string $msg, string $source = ''): void
     {
-        return true;
+        echo htmlspecialchars($msg, ENT_QUOTES);
+    }
+
+    /*
+     * display
+     */
+
+    /**
+     * the view name as a link that opens the given object rendered with this view, used by the
+     * edit menu of the navbar (see sandbox::menu_view_items_ui)
+     * TODO Prio 3 add the back trace url so the user can return after opening the view
+     *
+     * @param int|string $dbo_id the id of the object to open in this view, a string for a value
+     * @param string $dbo_name the name of the object for the tooltip e.g. "Pi (math)"
+     * @return string the html link with the view name and the tooltip
+     */
+    function open_link(int|string $dbo_id, string $dbo_name = ''): string
+    {
+        return $this->show_link($dbo_id, $this->tip(msg_id::BUTTON_VIEW_SHOW_TIP, $dbo_name));
     }
 
     /**
-     * create a selection page where the user can select a view
-     * that should be used for a term
+     * the grey link of the view that shows the page in the edit menu of the navbar, so the user
+     * sees which of the offered views is used at the moment
      *
+     * @param int|string $dbo_id the id of the object that is shown with this view
+     * @param string $dbo_name the name of the object for the tooltip e.g. "mathematical constant"
+     * @return string the html link in grey with the tooltip
      */
-    function selector_page($wrd_id, $back): string
+    function used_link(int|string $dbo_id, string $dbo_name = ''): string
     {
-        global $usr;
-        $result = '';
-
-        $dsp_lst = new view_list();
-
-        $call = '/http/view.php?words=' . $wrd_id;
-        $field = 'new_id';
-
-        foreach ($dsp_lst as $dsp) {
-            $view_id = $dsp->id();;
-            $view_name = $dsp->name();
-            if ($view_id == $this->id()) {
-                $result .= '<b><a href="' . $call . '&' . $field . '=' . $view_id . '">' . $view_name . '</a></b> ';
-            } else {
-                $result .= '<a href="' . $call . '&' . $field . '=' . $view_id . '">' . $view_name . '</a> ';
-            }
-            $call_edit = '/http/view_edit.php?id=' . $view_id . '&word=' . $wrd_id . '&back=' . $back;
-            $result .= \html\btn_edit('design the view', $call_edit) . ' ';
-            $call_del = '/http/view_del.php?id=' . $view_id . '&word=' . $wrd_id . '&back=' . $back;
-            $result .= \html\btn_del('delete the view', $call_del) . ' ';
-            $result .= '<br>';
-        }
-
-        return $result;
+        return $this->show_link($dbo_id, $this->tip(msg_id::BUTTON_VIEW_USED_TIP, $dbo_name), styles::STYLE_GREY);
     }
 
-    function log_err(string $msg): void
+    /**
+     * @param int|string $dbo_id the id of the object to show with this view, a string for a value
+     * @param string $tip the tooltip of the link
+     * @param string $style the css class of the link e.g. grey for the view that shows the page
+     * @return string the html link with the view name that shows the object with this view
+     */
+    private function show_link(int|string $dbo_id, string $tip, string $style = ''): string
     {
-        echo $msg;
+        $html = new html_base();
+        $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $this->id()
+            . url_var::ADD . url_var::ID . url_var::EQ . $dbo_id;
+        // a view without a name cannot be linked by it, and ref() would fatal on the null
+        return $html->ref($url, $this->name() ?? '', $tip, $style);
+    }
+
+    /**
+     * the switch icon that opens the edit view of the shown object with this view preselected as
+     * the default view of that object, so the switch is a one-click action: the edit form reads
+     * the preselected view from url_var::VIEW (see word::url_mapper); the edit view comes from
+     * the caller, because a triple and a formula are changed with another view than a word
+     * TODO Prio 3 add the back trace url so the user can return after the switch
+     *
+     * @param int|string $dbo_id the id of the object whose default view should be set to this view
+     * @param string $edit_msk the code id of the edit view of the object e.g. word::VIEW_EDIT
+     * @param string $dbo_name the name of the object for the tooltip e.g. "Pi (math)"
+     * @return string the html link with the switch icon and the tooltip
+     */
+    function switch_link(int|string $dbo_id, string $edit_msk, string $dbo_name = ''): string
+    {
+        $html = new html_base();
+        $url = $html->view_url($edit_msk)
+            . url_var::ADD . url_var::ID . url_var::EQ . $dbo_id
+            . url_var::ADD . url_var::VIEW . url_var::EQ . $this->id();
+        return $html->ref($url, $html->icon(icons::VIEW_SWITCH),
+            $this->tip(msg_id::BUTTON_VIEW_SWITCH_TIP, $dbo_name), '', true);
+    }
+
+    /**
+     * the tooltip of a view link of the edit menu with the object and the view name filled in; ref() escapes
+     * the tooltip, so the user given names are handed over raw
+     *
+     * @param msg_id $msg_id the tooltip message with the name placeholders
+     * @param string $dbo_name the name of the shown object, empty if the message has no object
+     * @return string the tooltip text in the user language
+     */
+    private function tip(msg_id $msg_id, string $dbo_name = ''): string
+    {
+        global $mtr;
+        $lib = new library();
+        $result = $lib->msg_var_replace($mtr->txt($msg_id), msg_id::VAR_NAME, $dbo_name);
+        return $lib->msg_var_replace($result, msg_id::VAR_VIEW_NAME, $this->name() ?? '');
+    }
+
+    /**
+     * return the html code to display a view name with the link
+     */
+    function name_linked($wrd, array $url_arr = []): string
+    {
+        $html = new html_base();
+        $url = api::MAIN_SCRIPT . '?' . url_var::ID . '=' . $this->id();
+        if (isset($wrd)) {
+            $url .= '&word=' . $wrd->id();
+        }
+        return $html->ref($html->url_with_back($url, $url_arr), $this->name);
     }
 
 }

@@ -1,3 +1,4 @@
+.DS_Store
 /database/.directory
 /http/.directory
 /src/main/resources/images/.directory
@@ -5,3 +6,34 @@
 /.idea/
 .env
 .vscode/
+/composer.lock
+/composer.phar
+/vendor/
+/.phpunit.result.cache
+/cache/cfg_zukunft.com system.json
+# runtime state of the sys_log insert throttle (see files::SYS_LOG_THROTTLE)
+/cache/sys_log_throttle.json
+# runtime state of the mails at critical events (see files::CRITICAL_MAILS and files::ACCESS_LOG_COUNTS)
+/cache/critical_mails.json
+/cache/access_log_counts.json
+# runtime error log files the app appends to (see files::ERROR_LOG); never commit their content
+/error.log
+/test/error.log
+# XBRL fileset source files unpacked from the committed zip by the convert tests
+/src/test/resources/import/xbrl/abb-2013-xbrl_fileset-20131231/*.xml
+/src/test/resources/import/xbrl/abb-2013-xbrl_fileset-20131231/*.xsd
+# but keep the hand reduced facts snippet used by the facts converter test
+!/src/test/resources/import/xbrl/abb-2013-xbrl_fileset-20131231/sample.xml
+# local IDE MCP server config (machine-specific endpoint, see claude code / phpstorm setup)
+/.mcp.json
+/cache/cfg_1.json
+/cache/cfg_2.json
+/cache/cfg_3.json
+# the words and triples of the main data, written by the converters (files::CACHE_KNOWN_PHRASES)
+/cache/known_phrases.json
+/cache/known_phrases_test.json
+# the api answers written next to the expected files if files::WRITE_API_ACTUAL_FILES is on
+/src/test/resources/api/**/*_actual.json
+# the hosts and the secrets of the ansible deployment (see deploy/ansible/README.md)
+/deploy/ansible/inventory.ini
+/deploy/ansible/group_vars/*/vault.yml

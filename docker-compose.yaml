@@ -5,37 +5,76 @@ services:
       dockerfile: Dockerfile
     ports:
       - "${APP_SERVICE_PORT:-8080}:80"
-    volumes:
+    volumes: &app_volumes
       - ./:/var/www/html
-      - ./docker/apache-config.conf:/etc/apache2/sites-enabled/000-default.conf
+      # the env file with the secrets is read from one level above the docroot
+      # (see the env file loading in src/main/php/cfg/const/env.php)
+      - ./.env:/var/www/.env:ro
+      # hide the repo copy of the env file inside the docroot, so the secrets
+      # can never be served even if the web server config is broken
+      - /dev/null:/var/www/html/.env:ro
+      - ./docker/apache-config.conf:/etc/apache2/sites-enabled/000-default.conf:ro
+      # share and persist archived session logs between app and jobs (paths::USER_LOG_ARCHIVE)
+      - user_log:/var/log/zukunft/user_log
     depends_on:
-      - db
-    environment:
+      db:
+        condition: service_healthy
+    environment: &app_environment
       - PGSQL_HOST=${PGSQL_HOST:-db}
       - PGSQL_PORT=${PGSQL_PORT:-5432}
       - PGSQL_DATABASE=${PGSQL_DATABASE:-zukunft}
       - PGSQL_USERNAME=${PGSQL_USERNAME:-zukunft}
-      - PGSQL_PASSWORD=${PGSQL_PASSWORD:-zukunft}
+      # no default password: set PGSQL_PASSWORD in the .env file (see .env.example)
+      - PGSQL_PASSWORD=${PGSQL_PASSWORD:?set PGSQL_PASSWORD in the .env file}
+    networks:
+      - zukunft_network
+
+  # the backend jobs e.g. the cache refresh sweep and the database cleanup at the start of each minute like the systemd
+  # timer deploy/systemd/zukunft-jobs.timer, because the container has no systemd
+  jobs:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    # the user of deploy/systemd/zukunft-jobs.service
+    user: www-data
+    working_dir: /var/www/html
+    # $$ for the $ of the shell, because compose replaces a single $
+    command: ["sh", "-c", "while true; do sleep $$((60 - $$(date +%s) % 60)); php bin/job_runner.php; done"]
+    restart: always
+    volumes: *app_volumes
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *app_environment
     networks:
       - zukunft_network
 
   db:
-    image: postgres:14
+    # the postgres of Debian 13, like the install of script/install.sh and the ansible role
+    image: postgres:17
     restart: always
     environment:
       POSTGRES_DB: ${PGSQL_DATABASE:-zukunft}
       POSTGRES_USER: ${PGSQL_USERNAME:-zukunft}
-      POSTGRES_PASSWORD: ${PGSQL_PASSWORD:-zukunft}
+      # no default password: set PGSQL_PASSWORD in the .env file (see .env.example)
+      POSTGRES_PASSWORD: ${PGSQL_PASSWORD:?set PGSQL_PASSWORD in the .env file}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${PGSQL_USERNAME:-zukunft} -d ${PGSQL_DATABASE:-zukunft}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - zukunft_network
 
+  # adminer is a development helper only: it is bound to localhost, so it is not
+  # reachable from outside; remove this service completely in a shared or prod setup
   adminer:
     image: adminer
     restart: always
     ports:
-      - "${ADMINER_SERVICE_PORT:-8081}:80"
+      - "127.0.0.1:${ADMINER_SERVICE_PORT:-8081}:80"
     environment:
       - ADMINER_DEFAULT_SERVER=db
     depends_on:
@@ -45,6 +84,8 @@ services:
 
 volumes:
   pgdata:
+    driver: local
+  user_log:
     driver: local
 
 networks:

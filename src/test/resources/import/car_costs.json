@@ -1,5 +1,6 @@
 {
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2020-07-21 10:57:32",
   "user": "timon",
   "selection": [
@@ -7,16 +8,27 @@
   ],
   "words": [
     {
+      "name": "100"
+    },
+    {
+      "name": "2013",
+      "type": "time"
+    },
+    {
+      "name": "2014",
+      "type": "time"
+    },
+    {
+      "name": "2015",
+      "type": "time"
+    },
+    {
       "name": "2020",
       "type": "time",
       "protection": "admin_protection"
     },
     {
-      "name": "costs"
-    },
-    {
-      "name": "per day",
-      "type": "measure divisor",
+      "name": "car",
       "protection": "admin_protection"
     },
     {
@@ -24,101 +36,11 @@
       "protection": "admin_protection"
     },
     {
-      "name": "currency",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "metre",
-      "type": "measure",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "kilometre",
-      "type": "measure",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "km",
-      "type": "measure",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "per km",
-      "type": "measure divisor",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "per 100 km",
-      "type": "measure divisor",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "kWh",
-      "type": "measure",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "per kWh",
-      "type": "measure divisor",
-      "protection": "admin_protection"
-    },
-    {
       "name": "CO2",
       "protection": "admin_protection"
     },
     {
-      "name": "emission",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "insurance",
-      "protection": "admin_protection",
-      "refs": [
-        {
-          "name": "Insurance",
-          "type": "wikipedia"
-        }
-      ]
-    },
-    {
-      "name": "tax",
-      "protection": "admin_protection",
-      "refs": [
-        {
-          "name": "Tax",
-          "type": "wikipedia"
-        }
-      ]
-    },
-    {
-      "name": "car maintenance",
-      "protection": "admin_protection",
-      "refs": [
-        {
-          "name": "Service_(motor_vehicle)",
-          "type": "wikipedia"
-        }
-      ]
-    },
-    {
-      "name": "fuel",
-      "protection": "admin_protection",
-      "refs": [
-        {
-          "name": "Fuel",
-          "type": "wikipedia"
-        }
-      ]
-    },
-    {
-      "name": "diesel",
-      "protection": "admin_protection",
-      "refs": [
-        {
-          "name": "Fuel",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "consumed"
     },
     {
       "name": "consumption",
@@ -131,8 +53,81 @@
       ]
     },
     {
+      "name": "cost"
+    },
+    {
+      "name": "costs"
+    },
+    {
+      "name": "currency"
+    },
+    {
+      "name": "day"
+    },
+    {
+      "name": "diesel",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Fuel",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "electric"
+    },
+    {
+      "name": "electricity"
+    },
+    {
+      "name": "emission",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "fuel",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Fuel",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "g",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "gram",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "hybrid"
+    },
+    {
+      "name": "insurance",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Insurance",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "kg",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
       "name": "kilogram",
-      "type": "measure",
+      "type": "measure_unit",
       "protection": "admin_protection",
       "refs": [
         {
@@ -142,38 +137,31 @@
       ]
     },
     {
-      "name": "kg",
-      "type": "measure",
+      "name": "kilometre",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "gram",
-      "type": "measure",
+      "name": "km",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "g",
-      "type": "measure",
+      "name": "kWh",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "tonne",
-      "type": "measure",
+      "name": "l",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "t",
-      "type": "measure",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "per t",
-      "type": "measure divisor",
-      "protection": "admin_protection"
+      "name": "lifetime"
     },
     {
       "name": "litre",
-      "type": "measure",
+      "type": "measure_unit",
       "protection": "admin_protection",
       "refs": [
         {
@@ -183,104 +171,215 @@
       ]
     },
     {
-      "name": "l",
-      "type": "measure",
+      "name": "luxury"
+    },
+    {
+      "name": "maintenance"
+    },
+    {
+      "name": "max"
+    },
+    {
+      "name": "metre",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "per l",
-      "type": "measure divisor",
-      "protection": "admin_protection"
+      "name": "min"
+    },
+    {
+      "name": "product"
     },
     {
       "name": "production",
       "protection": "admin_protection"
     },
     {
-      "name": "car",
+      "name": "purchase"
+    },
+    {
+      "name": "t",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "luxury hybrid car"
+      "name": "tax",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Tax",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
-      "name": "electric car"
-    },
-    {
-      "name": "at purchase"
+      "name": "tonne",
+      "type": "measure_unit",
+      "protection": "admin_protection"
     },
     {
       "name": "year"
     },
     {
-      "name": "per year"
-    },
-    {
-      "name": "min"
-    },
-    {
-      "name": "max"
-    },
-    {
-      "name": "min to max factor"
-    },
-    {
-      "name": "per kWh",
-      "type": "measure divisor",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "product lifetime",
-      "refs": [
-        {
-          "name": "Product_lifetime",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "assumed"
     }
   ],
   "triples": [
     {
-      "name": "",
+      "name": "per day",
+      "verb": "per",
+      "to": "day",
+      "type": "measure divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "per km",
+      "verb": "per",
+      "to": "km",
+      "type": "measure divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "per kWh",
+      "verb": "per",
+      "to": "kWh",
+      "type": "measure divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "per t",
+      "verb": "per",
+      "to": "t",
+      "type": "measure divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "per l",
+      "verb": "per",
+      "to": "litre",
+      "type": "measure divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "per year",
+      "verb": "per",
+      "to": "year"
+    },
+    {
+      "name": "100 km",
+      "from": "100",
+      "verb": "times",
+      "to": "km",
+      "type": "scaled_measure",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "per 100 km",
+      "verb": "per",
+      "to": "100 km",
+      "type": "measure divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "car maintenance",
+      "from": "maintenance",
+      "verb": "of",
+      "to": "car",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "hybrid car",
+      "from": "car",
+      "verb": "can be",
+      "to": "hybrid"
+    },
+    {
+      "name": "luxury hybrid car",
+      "from": "hybrid car",
+      "verb": "can be",
+      "to": "luxury"
+    },
+    {
+      "name": "electric car",
+      "from": "car",
+      "verb": "can be",
+      "to": "electric"
+    },
+    {
+      "from": "min",
+      "verb": "to",
+      "to": "max"
+    },
+    {
+      "name": "min to max factor",
+      "from": "factor",
+      "verb": "of",
+      "to": "min to max"
+    },
+    {
+      "name": "product lifetime",
+      "from": "lifetime",
+      "verb": "of",
+      "to": "product"
+    },
+    {
       "from": "CHF",
       "verb": "is a",
       "to": "currency"
     },
     {
       "name": "electricity consumption",
-      "from": "electricity",
-      "verb": "can be",
-      "to": "consumed"
+      "from": "consumption",
+      "verb": "of",
+      "to": "electricity"
     },
     {
-      "name": "km",
+      "name": "km (unit symbol)",
       "from": "km",
-      "verb": "is alias of",
+      "verb": "is symbol for",
       "to": "kilometre"
     },
     {
-      "name": "t",
+      "name": "t (unit symbol)",
       "from": "t",
-      "verb": "is alias of",
+      "verb": "is symbol for",
       "to": "tonne"
     },
     {
-      "name": "",
-      "from": "luxury hybrid car",
-      "verb": "is a",
-      "to": "car"
-    },
-    {
-      "name": "",
-      "from": "electric car",
-      "verb": "is a",
-      "to": "car"
-    },
-    {
-      "name": "",
+      "name": "diesel fuel",
       "from": "diesel",
       "verb": "is a",
       "to": "fuel"
+    },
+    {
+      "from": "cost",
+      "verb": "per",
+      "to": "100 km"
+    },
+    {
+      "from": "cost",
+      "verb": "per",
+      "to": "day"
+    },
+    {
+      "from": "cost",
+      "verb": "per",
+      "to": "km"
+    },
+    {
+      "from": "cost",
+      "verb": "per",
+      "to": "l"
+    },
+    {
+      "from": "cost",
+      "verb": "per",
+      "to": "t"
+    },
+    {
+      "from": "cost",
+      "verb": "per",
+      "to": "year"
     }
   ],
   "formulas": [
@@ -339,7 +438,8 @@
         "car",
         "product lifetime",
         "km",
-        "2013"
+        "2013",
+        "assumed"
       ],
       "number": "150000",
       "share": "public"
@@ -348,20 +448,22 @@
       "words": [
         "car",
         "km",
-        "at purchase",
-        "2014"
+        "purchase",
+        "2014",
+        "assumed"
       ],
-      "number": "11,000",
+      "number": "11000",
       "share": "public"
     },
     {
       "words": [
         "car",
         "CHF",
-        "at purchase",
-        "2014"
+        "purchase",
+        "2014",
+        "assumed"
       ],
-      "number": "41,000",
+      "number": "41000",
       "share": "public"
     },
     {
@@ -369,7 +471,8 @@
         "car",
         "product lifetime",
         "year",
-        "2013"
+        "2013",
+        "assumed"
       ],
       "number": "10",
       "share": "public"
@@ -380,9 +483,10 @@
         "km",
         "per year",
         "min",
-        "2020"
+        "2020",
+        "assumed"
       ],
-      "number": "4,000",
+      "number": "4000",
       "share": "public"
     },
     {
@@ -391,7 +495,8 @@
         "km",
         "per year",
         "min to max factor",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "3",
       "share": "public"
@@ -403,7 +508,8 @@
         "emission",
         "g",
         "per km",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "157",
       "share": "public"
@@ -415,9 +521,10 @@
         "CO2",
         "emission",
         "per t",
-        "2020"
+        "2020",
+        "assumed"
       ],
-      "number": "1,100",
+      "number": "1100",
       "share": "public"
     },
     {
@@ -427,9 +534,10 @@
         "insurance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
-      "number": "1,800",
+      "number": "1800",
       "share": "public"
     },
     {
@@ -438,7 +546,8 @@
         "tax",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "800",
       "share": "public"
@@ -450,9 +559,10 @@
         "car maintenance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
-      "number": "1,500",
+      "number": "1500",
       "share": "public"
     },
     {
@@ -462,7 +572,8 @@
         "consumption",
         "l",
         "per 100 km",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "6",
       "share": "public"
@@ -474,7 +585,8 @@
         "insurance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "800",
       "share": "public"
@@ -485,7 +597,8 @@
         "tax",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "400",
       "share": "public"
@@ -497,7 +610,8 @@
         "car maintenance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "500",
       "share": "public"
@@ -507,7 +621,8 @@
         "electric car",
         "kWh",
         "per 100 km",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "16.00",
       "share": "public"
@@ -516,8 +631,9 @@
       "words": [
         "diesel",
         "CHF",
-        "per litre",
-        "2020"
+        "per l",
+        "2020",
+        "assumed"
       ],
       "number": "1.50",
       "share": "public"
@@ -527,8 +643,9 @@
         "diesel",
         "CO2",
         "emission",
-        "pre litre",
-        "2020"
+        "per l",
+        "2020",
+        "assumed"
       ],
       "number": "157",
       "share": "public"
@@ -558,16 +675,22 @@
       "source": "personal agreement"
     }
   ],
+  "components": [
+    {
+      "name": "Word",
+      "description": "simply show the word or triple name",
+      "type": "phrase_name"
+    }
+  ],
   "views": [
     {
       "name": "car cost agreement",
-      "comment": "view the cost agreement of car usage",
-      "type": "detail view",
+      "description": "view the cost agreement of car usage",
+      "type": "detail_view",
       "components": [
         {
           "position": "1",
-          "name": "Name",
-          "type": "phrase_name"
+          "name": "Word"
         }
       ]
     }

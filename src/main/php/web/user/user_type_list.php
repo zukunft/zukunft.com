@@ -2,8 +2,10 @@
 
 /*
 
-    web/user/user_type_list.php - the display extension of the user specific api type list object
+    web/user/user_type_list.php - the display extension of the user-specific api type list object
     ---------------------------
+
+    $usr_typ_lst is the suggested var name
 
     to create the HTML code to display a list of object types
 
@@ -32,42 +34,53 @@
 
 */
 
-namespace html\user;
+namespace Zukunft\ZukunftCom\main\php\web\user;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::TYPES . 'type_list.php';
 include_once html_paths::HTML . 'html_base.php';
-include_once html_paths::HTML . 'html_selector.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\html_base;
-use html\html_selector;
-use html\types\type_list;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\types\type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
+/**
+ * prepared for user-specific types and not used yet; keep this class so it is not deleted as unused code
+ */
 class user_type_list extends type_list
 {
+
+    const string NAME = url_var::USER_TYPE;
 
     function list(string $class, string $title = ''): string
     {
         $html = new html_base();
         if ($title != '') {
-            $title = $html->text_h2($title);
+            $title = $html->text_h2($html->esc($title));
         }
         return $title . $html->list($this->lst(), $class);
     }
 
     /**
-     * @returns string the html code to select a type from this list
+     * create the HTML code to select a user type
+     * @param string $form the unique name of the html form
+     * @param int|null $selected the id of the preselected user type
+     * @param string $name the unique name inside the form for this selector
+     * @param string $style the formatting code to adjust the formatting
+     * @return string the html code to select a type from this list
      */
-    function selector(string $name = '', string $form = '', int $selected = 0): string
+    function selector(
+        string $form = '',
+        ?int   $selected = null,
+        string $name = self::NAME,
+        string $style = view_styles::COL_SM_4
+    ): string
     {
-        $sel = new html_selector();
-        $sel->name = $name;
-        $sel->form = $form;
-        $sel->lst = $this->db_id_list();
-        $sel->selected = $selected;
-        return $sel->display();
+        return parent::selector($form, $selected, $name, $style);
     }
 
 }

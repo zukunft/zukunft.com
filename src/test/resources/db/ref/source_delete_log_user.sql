@@ -7,20 +7,26 @@ CREATE OR REPLACE FUNCTION source_delete_log_user
 $$
 BEGIN
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,      old_value, row_id)
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,      old_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_source_name,_source_name,_source_id ;
 
     DELETE
       FROM user_sources
      WHERE source_id = _source_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE source_delete_log_user_call
+        (bigint, smallint, smallint, text, bigint) AS
 SELECT source_delete_log_user
-       (1::bigint,
+        ($1,$2,$3,$4,$5);
+
+SELECT source_delete_log_user
+       (3::bigint,
         3::smallint,
-        57::smallint,
+        208::smallint,
         'The International System of Units'::text,
         1::bigint);

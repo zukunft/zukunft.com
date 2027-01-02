@@ -40,15 +40,17 @@
 
 */
 
-namespace cfg\value;
+namespace Zukunft\ZukunftCom\main\php\cfg\value;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
+include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::MODEL_GROUP . 'group.php';
+include_once paths::MODEL_HELPER . 'db_object_multi.php';
 include_once paths::MODEL_LOG . 'change_value_text.php';
 include_once paths::MODEL_LOG . 'change_values_text_prime.php';
 include_once paths::MODEL_LOG . 'change_values_text_norm.php';
@@ -57,24 +59,34 @@ include_once paths::MODEL_REF . 'source_db.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'source_fields.php';
 
-use cfg\db\sql_db;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\group\group;
-use cfg\log\change_value_text;
-use cfg\log\change_values_text_big;
-use cfg\log\change_values_text_norm;
-use cfg\log\change_values_text_prime;
-use cfg\sandbox\sandbox;
-use cfg\ref\source_db;
-use cfg\sandbox\sandbox_multi;
-use cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_value_text;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_prime;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_db;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
 use DateTime;
-use shared\json_fields;
-use shared\types\api_type_list;
 
 class value_text extends value_base
 {
@@ -84,40 +96,41 @@ class value_text extends value_base
      */
 
     // object specific database and JSON object field names
-    const FLD_VALUE = 'text_value';
-    const FLD_COM = 'the text value given by the user';
-    const FLD_USER_COM = 'the user specific text value change';
+    const string FLD_VALUE = 'text_value';
+    const string FLD_COM = 'the text value given by the user';
+    const string FLD_USER_COM = 'the user-specific text value change';
 
     // database field with the sql type specification
-    const FLD_ALL_VALUE = array(
+    const array FLD_ALL_VALUE = array(
         [self::FLD_VALUE, sql_field_type::TEXT, sql_field_default::NOT_NULL, '', '', self::FLD_COM],
     );
-    const FLD_ALL_VALUE_USER = array(
+    const array FLD_ALL_VALUE_USER = array(
         [self::FLD_VALUE, sql_field_type::TEXT, sql_field_default::NULL, '', '', self::FLD_USER_COM],
     );
 
-    const FLD_NAMES_STD = array(
+    const array FLD_NAMES_STD = array(
         self::FLD_VALUE,
-        source_db::FLD_ID,
+        source_fields::FLD_ID,
     );
-    // list of the user specific database field names for text values
-    const FLD_NAMES_USR = array(
+    // list of the user-specific database field names for text values
+    const array FLD_NAMES_USR = array(
         self::FLD_VALUE,
     );
-    // list of the user specific numeric database field names
-    const FLD_NAMES_NUM_USR = array(
-        source_db::FLD_ID,
-        sandbox_multi::FLD_LAST_UPDATE,
-        sql_db::FLD_EXCLUDED,
-        sandbox::FLD_PROTECT
+    // list of the user-specific numeric database field names
+    const array FLD_NAMES_NUM_USR = array(
+        source_fields::FLD_ID,
+        fields::FLD_LAST_UPDATE,
+        fields::FLD_EXCLUDED,
+        fields::FLD_SHARE,
+        fields::FLD_PROTECT
     );
-    // all database field names excluding the id used to identify if there are some user specific changes
-    const ALL_SANDBOX_FLD_NAMES = array(
+    // all database field names excluding the id used to identify if there are some user-specific changes
+    const array ALL_SANDBOX_FLD_NAMES = array(
         self::FLD_VALUE,
-        source_db::FLD_ID,
-        sandbox_multi::FLD_LAST_UPDATE,
-        sql_db::FLD_EXCLUDED,
-        sandbox::FLD_PROTECT
+        source_fields::FLD_ID,
+        fields::FLD_LAST_UPDATE,
+        fields::FLD_EXCLUDED,
+        fields::FLD_PROTECT
     );
 
 
@@ -148,6 +161,24 @@ class value_text extends value_base
         parent::__construct($usr, $val, $grp);
     }
 
+    /**
+     * map a time value api json to this model value object
+     * @param array $api_json the api array with the values that should be mapped
+     * @param user_message $msg if the mapping is incomplete, the human-readable message what happened and how to solve it
+     * @return bool true if the mapping has been completed successfully
+     */
+    function api_mapper(array $api_json, user_message $msg): bool
+    {
+        parent::api_mapper($api_json, $msg);
+
+        if (array_key_exists(json_fields::TEXT_VALUE, $api_json)) {
+            $value = $api_json[json_fields::TEXT_VALUE];
+            $this->set_text_value($value);
+        }
+
+        return $msg->is_ok();
+    }
+
 
     /*
      * set and get
@@ -167,9 +198,17 @@ class value_text extends value_base
      * overwrite the sandbox_value value() function to return the text string
      * @return string|null the text string
      */
-    function value(): string|null
+    function get_value(): string|null
     {
         return $this->txt_val;
+    }
+
+    /**
+     * @return bool true if the text is missing or empty, which is not saved (see value_base::save)
+     */
+    function is_empty_text(): bool
+    {
+        return ($this->txt_val ?? '') === '';
     }
 
     /**
@@ -190,20 +229,21 @@ class value_text extends value_base
     /**
      * create an array for the api json creation
      * differs from the export array by using the internal id instead of the names
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
-        $vars = parent::api_json_array($typ_lst, $usr);
+        $vars = parent::api_json_array($typ_lst, $msg, $usr);
 
         // add the text string itself
-        $vars[json_fields::TEXT_VALUE] = $this->value();
+        $vars[json_fields::TEXT_VALUE] = $this->get_value();
 
         return $vars;
     }
-    // TODO test set_by_api_json
+    // TODO Prio 2 test set_by_api_json
 
 
     /*
@@ -214,15 +254,17 @@ class value_text extends value_base
      * create an array with the export json fields
      * differs from the api array by NOT using the internal id
      * instead of the names for a complete independent recreation
+     * @param user_message $msg to collect the export errors
+     * @param export_type_list|array $exp_typ define the export format
      * @param bool $do_load to switch off the database load for unit tests
      * @return array the filled array used to create the user export json
      */
-    function export_json(bool $do_load = true): array
+    function export_json(user_message $msg, export_type_list|array $exp_typ = [], bool $do_load = true): array
     {
-        $vars = parent::export_json($do_load);
+        $vars = parent::export_json($msg, $exp_typ, $do_load);
 
         // add the text string itself
-        $vars[json_fields::TEXT_VALUE] = $this->value();
+        $vars[json_fields::TEXT_VALUE] = $this->get_value();
 
         return $vars;
     }
@@ -233,17 +275,66 @@ class value_text extends value_base
      */
 
     /**
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return change_value_text the object that is used to log the user changes
      */
-    function log_object(): change_value_text
+    function log_object(user_message $msg): change_value_text
     {
         if ($this->is_prime()) {
-            return new change_values_text_prime($this->user());
+            return new change_values_text_prime($this->get_user());
         } elseif ($this->is_big()) {
-            return new change_values_text_big($this->user());
+            return new change_values_text_big($this->get_user());
         } else {
-            return new change_values_text_norm($this->user());
+            return new change_values_text_norm($this->get_user());
         }
+    }
+
+
+    /*
+     * info
+     */
+
+    /**
+     * Create an object where only the vars are set
+     * where the var of this object differs from the var of the given object.
+     *
+     * @param value_text|sandbox_multi|db_object_multi $std_obj the norm object as saved in the database
+     * @param value_text|sandbox_multi|db_object_multi $result empty clone of the target user object
+     * @return value_text|sandbox_multi|db_object_multi the object where only the vars are set that are changed compared to the given $obj
+     */
+    function delta(
+        value_text|sandbox_multi|db_object_multi $std_obj,
+        value_text|sandbox_multi|db_object_multi $result
+    ): value_text|sandbox_multi|db_object_multi
+    {
+        parent::delta($std_obj, $result);
+        if ($std_obj->txt_val !== $this->txt_val) {
+            $result->txt_val = $this->txt_val;
+        }
+        return $result;
+    }
+
+
+    /*
+     * modify
+     */
+
+    /**
+     * fill this sandbox object based on the given object
+     * if the given description is not set (null) the description is not removed
+     * if the given description is an empty string (not null), the description is removed
+     *
+     * @param value_text|sandbox_multi|db_object_multi $obj sandbox object with the values that should be updated e.g. based on the import
+     * @param user $usr_req the user who has requested the fill
+     * @return user_message a warning in case of a conflict e.g. due to a missing change time
+     */
+    function fill(value_text|sandbox_multi|db_object_multi $obj, user $usr_req): user_message
+    {
+        $msg = parent::fill($obj, $usr_req);
+        if ($this->txt_val === null and $obj->txt_val != null) {
+            $this->txt_val = $obj->txt_val;
+        }
+        return $msg;
     }
 
 

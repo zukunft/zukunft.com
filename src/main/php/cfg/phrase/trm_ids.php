@@ -30,7 +30,7 @@
   
 */
 
-namespace cfg\phrase;
+namespace Zukunft\ZukunftCom\main\php\cfg\phrase;
 
 /**
  * helper class to make sure that
@@ -52,5 +52,18 @@ class trm_ids
     function count(): int
     {
         return (count($this->lst));
+    }
+
+    function is_empty(): bool
+    {
+        if (is_null($this->lst)) {
+            return true;
+        } else {
+            if (count($this->lst) == 0) {
+                return true;
+            } else {
+                return false;
+            }
+        }
     }
 }

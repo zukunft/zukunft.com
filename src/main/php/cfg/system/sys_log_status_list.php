@@ -2,8 +2,8 @@
 
 /*
 
-    model/system/system_error_log_status_list.php - list of the system log statuus
-    ---------------------------------------------
+    model/system/sys_log_status_list.php - list of the system log statuum
+    ------------------------------------
 
     This file is part of zukunft.com - calc with words
 
@@ -29,35 +29,31 @@
   
 */
 
-namespace cfg\system;
+namespace Zukunft\ZukunftCom\main\php\cfg\system;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
-include_once paths::MODEL_SYSTEM . 'sys_log_type.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_level.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
 include_once paths::DB . 'sql_db.php';
-include_once paths::SHARED_ENUM . 'sys_log_statuus.php';
+include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
 
-use cfg\helper\type_list;
-use cfg\helper\type_object;
-use shared\enum\sys_log_statuus;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 
 class sys_log_status_list extends type_list
 {
 
     /**
-     * adding the system log stati used for unit tests to the dummy list
-     *  TODO Prio 3: load from csv
+     * fill the list for the unit tests from db_code_links/sys_log_statuum.csv,
+     * so that the unit tests use the same ids, names and actions as the database
      */
     function load_dummy(): void
     {
-        parent::load_dummy();
-        $type = new type_object(sys_log_statuus::OPEN, sys_log_statuus::OPEN, '', 2);
-        $this->add($type);
-        $type = new type_object(sys_log_statuus::CLOSED, sys_log_statuus::CLOSED, '', 3);
-        $this->add($type);
+        $this->load_from_csv_resource();
     }
 
     /**
@@ -65,7 +61,7 @@ class sys_log_status_list extends type_list
      */
     function default_id(): int
     {
-        return parent::id(sys_log_statuus::OPEN);
+        return parent::id(sys_log_statuum::OPEN);
     }
 
 }

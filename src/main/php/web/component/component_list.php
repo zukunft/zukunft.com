@@ -2,8 +2,8 @@
 
 /*
 
-    component_list_dsp.php - a list function to create the HTML code to display a view component list
-    ---------------------
+    web/component/component_list.php - a list function to create the HTML code to display a view component list
+    --------------------------------
 
     This file is part of zukunft.com - calc with words
 
@@ -29,19 +29,22 @@
 
 */
 
-namespace html\component;
+namespace Zukunft\ZukunftCom\main\php\web\component;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'list_dsp.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+include_once html_paths::SANDBOX . 'sandbox_list_named.php';
 include_once html_paths::COMPONENT . 'component_exe.php';
+include_once html_paths::HELPER . 'config.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::SHARED_CONST . 'views.php';
 
-use html\sandbox\list_dsp;
-use html\component\component_exe as component;
-use html\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_list_named;
+use Zukunft\ZukunftCom\main\php\web\component\component_exe as component;
+use Zukunft\ZukunftCom\main\php\web\helper\config;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 
-class component_list extends list_dsp
+class component_list extends sandbox_list_named
 {
 
     /*
@@ -58,57 +61,63 @@ class component_list extends list_dsp
         return parent::api_mapper_list($json_array, new component());
     }
 
+
+    /*
+     * display
+     */
+
+    /**
+     * the component names with a link to each component as a comma separated list, sorted by
+     * the position of the component in the view, so the list matches the page layout order
+     * (unlike the name-sorted parent, because for the components of a view the position order
+     * is the meaningful one)
+     *
+     * @param array $url_arr the url parameters of the calling page, which become the back part of the links
+     * @param int $limit the max number of component names to add to the list
+     *                   (untyped like in the parent, because php does not allow a child
+     *                   to add a type to an untyped parent parameter)
+     * @param int|string $msk_id the id or the code id of the view used to show a single component
+     * @return string the linked component names
+     */
+    function name_link(
+        array  $url_arr = [],
+        $limit = config::LIMIT_NAME_LIST,
+        int|string $msk_id = views::COMPONENT
+    ): string
+    {
+        $names = [];
+        foreach ($this->sorted_by_position() as $cmp) {
+            if (count($names) < $limit) {
+                $names[] = $cmp->name_link($url_arr, '', $msk_id);
+            }
+        }
+        return implode(', ', $names);
+    }
+
+    /**
+     * the components sorted by the position in the view and by the name for the components
+     * that share a position, so the html order never depends on the api row order
+     * (see docs/llm/frontend.md); used by the name list and the component table of a view
+     *
+     * @return array of component objects in the layout order of the view
+     */
+    function sorted_by_position(): array
+    {
+        $lst = $this->lst();
+        usort($lst, fn(component $a, component $b) => $a->position <=> $b->position
+            ?: strcmp($a->name() ?? '', $b->name() ?? ''));
+        return $lst;
+    }
+
     /*
      * load
      */
 
-    function load_by_view_id(int $id): bool
+    function load_by_view_id(int $id, user_message $msg): bool
     {
         $url = '';
         return true;
 
-    }
-
-
-
-    /*
-     * base
-     */
-
-    /**
-     * @return string with a list of the component names with html links
-     * ex. names_linked
-     */
-    function name_tip(): string
-    {
-        $components = array();
-        foreach ($this->lst() as $cmp) {
-            $components[] = $cmp->name_tip();
-        }
-        return implode(', ', $components);
-    }
-
-    /**
-     * @param string $back the back trace url for the undo functionality
-     * @return string with a list of the component names with html links
-     * ex. names_linked
-     */
-    function name_link(string $back = ''): string
-    {
-        return implode(', ', $this->names_linked($back));
-    }
-
-    /**
-     * @param string $back the back trace url for the undo functionality
-     * @return array with a list of the component names with html links
-     */
-    private function names_linked(string $back = ''): array
-    {
-        $result = array();
-        foreach ($this->lst() as $cmp) {
-            $result[] = $cmp->name_link($back);
-        }
-        return $result;
     }
 
 }

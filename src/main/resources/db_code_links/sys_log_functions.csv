@@ -1,0 +1,12 @@
+sys_log_function_id, sys_log_function_name, code_id, description
+1, 'no function name detected', 'no function name detected', 'fallback value if the function name is missing'
+2, 'cfg/system/sys_log', 'cfg/system/sys_log', 'for errors on the system log functions itself'
+3, 'Import system configuration', 'import_base_config', 'Import the default system and user configuration'
+4, 'Import pod configuration', 'import_pod_config', 'Import the default pod configuration'
+5, 'Import test configuration', 'import_test_config', 'Import the configuration for system consistency tests'
+6, 'api/config', 'api/config', 'request the configuration via api'
+7, 'cfg/application', 'cfg/application', 'fallback entry to log system errors'
+8, 'cfg/helper/config_numbers', 'cfg/helper/config_numbers', 'loader for the system and user configuration'
+9, 'Import sample view data', 'import_sample_view_data', 'Import the sample view test data used by the view unit tests'
+10, 'Import use case data', 'import_use_case_data', 'Import the use case data as the last step of the db setup'
+11, 'user_login_failed', 'user_login_failed', 'a login with a wrong password or an unknown user name'

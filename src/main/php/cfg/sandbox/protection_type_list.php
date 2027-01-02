@@ -5,6 +5,7 @@
     model/sandbox/protection_type_list.php - a database based enum list for the data protection types
     --------------------------------------
 
+    $ptc_typ is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -30,16 +31,16 @@
   
 */
 
-namespace cfg\sandbox;
+namespace Zukunft\ZukunftCom\main\php\cfg\sandbox;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_list.php';
-include_once paths::SHARED_TYPES . 'protection_type.php';
+include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::MODEL_SANDBOX . 'protection_type.php';
 
-use cfg\helper\type_list;
-use shared\types\protection_type as protect_type_shared;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\protection_types as protect_type_shared;
 
 class protection_type_list extends type_list
 {

@@ -30,44 +30,51 @@
 
 */
 
-namespace unit_write;
+namespace Zukunft\ZukunftCom\test\php\unit_write;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\web\element\element;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 include_once paths::SHARED_TYPES . 'verbs.php';
-
-use html\element\element;
-use shared\api;
-use shared\const\formulas;
-use shared\const\views;
-use shared\const\words;
-use shared\types\verbs;
-use test\test_cleanup;
 
 class element_write_tests
 {
 
     function run(test_cleanup $t): void
     {
-        global $vrb_cac;
+        global $sys;
 
-        $back = 0;
+        // init
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
 
-        $t->header('Test the formula element class (classes/element.php)');
+        // start the test section (ts)
+        $ts = 'db write formula element ';
+        $t->header($ts);
 
-        $t->subheader('prepare formula element write');
-        $wrd_total = $t->test_word(words::TEST_TOTAL);
-        $frm_sector = $t->test_formula(formulas::SYSTEM_TEST_SECTOR, formulas::SYSTEM_TEST_SECTOR_EXP);
+        $t->subheader($ts . 'prepare');
+        $wrd_total = $t_db->test_word($msg, word_names::TEST_TOTAL);
+        $frm_sector = $t_db->test_formula($msg, formula_names::SYSTEM_TEST_SECTOR, formula_names::SYSTEM_TEST_SECTOR_EXP);
 
         // load increase formula for testing
-        $frm = $t->load_formula(formulas::SYSTEM_TEST_SECTOR);
-        $exp = $frm->expression();
-        $elm_lst = $exp->element_list();
+        $frm = $t_db->load_formula(formula_names::SYSTEM_TEST_SECTOR);
+        $exp = $frm->expression($msg);
+        $elm_lst = $exp->element_list($msg);
 
         // get the test word ids
-        $wrd_country = $t->load_word(words::COUNTRY);
-        $wrd_canton = $t->load_word(words::CANTON);
-        $vrb_id = $vrb_cac->id(verbs::CAN_CONTAIN);
+        $wrd_country = $t_db->load_word($msg, words::COUNTRY);
+        $wrd_canton = $t_db->load_word($msg, word_names::CANTON);
+        $vrb_id = $sys->typ_lst->vrb->id(verbs::CAN_CONTAIN);
 
         if (isset($elm_lst)) {
             $pos = 0;
@@ -76,90 +83,99 @@ class element_write_tests
                 if ($elm->obj == null) {
                     log_err('object of formula element ' . $elm->dsp_id() . ' missing');
                 } else {
-                    $elm->load_obj_by_id($elm->obj->id(), $elm->type);
+                    $elm->load_obj_by_id($elm->obj->id, $msg, $elm->type());
                 }
 
                 $result = $elm->dsp_id();
                 if ($pos == 0) {
-                    $target = 'word "Country" (' . $wrd_country->id() . ') for user 3 (zukunft.com system test)';
+                    $target = 'word "country" (' . $wrd_country->id . ') for user 3 (zukunft.com system test)';
                 } elseif ($pos == 1) {
                     $target = 'verb "can be used as a differentiator for" (' . $vrb_id . ') for user 3 (zukunft.com system test)';
                 } elseif ($pos == 2) {
-                    $target = 'word "Canton" (' . $wrd_canton->id() . ') for user 3 (zukunft.com system test)';
+                    $target = 'word "canton" (' . $wrd_canton->id . ') for user 3 (zukunft.com system test)';
                 } elseif ($pos == 3) {
-                    $target = 'word "System Test Word Total" (' . $wrd_total->id() . ') for user 3 (zukunft.com system test)';
+                    $target = 'word "System Test Word Total" (' . $wrd_total->id . ') for user 3 (zukunft.com system test)';
                 }
-                $t->display('element->dsp_id', $target, $result);
+                $t->assert('element->dsp_id', $result, $target);
 
                 $result = $elm->name();
                 if ($pos == 0) {
-                    $target = 'Country';
+                    $target = 'country';
                 } elseif ($pos == 1) {
                     $target = 'can be used as a differentiator for';
                 } elseif ($pos == 2) {
-                    $target = 'Canton';
+                    $target = 'canton';
                 } elseif ($pos == 3) {
                     $target = 'System Test Word Total';
                 }
-                $t->display('element->dsp_id', $target, $result);
+                $t->assert('element->dsp_id', $result, $target);
 
-                $elm_dsp = new element($elm->api_json());
-                $result = $elm_dsp->link($back);
-                $url = '<a href="/http/view.php?' . api::URL_VAR_MASK . '=' . views::WORD_ID . '&' . api::URL_VAR_ID . '=';
+                $elm_ui = new element($elm->api_json());
+                $result = $elm_ui->link([]);
+                $url = '<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::WORD_ID . '&amp;' . url_var::ID . '=';
+                // the title of a word link is its description, so the test word without one has no title
                 if ($pos == 0) {
-                    $target = $url . $wrd_country->id() . '&back=0" title="Country">Country</a>';
+                    $target = $url . $wrd_country->id . '" title="' . $wrd_country->get_description() . '">country</a>';
                 } elseif ($pos == 1) {
                     $target = 'can be used as a differentiator for';
                 } elseif ($pos == 2) {
-                    $target = $url . $wrd_canton->id() . '&back=0" title="Canton">Canton</a>';
+                    $target = $url . $wrd_canton->id . '" title="' . $wrd_canton->get_description() . '">canton</a>';
                 } elseif ($pos == 3) {
-                    $target = $url . $wrd_total->id() . '&back=0" title="System Test Word Total">System Test Word Total</a>';
+                    $target = $url . $wrd_total->id . '">System Test Word Total</a>';
                 }
-                $t->display('element->dsp_id', $target, $result);
+                $t->assert('element->link', $result, $target);
 
                 $pos++;
             }
         } else {
             $result = 'formula element list not set';
             $target = '';
-            $t->display('expression->element_lst', $target, $result);
+            $t->assert('expression->element_lst', $result, $target);
         }
 
-        $t->subheader('cleanup formula element write');
-        $frm_sector->del();
-        $wrd_total->del();
+        $t->subheader($ts . 'cleanup formula element write');
+        $msg->reset(true);
+        $msg->usr = $t->usr1;
+        $frm_sector->del($msg);
+        $wrd_total->del($msg);
 
     }
 
     function run_list(test_cleanup $t): void
     {
 
-        $back = 0;
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
 
-        $t->header('Test the formula element list class (classes/element_list.php)');
+        // start the test section (ts)
+        $ts = 'db write formula element list ';
+        $t->header($ts);
 
-        $t->subheader('prepare formula element write');
-        $wrd_total = $t->test_word(words::TEST_TOTAL);
-        $frm_sector = $t->test_formula(formulas::SYSTEM_TEST_SECTOR, formulas::SYSTEM_TEST_SECTOR_EXP);
+        $t->subheader($ts . 'prepare');
+        $wrd_total = $t_db->test_word($msg, word_names::TEST_TOTAL);
+        $frm_sector = $t_db->test_formula($msg, formula_names::SYSTEM_TEST_SECTOR, formula_names::SYSTEM_TEST_SECTOR_EXP);
 
         // load increase formula for testing
-        $frm = $t->load_formula(formulas::SYSTEM_TEST_SECTOR);
-        $exp = $frm->expression();
-        $elm_lst = $exp->element_list();
+        $frm = $t_db->load_formula(formula_names::SYSTEM_TEST_SECTOR);
+        $trm_lst = $frm->load_terms($msg);
+        $exp = $frm->expression($msg, $trm_lst);
+        $elm_lst = $exp->element_list($msg, $trm_lst);
 
         if (!$elm_lst->is_empty()) {
             $result = $elm_lst->name();
-            $target = '"Country","can be used as a differentiator for","Canton","System Test Word Total"';
+            $target = '"country","can be used as a differentiator for","canton","System Test Word Total"';
             $t->dsp_contains(', element_list->dsp_id', $target, $result);
         } else {
             $result = 'formula element list not set';
             $target = '';
-            $t->display('element_list->dsp_id', $target, $result);
+            $t->assert('element_list->dsp_id', $result, $target);
         }
 
-        $t->subheader('cleanup formula element write');
-        $frm_sector->del();
-        $wrd_total->del();
+        $t->subheader($ts . 'cleanup');
+        $msg->reset(true);
+        $msg->usr = $t->usr1;
+        $frm_sector->del($msg);
+        $wrd_total->del($msg);
 
     }
 

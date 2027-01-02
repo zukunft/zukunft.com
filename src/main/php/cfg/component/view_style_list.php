@@ -2,8 +2,8 @@
 
 /*
 
-    model/view/view_style_list.php - to define the view or component style e.g. the number of columns to use
-    ------------------------------
+    model/component/view_style_list.php - to define the view or component style e.g. the number of columns to use
+    -----------------------------------
 
     This file is part of zukunft.com - calc with words
 
@@ -29,35 +29,27 @@
   
 */
 
-namespace cfg\component;
+namespace Zukunft\ZukunftCom\main\php\cfg\component;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::SHARED_TYPES . 'component_type.php';
+include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'view_styles.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_COMPONENT . 'component_type.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
-include_once paths::MODEL_HELPER . 'type_object.php';
 
-use shared\types\view_styles;
-use cfg\helper\type_list;
-use cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 
 class view_style_list extends type_list
 {
 
     /**
-     * adding the view component types used for unit tests to the dummy list
+     * fill the list for the unit tests with the styles of the csv file that also fills the database
      */
     function load_dummy(): void {
-        parent::load_dummy();
-        foreach (view_styles::TEST_TYPES as $cmp_typ) {
-            $code_id = $cmp_typ[0];
-            $id = $cmp_typ[1];
-            $type = new type_object($code_id, $code_id, '', $id);
-            $this->add($type);
-        }
+        parent::load_from_csv_resource();
     }
 
     /**

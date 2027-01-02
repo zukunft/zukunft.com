@@ -30,30 +30,33 @@
 
 */
 
-namespace cfg\system;
+namespace Zukunft\ZukunftCom\main\php\cfg\system;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::MODEL_SYSTEM . 'base_list.php';
+include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_SYSTEM . 'list_db_write.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_par.php';
 //include_once paths::MODEL_IMPORT . 'import.php';
+include_once paths::MODEL_SYSTEM . 'ip_range_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Translator.php';
 
-use cfg\db\sql_db;
-use cfg\db\sql_par;
-use cfg\import\import;
-use cfg\user\user_message;
-use shared\const\triples;
-use shared\const\words;
-use shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 
-class ip_range_list extends base_list
+class ip_range_list extends list_db_write
 {
     /*
      * modify
@@ -63,11 +66,17 @@ class ip_range_list extends base_list
      * add an ip range to the list
      *
      * @param ip_range $range the ip range that should be added to the list
+     * @param bool $allow_duplicates true if the list can contain the same entry twice e.g. for the components
+     * * @param user_message $msg to report which entry is double
      * @return bool true if the object has been added
      */
-    function add(ip_range $range): bool
+    function add(
+        ip_range     $range,
+        user_message $msg,
+        bool         $allow_duplicates = false
+    ): bool
     {
-        return parent::add_obj($range)->is_ok();
+        return parent::add_obj($range, $allow_duplicates, $msg);
     }
 
     /*
@@ -78,7 +87,7 @@ class ip_range_list extends base_list
      * create an SQL statement to retrieve the all active ip ranges from the database
      *
      * @param sql_db $db_con the db connection object as a function parameter for unit testing
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_obj_vars(sql_db $db_con): sql_par
     {
@@ -87,8 +96,8 @@ class ip_range_list extends base_list
 
         $db_con->set_class(ip_range::class);
         $db_con->set_name($qp->name);
-        $db_con->set_fields(ip_range::FLD_NAMES);
-        $db_con->set_where_id(ip_range::FLD_ACTIVE, sql_db::VAL_BOOL_TRUE);
+        $db_con->set_fields(ip_range_db::FLD_NAMES);
+        $db_con->set_where_id(ip_range_db::FLD_ACTIVE, sql_db::VAL_BOOL_TRUE);
         $qp->sql = $db_con->select_all();
         $qp->par = $db_con->get_par();
 
@@ -100,19 +109,22 @@ class ip_range_list extends base_list
      *
      * @return true if at least one ip range has been loaded
      */
-    function load(): bool
+    function load(user_message $msg): bool
     {
         global $db_con;
         $result = false;
 
         $qp = $this->load_sql_obj_vars($db_con);
-        $ip_lst = $db_con->get($qp);
-        foreach ($ip_lst as $db_row) {
-            $ip = new ip_range();
-            $ip->row_mapper($db_row);
-            if ($ip->id() > 0) {
-                $this->add($ip);
-                $result = true;
+        $ip_lst = $db_con->get($qp, $msg, 'ip range list');
+        if (is_array($ip_lst)) {
+            foreach ($ip_lst as $db_row) {
+                $ip = new ip_range();
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($ip->row_mapper($db_row, $row_msg)) {
+                    $this->add($ip, $row_msg);
+                    $result = true;
+                }
+                $msg->merge($row_msg);
             }
         }
 
@@ -154,25 +166,29 @@ class ip_range_list extends base_list
     /**
      * store all ip ranges from this list in the database using grouped calls of predefined sql functions
      *
+     * @param user_message $msg the message object that is enriched in case something went wrong to show the user the problem and the suggested solutions
      * @param import $imp the import object with the estimate of the total save time
-     * @return user_message
+     * @return bool true if everything has been fine
      */
-    function save(import $imp): user_message
+    function save(user_message $msg, import $imp): bool
     {
         global $cfg;
 
-        $usr_msg = new user_message();
-
-        $load_per_sec = $cfg->get_by([words::IP_RANGES, words::LOAD, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], 1);
-        $upd_per_sec = $cfg->get_by([words::IP_RANGES, words::UPDATE, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], 1);
+        $load_per_sec = $cfg->get_by([words::IP_RANGES, words::LOAD, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_PER_SEC);
+        $upd_per_sec = $cfg->get_by([words::IP_RANGES, words::UPDATE, triples::OBJECTS_PER_SECOND, triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_PER_SEC);
 
         if ($this->is_empty()) {
-            $usr_msg->add_info_id(msg_id::IP_LIST_EMPTY);
+            $msg->add_info_id(msg_id::IP_LIST_EMPTY);
         } else {
 
-            // TODO replace this slow temp solution with the proper block saving like indicated in the comment below
+            // TODO Prio 2 replace this slow temp solution with the proper block saving like indicated in the comment below
             foreach ($this->lst() as $ip) {
-                $usr_msg->add($ip->save());
+                // for each item of a list an empty user_message statement should be used
+                // so that an issue in one item does not prevent other item from being saved
+                $ip_usr_msg = $msg->clone_reset();
+                $ip->save($ip_usr_msg);
+                // collect the user message for a consolidated list for the user
+                $msg->merge($ip_usr_msg);
             }
 
             /*
@@ -187,13 +203,13 @@ class ip_range_list extends base_list
             $usr_msg->add($this->insert($db_lst, true, $imp, ip_range::class));
 
             // create any missing sql update functions and update the ip ranges
-            // TODO create a test that fields not included in the import message are not updated, but e.g. an empty description is updated
-            // TODO create blocks of update function calls
+            // TODO Prio 2 create a test that fields not included in the import message are not updated, but e.g. an empty description is updated
+            // TODO Prio 2 create blocks of update function calls
             $usr_msg->add($this->update($db_lst, true, $imp, ip_range::class, $upd_per_sec));
             */
         }
 
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
 

@@ -23,21 +23,28 @@
     To contact the authors write to:
     Timon Zielonka <timon@zukunft.com>
 
-    Copyright (c) 1995-2025 zukunft.com AG, Zurich
+    Copyright (c) 1995-2026 zukunft.com AG, Zurich
     Heang Lor <heang@zukunft.com>
 
     http://zukunft.com
 
 */
 
-namespace shared\enum;
+namespace Zukunft\ZukunftCom\main\php\shared\enum;
 
 enum change_actions: string
 {
 
     // the basic change types that are logged
-    const ADD = 'add';
-    const UPDATE = 'update';
-    const DELETE = 'del';
+    const string SHOW = 'show';
+    const string ADD = 'add';
+    const int ADD_ID = 1;
+    const string ADD_NAME = 'add';
+    const string ADD_COM = '';
+    const string UPDATE = 'update';
+    const string DELETE = 'del';
+    const string SUB = 'sub'; // a sub part of another view?
+    const string STEP = 'step'; // a process step that does only indirect updates an object e.g. the login form
+    const string SEARCH = 'search'; // a form for interactive and complex object selection
 
 }

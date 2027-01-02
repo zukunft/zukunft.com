@@ -1,5 +1,6 @@
 {
   "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2024-03-26 19:58:00",
   "user": "zukunft.com system batch job",
   "selection": [
@@ -7,22 +8,12 @@
   ],
   "words": [
     {
-      "name": "second",
-      "description": "The second is defined by taking the fixed numerical value of the caesium frequency, ΔνCs, the unperturbed ground-state hyperfine transition frequency of the caesium 133 atom, to be 9192631770 when expressed in the unit Hz, which is equal to s−1.",
-      "plural": "seconds",
-      "type": "measure",
-      "protection": "admin_protection",
-      "refs": [
-        {
-          "name": "Second",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "second"
     },
     {
       "name": "hertz",
       "description": "The hertz (symbol: Hz) is the unit of frequency in the International System of Units (SI), often described as being equivalent to one event (or cycle) per second",
-      "type": "measure",
+      "type": "measure_unit",
       "protection": "admin_protection",
       "refs": [
         {
@@ -33,7 +24,7 @@
     },
     {
       "name": "problem",
-      "comment": "A problem is if someone is getting unhappy. This can be measured with \"happy time points\".",
+      "description": "A problem is if someone is getting unhappy. This can be measured with \"happy time points\".",
       "refs": [
         {
           "name": "Problem_solving",
@@ -43,7 +34,6 @@
     },
     {
       "name": "global",
-      "comment": "here more a something that effects all people on earth (wikipedia does not really match)",
       "refs": [
         {
           "name": "Globalization",
@@ -52,17 +42,7 @@
       ]
     },
     {
-      "name": "solution",
-      "refs": [
-        {
-          "name": "Problem solving",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q730920",
-          "type": "wikidata"
-        }
-      ]
+      "name": "solution"
     },
     {
       "name": "climate",
@@ -81,7 +61,7 @@
       "name": "warm",
       "refs": [
         {
-          "name": "heating",
+          "name": "Heating",
           "type": "wikipedia"
         },
         {
@@ -97,19 +77,6 @@
       "name": "warmer"
     },
     {
-      "name": "climate",
-      "refs": [
-        {
-          "name": "Climate",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q7937",
-          "type": "wikidata"
-        }
-      ]
-    },
-    {
       "name": "System Test Word"
     },
     {
@@ -122,7 +89,7 @@
       "from": "problem",
       "verb": "can be",
       "to": "global",
-      "comment": "here more a personal issue (wikipedia does not really match)",
+      "description": "here more a personal issue (wikipedia does not really match)",
       "refs": [
         {
           "name": "List_of_global_issues",
@@ -160,14 +127,14 @@
       "from": "hertz",
       "verb": "per",
       "to": "second",
-      "type": "measure",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
       "name": "Hz/s",
       "verb": "is alias of",
       "to": "hertz per second",
-      "type": "measure",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {

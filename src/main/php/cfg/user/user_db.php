@@ -5,10 +5,10 @@
     model/user/user.php - a person who uses zukunft.com
     -------------------
 
-    TODO make sure that no right gain is possible
-    TODO move the non functional user parameters to hidden words to be able to reuse the standard view functionality
-    TODO log the access attempts to objects with a restricted access
-    TODO build a process so that a user can request access to an object with restricted access
+    TODO Prio 1 make sure that no right gain is possible
+    TODO Prio 2 move the non functional user parameters to hidden words to be able to reuse the standard view functionality
+    TODO Prio 2 log the access attempts to objects with a restricted access
+    TODO Prio 2 build a process so that a user can request access to an object with restricted access
 
     if a user has done 3 value edits he can add new values (adding a word to a value also creates a new value)
     if a user has added 3 values and at least one is accepted by another user, he can add words and formula and he must have a valid email
@@ -59,29 +59,39 @@
   
 */
 
-namespace cfg\user;
+namespace Zukunft\ZukunftCom\main\php\cfg\user;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_field_default.php';
 include_once paths::DB . 'sql_field_type.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'triple_fields.php';
+include_once paths::MODEL_VERB . 'verb_db.php';
+//include_once paths::MODEL_HELPER . 'type_object.php';
 //include_once paths::MODEL_REF . 'source.php';
+//include_once paths::MODEL_VERB . 'verb.php';
 //include_once paths::MODEL_WORD . 'triple.php';
 //include_once paths::MODEL_WORD . 'triple_db.php';
 //include_once paths::MODEL_VIEW . 'view.php';
 
-use cfg\db\sql_db;
-use cfg\helper\db_object_seq_id;
-use cfg\db\sql;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\ref\source;
-use cfg\word\triple;
-use cfg\view\view;
-use cfg\word\triple_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_db;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 
 class user_db extends db_object_seq_id
 {
@@ -90,116 +100,144 @@ class user_db extends db_object_seq_id
      * db const
      */
 
-    // TODO move to user_db class like word_db
+    // TODO Prio 2 move to user_db class like word_db
     // database fields and comments only used for user
     // *_COM: the description of the field
     // *_SQL_TYP is the sql data type used for the field
-    const FLD_ID = 'user_id'; // also the field name for foreign keys
-    const FLD_ID_SQL_TYP = sql_field_type::INT;
+    const string FLD_ID = 'user_id'; // also the field name for foreign keys
+    const sql_field_type FLD_ID_SQL_TYP = sql_field_type::INT;
     // fields for the main logon
-    const FLD_NAME_COM = 'the user name unique for this pod';
-    const FLD_NAME = 'user_name';
-    const FLD_IP_ADDR_COM = 'all users a first identified with the ip address';
-    const FLD_IP_ADDR = 'ip_address';
-    const FLD_PASSWORD_COM = 'the hash value of the password';
-    const FLD_PASSWORD = 'password';
+    const string FLD_NAME_COM = 'the user name unique for this pod';
+    const string FLD_NAME = 'user_name';
+    const string FLD_IP_ADDR_COM = 'all users a first identified with the ip address';
+    const string FLD_IP_ADDR = 'ip_address';
+    const string FLD_PASSWORD_COM = 'the hash value of the password';
+    const string FLD_PASSWORD = 'password';
     // description and type
-    const FLD_DESCRIPTION_COM = 'for system users the description to explain the profile to human users';
-    const FLD_CODE_ID_COM = 'to select e.g. the system batch user';
-    const FLD_CODE_ID = 'code_id';
-    const FLD_PROFILE_COM = 'to define the user roles and read and write rights';
-    const FLD_PROFILE = 'user_profile_id';
-    const FLD_TYPE_ID_COM = 'to set the confirmation level of a user';
-    const FLD_TYPE_ID = 'user_type_id';
-    const FLD_EXCLUDED_COM = 'true if the user is deactivated but cannot be deleted due to log entries';
-    const FLD_LEVEL_COM = 'the access right level to prevent not permitted right gaining';
-    const FLD_LEVEL = 'right_level';
+    const string FLD_DESCRIPTION_COM = 'for system users the description to explain the profile to human users';
+    const string FLD_PROFILE_COM = 'to define the user roles and read and write rights';
+    const string FLD_PROFILE = 'user_profile_id';
+    const string FLD_CODE_ID_COM = 'to select e.g. the system batch user';
+    const string FLD_TYPE_ID_COM = 'to set the confirmation level of a user';
+    const string FLD_TYPE_ID = 'user_type_id';
+    const string FLD_EXCLUDED_COM = 'true if the user is deactivated but cannot be deleted due to log entries';
+    const string FLD_LEVEL_COM = 'the access right level to prevent not permitted right gaining';
+    const string FLD_LEVEL = 'right_level';
     // online verification
-    const FLD_EMAIL_COM = 'the primary email for verification';
-    const FLD_EMAIL = 'email';
-    const FLD_EMAIL_STATUS_COM = 'if the email has been verified or if a password reset has been send';
-    const FLD_EMAIL_STATUS = 'email_status';
-    const FLD_EMAIL_ALT_COM = 'an alternative email for account recovery';
-    const FLD_EMAIL_ALT = 'email_alternative';
-    const FLD_TWO_FACTOR_ID = 'mobile_number';
-    const FLD_TWO_FACTOR_STATUS = 'mobile_status';
-    const FLD_ACTIVATION_KEY = 'activation_key';
-    const FLD_ACTIVATION_TIMEOUT = 'activation_timeout';
+    const string FLD_EMAIL_COM = 'the primary email for verification';
+    const string FLD_EMAIL = 'email';
+    const string FLD_EMAIL_STATUS_COM = 'if the email has been verified or if a password reset has been send';
+    const string FLD_EMAIL_STATUS = 'email_status';
+    const string FLD_EMAIL_ALT_COM = 'an alternative email for account recovery';
+    const string FLD_EMAIL_ALT = 'email_alternative';
+    const string FLD_TWO_FACTOR_ID = 'mobile_number';
+    const string FLD_TWO_FACTOR_STATUS = 'mobile_status';
+    const string FLD_ACTIVATION_KEY = 'activation_key';
+    const string FLD_ACTIVATION_TIMEOUT = 'activation_timeout';
     // offline verification
-    const FLD_FIRST_NAME = 'first_name';
-    const FLD_LAST_NAME = 'last_name';
-    const FLD_NAME_TRIPLE_COM = 'triple that contains e.g. the given name, family name, selected name or title of the person';
-    const FLD_NAME_TRIPLE_ID = 'name_triple_id';
-    const FLD_GEO_TRIPLE_COM = 'the post address with street, city or any other form of geo location for physical transport';
-    const FLD_GEO_TRIPLE_ID = 'geo_triple_id';
-    const FLD_GEO_STATUS = 'geo_status_id';
-    const FLD_OFFICIAL_ID_COM = 'e.g. the number of the passport';
-    const FLD_OFFICIAL_ID = 'official_id';
-    const FLD_OFFICIAL_TYPE_ID = 'official_id_type';
-    const FLD_OFFICIAL_ID_STATUS = 'official_id_status';
+    const string FLD_FIRST_NAME = 'first_name';
+    const string FLD_LAST_NAME = 'last_name';
+    const string FLD_NAME_TRIPLE_COM = 'triple that contains e.g. the given name, family name, selected name or title of the person';
+    const string FLD_NAME_TRIPLE_ID = 'name_triple_id';
+    const string FLD_GEO_TRIPLE_COM = 'the post address with street, city or any other form of geo location for physical transport';
+    const string FLD_GEO_TRIPLE_ID = 'geo_triple_id';
+    const string FLD_GEO_STATUS = 'geo_status_id';
+    const string FLD_OFFICIAL_ID_COM = 'e.g. the number of the passport';
+    const string FLD_OFFICIAL_ID = 'official_id';
+    const string FLD_OFFICIAL_TYPE_ID = 'official_id_type';
+    const string FLD_OFFICIAL_ID_STATUS = 'official_id_status';
     // settings
-    const FLD_TERM_COM = 'the last term that the user had used';
-    const FLD_TERM = 'term_id';
-    const FLD_VIEW_COM = 'the last mask that the user has used';
-    const FLD_VIEW = 'view_id';
-    const FLD_SOURCE_COM = 'the last source used by this user to have a default for the next value';
-    const FLD_SOURCE = 'source_id';
-    const FLD_STATUS_COM = 'e.g. to exclude inactive users';
-    const FLD_STATUS = 'user_status_id';
-    const FLD_CREATED = 'created';
-    const FLD_LAST_LOGIN = 'last_login';
-    const FLD_LAST_LOGOUT = 'last_logoff';
+    const string FLD_TERM_COM = 'the last term that the user had used';
+    const string FLD_TERM = 'term_id';
+    const string FLD_VIEW_COM = 'the last mask that the user has used';
+    const string FLD_SOURCE_COM = 'the last source used by this user to have a default for the next value';
+    const string FLD_SOURCE = 'source_id';
+    const string FLD_VERB_COM = 'the last verb used by this user to have a default for the next triple';
+    const string FLD_VERB = verb_db::FLD_ID;
+    // the name that the sql creator gives the foreign key of FLD_VERB, used by the upgrade of db_check
+    const string FK_VERB = 'users_verb_fk';
+    const string FLD_STATUS_COM = 'e.g. to exclude inactive users';
+    const string FLD_STATUS = 'user_status_id';
+    const string FLD_USES_SANDBOX_COM = 'true if the user has changed any data, so the pages for this user cannot be served from the cache of the standard pages';
+    const string FLD_USES_SANDBOX = 'uses_sandbox';
+    const string FLD_CREATED = 'created';
+    const string FLD_LAST_LOGIN = 'last_login';
+    const string FLD_LAST_LOGOUT = 'last_logoff';
 
 
     // database fields used for the user logon process
-    const FLD_DB_NOW = 'NOW() AS db_now';
+    const string FLD_DB_NOW = 'NOW() AS db_now';
 
     // all database field names excluding the id
-    // TODO review and sync with FLD_LST_ALL and move non critical fields to a value_list
-    const FLD_NAMES = array(
+    // TODO Prio 2 review and sync with FLD_LST_ALL and move non critical fields to a value_list
+    const array FLD_NAMES = array(
         self::FLD_NAME,
         self::FLD_IP_ADDR,
-        self::FLD_PASSWORD,
-        sql_db::FLD_DESCRIPTION,
-        sql_db::FLD_CODE_ID,
-        self::FLD_PROFILE,
-        // TODO to be added
-        //self::FLD_TYPE_ID,
-        //self::FLD_LEVEL,
         self::FLD_EMAIL,
-        //self::FLD_EMAIL_STATUS,
-        self::FLD_FIRST_NAME,
-        self::FLD_LAST_NAME,
-        self::FLD_TERM,
-        self::FLD_SOURCE,
+
+        self::FLD_PASSWORD,
         self::FLD_ACTIVATION_KEY,
         self::FLD_ACTIVATION_TIMEOUT,
-        //self::FLD_DB_NOW
+        self::FLD_LAST_LOGIN,
+        self::FLD_LAST_LOGOUT,
+
+        self::FLD_PROFILE,
+        fields::FLD_CODE_ID,
+        self::FLD_TYPE_ID,
+        self::FLD_LEVEL,
+        self::FLD_STATUS,
+        fields::FLD_EXCLUDED,
+
+        self::FLD_CREATED,
+        fields::FLD_DESCRIPTION,
+        self::FLD_FIRST_NAME,
+        self::FLD_LAST_NAME,
+
+        self::FLD_TERM,
+        fields::FLD_VIEW,
+        self::FLD_SOURCE,
+        self::FLD_VERB,
+        self::FLD_USES_SANDBOX,
+
+        // TODO Prio 2 to be added
+        //self::FLD_EMAIL_STATUS,
     );
+    // the fields that the read user of the database cannot read (db_grants_read.sql)
+    const array FLD_NAMES_CRITICAL = [
+        self::FLD_IP_ADDR,
+        self::FLD_EMAIL,
+        self::FLD_PASSWORD,
+        self::FLD_ACTIVATION_KEY,
+        self::FLD_ACTIVATION_TIMEOUT
+    ];
+    // the helper fields of the workflow that only change a suggestion and never a result,
+    // so they are neither logged nor registered as a change field
+    const array FLD_NAMES_HELPER = [self::FLD_VERB];
     // the database field names excluding the id and the fields for logon
-    const FLD_NAMES_LIST = array(
-        sql_db::FLD_CODE_ID,
+    const array FLD_NAMES_LIST = array(
+        fields::FLD_CODE_ID,
         self::FLD_IP_ADDR,
         self::FLD_EMAIL,
         self::FLD_FIRST_NAME,
         self::FLD_LAST_NAME,
         self::FLD_TERM,
+        fields::FLD_VIEW,
         self::FLD_SOURCE,
         self::FLD_PROFILE
     );
 
     // field lists for the table creation
-    const FLD_LST_ALL = array(
+    const array FLD_LST_ALL = array(
         // main logon
         [self::FLD_NAME, sql_field_type::NAME, sql_field_default::NOT_NULL, sql::INDEX, '', self::FLD_NAME_COM],
         [self::FLD_IP_ADDR, sql_field_type::CODE_ID, sql_field_default::NULL, sql::INDEX, '', self::FLD_IP_ADDR_COM],
         [self::FLD_PASSWORD, sql_field_type::NAME, sql_field_default::NULL, '', '', self::FLD_PASSWORD_COM],
         // description and type
-        [sql_db::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_DESCRIPTION_COM],
-        [self::FLD_CODE_ID, sql_field_type::CODE_ID, sql_field_default::NULL, sql::INDEX, '', self::FLD_CODE_ID_COM],
-        [self::FLD_PROFILE, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, user_profile::class, self::FLD_PROFILE_COM],
-        [self::FLD_TYPE_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, user_type::class, self::FLD_TYPE_ID_COM],
-        [sql_db::FLD_EXCLUDED, sql_db::FLD_EXCLUDED_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_EXCLUDED_COM],
+        [fields::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_DESCRIPTION_COM],
+        [fields::FLD_CODE_ID, sql_field_type::CODE_ID, sql_field_default::NULL, sql::INDEX, '', self::FLD_CODE_ID_COM],
+        [self::FLD_PROFILE, sql_field_type::INT_SMALL, sql_field_default::NULL, sql::INDEX, user_profile::class, self::FLD_PROFILE_COM],
+        [self::FLD_TYPE_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, sql::INDEX, user_type::class, self::FLD_TYPE_ID_COM],
+        [fields::FLD_EXCLUDED, sql_db::FLD_EXCLUDED_SQL_TYP, sql_field_default::NULL, '', '', self::FLD_EXCLUDED_COM],
         [self::FLD_LEVEL, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', self::FLD_LEVEL_COM],
         // online verification
         [self::FLD_EMAIL, sql_field_type::NAME, sql_field_default::NULL, '', '', self::FLD_EMAIL_COM],
@@ -212,17 +250,19 @@ class user_db extends db_object_seq_id
         // offline verification
         [self::FLD_FIRST_NAME, sql_field_type::NAME, sql_field_default::NULL, '', '', ''],
         [self::FLD_LAST_NAME, sql_field_type::NAME, sql_field_default::NULL, '', '', ''],
-        [self::FLD_NAME_TRIPLE_ID, sql_field_type::INT, sql_field_default::NULL, '', triple::class, self::FLD_NAME_TRIPLE_COM, triple_db::FLD_ID],
-        [self::FLD_GEO_TRIPLE_ID, sql_field_type::INT, sql_field_default::NULL, '', triple::class, self::FLD_GEO_TRIPLE_COM, triple_db::FLD_ID],
+        [self::FLD_NAME_TRIPLE_ID, sql_field_type::INT, sql_field_default::NULL, '', triple::class, self::FLD_NAME_TRIPLE_COM, triple_fields::FLD_ID],
+        [self::FLD_GEO_TRIPLE_ID, sql_field_type::INT, sql_field_default::NULL, '', triple::class, self::FLD_GEO_TRIPLE_COM, triple_fields::FLD_ID],
         [self::FLD_GEO_STATUS, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', ''],
         [self::FLD_OFFICIAL_ID, sql_field_type::NAME, sql_field_default::NULL, '', '', self::FLD_OFFICIAL_ID_COM],
         [self::FLD_OFFICIAL_TYPE_ID, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', ''],
         [self::FLD_OFFICIAL_ID_STATUS, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', ''],
         // settings
         [self::FLD_TERM, sql_field_type::INT, sql_field_default::NULL, '', '', self::FLD_TERM_COM],
-        [self::FLD_VIEW, sql_field_type::INT, sql_field_default::NULL, '', view::class, self::FLD_VIEW_COM],
+        [fields::FLD_VIEW, sql_field_type::INT, sql_field_default::NULL, '', view::class, self::FLD_VIEW_COM],
         [self::FLD_SOURCE, sql_field_type::INT, sql_field_default::NULL, '', source::class, self::FLD_SOURCE_COM],
-        [self::FLD_STATUS, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', self::FLD_STATUS_COM],
+        [self::FLD_VERB, type_object::FLD_ID_SQL_TYP, sql_field_default::NULL, '', verb::class, self::FLD_VERB_COM],
+        [self::FLD_STATUS, sql_field_type::INT_SMALL, sql_field_default::NULL, '', user_status::class, self::FLD_STATUS_COM],
+        [self::FLD_USES_SANDBOX, sql_field_type::BOOL, sql_field_default::NULL, '', '', self::FLD_USES_SANDBOX_COM],
         [self::FLD_CREATED, sql_field_type::TIME, sql_field_default::TIME_NOT_NULL, '', '', ''],
         [self::FLD_LAST_LOGIN, sql_field_type::TIME, sql_field_default::NULL, '', '', ''],
         [self::FLD_LAST_LOGOUT, sql_field_type::TIME, sql_field_default::NULL, '', '', ''],

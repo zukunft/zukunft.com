@@ -2,8 +2,8 @@
 
 /*
 
-    view_list_dsp.php - a list function to create the HTML code to display a view list
-    -----------------
+    web/view/view_list.php - a list function to create the HTML code to display a view list
+    ----------------------
 
     This file is part of zukunft.com - calc with words
 
@@ -29,38 +29,61 @@
 
 */
 
-namespace html\view;
+namespace Zukunft\ZukunftCom\main\php\web\view;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'list_dsp.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::FORMULA . 'formula.php';
+include_once html_paths::HTML . 'html_selector.php';
+include_once html_paths::HTML . 'rest_call.php';
+include_once html_paths::REF . 'ref.php';
 include_once html_paths::REF . 'source.php';
+include_once html_paths::RESULT . 'result.php';
+include_once html_paths::SANDBOX . 'ListBase.php';
 include_once html_paths::SANDBOX . 'sandbox.php';
+include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::VALUE . 'value.php';
 include_once html_paths::VERB . 'verb.php';
-include_once html_paths::VIEW . 'view.php';
 include_once html_paths::VIEW . 'view.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
-include_once paths::SHARED_TYPES . 'view_styles.php';
-include_once paths::SHARED . 'api.php';
-include_once paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'CombineObject.php';
+include_once html_paths::SHARED_HELPER . 'IdObject.php';
+include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
+include_once html_paths::SHARED_TYPES . 'view_styles.php';
+include_once html_paths::SHARED_TYPES . 'view_types.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\ref\source;
-use html\rest_ctrl;
-use html\sandbox\list_dsp;
-use html\sandbox\sandbox;
-use html\user\user_message;
-use html\verb\verb;
-use html\view\view as view_dsp;
-use html\word\triple;
-use html\word\word;
-use shared\api;
-use shared\const\views;
-use shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\web\formula\formula;
+use Zukunft\ZukunftCom\main\php\web\html\html_selector;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
+use Zukunft\ZukunftCom\main\php\web\ref\ref;
+use Zukunft\ZukunftCom\main\php\web\ref\source;
+use Zukunft\ZukunftCom\main\php\web\result\result;
+use Zukunft\ZukunftCom\main\php\web\sandbox\ListBase;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\web\system\language;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value;
+use Zukunft\ZukunftCom\main\php\web\verb\verb;
+use Zukunft\ZukunftCom\main\php\web\view\view;
+use Zukunft\ZukunftCom\main\php\web\word\triple;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-class view_list extends list_dsp
+class view_list extends ListBase
 {
 
     /*
@@ -74,15 +97,15 @@ class view_list extends list_dsp
      */
     function api_mapper(array $json_array): user_message
     {
-        return parent::api_mapper_list($json_array, new view_dsp());
+        return parent::api_mapper_list($json_array, new view());
     }
 
-    function get_by_code_id(string $code_id): view_dsp
+    function get_by_code_id(string $code_id): view|sandbox|IdObject|TextIdObject|CombineObject|null
     {
-        // TODO use a hash list
-        $result = new view_dsp();
+        // TODO Prio 2 use a hash list
+        $result = new view();
         foreach ($this->lst() as $dsp) {
-            if ($dsp->code_id() == $code_id) {
+            if ($dsp->code_id == $code_id) {
                 $result = $dsp;
             }
         }
@@ -94,13 +117,13 @@ class view_list extends list_dsp
      * load
      */
 
-    function load_by_pattern(string $pattern = '%'): bool
+    function load_by_pattern(user_message $msg, string $pattern = '%'): bool
     {
         $result = false;
 
-        $data = array(api::URL_VAR_PATTERN => $pattern);
-        $rest = new rest_ctrl();
-        $json_body = $rest->api_get(view_list::class, $data);
+        $data = array(url_var::PATTERN => $pattern);
+        $rest = new rest_call();
+        $json_body = $rest->api_get(view_list::class, $data, $msg);
         $this->api_mapper($json_body);
         if (!$this->is_empty()) {
             $result = true;
@@ -114,13 +137,13 @@ class view_list extends list_dsp
      * @param int $id of the component
      * @return bool true if the load has been successful
      */
-    function load_by_component_id(int $id): bool
+    function load_by_component_id(int $id, user_message $msg): bool
     {
         $result = false;
 
-        $data = array(api::URL_VAR_CMP_ID => $id);
-        $rest = new rest_ctrl();
-        $json_body = $rest->api_get(view_base::class, $data);
+        $data = array(url_var::COMPONENT => $id);
+        $rest = new rest_call();
+        $json_body = $rest->api_get(view_base::class, $data, $msg);
         $this->api_mapper($json_body);
         if (!$this->is_empty()) {
             $result = true;
@@ -132,6 +155,39 @@ class view_list extends list_dsp
     /*
      * base
      */
+
+    /**
+     * the components used by the views of this list, each one only once and sorted by name, e.g.
+     * to offer every component that the frontend cache knows in a selector (see
+     * ui_list::component_add_row); the id and the name are returned instead of the objects,
+     * because a component_list here would include the component renderer and so the view list
+     * into itself (see the include block of component_list and component)
+     *
+     * @return array the name of every component of the views of this list keyed by its id
+     */
+    function component_names(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $msk) {
+            foreach ($msk->get_component_list()->lst() as $cmp) {
+                $result[$cmp->id()] = $cmp->name();
+            }
+        }
+        natsort($result);
+        return $result;
+    }
+
+    /**
+     * @return array the names of the views of this list in the list order
+     */
+    function names(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $msk) {
+            $result[] = $msk->name();
+        }
+        return $result;
+    }
 
     /**
      * @return string with a list of the view names with html links
@@ -147,26 +203,40 @@ class view_list extends list_dsp
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return string with a list of the view names with html links
      * ex. names_linked
      */
-    function name_link(string $back = ''): string
+    function name_link(array $url_arr = []): string
     {
-        return implode(', ', $this->names_linked($back));
+        return implode(', ', $this->names_linked($url_arr));
     }
 
     /**
-     * @param string $back the back trace url for the undo functionality
+     * sort the views by name like the named lists (natural and case-insensitive), so that e.g. the
+     * edit menu of the navbar does not depend on the api/db row order
+     */
+    function sort_by_name(): void
+    {
+        $sorted = $this->lst();
+        usort($sorted, fn($msk_a, $msk_b) => strnatcasecmp($msk_a->name() ?? '', $msk_b->name() ?? ''));
+        $this->set_lst($sorted);
+    }
+
+    /**
+     * @param array $url_arr the url vars of the calling page for the back link
      * @return array with a list of the view names with html links
      */
-    private function names_linked(string $back = ''): array
+    private function names_linked(array $url_arr = []): array
     {
+        // key by name and sort so the rendered order is deterministic and independent
+        // of the api/db row order (see the frontend list-sorting rule)
         $views = array();
         foreach ($this->lst() as $msk) {
-            $views[] = $msk->name_link();
+            $views[$msk->name()] = $msk->name_link($url_arr);
         }
-        return $views;
+        ksort($views, SORT_NATURAL);
+        return array_values($views);
     }
 
 
@@ -176,19 +246,82 @@ class view_list extends list_dsp
 
     /**
      * get the default view
-     * TODO if a phrase can be ranked use the ranking view
+     * TODO Prio 2 if a phrase can be ranked use the ranking view
      * @param sandbox $sbx the object to which the default view should be found
      * @return int the view id if no view has been selected until now
      */
     function default_id(sandbox $sbx): int
     {
+        return url_var::view_id($this->default_code_id($sbx));
+    }
+
+    /**
+     * @param sandbox $sbx the object to which the default view should be found
+     * @return string the code id of the view if no view has been selected until now
+     */
+    function default_code_id(sandbox $sbx): string
+    {
         return match ($sbx::class) {
-            word::class => views::WORD_ID,
-            verb::class => views::VERB_ID,
-            triple::class => views::TRIPLE_ID,
-            source::class => views::SOURCE_ID,
-            default => views::START_ID
+            word::class => views::WORD,
+            verb::class => views::VERB,
+            triple::class => views::TRIPLE,
+            source::class => views::SOURCE,
+            ref::class => views::REF,
+            language::class => views::LANGUAGE,
+            value::class => views::VALUE,
+            formula::class => views::FORMULA,
+            result::class => views::RESULT,
+            default => views::START_CODE
         };
+    }
+
+
+    /*
+     * filter
+     */
+
+    public function ex_system(user_message $msg): view_list
+    {
+        return $this->ex_type(view_types::SYSTEM_TYPES, $msg);
+    }
+
+    public function ex_non_phrase(user_message $msg): view_list
+    {
+        return $this->ex_type(view_types::NON_PHRASE_TYPES, $msg);
+    }
+
+    /**
+     * excludes the views of the given types from the list
+     * @param array $typ_lst list of view_types
+     * @return view_list this list excluding the views of the given types
+     */
+    private function ex_type(array $typ_lst, user_message $msg): view_list
+    {
+        $views = new view_list();
+        foreach ($this->lst() as $msk) {
+            $code_id = $msk->type_code_id($msg);
+            if (!in_array($code_id, $typ_lst)) {
+                $views->add($msk, $msg);
+            }
+        }
+        return $views;
+    }
+
+    /**
+     * get only the views of the given type from the list
+     * @param string $typ the view_type to select the views
+     * @return view_list with the views of the given type
+     */
+    function only_type(string $typ, user_message $msg): view_list
+    {
+        $views = new view_list();
+        foreach ($this->lst() as $msk) {
+            $code_id = $msk->type_code_id($msg);
+            if ($code_id == $typ) {
+                $views->add($msk, $msg);
+            }
+        }
+        return $views;
     }
 
 
@@ -197,69 +330,25 @@ class view_list extends list_dsp
      */
 
     /**
-     * HTML code of a view selector
-     * @param string $form the name of the html form
-     * @param int $selected the id of the preselected item
-     * @param string $name the unique name inside the form for this selector
-     * @param string $label the label name (TODO remove from the selector?
-     * @param string $col_class the formatting code to adjust the formatting
-     * @param string $pattern the pattern to filter the views
-     * @return string with the HTML code to show the view selector
+     * add the view list default values to the selector function
+     *
+     * @param string $form the html form name which must be unique within the html page
+     * @param int|string|null $selected the unique database id of the object that has been selected
+     * @param string $name the name of this selector which must be unique within the form
+     * @param msg_id $label_id the text show to the user
+     * @param string $style the formatting code to adjust the formatting
+     * @returns string the html code to select a word from this list
      */
     function selector(
-        string    $form = '',
-        int       $selected = 0,
-        string    $name = 'view',
-        string    $label = 'view: ',
-        string    $col_class = view_styles::COL_SM_4,
-        string    $pattern = ''
+        string          $form = '',
+        int|string|null $selected = null,
+        string          $name = url_var::VIEW,
+        msg_id          $label_id = msg_id::FORM_SELECT_VIEW,
+        string          $style = view_styles::COL_SM_4,
+        string          $type = html_selector::TYPE_SELECT
     ): string
     {
-        if ($pattern != '') {
-            $this->load_like($pattern);
-        }
-        return parent::selector($form, $selected, $name, $label, $col_class);
+        return parent::selector($form, $selected, $name, $label_id, $style, $type);
     }
-
-    /**
-     * create a selection page where the user can select a view that should be used for a view
-     */
-    /*
-    function selector_page($wrd_id, $back): string
-    {
-
-        global $db_con;
-        $result = '';
-
-        $sql = "SELECT view_id, view_name
-                  FROM views
-                 WHERE code_id IS NULL
-              ORDER BY view_name;";
-        $sql = sql_lst_usr("view", $this->user());
-        $call = '/http/view.php?words=' . $wrd_id;
-        $field = 'new_id';
-
-        //$db_con = New mysql;
-        $db_con->usr_id = $this->user()->id();
-        $dsp_lst = $db_con->get_old($sql);
-        foreach ($dsp_lst as $dsp) {
-            $view_id = $dsp['id'];
-            $view_name = $dsp['name'];
-            if ($view_id == $this->id()) {
-                $result .= '<b><a href="' . $call . '&' . $field . '=' . $view_id . '">' . $view_name . '</a></b> ';
-            } else {
-                $result .= '<a href="' . $call . '&' . $field . '=' . $view_id . '">' . $view_name . '</a> ';
-            }
-            $call_edit = '/http/view_edit.php?id=' . $view_id . '&word=' . $wrd_id . '&back=' . $back;
-            $result .= \html\btn_edit('design the view', $call_edit) . ' ';
-            $call_del = '/http/view_del.php?id=' . $view_id . '&word=' . $wrd_id . '&back=' . $back;
-            $result .= \html\btn_del('delete the view', $call_del) . ' ';
-            $result .= '<br>';
-        }
-
-        log_debug('done');
-        return $result;
-    }
-    */
 
 }

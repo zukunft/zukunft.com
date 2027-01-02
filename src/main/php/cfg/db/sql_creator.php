@@ -29,11 +29,11 @@
 
 */
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once paths::DB . 'sql_db.php';
+//include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_SYSTEM . 'log.php';
 include_once paths::DB . 'sql_field_type.php';
 include_once paths::DB . 'sql_field_default.php';
@@ -42,123 +42,192 @@ include_once paths::DB . 'sql_where.php';
 include_once paths::DB . 'sql_where_list.php';
 include_once paths::DB . 'sql_pg.php';
 include_once paths::DB . 'sql.php';
+include_once paths::MODEL_CONST . 'def.php';
 //include_once paths::MODEL_COMPONENT . 'component_link.php';
-include_once paths::MODEL_ELEMENT . 'element.php';
-include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
-include_once paths::MODEL_LOG . 'change_value.php';
-include_once paths::MODEL_FORMULA . 'formula_link.php';
-include_once paths::MODEL_GROUP . 'group.php';
-include_once paths::MODEL_GROUP . 'group_id.php';
-include_once paths::MODEL_SYSTEM . 'ip_range.php';
-include_once paths::MODEL_SYSTEM . 'ip_range_list.php';
-include_once paths::MODEL_SYSTEM . 'job.php';
-include_once paths::MODEL_LOG . 'change.php';
-include_once paths::MODEL_LOG . 'change_action.php';
-include_once paths::MODEL_LOG . 'change_link.php';
-include_once paths::MODEL_LOG . 'change_log.php';
-include_once paths::MODEL_LOG . 'change_values_big.php';
-include_once paths::MODEL_LOG . 'change_values_norm.php';
-include_once paths::MODEL_LOG . 'change_values_prime.php';
-include_once paths::MODEL_LOG . 'change_values_time_prime.php';
-include_once paths::MODEL_LOG . 'change_values_time_big.php';
-include_once paths::MODEL_LOG . 'change_values_time_norm.php';
-include_once paths::MODEL_LOG . 'change_values_time_prime.php';
-include_once paths::MODEL_LOG . 'change_values_text_big.php';
-include_once paths::MODEL_LOG . 'change_values_text_norm.php';
-include_once paths::MODEL_LOG . 'change_values_text_prime.php';
-include_once paths::MODEL_LOG . 'change_values_geo_big.php';
-include_once paths::MODEL_LOG . 'change_values_geo_norm.php';
-include_once paths::MODEL_LOG . 'change_values_geo_prime.php';
-include_once paths::MODEL_LOG . 'change_table.php';
-include_once paths::MODEL_LOG . 'changes_big.php';
-include_once paths::MODEL_LOG . 'changes_norm.php';
-include_once paths::MODEL_REF . 'ref.php';
-include_once paths::MODEL_RESULT . 'result.php';
-include_once paths::MODEL_SANDBOX . 'sandbox.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_link.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_link_named.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
-include_once paths::MODEL_SANDBOX . 'sandbox_value.php';
-include_once paths::MODEL_SYSTEM . 'sys_log.php';
-include_once paths::MODEL_WORD . 'triple.php';
-include_once paths::MODEL_USER . 'user.php';
-include_once paths::MODEL_USER . 'user_profile.php';
-include_once paths::MODEL_USER . 'user_type.php';
-include_once paths::MODEL_USER . 'user_official_type.php';
-include_once paths::MODEL_VALUE . 'value_base.php';
-include_once paths::MODEL_VALUE . 'value.php';
-include_once paths::MODEL_VALUE . 'value_time.php';
-include_once paths::MODEL_VALUE . 'value_text.php';
-include_once paths::MODEL_VALUE . 'value_geo.php';
-include_once paths::MODEL_VALUE . 'value_time_series.php';
-include_once paths::MODEL_VIEW . 'term_view.php';
+//include_once paths::MODEL_GROUP . 'group_db.php';
+//include_once paths::MODEL_ELEMENT . 'element.php';
+//include_once paths::MODEL_HELPER . 'db_cache.php';
+//include_once paths::MODEL_HELPER . 'db_cache_page.php';
+//include_once paths::MODEL_HELPER . 'db_cache_status.php';
+//include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
+//include_once paths::MODEL_LANGUAGE . 'language.php'; // language.php includes this file
+//include_once paths::MODEL_LOG . 'change_value.php';
+//include_once paths::MODEL_FORMULA . 'formula_link.php';
+//include_once paths::MODEL_GROUP . 'group.php';
+//include_once paths::MODEL_GROUP . 'group_id.php';
+//include_once paths::MODEL_LOG . 'change.php';
+//include_once paths::MODEL_LOG . 'change_action.php';
+//include_once paths::MODEL_LOG . 'change_link.php';
+//include_once paths::MODEL_LOG . 'change_log.php';
+//include_once paths::MODEL_LOG . 'change_values_big.php';
+//include_once paths::MODEL_LOG . 'change_values_norm.php';
+//include_once paths::MODEL_LOG . 'change_values_prime.php';
+//include_once paths::MODEL_LOG . 'change_values_time_prime.php';
+//include_once paths::MODEL_LOG . 'change_values_time_big.php';
+//include_once paths::MODEL_LOG . 'change_values_time_norm.php';
+//include_once paths::MODEL_LOG . 'change_values_time_prime.php';
+//include_once paths::MODEL_LOG . 'change_values_text_big.php';
+//include_once paths::MODEL_LOG . 'change_values_text_norm.php';
+//include_once paths::MODEL_LOG . 'change_values_text_prime.php';
+//include_once paths::MODEL_LOG . 'change_values_geo_big.php';
+//include_once paths::MODEL_LOG . 'change_values_geo_norm.php';
+//include_once paths::MODEL_LOG . 'change_values_geo_prime.php';
+//include_once paths::MODEL_LOG . 'change_table.php';
+//include_once paths::MODEL_LOG . 'changes_big.php';
+//include_once paths::MODEL_LOG . 'changes_norm.php';
+//include_once paths::MODEL_REF . 'ref.php';
+//include_once paths::MODEL_RESULT . 'result.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_link.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_link_named.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
+//include_once paths::MODEL_SANDBOX . 'sandbox_value.php';
+//include_once paths::MODEL_SYSTEM . 'ip_range.php';
+//include_once paths::MODEL_SYSTEM . 'ip_range_list.php';
+//include_once paths::MODEL_SYSTEM . 'job.php';
+//include_once paths::MODEL_SYSTEM . 'job_status.php';
+//include_once paths::MODEL_SYSTEM . 'sys_log.php';
+//include_once paths::MODEL_SYSTEM . 'sys_log_level.php';
+//include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
+//include_once paths::MODEL_SYSTEM . 'system_time.php';
+//include_once paths::MODEL_WORD . 'triple.php';
+//include_once paths::MODEL_USER . 'user.php';
+//include_once paths::MODEL_USER . 'user_db.php';
+//include_once paths::MODEL_USER . 'user_log.php';
+//include_once paths::MODEL_USER . 'user_message.php';
+//include_once paths::MODEL_USER . 'user_profile.php';
+//include_once paths::MODEL_USER . 'user_status.php';
+//include_once paths::MODEL_USER . 'user_type.php';
+//include_once paths::MODEL_USER . 'user_official_type.php';
+//include_once paths::MODEL_VALUE . 'value_base.php';
+//include_once paths::MODEL_VALUE . 'value.php';
+//include_once paths::MODEL_VALUE . 'value_time.php';
+//include_once paths::MODEL_VALUE . 'value_text.php';
+//include_once paths::MODEL_VALUE . 'value_geo.php';
+//include_once paths::MODEL_VALUE . 'value_time_series.php';
+//include_once paths::MODEL_VIEW . 'term_view.php';
+//include_once paths::MODEL_VIEW . 'view_relation.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED . 'group_id_url.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+// loaded by sql_db.php, because system_time_type extends type_object, which is still being included here
+//include_once paths::SHARED_TYPES . 'system_time_type.php';
 
-use cfg\component\component_link;
-use cfg\helper\db_object_seq_id;
-use cfg\element\element;
-use cfg\formula\formula_link;
-use cfg\group\group;
-use cfg\group\group_id;
-use cfg\log\change_log;
-use cfg\log\change_value;
-use cfg\log\change_values_geo_big;
-use cfg\log\change_values_geo_norm;
-use cfg\log\change_values_geo_prime;
-use cfg\log\change_values_text_big;
-use cfg\log\change_values_text_norm;
-use cfg\log\change_values_text_prime;
-use cfg\log\change_values_time_big;
-use cfg\log\change_values_time_norm;
-use cfg\log\change_values_time_prime;
-use cfg\sandbox\sandbox_multi;
-use cfg\system\ip_range;
-use cfg\system\ip_range_list;
-use cfg\system\job;
-use cfg\log\change;
-use cfg\log\change_action;
-use cfg\log\change_values_big;
-use cfg\log\change_link;
-use cfg\log\change_values_norm;
-use cfg\log\change_values_prime;
-use cfg\log\change_table;
-use cfg\log\changes_big;
-use cfg\log\changes_norm;
-use cfg\ref\ref;
-use cfg\result\result;
-use cfg\sandbox\sandbox;
-use cfg\sandbox\sandbox_link;
-use cfg\sandbox\sandbox_link_named;
-use cfg\system\sys_log;
-use cfg\value\value;
-use cfg\value\value_geo;
-use cfg\value\value_text;
-use cfg\value\value_time;
-use cfg\word\triple;
-use cfg\user\user;
-use cfg\user\user_profile;
-use cfg\user\user_type;
-use cfg\user\user_official_type;
-use cfg\value\value_base;
-use cfg\value\value_time_series;
-use cfg\view\term_view;
-use shared\const\users;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_status;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\cfg\element\element;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_log;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_value;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_text_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_time_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_time_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_time_prime;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_norm;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_values_prime;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
+use Zukunft\ZukunftCom\main\php\cfg\log\changes_big;
+use Zukunft\ZukunftCom\main\php\cfg\log\changes_norm;
+use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_status;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_level;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status;
+use Zukunft\ZukunftCom\main\php\cfg\system\system_time;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_status;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_geo;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_log;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_profile;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_type;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_official_type;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_base;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_time_series;
+use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use DateTime;
 
 class sql_creator
 {
 
     // internal const for unit testing
-    const FILE_INSERT = 'insert'; // for insert (or create in curl notation) unit test files
-    const FILE_UPDATE = 'update'; // for update unit test files
-    const FILE_DELETE = 'delete'; // for delete (or remove in curl notation) unit test files
-    const FILE_LOAD = 'load'; // for load unit test files
+    const string FILE_INSERT = 'insert'; // for insert (or create in crud notation) unit test files
+    const string FILE_UPDATE = 'update'; // for update unit test files
+    const string FILE_DELETE = 'delete'; // for delete (or remove in curl notation) unit test files
+    const string FILE_LOAD = 'load'; // for load unit test files
+
+    // name const used for the query name
+    // the separator between the query name parts
+    const string SEP = '_';
+    const string LOG = 'log';
+    const string ADD = 'add';
+    const string UPDATE = 'update';
+    const string DELETE = 'delete';
+    const string ID = 'id';
+    // the statement that reads the texts in a language e.g. word_by_id_lan (docs/llm/dev-log/2026-12-07_language_L2a.md)
+    const string LAN = 'lan';
+    // the write of a translation that is logged with the user who has requested it and not with the user of the row
+    const string LAN_REQ = 'lan_req';
+
+    // the aliases of the rows of a language: of the requesting user and of the owner, which is the standard
+    // translation; not "ul", because that is the user row of a linked table (sql_db::ULK_TBL)
+    const string LAN_USR_TBL = 'lu';
+    const string LAN_OWN_TBL = 'lo';
+    // the aliases of the sub-select of a name in a language that checks if any object has a translation with the name
+    // of the row in the default language: the standard row, the row of the user in the default language and the rows
+    // in the language of the user and of the owner (where_no_translation_of_default_name)
+    const string LAN_CHK_STD_TBL = 'ns';
+    const string LAN_CHK_DEF_TBL = 'nu';
+    const string LAN_CHK_USR_TBL = 'nlu';
+    const string LAN_CHK_OWN_TBL = 'nlo';
+    // the extension of the result field that is 1 if a row of the language exists for the user or the owner;
+    // an unset text of that row is the same as in the default language
+    const string FLD_EXT_TRANSLATED = '_translated';
 
     // classes where the table that do not have a name
     // e.g. sql_db::TBL_TRIPLE is a link which hase a name, but the generated name can be overwritten, so the standard field naming is not used
-    const DB_TYPES_NOT_NAMED = [
+    const array DB_TYPES_NOT_NAMED = [
         triple::class,
         value::class,
         value_time::class,
@@ -170,6 +239,7 @@ class sql_creator
         element::class,
         component_link::class,
         term_view::class,
+        view_relation::class,
         ref::class,
         ip_range::class,
         ip_range_list::class,
@@ -179,31 +249,38 @@ class sql_creator
         change_values_prime::class,
         change_values_norm::class,
         change_values_big::class,
+        change_values_time_prime::class,
+        change_values_time_norm::class,
+        change_values_time_big::class,
+        change_values_text_prime::class,
+        change_values_text_norm::class,
+        change_values_text_big::class,
+        change_values_geo_prime::class,
+        change_values_geo_norm::class,
+        change_values_geo_big::class,
         change_link::class,
         sys_log::class,
+        system_time::class,
+        user_log::class,
         job::class,
+        db_cache::class,
+        db_cache_page::class,
         sql_db::VT_PHRASE_GROUP_LINK
-    ];
-    // classes where the tables have no auto increase id
-    const DB_TYPES_NO_SEQ = [
-        group::class,
-        value::class,
-        result::class
     ];
 
     // name the positions in the field definition array
-    private const FLD_POS_NAME = 0;
-    private const FLD_POS_TYPE = 1;
-    private const FLD_POS_DEFAULT_VALUE = 2;
-    private const FLD_POS_INDEX = 3;
-    private const FLD_POS_FOREIGN_LINK = 4;
-    private const FLD_POS_COMMENT = 5;
-    private const FLD_POS_NAME_LINK = 6;
+    private const int FLD_POS_NAME = 0;
+    private const int FLD_POS_TYPE = 1;
+    private const int FLD_POS_DEFAULT_VALUE = 2;
+    private const int FLD_POS_INDEX = 3;
+    private const int FLD_POS_FOREIGN_LINK = 4;
+    private const int FLD_POS_COMMENT = 5;
+    private const int FLD_POS_NAME_LINK = 6;
 
     // positions in the field, value and type array
-    private const FVT_FLD = 0;
-    private const FVT_VAL = 1;
-    private const FVT_TYP = 2;
+    private const int FVT_FLD = 0;
+    private const int FVT_VAL = 1;
+    private const int FVT_TYP = 2;
 
     // parameters for the sql creation that might be used for the next query creation
     private ?string $page;     // the LIMIT and OFFSET      SQL statement that is used for the next select query
@@ -213,15 +290,19 @@ class sql_creator
     private ?int $usr_id;           // the user id of the person who request the database changes
     private ?int $usr_view_id;      // the user id of the person which values should be returned e.g. an admin might want to check the data of a user
     public ?string $db_type;       // the database type which should be used for this connection e.g. Postgres or MYSQL
+    // the language of the request, kept by reset() like the database type (see set_language)
+    private int $lan_id = languages::DEFAULT_ID;
+    private bool $lan_query;        // true, if the next query reads the texts in the language (see add_language)
+    private string $lan_par_name = '';  // the placeholder of the language of the joins of a language (language_joins)
     private ?string $class;         // the object class name used for the table name and the standard fields are defined e.g. for type "cfg\word" the table "words" and the field "word_name" is used
     private ?string $table;         // name of the table that is used for the next query including the extension if one class lead to many tables e.g. values_prime
     private ?string $query_name;    // unique name of the query to precompile and use the query
-    private bool $usr_query;        // true, if the query is expected to retrieve user specific data
+    private bool $usr_query;        // true, if the query is expected to retrieve user-specific data
     private bool $grp_query;        // true, if the query should calculate the value for a group of database rows; cannot be combined with other query types
-    // TODO replace by a sc_par_lst
+    // TODO Prio 2 replace by a sc_par_lst
     private bool $sub_query;        // true, if the query is a sub query for another query
     private bool $list_query;       // true, if the query is part of a list of queries used for a with statement
-    private bool $all_query;        // true, if the query is expected to retrieve the standard and the user specific data
+    private bool $all_query;        // true, if the query is expected to retrieve the standard and the user-specific data
     private string|array|null $id_field;  // primary key field or field list of the table used
     private string|array|null $id_field_dummy;  // an empty primary key field for a union query
     private string|array|null $id_field_num_dummy;  // an empty numeric primary key field for a union query
@@ -231,10 +312,6 @@ class sql_creator
     private ?string $id_link_field; // only for link objects the id field of the link type object
     private ?sql_field_list $par_lst; // the list of parameter fields with values and types for the call of the complete sql statement
     private ?sql_where_list $par_where; // list of where parameters for one sql statement part
-
-    private ?array $par_use_link;   // array of bool, true if the parameter should be used on the linked table
-    private array $par_named;       // array of bool, true if the parameter placeholder is already used in the SQL statement
-    private array $par_name;        // array of the par name
 
     // internal parameters that depend on more than one function
     private ?string $join;     // the JOIN                  SQL statement that is used for the next select query
@@ -249,10 +326,10 @@ class sql_creator
     private ?array $field_lst_dummy;           // list of fields filled with dummy values for a union query
     private ?array $field_lst_num_dummy;       // list of numeric fields filled with dummy values for a union query
     private ?array $field_lst_date_dummy;      // list of datetime fields filled with dummy values for a union query
-    private ?array $usr_field_lst;             // list of user specific fields that should be returned to the next select query
-    private ?array $usr_num_field_lst;         // list of user specific numeric fields that should be returned to the next select query
-    private ?array $usr_geo_field_lst;         // list of user specific geo point fields that should be returned to the next select query
-    private ?array $usr_bool_field_lst;        // list of user specific boolean / tinyint fields that should be returned to the next select query
+    private ?array $usr_field_lst;             // list of user-specific fields that should be returned to the next select query
+    private ?array $usr_num_field_lst;         // list of user-specific numeric fields that should be returned to the next select query
+    private ?array $usr_geo_field_lst;         // list of user-specific geo point fields that should be returned to the next select query
+    private ?array $usr_bool_field_lst;        // list of user-specific boolean / tinyint fields that should be returned to the next select query
     private ?array $usr_only_field_lst;        // list of fields that are only in the user sandbox
     private ?array $grp_field_lst;             // list of fields where e.g. the min or max of a group should be calculated
 
@@ -282,6 +359,7 @@ class sql_creator
     private int $join3_select_id = 0;          // same as $join_select_id but for the third join
     private int $join4_select_id = 0;          // same as $join_select_id but for the fourth join
     private string $join_usr_par_name;         // the parameter name for the user id
+    private int $join_usr_par_pos;             // the position in the parameter list behind the parameters of the user joins (add_join_usr_par)
     private ?array $join_usr_field_lst;        // list of fields that should be returned to the next select query that are taken from a joined table
     private ?array $join2_usr_field_lst;       // same as $join_usr_field_lst but for the second join
     private ?array $join3_usr_field_lst;       // same as $join_usr_field_lst but for the third join
@@ -295,15 +373,15 @@ class sql_creator
     //private ?array $join3_usr_count_field_lst; // same as $join_usr_count_field_lst but for the third join
     //private ?array $join4_usr_count_field_lst; // same as $join_usr_count_field_lst but for the fourth join
     private ?array $join_usr_geo_field_lst;    // list of fields that should be returned to the next select query that are taken from a joined table
-    // TODO activate or review
+    // TODO Prio 2 activate or review
     //private ?array $join2_usr_geo_field_lst;   // same as $join_usr_num_field_lst but for the second join
     //private ?array $join3_usr_geo_field_lst;   // same as $join_usr_num_field_lst but for the third join
     //private ?array $join4_usr_geo_field_lst;   // same as $join_usr_num_field_lst but for the fourth join
-    private bool $join_usr_fields;             // true, if the joined query is also expected to retrieve user specific data
+    private bool $join_usr_fields;             // true, if the joined query is also expected to retrieve user-specific data
     private bool $join2_usr_fields;            // same as $join_usr_fields but for the second join
     private bool $join3_usr_fields;            // same as $join_usr_fields but for the third join
     private bool $join4_usr_fields;            // same as $join_usr_fields but for the fourth join
-    private bool $join_usr_query;              // true, if the joined query is also based on a user specific data link
+    private bool $join_usr_query;              // true, if the joined query is also based on a user-specific data link
     private bool $join2_usr_query;             // same as $usr_join_query but for the second join
     private bool $join3_usr_query;             // same as $usr_join_query but for the third join
     private bool $join4_usr_query;             // same as $usr_join_query but for the fourth join
@@ -312,6 +390,7 @@ class sql_creator
     private bool $join3_sub_query;             // same as $usr_join_query but for the third join
     private bool $join4_sub_query;             // same as $usr_join_query but for the fourth join
     private bool $join_usr_added;              // true, if the user join statement has been created
+    private array $join_lan_types;             // the joined types whose user table has the language in its key
     private ?string $join_type;                // the type name of the table to join
     private ?string $join2_type;               // the type name of the second table to join (maybe later switch to join n tables)
     private ?string $join3_type;               // the type name of the third table to join (maybe later switch to join n tables)
@@ -346,6 +425,8 @@ class sql_creator
         }
         $this->usr_id = null;
         $this->usr_view_id = null;
+        $this->lan_query = false;
+        $this->lan_par_name = '';
         $this->class = '';
         $this->table = '';
         $this->query_name = '';
@@ -363,9 +444,6 @@ class sql_creator
         $this->id_link_field = '';
         $this->par_lst = new sql_field_list();
         $this->par_where = new sql_where_list();
-        $this->par_use_link = [];
-        $this->par_named = [];
-        $this->par_name = [];
 
         $this->join = '';
         $this->where = '';
@@ -411,6 +489,7 @@ class sql_creator
         $this->join3_field_lst = [];
         $this->join4_field_lst = [];
         $this->join_usr_par_name = '';
+        $this->join_usr_par_pos = 0;
         $this->join_usr_field_lst = [];
         $this->join2_usr_field_lst = [];
         $this->join3_usr_field_lst = [];
@@ -434,6 +513,7 @@ class sql_creator
         $this->join3_sub_query = false;
         $this->join4_sub_query = false;
         $this->join_usr_added = false;
+        $this->join_lan_types = [];
         $this->join_type = '';
         $this->join2_type = '';
         $this->join3_type = '';
@@ -516,7 +596,7 @@ class sql_creator
     }
 
     /**
-     * set the complete par list e.g. for unition queries to get the parameters from the previous union part
+     * set the complete par list e.g. for union queries to get the parameters from the previous union part
      * @param sql_field_list $fvt_lst list of parameters already set
      * @return void
      */
@@ -539,12 +619,19 @@ class sql_creator
      * get the preloaded table id for change log entries
      *
      * @param string $class the class name including the namespace
+     * @param sql_type_list $sc_par_lst the parameters of the sql statement creation; a write to
+     *                      the user sandbox (overlay) table is logged to the user table
+     *                      e.g. user_words instead of words
      * @return int the database id of the table selected by the given class
      */
-    function table_id(string $class): int
+    function table_id(string $class, sql_type_list $sc_par_lst = new sql_type_list()): int
     {
-        global $cng_tbl_cac;
-        return $cng_tbl_cac->id($this->get_table_name($class));
+        global $sys;
+        $tbl_name = $this->get_table_name($class);
+        if ($sc_par_lst->is_usr_tbl()) {
+            $tbl_name = sql_db::TBL_USER_PREFIX . $tbl_name;
+        }
+        return $sys->typ_lst->cng_tbl->id($tbl_name);
     }
 
 
@@ -568,8 +655,8 @@ class sql_creator
     /**
      * define the table that should be used for the next select, insert, update or delete statement
      * resets all previous db query settings such as fields, user_fields, so this should be the first statement when defining a database query
-     * TODO check that this is always called directly before the query is created, so that no old parameters are used
-     * TODO check if this is called with the class name and if there are exceptions
+     * TODO Prio 2 check that this is always called directly before the query is created, so that no old parameters are used
+     * TODO Prio 2 check if this is called with the class name and if there are exceptions
      *
      * @param string $class is a string that is used to select the table name, the id field and the name field
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
@@ -578,17 +665,20 @@ class sql_creator
      */
     function set_class(string $class, sql_type_list $sc_par_lst = new sql_type_list(), string $ext = ''): bool
     {
-        global $usr;
+        // the requesting user comes from the connection (sql_db), which the entry point sets;
+        // read here so both factory-built and directly-built sql_creators use the same default user
+        global $db_con;
+        $usr = $db_con?->usr_req;
 
         $this->reset();
         $this->class = $class;
         if ($usr == null) {
             $this->set_usr(users::SYSTEM_ID); // if the session user is not yet set, use the system user id to test the database compatibility
         } else {
-            if ($usr->id() == null) {
+            if ($usr->id == null) {
                 $this->set_usr(0); // fallback for special cases
             } else {
-                $this->set_usr($usr->id()); // by default use the session user id
+                $this->set_usr($usr->id); // by default use the session user id
             }
         }
         $this->set_table($sc_par_lst, $ext);
@@ -628,8 +718,60 @@ class sql_creator
     }
 
     /**
+     * set the language of the request for the next statements of this creator;
+     * kept by reset() like the database type, because the load function that knows the language
+     * sets it before the load_sql function, which starts with set_class
+     *
+     * @param int $lan_id the database id of the language e.g. $msg->lan_id; the default language reads as today
+     */
+    function set_language(int $lan_id): void
+    {
+        $this->lan_id = $lan_id;
+    }
+
+    /**
+     * @return int|null the language of the change log of a translation or null for the default language
+     */
+    function log_language(): ?int
+    {
+        $result = null;
+        if ($this->lan_id != languages::DEFAULT_ID) {
+            $result = $this->lan_id;
+        }
+        return $result;
+    }
+
+    /**
+     * read the texts of the next statement in the language set by set_language,
+     * if the language is not the default and the user table of the class has a row per language;
+     * called by a load_sql function right after set_name and before the user fields are set,
+     * so that a statement that has not been prepared for a language never reads one
+     *
+     * @return string the extension of the statement name e.g. "_lan" or empty for the default language
+     */
+    function add_language(): string
+    {
+        $ext = '';
+        if ($this->lan_id != languages::DEFAULT_ID and $this->has_language_key($this->class)) {
+            $this->lan_query = true;
+            $ext = self::SEP . self::LAN;
+            $this->query_name .= $ext;
+        }
+        return $ext;
+    }
+
+    /**
+     * @return bool true if the next statement reads the texts in the language of the request (add_language),
+     *              e.g. so that a list selects the names in the language and not only the standard names
+     */
+    function reads_language(): bool
+    {
+        return $this->lan_query;
+    }
+
+    /**
      * define the fields that should be returned in a select query
-     * @param array $field_lst list of the non-user specific fields that should be loaded from the database
+     * @param array $field_lst list of the non-user-specific fields that should be loaded from the database
      */
     function set_fields(array $field_lst): void
     {
@@ -638,7 +780,7 @@ class sql_creator
 
     /**
      * define the fields that should be returned in a select query with dummy values for a union query
-     * @param array $field_lst list of the non-user specific fields that should be loaded from the database
+     * @param array $field_lst list of the non-user-specific fields that should be loaded from the database
      */
     function set_fields_dummy(array $field_lst): void
     {
@@ -647,7 +789,7 @@ class sql_creator
 
     /**
      * define the fields that should be returned in a select query with dummy values for a union query
-     * @param array $field_lst list of the non-user specific fields that should be loaded from the database
+     * @param array $field_lst list of the non-user-specific fields that should be loaded from the database
      */
     function set_fields_num_dummy(array $field_lst): void
     {
@@ -655,8 +797,29 @@ class sql_creator
     }
 
     /**
+     * the placeholder of a field that a table of a union query does not have
+     *
+     * an id field that can be either int or text (e.g. the source_group_id, see
+     * def::MIXED_ID_FIELDS) is a text column in the tables that do have it, so its placeholder
+     * must be a text too - a numeric zero would make postgres refuse the union with
+     * "UNION types integer and character do not match"
+     *
+     * @param string $field the database field name that is missing in this table of the union
+     * @return string the sql placeholder value including the surrounding blanks
+     */
+    private function dummy_value(string $field): string
+    {
+        if (in_array($field, def::MIXED_ID_FIELDS)) {
+            $result = " '' ";
+        } else {
+            $result = " 0 ";
+        }
+        return $result;
+    }
+
+    /**
      * define the fields that should be returned in a select query with dummy values for a union query
-     * @param array $field_lst list of the non-user specific fields that should be loaded from the database
+     * @param array $field_lst list of the non-user-specific fields that should be loaded from the database
      */
     function set_fields_date_dummy(array $field_lst): void
     {
@@ -713,7 +876,7 @@ class sql_creator
             $this->join4_field = $join_field;
             $this->join4_sub_query = true;
         } else {
-            log_err('Max four table joins expected on version ' . PRG_VERSION);
+            log_err('Max four table joins expected on version ' . def::PRG_VERSION);
         }
 
 
@@ -732,9 +895,9 @@ class sql_creator
 
     /**
      * set the SQL statement for the user sandbox fields that should be returned in a select query
-     * which can be user specific
+     * which can be user-specific
      *
-     * @param array $usr_field_lst list of the user specific fields that should be loaded from the database
+     * @param array $usr_field_lst list of the user-specific fields that should be loaded from the database
      * @param bool $std_fld false if the standard fields e.g. the user id should not be added again
      * @param string $usr_par the name of the user id parameter e.g. $1 for some postgres queries for correct merge in union queries
      */
@@ -750,9 +913,9 @@ class sql_creator
 
     /**
      * set the SQL statement for the numeric user sandbox fields that should be returned in a select query
-     * which can be user specific
+     * which can be user-specific
      *
-     * @param array $usr_field_lst list of the numeric user specific fields that should be loaded from the database
+     * @param array $usr_field_lst list of the numeric user-specific fields that should be loaded from the database
      * @param bool $std_fld false if the standard fields e.g. the user id should not be added again
      * @param string $usr_par the name of the user id parameter e.g. $1 for some postgres queries for correct merge in union queries
      */
@@ -767,9 +930,9 @@ class sql_creator
 
     /**
      * set the SQL statement for the geo point user sandbox fields that should be returned in a select query
-     * which can be user specific
+     * which can be user-specific
      *
-     * @param array $usr_field_lst list of the geo point user specific fields that should be loaded from the database
+     * @param array $usr_field_lst list of the geo point user-specific fields that should be loaded from the database
      * @param bool $std_fld false if the standard fields e.g. the user id should not be added again
      * @param string $usr_par the name of the user id parameter e.g. $1 for some postgres queries for correct merge in union queries
      */
@@ -806,7 +969,7 @@ class sql_creator
      *                           if empty the field will be guessed
      * @param string $join_to_field if set the field name in the joined table that should be used for the join; only needed, if the joined field name differ from the type id field
      * @param string $join_select_field if set the field name in the joined table that should be used for a where selection
-     * @param int $join_select_id if $join_select_field is set the id (int) used for the selection
+     * @param int $join_select_id if $join_select_field is set, the id (int) used for the selection
      */
     function set_join_fields(array  $join_field_lst,
                              string $join_type,
@@ -862,7 +1025,7 @@ class sql_creator
             $this->join4_usr_query = false;
             $this->join4_sub_query = false;
         } else {
-            log_err('Max four table joins expected on version ' . PRG_VERSION);
+            log_err('Max four table joins expected on version ' . def::PRG_VERSION);
         }
     }
 
@@ -875,9 +1038,10 @@ class sql_creator
                                  string $join_to_field = '',
                                  bool   $force_rename = false): void
     {
+        $this->add_join_language($join_type);
         $join_type = $this->class_to_name($join_type);
         // fill up the join field places or add settings to a matching join link
-        // e.g. add the user fields to an existing not user specific join
+        // e.g. add the user fields to an existing not user-specific join
         if ($this->join_type == ''
             or (($this->join_field == $join_field or $join_field == '')
                 and ($this->join_to_field == $join_to_field or $join_to_field == ''))) {
@@ -915,7 +1079,7 @@ class sql_creator
             $this->join4_force_rename = $force_rename;
             $this->join4_usr_fields = true;
         } else {
-            log_err('Max four table joins expected in version ' . PRG_VERSION);
+            log_err('Max four table joins expected in version ' . def::PRG_VERSION);
         }
     }
 
@@ -925,9 +1089,10 @@ class sql_creator
                                      string $join_to_field = '',
                                      bool   $force_rename = false): void
     {
+        $this->add_join_language($join_type);
         $join_type = $this->class_to_name($join_type);
         // fill up the join field places or add settings to a matching join link
-        // e.g. add the user fields to an existing not user specific join
+        // e.g. add the user fields to an existing not user-specific join
         if ($this->join_type == ''
             or (($this->join_field == $join_field and $join_field != '')
                 and ($this->join_to_field == $join_to_field and $join_to_field != ''))) {
@@ -965,7 +1130,7 @@ class sql_creator
             $this->join4_force_rename = $force_rename;
             $this->join4_usr_fields = true;
         } else {
-            log_err('Max four table joins expected in version ' . PRG_VERSION);
+            log_err('Max four table joins expected in version ' . def::PRG_VERSION);
         }
     }
 
@@ -975,9 +1140,10 @@ class sql_creator
                                      string $join_to_field = '',
                                      bool   $force_rename = false): void
     {
+        $this->add_join_language($join_type);
         $join_type = $this->class_to_name($join_type);
         // fill up the join field places or add settings to a matching join link
-        // e.g. add the user fields to an existing not user specific join
+        // e.g. add the user fields to an existing not user-specific join
         if ($this->join_type == ''
             or (($this->join_field == $join_field and $join_field != '')
                 and ($this->join_to_field == $join_to_field and $join_to_field != ''))) {
@@ -988,7 +1154,7 @@ class sql_creator
             $this->join_force_rename = $force_rename;
             $this->join_usr_fields = true;
         } else {
-            log_err('Max one geo table joins expected in version ' . PRG_VERSION);
+            log_err('Max one geo table joins expected in version ' . def::PRG_VERSION);
         }
     }
 
@@ -1013,7 +1179,7 @@ class sql_creator
     /**
      * add a where condition a list of id are one field or another
      * e.g. used to select both sides of a phrase tree
-     * TODO move the table prefix to a separate parameter
+     * TODO Prio 2 move the table prefix to a separate parameter
      *
      * @param string $fld the field name used in the sql where statement
      * @param int|string|array|null $fld_val with the database id that should be selected
@@ -1040,12 +1206,56 @@ class sql_creator
         $this->add_where_par($fld, $fld_val, $spt, $tbl, $name, $offset);
         // add the added parameter to the where list
         $this->add_where_no_par($tbl, $fld, $spt, $this->get_par_pos());
+        $this->add_where_par_mysql_repeat($spt);
+    }
+
+    /**
+     * mysql has one parameter value per placeholder "?" in the order of the sql text, so the user text of a where,
+     * which is compared with the user and the standard row (where_expression) and in a language first with the row
+     * of the user and of the owner in the language (where_language), is given once per compare
+     * and in a language the user and the language of the check that no object has a translation with the text of
+     * the default language (where_no_translation_of_default_name)
+     * not for INT_USR, because the value list unions read the parameters by their position
+     *
+     * @param sql_par_type $spt the parameter type of the last added where condition
+     */
+    private function add_where_par_mysql_repeat(sql_par_type $spt): void
+    {
+        if ($this->db_type == sql_db::MYSQL
+            and ($spt == sql_par_type::TEXT_USR or $spt == sql_par_type::TEXT_USR_LIST)) {
+            $par = $this->par_lst->get($this->get_par_pos());
+            $repeat = 1;
+            if ($this->lan_query) {
+                $repeat = 3;
+            }
+            for ($i = 0; $i < $repeat; $i++) {
+                $this->add_par($par->type, $par->value);
+            }
+            if ($this->lan_query) {
+                // the user of the excluded flag and of the row in the language
+                $this->add_par(sql_par_type::INT, $this->usr_id);
+                $this->add_par(sql_par_type::INT, $this->usr_id);
+                $this->add_par(sql_par_type::INT, $this->lan_id);
+                $this->add_par(sql_par_type::INT, $this->lan_id);
+            }
+        }
+    }
+
+    /**
+     * select only the row of the default language if the user table of the class can hold one row per language
+     * as a fixed value and not a parameter, so that the parameters of the statement stay the same
+     */
+    function add_where_default_language(): void
+    {
+        if ($this->has_language_key($this->class)) {
+            $this->add_where(language::FLD_ID, languages::DEFAULT_ID, sql_par_type::CONST);
+        }
     }
 
     /**
      * add the parameter for a where condition a list of id are one field or another
      * e.g. used to select both sides of a phrase tree
-     * TODO move the table prefix to a separate parameter
+     * TODO Prio 2 move the table prefix to a separate parameter
      *
      * @param string $fld the field name used in the sql where statement
      * @param int|string|array|null $fld_val with the database id that should be selected
@@ -1077,6 +1287,9 @@ class sql_creator
         if ($fld_val === null) {
             if ($spt === null) {
                 log_err('value and type missing in add_where');
+            } elseif ($spt == sql_par_type::INT_NULL_SAFE) {
+                // the null itself is compared, so it must not become 0
+                $this->add_par($spt, null, $name);
             } else {
                 $this->add_par($spt, 0, $name);
             }
@@ -1086,15 +1299,20 @@ class sql_creator
             if ($spt == sql_par_type::INT_LIST
                 or $spt == sql_par_type::INT_LIST_OR) {
                 $this->add_par($spt, $this->int_array_to_sql_string($fld_val), $name);
-            } elseif ($spt == sql_par_type::TEXT_LIST) {
+            } elseif ($spt == sql_par_type::TEXT_LIST
+                or $spt == sql_par_type::TEXT_USR_LIST) {
                 $this->add_par($spt, $this->str_array_to_sql_string($fld_val), $name);
             } elseif ($spt == sql_par_type::INT
                 or $spt == sql_par_type::INT_SMALL
                 or $spt == sql_par_type::INT_HIGHER
+                or $spt == sql_par_type::TIME_HIGHER
+                or $spt == sql_par_type::TIME_LOWER
                 or $spt == sql_par_type::INT_LOWER
                 or $spt == sql_par_type::INT_OR
                 or $spt == sql_par_type::INT_NOT
                 or $spt == sql_par_type::INT_NOT_OR_NULL
+                or $spt == sql_par_type::INT_NULL_SAFE
+                or $spt == sql_par_type::INT_USR
                 or $spt == sql_par_type::LIMIT
                 or $spt == sql_par_type::OFFSET) {
                 $this->add_par($spt, $fld_val, $name);
@@ -1118,18 +1336,22 @@ class sql_creator
                 $this->add_par($spt, '', $name);
             } elseif ($spt == sql_par_type::NOT_NULL) {
                 $this->add_par($spt, '', $name);
-            } elseif ($spt == sql_par_type::LIKE_R) {
-                $this->add_par($spt, $fld_val . '%', $name);
-            } elseif ($spt == sql_par_type::LIKE
+            } elseif ($spt == sql_par_type::LIKE_R
+                or $spt == sql_par_type::LIKE_L
+                or $spt == sql_par_type::LIKE
                 or $spt == sql_par_type::LIKE_OR) {
-                $this->add_par($spt, '%' . $fld_val . '%', $name);
+                // the user text is matched as it is, so e.g. "a_b" does not find "axb"
+                $this->add_par($spt, $this->like_pattern($spt, $this->like_esc($fld_val)), $name);
+            } elseif ($spt == sql_par_type::LIKE_KEY
+                or $spt == sql_par_type::LIKE_KEY_OR) {
+                $this->add_par($spt, group_id_url::phrase_pattern($fld_val), $name);
             } else {
                 log_err('SQL parameter type ' . $spt->value . ' not expected');
             }
         }
     }
 
-    function add_where_no_par(?string $tbl, string $fld, sql_par_type $spt, int $pos): void
+    function add_where_no_par(?string $tbl, string $fld, sql_par_type $spt, int $pos): sql_where
     {
         // add the parameter to the where list
         $pwh = new sql_where();
@@ -1138,6 +1360,35 @@ class sql_creator
         $pwh->typ = $spt;
         $pwh->pos = $pos;
         $this->par_where->add($pwh);
+        return $pwh;
+    }
+
+    /**
+     * add a where condition that selects the rows whose field value is used in a field of the not
+     * excluded rows of another table, e.g. the phrases used as the to side of the triples of one verb:
+     * phrase_id IN (SELECT to_phrase_id FROM triples WHERE verb_id = $1 AND ...);
+     * a sub-select and not a join, because a join would repeat the row for every matching row
+     *
+     * @param string $fld the field of this table that must be in the sub-select e.g. phrase_id
+     * @param string $sub_class the class of the table of the sub-select e.g. triple::class
+     * @param string $sub_fld the field that the sub-select returns e.g. to_phrase_id
+     * @param string $sub_where_fld the field that filters the sub-select e.g. verb_id
+     * @param int $sub_id the value of the filter field e.g. the id of the verb "is a"
+     * @return void
+     */
+    function add_where_in_sub(
+        string $fld,
+        string $sub_class,
+        string $sub_fld,
+        string $sub_where_fld,
+        int    $sub_id
+    ): void
+    {
+        $this->add_par(sql_par_type::INT_SUB_IN, $sub_id, $this->par_name());
+        $pwh = $this->add_where_no_par(null, $fld, sql_par_type::INT_SUB_IN, $this->get_par_pos());
+        $pwh->sub_tbl = $this->get_table_name($sub_class);
+        $pwh->sub_fld = $sub_fld;
+        $pwh->sub_where_fld = $sub_where_fld;
     }
 
 
@@ -1152,10 +1403,25 @@ class sql_creator
      * @param int $par_offset in case of a sub query the number of parameter set until here of the main query
      * @param bool $has_id to be able to create also SQL statements for tables that does not have a single unique key
      * @param bool $prepare can be set to false the created sql parts of a union query
+     * @param bool $union true if this select is one part of a union, so the fields of the other tables get a placeholder
+     * @param bool $num_id true if this union part reads a table with a numeric id, so a mixed id field is cast to text (see def::MIXED_ID_FIELDS)
      * @return string the created SQL statement in the previous set dialect
      */
-    function sql(int $par_offset = 0, bool $has_id = true, bool $prepare = true): string
+    function sql(
+        int $par_offset = 0,
+        bool $has_id = true,
+        bool $prepare = true,
+        bool $union = false,
+        bool $num_id = false
+    ): string
     {
+        global $sys;
+
+        // a sub query has no name of its own
+        if ($this->query_name != '') {
+            $sys->times->set_sql($this->query_name);
+        }
+        $sys->times->switch(system_time_type::SQL_CREATE);
         // check if the minimum parameters are set
         if ($this->query_name == '') {
             if ($par_offset > 0 or $this->sub_query) {
@@ -1165,9 +1431,9 @@ class sql_creator
             }
         }
         // prepare the SQL statement parts that have dependencies to each other
-        $fields = $this->fields($has_id);
+        $fields = $this->fields($has_id, $union, $num_id);
         $from = $this->from($fields, $par_offset);
-        $where = $this->where($par_offset);
+        $where = $this->where();
 
         // create a prepare SQL statement if possible
         if ($prepare) {
@@ -1179,16 +1445,16 @@ class sql_creator
         $sql .= $fields . $from . $this->join . $where . $this->order . $this->get_page();
 
         if ($prepare) {
-            return $this->end_sql($sql);
-        } else {
-            return $sql;
+            $sql = $this->end_sql($sql);
         }
+        $sys->times->switch();
+        return $sql;
     }
 
     /**
      * create the sql statement to add a row to the database
-     * TODO add fields types for inserting prime values to change the id to smallint
-     * TODO check if log_err is always set correctly
+     * TODO Prio 2 add fields types for inserting prime values to change the id to smallint
+     * TODO Prio 2 check if log_err is always set correctly
      *
      * @param sql_par_field_list $fvt_lst list of field names, values and sql types to add
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
@@ -1244,9 +1510,11 @@ class sql_creator
             $par_val = $fvt->value;
             $par_typ = $fvt->type;
             // for field not yet split use the id by default
+            $use_id = false;
             if ($fvt->id != null and $fvt->type_id != null) {
                 $par_val = $fvt->id;
                 $par_typ = $fvt->type_id;
+                $use_id = true;
             }
             $par = $fvt->par_name;
             if ($fvt->value != sql::NOW) {
@@ -1254,7 +1522,7 @@ class sql_creator
                     $par_typ = $this->get_sql_par_type($par_val);
                 }
                 if ($use_named_par) {
-                    // TODO remove these exceptions
+                    // TODO Prio 2 remove these exceptions
                     if ($par_name == change::FLD_FIELD_ID) {
                         $par_name = sql::FLD_LOG_FIELD_PREFIX . $chg_add_fld;
                     }
@@ -1291,7 +1559,7 @@ class sql_creator
                                 if ($par != '') {
                                     $par_name = sql::PAR_PREFIX_MYSQL . $par;
                                 } else {
-                                    if ($chg_row_fld == sql::NAME_SEP . group::FLD_ID) {
+                                    if ($chg_row_fld == sql::NAME_SEP . group_fields::FLD_ID) {
                                         $par_name = $chg_row_fld;
                                     } else {
                                         $par_name = sql::PAR_PREFIX_MYSQL . $chg_row_fld;
@@ -1305,13 +1573,18 @@ class sql_creator
                                 }
                             }
                         } else {
-                            if ($par != '' and !$usr_tbl) {
+                            // a field emitted by its id (a link field like the value source) must
+                            // bind the id parameter (_source_id), not its par_name (source_name) which
+                            // only names the value in the change log;
+                            // the requesting user of the log is never the user of the row, also for a user table
+                            $is_req_usr = ($par == sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER);
+                            if ($is_req_usr or ($par != '' and !$usr_tbl and !$use_id)) {
                                 $par_name = $par;
                             } else {
                                 if (($par_name == change::FLD_OLD_ID or $par_name == change::FLD_NEW_ID) and $par_name != '') {
                                     $par_name = sql::PAR_PREFIX . $chg_add_fld;
                                 } else {
-                                    if ($par_name == change::FLD_ROW_ID and $sc_par_lst->is_update_part()) {
+                                    if ($par_name == change_log::FLD_ROW_ID and $sc_par_lst->is_update_part()) {
                                         $par_name = sql::PAR_PREFIX . $chg_row_fld;
                                     } else {
                                         $par_name = sql::PAR_PREFIX . $par_name;
@@ -1370,7 +1643,7 @@ class sql_creator
 
     /**
      * create the sql statement to update a row to the database
-     * TODO use a sql_par_field for the id_field
+     * TODO Prio 2 use a sql_par_field for the id_field
      *
      * @param string|array $id_field name of the id field (or list of field names)
      * @param int|string|array $id the unique id of the row that should be updated
@@ -1431,7 +1704,7 @@ class sql_creator
         $offset = $par_pos - 1;
 
         // prepare the where class
-        // TODO maybe can be removed because done already in the calling function
+        // TODO Prio 3 maybe can be removed because done already in the calling function
         if (is_array($id_field)) {
             if (!is_array($id)) {
                 $grp_id = new group_id();
@@ -1453,8 +1726,8 @@ class sql_creator
                 } else {
                     if ($usr_tbl) {
                         $sql_where = $this->sql_where_no_par(
-                            [$id_field, user::FLD_ID],
-                            [$id, '_' . user::FLD_ID], $offset, $id, true);
+                            [$id_field, user_db::FLD_ID],
+                            [$id, '_' . user_db::FLD_ID], $offset, $id, true);
 
                     } else {
                         $sql_where = $this->sql_where($id_field, $id, $offset, $id);
@@ -1463,6 +1736,11 @@ class sql_creator
             } else {
                 $sql_where = $this->sql_where($id_field, $id, $offset, $id_field_par);
             }
+        }
+        // the update of a user row changes only the row of its language, the other rows are its translations
+        // not for the call of a log function, whose parameters are named and set by the caller
+        if ($this->is_usr_table_with_language() and !$sc_par_lst->incl_log()) {
+            $sql_where .= $this->and_language($use_named_par);
         }
 
         // create a prepare SQL statement if possible
@@ -1493,7 +1771,7 @@ class sql_creator
                     $sql_set .= ', ';
                 }
                 if ($val != sql::NOW) {
-                    $sql_set .= $this->name_sql_esc($fld) . ' = ' . $this->name_sql_esc($this->par_lst->name($i));
+                    $sql_set .= $this->sql_set_field($fvt, $this->name_sql_esc($this->par_lst->name($i)));
                 } else {
                     $sql_set .= $this->name_sql_esc($fld) . ' = ' . $val;
                     $i--;
@@ -1575,7 +1853,7 @@ class sql_creator
         $offset = $par_pos - 1;
 
         // prepare the where class
-        // TODO maybe can be removed because done already in the calling function
+        // TODO Prio 3 maybe can be removed because done already in the calling function
         if (is_array($id_field)) {
             if (!is_array($id)) {
                 $grp_id = new group_id();
@@ -1608,8 +1886,8 @@ class sql_creator
                 } else {
                     if ($usr_tbl) {
                         $sql_where = $this->sql_where_no_par(
-                            [$id_field, user::FLD_ID],
-                            [$id, '_' . user::FLD_ID], $offset, $id, true);
+                            [$id_field, user_db::FLD_ID],
+                            [$id, '_' . user_db::FLD_ID], $offset, $id, true);
 
                     } else {
                         $sql_where = $this->sql_where($id_field, $id, $offset, $id);
@@ -1618,6 +1896,12 @@ class sql_creator
             } else {
                 $sql_where = $this->sql_where($id_field, $id, $offset, $id_field_par);
             }
+        }
+        // like create_sql_update: the update of a user row e.g. of a group changes only the row of its language,
+        // the other rows are its translations (docs/llm/dev-log/2026-12-08_language_L3b.md);
+        // the user id is one of the id fields given by the caller e.g. value::id_fvt_lst
+        if ($this->is_usr_table_with_language() and !$sc_par_lst->incl_log()) {
+            $sql_where .= $this->and_language($use_named_par);
         }
 
         // create a prepare SQL statement if possible
@@ -1648,7 +1932,7 @@ class sql_creator
                     $sql_set .= ', ';
                 }
                 if ($val != sql::NOW) {
-                    $sql_set .= $this->name_sql_esc($fld) . ' = ' . $this->name_sql_esc($this->par_lst->name($i));
+                    $sql_set .= $this->sql_set_field($fvt, $this->name_sql_esc($this->par_lst->name($i)));
                     $i++;
                 } else {
                     $sql_set .= $this->name_sql_esc($fld) . ' = ' . $val;
@@ -1664,6 +1948,23 @@ class sql_creator
 
         }
         return $this->end_sql($sql, $sql_type);
+    }
+
+    /**
+     * the set part of one field of an update e.g. "requests = requests + $3" for an increment field
+     *
+     * @param sql_par_field $fvt the field with the name and the increment flag
+     * @param string $par the escaped parameter name of the value e.g. $3
+     * @return string the assignment of the field for the set part of the update
+     */
+    private function sql_set_field(sql_par_field $fvt, string $par): string
+    {
+        $fld = $this->name_sql_esc($fvt->name);
+        $result = $fld . ' = ' . $par;
+        if ($fvt->increment) {
+            $result = $fld . ' = ' . $fld . ' ' . sql::PLUS . ' ' . $par;
+        }
+        return $result;
     }
 
     /**
@@ -1699,12 +2000,13 @@ class sql_creator
 
     /**
      * create the sql function part to log the insert changes
-     * TODO combine with sql_func_log_update function or move common parts to private functions
+     * TODO Prio 2 combine with sql_func_log_update function or move common parts to private functions
      *
      * @param string $class the class name of the calling object
      * @param user $usr the user who has requested the change
      * @param array $fld_lst list of field names that should be logged (excluding internal field like last_update)
      * @param sql_par_field_list $fvt_lst fields (with value and type) used for the change (including internal fields)
+     * @param user_message $msg collect the messages for the user
      * @param sql_type_list $sc_par_lst of parameters for the sql creation
      * @param value_base|null $val the value object e.g. the select the correct log table
      * @return sql_par with the sql and the list of parameters actually used
@@ -1714,6 +2016,7 @@ class sql_creator
         user               $usr,
         array              $fld_lst,
         sql_par_field_list $fvt_lst,
+        user_message       $msg,
         sql_type_list      $sc_par_lst,
         sandbox_multi|null $val = null
     ): sql_par
@@ -1724,7 +2027,7 @@ class sql_creator
         $ext = sql::NAME_SEP . self::FILE_INSERT;
         if ($this->is_value_class($class)) {
             // to log changes of values or results always the group id is used instead e.g. the four id phrase fields
-            $id_fld = group::FLD_ID;
+            $id_fld = group_fields::FLD_ID;
             $id_fld_new = sql::NAME_SEP . $id_fld;
         } else {
             $id_fld_new = $this->var_name_new_id($sc_par_lst);
@@ -1745,12 +2048,25 @@ class sql_creator
         foreach ($fld_lst as $fld) {
             // init the log object
             if ($this->is_value_class($class)) {
-                $log = $val->log_object();
+                if (in_array($fld, def::NAMED_ID_FIELDS)) {
+                    $log = $val->log_named_id_object();
+                } elseif ($class == group::class) {
+                    $log = $val->log_object($msg);
+                    // e.g. the German name of a group, also in changes_norm and changes_big
+                    $log->language_id = $this->log_language();
+                } else {
+                    // select the log table with the same parameters as the data table (see
+                    // sql_func_log_value), because the change log class of a value already
+                    // contains the table type and set_table adds the type of the parameter
+                    // list to a class that does not match, e.g. change_values_norm_prime
+                    $log = $this->log_value_object($val, $usr, $sc_par_lst);
+                }
             } else {
                 $log = new change($usr);
+                $log->language_id = $this->log_language();
             }
-            $log->set_class($class);
-            $log->set_field($fld);
+            $log->set_class($class, $msg);
+            $log->set_field($fld, $msg);
             $log->new_value = $fvt_lst->get_value($fld);
             if ($fvt_lst->get_id($fld) != null) {
                 $log->new_id = $fvt_lst->get_id($fld);
@@ -1761,8 +2077,8 @@ class sql_creator
             }
 
             // create the sql for the log entry
-            $qp_log = $log->sql_insert(
-                $sc_log, $sc_par_lst, $ext . '_' . $fld, '', $fld, $id_fld_new, $fvt_lst->get_par_name($fld));
+            $qp_log = $log->sql_insert_log(
+                $sc_log, $msg, $sc_par_lst, $ext . '_' . $fld, '', $fld, $id_fld_new, $fvt_lst->get_par_name($fld));
 
             // add the fields used to the list
             // maybe later get the fields used in the change log sql from the sql
@@ -1770,11 +2086,25 @@ class sql_creator
             if (!str_ends_with($qp->sql, ';')) {
                 $qp->sql .= '; ';
             }
+            // if the user is changed the the user name is included in the field list
+            $usr_id = $fvt_lst->get_value(user_db::FLD_ID);
+            // ... and the user id is in the id var
+            if (is_string($usr_id)) {
+                $usr_id = $fvt_lst->get_id(user_db::FLD_ID);
+            }
             // add the user id to the field list
-            $par_lst_out->add_field(
-                user::FLD_ID,
-                $fvt_lst->get_value(user::FLD_ID),
-                sql_par_type::INT);
+            if ($sc_par_lst->has_requesting_user()) {
+                // the user id is the new owner, so the user who has requested the change is an own parameter
+                $par_lst_out->add_field(
+                    sql::FLD_LOG_REQ_USER,
+                    $usr->id,
+                    sql_par_type::INT);
+            } else {
+                $par_lst_out->add_field(
+                    user_db::FLD_ID,
+                    $usr_id,
+                    sql_par_type::INT);
+            }
             // add the action id to the field list
             $par_lst_out->add_field(
                 change_action::FLD_ID,
@@ -1784,7 +2114,11 @@ class sql_creator
                 sql::FLD_LOG_FIELD_PREFIX . $fld,
                 $fvt_lst->get_value(sql::FLD_LOG_FIELD_PREFIX . $fld),
                 sql_par_type::INT_SMALL);
-            if ($fvt_lst->get_old($fld) != null or $fvt_lst->get_old_id($fld) != null) {
+            // use a strict null check so a falsy old value (a boolean false or a 0) still declares
+            // the _old parameter that the change log body references (change::sql_insert_log emits
+            // the old_value column for any old_value !== null); a loose check would drop the
+            // parameter for e.g. all_values_needed and leave the log insert referencing an undeclared _old
+            if ($fvt_lst->get_old($fld) !== null or $fvt_lst->get_old_id($fld) !== null) {
                 if ($fvt_lst->get_old_id($fld) != null) {
                     $par_lst_out->add_field(
                         $fvt_lst->get_par_name($fld) . change::FLD_OLD_EXT,
@@ -1814,15 +2148,15 @@ class sql_creator
                     $fvt_lst->get_id($fld),
                     $fvt_lst->get_type_id($fld));
             } else {
-                $par_lst_out->add($fvt_lst->get($fld));
+                $par_lst_out->add($fvt_lst->get($fld, $msg));
             }
             if ($usr_tbl) {
                 if (is_array($id_fld)) {
                     foreach ($id_fld as $is_fld_part) {
-                        $par_lst_out->add($fvt_lst->get($is_fld_part));
+                        $par_lst_out->add($fvt_lst->get($is_fld_part, $msg));
                     }
                 } else {
-                    $par_lst_out->add($fvt_lst->get($id_fld));
+                    $par_lst_out->add($fvt_lst->get($id_fld, $msg));
                 }
             }
         }
@@ -1834,16 +2168,19 @@ class sql_creator
     }
 
     /**
-     * TODO combine with sandbox_value function
-     * @return bool true if the class is one of the value classes and not a result class
+     * TODO Prio 2 combine with sandbox_value function
+     * @return bool true if the change log names the row by the group id: the value classes and the result class,
+     *              of which only the owner change is logged, because the calculation cannot reproduce it
      */
     private function is_value_class(string $class): bool
     {
         if ($class == value::class
+            or $class == result::class
             or $class == value_time::class
             or $class == value_text::class
             or $class == value_geo::class
-            or $class == value_time_series::class) {
+            or $class == value_time_series::class
+            or $class == group::class) {
             return true;
         } else {
             return false;
@@ -1853,7 +2190,7 @@ class sql_creator
 
     /**
      * create the sql function part to log the update changes
-     * TODO combine with sql_func_log function or move common parts to private functions
+     * TODO Prio 2 combine with sql_func_log function or move common parts to private functions
      *
      * @param string $class the class name of the calling object
      * @param user $usr the user who has requested the change
@@ -1862,6 +2199,7 @@ class sql_creator
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @param int|string $id the id of the db row that should be updated
      * @param sandbox_multi|null $val the value object e.g. the select the correct log table
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return sql_par with the sql and the list of parameters actually used
      */
     function sql_func_log_update(
@@ -1871,6 +2209,7 @@ class sql_creator
         sql_par_field_list $fvt_lst,
         sql_type_list      $sc_par_lst,
         int|string         $id,
+        user_message       $msg,
         sandbox_multi|null $val = null
     ): sql_par
     {
@@ -1885,7 +2224,7 @@ class sql_creator
         $qp->sql = ' ';
 
         // set the parameters for the log sql statement creation
-        // TODO ??? get the id of the new entry and use it in the log
+        // TODO Prio 2 ??? get the id of the new entry and use it in the log
         $sc_log = clone $this;
         $sc_par_lst->add(sql_type::VALUE_SELECT);
         $sc_par_lst->add(sql_type::SELECT_FOR_INSERT);
@@ -1900,9 +2239,10 @@ class sql_creator
                 $log = $this->log_value_object($val, $usr, $sc_par_lst);
             } else {
                 $log = new change($usr);
+                $log->language_id = $this->log_language();
             }
-            $log->set_class($class);
-            $log->set_field($fld);
+            $log->set_class($class, $msg);
+            $log->set_field($fld, $msg);
             $log->old_value = $fvt_lst->get_old($fld);
             if ($fvt_lst->get_old_id($fld) != null or $fvt_lst->get_id($fld) != null) {
                 $log->old_id = $fvt_lst->get_old_id($fld);
@@ -1921,20 +2261,22 @@ class sql_creator
                 }
             }
 
-            // TODO replace dummy value table with an enum value
-            $qp_log = $log->sql_insert(
-                $sc_log, $sc_par_lst, $ext . '_' . $fld, '', $fld, $id_val, $fvt_lst->get_par_name($fld));
+            // TODO Prio 2 replace dummy value table with an enum value
+            $qp_log = $log->sql_insert_log(
+                $sc_log, $msg, $sc_par_lst, $ext . '_' . $fld, '', $fld, $id_val, $fvt_lst->get_par_name($fld));
 
-            // TODO get the fields used in the change log sql from the sql
+            // TODO Prio 2 get the fields used in the change log sql from the sql
             $qp->sql .= ' ' . $qp_log->sql . ';';
 
             // add the user_id if needed
-            $log_usr_id = $fvt_lst->get_value(user::FLD_ID);
+            $log_usr_id = $usr->id;
             if ($log_usr_id == null) {
-                $log_usr_id = $usr->id();
+                $log_usr_id = $fvt_lst->get_value(user_db::FLD_ID);
             }
+            // the user id can be the new owner, so then the user who has requested the change is an own parameter
+            $log_usr_fld = $sc_par_lst->has_requesting_user() ? sql::FLD_LOG_REQ_USER : user_db::FLD_ID;
             $par_lst_out->add_field(
-                user::FLD_ID,
+                $log_usr_fld,
                 $log_usr_id,
                 db_object_seq_id::FLD_ID_SQL_TYP);
 
@@ -2011,6 +2353,7 @@ class sql_creator
      * @param user $usr
      * @param sql_par_field_list $fvt_lst
      * @param sql_type_list $sc_par_lst of parameters for the sql creation
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return sql_par
      */
     function sql_func_log_link(
@@ -2018,15 +2361,16 @@ class sql_creator
         sandbox|sandbox_link|sandbox_link_named $dbo,
         user                                    $usr,
         sql_par_field_list                      $fvt_lst,
-        sql_type_list                           $sc_par_lst
+        sql_type_list                           $sc_par_lst,
+        user_message                            $msg
     ): sql_par
     {
         // create the parameter fields for the log entry
-        // TODO remove the double creation of this list in the calling functions
+        // TODO Prio 2 remove the double creation of this list in the calling functions
         $par_lst_out = new sql_par_field_list();
         $par_lst_out->add_field(
-            user::FLD_ID,
-            $fvt_lst->get_value(user::FLD_ID),
+            user_db::FLD_ID,
+            $fvt_lst->get_value(user_db::FLD_ID),
             sql_par_type::INT);
         $par_lst_out->add_field(
             change_action::FLD_ID,
@@ -2038,13 +2382,13 @@ class sql_creator
             sql_par_type::INT_SMALL);
 
         $log = new change_link($usr);
-        $log->set_class($sbx::class);
+        $log->set_class($sbx::class, $msg);
         if ($sc_par_lst->is_update_part() or $sc_par_lst->is_delete_part()) {
             $log->old_from_id = $dbo->from_id();
             $log->old_text_from = $dbo->from_name();
             if ($dbo->is_link_type_obj()) {
                 $log->old_link_id = $dbo->predicate_id();
-                $log->old_text_link = $dbo->predicate_name();
+                $log->old_text_link = $dbo->predicate_name() ?? '';
             }
             if (is_int($dbo->to_id())) {
                 $log->old_to_id = $dbo->to_id();
@@ -2053,13 +2397,17 @@ class sql_creator
                 // for external links the id is a string
                 $log->old_text_to = $dbo->to_id();
             }
+            // the log function always has the text parameters and is created once per name,
+            // so a missing name e.g. of a phrase deleted before the link is passed as an empty text
+            $log->old_text_from ??= '';
+            $log->old_text_to ??= '';
         }
         if ($sc_par_lst->is_insert_part() or $sc_par_lst->is_update_part()) {
             $log->new_from_id = $sbx->from_id();
             $log->new_text_from = $sbx->from_name();
             if ($sbx->is_link_type_obj()) {
                 $log->new_link_id = $sbx->predicate_id();
-                $log->new_text_link = $sbx->predicate_name();
+                $log->new_text_link = $sbx->predicate_name() ?? '';
             }
             if (is_int($sbx->to_id())) {
                 $log->new_to_id = $sbx->to_id();
@@ -2068,6 +2416,8 @@ class sql_creator
                 // for external links the id is a string
                 $log->new_text_to = $sbx->to_id();
             }
+            $log->new_text_from ??= '';
+            $log->new_text_to ??= '';
         }
 
         // set the parameters for the log sql statement creation
@@ -2083,7 +2433,7 @@ class sql_creator
 
         // create the sql for the log entry
         $qp = $log->sql_insert_link(
-            $sc_log, $sc_par_lst, $sbx);
+            $sc_log, $sc_par_lst, $msg, $sbx);
         $qp->par_fld_lst = $par_lst_out;
 
         return $qp;
@@ -2095,41 +2445,45 @@ class sql_creator
      * @param user $usr
      * @param sql_par_field_list $fvt_lst
      * @param sql_type_list $sc_par_lst of parameters for the sql creation
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return sql_par
      */
     function sql_func_log_user_link(
         sandbox|sandbox_link|sandbox_link_named $sbx,
         user                                    $usr,
         sql_par_field_list                      $fvt_lst,
-        sql_type_list                           $sc_par_lst
+        sql_type_list                           $sc_par_lst,
+        user_message                            $msg
     ): sql_par
     {
         // set the vars of the log link object
         $log = new change_link($usr);
-        $log->set_class($sbx::class);
+        $log->set_class($sbx::class, $msg);
+        // like in sql_func_log_link a missing name is passed as an empty text,
+        // because the log function always has the text parameters and is created once per name
         $log->old_from_id = $sbx->from_id();
         $log->new_from_id = 0;
-        $log->old_text_from = $sbx->from_name();
+        $log->old_text_from = $sbx->from_name() ?? '';
         $log->new_text_from = '';
         if ($sbx::class == triple::class) {
             // triples have a verb as type
-            $log->old_link_id = $sbx->verb_id();
+            $log->old_link_id = $sbx->get_verb_id();
             $log->new_link_id = 0;
-            $log->old_text_link = $sbx->verb_name();
+            $log->old_text_link = $sbx->get_verb_name() ?? '';
             $log->new_text_link = '';
         } elseif ($sbx->is_link_type_obj()) {
             // other links can have a type
             $log->old_link_id = $sbx->predicate_id();
             $log->new_link_id = 0;
-            $log->old_text_link = $sbx->predicate_name();
+            $log->old_text_link = $sbx->predicate_name() ?? '';
             $log->new_text_link = '';
         }
         if (is_int($sbx->to_id())) {
             $log->old_to_id = $sbx->to_id();
-            $log->old_text_to = $sbx->to_name();
+            $log->old_text_to = $sbx->to_name() ?? '';
         } else {
             // for external links the "to_id" is a string
-            $log->old_text_to = $sbx->to_id();
+            $log->old_text_to = $sbx->to_id() ?? '';
         }
         $log->new_to_id = 0;
         $log->new_text_to = '';
@@ -2142,12 +2496,12 @@ class sql_creator
 
         // create the sql for the log entry
         $qp = $log->sql_insert_link(
-            $sc_log, $sc_par_lst, $sbx);
+            $sc_log, $sc_par_lst, $msg, $sbx);
 
         $par_lst_out = new sql_par_field_list();
         $par_lst_out->add_field(
-            user::FLD_ID,
-            $fvt_lst->get_value(user::FLD_ID),
+            user_db::FLD_ID,
+            $fvt_lst->get_value(user_db::FLD_ID),
             sql_par_type::INT);
         $par_lst_out->add_field(
             change_action::FLD_ID,
@@ -2170,37 +2524,49 @@ class sql_creator
      * @param user $usr the user who has requested the change
      * @param sql_par_field_list $fvt_lst list of fields, values and types to fill the log entry
      * @param sql_type_list $sc_par_lst sql parameters e.g. if the prime table should be used
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return sql_par the sql statement with the parameter to add the log entry
      */
     function sql_func_log_value(
         sandbox_multi      $sbx,
         user               $usr,
         sql_par_field_list $fvt_lst,
-        sql_type_list      $sc_par_lst
+        sql_type_list      $sc_par_lst,
+        user_message       $msg
     ): sql_par
     {
-        global $cng_tbl_cac;
-        global $cng_fld_cac;
+        global $sys;
 
-        // get the change table id
+        // get the change table id; a write to the user sandbox (overlay) table is logged
+        // to the user table e.g. user_values instead of values
         $lib = new library();
         $table_name = $lib->class_to_table($sbx::class);
-        $table_id = $cng_tbl_cac->id($table_name);
+        if ($sc_par_lst->is_usr_tbl()) {
+            $table_name = sql_db::TBL_USER_PREFIX . $table_name;
+        }
+        $table_id = $sys->typ_lst->cng_tbl->id($table_name);
 
         // select which log to use and set the parameters
         $num_fld = $sbx::FLD_VALUE;
         $num_fld_typ = $sbx->sql_field_type();
         $log = $this->log_value_object($sbx, $usr, $sc_par_lst);
-        $log->set_class($sbx::class);
-        $log->set_field($num_fld);
+        $log->set_class($sbx::class, $msg);
+        $log->set_field($num_fld, $msg);
 
-        $log->group_id = $fvt_lst->get_value(group::FLD_ID);
+        $log->group_id = $fvt_lst->get_value(group_fields::FLD_ID);
         $val_old = null;
-        if ($sc_par_lst->is_update()) {
-            $val_old = $fvt_lst->get_old($num_fld);
-            $log->old_value = $val_old;
+        $val_new = null;
+        // the value parameter of the function: the new value or for a delete the removed value
+        $val_par = $fvt_lst->get_value($num_fld);
+        if ($sc_par_lst->is_delete()) {
+            $val_old = $val_par;
+        } else {
+            $val_new = $val_par;
+            if ($sc_par_lst->is_update()) {
+                $val_old = $fvt_lst->get_old($num_fld);
+            }
         }
-        $val_new = $fvt_lst->get_value($num_fld);
+        $log->old_value = $val_old;
         $log->new_value = $val_new;
 
         // set the parameters for the log sql statement creation
@@ -2210,16 +2576,22 @@ class sql_creator
         $sc_par_lst->add(sql_type::INSERT_PART);
 
         // create the sql for the log entry
-        $qp = $log->sql_insert($sc_log, $sc_par_lst, '', '', $num_fld);
+        $qp = $log->sql_insert_log($sc_log, $msg, $sc_par_lst, '', '', $num_fld);
 
         // fill the parameter list in order of usage in the sql
         $par_lst_out = new sql_par_field_list();
-        $usr_id = $fvt_lst->get_value(user::FLD_ID);
+        $usr_id = $fvt_lst->get_value(user_db::FLD_ID);
         if ($usr_id == null) {
-            $usr_id = $usr->id();
+            $usr_id = $usr->id;
+        }
+        $usr_fld = user_db::FLD_ID;
+        if ($sc_par_lst->has_requesting_user()) {
+            // like in sql_func_log the user id is the new owner, so the requesting user is an own parameter
+            $usr_fld = sql::FLD_LOG_REQ_USER;
+            $usr_id = $usr->id;
         }
         $par_lst_out->add_field(
-            user::FLD_ID,
+            $usr_fld,
             $usr_id,
             sql_par_type::INT);
         $par_lst_out->add_field(
@@ -2228,7 +2600,7 @@ class sql_creator
             sql_par_type::INT_SMALL);
         $par_lst_out->add_field(
             sql::FLD_LOG_FIELD_PREFIX . $num_fld,
-            $cng_fld_cac->id($table_id . $num_fld),
+            $sys->typ_lst->cng_fld->id($table_id . $num_fld),
             change::FLD_FIELD_ID_SQL_TYP
         );
         if ($sc_par_lst->is_update()) {
@@ -2238,21 +2610,23 @@ class sql_creator
                 $num_fld_typ
             );
         }
-        if (!$sc_par_lst->is_delete()) {
+        // a delete part names the old value without the old extension (see create_sql_insert),
+        // so the value parameter is shared; a delete of a null value has no old value to log
+        if ($val_par !== null or !$sc_par_lst->is_delete()) {
             $par_lst_out->add_field(
                 $num_fld,
-                $val_new,
+                $val_par,
                 $num_fld_typ
             );
         }
         if (is_numeric($log->group_id)) {
             $par_lst_out->add_field(
-                group::FLD_ID,
+                group_fields::FLD_ID,
                 intval($log->group_id),
                 sql_par_type::INT);
         } else {
             $par_lst_out->add_field(
-                group::FLD_ID,
+                group_fields::FLD_ID,
                 $log->group_id,
                 sql_par_type::TEXT);
         }
@@ -2414,8 +2788,8 @@ class sql_creator
             if ($sc_par_lst->is_usr_tbl()) {
 
                 $sql_where = $this->sql_where_no_par(
-                    [$id_field, user::FLD_ID],
-                    ['_' . $id_field, '_' . user::FLD_ID], 0, '_' . $id_field, true);
+                    [$id_field, user_db::FLD_ID],
+                    ['_' . $id_field, '_' . user_db::FLD_ID], 0, '_' . $id_field, true);
             } else {
                 $sql_where = $this->sql_where_fvt($fvt_lst_id);
             }
@@ -2430,7 +2804,7 @@ class sql_creator
                 $sql = sql::DELETE . ' ' . $this->table . ' ';
                 $sql .= $sql_where;
                 if ($sc_par_lst->exclude_sql()) {
-                    $sql .= ' ' . sql::AND . ' ' . sql_db::FLD_EXCLUDED . ' = ' . sql::TRUE;
+                    $sql .= ' ' . sql::AND . ' ' . fields::FLD_EXCLUDED . ' = ' . sql::TRUE;
                 }
             }
         } else {
@@ -2439,7 +2813,7 @@ class sql_creator
             $sql .= $sql_where;
 
             if ($sc_par_lst->exclude_sql()) {
-                $sql .= ' ' . sql::AND . ' ' . sql_db::FLD_EXCLUDED . ' = ' . sql::TRUE;
+                $sql .= ' ' . sql::AND . ' ' . fields::FLD_EXCLUDED . ' = ' . sql::TRUE;
             }
         }
 
@@ -2470,7 +2844,7 @@ class sql_creator
             $sql .= ' ' . $this->name_sql_esc($this->table) . ' ';
             $sql .= $this->sql_where_fvt($fvt_lst_id);
             if ($sc_par_lst->exclude_sql()) {
-                $sql .= ' ' . sql::AND . ' ' . sql_db::FLD_EXCLUDED . ' = ' . sql::TRUE;
+                $sql .= ' ' . sql::AND . ' ' . fields::FLD_EXCLUDED . ' = ' . sql::TRUE;
             }
             $sql .= sql::SEP;
         }
@@ -2480,11 +2854,12 @@ class sql_creator
 
     /**
      * create a sql statement to delete or exclude a database row
-     * TODO deprecate and replace by create_sql_delete_fvt
+     * TODO Prio 2 deprecate and replace by create_sql_delete_fvt
      *
      * @param int|string|array $id_field the id field or id fields of the table from where the row should be deleted
      * @param int|string|array $id
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
+     * @param sql_par_field_list $fvt_lst
      * @return string
      */
     function create_sql_delete(
@@ -2506,8 +2881,8 @@ class sql_creator
         if ($sc_par_lst->use_named_par()) {
             if ($sc_par_lst->is_usr_tbl_and_select()) {
                 $sql_where = $this->sql_where_no_par(
-                    [$id_field, user::FLD_ID],
-                    ['_' . $id_field, '_' . user::FLD_ID], 0, '_' . $id_field, true);
+                    [$id_field, user_db::FLD_ID],
+                    ['_' . $id_field, '_' . user_db::FLD_ID], 0, '_' . $id_field, true);
             } else {
                 if (is_array($id_field)) {
                     $sql_where = $this->sql_where_no_par($id_field, $id);
@@ -2518,6 +2893,10 @@ class sql_creator
         } else {
             $sql_where = $this->sql_where($id_field, $id);
         }
+        // the user row of a user is the row of the default language, the other rows hold its translations
+        if ($sc_par_lst->is_usr_tbl_and_select() and $this->has_language_key($this->class)) {
+            $sql_where .= $this->and_language($sc_par_lst->use_named_par());
+        }
 
         if ($sc_par_lst->incl_log()) {
             if ($sc_par_lst->create_function()) {
@@ -2526,7 +2905,7 @@ class sql_creator
                 $sql = sql::DELETE . ' ' . $this->table . ' ';
                 $sql .= $sql_where;
                 if ($excluded) {
-                    $sql .= ' ' . sql::AND . ' ' . sql_db::FLD_EXCLUDED . ' = ' . sql::TRUE;
+                    $sql .= ' ' . sql::AND . ' ' . fields::FLD_EXCLUDED . ' = ' . sql::TRUE;
                 }
             }
         } else {
@@ -2535,7 +2914,7 @@ class sql_creator
             $sql .= $sql_where;
 
             if ($excluded) {
-                $sql .= ' ' . sql::AND . ' ' . sql_db::FLD_EXCLUDED . ' = ' . sql::TRUE;
+                $sql .= ' ' . sql::AND . ' ' . fields::FLD_EXCLUDED . ' = ' . sql::TRUE;
             }
         }
 
@@ -2618,7 +2997,7 @@ class sql_creator
      * @param int|string|array $id the id or list of ids to select the row
      * @param int $offset for the par number e.g. 4 for $4
      * @param string $id_field_par with the parameter name for a single field e.g. "$4" or "new_word_id"
-     * @param bool $is_named true if named paremeters like "_word_name" should be used
+     * @param bool $is_named true if named parameters like "_word_name" should be used
      * @return string with the where statement
      */
     private function sql_where_no_par(
@@ -2638,10 +3017,11 @@ class sql_creator
                 } else {
                     $sql_where .= ' ' . sql::WHERE . ' ';
                 }
+                $equal = $this->equal_operator(($this->par_lst->lst[$pos] ?? null)?->type);
                 if ($is_named) {
-                    $sql_where .= $id_fld . ' = ' . $id[$key];
+                    $sql_where .= $id_fld . $equal . $id[$key];
                 } else {
-                    $sql_where .= $id_fld . ' = ' . $this->par_lst->name($pos);
+                    $sql_where .= $id_fld . $equal . $this->par_lst->name($pos);
                 }
                 $pos++;
             }
@@ -2673,10 +3053,11 @@ class sql_creator
             } else {
                 $sql_where .= ' ' . sql::WHERE . ' ';
             }
+            $equal = $this->equal_operator($fvt->type);
             if ($sc_par_lst->use_named_par()) {
-                $sql_where .= $fvt->name . ' = ' . $fvt->par_name;
+                $sql_where .= $fvt->name . $equal . $fvt->par_name;
             } else {
-                $sql_where .= $fvt->name . ' = ' . $this->par_name($pos);
+                $sql_where .= $fvt->name . $equal . $this->par_name($pos);
             }
             $pos++;
         }
@@ -2685,13 +3066,13 @@ class sql_creator
 
     /**
      * define the fields that should be returned in a select query
-     * @param string $fld_name list of the non-user specific fields that should be loaded from the database
+     * @param string $fld_name list of the non-user-specific fields that should be loaded from the database
      * @param sql_par_type $spt the aggregation type for the field
      */
     function add_usr_grp_field(string $fld_name, sql_par_type $spt): void
     {
-        // assuming that the user specific part is selected in the sub query
-        $this->add_par(sql_par_type::INT_SUB, $this->usr_id, sql_db::USR_TBL . '.' . user::FLD_ID);
+        // assuming that the user-specific part is selected in the sub query
+        $this->add_par(sql_par_type::INT_SUB, $this->usr_id, sql_db::USR_TBL . '.' . user_db::FLD_ID);
 
         $this->grp_field_lst[] = $fld_name;
         //$this->add_par($spt, '', $fld_name);
@@ -2738,7 +3119,7 @@ class sql_creator
                     $this->join .= ' ON ' . sql_db::STD_TBL . '.' . $this->id_field . ' = ' . sql_db::USR_TBL . '.' . $this->id_field;
                 }
                 if (!$this->all_query) {
-                    $this->join .= ' ' . sql::AND . ' ' . sql_db::USR_TBL . '.' . user::FLD_ID . ' = ';
+                    $this->join .= ' ' . sql::AND . ' ' . sql_db::USR_TBL . '.' . user_db::FLD_ID . ' = ';
                     if ($this->query_name == '' and !$this->sub_query) {
                         $this->join .= $this->usr_view_id;
                     } else {
@@ -2746,22 +3127,199 @@ class sql_creator
                             $usr_fld = '';
                             if ($usr_par == '') {
                                 $usr_par = $this->par_name();
-                                $usr_fld = sql_db::USR_TBL . '.' . user::FLD_ID;
+                                $usr_fld = sql_db::USR_TBL . '.' . user_db::FLD_ID;
                             }
                             $this->join_usr_par_name = $usr_par;
                             if ($usr_par == '' or !$this->has_field($usr_par)) {
                                 $this->add_par(sql_par_type::INT, $this->usr_id, $usr_fld);
                             }
                         } else {
-                            // TODO make the field pos of the user field more dynamic to cover more cases
+                            // TODO Prio 2 make the field pos of the user field more dynamic to cover more cases
                             $this->join_usr_par_name = $this->par_name(1, false);
                         }
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
+                if ($this->has_language_key($this->class)) {
+                    $this->join .= $this->and_default_language(sql_db::USR_TBL);
+                }
+                if ($this->lan_query and !$this->all_query) {
+                    $this->join .= $this->language_joins();
+                }
+                $this->join_usr_par_pos = $this->par_lst->count();
                 $this->join_usr_added = true;
             }
         }
+    }
+
+    /**
+     * repeat the user for the join of the user table of a linked object, because mysql has one parameter value per
+     * placeholder in the order of the sql text: the joins are written after the where parameters have been added,
+     * so the user is inserted behind the parameters of the user joins and the where parameters move up by one
+     */
+    private function add_join_usr_par(): void
+    {
+        if ($this->db_type == sql_db::MYSQL) {
+            $pos = $this->join_usr_par_pos;
+            $this->par_lst->insert_field($pos, '', $this->usr_id, sql_par_type::INT);
+            foreach ($this->par_where->lst as $whr) {
+                if ($whr->pos >= $pos) {
+                    $whr->pos++;
+                }
+            }
+            $this->join_usr_par_pos++;
+        }
+    }
+
+    /**
+     * the joins of the rows of the language of the requesting user and of the owner, which is the standard
+     * translation, with the language as one parameter, so that one statement serves every language
+     * @return string e.g. " LEFT JOIN user_words lu ON s.word_id = lu.word_id AND lu.user_id = $1 AND lu.language_id = $2 ..."
+     */
+    private function language_joins(): string
+    {
+        // mysql has one parameter value per placeholder in the order of the sql text, so the user of the row of the
+        // user in the language is given again before the language and the language again for the row of the owner
+        $is_mysql = ($this->db_type == sql_db::MYSQL);
+        if ($is_mysql) {
+            $this->add_par(sql_par_type::INT, $this->usr_id);
+        }
+        $this->add_par(sql_par_type::INT, $this->lan_id, self::LAN_USR_TBL . '.' . language::FLD_ID);
+        $this->lan_par_name = $this->par_name($this->par_lst->count());
+        if ($is_mysql) {
+            $this->add_par(sql_par_type::INT, $this->lan_id);
+        }
+        return $this->language_join_sql(sql_db::STD_TBL, self::LAN_USR_TBL, self::LAN_OWN_TBL);
+    }
+
+    /**
+     * the joins of the rows of a language to the standard row of the same table
+     * @param string $std_tbl the alias of the standard row e.g. "s"
+     * @param string $usr_tbl the alias of the row of the user in the language e.g. "lu"
+     * @param string $own_tbl the alias of the row of the owner in the language e.g. "lo"
+     * @return string e.g. " LEFT JOIN user_words lu ON s.word_id = lu.word_id AND lu.user_id = $1 AND lu.language_id = $2 ..."
+     */
+    private function language_join_sql(string $std_tbl, string $usr_tbl, string $own_tbl): string
+    {
+        $usr_tbl_name = $this->name_sql_esc(sql_db::USER_PREFIX . $this->table);
+        $owner = $std_tbl . '.' . user_db::FLD_ID;
+        $result = '';
+        foreach ([$usr_tbl => $this->join_usr_par_name, $own_tbl => $owner] as $tbl => $usr) {
+            $result .= ' ' . sql::LEFT_JOIN . ' ' . $usr_tbl_name . ' ' . $tbl
+                . ' ' . sql::ON . ' ' . $std_tbl . '.' . $this->id_field . ' = ' . $tbl . '.' . $this->id_field
+                . ' ' . sql::AND . ' ' . $tbl . '.' . user_db::FLD_ID . ' = ' . $usr
+                . ' ' . sql::AND . ' ' . $tbl . '.' . language::FLD_ID . ' = ' . $this->lan_par_name;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $class the class of a sandbox object e.g. word::class
+     * @return bool true if the user table of the class has the language in its key, so it can hold one row per language
+     */
+    function has_language_key(string $class): bool
+    {
+        $result = false;
+        $fld_lst_const = $class . '::FLD_LST_MUST_BUT_USER_CAN_CHANGE';
+        if (defined($fld_lst_const)) {
+            $fld_names = array_column(constant($fld_lst_const), self::FLD_POS_NAME);
+            $result = in_array(language::FLD_ID, $fld_names);
+        }
+        return $result;
+    }
+
+    /**
+     * remember a joined type whose user table has the language in its key
+     * because the join is created later with the type name, which does no longer name the class
+     * @param string $join_class the class of the joined user table e.g. view::class
+     */
+    private function add_join_language(string $join_class): void
+    {
+        if ($this->has_language_key($join_class)) {
+            $this->join_lan_types[] = $this->class_to_name($join_class);
+        }
+    }
+
+    /**
+     * the condition that only the row of the default language of a user table is used
+     * as a fixed value and not a parameter, so that the parameters of the statement stay the same
+     * @param string $tbl_chr the alias of the user table e.g. "u" or empty if the statement has only the user table
+     * @return string the sql condition e.g. " AND u.language_id = 1"
+     */
+    private function and_default_language(string $tbl_chr = ''): string
+    {
+        $fld = language::FLD_ID;
+        if ($tbl_chr != '') {
+            $fld = $tbl_chr . '.' . $fld;
+        }
+        return ' ' . sql::AND . ' ' . $fld . ' = ' . languages::DEFAULT_ID;
+    }
+
+    /**
+     * the condition that a write of a user row changes only the row of its language (set_language):
+     * the default language as a fixed value like the reads, the language of a translation as a parameter
+     * @param bool $use_named_par true for the parameter name of a sql function e.g. _language_id
+     * @return string e.g. " AND language_id = 1" or " AND language_id = _language_id"
+     */
+    private function and_language(bool $use_named_par): string
+    {
+        if ($this->lan_id == languages::DEFAULT_ID) {
+            $result = $this->and_default_language();
+        } else {
+            $par_name = sql::PAR_PREFIX . language::FLD_ID;
+            if (!$use_named_par) {
+                $this->add_par(sql_par_type::INT, $this->lan_id, language::FLD_ID);
+                $par_name = $this->par_name($this->par_lst->count());
+            }
+            $result = ' ' . sql::AND . ' ' . language::FLD_ID . ' = ' . $par_name;
+        }
+        return $result;
+    }
+
+    /**
+     * the part of the delete function of an object that deletes its translations of every user and language,
+     * because a user row of another language keeps the foreign key to the deleted standard row (rule 4: each
+     * row gets a change log entry with the language and the old name); called with the user table set
+     *
+     * @param string $name_fld the name field of the object e.g. word_name
+     * @param string $fld_id_fld the field of the function parameter with the change field id of the name in the user table
+     * @return string e.g. "INSERT INTO changes (...) SELECT _user_id, ..., language_id FROM user_words WHERE word_id = _word_id AND language_id <> 1; DELETE FROM user_words WHERE ..."
+     */
+    function sql_delete_translations(string $name_fld, string $fld_id_fld): string
+    {
+        $id_fld = $this->id_field_name();
+        $where = ' ' . sql::WHERE . ' ' . $id_fld . ' = ' . sql::PAR_PREFIX . $id_fld
+            . ' ' . sql::AND . ' ' . language::FLD_ID . ' <> ' . languages::DEFAULT_ID;
+        $log_fld_lst = [
+            user_db::FLD_ID,
+            change_action::FLD_ID,
+            change::FLD_FIELD_ID,
+            change::FLD_OLD_VALUE,
+            change_log::FLD_ROW_ID,
+            language::FLD_ID
+        ];
+        $log_val_lst = [
+            sql::PAR_PREFIX . user_db::FLD_ID,
+            sql::PAR_PREFIX . change_action::FLD_ID,
+            sql::PAR_PREFIX . $fld_id_fld,
+            $name_fld,
+            $id_fld,
+            language::FLD_ID
+        ];
+        $log_tbl = $this->get_table_name(change::class);
+        $sql = sql::INSERT . ' ' . sql::INTO . ' ' . $log_tbl . ' (' . implode(', ', $log_fld_lst) . ') '
+            . sql::SELECT . ' ' . implode(', ', $log_val_lst) . ' ' . sql::FROM . ' ' . $this->table . $where . ';';
+        $sql .= ' ' . sql::DELETE . ' ' . $this->table . $where . ';';
+        return $sql;
+    }
+
+    /**
+     * @return bool true if the next statement writes to the user table of a class that has one row per language
+     */
+    private function is_usr_table_with_language(): bool
+    {
+        $is_usr_tbl = str_starts_with($this->table, sql_db::USER_PREFIX);
+        return ($is_usr_tbl and $this->has_language_key($this->class));
     }
 
     /**
@@ -2785,12 +3343,12 @@ class sql_creator
     /**
      * add a parameter for a prepared query
      * @param sql_par_type $par_type the SQL parameter type used e.g. for Postgres as int or text
-     * @param string $value the int, float value or text value that is used for the concrete execution of the query
+     * @param string|null $value the int, float value or text value that is used for the concrete execution of the query or null for a null-safe compare
      * @param string $name the field name as used for the where condition including the table name if needed
      */
     private function add_par(
         sql_par_type $par_type,
-        string       $value,
+        ?string      $value,
         string       $name = ''
     ): void
     {
@@ -2822,25 +3380,59 @@ class sql_creator
      */
     private function str_array_to_sql_string(array $str_array): string
     {
-        // TODO Prio 3 check if escape function of the database can be used
-        $str_array = $this->str_array_esc_comma($str_array);
+        $str_array = $this->str_array_quote($str_array);
         return "{" . implode(",", $str_array) . "}";
     }
 
-    private function str_array_esc_comma(array $str_array): array
+    /**
+     * quote each text as an element of a postgres array literal, because a name may contain
+     * a comma, a quote, a backslash, a brace or be the word NULL (see sql_db::mysql_list_entries)
+     * @param array $str_array the texts of the list e.g. the names
+     * @return array the texts in double quotes with the backslash and the double quote escaped
+     */
+    private function str_array_quote(array $str_array): array
     {
         $result = [];
         foreach ($str_array as $key => $txt) {
-            if (str_contains($txt, ',')) {
-                $result[$key] = '"' . $txt . '"';
-            } else {
-                $result[$key] = $txt;
-            }
+            $result[$key] = '"' . addcslashes((string)$txt, '"\\') . '"';
         }
         return $result;
     }
 
-    // TODO test where this is needed
+    /**
+     * escape the like wildcards of a user text, so that the text is matched as it is;
+     * the backslash is the default escape character of the like of postgres and mysql
+     * only the single wildcard is kept, which the frontend sends to select all (ListBase::PATTERN_ALL)
+     * @param string $txt the user text e.g. a search pattern
+     * @return string the text with the backslash, the percent sign and the underscore escaped
+     */
+    function like_esc(string $txt): string
+    {
+        $result = $txt;
+        if ($txt != sql::WILDCARD) {
+            $result = addcslashes($txt, '\\%_');
+        }
+        return $result;
+    }
+
+    /**
+     * add the wildcards to an already escaped text for the like match of the parameter type
+     * @param sql_par_type $spt LIKE_R for "starts with", LIKE_L for "ends with" or LIKE and LIKE_OR for "contains"
+     * @param string $txt the escaped text or an internal pattern
+     * @return string the pattern for the like match
+     */
+    private function like_pattern(sql_par_type $spt, string $txt): string
+    {
+        $result = sql::WILDCARD . $txt . sql::WILDCARD;
+        if ($spt == sql_par_type::LIKE_R) {
+            $result = $txt . sql::WILDCARD;
+        } elseif ($spt == sql_par_type::LIKE_L) {
+            $result = sql::WILDCARD . $txt;
+        }
+        return $result;
+    }
+
+    // TODO Prio 3 test where this is needed
     private function str_array_esc_high_quote(array $str_array): array
     {
         $result = [];
@@ -2854,7 +3446,7 @@ class sql_creator
     }
 
     /*
-    // TODO test where this is needed
+    // TODO Prio 3 test where this is needed
     private function str_array_esc_dollar(array $str_array): array
     {
         $result = [];
@@ -2870,10 +3462,16 @@ class sql_creator
 
     /**
      * create the field statement based on the fields
-     * @param $has_id
+     * @param bool $has_id
+     * @param bool $union true if e.g. int fields should be converted to a text field to be able to union mixed fields
+     * @param bool $num_id true if the id is numeric of a field where the id might be a text e.g. the group_id
      * @return string the sql field statement
      */
-    private function fields($has_id): string
+    private function fields(
+        bool $has_id,
+        bool $union,
+        bool $num_id
+    ): string
     {
         // init
         $result = '';
@@ -2925,7 +3523,7 @@ class sql_creator
                     $usr_field_lst[] = $this->name_field();
                 }
                 if (!$this->all_query) {
-                    $field_lst[] = user::FLD_ID;
+                    $field_lst[] = user_db::FLD_ID;
                 }
             } else {
                 if (!in_array($this->class, self::DB_TYPES_NOT_NAMED)) {
@@ -3051,12 +3649,12 @@ class sql_creator
                 if ($this->field_lst_num_dummy != '') {
                     if (is_array($this->field_lst_num_dummy)) {
                         if (in_array($field, $this->field_lst_num_dummy)) {
-                            $result .= " 0 " . sql::AS . " " . $field;
+                            $result .= $this->dummy_value($field) . sql::AS . " " . $field;
                             $fld_used = true;
                         }
                     } else {
                         if ($field == $this->field_lst_num_dummy) {
-                            $result .= " 0 " . sql::AS . " " . $field;
+                            $result .= $this->dummy_value($field) . sql::AS . " " . $field;
                             $fld_used = true;
                         }
                     }
@@ -3065,12 +3663,24 @@ class sql_creator
 
             if (!$fld_used) {
                 if ($this->usr_query or $this->join_type != '') {
-                    $result .= ' ' . sql_db::STD_TBL . '.' . $field;
+                    if ($union) {
+                        if (in_array($field, def::MIXED_ID_FIELDS) and $num_id) {
+                            if ($this->db_type() == sql_db::POSTGRES) {
+                                $result .= ' ' . sql_db::STD_TBL . '.' . $field . sql::CAST_TEXT_PG;
+                            } else {
+                                $result .= ' ' . sql::CAST_TEXT_START . sql_db::STD_TBL . '.' . $field . sql::CAST_TEXT_END;
+                            }
+                        } else {
+                            $result .= ' ' . sql_db::STD_TBL . '.' . $field;
+                        }
+                    } else {
+                        $result .= ' ' . sql_db::STD_TBL . '.' . $field;
+                    }
                     if ($field == $this->id_field) {
                         // add the user sandbox id for user sandbox queries to find out if the user sandbox has already been created
                         if ($this->all_query) {
                             $result = $this->sep($result);
-                            $result .= ' ' . sql_db::USR_TBL . '.' . user::FLD_ID;
+                            $result .= ' ' . sql_db::USR_TBL . '.' . user_db::FLD_ID;
                         } else {
                             if ($this->usr_query) {
                                 $result = $this->sep($result);
@@ -3089,7 +3699,7 @@ class sql_creator
         // select the owner of the standard values in case of an overview query
         if ($this->all_query) {
             $result = $this->sep($result);
-            $result .= ' ' . sql_db::STD_TBL . '.' . user::FLD_ID . ' '
+            $result .= ' ' . sql_db::STD_TBL . '.' . user_db::FLD_ID . ' '
                 . sql::AS . ' owner_id';
         }
 
@@ -3097,7 +3707,7 @@ class sql_creator
         foreach ($this->grp_field_lst as $field) {
             $field = $this->name_sql_esc($field);
             $result = $this->sep($result);
-            // TODO add min
+            // TODO Prio 2 add min
             $result .= ' max(' . sql_db::GRP_TBL . '.' . $field . ') ' . sql::AS . ' ' . sql::MAX_PREFIX . $field;
         }
 
@@ -3168,35 +3778,39 @@ class sql_creator
             }
         }
 
-        // add user specific fields
+        // add user-specific fields
         foreach ($this->usr_field_lst as $field) {
-            $field = $this->name_sql_esc($field);
             $result = $this->sep($result);
-            $result .= $this->set_field_usr_text($field);
+            if ($this->lan_query) {
+                $result .= $this->set_field_usr_text_lan($field);
+            } else {
+                $field = $this->name_sql_esc($field);
+                $result .= $this->set_field_usr_text($field);
+            }
         }
 
-        // add user specific numeric fields
+        // add user-specific numeric fields
         foreach ($this->usr_num_field_lst as $field) {
             $field = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_num($field);
         }
 
-        // add user specific geo point fields
+        // add user-specific geo point fields
         foreach ($this->usr_geo_field_lst as $field) {
             $field = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_geo($field);
         }
 
-        // add user specific boolean fields
+        // add user-specific boolean fields
         foreach ($this->usr_bool_field_lst as $field) {
             $field = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_bool($field);
         }
 
-        // add user specific join fields
+        // add user-specific join fields
         foreach ($this->join_usr_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
@@ -3207,7 +3821,7 @@ class sql_creator
             }
         }
 
-        // add user specific geo point join fields
+        // add user-specific geo point join fields
         foreach ($this->join_usr_geo_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
@@ -3218,7 +3832,7 @@ class sql_creator
             }
         }
 
-        // add user specific numeric join fields
+        // add user-specific numeric join fields
         foreach ($this->join_usr_num_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
@@ -3229,49 +3843,49 @@ class sql_creator
             }
         }
 
-        // add user specific second join fields
+        // add user-specific second join fields
         foreach ($this->join2_usr_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_text($field_esc, sql_db::LNK2_TBL, sql_db::ULK2_TBL, $this->name_sql_esc($field . '2'));
         }
 
-        // add user specific numeric second join fields
+        // add user-specific numeric second join fields
         foreach ($this->join2_usr_num_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_num($field_esc, sql_db::LNK2_TBL, sql_db::ULK2_TBL, $this->name_sql_esc($field . '2'));
         }
 
-        // add user specific third join fields
+        // add user-specific third join fields
         foreach ($this->join3_usr_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_text($field_esc, sql_db::LNK3_TBL, sql_db::ULK3_TBL, $this->name_sql_esc($field . '3'));
         }
 
-        // add user specific numeric third join fields
+        // add user-specific numeric third join fields
         foreach ($this->join3_usr_num_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_num($field_esc, sql_db::LNK3_TBL, sql_db::ULK3_TBL, $this->name_sql_esc($field . '3'));
         }
 
-        // add user specific fourth join fields
+        // add user-specific fourth join fields
         foreach ($this->join4_usr_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_text($field_esc, sql_db::LNK4_TBL, sql_db::ULK4_TBL, $this->name_sql_esc($field . '4'));
         }
 
-        // add user specific numeric fourth join fields
+        // add user-specific numeric fourth join fields
         foreach ($this->join4_usr_num_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result = $this->sep($result);
             $result .= $this->set_field_usr_num($field_esc, sql_db::LNK4_TBL, sql_db::ULK4_TBL, $this->name_sql_esc($field . '4'));
         }
 
-        // add user specific count join fields
+        // add user-specific count join fields
         foreach ($this->join_usr_count_field_lst as $field) {
             $field_esc = $this->name_sql_esc($field);
             $result .= $this->set_field_usr_count($result, $field_esc, sql_db::LNK_TBL, $this->name_sql_esc($field . '_count'));
@@ -3281,7 +3895,7 @@ class sql_creator
             $field = $this->name_sql_esc($field);
             $result = $this->sep($result);
             if ($field == sandbox::FLD_CHANGE_USER) {
-                $result .= ' ' . sql_db::USR_TBL . '.' . user::FLD_ID . ' ' . sql::AS . ' ' . $field;
+                $result .= ' ' . sql_db::USR_TBL . '.' . user_db::FLD_ID . ' ' . sql::AS . ' ' . $field;
             } else {
                 $result .= ' ' . sql_db::USR_TBL . '.' . $field;
             }
@@ -3390,16 +4004,16 @@ class sql_creator
                     $this->join .= ' LEFT JOIN ' . sql_db::TBL_USER_PREFIX . $join_table_name . ' ' . sql_db::ULK_TBL;
                     $this->join .= ' ON ' . sql_db::LNK_TBL . '.' . $join_id_field . ' = ' . sql_db::ULK_TBL . '.' . $join_id_field;
                     if (!$this->all_query) {
-                        $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK_TBL . '.' . user::FLD_ID . ' = ';
+                        $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK_TBL . '.' . user_db::FLD_ID . ' = ';
                         if ($this->query_name == '') {
                             $this->join .= $this->usr_view_id;
                         } else {
-                            // for MySQL the parameter needs to be repeated
-                            if ($this->db_type == sql_db::MYSQL) {
-                                $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                            }
+                            $this->add_join_usr_par();
                             $this->join .= $this->join_usr_par_name;
                         }
+                    }
+                    if (in_array($this->join_type, $this->join_lan_types)) {
+                        $this->join .= $this->and_default_language(sql_db::ULK_TBL);
                     }
                 }
                 if ($this->join_select_field != '') {
@@ -3430,16 +4044,16 @@ class sql_creator
                 $this->join .= ' LEFT JOIN ' . sql_db::TBL_USER_PREFIX . $join2_table_name . ' ' . sql_db::ULK2_TBL;
                 $this->join .= ' ON ' . sql_db::LNK2_TBL . '.' . $join2_id_field . ' = ' . sql_db::ULK2_TBL . '.' . $join2_id_field;
                 if (!$this->all_query) {
-                    $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK2_TBL . '.' . user::FLD_ID . ' = ';
+                    $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK2_TBL . '.' . user_db::FLD_ID . ' = ';
                     if ($this->query_name == '') {
                         $this->join .= $this->usr_view_id;
                     } else {
-                        // for MySQL the parameter needs to be repeated
-                        if ($this->db_type == sql_db::MYSQL) {
-                            $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                        }
+                        $this->add_join_usr_par();
                         $this->join .= $this->join_usr_par_name;
                     }
+                }
+                if (in_array($this->join2_type, $this->join_lan_types)) {
+                    $this->join .= $this->and_default_language(sql_db::ULK2_TBL);
                 }
             }
             if ($this->join2_select_field != '') {
@@ -3469,16 +4083,16 @@ class sql_creator
                 $this->join .= ' LEFT JOIN ' . sql_db::TBL_USER_PREFIX . $join3_table_name . ' ' . sql_db::ULK3_TBL;
                 $this->join .= ' ON ' . sql_db::LNK3_TBL . '.' . $join3_id_field . ' = ' . sql_db::ULK3_TBL . '.' . $join3_id_field;
                 if (!$this->all_query) {
-                    $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK3_TBL . '.' . user::FLD_ID . ' = ';
+                    $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK3_TBL . '.' . user_db::FLD_ID . ' = ';
                     if ($this->query_name == '') {
                         $this->join .= $this->usr_view_id;
                     } else {
-                        // for MySQL the parameter needs to be repeated
-                        if ($this->db_type == sql_db::MYSQL) {
-                            $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                        }
+                        $this->add_join_usr_par();
                         $this->join .= $this->join_usr_par_name;
                     }
+                }
+                if (in_array($this->join3_type, $this->join_lan_types)) {
+                    $this->join .= $this->and_default_language(sql_db::ULK3_TBL);
                 }
             }
             if ($this->join3_select_field != '') {
@@ -3508,16 +4122,16 @@ class sql_creator
                 $this->join .= ' LEFT JOIN ' . sql_db::TBL_USER_PREFIX . $join4_table_name . ' ' . sql_db::ULK4_TBL;
                 $this->join .= ' ON ' . sql_db::LNK4_TBL . '.' . $join4_id_field . ' = ' . sql_db::ULK4_TBL . '.' . $join4_id_field;
                 if (!$this->all_query) {
-                    $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK4_TBL . '.' . user::FLD_ID . ' = ';
+                    $this->join .= ' ' . sql::AND . ' ' . sql_db::ULK4_TBL . '.' . user_db::FLD_ID . ' = ';
                     if ($this->query_name == '') {
                         $this->join .= $this->usr_view_id;
                     } else {
-                        // for MySQL the parameter needs to be repeated
-                        if ($this->db_type == sql_db::MYSQL) {
-                            $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                        }
+                        $this->add_join_usr_par();
                         $this->join .= $this->join_usr_par_name;
                     }
+                }
+                if (in_array($this->join4_type, $this->join_lan_types)) {
+                    $this->join .= $this->and_default_language(sql_db::ULK4_TBL);
                 }
             }
             if ($this->join4_select_field != '') {
@@ -3540,26 +4154,12 @@ class sql_creator
     }
 
     /**
-     * set the where statement based on the parameter set until now
-     * @param int $par_offset in case of a sub query the number of parameter set until here of the main query
-     * @return string the sql where statement
-     */
-    private function where(int $par_offset = 0): string
-    {
-        if ($this->par_lst->count() > 0) {
-            return $this->where_new($par_offset);
-        } else {
-            return $this->where_old($par_offset);
-        }
-    }
-
-    /**
-     * set the where statement based on the parameter set until now
+     * set the where statement based on the where list set until now
      * in case of a sub query the where condition list is resetted, but the parameter list is continued
      *
-     * @return string the sql where statement
+     * @return string the sql where statement or an empty string if no where condition has been added
      */
-    private function where_new(int $par_offset = 0): string
+    private function where(): string
     {
         $sql_where = '';
 
@@ -3663,8 +4263,9 @@ class sql_creator
             }
         }
 
-        // select by the user specific name
-        if ($typ == sql_par_type::TEXT_USR) {
+        // select by the user-specific name or id, which is the where of the CASE that the field
+        // list uses: the user value if the user has one, else the value of the standard row
+        if ($typ == sql_par_type::TEXT_USR or $typ == sql_par_type::INT_USR) {
             $sql_where .= '(' . sql_db::USR_TBL . '.';
             $sql_where .= $fld . " = " . $par->name;
             $sql_where .= ' ' . sql::OR . ' (' . sql_db::STD_TBL . '.';
@@ -3676,16 +4277,16 @@ class sql_creator
             $sql_where .= $fld . " = " . $par->name;
             $sql_where .= ' ' . sql::AND . ' ' . sql_db::USR_TBL . '.';
             $sql_where .= $fld . " IS NULL))";
+        } elseif ($typ == sql_par_type::TEXT_USR_LIST) {
+            // the same as for one user-specific text, but with one of the texts of the list
+            $sql_where .= '(' . $this->list_match(sql_db::USR_TBL . '.' . $fld, $par->name);
+            $sql_where .= ' ' . sql::OR . ' (' . $this->list_match(sql_db::STD_TBL . '.' . $fld, $par->name);
+            $sql_where .= ' ' . sql::AND . ' ' . sql_db::USR_TBL . '.';
+            $sql_where .= $fld . " IS NULL))";
         } else {
             // add the other fields
             if ($typ->is_list()) {
-                if ($this->db_type == sql_db::POSTGRES) {
-                    $sql_where .= $tbl . $fld
-                        . ' = ANY (' . $par->name . ')';
-                } else {
-                    $sql_where .= $tbl . $fld
-                        . ' IN (' . $par->name . ')';
-                }
+                $sql_where .= $this->list_match($tbl . $fld, $par->name);
             } elseif ($typ == sql_par_type::INT_SUB and $this->sub_query) {
                 $sql_where .= $tbl . $fld
                     . ' = ' . $par->name;
@@ -3693,8 +4294,7 @@ class sql_creator
                 //$par_offset--;
                 $sql_where .= ''; // because added with the page statement
             } elseif ($typ == sql_par_type::INT_SUB_IN) {
-                // $sql_where .= $tbl . $fld . ' IN (' . $this->par_value($i + 1) . ')';
-                $sql_where .= $tbl . $fld . ' IN (' . $par->name . ')';
+                $sql_where .= $tbl . $fld . ' ' . sql::IN . ' (' . $this->sub_select($whp, $par) . ')';
             } elseif ($typ == sql_par_type::MIN
                 or $typ == sql_par_type::MAX
                 or $typ == sql_par_type::COUNT
@@ -3703,9 +4303,13 @@ class sql_creator
                 // $par_offset--;
                 $sql_where .= ''; // because added with the page statement
             } elseif ($typ == sql_par_type::LIKE_R
+                or $typ == sql_par_type::LIKE_L
                 or $typ == sql_par_type::LIKE
                 or $typ == sql_par_type::LIKE_OR) {
-                $sql_where .= $tbl . $fld . ' like ' . $par->name;
+                $sql_where .= $tbl . $fld . ' ' . $this->like_keyword() . ' ' . $par->name;
+            } elseif ($typ == sql_par_type::LIKE_KEY
+                or $typ == sql_par_type::LIKE_KEY_OR) {
+                $sql_where .= $this->key_match($tbl . $fld, $par->name);
             } elseif ($typ == sql_par_type::CONST) {
                 // $par_offset--;
                 $sql_where .= $tbl . $fld . ' = ' . $par->value;
@@ -3731,10 +4335,14 @@ class sql_creator
             } elseif ($typ == sql_par_type::INT_NOT_OR_NULL) {
                 $sql_where .= '( ' . $tbl . $fld . ' <> ' . $par->name
                     . ' OR ' . $tbl . $fld . ' IS NULL )';
-            } elseif ($typ == sql_par_type::INT_HIGHER) {
+            } elseif ($typ == sql_par_type::INT_NULL_SAFE) {
+                $sql_where .= $tbl . $fld . $this->equal_operator($typ) . $par->name;
+            } elseif ($typ == sql_par_type::INT_HIGHER or $typ == sql_par_type::TIME_HIGHER) {
                 $sql_where .= $tbl . $fld . ' >= ' . $par->name;
+            } elseif ($typ == sql_par_type::TIME_LOWER) {
+                $sql_where .= $tbl . $fld . ' < ' . $par->name;
             } elseif ($typ == sql_par_type::INT_LOWER) {
-                $sql_where .= $tbl . $fld . ' =< ' . $par->name;
+                $sql_where .= $tbl . $fld . ' <= ' . $par->name;
             } elseif ($typ == sql_par_type::INT_SAME
                 or $typ == sql_par_type::INT_SAME_OR) {
                 $sql_where .= $tbl . $fld . ' = ' . $par->name;
@@ -3745,204 +4353,169 @@ class sql_creator
 
             // include rows where code_id is null
             if ($typ == sql_par_type::TEXT or $typ == sql_par_type::KEY_512) {
-                if ($fld == sql_db::FLD_CODE_ID) {
+                if ($fld == fields::FLD_CODE_ID) {
                     if ($this->db_type == sql_db::POSTGRES) {
                         $sql_where .= ' ' . sql::AND . ' ';
                         if ($this->usr_query or $this->join <> '') {
                             $sql_where .= sql_db::STD_TBL . '.';
                         }
-                        $sql_where .= sql_db::FLD_CODE_ID . ' IS NOT NULL';
+                        $sql_where .= fields::FLD_CODE_ID . ' IS NOT NULL';
                     }
                 }
             }
+        }
+
+        // the text in a language is selected like the field: first the rows of the language, then the default
+        if ($this->lan_query and ($typ == sql_par_type::TEXT_USR or $typ == sql_par_type::TEXT_USR_LIST)) {
+            $sql_where = $this->where_language($sql_where, $fld, $par->name, $typ);
         }
 
         return $sql_where;
     }
 
     /**
-     * set the where statement based on the parameter set until now
-     * @param int $par_offset in case of a sub query the number of parameter set until here of the main query
-     * @return string the sql where statement
+     * the selection by a user text in a language: the text of the translation of the user, if the user has none
+     * the standard translation, and the text of the default language of the user or of the standard row only if no
+     * object has a translation with that text, so that the translation wins deterministically and each text of a list
+     * selects either the objects with a translation of it or the object with it in the default language
+     * e.g. a German user who types an English name (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
+     *
+     * @param string $sql_where the selection by the user text of the default language in brackets e.g. "(u.word_name = $3 OR ...)"
+     * @param string $fld the name of the text field e.g. word_name
+     * @param string $par_name the placeholder of the text or text list e.g. $3
+     * @param sql_par_type $typ TEXT_USR for one text or TEXT_USR_LIST for a list of texts
+     * @return string e.g. "((lu.word_name = $3 OR (lu.word_name IS NULL AND lo.word_name = $3)) OR ((u.word_name = $3 OR ...) IS TRUE AND NOT EXISTS (...)))"
      */
-    private function where_old(int $par_offset = 0): string
+    private function where_language(string $sql_where, string $fld, string $par_name, sql_par_type $typ): string
     {
+        $is_list = ($typ == sql_par_type::TEXT_USR_LIST);
+        $translated = $this->where_translation($fld, $par_name, $is_list, self::LAN_USR_TBL, self::LAN_OWN_TBL);
+        // the default name is NULL for a row without user row, which would else run the sub-select for every row
+        $default_name = $sql_where . ' ' . sql::IS_TRUE;
+        $default_only = $default_name . ' ' . sql::AND . ' ' . $this->where_no_translation_of_default_name($fld);
+        return '(' . $translated . ' ' . sql::OR . ' (' . $default_only . '))';
+    }
 
-        $result = '';
-        $open_or_flf_lst = false;
-        // if nothing is defined assume to load the row by the main if
-        if ($result == '') {
-            if ($this->par_lst->count() > 0) {
-                $i = 0; // the position in the SQL parameter array
-                $used_fields = 0; // the position of the fields used in the where statement
-                foreach ($this->par_lst->lst as $par_fld) {
-                    $typ = $par_fld->type;
-                    // set the closing bracket around a or field list if needed
-                    if ($open_or_flf_lst) {
-                        if (!$typ->is_or()) {
-                            $result .= ' ) ';
-                            $open_or_flf_lst = false;
-                        }
-                    }
-                    // start with the where statement
-                    $result = $this->where_start($result, $typ);
+    /**
+     * the match of a text with the translation of the user or, if the user has none, with the standard translation
+     *
+     * @param string $fld the name of the text field e.g. word_name
+     * @param string $value the placeholder of the text or text list e.g. $3 or a field of the main query
+     * @param bool $is_list true if the value is a list of texts
+     * @param string $usr_tbl the alias of the row of the user in the language e.g. "lu"
+     * @param string $own_tbl the alias of the row of the owner in the language e.g. "lo"
+     * @return string e.g. "(lu.word_name = $3 OR (lu.word_name IS NULL AND lo.word_name = $3))"
+     */
+    private function where_translation(
+        string $fld,
+        string $value,
+        bool   $is_list,
+        string $usr_tbl,
+        string $own_tbl
+    ): string
+    {
+        $usr_fld = $usr_tbl . '.' . $fld;
+        $own_fld = $own_tbl . '.' . $fld;
+        $usr_match = $usr_fld . ' = ' . $value;
+        $own_match = $own_fld . ' = ' . $value;
+        if ($is_list) {
+            $usr_match = $this->list_match($usr_fld, $value);
+            $own_match = $this->list_match($own_fld, $value);
+        }
+        $usr_unset = $usr_fld . ' ' . sql::IS_NULL;
+        return '(' . $usr_match . ' ' . sql::OR . ' (' . $usr_unset . ' ' . sql::AND . ' ' . $own_match . '))';
+    }
 
-                    // set the opening bracket around a or field list if needed
-                    if ($typ->is_or()) {
-                        if (!$open_or_flf_lst) {
-                            $result .= ' ( ';
-                            $open_or_flf_lst = true;
-                        }
-                    }
+    /**
+     * the condition that no object of the class has a translation with the text of the row in the default language,
+     * read by a sub-select with the same user and language as the joins of the language of the main query
+     * an object that is excluded for the user is never shown, so its translation does not hide another object
+     * the placeholders of the user and the language are given again in mysql (add_where_par_mysql_repeat)
+     *
+     * @param string $fld the name of the text field e.g. word_name
+     * @return string e.g. "NOT EXISTS (SELECT ns.word_id FROM words ns LEFT JOIN user_words nu ... WHERE (nlu.word_name = COALESCE(u.word_name, s.word_name) OR ...) AND COALESCE(nu.excluded, ns.excluded, 0) = 0)"
+     */
+    private function where_no_translation_of_default_name(string $fld): string
+    {
+        $default_name = sql::COALESCE . '('
+            . sql_db::USR_TBL . '.' . $fld . ', ' . sql_db::STD_TBL . '.' . $fld . ')';
+        $chk_std = self::LAN_CHK_STD_TBL;
+        $chk_where = $this->where_translation(
+            $fld, $default_name, false, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL);
+        // the exclusion of the user is in the user row of the default language
+        $chk_usr = self::LAN_CHK_DEF_TBL;
+        $usr_join = ' ' . sql::LEFT_JOIN . ' ' . $this->name_sql_esc(sql_db::USER_PREFIX . $this->table) . ' ' . $chk_usr
+            . ' ' . sql::ON . ' ' . $chk_std . '.' . $this->id_field . ' = ' . $chk_usr . '.' . $this->id_field
+            . ' ' . sql::AND . ' ' . $chk_usr . '.' . user_db::FLD_ID . ' = ' . $this->join_usr_par_name
+            . $this->and_default_language($chk_usr);
+        $not_excluded = sql::COALESCE . '(' . $chk_usr . '.' . fields::FLD_EXCLUDED
+            . ', ' . $chk_std . '.' . fields::FLD_EXCLUDED . ', ' . sql::FALSE . ') = ' . sql::FALSE;
+        return sql::NOT_EXISTS . ' (' . sql::SELECT . ' ' . $chk_std . '.' . $this->id_field
+            . ' ' . sql::FROM . ' ' . $this->name_sql_esc($this->table) . ' ' . $chk_std
+            . $usr_join . $this->language_join_sql($chk_std, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL)
+            . ' ' . sql::WHERE . ' ' . $chk_where . ' ' . sql::AND . ' ' . $not_excluded . ')';
+    }
 
-                    $par_pos = $i + 1 + $par_offset;
+    /**
+     * the sub-select of an INT_SUB_IN where condition (see add_where_in_sub), which leaves out the
+     * excluded rows, because an excluded row e.g. a deleted triple must not select anything
+     *
+     * @param sql_where $whp the where condition with the table and the fields of the sub-select
+     * @param sql_field $par the parameter with the value of the filter field
+     * @return string the sub-select e.g. SELECT to_phrase_id FROM triples WHERE verb_id = $1 AND ...
+     */
+    private function sub_select(sql_where $whp, sql_field $par): string
+    {
+        $from = sql::SELECT . ' ' . $whp->sub_fld . ' ' . sql::FROM . ' ' . $whp->sub_tbl;
+        $filter = $whp->sub_where_fld . ' = ' . $par->name;
+        $not_excluded = sql::COALESCE . '(' . fields::FLD_EXCLUDED . ', ' . sql::FALSE . ') = ' . sql::FALSE;
+        return $from . ' ' . sql::WHERE . ' ' . $filter . ' ' . sql::AND . ' ' . $not_excluded;
+    }
 
-                    // select by the user specific name
-                    if ($typ == sql_par_type::TEXT_USR) {
-                        $result .= '(' . sql_db::USR_TBL . '.';
-                        $result .= $this->par_lst->name($i) . " = " . $this->par_name($par_pos);
-                        $result .= ' ' . sql::OR . ' (' . sql_db::STD_TBL . '.';
-                        /*
-                        if (SQL_DB_TYPE != sql_db::POSTGRES) {
-                            $this->add_par(sql_par_type::TEXT, $name);
-                        }
-                        */
-                        $result .= $this->par_lst->name($i) . " = " . $this->par_name($par_pos);
-                        $result .= ' ' . sql::AND . ' ' . sql_db::USR_TBL . '.';
-                        $result .= $this->par_lst->name($i) . " IS NULL))";
-                    } else {
-
-                        // set the table prefix
-                        $tbl_id = '';
-                        if ($typ->is_function() and ($typ != sql_par_type::INT_SUB or $this->sub_query)) {
-                            if ($this->usr_query
-                                or $this->join <> ''
-                                or $this->join_type <> ''
-                                or $this->join2_type <> '') {
-                                if (!str_contains($this->par_lst->name($i), '.')) {
-                                    if ($this->par_use_link[$i]) {
-                                        $tbl_id = sql_db::LNK_TBL . '.';
-                                    } else {
-                                        $tbl_id = sql_db::STD_TBL . '.';
-                                    }
-                                }
-                            }
-                        }
-
-                        // add the other fields
-                        if ($typ == sql_par_type::INT_LIST
-                            or $typ == sql_par_type::INT_LIST_OR
-                            or $typ == sql_par_type::TEXT_LIST) {
-                            if ($this->db_type == sql_db::POSTGRES) {
-                                $result .= $tbl_id . $this->par_lst->name($i)
-                                    . ' = ANY (' . $this->par_name($par_pos) . ')';
-                            } else {
-                                $result .= $tbl_id . $this->par_lst->name($i)
-                                    . ' IN (' . $this->par_name($par_pos) . ')';
-                            }
-                        } elseif ($typ == sql_par_type::INT_SUB and $this->sub_query) {
-                            $result .= $tbl_id . $this->par_lst->name($i)
-                                . ' = ' . $this->par_name($par_pos);
-                        } elseif ($typ == sql_par_type::INT_SUB and !$this->sub_query) {
-                            //$par_offset--;
-                            $result .= ''; // because added with the page statement
-                        } elseif ($typ == sql_par_type::INT_SUB_IN) {
-                            $result .= $tbl_id . $this->par_lst->name($i)
-                                . ' IN (' . $this->par_value($i + 1) . ')';
-                        } elseif ($typ == sql_par_type::MIN
-                            or $typ == sql_par_type::MAX
-                            or $typ == sql_par_type::COUNT
-                            or $typ == sql_par_type::LIMIT
-                            or $typ == sql_par_type::OFFSET) {
-                            $par_offset--;
-                            $result .= ''; // because added with the page statement
-                        } elseif ($typ == sql_par_type::LIKE_R
-                            or $typ == sql_par_type::LIKE
-                            or $typ == sql_par_type::LIKE_OR) {
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' like ';
-                            if ($this->par_named[$i]) {
-                                if ($this->par_name[$i] != '' and $this->db_type() != sql_db::MYSQL) {
-                                    // if the same parameter is used more than once use the same placeholder again
-                                    // e.g. if phrase_1 = $1 or phrase_2 = $1
-                                    $result .= $this->par_name[$i];
-                                } else {
-                                    $result .= $this->par_name($par_pos);
-                                }
-                            } else {
-                                $result .= $this->par_name($par_pos);
-                            }
-                        } elseif ($typ == sql_par_type::CONST) {
-                            $par_offset--;
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' = ' . $this->par_value($i + 1);
-                        } elseif ($typ == sql_par_type::CONST_OR_NULL) {
-                            $par_offset--;
-                            $result .= ' ( ' . $tbl_id
-                                . $this->par_lst->name($i) . ' <> ' . $this->par_value($i + 1)
-                                . ' OR ' . $tbl_id . $this->par_lst->name($i) . ' is NULL )';
-                        } elseif ($typ == sql_par_type::CONST_NOT) {
-                            $par_offset--;
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' <> ' . $this->par_value($i + 1);
-                        } elseif ($typ == sql_par_type::CONST_NOT_IN) {
-                            $par_offset--;
-                            $result .= ' ( ' . $tbl_id . $this->par_lst->name($i)
-                                . ' NOT IN (' . $this->par_value($i + 1) . ')'
-                                . ' OR ' . $tbl_id . $this->par_lst->name($i) . ' IS NULL )';
-                        } elseif ($typ == sql_par_type::IS_NULL) {
-                            $par_offset--;
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' IS NULL ';
-                        } elseif ($typ == sql_par_type::NOT_NULL) {
-                            $par_offset--;
-                            // TODO review table prefix
-                            $result .= sql_db::LNK_TBL . '.' . $this->par_lst->name($i) . ' IS NOT NULL ';
-                        } elseif ($typ == sql_par_type::INT_NOT) {
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' <> ' . $this->par_name($par_pos);
-                        } elseif ($typ == sql_par_type::INT_NOT_OR_NULL) {
-                            $result .= '( ' . $tbl_id . $this->par_lst->name($i) . ' <> ' . $this->par_name($par_pos)
-                                . ' OR ' . $tbl_id . $this->par_lst->name($i) . ' IS NULL )';
-                        } elseif ($typ == sql_par_type::INT_HIGHER) {
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' >= ' . $this->par_name($par_pos);
-                        } elseif ($typ == sql_par_type::INT_LOWER) {
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' =< ' . $this->par_name($par_pos);
-                        } elseif ($typ == sql_par_type::INT_SAME
-                            or $typ == sql_par_type::INT_SAME_OR) {
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' = ';
-                            if ($this->par_named[$i]) {
-                                if ($this->par_name[$i] != '' and $this->db_type() != sql_db::MYSQL) {
-                                    $result .= $this->par_name[$i];
-                                } else {
-                                    $result .= $this->par_name($par_pos);
-                                }
-                            } else {
-                                $result .= $this->par_name($par_pos);
-                            }
-                            $par_offset--;
-                        } else {
-                            $result .= $tbl_id . $this->par_lst->name($i) . ' = ' . $this->par_name($par_pos);
-                        }
-
-
-                        // include rows where code_id is null
-                        if ($typ == sql_par_type::TEXT or $typ == sql_par_type::KEY_512) {
-                            if ($this->par_lst->name($i) == sql_db::FLD_CODE_ID) {
-                                if ($this->db_type == sql_db::POSTGRES) {
-                                    $result .= ' ' . sql::AND . ' ';
-                                    if ($this->usr_query or $this->join <> '') {
-                                        $result .= sql_db::STD_TBL . '.';
-                                    }
-                                    $result .= sql_db::FLD_CODE_ID . ' IS NOT NULL';
-                                }
-                            }
-                        }
-                    }
-
-                    $i++;
-                }
-                // close any open brackets
-                if ($open_or_flf_lst) {
-                    $result .= ' ) ';
-                }
-
+    /**
+     * @param sql_par_type|string|null $typ the parameter type of the compared field
+     * @return string the compare operator with spaces: null-safe for a key part that may be null
+     *                e.g. the source of a user value, because "= NULL" never matches
+     */
+    private function equal_operator(sql_par_type|string|null $typ): string
+    {
+        $result = '=';
+        if ($typ == sql_par_type::INT_NULL_SAFE) {
+            $result = sql::NULL_SAFE_EQUAL;
+            if ($this->db_type == sql_db::MYSQL) {
+                $result = sql::NULL_SAFE_EQUAL_MYSQL;
             }
+        }
+        return ' ' . $result . ' ';
+    }
+
+    /**
+     * @return string the pattern match that ignores the upper and lower case: postgres needs ILIKE, while the
+     *                mysql LIKE of the default utf8 collation already ignores the case
+     */
+    private function like_keyword(): string
+    {
+        $result = sql::LIKE_LOWER_CASE;
+        if ($this->db_type == sql_db::POSTGRES) {
+            $result = sql::LIKE_NO_UP_CASE;
+        }
+        return $result;
+    }
+
+    /**
+     * the case-sensitive match of the key of a phrase within a group id (see sql_par_type::LIKE_KEY):
+     * a regular expression (see group_id_url::phrase_pattern), because e.g. "0U+" must not match the
+     * end of "10U+"; mysql needs the match type "c", because the default collation ignores the case
+     *
+     * @param string $fld the group id field incl. the table alias
+     * @param string $par the placeholder of the pattern
+     * @return string the sql condition
+     */
+    function key_match(string $fld, string $par): string
+    {
+        $result = sql::REGEXP_LIKE . '(' . $fld . ', ' . $par . ", 'c')";
+        if ($this->db_type == sql_db::POSTGRES) {
+            $result = $fld . ' ' . sql::REGEXP_PG . ' ' . $par;
         }
         return $result;
     }
@@ -3975,8 +4548,17 @@ class sql_creator
      * @param string $order_field the name of the order field
      * @param string $direction the SQL direction name (ASC or DESC)
      * @param string $table_prefix
+     * @param string $tie_field a second order field with the same direction that decides the order
+     *                          of the rows with the same value in the order field, so that a query
+     *                          with a row limit always returns the same rows (e.g. the change id of
+     *                          the changes written in one transaction, which share the change time)
      */
-    function set_order(string $order_field, string $direction = '', string $table_prefix = ''): void
+    function set_order(
+        string $order_field,
+        string $direction = '',
+        string $table_prefix = '',
+        string $tie_field = ''
+    ): void
     {
         if ($direction <> sql::ORDER_DESC) {
             $direction = '';
@@ -3992,9 +4574,13 @@ class sql_creator
             $table_prefix .= '.';
         }
 
-        $this->set_order_text(trim($table_prefix . $order_field . ' ' . $direction));
+        $order_txt = trim($table_prefix . $order_field . ' ' . $direction);
+        if ($tie_field != '') {
+            $order_txt .= ', ' . trim($table_prefix . $tie_field . ' ' . $direction);
+        }
+        $this->set_order_text($order_txt);
         if ($this->all_query) {
-            $this->order .= ', ' . $table_prefix . user::FLD_ID;
+            $this->order .= ', ' . $table_prefix . user_db::FLD_ID;
         }
     }
 
@@ -4120,7 +4706,7 @@ class sql_creator
 
         } else {
 
-            // TODO move this to fvt_lst based
+            // TODO Prio 2 move this to fvt_lst based
 
             if ($this->sub_query or $sc_par_lst->is_sub_tbl()) {
                 $sql = $sql_statement_type;
@@ -4181,7 +4767,11 @@ class sql_creator
                     }
                 }
             } else {
-                log_err('Query is not a sub query, but parameters types are missing for ' . $this->query_name);
+                if ($sc_par_lst->is_delete()) {
+                    log_info('No parameters types for ' . $this->query_name);
+                } else {
+                    log_err('Query is not a sub query, but parameters types are missing for ' . $this->query_name);
+                }
             }
         }
 
@@ -4238,13 +4828,13 @@ class sql_creator
         $sql .= '-- table structure ';
         if ($tbl_comment != '') {
             if ($usr_tbl) {
-                $sql .= 'to save user specific changes ' . $tbl_comment;
+                $sql .= 'to save user-specific changes ' . $tbl_comment;
             } else {
                 $sql .= $tbl_comment;
             }
         } else {
             if ($usr_tbl) {
-                $sql .= 'for user specific changes of ' . $table_used;
+                $sql .= 'for user-specific changes of ' . $table_used;
             } else {
                 $sql .= 'for ' . $table_used;
             }
@@ -4260,12 +4850,18 @@ class sql_creator
         // loop over the fields
         $sql .= '(';
         $sql_fields = '';
+        $key_field = '';
+        $key_field_unique = true;
+        $prime_keys = [];
         foreach ($fields as $field) {
             if ($sql_fields != '') {
                 $sql_fields .= ', ';
             }
             $name = $this->name_sql_esc($field[self::FLD_POS_NAME]);
             $type = $field[self::FLD_POS_TYPE];
+            if ($type->is_key() or $type->is_key_part()) {
+                $prime_keys[] = $name;
+            }
             if ($this->db_type() == sql_db::POSTGRES) {
                 $type_used = $type->pg_type();
             } elseif ($this->db_type() == sql_db::MYSQL) {
@@ -4295,10 +4891,28 @@ class sql_creator
                     }
                     $comment_used .= "'";
                 }
+                if ($type->is_key()) {
+                    if ($key_field_unique) {
+                        $key_field = $name;
+                        $key_field_unique = false;
+                    } else {
+                        $key_field = '';
+                    }
+                }
             }
             $sql_fields .= '    ' . $name . ' ' . $type_used . ' ' . $default_used . $comment_used;
         }
-        $sql .= $sql_fields . ')';
+        $sql .= $sql_fields;
+        if ($this->db_type() == sql_db::MYSQL) {
+            if (count($prime_keys) > 0) {
+                $sql .= ', ' . sql::PRIMARY_KEY . ' (' . implode(', ', $prime_keys) . ')';
+            } else {
+                if ($key_field != '') {
+                    $sql .= ', ' . sql::PRIMARY_KEY . ' (' . $key_field . ')';
+                }
+            }
+        }
+        $sql .= ')';
         if ($this->db_type() == sql_db::MYSQL) {
             $sql .= ' ENGINE = InnoDB DEFAULT CHARSET = utf8 ';
             $sql .= "COMMENT '" . $tbl_comment . "'";
@@ -4398,7 +5012,10 @@ class sql_creator
                     $sql .= '); ';
                 }
             } elseif ($this->db_type() == sql_db::MYSQL) {
-                $sql .= 'ALTER TABLE ' . $this->name_sql_esc($this->table);
+                if (count($index_fields) > 0) {
+                    $sql .= 'ALTER TABLE ' . $this->name_sql_esc($this->table) . ' ';
+                }
+                /* moved to table creation by using MariaDB 15.1
                 $sql .= ' ADD PRIMARY KEY (';
                 $sql .= implode(', ', $prime_keys);
                 if (count($index_fields) > 0) {
@@ -4406,6 +5023,7 @@ class sql_creator
                 } else {
                     $sql .= '); ';
                 }
+                */
             }
         } else {
             if ($this->db_type() == sql_db::MYSQL) {
@@ -4460,7 +5078,7 @@ class sql_creator
                     } else {
                         $mysql_field .= $name . '_idx';
                     }
-                    $mysql_field .= ' (' . $name . ')';
+                    $mysql_field .= ' (' . $this->mysql_index_field($name, $field[self::FLD_POS_TYPE]) . ')';
                     $field_lst[] = $mysql_field;
                 }
             }
@@ -4472,14 +5090,38 @@ class sql_creator
         return $sql;
     }
 
+    /**
+     * a non-unique index of the first chars still selects by the complete value, because mysql compares the rows found
+     *
+     * @param string $name the name of the indexed field
+     * @param sql_field_type $type the type of the field, which decides if mysql needs a length e.g. for a text
+     * @return string the field of a mysql index e.g. row_id(255) for a text
+     */
+    private function mysql_index_field(string $name, sql_field_type $type): string
+    {
+        $result = $name;
+        if ($type->is_mysql_index_by_prefix()) {
+            $result .= '(' . sql_field_type::MYSQL_TEXT_INDEX_LEN . ')';
+        }
+        return $result;
+    }
+
     private function auto_increment(string $class, array $fields): string
     {
         $sql = '';
         $id_fld = '';
+        $type_used = '';
         foreach ($fields as $field) {
             $type = $field[self::FLD_POS_TYPE];
             if ($type->is_auto_increment()) {
                 $id_fld = $field[self::FLD_POS_NAME];
+                if ($this->db_type() == sql_db::POSTGRES) {
+                    $type_used = $type->pg_type();
+                } elseif ($this->db_type() == sql_db::MYSQL) {
+                    $type_used = $type->mysql_type();
+                } else {
+                    $type_used = 'field type for ' . $this->db_type() . ' missing';
+                }
             }
         }
         if ($id_fld != '') {
@@ -4487,7 +5129,7 @@ class sql_creator
             $sql .= '-- AUTO_INCREMENT for table ' . $this->table . ' ' . "\n";
             $sql .= '-- ' . "\n";
             $sql .= 'ALTER ' . 'TABLE ' . $this->name_sql_esc($this->table) . ' ' . "\n";
-            $sql .= '    MODIFY ' . $this->name_sql_esc($id_fld) . ' int(11) NOT NULL AUTO_INCREMENT; ' . "\n";
+            $sql .= '    MODIFY ' . $this->name_sql_esc($id_fld) . ' ' . $type_used . ' NOT NULL AUTO_INCREMENT; ' . "\n";
             $sql .= ' ' . "\n";
         }
         return $sql;
@@ -4635,7 +5277,7 @@ class sql_creator
             if ($this->db_type == sql_db::POSTGRES) {
                 // return the database row id if the table uses auto id series
                 if (!in_array($this::class, sql_db::DB_TABLE_WITHOUT_AUTO_ID)) {
-                    // for the change log and user specific changes the id of the new change log entry is not needed
+                    // for the change log and user-specific changes the id of the new change log entry is not needed
                     // because the id is combination of user_id amd the row_id and both are know already
                     if (!$no_id_return) {
                         $sql .= ' ' . sql::RETURNING . ' ';
@@ -4647,7 +5289,7 @@ class sql_creator
                         if ($new_id_fld != '') {
                             $sql .= ' ' . sql::INTO . ' ' . $new_id_fld;
                         }
-                        // TODO check if not the next line needs to be used
+                        // TODO Prio 3 check if not the next line needs to be used
                         // $sql = $sql . " SELECT currval('" . $this->id_field . "_seq'); ";
                     }
                 }
@@ -4688,8 +5330,7 @@ class sql_creator
                 and $par_fld->type != sql_par_type::NOT_NULL
                 and $par_fld->type != sql_par_type::MIN
                 and $par_fld->type != sql_par_type::MAX
-                and $par_fld->type != sql_par_type::COUNT
-                and $par_fld->type != sql_par_type::INT_SUB_IN) {
+                and $par_fld->type != sql_par_type::COUNT) {
                 if ($par_fld->name != '' and $this->db_type() != sql_db::MYSQL) {
                     $used_par_values[$par_fld->name] = $par_fld->value;
                 } else {
@@ -4707,7 +5348,7 @@ class sql_creator
 
     /**
      * create the SQL parameters to count the number of rows related to a database table type
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function count_qp(string $class_name = '', string $id_fld = ''): sql_par
     {
@@ -4736,13 +5377,18 @@ class sql_creator
         if ($sql_name == '') {
             $sql_name = $class . sql::NAME_EXT_COUNT;
         }
+        // a translation is no additional user row of the object, so only the user rows of the default language count
+        $usr_lan = '';
+        if ($this->has_language_key($this->class)) {
+            $usr_lan = $this->and_default_language(sql_db::USR_TBL);
+        }
         if ($lib->class_is_sandbox($this->class)) {
             return sql::PREPARE . ' ' . $sql_name . ' ' . sql::AS . '
                 ' . sql::SELECT . ' ' . sql::FUNCTION_COUNT . '(' . sql_db::STD_TBL . '.' . $id_fld . ') 
                                   + ' . sql::FUNCTION_COUNT . '(' . sql_db::USR_TBL . '.' . $id_fld . ') ' . sql::AS . ' count
                   ' . sql::FROM . ' ' . $this->table . ' ' . sql_db::STD_TBL . '
              ' . sql::LEFT_JOIN . ' ' . sql_db::USER_PREFIX . $this->table . '  ' . sql_db::USR_TBL . ' 
-                    ' . sql::ON . ' ' . sql_db::STD_TBL . '.' . $id_fld . ' = ' . sql_db::USR_TBL . '.' . $id_fld . ';';
+                    ' . sql::ON . ' ' . sql_db::STD_TBL . '.' . $id_fld . ' = ' . sql_db::USR_TBL . '.' . $id_fld . $usr_lan . ';';
         } else {
             return sql::PREPARE . ' ' . $sql_name . ' ' . sql::AS . '
                 ' . sql::SELECT . ' ' . sql::FUNCTION_COUNT . '(' . $id_fld . ') ' . sql::AS . ' count
@@ -4770,7 +5416,7 @@ class sql_creator
     */
 
     /**
-     * @return string the SQL statement to for the user specific data
+     * @return string the SQL statement to for the user-specific data
      */
     function select_by_id_not_owner(int $id, ?int $owner_id = 0): string
     {
@@ -4780,7 +5426,7 @@ class sql_creator
         }
         $this->add_par(sql_par_type::CONST, '(excluded <> 1 OR excluded is NULL)');
 
-        $fields = $this->fields(true);
+        $fields = $this->fields(true, false, false);
         $from = $this->from($fields);
         $id_fld = $this->id_field;
         if ($owner_id > 0) {
@@ -4842,16 +5488,15 @@ class sql_creator
         // exceptions for user overwrite tables
         // but not for the user type table, because this is not part of the sandbox tables
         if (str_starts_with($type, sql_db::TBL_USER_PREFIX)
+            and $class != user_profile::class
             and $class != user_type::class
             and $class != user_official_type::class
-            and $class != user_profile::class) {
+            and $class != user_status::class
+            and $class != user_log::class) {
             $type = $lib->str_right_of($type, sql_db::TBL_USER_PREFIX);
         }
         $result = $type . sql_db::FLD_EXT_ID;
         // standard exceptions for nice english
-        if ($result == 'sys_log_statuss_id') {
-            $result = 'sys_log_status_id';
-        }
         if ($result == 'blocked_ip_id') {
             $result = 'ip_range_id';
         }
@@ -4897,6 +5542,12 @@ class sql_creator
         if ($result == 'change_values_geo_big_id') {
             $result = 'change_id';
         }
+        if ($result == 'db_cache_status_id') {
+            $result = 'status_id';
+        }
+        if ($result == 'db_cache_type_id') {
+            $result = 'type_id';
+        }
         return $result;
     }
 
@@ -4928,7 +5579,6 @@ class sql_creator
             $this->table .= $ext;
         }
         $this->table = $this->fix_table_name($this->table);
-        log_debug('to "' . $this->table . '"', $debug - 20);
     }
 
     /**
@@ -5004,8 +5654,11 @@ class sql_creator
         if ($result == 'change_values_geo_bigs') {
             $result = 'change_values_geo_big';
         }
+        if ($result == 'sys_log_statuums') {
+            $result = 'sys_log_statuum';
+        }
         if ($result == 'sys_log_statuss') {
-            $result = 'sys_log_status';
+            $result = 'sys_log_statuum';
         }
         if ($result == 'sys_logs') {
             $result = 'sys_log';
@@ -5013,14 +5666,21 @@ class sql_creator
         if ($result == 'sys_logs') {
             $result = 'sys_log';
         }
+        $result = $lib->singular_table($result);
         if ($result == 'pod_statuss') {
             $result = 'pod_status';
+        }
+        if ($result == 'api_typess') {
+            $result = 'api_types';
         }
         if ($result == 'phrase_table_statuss') {
             $result = 'phrase_table_status';
         }
         if ($result == 'userss') {
             $result = 'users';
+        }
+        if ($result == 'user_statuss') {
+            $result = 'user_statuum';
         }
         if ($result == 'value_times') {
             $result = 'values_time';
@@ -5043,9 +5703,21 @@ class sql_creator
         if ($result == 'user_valuess') {
             $result = 'user_values';
         }
+        if ($result == 'user_statuss') {
+            $result = 'user_statuum';
+        }
         // for the database upgrade process only
+        if ($result == 'job_statuss') {
+            $result = 'job_statuum';
+        }
         if ($result == 'job_typess') {
             $result = 'job_types';
+        }
+        if ($result == 'share_typess') {
+            $result = 'share_types';
+        }
+        if ($result == 'protection_typess') {
+            $result = 'protection_types';
         }
         if ($result == 'component_typess') {
             $result = 'component_types';
@@ -5056,8 +5728,21 @@ class sql_creator
         if ($result == 'verbss') {
             $result = 'verbs';
         }
+        if ($result == 'phrase_typess') {
+            $result = 'phrase_types';
+        }
         if ($result == 'viewss') {
             $result = 'views';
+        }
+        if ($result == 'views_typess') {
+            $result = 'views_types';
+        }
+        // for the database upgrade process only
+        if ($result == 'db_cache_statuss') {
+            $result = 'db_cache_statuum';
+        }
+        if ($result == 'db_cache_typess') {
+            $result = 'db_cache_types';
         }
         /*
         if ($this->db_type == self::MYSQL) {
@@ -5128,66 +5813,79 @@ class sql_creator
             $type = $lib->str_right_of($type, sql_db::TBL_USER_PREFIX);
         }
         $result = $type . '_name';
-        // TODO remove these exceptions for a unique name in the "with_log" undate queries
+        // TODO Prio 2 remove these exceptions for a unique name in the "with_log" undate queries
         if ($result == 'link_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'phrase_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'view_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'view_link_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
+        }
+        if ($result == 'view_relation_type_name') {
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'component_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'component_link_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'position_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'element_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
-        }
-        if ($result == 'sys_log_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'formula_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'formula_link_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'ref_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'source_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'share_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'protection_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
         if ($result == 'profile_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = user_profile::FLD_NAME;
+        }
+        if ($result == 'status_name') {
+            $result = user_status::FLD_NAME;
+        }
+        if ($result == 'sys_log_level_name') {
+            $result = sys_log_level::FLD_NAME;
         }
         if ($result == 'sys_log_status_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = sys_log_status::FLD_NAME;
+        }
+        if ($result == 'job_status_name') {
+            $result = job_status::FLD_NAME;
         }
         if ($result == 'job_type_name') {
-            $result = sql_db::FLD_TYPE_NAME;
+            $result = fields::FLD_TYPE_NAME;
         }
-        // temp solution until the standard field name for the name field is actually "name" (or something else not object specific)
-        if ($result == 'triple_name') {
-            $result = 'name';
+        if ($result == 'db_cache_status_name') {
+            $result = db_cache_status::FLD_NAME;
         }
-        log_debug('to "' . $result . '"', $debug - 20);
+        if ($result == 'db_cache_type_name') {
+            $result = fields::FLD_TYPE_NAME;
+        }
+        if ($result == 'system_time_type_name') {
+            $result = fields::FLD_TYPE_NAME;
+        }
         return $result;
     }
 
@@ -5215,26 +5913,22 @@ class sql_creator
     }
 
     /**
-     * get the SQL parameter value of a parameter position
-     *
-     * @param int $pos to get the placeholder of another position than the last
-     * @return string the SQL var const
+     * @param string $tbl_fld the field with its table prefix e.g. "s.ref_id"
+     * @param string $par_name the placeholder of the list parameter e.g. "$2"
+     * @return string the condition that the field is one of the list in the SQL dialect e.g. "s.ref_id = ANY ($2)"
      */
-    function par_value(int $pos = 0): string
+    private function list_match(string $tbl_fld, string $par_name): string
     {
-        // if the position is not given use the last parameter added
-        if ($pos == 0) {
-            $pos = $this->par_lst->count();
+        $result = $tbl_fld . ' ' . sql::IN . ' (' . $par_name . ')';
+        if ($this->db_type == sql_db::POSTGRES) {
+            $result = $tbl_fld . ' ' . sql::ANY . ' (' . $par_name . ')';
         }
-
-        $par_values = array_values($this->par_lst->values());
-
-        return $par_values[$pos - 1];
+        return $result;
     }
 
     /**
      * convert the parameter type list to make valid for postgres
-     * TODO move postgres const to a separate class sql_pg
+     * TODO Prio 2 move postgres const to a separate class sql_pg
      * @return array with the postgres parameter types
      */
     public function par_types_to_postgres(array $in_types = []): array
@@ -5245,7 +5939,7 @@ class sql_creator
         $result = array();
         foreach ($in_types as $type) {
             $pg_type = $this->par_type_to_postgres($type);
-            // TODO review const exclusion
+            // TODO Prio 2 review const exclusion
             if ($pg_type != '') {
                 $result[] = $this->par_type_to_postgres($type);
             }
@@ -5272,6 +5966,7 @@ class sql_creator
             case sql_par_type::INT_LOWER:
             case sql_par_type::INT_NOT:
             case sql_par_type::INT_NOT_OR_NULL:
+            case sql_par_type::INT_NULL_SAFE:
             case sql_par_type::INT_SUB:
             case sql_par_type::INT_SUB_IN:
             case sql_par_type::LIMIT:
@@ -5281,13 +5976,21 @@ class sql_creator
             case sql_par_type::INT_SMALL:
                 $result = sql::PG_PAR_INT_SMALL;
                 break;
+            case sql_par_type::TIME_HIGHER:
+            case sql_par_type::TIME_LOWER:
+                $result = sql_par_type::TIME->value;
+                break;
             case sql_par_type::TEXT_LIST:
+            case sql_par_type::TEXT_USR_LIST:
                 $result = sql::PG_PAR_TEXT . sql::PG_PAR_LIST;
                 break;
             case sql_field_type::NAME:
             case sql_par_type::LIKE_R:
+            case sql_par_type::LIKE_L:
             case sql_par_type::LIKE:
             case sql_par_type::LIKE_OR:
+            case sql_par_type::LIKE_KEY:
+            case sql_par_type::LIKE_KEY_OR:
             case sql_par_type::TEXT_OR:
             case sql_par_type::TEXT_USR:
             case sql_par_type::KEY_512:
@@ -5320,7 +6023,7 @@ class sql_creator
      * @param int|string $id the unique database id if the object to check
      * @param int|null $owner_id the user id of the owner of the object
      * @param string|array $id_field the field name or field list of the prime database key if not standard
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      *                 in the previous set dialect
      */
     function load_sql_not_changed_multi(
@@ -5339,12 +6042,12 @@ class sql_creator
         $this->set_name($qp->name);
         $this->set_table($sc_par_lst);
         $this->set_id_field($id_field);
-        $this->set_fields(array(user::FLD_ID));
+        $this->set_fields(array(user_db::FLD_ID));
         $pos = $this->par_count();
         if ($id == 0) {
             log_err('The id must be set to detect if the link has been changed');
         } else {
-            // TODO review
+            // TODO Prio 2 review
             $sql_mid_where = '';
             if ($sc_par_lst->is_prime()) {
                 $grp_id = new group_id();
@@ -5356,7 +6059,7 @@ class sql_creator
                         $pos = 0;
                         foreach ($id_lst as $id_item) {
                             if ($id_item == null) {
-                                // TODO move null to const
+                                // TODO Prio 2 move null to const
                                 $this->add_par(sql_par_type::INT_SMALL, '0');
                             } else {
                                 $this->add_par(sql_par_type::INT_SMALL, $id_item);
@@ -5380,7 +6083,7 @@ class sql_creator
                 $sql_mid_where .= ' ' . sql::WHERE . ' ';
                 $this->add_par(sql_par_type::INT, $id);
             }
-            $sql_mid = " " . user::FLD_ID;
+            $sql_mid = " " . user_db::FLD_ID;
             $sql_mid .= " " . sql::FROM . " " . $this->name_sql_esc(sql_db::TBL_USER_PREFIX . $this->table);
             if (!is_array($this->id_field)) {
                 $pos++;
@@ -5390,7 +6093,7 @@ class sql_creator
             if ($owner_id > 0) {
                 $pos++;
                 $this->add_par(sql_par_type::INT, $owner_id);
-                $sql_mid .= " " . sql::AND . " " . user::FLD_ID . " <> " . $this->par_name($pos);
+                $sql_mid .= " " . sql::AND . " " . user_db::FLD_ID . " <> " . $this->par_name($pos);
             }
             $sql_mid = sql::SELECT . ' ' . $sql_mid;
             $qp->sql = $this->prepare_sql($sql_mid, $qp->name, $this->get_par_types());
@@ -5406,7 +6109,7 @@ class sql_creator
      * @param int $id the unique database id if the object to check
      * @param int|null $owner_id the user id of the owner of the object
      * @param string $id_field the field name of the prime database key if not standard
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      *                 in the previous set dialect
      */
     function load_sql_not_changed(int $id, ?int $owner_id = 0, string $id_field = ''): sql_par
@@ -5419,21 +6122,25 @@ class sql_creator
         $this->set_name($qp->name);
         $this->set_usr($this->usr_id);
         $this->set_id_field($id_field);
-        $this->set_fields(array(user::FLD_ID));
+        $this->set_fields(array(user_db::FLD_ID));
         if ($id == 0) {
             log_err('The id must be set to detect if the link has been changed');
         } else {
-            // TODO use where function
+            // TODO Prio 2 use where function
             $pos = 1;
             $this->add_par(sql_par_type::INT, $id);
-            $sql_mid = " " . user::FLD_ID .
+            $sql_mid = " " . user_db::FLD_ID .
                 " " . sql::FROM . " " . $this->name_sql_esc(sql_db::TBL_USER_PREFIX . $this->table) .
                 " WHERE " . $this->id_field . " = " . $this->par_name($pos) . "
                  " . sql::AND . " (excluded <> 1 OR excluded is NULL)";
+            // a translation does not change the object, so it never keeps the owner from changing the standard
+            if ($this->has_language_key($this->class)) {
+                $sql_mid .= $this->and_default_language();
+            }
             $pos++;
             if ($owner_id > 0) {
                 $this->add_par(sql_par_type::INT, $owner_id);
-                $sql_mid .= " " . sql::AND . " " . user::FLD_ID . " <> " . $this->par_name($pos);
+                $sql_mid .= " " . sql::AND . " " . user_db::FLD_ID . " <> " . $this->par_name($pos);
                 $pos++;
             }
             $sql_mid = sql::SELECT . ' ' . $sql_mid;
@@ -5447,6 +6154,27 @@ class sql_creator
 
 
     /**
+     * create a sql statement to delete all rows of one user without change log,
+     * e.g. the cache entries or the user log sessions before the user is deleted
+     *
+     * @param string $class the class name of a table in def::CLASSES_NO_CHANGE_LOG with a user_id field
+     * @param int $usr_id the id of the user whose rows are removed
+     * @return sql_par the sql statement to delete the rows of the user
+     */
+    function del_sql_by_user_without_log(string $class, int $usr_id): sql_par
+    {
+        $qp = new sql_par($class, new sql_type_list([sql_type::DELETE]));
+        $this->set_class($class);
+        $this->add_where(user_db::FLD_ID, $usr_id);
+        $sql = sql::DELETE . ' ' . $this->name_sql_esc($this->get_table()) . ' ';
+        $sql .= sql::WHERE . ' ' . user_db::FLD_ID . ' = ' . $this->par_name(1);
+        $qp->name .= '_by_user';
+        $qp->sql = $this->prepare_sql($sql, $qp->name, [sql_par_type::INT]);
+        $qp->par = $this->get_par();
+        return $qp;
+    }
+
+    /**
      * create a sql statement to delete all rows that have one of the given ids
      *
      * @param string $class the class name e.g. element not element_list
@@ -5456,17 +6184,86 @@ class sql_creator
      */
     function del_sql_list_without_log(string $class, string $id_field, array $id_lst): sql_par
     {
-        $lib = new library();
-
         $qp = new sql_par($class, new sql_type_list([sql_type::DELETE]));
         $this->set_class($class, new sql_type_list());
         $this->add_where($id_field, $id_lst, sql_par_type::INT_LIST);
         $sql = sql::DELETE . ' ' . $this->name_sql_esc($this->table) . ' ';
         $sql .= sql::WHERE . ' ' . $id_field . ' ';
-        $sql .= sql::IN . ' (' . $this->par_name(1) . ')';
+        if ($this->db_type == sql_db::POSTGRES) {
+            $sql .= sql::ANY . ' (' . $this->par_name(1) . ')';
+        } else {
+            $sql .= sql::IN . ' (' . $this->par_name(1) . ')';
+        }
         $qp->name .= '_by_ids';
         $qp->sql = $this->prepare_sql($sql, $qp->name, [sql_par_type::INT_LIST]);
-        $qp->par = [implode(',', $id_lst)];
+        $qp->par = ['{' . implode(',', $id_lst) . '}'];
+        return $qp;
+    }
+
+    /**
+     * create a sql statement to delete all rows where a text field matches the given text,
+     * e.g. to remove the cached html pages of one user (see db_cache_page::del_by_user)
+     *
+     * @param string $class the class name e.g. db_cache_page not db_cache_page_list
+     * @param string $fld the name of the text field that is checked
+     * @param string $txt the internal pattern that the field of the rows to delete matches, not escaped,
+     *                    because it may contain the wildcard (see db_cache_page::html_key_pattern)
+     * @param sql_par_type $spt how the text is matched: the field ends with the text
+     *                          (sql_par_type::LIKE_L), starts with it (LIKE_R) or contains it (LIKE)
+     * @return sql_par the sql statement to delete the rows selected by the text
+     */
+    function del_sql_list_by_text(
+        string       $class,
+        string       $fld,
+        string       $txt,
+        sql_par_type $spt = sql_par_type::LIKE
+    ): sql_par
+    {
+        $qp = new sql_par($class, new sql_type_list([sql_type::DELETE]));
+        $this->set_class($class, new sql_type_list());
+        $this->add_par($spt, $this->like_pattern($spt, $txt), $this->par_name(1));
+        $sql = sql::DELETE . ' ' . $this->name_sql_esc($this->table) . ' ';
+        $sql .= sql::WHERE . ' ' . $fld . ' ' . $this->like_keyword() . ' ' . $this->par_name(1);
+        $qp->name .= '_by_text';
+        $qp->sql = $this->prepare_sql($sql, $qp->name, [$spt]);
+        $qp->par = $this->get_par();
+        return $qp;
+    }
+
+    /**
+     * create a sql statement to delete every row of a table, used for a table that only caches
+     * data which can be created again e.g. the cached html pages (see db_cache_page::del_all)
+     *
+     * @param string $class the class name of the table to empty e.g. db_cache_page
+     * @return sql_par the sql statement to delete all rows of the table
+     */
+    function del_sql_all(string $class): sql_par
+    {
+        $qp = new sql_par($class, new sql_type_list([sql_type::DELETE]));
+        $this->set_class($class, new sql_type_list());
+        $sql = sql::DELETE . ' ' . $this->name_sql_esc($this->table);
+        $qp->name .= '_all';
+        $qp->sql = $this->prepare_sql($sql, $qp->name, []);
+        $qp->par = [];
+        return $qp;
+    }
+
+    /**
+     * return a sql statement to get all rows and all fields of the given class
+     * should not be used for big tables because it might take long
+     *
+     * @param string $class
+     * @return sql_par
+     */
+    function sql_all(string $class): sql_par
+    {
+        $lib = new library();
+        $qp = new sql_par($class);
+        $this->set_class($class);
+        $sql = sql::SELECT . ' * ' . sql::FROM . ' ' . $this->name_sql_esc($this->table) . ' '
+            . sql::ORDER_BY . ' ' . $lib->class_to_id_field($class);
+        $qp->name .= 'all';
+        $qp->sql = $this->prepare_sql($sql, $qp->name, []);
         return $qp;
     }
 
@@ -5477,11 +6274,11 @@ class sql_creator
 
     /**
      * interface function for sql_usr_field
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @param string $field_format the enum of the sql field type e.g. INT
      * @param string $stb_tbl the table prefix for the table with the default values for all users
-     * @param string $usr_tbl the table prefix for the table with the user specific values
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $usr_tbl the table prefix for the table with the user-specific values
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      */
     function get_usr_field(
         string $field, string $stb_tbl = sql_db::STD_TBL, string $usr_tbl = sql_db::USR_TBL,
@@ -5492,10 +6289,10 @@ class sql_creator
 
     /**
      * internal interface function for sql_usr_field using the class db type settings and text fields
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @param string $stb_tbl the table prefix for the table with the default values for all users
-     * @param string $usr_tbl the table prefix for the table with the user specific values
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $usr_tbl the table prefix for the table with the user-specific values
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_usr_text(
@@ -5505,11 +6302,82 @@ class sql_creator
     }
 
     /**
+     * a text field of a statement in a language: the first set text of the row of the user in the language,
+     * of the standard translation of the owner, of the user row and of the standard row;
+     * and for the name field the field that says whether the name has been found in the language, which is the
+     * only one, because it is the same for all texts of the row and only the name is read
+     * (sandbox::log_missing_translation)
+     * @param string $field the name of the text field e.g. word_name
+     * @return string e.g. " CASE WHEN (lu.word_name <> '' IS NOT TRUE) THEN CASE ... END AS word_name, CASE ... END AS word_name_translated"
+     */
+    private function set_field_usr_text_lan(string $field): string
+    {
+        $fld = $this->name_sql_esc($field);
+        $fmt = $this->usr_field_format($fld, sql_db::FLD_FORMAT_TEXT);
+        $lan_usr = self::LAN_USR_TBL . '.' . $fld;
+        $lan_own = self::LAN_OWN_TBL . '.' . $fld;
+        $usr = sql_db::USR_TBL . '.' . $fld;
+        $txt = $this->sql_if_unset($usr, $fmt, sql_db::STD_TBL . '.' . $fld, $usr);
+        $txt = $this->sql_if_unset($lan_own, $fmt, $txt, $lan_own);
+        $txt = $this->sql_if_unset($lan_usr, $fmt, $txt, $lan_usr);
+        $result = ' ' . $txt . ' ' . sql::AS . ' ' . $fld;
+        if ($field == $this->name_field()) {
+            // translated if a row of the language exists, because a text of that row is only set if it differs from
+            // the default language, e.g. the German name "EUR" is stored as null in the German row of the word EUR
+            $lan_key = $this->name_sql_esc(language::FLD_ID);
+            $found = $this->sql_if_unset(self::LAN_OWN_TBL . '.' . $lan_key, sql_db::FLD_FORMAT_VAL, '0', '1');
+            $found = $this->sql_if_unset(self::LAN_USR_TBL . '.' . $lan_key, sql_db::FLD_FORMAT_VAL, $found, '1');
+            $fld_found = $this->name_sql_esc($field . self::FLD_EXT_TRANSLATED);
+            $result .= ', ' . $found . ' ' . sql::AS . ' ' . $fld_found;
+        }
+        return $result;
+    }
+
+    /**
+     * the condition of a user field with the same check whether the field is set as sql_usr_field
+     * @param string $fld_ref the field with its table alias e.g. "u.word_name"
+     * @param string $field_format sql_db::FLD_FORMAT_TEXT if an empty text is not set, sql_db::FLD_FORMAT_VAL if only null
+     * @param string $then the expression if the field is not set e.g. "s.word_name"
+     * @param string $else the expression if the field is set e.g. "u.word_name"
+     * @return string e.g. "CASE WHEN (u.word_name <> '' IS NOT TRUE) THEN s.word_name ELSE u.word_name END"
+     */
+    private function sql_if_unset(string $fld_ref, string $field_format, string $then, string $else): string
+    {
+        if ($this->db_type == sql_db::MYSQL) {
+            $result = sql::CASE_MYSQL . $fld_ref . ' ' . sql::IS_NULL
+                . sql::THEN_MYSQL . ' ' . $then . sql::ELSE_MYSQL . ' ' . $else . ')';
+        } elseif ($field_format == sql_db::FLD_FORMAT_TEXT) {
+            $result = sql::CASE . ' (' . $fld_ref . " <> '' " . sql::NOT_TRUE . ') '
+                . sql::THEN . ' ' . $then . ' ' . sql::ELSE . ' ' . $else . ' ' . sql::END;
+        } else {
+            $result = sql::CASE . ' (' . $fld_ref . ' ' . sql::IS_NULL . ') '
+                . sql::THEN . ' ' . $then . ' ' . sql::ELSE . ' ' . $else . ' ' . sql::END;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $field the field name of the user-specific field
+     * @param string $field_format the given format e.g. sql_db::FLD_FORMAT_TEXT
+     * @return string the format that decides when the user field is set
+     */
+    private function usr_field_format(string $field, string $field_format): string
+    {
+        // an empty description of a user row is the overwrite that clears the standard description,
+        // so only null shows the standard text, like for every text field in mysql
+        if ($this->db_type == sql_db::POSTGRES
+            and $field_format == sql_db::FLD_FORMAT_TEXT and $field == fields::FLD_DESCRIPTION) {
+            $field_format = sql_db::FLD_FORMAT_VAL;
+        }
+        return $field_format;
+    }
+
+    /**
      * internal interface function for sql_usr_field using the class db type settings and number fields
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @param string $stb_tbl the table prefix for the table with the default values for all users
-     * @param string $usr_tbl the table prefix for the table with the user specific values
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $usr_tbl the table prefix for the table with the user-specific values
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_usr_num(
@@ -5520,10 +6388,10 @@ class sql_creator
 
     /**
      * internal interface function for sql_usr_field using the class db type settings and geo point fields
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @param string $stb_tbl the table prefix for the table with the default values for all users
-     * @param string $usr_tbl the table prefix for the table with the user specific values
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $usr_tbl the table prefix for the table with the user-specific values
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_usr_geo(
@@ -5534,7 +6402,7 @@ class sql_creator
 
     /**
      * internal interface function for sql_usr_field using the class db type settings and number fields
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_num_dummy(string $field): string
@@ -5544,7 +6412,7 @@ class sql_creator
 
     /**
      * internal interface function for sql_usr_field using the class db type settings and datetime fields
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_date_dummy(string $field): string
@@ -5555,9 +6423,9 @@ class sql_creator
     /**
      * internal interface function for sql_usr_field using the class db type settings and number fields
      * @param string $fields with a list of the query result field names for the group statement
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @param string $stb_tbl the table prefix for the table with the default values for all users
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_usr_count(
@@ -5572,8 +6440,8 @@ class sql_creator
 
     /**
      * internal interface function for sql_usr_field using the class db type settings and boolean / tinyint fields
-     * @param string $field the field name of the user specific field
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $field the field name of the user-specific field
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function set_field_usr_bool(
@@ -5584,13 +6452,13 @@ class sql_creator
     }
 
     /**
-     * create the sql statement to get the user specific value if it is set or the value for all users
+     * create the sql statement to get the user-specific value if it is set or the value for all users
      * uses $db_type is the SQL database type which is in this case independent of the class setting to be able to use it anywhere
-     * @param string $field the field name of the user specific field
+     * @param string $field the field name of the user-specific field
      * @param string $field_format the enum of the sql field type e.g. INT
      * @param string $stb_tbl the table prefix for the table with the default values for all users
-     * @param string $usr_tbl the table prefix for the table with the user specific values
-     * @param string $as to overwrite the field name than contains the user specific value or the default value
+     * @param string $usr_tbl the table prefix for the table with the user-specific values
+     * @param string $as to overwrite the field name than contains the user-specific value or the default value
      * @return string the SQL statement for a field taken from the user sandbox table or from the table with the common values
      */
     private function sql_usr_field(
@@ -5600,6 +6468,7 @@ class sql_creator
         if ($as == '') {
             $as = $field;
         }
+        $field_format = $this->usr_field_format($field, $field_format);
         if ($this->db_type == sql_db::POSTGRES) {
             if ($field_format == sql_db::FLD_FORMAT_TEXT) {
                 $result = " "
@@ -5659,7 +6528,7 @@ class sql_creator
 
     /**
      * create the SQL statement to add a role to the database
-     * TODO review and test the MySQL role
+     * TODO Prio 2 review and test the MySQL role
      * @param string $name
      * @param string $pw
      * @return string the sql statement to create a role

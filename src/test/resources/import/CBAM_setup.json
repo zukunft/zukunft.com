@@ -1,0 +1,255 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-07-06 23:50:00",
+  "user": "cbam_setup",
+  "description": "CBAM base definitions, formulas, and reference data according to EU Regulation 2023/956 and Implementing Regulation 2025/2547",
+  "words": [
+    {"name": "2026", "type": "time"},
+    {
+      "name": "aluminium",
+      "description": "Primary aluminium, CBAM basic material",
+      "refs": [{"name": "Aluminium", "type": "wikipedia"}, {"name": "Q663", "type": "wikidata"}]
+    },
+    {"name": "amount"},
+    {"name": "applied"},
+    {"name": "CBAM", "description": "Carbon Border Adjustment Mechanism"},
+    {
+      "name": "cement",
+      "description": "Portland cement clinker, CBAM basic material",
+      "refs": [{"name": "Cement", "type": "wikipedia"}, {"name": "Q739", "type": "wikidata"}]
+    },
+    {"name": "CHF", "description": "Is a symbol for Swiss franc"},
+    {
+      "name": "CO2",
+      "description": "Carbon dioxide, greenhouse gas",
+      "refs": [{"name": "Carbon_dioxide", "type": "wikipedia"}, {"name": "Q2062", "type": "wikidata"}]
+    },
+    {"name": "credit"},
+    {"name": "default"},
+    {"name": "direct"},
+    {"name": "duty"},
+    {"name": "electricity", "description": "Electrical energy, indirect emission source"},
+    {"name": "emission"},
+    {
+      "name": "eq",
+      "description": "Equivalent, used to express global warming potential relative to CO2",
+      "refs": [{"name": "Carbon_dioxide_equivalent", "type": "wikipedia"}]
+    },
+    {"name": "EU ETS", "description": "European Union Emissions Trading System"},
+    {"name": "EUR", "description": "Is a symbol for euro"},
+    {"name": "fraction"},
+    {"name": "indirect"},
+    {"name": "mass", "description": "Mass of a product or material", "type": "measure_unit"},
+    {"name": "material"},
+    {"name": "price"},
+    {"name": "product"},
+    {"name": "specific"},
+    {
+      "name": "steel",
+      "description": "Unalloyed crude steel, CBAM basic material",
+      "refs": [{"name": "Steel", "type": "wikipedia"}, {"name": "Q1142", "type": "wikidata"}]
+    },
+    {"name": "Swiss EHS", "description": "Swiss Emissions Trading Scheme"},
+    {
+      "name": "t",
+      "description": "Metric ton, unit of mass",
+      "type": "measure_unit",
+      "refs": [{"name": "Tonne", "type": "wikipedia"}, {"name": "Q25317", "type": "wikidata"}]
+    },
+    {"name": "tonne"},
+    {"name": "value", "description": "a stored number; reference the provenance qualifier triple, not this bare word"},
+    {"name": "assumed"},
+    {"name": "maximum"},
+    {"name": "sector"}
+  ],
+  "triples": [
+    {
+      "name": "CO2 equivalent",
+      "from": "CO2",
+      "verb": "with",
+      "to": "eq",
+      "description": "Carbon dioxide equivalent (CO2e), unit for comparing greenhouse gases"
+    },
+    {
+      "name": "tCO2e",
+      "from": "t",
+      "verb": "of",
+      "to": "CO2 equivalent",
+      "description": "Is a symbol for tonnes of CO2 equivalent, the standard unit for embedded emissions"
+    },
+    {
+      "name": "component of product",
+      "from": "material",
+      "verb": "can be part of",
+      "to": "product",
+      "description": "Raw material or semi-finished good used in final production"
+    },
+    {
+      "name": "direct emissions",
+      "from": "emission",
+      "verb": "kind of",
+      "to": "direct",
+      "description": "GHG emissions released directly during production"
+    },
+    {
+      "name": "indirect emissions",
+      "from": "emission",
+      "verb": "kind of",
+      "to": "indirect",
+      "description": "GHG emissions from purchased electricity, heat, or cooling"
+    },
+    {
+      "name": "specific emissions",
+      "from": "emission",
+      "verb": "kind of",
+      "to": "specific",
+      "description": "GHG emissions per unit of mass of a material or product"
+    },
+    {
+      "name": "mass fraction",
+      "from": "fraction",
+      "verb": "of",
+      "to": "mass",
+      "description": "Share of a component's mass relative to the total product mass"
+    },
+    {"name": "CO2 price", "from": "price", "verb": "of", "to": "CO2", "description": "Market price per tonne of CO2 equivalent"},
+    {
+      "name": "credit applied",
+      "from": "credit",
+      "verb": "kind of",
+      "to": "applied",
+      "description": "CO2 price already paid in the country of origin"
+    },
+    {"name": "CBAM duty", "from": "duty", "verb": "of", "to": "CBAM"},
+    {"name": "default value", "from": "value", "verb": "kind of", "to": "default"},
+    {"from": "CHF", "verb": "per", "to": "tCO2e"},
+    {"from": "EUR", "verb": "per", "to": "tCO2e"},
+    {"from": "tCO2e", "verb": "per", "to": "tonne"},
+    {
+      "name": "embedded emissions of product",
+      "from": "specific emissions",
+      "verb": "of",
+      "to": "product",
+      "description": "Total GHG emissions embodied in a manufactured good"
+    },
+    {
+      "name": "CBAM liability",
+      "from": "amount",
+      "verb": "of",
+      "to": "CBAM duty",
+      "description": "Net charge due under the Carbon Border Adjustment Mechanism"
+    },
+    {
+      "name": "standard emission factor",
+      "from": "specific emissions",
+      "verb": "kind of",
+      "to": "default value",
+      "description": "Conservative fallback value when actual data is unavailable"
+    },
+    {"name": "component emissions", "from": "emission", "verb": "of", "to": "component of product"},
+    {"name": "specific emissions of component", "from": "specific emissions", "verb": "of", "to": "component of product"},
+    {"name": "sector value", "from": "value", "verb": "of", "to": "sector"},
+    {"name": "maximum sector value", "from": "sector value", "verb": "kind of", "to": "maximum"}
+  ],
+  "formulas": [
+    {
+      "name": "specific embedded emissions formula",
+      "expression": "\"specific emissions\" = ( \"direct emissions\" + \"indirect emissions\" + sum( \"component emissions\" ) ) / \"mass\"",
+      "latex": "E_{spec} = \\frac{E_{dir} + E_{indir} + \\sum (m_i \\times E_{spec,i})}{M}",
+      "description": "Calculation according to EU Implementing Regulation 2025/2547, Article 7",
+      "assigned": ["product", "material"]
+    },
+    {
+      "name": "component emissions formula",
+      "expression": "\"component emissions\" = \"mass fraction\" * \"specific emissions of component\"",
+      "latex": "E_{comp,i} = m_i \\times E_{spec,i}",
+      "description": "The emissions of one component, which the specific embedded emissions formula sums up",
+      "assigned": ["component of product"]
+    },
+    {
+      "name": "CBAM amount formula",
+      "expression": "\"CBAM liability\" = \"specific emissions\" * \"mass\" * \"CO2 price\" - \"credit applied\"",
+      "latex": "CBAM = E_{spec} \\times M \\times P_{CO2} - K_{paid}",
+      "description": "Net duty calculation including foreign carbon price credits",
+      "assigned_word": "CBAM liability"
+    },
+    {
+      "name": "fallback estimate formula",
+      "expression": "\"specific emissions\" = \"maximum sector value\" * 1.10",
+      "latex": "E_{spec,est} = E_{max,sector} \\times 1.10",
+      "description": "Conservative upper estimate when verified data is missing",
+      "assigned_word": "standard emission factor"
+    }
+  ],
+  "sources": [
+    {
+      "name": "EU CBAM Regulation",
+      "description": "Regulation (EU) 2023/956 of the European Parliament and of the Council",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/956/oj"
+    },
+    {
+      "name": "EU CBAM Implementing Regulation",
+      "description": "Commission Implementing Regulation (EU) 2025/2547",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/2547/oj"
+    },
+    {
+      "name": "ecoinvent v3.10",
+      "description": "Reference life cycle inventory database, standard for Switzerland and EU",
+      "url": "https://ecoinvent.org"
+    },
+    {
+      "name": "KBOB Emission Factors",
+      "description": "Swiss Federal Coordination Body for Construction and Infrastructure",
+      "url": "https://www.kbob.ch/en/ecological-assessment"
+    },
+    {
+      "name": "EU Emissions Trading System",
+      "description": "the emission allowance market of the European Union",
+      "url": "https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets_en"
+    },
+    {
+      "name": "Federal Office for the Environment FOEN",
+      "description": "Bundesamt fuer Umwelt BAFU, the Swiss authority for the emission trading scheme",
+      "url": "https://www.bafu.admin.ch/bafu/en/home/topics/climate/info-specialists/climate--market-based-instruments/emissions-trading-scheme.html"
+    }
+  ],
+  "values": [
+    {"words": ["steel", "specific emissions", "tCO2e per tonne"], "number": "1.85", "source": "ecoinvent v3.10"},
+    {"words": ["aluminium", "specific emissions", "tCO2e per tonne"], "number": "8.60", "source": "ecoinvent v3.10"},
+    {"words": ["cement", "specific emissions", "tCO2e per tonne"], "number": "0.82", "source": "ecoinvent v3.10"},
+    {"words": ["CO2 price", "EU ETS", "2026", "EUR per tCO2e"], "number": "85.00", "source": "EU Emissions Trading System"},
+    {"words": ["CO2 price", "Swiss EHS", "2026", "CHF per tCO2e"], "number": "83.50", "source": "Federal Office for the Environment FOEN"},
+    {"words": ["steel", "mass", "tonne", "assumed"], "number": "1", "description": "the import of the worked example"},
+    {"words": ["steel", "credit applied", "EUR", "assumed"], "number": "0", "description": "no CO2 price is paid in the country of origin of the worked example"}
+  ],
+  "calc-validation": [
+    {
+      "context": ["steel", "specific emissions", "tCO2e per tonne", "mass", "tonne", "CO2 price", "EU ETS", "2026", "EUR per tCO2e", "credit applied", "EUR", "assumed"],
+      "formula": "CBAM amount formula",
+      "words": ["steel", "CBAM liability", "EU ETS", "2026", "EUR", "assumed"],
+      "number": "157.25",
+      "note": "1.85 * 1 * 85 - 0 = 157.25 EUR for one tonne of steel"
+    }
+  ],
+  "components": [
+    {"name": "Word title", "description": "show the word name as a page title", "type": "title_of_named_with_edit_link"},
+    {"name": "system show field description", "description": "the object description as read only", "type": "system_show_field_description"},
+    {
+      "name": "CBAM calculation result",
+      "type": "system_sub_title"
+    }
+  ],
+  "views": [
+    {
+      "name": "CBAM Product View",
+      "description": "Standard view to display embedded emissions and CBAM duty",
+      "type": "detail_view",
+      "components": [
+        {"position": "1", "name": "Word title"},
+        {"position": "2", "name": "system show field description"},
+        {"position": "3", "name": "CBAM calculation result"}
+      ]
+    }
+  ]
+}

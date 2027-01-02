@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            Q167 - Delete reference - zukunft.com
+        </title>
+        <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
+    </head>
+    <body>
+        <nav  class="navbar site-header fixed-top">
+            <a href="http://localhost/" title="zukunft.com" class="navbar-brand">
+                <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+            </a>
+            <form action="http://localhost/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                <input type="hidden" name="m" value="107">
+                <label for="kp" class="visually-hidden">
+                    Search
+                </label>
+                <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="word or formula" style="min-width: 40vw; max-width: 800px;">
+                <button class="btn btn-outline-primary" type="submit">
+                    Get numbers
+                </button>
+            </form>
+            <div class="col-md-2">
+                <ul class="nav navbar-nav">
+                    <li class="active">
+                        <details class="view-menu">
+                            <summary>
+                                <i class="fas fa-edit">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li class="menu-header">
+                                    alternative views
+                                </li>
+                                <li class="d-flex">
+                                    <a href="http://localhost/http/view.php?m=7&amp;id=29" title="show &#039; Q167&#039; with the &#039;Reference (default)&#039; view">
+                                        Reference (default)
+                                    </a>
+                                    <a href="http://localhost/http/view.php?m=68&amp;id=29&amp;d=7" title="adjust &#039; Q167&#039; so that it is always shown with the &#039;Reference (default)&#039; view">
+                                        <i class="fas fa-shuffle">
+                                        </i>
+                                    </a>
+                                </li>
+                                <li class="d-flex">
+                                    <a href="http://localhost/http/view.php?m=27&amp;id=29" title="show &#039; Q167&#039; with the &#039;Reference (detail)&#039; view">
+                                        Reference (detail)
+                                    </a>
+                                    <a href="http://localhost/http/view.php?m=68&amp;id=29&amp;d=27" title="adjust &#039; Q167&#039; so that it is always shown with the &#039;Reference (detail)&#039; view">
+                                        <i class="fas fa-shuffle">
+                                        </i>
+                                    </a>
+                                </li>
+                                <li class="d-flex">
+                                    <a href="http://localhost/http/view.php?m=35&amp;id=29" title="show &#039; Q167&#039; with the &#039;Reference (range)&#039; view">
+                                        Reference (range)
+                                    </a>
+                                    <a href="http://localhost/http/view.php?m=68&amp;id=29&amp;d=35" title="adjust &#039; Q167&#039; so that it is always shown with the &#039;Reference (range)&#039; view">
+                                        <i class="fas fa-shuffle">
+                                        </i>
+                                    </a>
+                                </li>
+                                <li class="d-flex">
+                                    <a href="http://localhost/http/view.php?m=43&amp;id=29" title="show &#039; Q167&#039; with the &#039;Reference (detail with range)&#039; view">
+                                        Reference (detail with range)
+                                    </a>
+                                    <a href="http://localhost/http/view.php?m=68&amp;id=29&amp;d=43" title="adjust &#039; Q167&#039; so that it is always shown with the &#039;Reference (detail with range)&#039; view">
+                                        <i class="fas fa-shuffle">
+                                        </i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="?view=more" title="show more views e.g. Start view, Table, Word (default)">
+                                        ... more
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    customize
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=85&amp;id=69&amp;9m=69&amp;9id=29" title="call the view editor to customize this view">
+                                        change this view
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=84&amp;9m=69&amp;9id=29" title="create a new named view editor for this  Q167">
+                                        add view
+                                    </a>
+                                </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145&amp;9m=69&amp;9id=29">
+                                        import json
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="lang-menu">
+                            <summary>
+                                <i class="fas fa-globe">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=en">
+                                        English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=en_us">
+                                        US English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=de" title="German">
+                                        Deutsch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=it" title="Italian">
+                                        Italiano
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=fr" title="French">
+                                        Français
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=es" title="Spanish">
+                                        Español
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=zh" title="Chinese">
+                                        漢語
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=69&amp;q=ar" title="Arabic">
+                                        العربية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=language_select">
+                                        ... more
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                        <details class="user-menu">
+                            <summary>
+                                <i class="fas fa-user-circle">
+                                </i>
+                            </summary>
+                            <ul>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=11&amp;9m=69&amp;9id=29">
+                                        Log in
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=13&amp;9m=69&amp;9id=29">
+                                        Signup
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="http://localhost/settings?9m=69&amp;9id=29">
+                                        Settings
+                                    </a>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="main-container">
+            <h4>
+                Delete reference
+            </h4>
+            <form action="http://localhost/http/view.php" id="ref_del">
+                <input type="hidden" name="token" value="5e18d78c56c5ccb645631d7e5c6657d02a2f7c579cd01d36d3f5539ba07a6c13">
+                <input class="form-control" type="hidden" name="m" id="mask" value="69">
+                <input class="form-control" type="hidden" name="id" id="id" value="29">
+                <input class="form-control" type="hidden" name="z" id="confirm" value="1">
+                <div class="row col-md-8">
+                    <div class="form-group col-md-4">
+                        <label for="p_form_select_phrase_ref">
+                            word or triple
+                        </label>
+                        <input type="text" list="p_form_select_phrase_ref_list" class="form-control" name="p" form="ref_del" id="p_form_select_phrase_ref"  value="Pi">
+                        <datalist id="p_form_select_phrase_ref_list">
+                            <option value="2019" data-value="136">
+                            </option>
+                            <option value="2020" data-value="137">
+                            </option>
+                            <option value="ABB" data-value="695">
+                            </option>
+                            <option value="Bern" data-value="267">
+                            </option>
+                            <option value="Bern (city)" data-value="-201">
+                            </option>
+                            <option value="CHF" data-value="556">
+                            </option>
+                            <option value="EUR" data-value="369">
+                            </option>
+                            <option value="Geneva" data-value="274">
+                            </option>
+                            <option value="Geneva (city)" data-value="-202">
+                            </option>
+                            <option value="HTP" data-value="364">
+                            </option>
+                            <option value="Pi" data-value="17">
+                            </option>
+                            <option value="Pi (math)" data-value="-107">
+                            </option>
+                            <option value="Switzerland" data-value="288">
+                            </option>
+                            <option value="USD" data-value="543">
+                            </option>
+                            <option value="Zurich" data-value="295">
+                            </option>
+                            <option value="billion" data-value="226">
+                            </option>
+                            <option value="canton" data-value="268">
+                            </option>
+                            <option value="canton Zurich" data-value="-200">
+                            </option>
+                            <option value="circumference" data-value="15">
+                            </option>
+                            <option value="city" data-value="270">
+                            </option>
+                            <option value="city of Zurich" data-value="-199">
+                            </option>
+                            <option value="climate" data-value="320">
+                            </option>
+                            <option value="company" data-value="271">
+                            </option>
+                            <option value="constant" data-value="2">
+                            </option>
+                            <option value="diameter" data-value="16">
+                            </option>
+                            <option value="education" data-value="347">
+                            </option>
+                            <option value="education can be global problem" data-value="-238">
+                            </option>
+                            <option value="global" data-value="276">
+                            </option>
+                            <option value="global problem" data-value="-197">
+                            </option>
+                            <option value="global warming" data-value="-225">
+                            </option>
+                            <option value="global warming potential" data-value="-226">
+                            </option>
+                            <option value="happy" data-value="359">
+                            </option>
+                            <option value="happy time points" data-value="-296">
+                            </option>
+                            <option value="health" data-value="343">
+                            </option>
+                            <option value="health can be global problem" data-value="-235">
+                            </option>
+                            <option value="inhabitants" data-value="279">
+                            </option>
+                            <option value="mathematical constant" data-value="-1">
+                            </option>
+                            <option value="mathematics" data-value="1">
+                            </option>
+                            <option value="minute" data-value="101">
+                            </option>
+                            <option value="mio" data-value="225">
+                            </option>
+                            <option value="one" data-value="4">
+                            </option>
+                            <option value="parts" data-value="701">
+                            </option>
+                            <option value="percent" data-value="227">
+                            </option>
+                            <option value="points" data-value="361">
+                            </option>
+                            <option value="populism" data-value="327">
+                            </option>
+                            <option value="populism (global problem)" data-value="-234">
+                            </option>
+                            <option value="potential" data-value="316">
+                            </option>
+                            <option value="poverty" data-value="345">
+                            </option>
+                            <option value="poverty (global problem)" data-value="-237">
+                            </option>
+                            <option value="problem" data-value="287">
+                            </option>
+                            <option value="second" data-value="22">
+                            </option>
+                            <option value="time" data-value="100">
+                            </option>
+                            <option value="time points" data-value="-229">
+                            </option>
+                            <option value="total" data-value="485">
+                            </option>
+                            <option value="trillion" data-value="365">
+                            </option>
+                            <option value="warmer" data-value="323">
+                            </option>
+                            <option value="year" data-value="106">
+                            </option>
+                            <option value="π (unit symbol)" data-value="-5">
+                            </option>
+                            <option value="𝑒" data-value="6">
+                            </option>
+                            <option value="𝑒 (unit symbol)" data-value="-109">
+                            </option>
+                        </datalist>
+                    </div>
+                    Reference type: wikidataExternal key: Q167
+                </div>
+                <div class="row col-md-8">
+                    source: URL:
+                    <a href="https://www.wikidata.org/wiki/Special:EntityData/Q167.json">
+                        https://www.wikidata.org/wiki/Special:EntityData/Q167.json
+                    </a>
+                </div>
+                <div class="row col-md-12">
+                    <div class="form-group col-md-12">
+                        <label for="description">
+                            Description
+                        </label>
+                        <input class="form-control" type="text" name="o" id="description" value="pi - ratio of the circumference of a circle to its diameter">
+                    </div>
+                    <input type="hidden" name="8o" value="pi - ratio of the circumference of a circle to its diameter">
+                </div>
+                <br>
+                <div class="row col-md-12 justify-content-end">
+                    <a href="http://localhost/http/view.php?m=7&amp;id=29" class="btn btn-space col-1 btn-outline-secondary">
+                        cancel
+                    </a>
+                    <button class="btn btn-space col-1 btn-outline-secondary" type="submit">
+                        delete
+                    </button>
+                </div>
+            </form>
+            <br>
+            <div class="row col-md-12 justify-content-end">
+                <div class="col-md-4">
+                    <div class="css-tabs">
+                        <div class="css-tab" id="changes">
+                            <a href="#changes" class="css-tab-label">
+                                Changes
+                            </a>
+                            <div class="css-tab-pane">
+                                <div class="container">
+                                    <table class="table table-borderless grey">
+                                        <tr>
+                                            <th>
+                                                when
+                                            </th>
+                                            <th>
+                                                who
+                                            </th>
+                                            <th>
+                                                what
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                26-12-2022 18:23
+                                            </td>
+                                            <td>
+                                                <a href="http://localhost/http/view.php?m=123&amp;ue=1">
+                                                    zukunft.com system
+                                                </a>
+                                            </td>
+                                            <td>
+                                                added "Q167"
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!--usr_msg-->
+        <footer class="site-footer">
+            <p>
+                <a href="http://localhost/http/about.php">
+                    About
+                </a>
+                &middot;
+                <a href="http://localhost/http/docs.php?doc=privacy_policy">
+                    Privacy Policy
+                </a>
+                &middot; 
+All structured data is available under the
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">
+                    Creative Commons CC0
+                </a>
+                Licence unless otherwise stated and the
+                <a href="https://github.com/zukunft/zukunft.com">
+                    program code
+                </a>
+                of this version 0.0.3
+under the
+                <a href="https://www.gnu.org/licenses/agpl.html">
+                    AGPL3
+                </a>
+                Licence.
+            </p>
+        </footer>
+    </body>
+</html>

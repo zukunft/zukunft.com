@@ -4,183 +4,1290 @@ zukunft.com:
     tooltip-comment: "keyword to separate the internal system configuration"
     source-name: "config.yaml"
     source-description: "internal system configuration yaml file"
-    database:
-      version: 0.0.3
-      tooltip-comment: "the version of the database of the master pod"
-      retry:
-        start delay:
-          sec: 1
-          tooltip-comment: "initial delay in seconds for the first connection retry"
+    system:
+      tooltip-comment: "the settings of the pod, which only an admin can change"
+      database:
+        tooltip-comment: "the database settings of the master pod; the database version is in the config table, the program version in version.txt"
+        retry:
+          start delay:
+            sec: 1
+            tooltip-comment: "initial delay in seconds for the first connection retry"
+          max delay:
+            sec: 3600
+            tooltip-comment: "the give up time for database connection retries"
+        block size:
+          tooltip-comment: "group the database statements for faster execution"
+          insert: 200
+          update: 100
+          delete: 500
+        row limit:
+          tooltip-comment: "initial number of page rows"
+          default: 20
+        access:
+          log:
+            type:
+              sys-conf-value: "round robin"
+              tooltip-comment: "the type of the log size limitation: if round robin the storage size or time can be limited and older entries are simply deleted or in case of full a warning is created if the log reaches the limit"
+            limit:
+              storage size:
+                MB: 500
+                tooltip-comment: "if this storage size limit is reached a warning message to the admin user is created to remove the old log"
+              time:
+                days: 100
+                tooltip-comment: "if the log type is round robin older log entries are automatically deleted"
+        cache:
+          tooltip-comment: "the database caches to reduce the response time; each cache can be switched off e.g. to debug with always fresh data; a pod without a switch uses the cache"
+          config:
+            system:
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false the json of the system configuration is not cached in the database (db_cache type system_config)"
+            user:
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false the json of the user overwrites of the system configuration is not cached in the database (db_cache type user_config)"
+            frontend:
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false the frontend part of the system configuration is not cached in the database (db_cache type ui_config)"
+            user frontend:
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false the frontend part of the user configuration is not cached in the database (db_cache type user_ui_config)"
+            limit:
+              days: 150
+              tooltip-comment: "if the cache is older than e.g. 150 days it will be recreated prevent issues due to potential refresh bugs"
+            validate:
+              type: "names"
+              tooltip-comment: "if 'names' the phrase names are included in the cache for better readability. if 'full' all phrase parameters are included or 'none' if only the group id of the value is used"
+          type:
+            allowed:
+              sys-conf-value: true
+              tooltip-comment: "if false the json message with the system types and views is not cached in the database (db_cache type types)"
+          preload:
+            allowed:
+              sys-conf-value: true
+              tooltip-comment: "if false the most often used data objects of a user are not cached in the database (db_cache type ui_cache)"
+          page:
+            tooltip-comment: "the cache of the rendered html pages of view-only requests stored in the db_cache_pages table"
+            html:
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false the rendered html pages of view-only requests are not cached (db_cache_pages table)"
+            data:
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false the data objects used for one page are not cached in the database (db_cache type page_cache)"
+            limit:
+              time:
+                days: 30
+                tooltip-comment: "a cached html page older than this is recreated on the next request to prevent stale pages"
+              storage size:
+                MB: 500
+                tooltip-comment: "if the total size of the cached html pages reaches this limit the oldest pages are removed"
+        import:
+          limit:
+            tooltip-comment: "the maximal file size for each import files; bigger files are expected the be split into several parts"
+            file size:
+              MB: 10
+          time percent:
+            tooltip-comment: "the expected execution time for the database import in percent of the total process; values in percent, must sum to 100 and file read and decode file read and decode together account for only ~1% in total"
+            file read: 0.4
+            decode: 0.6
+            object creation: 24
+            object storing: 75
+          expected time:
+            tooltip-comment: "the expected times for the database import"
+            bytes second:
+              file read:
+                sys-conf-value: 300
+                tooltip-comment: "the estimated MB per second for pure reading the import file"
+              decode:
+                sys-conf-value: 40
+                tooltip-comment: "the estimated MB per second for decoding the import json file"
+              object creation:
+                sys-conf-value: 5
+                tooltip-comment: "the estimated MB per second for the object creation"
+              object storing:
+                sys-conf-value: 5
+                tooltip-comment: "the estimated MB per second for storing the objects in the database"
+              total:
+                sys-conf-value: 0.03
+                tooltip-comment: "the estimated MB per second that can be processed when importing a json; measured 0.02 to 0.03 for the solution priority import files"
+            objects second:
+              load:
+                words:
+                  sys-conf-value: 8000
+                  tooltip-comment: "the estimated number of words that can be loaded per second"
+                triples:
+                  sys-conf-value: 6000
+                  tooltip-comment: "the estimated number of triples that can be loaded per second"
+                references:
+                  sys-conf-value: 780
+                  tooltip-comment: "the estimated number of references that can be loaded per second"
+                sources:
+                  sys-conf-value: 780
+                  tooltip-comment: "the estimated number of sources that can be loaded per second"
+                values:
+                  sys-conf-value: 770
+                  tooltip-comment: "the estimated number of values that can be loaded per second"
+                formulas:
+                  sys-conf-value: 4000
+                  tooltip-comment: "the estimated number of formulas that can be loaded per second"
+                results:
+                  sys-conf-value: 755
+                  tooltip-comment: "the estimated number of pre-calculated results that can be loaded per second"
+                views:
+                  sys-conf-value: 750
+                  tooltip-comment: "the estimated number of views that can be loaded per second"
+                components:
+                  sys-conf-value: 4000
+                  tooltip-comment: "the estimated number of components that can be loaded per second"
+                ip-ranges:
+                  sys-conf-value: 730
+                  tooltip-comment: "the estimated number of ip-ranges that can be loaded per second"
+              create:
+                words:
+                  sys-conf-value: 700
+                  tooltip-comment: "the estimated number of words that can be created per second"
+                triples:
+                  sys-conf-value: 520
+                  tooltip-comment: "the estimated number of triples that can be created per second"
+                sources:
+                  sys-conf-value: 600
+                  tooltip-comment: "the estimated number of sources that can be created per second"
+                references:
+                  sys-conf-value: 610
+                  tooltip-comment: "the estimated number of references that can be created per second"
+                values:
+                  sys-conf-value: 700
+                  tooltip-comment: "the estimated number of values that can be created per second"
+                formulas:
+                  sys-conf-value: 150
+                  tooltip-comment: "the estimated number of formulas that can be created per second"
+                results:
+                  sys-conf-value: 480
+                  tooltip-comment: "the estimated number of pre-calculated results that can be created per second"
+                views:
+                  sys-conf-value: 250
+                  tooltip-comment: "the estimated number of views that can be created per second"
+                components:
+                  sys-conf-value: 280
+                  tooltip-comment: "the estimated number of components that can be created per second"
+                ip-ranges:
+                  sys-conf-value: 270
+                  tooltip-comment: "the estimated number of ip-ranges that can be created per second"
+                users:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of users that can be created per second"
+                verbs:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of verbs that can be created per second"
+              update:
+                words:
+                  sys-conf-value: 590
+                  tooltip-comment: "the estimated number of words that can be updated per second"
+                triples:
+                  sys-conf-value: 580
+                  tooltip-comment: "the estimated number of triples that can be updated per second"
+                sources:
+                  sys-conf-value: 570
+                  tooltip-comment: "the estimated number of sources that can be updated per second"
+                references:
+                  sys-conf-value: 560
+                  tooltip-comment: "the estimated number of references that can be updated per second"
+                values:
+                  sys-conf-value: 550
+                  tooltip-comment: "the estimated number of values that can be updated per second"
+                formulas:
+                  sys-conf-value: 540
+                  tooltip-comment: "the estimated number of formulas that can be updated per second"
+                results:
+                  sys-conf-value: 535
+                  tooltip-comment: "the estimated number of pre-calculated results that can be updated per second"
+                views:
+                  sys-conf-value: 530
+                  tooltip-comment: "the estimated number of views that can be updated per second"
+                components:
+                  sys-conf-value: 520
+                  tooltip-comment: "the estimated number of components that can be updated per second"
+                ip-ranges:
+                  sys-conf-value: 520
+                  tooltip-comment: "the estimated number of ip-ranges that can be updated per second"
+              store:
+                words:
+                  sys-conf-value: 340
+                  tooltip-comment: "the estimated number of words that can be added or updated in the database per second"
+                triples:
+                  sys-conf-value: 300
+                  tooltip-comment: "the estimated number of triples that can be added or updated in the database per second"
+                sources:
+                  sys-conf-value: 300
+                  tooltip-comment: "the estimated number of sources that can be added or updated in the database per second"
+                references:
+                  sys-conf-value: 300
+                  tooltip-comment: "the estimated number of references that can be added or updated in the database per second"
+                values:
+                  sys-conf-value: 300
+                  tooltip-comment: "the estimated number of values that can be added or updated in the database per second"
+                formulas:
+                  sys-conf-value: 50
+                  tooltip-comment: "the estimated number of formulas that can be added or updated in the database per second"
+                results:
+                  sys-conf-value: 210
+                  tooltip-comment: "the estimated number of pre-calculated results that can be added or updated in the database per second"
+                views:
+                  sys-conf-value: 15
+                  tooltip-comment: "the estimated number of views that can be added or updated in the database per second; measured about 15 for system_views.json, because each view also links its components"
+                components:
+                  sys-conf-value: 250
+                  tooltip-comment: "the estimated number of components that can be added or updated in the database per second; measured about 250 for system_views.json"
+                ip-ranges:
+                  sys-conf-value: 95
+                  tooltip-comment: "the estimated number of ip-ranges that can be added or updated in the database per second"
+                users:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of users that can be added or updated in the database per second"
+                verbs:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of verbs that can be added or updated in the database per second"
+                elements:
+                  sys-conf-value: 800
+                  tooltip-comment: "the estimated number of formula elements that can be added to the database per second using the list of predefined SQL statements"
+              remove:
+                elements:
+                  sys-conf-value: 800
+                  tooltip-comment: "the estimated number of elements that can be removed from the database per second using the list of predefined SQL statements"
+              delete:
+                words:
+                  sys-conf-value: 590
+                  tooltip-comment: "the estimated number of words that can be deleted per second"
+                triples:
+                  sys-conf-value: 580
+                  tooltip-comment: "the estimated number of triples that can be deleted per second"
+                sources:
+                  sys-conf-value: 570
+                  tooltip-comment: "the estimated number of sources that can be deleted per second"
+                formulas:
+                  sys-conf-value: 540
+                  tooltip-comment: "the estimated number of formulas that can be deleted per second"
+                views:
+                  sys-conf-value: 530
+                  tooltip-comment: "the estimated number of views that can be deleted per second"
+                components:
+                  sys-conf-value: 520
+                  tooltip-comment: "the estimated number of components that can be deleted per second"
+          max errors:
+            sys-conf-value: 10
+            tooltip-comment: "the number of errors that the message of a failed import names; the other errors are counted as '... and n more'"
+        value table:
+          table name:
+            max phrase: 3
+            tooltip-comment: "maximal number of phrases that can be included in the table name for a separate value table e.g. if the system detects that a separate table for the inhabitants at the end of the year of a city will increase speed and reduce time the table name can be inhabitants-city-year and each row has the city name and the columns have the year names"
+          source table:
+            min values:
+              sys-conf-value: 1000
+              tooltip-comment: "the minimal number of values before considering a separate table where the table name includes the source id so that the table can be a pure key value tables"
+            max tables:
+              sys-conf-value: 200
+              tooltip-comment: "the maximal number of value source tables with one database"
+        triples:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels that are allowed for a triple e.g. if math and const are combined this is level 1, if pi is a math const this is level 2 and so on"
+        formulas:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels of formulas that use the result of another formula"
+        components:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels of components that depend on other components"
+      calculation:
+        block size:
+          average delay:
+            millisecond: 1000
+            tooltip-comment: "the average time in milliseconds to update the results of one formula use to estimate how many formulas can be combined on one calculation block"
+      year:
+        automatic create: 10
+        tooltip-comment: "the number of futures years automatically created by the system"
+      view:
+        freeze: 20
+        tooltip-comment: "the number of views by one user to automatically lock/freeze the view for the user, so that changes from other user does not change the view any more"
+        startup:
+          welcome text:
+            sys-conf-value: "Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. {intro} This early version {version} already contains some samples:"
+            tooltip-comment: "the text below the logo of the start page (index.html), which like the pinned views is written by the button of the server admin page or the next program update; {version} is replaced by the version of version.txt, because a version number written here would be outdated by the next version, and {intro} by the intro link"
+          intro link:
+            sys-conf-value: "Click here for more details."
+            tooltip-comment: "the text of the link to the idea and introduction of zukunft.com (docs/idea_and_intro.md) in the welcome text of the start page"
+          search text:
+            sys-conf-value: "Use the field below for some more keyword pages. {search} Do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in."
+            tooltip-comment: "the text above the search field that explains what can be search and what the expected results are; {search} is the place of the search field, so the text after it is shown below the field in a smaller font"
+          login text:
+            sys-conf-value: "To be able to change data in this version {version}, please"
+            tooltip-comment: "the text above the signup and the login button of the start page (index.html); {version} is replaced by the version of version.txt"
+          pinned views:
+            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the write of the pages creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
+            problems:
+              languages: "en, de, it, fr, es, zh, ar"
+              url: "/http/view.php?m=1&dla=table_chart"
+              view name: ""
+              phrase name: ""
+              name: "Global problems"
+              tooltip: "the global issues that are expected to cause the damage with the suggested solution to solve the problem"
+              description: "This is a priority list of the biggest global issues to solve. You can adjust the underlying assumptions if you think, this list is not correct by digging into the calculations and change the numbers. At the moment you first need to login so that your assumption can be saved without direct influencing the list for other users. if you think, the list is fine, the suggestion is to help solving the issues with the suggested solutions."
+              de:
+                name: "Globale Probleme"
+                tooltip: "die globalen Probleme, die voraussichtlich die Schäden verursachen, mit der vorgeschlagenen Lösung des Problems"
+                description: "Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
+              it:
+                name: "Problemi globali"
+                tooltip: "i problemi globali che si prevede causino i danni, con la soluzione proposta per risolvere il problema"
+                description: "Questo è un elenco di priorità dei maggiori problemi globali da risolvere. Se ritiene che questo elenco non sia corretto, può modificare le ipotesi alla base approfondendo i calcoli e cambiando i numeri. Al momento deve prima effettuare l'accesso, in modo che la Sua ipotesi possa essere salvata senza influenzare direttamente l'elenco per gli altri utenti. Se ritiene che l'elenco sia corretto, il suggerimento è di aiutare a risolvere i problemi con le soluzioni proposte."
+              fr:
+                name: "Problèmes mondiaux"
+                tooltip: "les problèmes mondiaux qui devraient causer les dommages, avec la solution proposée pour résoudre le problème"
+                description: "Ceci est une liste de priorités des plus grands problèmes mondiaux à résoudre. Si vous pensez que cette liste n'est pas correcte, vous pouvez ajuster les hypothèses sous-jacentes en examinant les calculs de plus près et en modifiant les chiffres. Pour le moment, vous devez d'abord vous connecter, afin que votre hypothèse puisse être enregistrée sans influencer directement la liste des autres utilisateurs. Si vous pensez que la liste est correcte, nous vous suggérons d'aider à résoudre les problèmes avec les solutions proposées."
+              es:
+                name: "Problemas globales"
+                tooltip: "los problemas globales que se prevé que causen los daños, con la solución propuesta para resolver el problema"
+                description: "Esta es una lista de prioridades de los mayores problemas globales por resolver. Si cree que esta lista no es correcta, puede ajustar las hipótesis subyacentes examinando los cálculos con más detalle y cambiando los números. Por el momento, primero debe iniciar sesión para que su hipótesis pueda guardarse sin influir directamente en la lista de los demás usuarios. Si cree que la lista es correcta, le sugerimos que ayude a resolver los problemas con las soluciones propuestas."
+              zh:
+                name: "全球性问题"
+                tooltip: "预计会造成损害的全球性问题，以及解决这些问题的建议方案"
+                description: "这是一份需要解决的最大全球性问题的优先级列表。如果您认为这份列表不正确，可以深入查看计算过程并修改数字，以调整其背后的假设。目前您需要先登录，这样您的假设才能被保存，而不会直接影响其他用户看到的列表。如果您认为这份列表没有问题，建议您通过所建议的解决方案帮助解决这些问题。"
+              ar:
+                name: "المشكلات العالمية"
+                tooltip: "المشكلات العالمية التي يُتوقع أن تسبب الأضرار، مع الحل المقترح لحل المشكلة"
+                description: "هذه قائمة أولويات بأكبر المشكلات العالمية التي يجب حلها. إذا كنت تعتقد أن هذه القائمة غير صحيحة، يمكنك تعديل الافتراضات التي تقوم عليها من خلال التعمق في الحسابات وتغيير الأرقام. في الوقت الحالي، عليك تسجيل الدخول أولًا حتى يمكن حفظ افتراضك دون التأثير المباشر على القائمة بالنسبة للمستخدمين الآخرين. إذا كنت تعتقد أن القائمة صحيحة، فإننا نقترح عليك المساعدة في حل هذه المشكلات بالحلول المقترحة."
+            pv:
+              languages: "en, de, it, fr, es, zh, ar"
+              url: ""
+              view name: "Calculator"
+              phrase name: "example PV installation"
+              name: "PV and climate"
+              tooltip: "calculate the effects of a local photovoltaic installation on the climate gas emissions"
+              de:
+                name: "PV und Klima"
+                tooltip: "die Auswirkungen einer lokalen Photovoltaikanlage auf die Emissionen der Klimagase berechnen"
+              it:
+                name: "FV e clima"
+                tooltip: "calcola gli effetti di un impianto fotovoltaico locale sulle emissioni di gas climalteranti"
+              fr:
+                name: "PV et climat"
+                tooltip: "calculer les effets d'une installation photovoltaïque locale sur les émissions de gaz à effet de serre"
+              es:
+                name: "FV y clima"
+                tooltip: "calcular los efectos de una instalación fotovoltaica local en las emisiones de gases de efecto invernadero"
+              zh:
+                name: "光伏与气候"
+                tooltip: "计算本地光伏设备对气候气体排放的影响"
+              ar:
+                name: "الطاقة الكهروضوئية والمناخ"
+                tooltip: "حساب آثار منشأة كهروضوئية محلية على انبعاثات الغازات المؤثرة في المناخ"
+            nnp:
+              languages: "en, es, zh, ar"
+              url: ""
+              view name: "Simple calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
+              es:
+                name: "nueva central nuclear CH"
+                tooltip: "calcular si Suiza debería permitir nuevas centrales nucleares; en el editor se puede cambiar cada parámetro"
+              zh:
+                name: "瑞士新建核电站"
+                tooltip: "计算瑞士是否应允许新建核电站；编辑器可修改每个参数"
+              ar:
+                name: "محطة نووية سويسرية جديدة"
+                tooltip: "حساب ما إذا كان ينبغي لسويسرا السماح بمحطات نووية جديدة؛ يمكن تغيير كل معلمة بالمحرر"
+            akw:
+              languages: "de"
+              url: ""
+              view name: "Simple calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
+              de:
+                name: "neues CH-KKW"
+                tooltip: "berechnen, ob die Schweiz neue Kernkraftwerke erlauben soll; im Editor kann jeder Parameter geändert werden"
+            nucleaire:
+              languages: "fr"
+              url: ""
+              view name: "Simple calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
+              fr:
+                name: "nouvelle centrale nucléaire CH"
+                tooltip: "calculer si la Suisse devrait autoriser de nouvelles centrales nucléaires ; l'éditeur permet de modifier chaque paramètre"
+            nucleare:
+              languages: "it"
+              url: ""
+              view name: "Simple calculator"
+              phrase name: "new NPP vote 2027"
+              name: "new CH npp"
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
+              it:
+                name: "nuova centrale nucleare CH"
+                tooltip: "calcola se la Svizzera debba consentire nuove centrali nucleari; nell'editor si può modificare ogni parametro"
+            cbam:
+              languages: "en, de, it, fr, es, zh, ar"
+              url: ""
+              view name: ""
+              phrase name: ""
+              name: "CBAM Calculator"
+              tooltip: "step by step process to calculate the carbon border adjustment"
+              de:
+                name: "CBAM-Rechner"
+                tooltip: "Schritt-für-Schritt-Berechnung des CO2-Grenzausgleichs"
+              it:
+                name: "Calcolatore CBAM"
+                tooltip: "calcolo passo per passo dell'adeguamento del carbonio alle frontiere"
+              fr:
+                name: "Calculateur CBAM"
+                tooltip: "processus étape par étape pour calculer l'ajustement carbone aux frontières"
+              es:
+                name: "Calculadora CBAM"
+                tooltip: "proceso paso a paso para calcular el ajuste en frontera por carbono"
+              zh:
+                name: "CBAM 计算器"
+                tooltip: "逐步计算碳边境调节"
+              ar:
+                name: "حاسبة CBAM"
+                tooltip: "عملية حساب خطوة بخطوة لتعديل حدود الكربون"
+            portfolio_split:
+              languages: "en, de, it, fr, es, zh, ar"
+              url: ""
+              view name: "Calculator"
+              phrase name: "example portfolio split"
+              name: "Portfolio split"
+              tooltip: "step by step process to calculate the splitting of an investment portfolio taking the round lots into account"
+              de:
+                name: "Portfolioaufteilung"
+                tooltip: "Schritt-für-Schritt-Berechnung der Aufteilung eines Anlageportfolios unter Berücksichtigung der Handelseinheiten"
+              it:
+                name: "Ripartizione del portafoglio"
+                tooltip: "calcolo passo per passo della ripartizione di un portafoglio d'investimento tenendo conto dei lotti di negoziazione"
+              fr:
+                name: "Répartition du portefeuille"
+                tooltip: "processus étape par étape pour calculer la répartition d'un portefeuille d'investissement en tenant compte des quotités de négociation"
+              es:
+                name: "Reparto de cartera"
+                tooltip: "proceso paso a paso para calcular el reparto de una cartera de inversión teniendo en cuenta los lotes de negociación"
+              zh:
+                name: "投资组合拆分"
+                tooltip: "逐步计算投资组合的拆分，并考虑整手交易单位"
+              ar:
+                name: "تقسيم المحفظة"
+                tooltip: "عملية حساب خطوة بخطوة لتقسيم محفظة استثمارية مع مراعاة وحدات التداول"
+            company_sheet:
+              languages: "en, de, it, fr, es, zh, ar"
+              url: ""
+              view name: "Calculator"
+              phrase name: "ABB share decision"
+              name: "Company sheet"
+              tooltip: "decide whether to buy, hold or sell a share using five valuation methods, with the ABB share as an example"
+              de:
+                name: "Unternehmensblatt"
+                tooltip: "mit fünf Bewertungsmethoden entscheiden, ob eine Aktie gekauft, gehalten oder verkauft wird; Beispiel ABB-Aktie"
+              it:
+                name: "Scheda aziendale"
+                tooltip: "decidere se comprare, tenere o vendere un'azione con cinque metodi di valutazione, con l'azione ABB come esempio"
+              fr:
+                name: "Fiche d'entreprise"
+                tooltip: "décider s'il faut acheter, conserver ou vendre une action à l'aide de cinq méthodes d'évaluation, avec l'action ABB comme exemple"
+              es:
+                name: "Ficha de empresa"
+                tooltip: "decidir si comprar, mantener o vender una acción con cinco métodos de valoración, con la acción de ABB como ejemplo"
+              zh:
+                name: "公司概况表"
+                tooltip: "用五种估值方法决定买入、持有或卖出股票，例如 ABB"
+              ar:
+                name: "بطاقة الشركة"
+                tooltip: "تحديد ما إذا كان ينبغي شراء سهم أو الاحتفاظ به أو بيعه بخمس طرق تقييم، مثل سهم ABB"
+            panels:
+              languages: "en, de, it, fr, es, zh, ar"
+              url: ""
+              view name: ""
+              phrase name: ""
+              name: "PV payoff"
+              tooltip: "step by step process to calculate the installation of photovoltaic panels including the prices and payoff"
+              de:
+                name: "PV-Amortisation"
+                tooltip: "Schritt-für-Schritt-Berechnung der Installation von Photovoltaikmodulen einschließlich der Preise und der Amortisation"
+              it:
+                name: "Ammortamento FV"
+                tooltip: "calcolo passo per passo dell'installazione di pannelli fotovoltaici, inclusi i prezzi e l'ammortamento"
+              fr:
+                name: "Rentabilité PV"
+                tooltip: "processus étape par étape pour calculer l'installation de panneaux photovoltaïques, y compris les prix et l'amortissement"
+              es:
+                name: "Amortización FV"
+                tooltip: "proceso paso a paso para calcular la instalación de paneles fotovoltaicos, incluidos los precios y la amortización"
+              zh:
+                name: "光伏回本"
+                tooltip: "逐步计算光伏组件的安装，包括价格和回本期"
+              ar:
+                name: "استرداد تكلفة الألواح الكهروضوئية"
+                tooltip: "عملية حساب خطوة بخطوة لتركيب الألواح الكهروضوئية، بما في ذلك الأسعار واسترداد التكلفة"
+      component:
+        list:
+          entries:
+            top:
+              sys-conf-value: 20
+              tooltip-comment: "the number of phrases shown in a list by default"
+            bottom:
+              sys-conf-value: 4
+              tooltip-comment: "the number of phrases shown in a ranked list with the lowest ranking for an indication of the range"
+      job:
+        tooltip-comment: "keyword to separate the internal system job configuration"
         max delay:
           sec: 3600
-          tooltip-comment: "target delay time for a frontend updates so that the user always knows what the system is doing"
-      block size:
-        tooltip-comment: "group the database statements for faster execution"
-        insert: 200
-        update: 100
-        delete: 500
-      row limit:
-        tooltip-comment: "initial number of page rows"
-        default: 20
-      import:
-        time percent:
-          tooltip-comment: "the expected execution time for the database import in percent of the total process"
-          file read: 0.4
-          decode: 0.6
-          object creation: 24
-          object storing: 75
-        expected time:
-          tooltip-comment: "the expected times for the database import"
-          bytes second:
-            file read:
-              sys-conf-value: 300
-              tooltip-comment: "the estimated MB per second for pure reading the import file"
-            decode:
-              sys-conf-value: 40
-              tooltip-comment: "the estimated MB per second for decoding the import json file"
-            object storing:
-              sys-conf-value: 5
-              tooltip-comment: "the estimated MB per second for storing the objects in the database"
-            total:
-              sys-conf-value: 16386
-              tooltip-comment: "the estimated bytes per second that can be processed when importing a json"
-          objects second:
-            load:
+          tooltip-comment: "an open job that has waited longer than this number of seconds is shown as critical on the admin dashboard"
+      test:
+        tooltip-comment: "to configure the internal system test"
+        output format:
+          sys-conf-value: 0
+          tooltip-comment: "the general formatting style of the test results e.g. 0 for pure text or 1 for html code"
+        level:
+          sys-conf-value: 3
+          tooltip-comment: "to define what should be shown: 4: all, 3: timeouts, 2: warnings or 1: only errors"
+        tolerance:
+          percent:
+            sys-conf-value: 1
+            tooltip-comment: "the max share of objects that an api answer may have more than its expected minimal sample e.g. 1 for twice the objects of api/phrase_data/phrase_data_pv_install.json, because other use cases add values to the shared triples of the sample e.g. the PV yield of each postal code"
+      pod:
+        url: "zukunft.com"
+        tooltip-comment: "the url name of this pod"
+        phrase distribution:
+          top level:
+            pods: 16380
+            tooltip-comment: "for a fast selection of the prime responding pod the number of pods should start low but mainly the number of levels should be low"
+        api:
+          message:
+            format: "json"
+            tooltip-comment: "json for human friendly api message, yaml for as short as possible messages without compression and compressed to activate additional the compression on yaml messages; to sync the api message format between front end backend an upfront handshake message should be used; fallback is json"
+        permissions:
+          email server:
+            not trusted: "hw-i.ru"
+          country:
+            trusted: "Switzerland"
+          database change:
+            ip user:
+              allowed:
+                sys-conf-value: false
+                tooltip-comment: "if false a user without login (an ip user) cannot change any data in the database; if true an ip user can change data up to the max change daily limit of the ip user"
+        launch: 2026-06-07
+        point:
+          sys-conf-value: "50.478517691532666, 12.33581966347697"
+          tooltip-comment: "the geo location of the main pod to estimate the time delays"
+        limits:
+          tooltip-comment: "limits per pod that, like all other pod settings, can only be changed by an admin user and that are used as a second line of defence to prevent unwanted behavior"
+          max login:
+            per day:
+              by ip-address:
+                sys-conf-value: 5
+                tooltip-comment: "the max number of login creation from one ip per day"
+              by location:
+                sys-conf-value: 10
+                tooltip-comment: "the max number of login creation from one location per day"
+          max changes:
+            per day:
+              tooltip-comment: "the max number of insert or update changes that a normal user can do per days to prevent vandalism"
               words:
-                sys-conf-value: 800
-                tooltip-comment: "the estimated number of words that can be loaded per second"
+                sys-conf-value: 1000
+              verbs:
+                sys-conf-value: 10
               triples:
-                sys-conf-value: 790
-                tooltip-comment: "the estimated number of triples that can be loaded per second"
-              references:
-                sys-conf-value: 780
-                tooltip-comment: "the estimated number of references that can be loaded per second"
-              sources:
-                sys-conf-value: 780
-                tooltip-comment: "the estimated number of sources that can be loaded per second"
-              values:
-                sys-conf-value: 770
-                tooltip-comment: "the estimated number of values that can be loaded per second"
+                sys-conf-value: 1000
               formulas:
-                sys-conf-value: 760
-                tooltip-comment: "the estimated number of formulas that can be loaded per second"
-              views:
-                sys-conf-value: 750
-                tooltip-comment: "the estimated number of views that can be loaded per second"
-              components:
-                sys-conf-value: 740
-                tooltip-comment: "the estimated number of components that can be loaded per second"
-              ip-ranges:
-                sys-conf-value: 730
-                tooltip-comment: "the estimated number of ip-ranges that can be loaded per second"
-            create:
+                sys-conf-value: 100
+              values:
+                sys-conf-value: 10000
+            per week:
+              tooltip-comment: "like the max changes per days but per week"
               words:
-                sys-conf-value: 700
-                tooltip-comment: "the estimated number of words that can be created per second"
-              triples:
-                sys-conf-value: 420
-                tooltip-comment: "the estimated number of triples that can be created per second"
-              sources:
-                sys-conf-value: 600
-                tooltip-comment: "the estimated number of sources that can be created per second"
-              references:
-                sys-conf-value: 610
-                tooltip-comment: "the estimated number of references that can be created per second"
-              values:
-                sys-conf-value: 250
-                tooltip-comment: "the estimated number of values that can be created per second"
-              formulas:
-                sys-conf-value: 150
-                tooltip-comment: "the estimated number of formulas that can be created per second"
-              views:
-                sys-conf-value: 250
-                tooltip-comment: "the estimated number of views that can be created per second"
-              components:
-                sys-conf-value: 280
-                tooltip-comment: "the estimated number of components that can be created per second"
-              ip-ranges:
-                sys-conf-value: 270
-                tooltip-comment: "the estimated number of ip-ranges that can be created per second"
-            update:
+                sys-conf-value: 5000
+            per month:
+              tooltip-comment: "like the max changes per days but per month"
               words:
-                sys-conf-value: 590
-                tooltip-comment: "the estimated number of words that can be updated per second"
-              triples:
-                sys-conf-value: 580
-                tooltip-comment: "the estimated number of triples that can be updated per second"
-              sources:
-                sys-conf-value: 570
-                tooltip-comment: "the estimated number of sources that can be updated per second"
-              references:
-                sys-conf-value: 560
-                tooltip-comment: "the estimated number of references that can be updated per second"
-              values:
-                sys-conf-value: 550
-                tooltip-comment: "the estimated number of values that can be updated per second"
-              formulas:
-                sys-conf-value: 540
-                tooltip-comment: "the estimated number of formulas that can be updated per second"
-              views:
-                sys-conf-value: 530
-                tooltip-comment: "the estimated number of views that can be updated per second"
-              components:
-                sys-conf-value: 520
-                tooltip-comment: "the estimated number of components that can be updated per second"
-              ip-ranges:
-                sys-conf-value: 520
-                tooltip-comment: "the estimated number of ip-ranges that can be updated per second"
-            store:
+                sys-conf-value: 20000
+            per year:
+              tooltip-comment: "like the max changes per days but per year"
               words:
-                sys-conf-value: 800
-                tooltip-comment: "the estimated number of words that can be added or updated in the database per second"
-              triples:
-                sys-conf-value: 450
-                tooltip-comment: "the estimated number of triples that can be added or updated in the database per second"
-              sources:
-                sys-conf-value: 300
-                tooltip-comment: "the estimated number of sources that can be added or updated in the database per second"
-              references:
-                sys-conf-value: 250
-                tooltip-comment: "the estimated number of references that can be added or updated in the database per second"
-              values:
-                sys-conf-value: 95
-                tooltip-comment: "the estimated number of values that can be added or updated in the database per second"
-              formulas:
-                sys-conf-value: 50
-                tooltip-comment: "the estimated number of formulas that can be added or updated in the database per second"
-              views:
-                sys-conf-value: 75
-                tooltip-comment: "the estimated number of views that can be added or updated in the database per second"
-              components:
-                sys-conf-value: 85
-                tooltip-comment: "the estimated number of components that can be added or updated in the database per second"
-              ip-ranges:
-                sys-conf-value: 95
-                tooltip-comment: "the estimated number of ip-ranges that can be added or updated in the database per second"
-      value table:
-        table name:
-          max phrase: 3
-          tooltip-comment: "maximal number of phrases that can be included in the table name for a separate value table e.g. if the system detects that a separate table for the inhabitants at the end of the year of a city will increase speed and reduce time the table name can be inhabitants-city-year and each row has the city name and the columns have the year names"
-      triples:
-        max levels: 99
-        tooltip-comment: "the maximal number of levels that are allowed for a triple e.g. if math and const are combined this is level 1, if pi is a math const this is level 2 and so on"
+                sys-conf-value: 1000000
+          max lifetime:
+            user:
+              sys-conf-value: 120
+              tooltip-comment: "the max number of years that a personal user account is expected to be active"
+          api user:
+            check period:
+              month:
+                sys-conf-value: 6
+                tooltip-comment: "the number of month after that an api user should to be confirmed by an admin user"
+            tolerance:
+              month:
+                sys-conf-value: 3
+                tooltip-comment: "the number of month that the admin user has time to confirm an api account"
+          user:
+            log:
+              period:
+                max:
+                  sys-conf-value: 1800
+                  tooltip-comment: "the max number of seconds between two api requests of a user that still belong to the same session in the user log"
+              allowed:
+                sys-conf-value: true
+                tooltip-comment: "if false no session is written to the user log for any user"
+              ip user:
+                allowed:
+                  sys-conf-value: true
+                  tooltip-comment: "if false no session is written to the user log for a user without login (an ip user)"
+              age:
+                max:
+                  days:
+                    sys-conf-value: 365
+                    tooltip-comment: "the max number of days that a user log entry is kept in the database before it is exported to the archive and removed"
+              archive:
+                path:
+                  sys-conf-value: "/var/log/zukunft/user_log/"
+                  tooltip-comment: "the directory where the user log entries older than the max age are exported as csv files"
+              dashboard:
+                days:
+                  sys-conf-value: 1
+                  tooltip-comment: "the number of last days whose user log sessions are summed per user for the admin dashboard"
+                top:
+                  sys-conf-value: 10
+                  tooltip-comment: "the number of users with the most server time that the admin dashboard shows"
+                threshold:
+                  requests:
+                    sys-conf-value: 10000
+                    tooltip-comment: "a user with at least this number of api requests in the dashboard days is shown as critical"
+                  updates:
+                    sys-conf-value: 1000
+                    tooltip-comment: "a user with at least this number of data changing api requests in the dashboard days is shown as critical"
+                  request:
+                    millisecond:
+                      sys-conf-value: 600000
+                      tooltip-comment: "a user whose api requests have taken at least these milliseconds in the dashboard days is shown as critical"
+                  update:
+                    millisecond:
+                      sys-conf-value: 60000
+                      tooltip-comment: "a user whose data changing api requests have taken at least these milliseconds in the dashboard days is shown as critical"
+        hardware:
+          usage:
+            CPU:
+              target: "50%"
+              info: "70%"
+              warning: "90%"
+            network:
+              target: "30%"
+              info: "50%"
+              warning: "70%"
+            memory:
+              target: "40%"
+              info: "60%"
+              warning: "80%"
+            storage:
+              target: "50%"
+              info: "70%"
+              warning: "80%"
+            response time:
+              millisecond:
+                target: 100
+                info: 500
+                warning: 2000
+              period:
+                days: 10
+                tooltip-comment: "the admin dashboard shows the slow requests of the system times of this number of last days"
+        email:
+          report:
+            daily:
+              hour:
+                sys-conf-value: 6
+                tooltip-comment: "the hour of the day in the time zone of the php.ini, by default UTC, from which the job runner sends the daily status report to the ADMIN_MAIL of the .env"
+          warning:
+            period:
+              hour:
+                sys-conf-value: 6
+                tooltip-comment: "the number of last hours whose critical events are sent to the ADMIN_MAIL of the .env and until a mail with the same event is sent again"
+            login:
+              max:
+                sys-conf-value: 100
+                tooltip-comment: "a mail is sent from this number of failed logins within the period"
+            requests:
+              max:
+                sys-conf-value: 100000
+                tooltip-comment: "a mail is sent from this number of requests to the web server within an hour"
+              factor:
+                sys-conf-value: 5
+                tooltip-comment: "a mail is sent if the requests of an hour reach this multiple of the average of the same hour of the last days"
+              period:
+                days:
+                  sys-conf-value: 7
+                  tooltip-comment: "the number of last days used for the average of the same hour"
+              min:
+                sys-conf-value: 1000
+                tooltip-comment: "fewer requests within an hour are never seen as unusual"
+              path:
+                sys-conf-value: "/var/log/apache2/access.log"
+                tooltip-comment: "the access log of the web server in which the job runner counts the requests, so its user needs the right to read the file"
     user:
       tooltip-comment: "settings that each user can set individually"
       default:
         tooltip-comment: "the default settings for normal users"
         backend:
+          rank:
+            phrase: "usage"
+            tooltip-comment: "the rank is the default word or triple that is used to sort the related objects e.g. math const are ranked by the time of discovery"
+          impact:
+            phrase: "happy time points"
+            tooltip-comment: "the impact type is the default word or triple that is used to define what is most relevant"
+          risk:
+            phrase: "CHF"
+            tooltip-comment: "the currency used to estimate the risk in case of an 1% change of a related parameter e.g. for an call of put option the change in the currency if the underlying stock price changes by 1%; for the risk calculation the same measure is used e.g. to set the priority of the jobs whereas the impact is used for sorting"
           max change:
             daily:
               ip user: 1000
               tooltip-comment: "maximal number of changes that an user without login can do per day"
+        account:
+          peers: 50
+          tooltip-comment: "the initial number of best predictors that are assigned as peers on account opening"
+        ranking:
+          tooltip-comment: "to rank the users by their contribution quality and prediction abilities"
+          prediction:
+            factors:
+              time:
+                sys-conf-value: 2
+                tooltip-comment: "a prediction with double the time period is used with factor e.g. of 2"
+              impact:
+                sys-conf-value: 2
+                tooltip-comment: "a prediction with double the impact is used with factor e.g. of 2"
+              usage:
+                sys-conf-value: 2
+                tooltip-comment: "a prediction that is used by two times more user accounts is used with factor e.g. of 2"
+              factor wrong:
+                sys-conf-value: 1.5
+                tooltip-comment: "wrong prediction are scaled with this factor e.g. 2 to force users to make only few but good predictions"
+          contribution:
+            weights:
+              impact:
+                sys-conf-value: 2
+                tooltip-comment: "a value or formula with double the impact on others is used with factor e.g. of 2 for the ranking"
+              usage:
+                sys-conf-value: 2
+                tooltip-comment: "a value or formula that is used by two times more user accounts used with factor e.g. of 2 for the ranking"
+              factor wrong:
+                sys-conf-value: 1.5
+                tooltip-comment: "wrong values or formulas are scaled with this factor e.g. 2 to force users to make only few but good contributions"
+          combination:
+            weights:
+              contribution:
+                sys-conf-value: "80%"
+                tooltip-comment: "a valid contribution makes e.g. 80% of the total user ranking"
+              prediction:
+                sys-conf-value: "20%"
+                tooltip-comment: "a valid predictions makes e.g. 20% of the total user ranking"
+        url:
+          tooltip-comment: "the setting for the url"
+          format:
+            sys-conf-value: "readable"
+            tooltip-comment: "either 'technical' for a shortest possible url which is not human readable or 'readable' for an url which is easier to understand for humans or 'moveable' for a pod independent url"
         frontend:
           tooltip-comment: "the setting for the user interface"
           language:
             sys-conf-value: en
             tooltip-comment: "the language of the user frontend"
+          type:
+            sys-conf-value: "pure HTML"
+            tooltip-comment: "either 'pure HTML' for forms without javascript e.g. to add a value by selecting its words and triples step by step, 'HTML with js phrase selection' for forms that select the words and triples with javascript or 'full js' for a javascript frontend"
+          use javascript:
+            sys-conf-value: false
+            tooltip-comment: "if true the html frontend may add javascript to a page; false for pure html pages, which work in every browser and are tested by their html snapshot"
+            for calculator:
+              sys-conf-value: true
+              tooltip-comment: "the exception for the calculator pages, which recalculate the results with javascript as soon as an input changes"
+          for calculator:
+            view name:
+              sys-conf-value: "Simple calculator"
+              tooltip-comment: "the view that a link e.g. of a table opens for a phrase with a simple calculator; 'Calculator' for the full page"
+          selections:
+            tooltip-comment: "the default number of item to select"
+            target:
+              web:
+                sys-conf-value: 3
+                tooltip-comment: "starting number of selection items show to the user on normal screens"
+              web mobile:
+                sys-conf-value: 2
+                tooltip-comment: "starting number of selection items show to the user on small screens"
+              increase list:
+                sys-conf-value: "5,8,13,21"
+                tooltip-comment: "list of items that is show if the user presses e.g. 3 time more 5 items are shown"
+              decrease days:
+                sys-conf-value: 20
+                tooltip-comment: "if a user is offline for these number of days the number of selection items is decrease by one step to make the reentry easier"
+          lists:
+            tooltip-comment: "general parameters for lists e.g. the number of default entries"
+            limit:
+              min names:
+                sys-conf-value: 4
+                tooltip-comment: "number of object names that should at least be shown"
+              min numbers:
+                sys-conf-value: 20
+                tooltip-comment: "number of object ids that should at least be shown"
+              name list:
+                sys-conf-value: 10
+                tooltip-comment: "number of initial entries to show in a list names"
+              link list:
+                sys-conf-value: 30
+                tooltip-comment: "number of initial entries to show in a list of links e.g. the triples that use a verb shown on the verb page"
+              phrase list:
+                sys-conf-value: 8
+                tooltip-comment: "number of phrases to show at once e.g. the phrases assigned to a formula; if more phrases are assigned the list ends with '... and n more'"
+              formula list:
+                sys-conf-value: 8
+                tooltip-comment: "number of formulas to show at once e.g. the formulas assigned to a phrase; if more formulas are assigned the list ends with '... and n more'"
+              value list:
+                sys-conf-value: 20
+                tooltip-comment: "number of values to show at once e.g. on a word page; if a phrase has more values the list ends with '... and n more' which links to the view that shows all values of the phrase"
+              system errors:
+                sys-conf-value: 10
+                tooltip-comment: "number of the most relevant open system errors to show to the user"
+              related:
+                per verb:
+                  sys-conf-value: 2
+                  tooltip-comment: "maximal number of related phrases shown inline per verb in a page title (e.g. for Zurich with limit 2 the title 'Zurich (city, canton, ...)' shows the first two and a '...' link to the full list); also bounds the load on the backend so the response stays compact"
+              values:
+                read:
+                  sys-conf-value: 1000
+                  tooltip-comment: "maximal number of the most relevant values read for one phrase; these values are the base of the phrase values view, which picks the phrases used most often within them as the column headlines (e.g. inhabitants for city)"
+              triples:
+                read:
+                  sys-conf-value: 100
+                  tooltip-comment: "maximal number of triples read for one verb, which bounds the api message of the verb page; it is above the 'link list' limit that decides how many of them are shown, so that the read is not repeated if the shown number is increased"
+            preload:
+              tooltip-comment: "the number of entries offered in a selector before the user has typed anything"
+              phrase list:
+                sys-conf-value: 400
+                tooltip-comment: "number of the phrases used most often that are offered in a phrase selector e.g. to select the phrases of a new value; the phrases that match the chars typed by the user are added on top of these phrases"
+            separator:
+              tooltip-comment: "the default separator for horizontal lists e.g. entry one, entry two / next topic"
+              entry: ", "
+              category: " / "
+              title: " - "
+          layout:
+            tooltip-comment: "the settings to position the components on the screen"
+            side width:
+              min:
+                sys-conf-value: 1000
+                tooltip-comment: "the minimal screen width in pixel to show a 'side or below' component beside the previous component; on smaller screens the component is shown below"
+              max:
+                sys-conf-value: 2800
+                tooltip-comment: "the screen width in pixel from which the full set of 'side or below' columns (up to four) is shown side by side; on smaller screens the columns wrap onto fewer rows and finally stack"
+            font:
+              sys-conf-value: "sans-serif"
+              tooltip-comment: "the css font family of every page, its buttons and the editors e.g. sans-serif or \"Segoe UI\", system-ui, sans-serif; only letters, digits, spaces, commas, quotes and hyphens"
+            report logo:
+              sys-conf-value: ""
+              tooltip-comment: "the file name of the jpeg image in the images folder of the server with the logo of the firm that presents a pdf report e.g. firm_logo.jpg; if it is empty, missing or no jpeg the report shows the zukunft.com logo"
+            logo:
+              tooltip-comment: "the zukunft.com logo on top of every page"
+              url:
+                sys-conf-value: "/index.html"
+                tooltip-comment: "the home page that the logo links to e.g. /index.html for the static start page or /http/view.php for the start view; if it is empty the logo links to the static start page"
+            colour mode:
+              sys-conf-value: 1
+              tooltip-comment: "1 to show the pages always light, which is the default, 2 always dark, 3 in the color design and 0 light or dark like the setting of the browser; the user menu switches between light, dark and color"
+            table:
+              tooltip-comment: "the look of the tables"
+              design:
+                sys-conf-value: "plain"
+                tooltip-comment: "the name of the table design below that a table uses by default"
+              designs:
+                tooltip-comment: "the named table designs; each value is the name of a colour of colours > page, so that a design also fits the dark mode, or none"
+                plain:
+                  tooltip-comment: "a table without lines and without a background"
+                  colour:
+                    sys-conf-value: "grey"
+                    tooltip-comment: "the colour of the text"
+                  border:
+                    sys-conf-value: "none"
+                    tooltip-comment: "the colour of the lines"
+                  background:
+                    sys-conf-value: "none"
+                    tooltip-comment: "the background of every second row"
+                bordered:
+                  tooltip-comment: "a table with lines and a grey background of every second row"
+                  colour:
+                    sys-conf-value: "grey"
+                    tooltip-comment: "the colour of the text"
+                  border:
+                    sys-conf-value: "rule"
+                    tooltip-comment: "the colour of the lines"
+                  background:
+                    sys-conf-value: "panel"
+                    tooltip-comment: "the background of every second row"
+            colours:
+              tooltip-comment: "the css colours of the pages and the editors e.g. #385eb7, rgba(0, 0, 0, 0.1) or white"
+              page:
+                tooltip-comment: "the colours of every page"
+                grey:
+                  sys-conf-value: "#9ea09e"
+                  tooltip-comment: "the zukunft.com grey e.g. of the text and the main button"
+                link:
+                  sys-conf-value: "#385eb7"
+                  tooltip-comment: "the blue of the links"
+                deep:
+                  sys-conf-value: "#274b8f"
+                  tooltip-comment: "the dark blue e.g. of a value or a logged in user"
+                border:
+                  sys-conf-value: "#b9c6d6"
+                  tooltip-comment: "the grey blue lines e.g. of a panel"
+                white:
+                  sys-conf-value: "#ffffff"
+                  tooltip-comment: "the background e.g. of a field or a menu"
+                rule:
+                  sys-conf-value: "#dee2e6"
+                  tooltip-comment: "the light lines e.g. between the rows of a table"
+                panel:
+                  sys-conf-value: "#f9fafb"
+                  tooltip-comment: "the light background e.g. of the header or a panel"
+                input:
+                  sys-conf-value: "#ccc"
+                  tooltip-comment: "the border of an input field and the user menu"
+                changed:
+                  sys-conf-value: "#6b86c2"
+                  tooltip-comment: "a changed or assumed value"
+                tab:
+                  sys-conf-value: "#f8f9fa"
+                  tooltip-comment: "the background of a not selected tab"
+                highlight:
+                  sys-conf-value: "#dbe4f5"
+                  tooltip-comment: "e.g. a search hit or a section row"
+                shadow:
+                  sys-conf-value: "rgba(0, 0, 0, 0.1)"
+                  tooltip-comment: "the shadow of the user menu"
+                menu:
+                  sys-conf-value: "#f0f0f0"
+                  tooltip-comment: "a menu entry when the mouse is over it"
+                faint:
+                  sys-conf-value: "#aaa"
+                  tooltip-comment: "the sort icon"
+                label:
+                  sys-conf-value: "#777"
+                  tooltip-comment: "the sub header of a menu"
+                file:
+                  sys-conf-value: "#6e706e"
+                  tooltip-comment: "a setting with the value of config.yaml"
+                negative:
+                  sys-conf-value: "#dc3545"
+                  tooltip-comment: "a negative number"
+                success:
+                  sys-conf-value: "#198754"
+                  tooltip-comment: "the green of a positive decision e.g. the arguments for and the yes of a verdict"
+                warning:
+                  sys-conf-value: "#ffc107"
+                  tooltip-comment: "the yellow of an open decision e.g. the undecided verdict"
+                hover:
+                  sys-conf-value: "#7a9fbf"
+                  tooltip-comment: "a button when the mouse is over it"
+                black:
+                  sys-conf-value: "black"
+                  tooltip-comment: "the fraction line of a formula"
+                dark:
+                  tooltip-comment: "the colours of every page in the dark mode"
+                  grey:
+                    sys-conf-value: "#8b95a8"
+                    tooltip-comment: "the grey e.g. of the text and the main button in the dark mode"
+                  link:
+                    sys-conf-value: "#9db6f2"
+                    tooltip-comment: "the blue of the links in the dark mode"
+                  deep:
+                    sys-conf-value: "#c6d5f5"
+                    tooltip-comment: "the strong blue e.g. of a value or a logged in user in the dark mode"
+                  border:
+                    sys-conf-value: "#33456a"
+                    tooltip-comment: "the lines e.g. of a panel in the dark mode"
+                  white:
+                    sys-conf-value: "#0f1828"
+                    tooltip-comment: "the dark background of the page, a field or a menu"
+                  rule:
+                    sys-conf-value: "#2a3a57"
+                    tooltip-comment: "the lines e.g. between the rows of a table in the dark mode"
+                  panel:
+                    sys-conf-value: "#18233a"
+                    tooltip-comment: "the background e.g. of the header or a panel in the dark mode"
+                  input:
+                    sys-conf-value: "#33456a"
+                    tooltip-comment: "the border of an input field and the user menu in the dark mode"
+                  changed:
+                    sys-conf-value: "#93a9dc"
+                    tooltip-comment: "a changed or assumed value in the dark mode"
+                  tab:
+                    sys-conf-value: "#1a263d"
+                    tooltip-comment: "the background of a not selected tab in the dark mode"
+                  highlight:
+                    sys-conf-value: "#233761"
+                    tooltip-comment: "e.g. a search hit or a section row in the dark mode"
+                  shadow:
+                    sys-conf-value: "rgba(0, 0, 0, 0.5)"
+                    tooltip-comment: "the shadow of the user menu in the dark mode"
+                  menu:
+                    sys-conf-value: "#1a263d"
+                    tooltip-comment: "a menu entry when the mouse is over it in the dark mode"
+                  faint:
+                    sys-conf-value: "#5c6a85"
+                    tooltip-comment: "the sort icon in the dark mode"
+                  label:
+                    sys-conf-value: "#8492ad"
+                    tooltip-comment: "the sub header of a menu in the dark mode"
+                  file:
+                    sys-conf-value: "#b4c1da"
+                    tooltip-comment: "a setting with the value of config.yaml in the dark mode"
+                  negative:
+                    sys-conf-value: "#f08a80"
+                    tooltip-comment: "a negative number in the dark mode"
+                  success:
+                    sys-conf-value: "#7fd1a3"
+                    tooltip-comment: "the green of a positive decision in the dark mode"
+                  warning:
+                    sys-conf-value: "#e9b45a"
+                    tooltip-comment: "the yellow of an open decision in the dark mode"
+                  hover:
+                    sys-conf-value: "#4f6fa8"
+                    tooltip-comment: "a button when the mouse is over it in the dark mode"
+                  black:
+                    sys-conf-value: "#e3eaf7"
+                    tooltip-comment: "the light fraction line of a formula on the dark background"
+              editor:
+                tooltip-comment: "the colours of the calculator and the formula editor"
+                background:
+                  sys-conf-value: "#eef2f8"
+                  tooltip-comment: "the background of the editor"
+                surface:
+                  sys-conf-value: "#ffffff"
+                  tooltip-comment: "the background e.g. of a column, a box or a button"
+                sheet:
+                  sys-conf-value: "#f6f8fc"
+                  tooltip-comment: "the second surface e.g. of an input or a part when the mouse is over it"
+                ink:
+                  sys-conf-value: "#1b2f5c"
+                  tooltip-comment: "the text"
+                subtext:
+                  sys-conf-value: "#4b5d83"
+                  tooltip-comment: "the second text e.g. of a hint"
+                muted:
+                  sys-conf-value: "#7b88a3"
+                  tooltip-comment: "the light text e.g. of a column head or a keyword"
+                line:
+                  sys-conf-value: "#d2dbe9"
+                  tooltip-comment: "the lines e.g. of the toolbar, a box or a button"
+                accent:
+                  sys-conf-value: "#385eb7"
+                  tooltip-comment: "the blue e.g. of the focus or a button when the mouse is over it"
+                deep:
+                  sys-conf-value: "#274b8f"
+                  tooltip-comment: "the dark accent"
+                soft:
+                  sys-conf-value: "#dbe4f5"
+                  tooltip-comment: "the light accent e.g. of a selected part"
+                shared:
+                  sys-conf-value: "#8a5a07"
+                  tooltip-comment: "a part that other pages share"
+                shared soft:
+                  sys-conf-value: "#fbf0db"
+                  tooltip-comment: "the background of a part that other pages share"
+                danger:
+                  sys-conf-value: "#c23b30"
+                  tooltip-comment: "a remove or an error"
+                danger soft:
+                  sys-conf-value: "#fbe4e1"
+                  tooltip-comment: "the background of a remove or an error"
+                success:
+                  sys-conf-value: "#2f7d55"
+                  tooltip-comment: "a live or a saved part"
+                success soft:
+                  sys-conf-value: "#dff1e7"
+                  tooltip-comment: "the background of a live or a saved part"
+                preview text:
+                  sys-conf-value: "#274b8f"
+                  tooltip-comment: "the text of the live page of the calculator editor, which looks like the page in the light mode"
+                preview label:
+                  sys-conf-value: "#385eb7"
+                  tooltip-comment: "the label e.g. of a field or a link of the live page"
+                preview muted:
+                  sys-conf-value: "#9ea09e"
+                  tooltip-comment: "the grey text e.g. of a header or a hint of the live page"
+                preview panel:
+                  sys-conf-value: "#f9fafb"
+                  tooltip-comment: "the background of a panel of the live page"
+                preview border:
+                  sys-conf-value: "#b9c6d6"
+                  tooltip-comment: "the lines e.g. of a panel of the live page"
+                preview field:
+                  sys-conf-value: "#ffffff"
+                  tooltip-comment: "the background of an input of the live page"
+                preview rule:
+                  sys-conf-value: "#dee2e6"
+                  tooltip-comment: "the lines between the rows of a table of the live page"
+                preview section:
+                  sys-conf-value: "#dbe4f5"
+                  tooltip-comment: "the background of a section row of the live page"
+                preview assumed:
+                  sys-conf-value: "#6b86c2"
+                  tooltip-comment: "an assumed value of the live page"
+                preview negative:
+                  sys-conf-value: "#dc3545"
+                  tooltip-comment: "a negative number of the live page"
+                dark:
+                  tooltip-comment: "the colours of the editors in the dark mode"
+                  background:
+                    sys-conf-value: "#0e1524"
+                    tooltip-comment: "the background of the editor in the dark mode"
+                  surface:
+                    sys-conf-value: "#151f33"
+                    tooltip-comment: "the background e.g. of a column, a box or a button in the dark mode"
+                  sheet:
+                    sys-conf-value: "#1a263d"
+                    tooltip-comment: "the second surface e.g. of an input in the dark mode"
+                  ink:
+                    sys-conf-value: "#e3eaf7"
+                    tooltip-comment: "the text in the dark mode"
+                  subtext:
+                    sys-conf-value: "#b4c1da"
+                    tooltip-comment: "the second text e.g. of a hint in the dark mode"
+                  muted:
+                    sys-conf-value: "#8492ad"
+                    tooltip-comment: "the light text e.g. of a column head in the dark mode"
+                  line:
+                    sys-conf-value: "#2a3a57"
+                    tooltip-comment: "the lines e.g. of the toolbar or a box in the dark mode"
+                  accent:
+                    sys-conf-value: "#7d9ef0"
+                    tooltip-comment: "the blue e.g. of the focus in the dark mode"
+                  deep:
+                    sys-conf-value: "#a9c0f7"
+                    tooltip-comment: "the strong accent in the dark mode"
+                  soft:
+                    sys-conf-value: "#233761"
+                    tooltip-comment: "the accent background e.g. of a selected part in the dark mode"
+                  shared:
+                    sys-conf-value: "#e9b45a"
+                    tooltip-comment: "a part that other pages share in the dark mode"
+                  shared soft:
+                    sys-conf-value: "#3a2e17"
+                    tooltip-comment: "the background of a part that other pages share in the dark mode"
+                  danger:
+                    sys-conf-value: "#f08a80"
+                    tooltip-comment: "a remove or an error in the dark mode"
+                  danger soft:
+                    sys-conf-value: "#42221f"
+                    tooltip-comment: "the background of a remove or an error in the dark mode"
+                  success:
+                    sys-conf-value: "#7fd1a3"
+                    tooltip-comment: "a live or a saved part in the dark mode"
+                  success soft:
+                    sys-conf-value: "#1d3a2b"
+                    tooltip-comment: "the background of a live or a saved part in the dark mode"
+                  preview text:
+                    sys-conf-value: "#c6d5f5"
+                    tooltip-comment: "the text of the live page in the dark mode"
+                  preview label:
+                    sys-conf-value: "#9db6f2"
+                    tooltip-comment: "the label e.g. of a field of the live page in the dark mode"
+                  preview muted:
+                    sys-conf-value: "#8b95a8"
+                    tooltip-comment: "the grey text of the live page in the dark mode"
+                  preview panel:
+                    sys-conf-value: "#18233a"
+                    tooltip-comment: "the background of a panel of the live page in the dark mode"
+                  preview border:
+                    sys-conf-value: "#33456a"
+                    tooltip-comment: "the lines of a panel of the live page in the dark mode"
+                  preview field:
+                    sys-conf-value: "#0f1828"
+                    tooltip-comment: "the background of an input of the live page in the dark mode"
+                  preview rule:
+                    sys-conf-value: "#2a3a57"
+                    tooltip-comment: "the lines between the rows of a table of the live page in the dark mode"
+                  preview section:
+                    sys-conf-value: "#233761"
+                    tooltip-comment: "the background of a section row of the live page in the dark mode"
+                  preview assumed:
+                    sys-conf-value: "#93a9dc"
+                    tooltip-comment: "an assumed value of the live page in the dark mode"
+                  preview negative:
+                    sys-conf-value: "#f08a80"
+                    tooltip-comment: "a negative number of the live page in the dark mode"
+              chart:
+                tooltip-comment: "the colours of the table charts"
+                background:
+                  sys-conf-value: "#fbfaf7"
+                  tooltip-comment: "the background of a chart"
+                text:
+                  sys-conf-value: "#1d1d1b"
+                  tooltip-comment: "the title and the labels of a chart"
+                muted:
+                  sys-conf-value: "#77756f"
+                  tooltip-comment: "the light text e.g. of the subtitle, the axes or a number"
+                grid:
+                  sys-conf-value: "#e3e0d8"
+                  tooltip-comment: "the grid lines of a chart"
+                range:
+                  sys-conf-value: "#f0c9a8"
+                  tooltip-comment: "the range bar"
+                accent:
+                  sys-conf-value: "#c4561c"
+                  tooltip-comment: "the number of a range and a point when the mouse is over it"
+                point:
+                  sys-conf-value: "#2d6a8a"
+                  tooltip-comment: "a point of a scatter chart and its number in the legend"
+                hover:
+                  sys-conf-value: "#f4efe6"
+                  tooltip-comment: "a row when the mouse is over it"
+                label:
+                  sys-conf-value: "#fff"
+                  tooltip-comment: "the number inside a point"
+                dark:
+                  tooltip-comment: "the colours of the table charts in the dark mode"
+                  background:
+                    sys-conf-value: "#1b1b1a"
+                    tooltip-comment: "the background of a chart in the dark mode"
+                  text:
+                    sys-conf-value: "#ecebe6"
+                    tooltip-comment: "the title and the labels of a chart in the dark mode"
+                  muted:
+                    sys-conf-value: "#9a978f"
+                    tooltip-comment: "the light text e.g. of the subtitle or the axes in the dark mode"
+                  grid:
+                    sys-conf-value: "#353431"
+                    tooltip-comment: "the grid lines of a chart in the dark mode"
+                  range:
+                    sys-conf-value: "#6b3d22"
+                    tooltip-comment: "the range bar in the dark mode"
+                  accent:
+                    sys-conf-value: "#f08a4b"
+                    tooltip-comment: "the number of a range and a point when the mouse is over it in the dark mode"
+                  point:
+                    sys-conf-value: "#4f93b8"
+                    tooltip-comment: "a point of a scatter chart in the dark mode"
+                  hover:
+                    sys-conf-value: "#262523"
+                    tooltip-comment: "a row when the mouse is over it in the dark mode"
+                  label:
+                    sys-conf-value: "#fff"
+                    tooltip-comment: "the number inside a point in the dark mode"
           row limit:
             tooltip-comment: "number of rows to be shown"
-            word changes: 20
+            word changes:
+              sys-conf-value: 20
+              tooltip-comment: "number of change rows to show in the changes tab"
+          change log:
+            tooltip-comment: "the settings for the change log table pure shown on the word and triple page"
+            what limit:
+              sys-conf-value: 40
+              tooltip-comment: "the maximum number of characters shown per entry in the what column of the change log table pure"
+            row limit:
+              sys-conf-value: 10
+              tooltip-comment: "the maximum number of change rows shown in the change log table pure"
           behaviour:
             tooltip-comment: "reaction settings e.g. the expected response time"
             response time:
@@ -193,14 +1300,23 @@ zukunft.com:
               target:
                 sys-conf-value: 1
                 tooltip-comment: "seconds after the user should see a screen update e.g. during long calculations every 2 sec the user should seen the screen updated"
+              log:
+                sys-conf-value: 1.2
+                tooltip-comment: "if a user response takes more seconds the requesting url if written to the system time log for analysis"
+              detail:
+                sys-conf-value: 2
+                tooltip-comment: "if a user response takes more seconds a log of the single execution steps is written to the system time log"
+              api:
+                sys-conf-value: 0.5
+                tooltip-comment: "if the creation of an api message takes more seconds the seconds of the single execution steps are added to the json of the answer, so that the frontend or a test can split the wait for the answer or ignore them"
           time:
-            tooltip-comment: "time related user specific settings"
+            tooltip-comment: "time related user-specific settings"
             min columns:
               sys-conf-value: 3
               tooltip-comment: "minimum number of same time type word to display in a table e.g. if at least 3 years exist use a table to display"
             max columns:
               sys-conf-value: 10
-              tooltip-comment: "maximum number of same time type word to display in a table e.g. if more the 10 years exist, by default show only the lst 10 years"
+              tooltip-comment: "maximum number of same time type word to display in a table e.g. if more the 10 years exist, by default show only the last 10 years"
             future percent:
               sys-conf-value: 20
               tooltip-comment: "the default number of future outlook e.g. if there are 10 years of hist and 3 years of outlook display 8 years of hist and 2 years outlook"
@@ -208,11 +1324,26 @@ zukunft.com:
               percent decimal:
                 sys-conf-value: 2
                 tooltip-comment: "the default number of decimal places of a percent value"
-    calculation:
-      block size:
-        average delay:
-          millisecond: 1000
-          tooltip-comment: "the average time in milliseconds to update the results of one formula use to estimate how many formulas can be combined on one calculation block"
+              high round:
+                sys-conf-value: 0
+                tooltip-comment: "the decimal places of a percent to which a split of shares is rounded down e.g. the weights of the children after a child is added, so that the rest stays with the parent"
+              digits:
+                tooltip-comment: "the number of digits shown of a number per precision tier; a view, a value or a result uses the default tier unless it can be a tier of digits (system); the full precision tier always shows all decimals"
+                default:
+                  sys-conf-value: 4
+                  tooltip-comment: "the number of digits shown of a number by default"
+                precise:
+                  sys-conf-value: 8
+                  tooltip-comment: "the number of digits for views, values or results that need more precision"
+                very precise:
+                  sys-conf-value: 12
+                  tooltip-comment: "the number of digits for views, values or results that need even more precision"
+                rough:
+                  sys-conf-value: 3
+                  tooltip-comment: "the number of digits for views, values or results that are used only as an indication"
+                very rough:
+                  sys-conf-value: 2
+                  tooltip-comment: "the number of digits for views, values or results that are used just as a rough indication"
     select:
       initial:
         entries: 5
@@ -223,67 +1354,31 @@ zukunft.com:
       more:
         entries: 20
         tooltip-comment: "if the selection list contains more than the initial entries, the number of alphabetic sorted entries show initially and added with each click on more"
+      columns:
+        entries: 10
+        tooltip-comment: "the maximal number of columns of a table that leaves out a column tier, including the column that names the rows; if the shown tiers have more columns, the last columns of the lowest tier are left to the table with all columns"
+      value:
+        symbol:
+          include:
+            sys-conf-value: true
+            tooltip-comment: "if true the values of a phrase are selected together with the values of its symbols and the other way round, e.g. the page of 'Euro' shows also the values of 'EUR' and the page of 'EUR' shows also the values of 'Euro'"
+        alias:
+          include:
+            sys-conf-value: true
+            tooltip-comment: "if true the values of a phrase are selected together with the values of its aliases and the other way round, e.g. the page of 'Euro' shows also the values of '€'"
+      formula:
+        symbol:
+          include:
+            sys-conf-value: true
+            tooltip-comment: "if true the formulas of a phrase are selected together with the formulas assigned to its symbols and the other way round, e.g. the page of 'Euro' shows also the formulas of 'EUR'"
+        alias:
+          include:
+            sys-conf-value: true
+            tooltip-comment: "if true the formulas of a phrase are selected together with the formulas assigned to its aliases and the other way round, e.g. the page of 'Euro' shows also the formulas of '€'"
       phrase:
         preselect:
-          min percent: 30%
+          min: "30%"
           tooltip-comment: "used to preselect phrases for the next value: if 30% or more of the phrases of a list are the same, the probability is high that the next phrase is the same"
-    year:
-      automatic create: 10
-      tooltip-comment: "the number of futures years automatically created by the system"
-    view:
-      freeze: 20
-      tooltip-comment: "the number of view by one user to automatically freeze the view for the user"
-    component:
-      list:
-        entries:
-          top:
-            sys-conf-value: 20
-            tooltip-comment: "the number of phrases shown in a list by default"
-          bottom:
-            sys-conf-value: 4
-            tooltip-comment: "the number of phrases shown in a ranked list with the lowest ranking for an indication of the range"
-    job:
-      tooltip-comment: "keyword to separate the internal system job configuration"
-    test:
-      tooltip-comment: "to configure the internal system test"
-      output format:
-        sys-conf-value: 0
-        tooltip-comment: "the general formatting style of the test results e.g. 0 for pur text or 1 for html code"
-      level:
-        sys-conf-value: 3
-        tooltip-comment: "to define what should be shown: 4: all, 3: timeouts, 2: warnings or 1: only errors"
-    pod:
-      url: "zukunft.com"
-      tooltip-comment: "the url name of this pod"
-      database:
-        version: 0.0.3
-        tooltip-comment: "the version of the database of this pod"
-      phrase distribution:
-        top level:
-          pods: 16380
-          tooltip-comment: "for a fast selection of the prime responding pod the number of pods should start low but mainly the number of levels should be low"
-      launch: 2025-06-07
-      point: 2025-06-07
-      hardware:
-        usage:
-          CPU:
-            target: 50%
-            info: 70%
-            warning: 90%
-          network:
-            target: 30%
-            info: 50%
-            warning: 70%
-          memory:
-            target: 40%
-            info: 60%
-            warning: 80%
-          storage:
-            target: 50%
-            info: 70%
-            warning: 80%
-          response time:
-            millisecond:
-              target: 100
-              info: 500
-              warning: 2000
+        same:
+          threshold: "80%"
+          tooltip-comment: "if the triple weight is above this threshold for the 'is a' or 'is symbol for' verbs the two phrases are handled as if they are the same e.g. for 'CHF' 'EUR', 'USD' are listed for 'similar to' even if the connection is 'two step' via 'Swiss frank' which is a currency"

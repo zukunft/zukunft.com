@@ -5,6 +5,7 @@
     model/view/view_link_type_list.php - to defined how a term is linked to a view
     ----------------------------------
 
+    $msk_lnk_typ_lst is the suggested var name
 
     This file is part of zukunft.com - calc with words
 
@@ -30,15 +31,15 @@
   
 */
 
-namespace cfg\view;
+namespace Zukunft\ZukunftCom\main\php\cfg\view;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'type_list.php';
-include_once paths::MODEL_HELPER . 'type_object.php';
-include_once paths::SHARED_TYPES . 'view_type.php';
+include_once paths::SHARED_TYPES . 'view_link_types.php';
 
-use cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\shared\types\view_link_types;
 
 class view_link_type_list extends type_list
 {
@@ -58,7 +59,7 @@ class view_link_type_list extends type_list
      */
     function default_id(): int
     {
-        return parent::id(view_link_type::DEFAULT);
+        return parent::id(view_link_types::DEFAULT);
     }
 
 }

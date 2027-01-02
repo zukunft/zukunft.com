@@ -30,23 +30,21 @@
 
 */
 
-namespace unit;
+namespace Zukunft\ZukunftCom\test\php\unit;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_IMPORT . 'import.php';
 
-use cfg\component\component;
-use cfg\component\component_link;
-use cfg\db\sql_db;
-use shared\library;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class db_setup_tests
 {
     function run(test_cleanup $t): void
     {
-        global $usr;
         $lib = new library();
 
         // start the test section (ts)
@@ -65,19 +63,19 @@ class db_setup_tests
                 $test_name = $name . ' sql create is part of setup sql for ' . $db_type;
                 $sql_create = $t->file(
                     paths::DB_RES_SUB . $lib->class_to_path($name) . DIRECTORY_SEPARATOR .
-                    $name . '_create' . $db->ext($db_type) . '.sql');
+                    $name . test_files::SQL_CREATE_EXT . $db->ext($db_type) . test_files::SQL);
                 $t->assert_sql_contains($test_name, $sql_fixed, $sql_create);
                 $sql_fixed_trim = str_replace($lib->trim_sql($sql_create),'', $sql_fixed_trim);
 
                 $test_name = $name . ' sql index is part of setup sql for ' . $db_type;
                 $sql_create = $t->file(
                     paths::DB_RES_SUB . $lib->class_to_path($name) . DIRECTORY_SEPARATOR .
-                    $name . '_index' . $db->ext($db_type) . '.sql');
+                    $name . test_files::SQL_INDEX_EXT . $db->ext($db_type) . test_files::SQL);
                 $t->assert_sql_contains($test_name, $sql_fixed, $sql_create);
                 $sql_fixed_trim = str_replace($lib->trim_sql($sql_create),'', $sql_fixed_trim);
 
                 $filename = paths::DB_RES_SUB . $lib->class_to_path($name) . DIRECTORY_SEPARATOR .
-                    $name . '_foreign_key' . $db->ext($db_type) . '.sql';
+                    $name . test_files::SQL_FOREIGN_KEY_EXT . $db->ext($db_type) . test_files::SQL;
                 if ($t->has_file($filename)) {
                     $test_name = $name . ' foreign key sql is part of setup sql for ' . $db_type;
                     $sql_create = $t->file($filename);
@@ -92,7 +90,7 @@ class db_setup_tests
                 $test_name = $name . ' sql view is part of setup sql for ' . $db_type;
                 $sql_create = $t->file(
                     paths::DB_RES_SUB . $lib->class_to_path($name) . DIRECTORY_SEPARATOR .
-                    $name . '_view' . $db->ext($db_type) . '.sql');
+                    $name . '_view' . $db->ext($db_type) . test_files::SQL);
                 $t->assert_sql_contains($test_name, $sql_fixed, $sql_create);
                 $sql_fixed_trim = str_replace($lib->trim_sql($sql_create),'', $sql_fixed_trim);
             }
@@ -115,6 +113,15 @@ class db_setup_tests
             $t->assert($test_name, $sql_fixed_trim, '');
 
         }
+
+        // negative: the header and footer of the MySQL setup are not used for Postgres
+        $test_name = 'Postgres header without the MySQL header';
+        $db->db_type = sql_db::POSTGRES;
+        $header_pg = $db->sql_setup_header();
+        $t->assert_text_not_contains($test_name, $header_pg, sql_db::SETUP_HEADER_MYSQL);
+        $test_name = 'Postgres footer without the MySQL footer';
+        $footer_pg = $db->sql_setup_footer();
+        $t->assert_text_not_contains($test_name, $footer_pg, sql_db::SETUP_FOOTER_MYSQL);
     }
 
 }

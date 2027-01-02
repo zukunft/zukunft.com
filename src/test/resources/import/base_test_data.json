@@ -1,5 +1,6 @@
 {
-  "version": "0.0.1",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2021-05-25 23:09:45",
   "user": "timon",
   "selection": [
@@ -10,13 +11,25 @@
       "name": "Zurich"
     },
     {
-      "name": "City"
+      "name": "city"
     },
     {
-      "name": "Canton"
+      "name": "canton"
     },
     {
-      "name": "Company"
+      "name": "company",
+      "description": "legal entity made up of an association of people for the purpose of carrying on a commercial or industrial enterprise",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Company",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q783794",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "name": "People"
@@ -28,7 +41,7 @@
       "name": "Employee"
     },
     {
-      "name": "Year"
+      "name": "year"
     },
     {
       "name": "2020",
@@ -45,10 +58,10 @@
   ],
   "triples": [
     {
-      "name": "Zurich (City)",
+      "name": "Zurich (city)",
       "from": "Zurich",
       "verb": "is a",
-      "to": "City",
+      "to": "city",
       "refs": [
         {
           "name": "Zürich",
@@ -58,29 +71,33 @@
           "name": "Q72",
           "type": "wikidata"
         }
-      ]
+      ],
+      "impact": 71152,
+      "protection": "admin_protection"
     },
     {
-      "name": "Zurich (Canton)",
+      "name": "Zurich (canton)",
       "from": "Zurich",
       "verb": "is a",
-      "to": "Canton",
+      "to": "canton",
       "refs": [
         {
-          "name": "Canton_of_Zürich",
+          "name": "Canton_of_Zurich",
           "type": "wikipedia"
         },
         {
           "name": "Q11943",
           "type": "wikidata"
         }
-      ]
+      ],
+      "impact": 32400,
+      "protection": "admin_protection"
     },
     {
       "name": "Zurich Insurance",
       "from": "Zurich",
       "verb": "is a",
-      "to": "Company",
+      "to": "company",
       "refs": [
         {
           "name": "Zurich_Insurance_Group",
@@ -90,25 +107,27 @@
           "name": "Q230426",
           "type": "wikidata"
         }
-      ]
+      ],
+      "impact": 22500,
+      "protection": "admin_protection"
     },
     {
-      "name": "2020 (Year)",
+      "name": "2020 (year)",
       "from": "2020",
       "verb": "is a",
-      "to": "Year"
+      "to": "year"
     },
     {
-      "name": "2019 (Year)",
+      "name": "2019 (year)",
       "from": "2019",
       "verb": "is a",
-      "to": "Year"
+      "to": "year"
     },
     {
-      "name": "2018 (Year)",
+      "name": "2018 (year)",
       "from": "2018",
       "verb": "is a",
-      "to": "Year"
+      "to": "year"
     },
     {
       "from": "People",
@@ -140,18 +159,18 @@
   "values": [
     {
       "words": [
-        "Zurich (City)",
+        "Zurich (city)",
         "Population",
-        "2018 (Year)"
+        "2018 (year)"
       ],
       "number": "415215",
       "source": "Federal Statistical Office - Ständige Wohnbevölkerung nach Staatsangehörigkeitskategorie, Geschlecht und Gemeinde, Provisorische Jahresergebnisse, 2018"
     },
     {
       "words": [
-        "Zurich (Canton)",
+        "Zurich (canton)",
         "Population",
-        "2019 (Year)"
+        "2019 (year)"
       ],
       "number": "1539275",
       "source": "STAT-TAB – interaktive Tabellen - Bestand am 31. Dezember - Zürich Staatsangehörigkeit (Kategorie) - Total Geschlecht - Total"
@@ -160,7 +179,7 @@
       "words": [
         "Zurich Insurance",
         "Employee",
-        "2020 (Year)"
+        "2020 (year)"
       ],
       "number": "52930",
       "source": "Zurich Insurance Group Ltd - Annual Report 2020"

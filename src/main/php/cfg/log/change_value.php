@@ -30,9 +30,9 @@
 
 */
 
-namespace cfg\log;
+namespace Zukunft\ZukunftCom\main\php\cfg\log;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_LOG . 'change_log.php';
 include_once paths::DB . 'sql.php';
@@ -45,30 +45,36 @@ include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_type.php';
 include_once paths::DB . 'sql_type_list.php';
 //include_once paths::MODEL_GROUP . 'group.php';
+//include_once paths::MODEL_GROUP . 'group_db.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_field_default;
-use cfg\db\sql_field_type;
-use cfg\db\sql_par;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_par_type;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\group\group;
-use cfg\helper\type_object;
-use cfg\user\user;
-use cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_default;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use DateTime;
-use shared\enum\change_fields;
-use shared\json_fields;
-use shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 
 class change_value extends change_log
 {
@@ -78,27 +84,51 @@ class change_value extends change_log
      */
 
     // user log database and JSON object field names for named user sandbox objects
-    const TBL_COMMENT = 'to log all numeric value changes done by any user on all kind of values (table, prime, big and standard';
-    const FLD_FIELD_ID = 'change_field_id';
-    const FLD_GROUP_ID = 'group_id';
-    const FLD_ROW_ID = self::FLD_GROUP_ID;
+    const string TBL_COMMENT = 'to log all numeric value changes done by any user on all kind of values (table, prime, big and standard';
+    const string FLD_FIELD_ID = 'change_field_id';
+    const string FLD_GROUP_ID = 'group_id';
+    const string FLD_OLD_VALUE_COM = 'the value before the change';
+    const string FLD_NEW_VALUE_COM = 'the value after the change';
+    const string FLD_ROW_ID = self::FLD_GROUP_ID;
 
     // all database field names
-    const FLD_NAMES = array(
-        user::FLD_ID,
+    const array FLD_NAMES = array(
+        user_db::FLD_ID,
         self::FLD_TIME,
         self::FLD_ACTION,
         change::FLD_FIELD_ID,
         change_value::FLD_GROUP_ID,
         change::FLD_OLD_VALUE,
+        change::FLD_OLD_ID,
         change::FLD_NEW_VALUE,
+        change::FLD_NEW_ID,
     );
 
+    // the classes that write the value changes, one per value type and group id type, because
+    // a value change is never logged to the change table of the named objects (see the comment
+    // of the changes table); used to read the value changes of a user with one query per class
+    const array CHANGE_CLASSES = [
+        change_values_prime::class,
+        change_values_norm::class,
+        change_values_big::class,
+        change_values_time_prime::class,
+        change_values_time_norm::class,
+        change_values_time_big::class,
+        change_values_text_prime::class,
+        change_values_text_norm::class,
+        change_values_text_big::class,
+        change_values_geo_prime::class,
+        change_values_geo_norm::class,
+        change_values_geo_big::class,
+    ];
+
     // field list to log the actual change of the value with a standard group id
-    const FLD_LST_CHANGE = array(
+    const array FLD_LST_CHANGE = array(
         [change::FLD_FIELD_ID, type_object::FLD_ID_SQL_TYP, sql_field_default::NOT_NULL, '', change_field::class, ''],
-        [change::FLD_OLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', ''],
-        [change::FLD_NEW_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', ''],
+        [change::FLD_OLD_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', change_value::FLD_OLD_VALUE_COM],
+        [change::FLD_NEW_VALUE, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, '', '', change_value::FLD_NEW_VALUE_COM],
+        [change::FLD_OLD_ID, change::FLD_OLD_ID_SQL_TYP, sql_field_default::NULL, '', '', change::FLD_OLD_ID_COM],
+        [change::FLD_NEW_ID, change::FLD_NEW_ID_SQL_TYP, sql_field_default::NULL, '', '', change::FLD_NEW_ID_COM],
     );
 
 
@@ -106,14 +136,14 @@ class change_value extends change_log
      * object vars
      */
 
-    // additional to user_log TODO change to float|int|null
+    // additional to user_log TODO Prio 2 change to float|int|null
     public string|float|int|DateTime|null $old_value = null; // the field value before the user change
     public string|float|int|DateTime|null $new_value = null; // the field value after the user change
     public string|float|int|DateTime|null $std_value = null; // the standard field value for all users that does not have changed it
 
     public int|string|null $group_id = null;  // the reference id of the row in the database table
 
-    // TODO deprecate
+    // TODO Prio 2 deprecate
     public ?int $old_id = null;                     // the reference id before the user change e.g. for fields using a sub table such as status
     public ?int $new_id = null;                     // the reference id after the user change e.g. for fields using a sub table such as status
     public ?int $std_id = null;                     // the standard reference id for all users that does not have changed it
@@ -130,40 +160,38 @@ class change_value extends change_log
      * @param string $id_fld the name of the id field as set in the child class
      * @return bool true if a change log entry is found
      */
-    function row_mapper(?array $db_row, string $id_fld = '', ?user $usr = null): bool
+    function row_mapper(?array $db_row, user_message $msg, string $id_fld = '', ?user $usr = null): bool
     {
-        global $cng_fld_cac;
-        $result = parent::row_mapper($db_row, self::FLD_ID);
+        $result = parent::row_mapper($db_row, $msg, self::FLD_ID);
         if ($result) {
             $this->action_id = $db_row[self::FLD_ACTION];
             $this->field_id = $db_row[self::FLD_FIELD_ID];
             if (array_key_exists(self::FLD_ROW_ID, $db_row)) {
                 $this->row_id = $db_row[self::FLD_ROW_ID];
-            } elseif (array_key_exists(group::FLD_ID, $db_row)) {
-                $this->row_id = $db_row[group::FLD_ID];
+            } elseif (array_key_exists(group_fields::FLD_ID, $db_row)) {
+                $this->row_id = $db_row[group_fields::FLD_ID];
             }
             $this->set_time_str($db_row[self::FLD_TIME]);
             $this->old_value = $db_row[change::FLD_OLD_VALUE];
             $this->new_value = $db_row[change::FLD_NEW_VALUE];
 
-            $fld_tbl = $cng_fld_cac->get($this->field_id);
-            $this->table_id = preg_replace("/[^0-9]/", '', $fld_tbl->name);
-            // TODO check if not the complete user should be loaded
+            $this->set_table_by_field($msg);
+            // TODO Prio 3 check if not the complete user should be loaded
             $usr_set = false;
             if ($usr != null) {
-                if ($db_row[user::FLD_ID] == $usr->id()) {
+                if ($db_row[user_db::FLD_ID] == $usr->id) {
                     $this->set_user($usr);
                     $usr_set = true;
                 }
             }
             if (!$usr_set) {
                 $row_usr = new user();
-                $row_usr->set_id($db_row[user::FLD_ID]);
+                $row_usr->id = $db_row[user_db::FLD_ID];
                 $row_usr->name = $db_row[user_db::FLD_NAME];
                 $this->set_user($row_usr);
             }
         }
-        return $result;
+        return $msg->is_ok();
     }
 
     /*
@@ -175,7 +203,7 @@ class change_value extends change_log
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $query_name the name extension to make the query name unique
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
@@ -192,7 +220,9 @@ class change_value extends change_log
         $sc->set_fields($this::FLD_NAMES);
         $sc->set_join_fields(array(user_db::FLD_NAME), user::class);
         $sc->set_join_fields(array(change_fields::FLD_TABLE), change_field::class);
-        $sc->set_order(change_log::FLD_TIME, sql::ORDER_DESC);
+        // the change id decides the order of the changes of one save, which all have the same
+        // change time (see change::load_sql)
+        $sc->set_order(change_log::FLD_TIME, sql::ORDER_DESC, '', change_log::FLD_ID);
 
         return $qp;
     }
@@ -203,16 +233,17 @@ class change_value extends change_log
      */
 
     /**
-     * create an array for the json api message
+     * create an array for the api json message
      *
      * differs from the export array by using the internal id instead of the names
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
-        $vars = parent::api_json_array($typ_lst, $usr);
+        $vars = parent::api_json_array($typ_lst, $msg, $usr);
         $vars[json_fields::OLD_VALUE] = $this->old_value;
         $vars[json_fields::NEW_VALUE] = $this->new_value;
         $vars[json_fields::STD_VALUE] = $this->std_value;
@@ -267,6 +298,13 @@ class change_value extends change_log
             $fvt_lst->add_field(change::FLD_NEW_VALUE, $this->new_value, $val_typ);
         }
 
+        if ($this->old_id > 0 or ($sc_par_lst->is_update_part() and $this->new_id > 0)) {
+            $fvt_lst->add_field(change::FLD_OLD_ID, $this->old_id, sql_par_type::INT);
+        }
+        if ($this->new_id > 0 or ($sc_par_lst->is_update_part() and $this->old_id > 0)) {
+            $fvt_lst->add_field(change::FLD_NEW_ID, $this->new_id, sql_par_type::INT);
+        }
+
         $grp_typ = sql_par_type::INT;
         if ($this::class == change_values_norm::class
             or $this::class == change_values_time_norm::class
@@ -279,14 +317,13 @@ class change_value extends change_log
             or $this::class == change_values_geo_big::class) {
             $grp_typ = sql_par_type::TEXT;
         }
-        $fvt_lst->add_field(group::FLD_ID, $this->group_id, $grp_typ);
+        $fvt_lst->add_field(group_fields::FLD_ID, $this->group_id, $grp_typ);
         return $fvt_lst;
     }
 
     /**
      * get a list of all database fields
      * list must be corresponding to the db_values fields
-     * TODO deprecate
      *
      * @return array list of the database field names
      */
@@ -301,7 +338,7 @@ class change_value extends change_log
             $sql_fields[] = change::FLD_NEW_VALUE;
         }
 
-        $sql_fields[] = group::FLD_ID;
+        $sql_fields[] = group_fields::FLD_ID;
         return $sql_fields;
     }
 
@@ -353,12 +390,12 @@ class change_value extends change_log
     /**
      * @return string with the best possible id for this value mainly used for debugging
      */
-    function name(): string
+    function name(): string|null
     {
         if ($this->group_id == null) {
-            return '';
+            return null;
         } else {
-            $grp = new group($this->user(), $this->group_id);
+            $grp = new group($this->get_user(), $this->group_id);
             return $grp->dsp_id_medium();
         }
     }

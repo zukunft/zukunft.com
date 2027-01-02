@@ -30,9 +30,9 @@
   
 */
 
-namespace cfg\phrase;
+namespace Zukunft\ZukunftCom\main\php\cfg\phrase;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_list_named.php';
 include_once paths::DB . 'sql.php';
@@ -40,24 +40,37 @@ include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_type.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
-include_once paths::MODEL_WORD . 'word.php';
+include_once paths::MODEL_FORMULA . 'formula_list.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VERB . 'verb.php';
+include_once paths::MODEL_VERB . 'verb_list.php';
+include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
+// loaded via phrase_list.php, because word_list.php includes this file
+//include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_PHRASE . 'term.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED . 'library.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_par;
-use cfg\db\sql_par_type;
-use cfg\formula\formula;
-use cfg\sandbox\sandbox_list_named;
-use cfg\word\triple;
-use cfg\verb\verb;
-use cfg\word\word;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_list_named;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class term_list extends sandbox_list_named
 {
@@ -71,16 +84,63 @@ class term_list extends sandbox_list_named
      */
 
     /**
-     * fill the term list based on a database records
-     * actually just set the term object for the parent function
+     * fill the term list based on the given database records
+     * actually set the term object for the parent function
      *
      * @param array|null $db_rows is an array of an array with the database values
+     * @param user_message $msg to enrich with problems and suggested solutions
      * @param bool $load_all force to include also the excluded terms e.g. for admins
      * @return bool true if at least one term has been added
      */
-    protected function rows_mapper(?array $db_rows, bool $load_all = false): bool
+    protected function rows_mapper(?array $db_rows, user_message $msg, bool $load_all = false): bool
     {
-        return parent::rows_mapper_obj(new term($this->user()), $db_rows, $load_all);
+        return parent::rows_mapper_obj(new term($this->get_user()), $db_rows, $msg, $load_all);
+    }
+
+
+    /*
+     * set and get
+     */
+
+    /**
+     * a term is found by the name of its object, a word and a triple also by the plural, a triple also by
+     * its generated name and a verb also by its other forms; used by the rebuild and the add of the
+     * name hash table
+     *
+     * @param object $obj a term of this list
+     * @return array the names of the term e.g. ["is a", "are"]
+     */
+    protected function name_index_keys(object $obj): array
+    {
+        $trm_obj = $obj->obj();
+        if ($trm_obj == null) {
+            // e.g. a term that is only named yet
+            $names = [$obj->name()];
+        } else {
+            $names = [$trm_obj->name()];
+            // TODO Prio 2 add the language forms of words and triples
+            if ($trm_obj::class == word::class) {
+                $names[] = $trm_obj->plural;
+            }
+            if ($trm_obj::class == triple::class) {
+                $names[] = $trm_obj->plural;
+                $names[] = $trm_obj->name_generated();
+            }
+            if ($trm_obj::class == verb::class) {
+                $names[] = $trm_obj->plural;
+                $names[] = $trm_obj->reverse;
+                $names[] = $trm_obj->rev_plural;
+                $names[] = $trm_obj->frm_name;
+            }
+        }
+        // the first name is the key even if empty like in the parent, the other forms only if set
+        $result = [$names[0]];
+        foreach (array_slice($names, 1) as $name) {
+            if ($name != '') {
+                $result[] = $name;
+            }
+        }
+        return $result;
     }
 
 
@@ -89,27 +149,198 @@ class term_list extends sandbox_list_named
      */
 
     /**
-     * create the common part of an SQL statement to retrieve a list of terms from the database
-     * uses the term view which includes only the main fields
+     * load the terms selected by the id
      *
-     * @param sql_creator $sc with the target db_type set
-     * @param string $query_name the name of the query use to prepare and call the query
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @param trm_ids $ids of term ids that should be loaded
+     * @param bool $load_all force to include also the excluded terms e.g. for admins
+     *                       and the details of each term e.g. the triple from and to objects
+     * @return bool true if at least one term has been loaded
      */
-    protected function load_sql(sql_creator $sc, string $query_name): sql_par
+    function load_by_ids(trm_ids $ids, user_message $msg, bool $load_all = false): bool
     {
-        $qp = new sql_par(self::class);
-        $qp->name .= $query_name;
+        global $db_con;
 
-        $sc->set_class(term::class);
-        $sc->set_name($qp->name);
-
-        $sc->set_fields(term::FLD_NAMES);
-        $sc->set_usr_fields(term::FLD_NAMES_USR);
-        $sc->set_usr_num_fields(term::FLD_NAMES_NUM_USR);
-
-        return $qp;
+        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $ids);
+        $result = $this->load($qp, $msg);
+        if ($load_all) {
+            // reload the missing triple and formula parameters
+            // TODO Prio 1 reload including excluded terms
+            if ($result) {
+                $trp_lst = $this->triple_list();
+                $result = $trp_lst->load_by_ids($trp_lst->ids(), $msg);
+                $this->fill_by_id($trp_lst);
+            }
+            if ($result) {
+                global $sys;
+                if ($sys?->typ_lst?->vrb != null) {
+                    $vrb_lst = $this->verb_list();
+                    foreach ($vrb_lst->lst() as $vrb) {
+                        $vrb_db = $sys->typ_lst->vrb->get($vrb->id());
+                        if ($vrb_db != null) {
+                            $vrb->fill($vrb_db, $this->get_user());
+                        }
+                    }
+                }
+            }
+            if ($result) {
+                $frm_lst = $this->formula_list();
+                $result = $frm_lst->load_by_ids($frm_lst->ids(), $msg);
+                $this->fill_by_id($frm_lst);
+            }
+        }
+        // after the reload of the details, because the verbs are filled again with their default names
+        $this->translate($msg);
+        return $result;
     }
+
+    /**
+     * set the names and descriptions of the terms of this list in the language of the request, because the term
+     * view holds the default language only: the words, triples and formulas are read by their list in the
+     * language, which also writes a missing translation to the system log, and a verb, which has no user rows,
+     * is named by the translation file (docs/llm/dev-log/2026-12-09_language_L4e.md);
+     * the default names are kept before, so that get_by_name finds a term also by its default name
+     *
+     * @param user_message $msg with the language of the request
+     */
+    private function translate(user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID) {
+            $this->keep_default_names();
+            new word_list($this->get_user())->translate_words($this->lst(), $msg);
+            $this->translate_by_list(new triple_list($this->get_user()), triple::class, $msg);
+            $this->translate_by_list(new formula_list($this->get_user()), formula::class, $msg);
+            $this->translate_verbs($msg);
+            // the name index of the list has been built with the names of the default language
+            $this->set_hash_dirty();
+        }
+    }
+
+    /**
+     * set the names and descriptions of the terms of one class from the list of this class read in the language
+     *
+     * @param triple_list|formula_list $lst an empty list of the class, which reads the terms in the language
+     * @param string $class the class of the terms e.g. triple::class
+     * @param user_message $msg with the language of the request
+     */
+    private function translate_by_list(triple_list|formula_list $lst, string $class, user_message $msg): void
+    {
+        $trm_by_id = [];
+        foreach ($this->lst() as $trm) {
+            if ($trm->obj() != null and $trm->obj()::class == $class) {
+                $trm_by_id[$trm->obj_id()][] = $trm;
+            }
+        }
+        if ($trm_by_id != [] and $lst->load_by_ids(array_keys($trm_by_id), $msg)) {
+            foreach ($lst->lst() as $obj) {
+                foreach ($trm_by_id[$obj->id()] ?? [] as $trm) {
+                    $trm->set_name($obj->name());
+                    $trm->set_description($obj->get_description());
+                }
+            }
+        }
+    }
+
+    /**
+     * set the names of the verbs of this list in the language of the request from the translation file, because a
+     * verb has no user rows; a verb without text in the translation file keeps its default name, which is written to
+     * the system log; public, because it reads no term from the database e.g. for the terms of a unit test;
+     * the default names are kept before like in translate, which has kept them already if it calls this function
+     *
+     * @param user_message $msg with the language of the request
+     */
+    function translate_verbs(user_message $msg): void
+    {
+        global $sys;
+        if ($msg->lan_id != languages::DEFAULT_ID and $sys?->typ_lst?->vrb != null) {
+            $this->keep_default_names();
+            foreach ($this->lst() as $trm) {
+                if ($trm->is_verb()) {
+                    $name_lan = $sys->typ_lst->vrb->name_in_language($trm->obj_id(), $msg->lan_id, $msg);
+                    if ($name_lan != '') {
+                        $trm->set_name($name_lan);
+                    }
+                }
+            }
+            // the name index of the list has been built with the default names
+            $this->set_hash_dirty();
+        }
+    }
+
+    /**
+     * load a list of term names
+     * @param string $pattern the pattern to filter the terms
+     * @param int $limit the number of rows to return
+     * @param int $offset jump over these numbers of pages
+     * @return bool true if at least one term found
+     */
+    function load_names(string $pattern, user_message $msg, int $limit = 0, int $offset = 0): bool
+    {
+        return parent::load_sbx_names(new term($this->get_user()), $pattern, $msg, $limit, $offset);
+    }
+
+    /**
+     * load the terms that match the given pattern
+     * @param string $pattern part of the name that should be used to select the terms
+     */
+    function load_like(string $pattern, user_message $msg): bool
+    {
+        global $db_con;
+
+        $qp = $this->load_sql_like($db_con->sql_creator(), $pattern);
+        return $this->load($qp, $msg);
+    }
+
+    /**
+     * load the terms that based on the given query parameters
+     * @param sql_par $qp the query parameters created by the calling function
+     * @param user_message $msg to collect the load warnings for the user
+     * @param bool $load_all force to include also the excluded terms e.g. for admins
+     * @return bool true if at least one term has been loaded
+     */
+    protected function load(sql_par $qp, user_message $msg, bool $load_all = false): bool
+    {
+        global $db_con;
+        $result = false;
+
+        $trm_lst = $db_con->get($qp, $msg, 'term list');
+        if (is_array($trm_lst)) {
+            foreach ($trm_lst as $db_row) {
+                $trm = new term($this->get_user());
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($trm->row_mapper_sandbox($db_row, $row_msg)) {
+                    $this->add($trm);
+                    $result = true;
+                }
+                $msg->merge($row_msg);
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * add the terms based on the given list of term id to this list
+     * @param trm_ids $id_lst the term ids that should be added to this list
+     * @return bool true if at least one term has been added
+     */
+    function load_additional_by_id(trm_ids $id_lst, user_message $msg): bool
+    {
+        $result = false;
+        if (!$id_lst->is_empty()) {
+            $trm_lst = new term_list($this->get_user());
+            $trm_lst->load_by_ids($id_lst, $msg);
+            if (!$trm_lst->is_empty()) {
+                $result = true;
+                $this->merge($trm_lst);
+            }
+        }
+        return $result;
+    }
+
+
+    /*
+     * load sql
+     */
 
     /**
      * create an SQL statement to retrieve a list of terms from the database
@@ -117,8 +348,8 @@ class term_list extends sandbox_list_named
      * @param sql_creator $sc with the target db_type set
      * @param trm_ids $ids term ids that should be loaded
      * @param int $limit the number of rows to return
-     * @param int $offset jump over these number of pages
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @param int $offset jump over these numbers of pages
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_ids(
         sql_creator $sc,
@@ -141,7 +372,7 @@ class term_list extends sandbox_list_named
      * uses the erm view which includes only the main fields
      *
      * @param sql_creator $sc with the target db_type set
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_like(sql_creator $sc, string $pattern = ''): sql_par
     {
@@ -154,65 +385,27 @@ class term_list extends sandbox_list_named
     }
 
     /**
-     * load the terms that based on the given query parameters
-     * @param sql_par $qp the query parameters created by the calling function
-     * @param bool $load_all force to include also the excluded terms e.g. for admins
-     * @return bool true if at least one term has been loaded
-     */
-    protected function load(sql_par $qp, bool $load_all = false): bool
-    {
-        global $db_con;
-        $result = false;
-
-        $trm_lst = $db_con->get($qp);
-        foreach ($trm_lst as $db_row) {
-            $trm = new term($this->user());
-            $trm->row_mapper_sandbox($db_row);
-            if ($trm->id() != 0) {
-                $this->add($trm);
-                $result = true;
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * load a list of term names
-     * @param string $pattern the pattern to filter the terms
-     * @param int $limit the number of rows to return
-     * @param int $offset jump over these number of pages
-     * @return bool true if at least one term found
-     */
-    function load_names(string $pattern = '', int $limit = 0, int $offset = 0): bool
-    {
-        return parent::load_sbx_names(new term($this->user()), $pattern, $limit, $offset);
-    }
-
-    /**
-     * load the terms selected by the id
+     * create the common part of an SQL statement to retrieve a list of terms from the database
+     * uses the term view which includes only the main fields
      *
-     * @param trm_ids $ids of term ids that should be loaded
-     * @return bool true if at least one term has been loaded
+     * @param sql_creator $sc with the target db_type set
+     * @param string $query_name the name of the query use to prepare and call the query
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_by_ids(trm_ids $ids): bool
+    protected function load_sql(sql_creator $sc, string $query_name): sql_par
     {
-        global $db_con;
+        $qp = new sql_par(self::class);
+        $qp->name .= $query_name;
 
-        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $ids);
-        return $this->load($qp);
-    }
+        $sc->set_class(term::class);
+        $sc->set_name($qp->name);
 
-    /**
-     * load the terms that matches the given pattern
-     * @param string $pattern part of the name that should be used to select the terms
-     */
-    function load_like(string $pattern): bool
-    {
-        global $db_con;
+        $sc->set_usr($this->get_user()->id);
+        $sc->set_fields(term::FLD_NAMES);
+        $sc->set_usr_fields(term::FLD_NAMES_USR);
+        $sc->set_usr_num_fields(term::FLD_NAMES_NUM_USR);
 
-        $qp = $this->load_sql_like($db_con->sql_creator(), $pattern);
-        return $this->load($qp);
+        return $qp;
     }
 
 
@@ -265,12 +458,12 @@ class term_list extends sandbox_list_named
      */
     function term_by_obj_id(int $id, string $class): ?term
     {
-        $trm = new term($this->user());
+        $trm = new term($this->get_user());
         $trm->set_obj_from_class($class);
         $trm->set_obj_id($id);
         $trm_id = $trm->id();
         if ($trm_id != 0) {
-            $trm = $this->get_by_id($trm_id);
+            $trm = $this->get($trm_id);
         }
         return $trm;
     }
@@ -282,10 +475,12 @@ class term_list extends sandbox_list_named
      */
     function get_by_ids(trm_ids $ids): term_list
     {
-        $trm_lst = new term_list($this->user());
+        $trm_lst = new term_list($this->get_user());
         foreach ($ids->lst as $id) {
-            $trm = $trm_lst->get_by_id($id);
-            $trm_lst->add($trm);
+            $trm = $this->get($id);
+            if ($trm != null) {
+                $trm_lst->add($trm);
+            }
         }
         return $trm_lst;
     }
@@ -299,11 +494,11 @@ class term_list extends sandbox_list_named
     function word_by_id(int $id): ?word
     {
         $wrd = null;
-        $trm = new term(new word($this->user()));
+        $trm = new term(new word($this->get_user()));
         $trm->set_id_from_obj($id, word::class);
         $trm_id = $trm->id();
         if ($trm_id != 0) {
-            $trm = $this->get_by_id($trm_id);
+            $trm = $this->get($trm_id);
             if ($trm != null) {
                 $wrd = $trm->get_word();
             }
@@ -320,11 +515,11 @@ class term_list extends sandbox_list_named
     function triple_by_id(int $id): ?triple
     {
         $trp = null;
-        $trm = new term(new triple($this->user()));
+        $trm = new term(new triple($this->get_user()));
         $trm->set_id_from_obj($id, triple::class);
         $trm_id = $trm->id();
         if ($trm_id != 0) {
-            $trm = $this->get_by_id($trm_id);
+            $trm = $this->get($trm_id);
             if ($trm != null) {
                 $trp = $trm->get_triple();
             }
@@ -341,11 +536,11 @@ class term_list extends sandbox_list_named
     function formula_by_id(int $id): ?formula
     {
         $frm = null;
-        $trm = new term(new formula($this->user()));
+        $trm = new term(new formula($this->get_user()));
         $trm->set_id_from_obj($id, formula::class);
         $trm_id = $trm->id();
         if ($trm_id != 0) {
-            $trm = $this->get_by_id($trm_id);
+            $trm = $this->get($trm_id);
             if ($trm != null) {
                 $frm = $trm->get_formula();
             }
@@ -366,7 +561,7 @@ class term_list extends sandbox_list_named
         $trm->set_id_from_obj($id, verb::class);
         $trm_id = $trm->id();
         if ($trm_id != 0) {
-            $trm = $this->get_by_id($trm_id);
+            $trm = $this->get($trm_id);
             if ($trm != null) {
                 $vrb = $trm->get_verb();
             }
@@ -385,13 +580,58 @@ class term_list extends sandbox_list_named
      */
     function phrase_list(): phrase_list
     {
-        $phr_lst = new phrase_list($this->user());
+        $phr_lst = new phrase_list($this->get_user());
         foreach ($this->lst() as $trm) {
             if ($trm->is_word() or $trm->is_triple()) {
                 $phr_lst->add($trm->phrase());
             }
         }
         return $phr_lst;
+    }
+
+    /**
+     * get the triples out of a term list
+     * @return triple_list the list of triples picked from the term list
+     */
+    function triple_list(): triple_list
+    {
+        $trp_lst = new triple_list($this->get_user());
+        foreach ($this->lst() as $trm) {
+            if ($trm->is_triple()) {
+                $trp_lst->add($trm->obj());
+            }
+        }
+        return $trp_lst;
+    }
+
+    /**
+     * get the verbs out of a term list
+     * @return verb_list the list of verbs picked from the term list
+     */
+    function verb_list(): verb_list
+    {
+        $vrb_lst = new verb_list($this->get_user());
+        foreach ($this->lst() as $trm) {
+            if ($trm->is_verb()) {
+                $vrb_lst->add($trm->obj());
+            }
+        }
+        return $vrb_lst;
+    }
+
+    /**
+     * get the formulas out of a term list
+     * @return formula_list the list of formulas picked from the term list
+     */
+    function formula_list(): formula_list
+    {
+        $trp_lst = new formula_list($this->get_user());
+        foreach ($this->lst() as $trm) {
+            if ($trm->is_formula()) {
+                $trp_lst->add($trm->obj());
+            }
+        }
+        return $trp_lst;
     }
 
 
@@ -412,7 +652,7 @@ class term_list extends sandbox_list_named
             } else {
                 // next line would work if array_intersect could handle objects
                 // $this->lst() = array_intersect($this->lst(), $new_lst->lst());
-                $found_lst = new term_list($this->user());
+                $found_lst = new term_list($this->get_user());
                 foreach ($new_lst->lst() as $trm) {
                     if (in_array($trm->id(), $this->id_lst())) {
                         $found_lst->add($trm);
@@ -434,7 +674,7 @@ class term_list extends sandbox_list_named
         if (!$del_lst->is_empty()) {
             // next line would work if array_intersect could handle objects
             // $this->lst() = array_intersect($this->lst(), $new_lst->lst());
-            $remain_lst = new term_list($this->user());
+            $remain_lst = new term_list($this->get_user());
             foreach ($this->lst() as $trm) {
                 if (!in_array($trm->id(), $del_lst->id_lst())) {
                     $remain_lst->add($trm);
@@ -456,7 +696,7 @@ class term_list extends sandbox_list_named
     {
         if (!$lst_to_add->is_empty()) {
             foreach ($lst_to_add->lst() as $trm_to_add) {
-                $this->add_by_name($trm_to_add);
+                $this->add_by_key($trm_to_add);
             }
         }
         return $this;
@@ -523,7 +763,7 @@ class term_list extends sandbox_list_named
     /**
      * @return string with all names of the list
      */
-    function name(int $limit = null): string
+    function name(?int $limit = null): string
     {
         $name_lst = $this->names();
         return '"' . implode('","', $name_lst) . '"';
@@ -532,9 +772,9 @@ class term_list extends sandbox_list_named
     /**
      * @return array a sorted list of the term names
      * this function is called from dsp_id, so no call of another function is allowed
-     * TODO move to a parent object for phrase list and term list
+     * TODO Prio 2 move to a parent object for phrase list and term list
      */
-    function names(bool $ignore_excluded = false, int $limit = null): array
+    function names(bool $ignore_excluded = false, ?int $limit = null): array
     {
         $name_lst = array();
         foreach ($this->lst() as $trm) {
@@ -542,7 +782,7 @@ class term_list extends sandbox_list_named
                 $name_lst[] = $trm->name();
             }
         }
-        // TODO allow to fix the order
+        // TODO Prio 3 allow to fix the order
         asort($name_lst);
         return $name_lst;
     }

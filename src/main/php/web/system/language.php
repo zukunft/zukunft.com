@@ -5,9 +5,10 @@
     web/system/language.php - the extension of the language API objects to create language base html code
     -----------------------
 
+    $lan is the suggested var name
+
     The main sections of this object are
     - object vars:       the variables of this word object
-    - set and get:       to capsule the vars from unexpected changes
     - api:               set the object vars based on the api json message and create a json for the backend
 
 
@@ -35,47 +36,44 @@
   
 */
 
-namespace html\system;
+namespace Zukunft\ZukunftCom\main\php\web\system;
 
-use cfg\const\paths;
-use html\const\paths as html_paths;
-include_once html_paths::SANDBOX . 'sandbox_typed.php';
-include_once html_paths::HTML . 'html_base.php';
-include_once html_paths::HTML . 'rest_ctrl.php';
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::TYPES . 'type_object.php';
 include_once html_paths::USER . 'user_message.php';
-include_once paths::SHARED_CONST . 'views.php';
-include_once paths::SHARED . 'json_fields.php';
+include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED . 'url_var.php';
 
-use html\rest_ctrl as api_dsp;
-use html\html_base;
-use html\sandbox\sandbox_typed;
-use html\user\user_message;
-use shared\const\views;
-use shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
+use Zukunft\ZukunftCom\main\php\web\types\type_object;
+use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
-class language extends sandbox_typed
+class language extends type_object
 {
 
     /*
      * object vars
      */
 
-    private ?string $url;
-
-
-    /*
-     * set and get
-     */
-
-    function set_url(?string $url): void
-    {
-        $this->url = $url;
+    public ?string $wiki_code = null; // the language code from Wikimedia for synchronisation
+    public ?string $local_name = null; // the name in the language
+    // the local name or the English name if the language has none, so that a link to the language always shows a
+    // text; a property of its own, because the export needs the null of a missing local name
+    public string $shown_name {
+        get {
+            $result = $this->local_name;
+            // also for an empty local name
+            if ($result == null) {
+                $result = $this->name;
+            }
+            return $result;
+        }
     }
-
-    function url(): ?string
-    {
-        return $this->url;
-    }
+    public ?int $usage = null; // estimation how many users the language has for sorting
 
 
     /*
@@ -83,31 +81,34 @@ class language extends sandbox_typed
      */
 
     /**
-     * set the vars of this language frontend object bases on the api json array
-     * @param array $json_array an api json message
+     * set the vars of this language frontend object bases on the url array
+     * @param array $url_array an array based on $_GET from a form submit
+     * @param user_message $msg to enrich with warnings, problems and solutions
+     * @param data_object|null $dto the cache as a parameter to be able to simulate test conditions
      * @return user_message ok or a warning e.g. if the server version does not match
      */
-    function api_mapper(array $json_array): user_message
+    function url_mapper(array $url_array, user_message $msg, data_object|null $dto = null): user_message
     {
-        $usr_msg = parent::api_mapper($json_array);
-        if (array_key_exists(json_fields::URL, $json_array)) {
-            $this->set_url($json_array[json_fields::URL]);
-        } else {
-            $this->set_url(null);
+        parent::url_mapper($url_array, $msg, $dto);
+        if (array_key_exists(url_var::LANGUAGE_SYMBOL, $url_array)) {
+            $this->wiki_code = $url_array[url_var::LANGUAGE_SYMBOL];
         }
-        return $usr_msg;
+        if (array_key_exists(url_var::USAGE, $url_array)) {
+            $this->usage = $url_array[url_var::USAGE];
+        }
+        return $msg;
     }
 
-    /**
-     * @return array the json message array to send the updated data to the backend
-     * an array is used (instead of a string) to enable combinations of api_array() calls
+
+    /*
+     * selectors
      */
-    function api_array(): array
+
+    function select_list_item(string $url, string $field = url_var::LANGUAGE, ?string $name = null, ?string $tip = null): string
     {
-        $vars = parent::api_array();
-        $vars[json_fields::URL] = $this->url();
-        return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
+        return parent::select_list_item($url, $field, $this->shown_name, $this->name);
     }
+
 
     /*
      * base
@@ -119,18 +120,24 @@ class language extends sandbox_typed
      */
     function name_tip(): string
     {
-        return $this->name();
+        // escape the name: the name_tip base contract returns html-safe output (stored xss)
+        return htmlspecialchars($this->name(), ENT_QUOTES);
     }
 
     /**
      * display the language name with a link to the main page for the language
-     * @param string|null $back the back trace url for the undo functionality
+     * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
      * @returns string the html code
      */
-    function name_link(?string $back = '', string $style = '', int $msk_id = views::LANGUAGE_ID): string
+    function name_link(
+        array  $url_arr = [],
+        string $style = '',
+        int|string $msk_id = views::LANGUAGE,
+        string $base_url = ''
+    ): string
     {
-        return parent::name_link($back, $style, $msk_id);
+        return parent::name_link($url_arr, $style, $msk_id, $base_url);
     }
 
 }

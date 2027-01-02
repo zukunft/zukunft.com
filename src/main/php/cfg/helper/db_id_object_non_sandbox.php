@@ -2,8 +2,8 @@
 
 /*
 
-    model/helper/db_object_non_sandbox.php - a base object for not user specific database id objects
-    -------------------------------------
+    model/helper/db_id_object_non_sandbox.php - a base object for not user-specific database id objects
+    -----------------------------------------
 
     used for the user, ip_range, pod and job
 
@@ -11,7 +11,7 @@
     - set and get:       to capsule the single variables from unexpected changes
     - load:              database access object (DAO) functions
     - del:               database access object (DAO) functions
-    - sql:               create the curl sql statements based on the sql creator
+    - sql:               create the crud sql statements based on the sql creator
     - overwrite:         declared functions that must be overwritten by the child objects
 
 
@@ -39,9 +39,9 @@
 
 */
 
-namespace cfg\helper;
+namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::DB . 'sql.php';
@@ -60,21 +60,21 @@ include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_par;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_par_type;
-use cfg\db\sql_type;
-use cfg\db\sql_type_list;
-use cfg\log\change;
-use cfg\log\change_action;
-use cfg\user\user;
-use cfg\user\user_message;
-use shared\enum\change_actions;
-use shared\enum\messages as msg_id;
-use shared\json_fields;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Exception;
 
 class db_id_object_non_sandbox extends db_object_seq_id
@@ -87,17 +87,15 @@ class db_id_object_non_sandbox extends db_object_seq_id
     /**
      * fill the vars with this db id object based on the given api json array
      * @param array $api_json the api array e.g. from the frontend with the word values that should be mapped
-     * @return user_message if the mapping is incomplete the human-readable message what happened and how to solve it
+     * @param user_message $msg if the mapping is incomplete the human-readable message what happened and how to solve it
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $api_json): user_message
+    function api_mapper(array $api_json, user_message $msg): bool
     {
-        $usr_msg = new user_message();
-
         if (array_key_exists(json_fields::ID, $api_json)) {
-            $this->set_id($api_json[json_fields::ID]);
+            $this->id = $api_json[json_fields::ID];
         }
-
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
 
@@ -119,11 +117,19 @@ class db_id_object_non_sandbox extends db_object_seq_id
     /**
      * set the vars of this object based on json string from the frontend object
      * @param string $api_json
-     * @return user_message
+     * @param user_message $msg ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function set_from_api(string $api_json): user_message
+    function set_from_api(string $api_json, user_message $msg): bool
     {
-        return $this->api_mapper(json_decode($api_json, true));
+        $decoded = json_decode($api_json, true);
+        $result = false;
+        if (is_array($decoded)) {
+            $result = $this->api_mapper($decoded, $msg);
+        } else {
+            log_err_msg('Invalid API JSON passed to ' . static::class . '->set_from_api', $msg);
+        }
+        return $result;
     }
 
 
@@ -152,15 +158,15 @@ class db_id_object_non_sandbox extends db_object_seq_id
      * @param string $key_name the name of the key as defined by object const
      * @return bool true if the object has been loaded
      */
-    function load_by_key(string $key, string $key_name): bool
+    function load_by_key(string $key, string $key_name, user_message $msg): bool
     {
         if ($this:: class == user::class) {
             if ($key_name == user::KEY_IP) {
-                return $this->load_by_ip($key);
+                return $this->load_by_ip($key, $msg);
             } elseif ($key_name == user::KEY_NAME) {
-                return $this->load_by_name($key);
+                return $this->load_by_name($key, $msg);
             } elseif ($key_name == user::KEY_EMAIL) {
-                return $this->load_by_email($key);
+                return $this->load_by_email($key, $msg);
             } else {
                 return false;
             }
@@ -177,23 +183,23 @@ class db_id_object_non_sandbox extends db_object_seq_id
     /**
      * delete the related db row and log the deletion
      *
-     * @param user $usr_req the user who has requested the deletion
-     * @return user_message if the deletion cannot be done the reason why for the user
+     * @param user_message $msg if the deletion cannot be done the reason why for the user
+     * @return bool true if everything has been fine
      */
-    function del(user $usr_req): user_message
+    function del(user_message $msg): bool
     {
-        $usr_msg = new user_message();
+        $usr = $msg->usr;
         $lib = new library();
         $class_name = $lib->class_to_name($this::class);
         if ($this->id() == 0) {
-            $usr_msg->add_id_with_vars(msg_id::ID_MISSING_FOR_DEL, [
+            $msg->add(msg_id::ID_MISSING_FOR_DEL, [
                 msg_id::VAR_CLASS_NAME => $class_name,
                 msg_id::VAR_NAME => $this->dsp_id()
             ]);
         } else {
             // refresh the object with the database to include all updates utils now
             $reloaded = false;
-            $reloaded_id = $this->load_by_id($this->id());
+            $reloaded_id = $this->load_by_id($this->id(), $msg);
             if ($reloaded_id != 0) {
                 $reloaded = true;
             }
@@ -202,7 +208,7 @@ class db_id_object_non_sandbox extends db_object_seq_id
                     $class_name . '->del',
                     'Reload of ' . $class_name . ' ' . $this->dsp_id()
                     . ' for deletion has failed.',
-                    (new Exception)->getTraceAsString(), $usr_req);
+                    (new Exception)->getTraceAsString(), $usr);
             } else {
                 log_debug('reloaded ' . $this->dsp_id());
                 // check if the object is still valid
@@ -210,35 +216,32 @@ class db_id_object_non_sandbox extends db_object_seq_id
                     log_warning('Delete failed',
                         $class_name . '->del',
                         'Delete failed, because it seems that the ' . $class_name . ' ' . $this->dsp_id()
-                        . ' has been deleted in the meantime.', (new Exception)->getTraceAsString(), $usr_req);
+                        . ' has been deleted in the meantime.', (new Exception)->getTraceAsString(), $usr);
                 } else {
-                    // TODO check if there are related log entries and if yes exclude it instead of delete
-                    $usr_msg->add($this->del_exe($usr_req));
+                    // TODO Prio 1 check if there are related log entries and if yes exclude it instead of delete
+                    $this->del_exe($msg);
                 }
             }
         }
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
     /**
      * delete the complete object (the calling function del must have checked that no one uses this object)
-     * @param user $usr_req the user who has requested the deletion
-     * @returns user_message the message that should be shown to the user if something went wrong or an empty string if everything is fine
+     * @param user_message $msg with the user who has requested the deletion and for the message that should be shown to the user if something went wrong or an empty string if everything is fine
+     * @returns bool true if everything is fine
      */
-    private function del_exe(user $usr_req): user_message
+    protected function del_exe(user_message $msg): bool
     {
         log_debug($this->dsp_id());
 
         global $db_con;
 
-        $usr_msg = new user_message();
-
         $sc = $db_con->sql_creator();
-        $qp = $this->sql_delete($sc, $usr_req, new sql_type_list([sql_type::LOG]));
-        $del_msg = $db_con->delete($qp, 'del and log ' . $this->dsp_id());
-        $usr_msg->add($del_msg);
+        $qp = $this->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG]));
+        $db_con->delete($qp, 'del and log ' . $this->dsp_id(), $msg);
 
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
 
@@ -250,36 +253,44 @@ class db_id_object_non_sandbox extends db_object_seq_id
      * create the sql statement to delete or exclude a named sandbox object e.g. word to the database
      *
      * @param sql_creator $sc with the target db_type set
-     * @param user $usr_req the user who has requested the deletion
+     * @param user_message $msg collect the messages for the user with the user set who has requested the deletion
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
-     * @return sql_par the SQL update statement, the name of the SQL statement and the parameter list
+     * @return sql_par|null the SQL update statement, the name of the SQL statement, and the parameter list
      */
     function sql_delete(
         sql_creator   $sc,
-        user          $usr_req,
+        user_message  $msg,
         sql_type_list $sc_par_lst = new sql_type_list()
-    ): sql_par
+    ): sql_par|null
     {
-        // clone the sql parameter list to avoid changing the given list
-        $sc_par_lst_used = clone $sc_par_lst;
-        // set the sql query type
-        $sc_par_lst_used->add(sql_type::DELETE);
-        // set the query name
-        $qp = $this->sql_common($sc, $sc_par_lst_used);
-        $sc->set_name($qp->name);
-        // delete the user overwrite
-        // but if the excluded user overwrites should be deleted the overwrites for all users should be deleted
-        if ($sc_par_lst_used->incl_log()) {
-            // log functions must always use named parameters
-            $sc_par_lst_used->add(sql_type::NAMED_PAR);
-            $qp = $this->sql_delete_and_log($sc, $qp, $usr_req, $sc_par_lst_used);
+        if ($this->can_delete($msg)) {
+            // clone the sql parameter list to avoid changing the given list
+            $sc_par_lst_used = clone $sc_par_lst;
+            // set the sql query type
+            $sc_par_lst_used->add(sql_type::DELETE);
+            // make the query name unique depending on the log entry
+            $ext = '';
+            if ($this::class == user::class) {
+                $ext = sql::NAME_SEP . $this->log_name_field();
+            }
+            // set the query name
+            $qp = $this->sql_common($sc, $sc_par_lst_used, $ext);
+            $sc->set_name($qp->name);
+            // delete the user overwrite
+            // but if the excluded user overwrites should be deleted the overwrites for all users should be deleted
+            if ($sc_par_lst_used->incl_log()) {
+                // log functions must always use named parameters
+                $sc_par_lst_used->add(sql_type::NAMED_PAR);
+                $qp = $this->sql_delete_and_log($sc, $qp, $msg->usr, $msg, $sc_par_lst_used);
+            } else {
+                $par_lst = [$this->id()];
+                $qp->sql = $sc->create_sql_delete($this->id_field(), $this->id(), $sc_par_lst_used);
+                $qp->par = $par_lst;
+            }
+            return $qp;
         } else {
-            $par_lst = [$this->id()];
-            $qp->sql = $sc->create_sql_delete($this->id_field(), $this->id(), $sc_par_lst_used);
-            $qp->par = $par_lst;
+            return null;
         }
-
-        return $qp;
     }
 
     /**
@@ -287,17 +298,18 @@ class db_id_object_non_sandbox extends db_object_seq_id
      * @param sql_par $qp the query parameter with the name already set
      * @param user $usr_req the user who has requested the deletion
      * @param sql_type_list $sc_par_lst
+     * @param user_message $msg to report a change log entry that cannot be written
      * @return sql_par
      */
     private function sql_delete_and_log(
         sql_creator   $sc,
         sql_par       $qp,
         user          $usr_req,
+        user_message  $msg,
         sql_type_list $sc_par_lst = new sql_type_list()
     ): sql_par
     {
-        global $cng_act_cac;
-        global $cng_fld_cac;
+        global $sys;
         $table_id = $sc->table_id($this::class);
 
         // set some var names to shorten the code lines
@@ -333,14 +345,14 @@ class db_id_object_non_sandbox extends db_object_seq_id
         // add the change_action_id if needed
         $fvt_lst_out->add_field(
             change_action::FLD_ID,
-            $cng_act_cac->id(change_actions::DELETE),
+            $sys->typ_lst->cng_act->id(change_actions::DELETE),
             sql_par_type::INT_SMALL);
 
         if ($key_fld != '') {
             // add the field_id of the field actually changed if needed
             $fvt_lst_out->add_field(
                 sql::FLD_LOG_FIELD_PREFIX . $key_fld,
-                $cng_fld_cac->id($table_id . $key_fld),
+                $sys->typ_lst->cng_fld->id($table_id . $key_fld),
                 sql_par_type::INT_SMALL);
 
             // add the db field value of the field actually changed if needed
@@ -354,18 +366,18 @@ class db_id_object_non_sandbox extends db_object_seq_id
         $sc_log = clone $sc;
         if ($key_fld != '') {
             $log = new change($usr_req);
-            $log->set_class($this::class);
-            $log->set_field($key_fld);
+            $log->set_class($this::class, $msg);
+            $log->set_field($key_fld, $msg);
             $log->old_value = $this->unique_value();
             $log->new_value = null;
-            $qp_log = $log->sql_insert(
-                $sc_log, $sc_par_lst_log, $ext . '_' . $key_fld, '', $key_fld, $id_val);
+            $qp_log = $log->sql_insert_log(
+                $sc_log, $msg, $sc_par_lst_log, $ext . '_' . $key_fld, '', $key_fld, $id_val);
         } else {
             $qp_log = new sql_par($this::class, $sc_par_lst);
             log_warning('No key found for the logging in db_id_object_non_sandbox::sql_delete_and_log');
         }
 
-        // TODO get the fields used in the change log sql from the sql
+        // TODO Prio 2 get the fields used in the change log sql from the sql
         $func_body_change .= ' ' . $qp_log->sql . ';';
 
         // add the row id of the standard table for user overwrites
@@ -406,14 +418,15 @@ class db_id_object_non_sandbox extends db_object_seq_id
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . ' (';
+        // make the query name unique depending on the log entry
+        $ext = '';
+        if ($this::class == user::class) {
+            $ext = sql::NAME_SEP . $this->log_name_field();
+        }
 
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp_func->name . $ext, $fvt_lst_out);
     }
 
     /**
@@ -443,15 +456,15 @@ class db_id_object_non_sandbox extends db_object_seq_id
      * overwrite
      */
 
-    function load_by_ip(string $ip): bool
+    function load_by_ip(string $ip, user_message $msg): bool
     {
-        log_err('load_by_ip used but not overwritten in ' . $this::class);
+        log_err_msg('load_by_ip used but not overwritten in ' . $this::class, $msg);
         return false;
     }
 
-    function load_by_email(string $email): bool
+    function load_by_email(string $email, user_message $msg): bool
     {
-        log_err('load_by_email used but not overwritten in ' . $this::class);
+        log_err_msg('load_by_email used but not overwritten in ' . $this::class, $msg);
         return false;
     }
 
@@ -461,18 +474,16 @@ class db_id_object_non_sandbox extends db_object_seq_id
         return false;
     }
 
-    function import_mapper_user(
-        array       $in_ex_json,
-        user        $usr_req,
-        data_object $dto = null,
-        object      $test_obj = null
-    ): user_message
+    function import_mapper(
+        array        $in_ex_json,
+        user_message $msg,
+        ?data_object $dto = null
+    ): bool
     {
-        $msg = 'import_mapper_user used but not overwritten in ' . $this::class;
-        log_err($msg);
-        $usr_msg = new user_message();
-        $usr_msg->add_message_text($msg);
-        return $usr_msg;
+        $msg_txt = 'import_mapper used but not overwritten in ' . $this::class;
+        log_err_reported($msg_txt);
+        $msg->add_message_text($msg_txt);
+        return $msg->is_ok();
     }
 
 }

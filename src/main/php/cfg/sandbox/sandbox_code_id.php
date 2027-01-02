@@ -2,8 +2,8 @@
 
 /*
 
-    cfg/sandbox/sandbox_named_code_id.php - superclass for handling objects with a code id
-    -------------------------------------
+    cfg/sandbox/sandbox_code_id.php - superclass for handling objects with a code id
+    -------------------------------
 
     This superclass adds the code_id handling to named classes words, formula, ...
 
@@ -43,12 +43,13 @@
 
 */
 
-namespace cfg\sandbox;
+namespace Zukunft\ZukunftCom\main\php\cfg\sandbox;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_typed.php';
 
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_creator.php';
@@ -56,34 +57,47 @@ include_once paths::DB . 'sql_field_type.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_type_list.php';
+include_once paths::EXPORT . 'export_type_list.php';
+include_once paths::MODEL_HELPER . 'combine_named.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
+include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
+include_once paths::SHARED_HELPER . 'IdObject.php';
+include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_field_type;
-use cfg\db\sql_par;
-use cfg\db\sql_par_field_list;
-use cfg\db\sql_type_list;
-use cfg\helper\data_object;
-use cfg\helper\db_object_seq_id;
-use cfg\log\change;
-use cfg\user\user;
-use cfg\user\user_message;
-use shared\enum\messages as msg_id;
-use shared\helper\CombineObject;
-use shared\types\api_type_list;
-use shared\json_fields;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 
 class sandbox_code_id extends sandbox_typed
 {
@@ -94,7 +108,7 @@ class sandbox_code_id extends sandbox_typed
 
     // database field to select single object used by the system
     // without using the type that can potentially select more than one object
-    private ?string $code_id;
+    public ?string $code_id;
 
 
     /*
@@ -103,10 +117,11 @@ class sandbox_code_id extends sandbox_typed
 
     /**
      * reset the object vars e.g. to detect the vars changed by the api versus the db value
+     * @param bool $keep_user set to true to keep the original user
      */
-    function reset(): void
+    function reset(bool $keep_user = false): void
     {
-        parent::reset();
+        parent::reset($keep_user);
         $this->code_id = null;
     }
 
@@ -119,23 +134,26 @@ class sandbox_code_id extends sandbox_typed
      * @param bool $allow_usr_protect false for using the standard protection settings for the default object used for all users
      * @param string $id_fld the name of the id field as set in the child class
      * @param string $name_fld the name of the name field as set in the child class
-     * @return bool true if the word is loaded and valid
+     * @param string $type_fld the name of the type field as defined in this child class
+     * @return bool true if this object is loaded and valid
      */
     function row_mapper_sandbox(
-        ?array $db_row,
-        bool   $load_std = false,
-        bool   $allow_usr_protect = true,
-        string $id_fld = '',
-        string $name_fld = ''
+        ?array       $db_row,
+        user_message $msg,
+        bool         $load_std = false,
+        bool         $allow_usr_protect = true,
+        string       $id_fld = '',
+        string       $name_fld = '',
+        string       $type_fld = ''
     ): bool
     {
-        $result = parent::row_mapper_sandbox($db_row, $load_std, $allow_usr_protect, $id_fld, $name_fld);
+        $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
         if ($result) {
-            if (array_key_exists(sql_db::FLD_CODE_ID, $db_row)) {
-                $this->set_code_id_db($db_row[sql_db::FLD_CODE_ID]);
+            if (array_key_exists(fields::FLD_CODE_ID, $db_row)) {
+                $this->set_code_id_db($db_row[fields::FLD_CODE_ID]);
             }
         }
-        return $result;
+        return $msg->is_ok();
     }
 
     /**
@@ -144,17 +162,22 @@ class sandbox_code_id extends sandbox_typed
      * so mapping the code id is only allowed if the code id is empty
      *
      * @param array $api_json an api json message
-     * @return user_message ok or a warning e.g. if the server version does not match
+     * @param user_message ok or a warning e.g. if the server version does not match
+     * @return bool true if the mapping has been completed successfully
      */
-    function api_mapper(array $api_json): user_message
+    function api_mapper(array $api_json, user_message $msg): bool
     {
-        $usr_msg = parent::api_mapper($api_json);
-        if ($this->code_id() == null) {
-            if (array_key_exists(json_fields::CODE_ID, $api_json)) {
-                $this->set_code_id_db($api_json[json_fields::CODE_ID]);
-            }
+        parent::api_mapper($api_json, $msg);
+        // the code id links a database row to system program code, so only a system / developer user
+        // may set it - route through the privilege-checked set_code_id (not the raw set_code_id_db)
+        // so a normal user's request is refused and reported on $usr_msg, matching import_mapper. the
+        // previous `if (get_code_id() == null)` guard was always true for a new (POST) object, which
+        // let any user plant an arbitrary code_id. the null-user guard fails closed if no requesting
+        // user is set on the message
+        if (array_key_exists(json_fields::CODE_ID, $api_json) and $msg->usr != null) {
+            $this->set_code_id($api_json[json_fields::CODE_ID], $msg);
         }
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
 
@@ -163,27 +186,25 @@ class sandbox_code_id extends sandbox_typed
      * set the code id only if the requesting user is allowed to
      *
      * @param array $in_ex_json an array with the data of the json object
-     * @param user $usr_req the user who has initiated the import mainly used to add tge code id to the database
+     * @param user_message $msg to enrich with warnings, problems and solutions including the user who has initiated the import mainly used to add tge code id to the database
      * @param data_object|null $dto cache of the objects imported until now for the primary references
-     * @param object|null $test_obj if not null the unit test object to get a dummy seq id
-     * @return user_message the status of the import and if needed the error messages that should be shown to the user
+     * @return bool true if everything was fine
      */
-    function import_mapper_user(
-        array       $in_ex_json,
-        user        $usr_req,
-        data_object $dto = null,
-        object      $test_obj = null
-    ): user_message
+    function import_mapper(
+        array        $in_ex_json,
+        user_message $msg,
+        ?data_object $dto = null
+    ): bool
     {
-        $usr_msg = parent::import_mapper($in_ex_json, $dto, $test_obj);
+        parent::import_mapper($in_ex_json, $msg, $dto);
 
         if (key_exists(json_fields::CODE_ID, $in_ex_json)) {
             if ($in_ex_json[json_fields::CODE_ID] <> '') {
-                $this->set_code_id($in_ex_json[json_fields::CODE_ID], $usr_req);
+                $this->set_code_id($in_ex_json[json_fields::CODE_ID], $msg);
             }
         }
 
-        return $usr_msg;
+        return $msg->is_ok();
     }
 
 
@@ -194,16 +215,19 @@ class sandbox_code_id extends sandbox_typed
     /**
      * create an array for the api json creation
      * differs from the export array by using the internal id instead of the names
-     * @param api_type_list $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param api_type_list|array $typ_lst configuration for the api message e.g. if phrases should be included
+     * @param user_message $msg to collect the mapping problems for the requesting user
      * @param user|null $usr the user for whom the api message should be created which can differ from the session user
      * @return array the filled array used to create the api json message to the frontend
      */
-    function api_json_array(api_type_list $typ_lst, user|null $usr = null): array
+    function api_json_array(api_type_list|array $typ_lst, user_message $msg, user|null $usr = null): array
     {
-        $vars = parent::api_json_array($typ_lst, $usr);
+        $vars = parent::api_json_array($typ_lst, $msg, $usr);
         // the code id is included in the api message towards the frontend
         // but not overwritten via api message
-        $vars[json_fields::CODE_ID] = $this->code_id();
+        if ($this->get_code_id() != null) {
+            $vars[json_fields::CODE_ID] = $this->get_code_id();
+        }
         return $vars;
     }
 
@@ -214,15 +238,17 @@ class sandbox_code_id extends sandbox_typed
 
     /**
      * create an array with the export json fields
+     * @param user_message $msg to collect the export errors
+     * @param export_type_list|array $exp_typ define the export format
      * @param bool $do_load true if any missing data should be loaded while creating the array
      * @return array with the json fields
      */
-    function export_json(bool $do_load = true): array
+    function export_json(user_message $msg, export_type_list|array $exp_typ = [], bool $do_load = true): array
     {
-        $vars = parent::export_json($do_load);
+        $vars = parent::export_json($msg, $exp_typ, $do_load);
         // include the code id in the api message so that the frontend can execute some behavior
-        if ($this->code_id() != '' and $this->code_id() != null) {
-            $vars[json_fields::CODE_ID] = $this->code_id();
+        if ($this->get_code_id() != '' and $this->get_code_id() != null) {
+            $vars[json_fields::CODE_ID] = $this->get_code_id();
         }
         return $vars;
     }
@@ -236,24 +262,25 @@ class sandbox_code_id extends sandbox_typed
      * set the unique id to select a single word by the program
      *
      * @param string|null $code_id the unique key to select a word used by the system e.g. for the system or configuration
-     * @param user $usr the user who has requested the change
-     * @return user_message warning message for the user if the permissions are missing
+     * @param user_message $msg with the requesting user; enriched with a warning if the permission is missing
+     * @return bool true if the code id has been set, false if the requesting user is not permitted
      */
-    function set_code_id(?string $code_id, user $usr): user_message
+    function set_code_id(?string $code_id, user_message $msg): bool
     {
-        $usr_msg = new user_message();
-        if ($usr->can_set_code_id()) {
+        $result = false;
+        if ($msg->usr->can_set_code_id()) {
             $this->code_id = $code_id;
+            $result = true;
         } else {
             $lib = new library();
-            $usr_msg->add_id_with_vars(msg_id::NOT_ALLOWED_TO, [
-                msg_id::VAR_USER_NAME => $usr->name(),
-                msg_id::VAR_USER_PROFILE => $usr->profile_code_id(),
-                msg_id::VAR_NAME => sql_db::FLD_CODE_ID,
+            $msg->add(msg_id::NOT_ALLOWED_TO, [
+                msg_id::VAR_USER_NAME => $msg->usr->name(),
+                msg_id::VAR_USER_PROFILE => $msg->usr->profile_code_id(),
+                msg_id::VAR_NAME => fields::FLD_CODE_ID,
                 msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class)
             ]);
         }
-        return $usr_msg;
+        return $result;
     }
 
     /**
@@ -268,7 +295,7 @@ class sandbox_code_id extends sandbox_typed
     /**
      * @return string|null the unique key or null if the word is not used by the system
      */
-    function code_id(): ?string
+    function get_code_id(): ?string
     {
         return $this->code_id;
     }
@@ -283,13 +310,13 @@ class sandbox_code_id extends sandbox_typed
      * @param string $code_id the code id of the word, triple, source, formula, view or component
      * @return int the id of the object found and zero if nothing is found
      */
-    function load_by_code_id(string $code_id): int
+    function load_by_code_id(string $code_id, user_message|Message $msg): int
     {
         global $db_con;
 
         log_debug($code_id);
         $qp = $this->load_sql_by_code_id($db_con->sql_creator(), $code_id);
-        return parent::load($qp);
+        return parent::load($qp, $msg);
     }
 
 
@@ -302,16 +329,125 @@ class sandbox_code_id extends sandbox_typed
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $code_id the code id of the source
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_by_code_id(sql_creator $sc, string $code_id): sql_par
     {
-        $qp = $this->load_sql($sc, sql_db::FLD_CODE_ID);
-        $sc->add_where(sql_db::FLD_CODE_ID, $code_id);
+        $qp = $this->load_sql($sc, fields::FLD_CODE_ID);
+        $sc->add_where(fields::FLD_CODE_ID, $code_id);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
 
         return $qp;
+    }
+
+
+    /*
+     * info
+     */
+
+    /**
+     * Create an object where only the vars are set
+     * where the var of this object differs from the var of the given object.
+     *
+     * @param sandbox_code_id|CombineObject|db_object_seq_id $std_obj the norm object as saved in the database
+     * @param sandbox_code_id|CombineObject|db_object_seq_id $result empty clone of the target user object
+     * @return sandbox_code_id|CombineObject|db_object_seq_id the object where only the vars are set that are changed compared to the given $obj
+     */
+    function delta(
+        sandbox_code_id|CombineObject|db_object_seq_id $std_obj,
+        sandbox_code_id|CombineObject|db_object_seq_id $result
+    ): sandbox_code_id|CombineObject|db_object_seq_id
+    {
+        parent::delta($std_obj, $result);
+        if ($std_obj->code_id !== $this->code_id) {
+            $result->code_id = $this->code_id;
+        }
+        return $result;
+    }
+
+    /**
+     * avoid duplicates
+     * * if any of the unit keys of the object matches true is returned
+     * @param sandbox_code_id|combine_named|type_object|sandbox|null $obj_to_check the filled object that might be the same as this object
+     * @return bool true if the given object is exactly the same as this object and the two objects can be merged
+     */
+    function is_similar(sandbox_code_id|combine_named|type_object|sandbox|null $obj_to_check): bool
+    {
+        $result = parent::is_similar($obj_to_check);
+        if ($this::class == $obj_to_check::class) {
+            if (in_array($this::class, def::CODE_ID_CLASSES)) {
+                if ($this->code_id == $obj_to_check->code_id
+                    or $obj_to_check->code_id === null) {
+                    $result = true;
+                }
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * can merge
+     * check that the given object is by all unique keys the same as the actual object
+     * handles the special case that for each formula a corresponding word is created (which needs to be checked if this is really needed)
+     * so if a formula word "millions" is different from the standard word "millions" because the formula word "millions" is representing a formula which should not be combined
+     * in short: if two objects are the same by this definition, they are supposed to be merged
+     * @param sandbox_code_id|combine_named|type_object|sandbox $obj_to_check the filled object that might be the same as this object
+     * @return bool true if the given object is exactly the same as this object and the two objects can be merged
+     */
+    function is_same(sandbox_code_id|combine_named|type_object|sandbox $obj_to_check): bool
+    {
+        $result = parent::is_same($obj_to_check);
+        if ($this::class == $obj_to_check::class) {
+            if (in_array($this::class, def::CODE_ID_CLASSES)) {
+                if ($this->code_id != $obj_to_check->code_id
+                    and $obj_to_check->code_id !== null) {
+                    $result = false;
+                }
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * create human-readable messages of the differences between the objects
+     * @param sandbox|CombineObject|db_object_seq_id $obj which might be different to this sandbox object
+     * @param bool $ex_def if true exluding differences in fields with a defualt value like the type
+     * @return user_message the human-readable messages of the differences between the sandbox objects
+     */
+    function diff_msg(sandbox|CombineObject|db_object_seq_id $obj, bool $ex_def = false): user_message
+    {
+        $msg = parent::diff_msg($obj, $ex_def);
+        if ($this->get_code_id() != $obj->get_code_id()) {
+            $lib = new library();
+            $msg->add(msg_id::DIFF_CODE_ID, [
+                msg_id::VAR_NAME => $obj->get_code_id(),
+                msg_id::VAR_NAME_CHK => $this->get_code_id(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
+                msg_id::VAR_SANDBOX_NAME => $this->name(),
+            ]);
+        }
+        return $msg;
+    }
+
+    /**
+     * check if the named object in the database needs to be updated
+     * is expected to be similar to the diff_msg function
+     * @param sandbox|CombineObject|IdObject $db_obj the word as saved in the database
+     * @param user_message $msg to collect the messages
+     * @return bool true if this word has infos that should be saved in the database
+     */
+    function needs_db_update(sandbox|CombineObject|IdObject $db_obj, user_message $msg): bool
+    {
+        $result = parent::needs_db_update($db_obj, $msg);
+        if ($this->code_id != null) {
+            if ($this->get_code_id() != $db_obj->get_code_id()) {
+                $result = true;
+            }
+        }
+        return $result;
     }
 
 
@@ -331,53 +467,14 @@ class sandbox_code_id extends sandbox_typed
      */
     function fill(sandbox|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
-        $usr_msg = parent::fill($obj, $usr_req);
-        if ($obj->code_id() != null) {
-            $usr_msg->add($this->set_code_id($obj->code_id(), $usr_req));
+        $msg = parent::fill($obj, $usr_req);
+        // without the check of set_code_id, because the code id of the given object is the stored one or one that
+        // its import has already checked, so taking it over is no change of the code id e.g. if a normal user
+        // changes only the description of a source with a code id
+        if ($this->get_code_id() === null and $obj->get_code_id() != null) {
+            $this->set_code_id_db($obj->get_code_id());
         }
-        return $usr_msg;
-    }
-
-
-    /*
-     * info
-     */
-
-    /**
-     * create human-readable messages of the differences between the objects
-     * @param sandbox|CombineObject|db_object_seq_id $obj which might be different to this sandbox object
-     * @return user_message the human-readable messages of the differences between the sandbox objects
-     */
-    function diff_msg(sandbox|CombineObject|db_object_seq_id $obj): user_message
-    {
-        $usr_msg = parent::diff_msg($obj);
-        if ($this->code_id() != $obj->code_id()) {
-            $lib = new library();
-            $usr_msg->add_id_with_vars(msg_id::DIFF_CODE_ID, [
-                msg_id::VAR_NAME => $obj->code_id(),
-                msg_id::VAR_NAME_CHK => $this->code_id(),
-                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class),
-                msg_id::VAR_SANDBOX_NAME => $this->name(),
-            ]);
-        }
-        return $usr_msg;
-    }
-
-    /**
-     * check if the named object in the database needs to be updated
-     * is expected to be similar to the diff_msg function
-     * @param sandbox|sandbox_link|CombineObject|db_object_seq_id $db_obj the word as saved in the database
-     * @return bool true if this word has infos that should be saved in the database
-     */
-    function needs_db_update(sandbox|sandbox_link|CombineObject|db_object_seq_id $db_obj): bool
-    {
-        $result = parent::needs_db_update($db_obj);
-        if ($this->code_id != null) {
-            if ($this->code_id() != $db_obj->code_id()) {
-                $result = true;
-            }
-        }
-        return $result;
+        return $msg;
     }
 
 
@@ -396,7 +493,7 @@ class sandbox_code_id extends sandbox_typed
         return array_merge(
             parent::db_fields_all(),
             [
-                sql_db::FLD_CODE_ID,
+                fields::FLD_CODE_ID,
             ]
         );
     }
@@ -404,35 +501,37 @@ class sandbox_code_id extends sandbox_typed
     /**
      * add the code id field to the list of changed fields if the code_id has been changed
      *
-     * @param sandbox_code_id|sandbox $sbx the same named sandbox as this to compare which fields have been changed
+     * @param sandbox_code_id|db_object_seq_id $obj the same named sandbox as this to compare which fields have been changed
+     * @param user_message $msg the user message object that collects any issues during the sql creation
      * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
      * @return sql_par_field_list with the field names of the object and any child object
      */
     function db_fields_changed(
-        sandbox_code_id|sandbox $sbx,
-        sql_type_list           $sc_par_lst = new sql_type_list()
+        sandbox_code_id|db_object_seq_id $obj,
+        user_message                     $msg,
+        sql_type_list                    $sc_par_lst = new sql_type_list()
     ): sql_par_field_list
     {
-        global $cng_fld_cac;
+        global $sys;
 
         $sc = new sql_creator();
         $do_log = $sc_par_lst->incl_log();
-        $table_id = $sc->table_id($this::class);
+        $table_id = $sc->table_id($this::class, $sc_par_lst);
 
-        $lst = parent::db_fields_changed($sbx, $sc_par_lst);
-        if ($sbx->code_id <> $this->code_id) {
+        $lst = parent::db_fields_changed($obj, $msg, $sc_par_lst);
+        if ($this->save_code_id($obj->code_id, $this->code_id, $msg)) {
             if ($do_log) {
                 $lst->add_field(
-                    sql::FLD_LOG_FIELD_PREFIX . sql_db::FLD_CODE_ID,
-                    $cng_fld_cac->id($table_id . sql_db::FLD_CODE_ID),
+                    sql::FLD_LOG_FIELD_PREFIX . fields::FLD_CODE_ID,
+                    $sys->typ_lst->cng_fld->id($table_id . fields::FLD_CODE_ID),
                     change::FLD_FIELD_ID_SQL_TYP
                 );
             }
             $lst->add_field(
-                sql_db::FLD_CODE_ID,
+                fields::FLD_CODE_ID,
                 $this->code_id,
                 sql_field_type::CODE_ID,
-                $sbx->code_id
+                $obj->code_id
             );
         }
         return $lst;

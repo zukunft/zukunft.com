@@ -30,7 +30,9 @@
 
 */
 
-namespace shared\helper;
+namespace Zukunft\ZukunftCom\main\php\shared\helper;
+
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 
 class IdObject
 {
@@ -42,7 +44,21 @@ class IdObject
     // database fields that are used in all model objects
     // the database id is the unique prime key
     // is private because some objects like group have a complex id which needs a id() function
-    private int $id;
+    public int $id {
+        // get @return int the database id which is not 0 if the object has been saved
+        // the internal null value is used to detect if database saving has been tried
+        get {
+            return $this->id;
+        }
+        // set the unique database id of a database object
+        // @param int $id used in the row mapper and to set a dummy database id for unit tests
+        set {
+            $this->id = $value;
+            $this->set_modified();
+        }
+    }
+    // true if the database entry needs to be updated
+    private bool $modified = true;
 
 
     /*
@@ -54,39 +70,88 @@ class IdObject
      */
     function __construct()
     {
-        $this->set_id(0);
+        $this->id = 0;
+        $this->modified = true;
     }
 
     /**
      * reset the vars of this object
      * used to search for the standard object, because the search is word, value, formula or ... specific
+     * @param bool $keep_user set to true to keep the original user for sandbox objects
      */
-    function reset(): void
+    function reset(bool $keep_user = false): void
     {
-        $this->set_id(0);
+        $this->id = 0;
+        $this->modified = true;
     }
 
+    /**
+     * clone this object and all linked objects
+     * @return $this a complete clone including a clone of all child objects
+     */
+    function clone_all(): IdObject
+    {
+        return clone $this;
+    }
+
+    /**
+     * create an almost empty clone of the object
+     * if the object has an owner, keep the owner upon request
+     *
+     * @return $this a clone with all vars empty except the user if requested
+     */
+    function clone_reset(bool $keep_user = false): IdObject
+    {
+        $obj_cpy = clone $this;
+        $obj_cpy->reset($keep_user);
+        return $obj_cpy;
+    }
 
     /*
      * set and get
      */
 
     /**
-     * set the unique database id of a database object
-     * @param int $id used in the row mapper and to set a dummy database id for unit tests
-     */
-    function set_id(int $id): void
-    {
-        $this->id = $id;
-    }
-
-    /**
+     * the id as a function to be able to overwrite the function in combine objects like phrase or term
      * @return int the database id which is not 0 if the object has been saved
      * the internal null value is used to detect if database saving has been tried
      */
     function id(): int
     {
         return $this->id;
+    }
+
+
+    /*
+     * modify
+     */
+
+    /**
+     * check if the object in the database needs to be updated
+     *
+     * @param IdObject $db_obj e.g. the word as saved in the database
+     * @param user_message $msg to collect the messages
+     * @return bool true if this object has infos that should be saved in the database
+     */
+    function needs_db_update(IdObject $db_obj, user_message $msg): bool
+    {
+        return $this->modified;
+    }
+
+    /**
+     * TODO Prio 2 to be called once by all child setter hooks
+     */
+    function set_modified(): void
+    {
+        $this->modified = true;
+    }
+
+    /**
+     * reset the modified flag e.g. after the object has been filled based on a database row
+     */
+    function unset_modified(): void
+    {
+        $this->modified = false;
     }
 
 }

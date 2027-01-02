@@ -30,10 +30,11 @@
 
 */
 
-namespace cfg\view;
+namespace Zukunft\ZukunftCom\main\php\cfg\view;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
@@ -41,18 +42,28 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::DB . 'sql_par_type.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_VIEW . 'view_list.php';
+include_once paths::MODEL_VIEW . 'view_relation_list.php';
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
+include_once paths::SHARED . 'url_var.php';
 
-use cfg\db\sql;
-use cfg\db\sql_creator;
-use cfg\db\sql_db;
-use cfg\db\sql_par;
-use cfg\db\sql_par_type;
-use cfg\helper\type_list;
-use cfg\user\user;
-use shared\const\views as view_shared;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
+use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\views as view_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 class view_sys_list extends type_list
 {
@@ -84,7 +95,7 @@ class view_sys_list extends type_list
     /**
      * @return user the person who wants to see the phrases
      */
-    function user(): user
+    function get_user(): user
     {
         return $this->usr;
     }
@@ -97,42 +108,99 @@ class view_sys_list extends type_list
     /**
      * force to reload the list of views from the database that have a used code id
      * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
+     * @param user_message $msg to collect the load warnings for the user
      * @param string $class the database name in this case view just for compatibility reasons
      * @return array the list of views used by the system
      */
-    protected function load_list(sql_db $db_con, string $class): array
+    protected function load_list(sql_db $db_con, user_message $msg, string $class): array
     {
         $this->reset();
         $sc = $db_con->sql_creator();
         $qp = $this->load_sql_list($sc);
-        $db_lst = $db_con->get($qp);
+        $db_lst = $db_con->get($qp, $msg, 'system view list');
+        $msk_lst = [];
         if ($db_lst != null) {
             foreach ($db_lst as $db_row) {
                 $msk = new view($this->usr);
-                $msk->row_mapper_sandbox($db_row);
-                $msk->load_components($db_con);
-                $this->add($msk);
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($msk->row_mapper_sandbox($db_row, $row_msg)) {
+                    $msk_lst[] = $msk;
+                }
+                $msg->merge($row_msg);
             }
         }
+        // the component links and the components of all system views are loaded with one query each
+        // instead of two queries per view and then split into the list of each view
+        $all_lnk = new component_link_list($this->usr);
+        $ids = array_map(fn(view $msk) => $msk->id(), $msk_lst);
+        if ($ids != [] and $all_lnk->load_by_view_ids($ids, $msg, $db_con)) {
+            $all_lnk->load_components($msg, $db_con);
+        }
+        // the same for the view relations, which name e.g. the editor of a view
+        $all_mrl = new view_relation_list($this->usr);
+        if ($ids != []) {
+            $all_mrl->load_by_parent_ids($ids, $msg, $db_con);
+        }
+        foreach ($msk_lst as $msk) {
+            $msk->cmp_lnk_lst = $all_lnk->by_view_id($msk->id());
+            $msk->editor_id = $all_mrl->editor_id($msk->id());
+            $this->add($msk);
+        }
+        // the time of this message is the component load of all system views
+        log_debug('components of ' . count($this->lst()) . ' system views loaded', url_var::DEBUG_LEVEL_DB_READ);
         return $this->lst();
     }
 
     /**
      * set the SQL query parameters to load a list of views from the database that have a used code id
      * @param sql_creator $sc with the target db_type set
-     * @return sql_par the SQL statement, the name of the SQL statement and the parameter list
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
     function load_sql_list(sql_creator $sc): sql_par
     {
         $this->reset();
-        $dsp_lst = new view_list($this->usr);
-        $qp = $dsp_lst->load_sql($sc, 'sys_views');
+        $msk_lst = new view_list($this->usr);
+        $qp = $msk_lst->load_sql($sc, 'sys_views');
         $sc->set_name($qp->name);
-        $msk = new view($this->user());
+        $msk = new view($this->get_user());
         $sc->set_id_field($msk->id_field());
-        $sc->add_where(sql_db::FLD_CODE_ID, '', sql_par_type::NOT_NULL);
-        $sc->set_order(view_db::FLD_ID);
+        $sc->add_where(fields::FLD_CODE_ID, '', sql_par_type::NOT_NULL);
+        $sc->set_order(view_fields::FLD_ID);
         $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
+     * read only the code ids of the system views, i.e. without the components that load_list adds to each view
+     * @param sql_db $db_con the open database connection
+     * @param user_message $msg to report a problem of the load
+     * @return array the code id of each system view by its database id
+     */
+    function load_code_ids(sql_db $db_con, user_message $msg): array
+    {
+        $qp = $this->load_sql_code_ids($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'system view code ids');
+        return array_column($db_rows === false ? [] : $db_rows, fields::FLD_CODE_ID, view_fields::FLD_ID);
+    }
+
+    /**
+     * set the SQL query parameters to load only the id and the code id of the system views,
+     * which are the only fields of a view that the cache user of the database can read
+     * @param sql_creator $sc with the target db_type set
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_code_ids(sql_creator $sc): sql_par
+    {
+        $sc->set_class(view::class);
+        $qp = new sql_par(self::class);
+        $qp->name .= 'code_ids';
+        $sc->set_name($qp->name);
+        $sc->set_fields([view_fields::FLD_ID, fields::FLD_CODE_ID]);
+        $sc->add_where(fields::FLD_CODE_ID, '', sql_par_type::NOT_NULL);
+        $sc->set_order(view_fields::FLD_ID);
+        // the view name would be added with the id
+        $qp->sql = $sc->sql(has_id: false);
         $qp->par = $sc->get_par();
         return $qp;
     }
@@ -140,12 +208,12 @@ class view_sys_list extends type_list
     /**
      * overwrite the general user sys list load function to keep the link to the table sys capsuled
      * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
-     * @return bool true if load was successful
+     * @return bool true if a load was successful
      */
-    function load(sql_db $db_con, string $class = view::class): bool
+    function load(sql_db $db_con, user_message $msg, string $class = view::class): bool
     {
         $result = false;
-        $this->set_lst($this->load_list($db_con, $class));
+        $this->set_lst($this->load_list($db_con, $msg, $class));
         if ($this->count() > 0) {
             $result = true;
         }
@@ -159,9 +227,9 @@ class view_sys_list extends type_list
     {
         parent::load_dummy();
         $msk = new view($this->usr);
-        $msk->set_id(2);
-        $msk->set_name(view_shared::WORD);
-        $msk->set_code_id_db(view_shared::WORD_CODE_ID);
+        $msk->id = 2;
+        $msk->set_name(view_shared::WORD_NAME);
+        $msk->set_code_id_db(view_shared::WORD);
         $this->add($msk);
     }
 
@@ -170,7 +238,7 @@ class view_sys_list extends type_list
      */
     function default_id(): int
     {
-        return parent::id(view_shared::WORD);
+        return parent::id(view_shared::WORD_NAME);
     }
 
 }

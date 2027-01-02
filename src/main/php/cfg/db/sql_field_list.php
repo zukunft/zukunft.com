@@ -8,9 +8,9 @@
     The list of the parameters used for one query or function on order of usage
     unit by field name AND value
 
-    TODO add function that returns either the name e.g._word_id or the placeholder e.g. $3 / ?
+    TODO Prio 2 add function that returns either the name e.g._word_id or the placeholder e.g. $3 / ?
 
-    TODO add a sql_where_list, which contains
+    TODO Prio 2 add a sql_where_list, which contains
         the name or letter of the table
         name of the db field
         assign type ( = / in / AND / OR / ... )
@@ -41,15 +41,15 @@
 
 */
 
-namespace cfg\db;
+namespace Zukunft\ZukunftCom\main\php\cfg\db;
 
-use cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'sql_field.php';
 include_once paths::SHARED . 'library.php';
 
 use DateTime;
-use shared\library;
+use Zukunft\ZukunftCom\main\php\shared\library;
 
 class sql_field_list
 {
@@ -87,6 +87,27 @@ class sql_field_list
         $fvt->value = $value;
         $fvt->type = $type;
         $this->add($fvt);
+    }
+
+    /**
+     * insert a field at the given position e.g. because mysql needs the values in the order of the sql text
+     *
+     * @param int $pos the position of the new field starting with zero
+     * @param string $name the name of the field or empty for a repeated parameter
+     * @param string|int|float|DateTime|null $value the value of the new field
+     * @param sql_par_type $type the sql type of the new field
+     * @return void
+     */
+    function insert_field(
+        int                            $pos,
+        string                         $name,
+        string|int|float|DateTime|null $value,
+        sql_par_type                   $type
+    ): void
+    {
+        $this->add_field($name, $value, $type);
+        $fvt = array_pop($this->lst);
+        array_splice($this->lst, $pos, 0, [$fvt]);
     }
 
     /**

@@ -1,0 +1,156 @@
+{
+    "version": "0.0.3",
+    "data_version": "0.0.1",
+    "time": "2026-12-23T18:10:00+00:00",
+    "description": "the data of the real users of the zukunft.com 0.0.2 database",
+    "words": [
+        {
+            "name": "Net Capital Expenditure"
+        },
+        {
+            "name": "Unilever"
+        },
+        {
+            "name": "EUR"
+        },
+        {
+            "name": "million",
+            "plural": "millions"
+        },
+        {
+            "name": "2015"
+        },
+        {
+            "name": "2016"
+        },
+        {
+            "name": "Research and development costs"
+        },
+        {
+            "name": "Marketing and administration expenses"
+        },
+        {
+            "name": "Operating profit (reported)"
+        },
+        {
+            "name": "Sales"
+        }
+    ],
+    "sources": [
+        {
+            "name": "Unilever Charts",
+            "url": "https://www.unilever.com/Images/charts-2007-2016_tcm244-498745_en.pdf"
+        }
+    ],
+    "values": [
+        {
+            "words": [
+                "Sales",
+                "Unilever",
+                "EUR",
+                "million",
+                "2015"
+            ],
+            "number": "53272"
+        },
+        {
+            "words": [
+                "Sales",
+                "Unilever",
+                "EUR",
+                "million",
+                "Operating profit (reported)"
+            ],
+            "number": "7515",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Operating profit (reported)",
+                "2016"
+            ],
+            "number": "7801",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Operating profit (reported)",
+                "2015"
+            ],
+            "number": "7515",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Marketing and administration expenses",
+                "2016"
+            ],
+            "number": "8003",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Marketing and administration expenses",
+                "2015"
+            ],
+            "number": "8003",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Research and development costs",
+                "2016"
+            ],
+            "number": "978",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Research and development costs",
+                "2015"
+            ],
+            "number": "1055",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Net Capital Expenditure",
+                "2016"
+            ],
+            "number": "1878",
+            "source": "Unilever Charts"
+        },
+        {
+            "words": [
+                "Unilever",
+                "EUR",
+                "million",
+                "Net Capital Expenditure",
+                "2015"
+            ],
+            "number": "2074",
+            "source": "Unilever Charts"
+        }
+    ]
+}

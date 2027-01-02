@@ -1,0 +1,9 @@
+GET
+http://localhost/http/view.php?id=343&m=3&z=0
+/http/view.php?id=343&m=3&z=0
+/http/view.php?id=343&mask_id=word_default&step=no&
+{
+    "id": "343",
+    "mask_id": "word_default",
+    "step": "no"
+}

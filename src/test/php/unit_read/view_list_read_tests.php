@@ -30,65 +30,93 @@
 
 */
 
-namespace unit_read;
+namespace Zukunft\ZukunftCom\test\php\unit_read;
 
-use cfg\view\view_list;
-use shared\library;
-use shared\const\views;
-use test\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_list;
+use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class view_list_read_tests
 {
 
     function run(test_cleanup $t): void
     {
+        global $sys;
 
-        global $usr;
+        $msg = new user_message();
+
         $lib = new library();
 
         // init
         $t->name = 'view list read db->';
 
-        $t->header('view list database read unit tests');
+        // start the test section (ts)
+        $ts = 'db read view list ';
+        $t->header($ts);
 
         // test loading view names
         $test_name = 'loading view names with pattern return the expected view';
-        $pattern = substr(views::TEST_ALL_NAME, 0, -1);
-        $dsp_lst = new view_list($t->usr1);
-        $dsp_lst->load_names($pattern);
-        $t->assert_contains($test_name, $dsp_lst->names(), views::TEST_ALL_NAME);
-        // TODO do not exclude all system views
+        $pattern = substr(views::CALCULATOR_NAME, 0, -1);
+        $msk_lst = new view_list($t->usr1);
+        $msk_lst->load_names($pattern, $msg);
+        $t->assert_contains($test_name, $msk_lst->names(), views::CALCULATOR_NAME);
+        // TODO Prio 2 do not exclude all system views
         //      e.g. allow the user to select the system default view Word aka TN_READ
         //      but do not allow to select system forms aka TN_FORM
         $test_name = 'system view are not included in the normal view list';
-        $dsp_lst = new view_list($t->usr1);
-        $dsp_lst->load_names(views::TEST_FORM_NAME);
-        $t->assert_contains_not($test_name, $dsp_lst->names(), views::TEST_FORM_NAME);
+        $msk_lst = new view_list($t->usr1);
+        $msk_lst->load_names(views::TEST_FORM_NAME, $msg);
+        $t->assert_contains_not($test_name, $msk_lst->names(), views::TEST_FORM_NAME);
 
 
         $test_name = 'loading by view list by component id ';
         $msk_lst = new view_list($t->usr1);
-        $msk_lst->load_by_component_id(1);
+        $msk_lst->load_by_component_id(1, $msg);
         $result = $msk_lst->names();
         $target = views::START_NAME;
         $t->assert_contains($test_name . '1', $result, $target);
 
+        // the views tab of the value page offers the views that can show a value
+        $test_name = 'loading the views of the value view type';
+        $msk_typ_lst = new view_list($t->usr1);
+        $msk_typ_lst->load_by_type($sys->typ_lst->msk_typ->id(view_types::VALUE), $msg);
+        $t->assert_contains($test_name, $msk_typ_lst->ids(), views::VALUE_DEFAULT_ID);
+
+        $test_name = 'a view of another type is not in the value view list';
+        $t->assert_contains_not($test_name, $msk_typ_lst->ids(), views::WORD_ID);
+
+        // the views tab adds the default view of a phrase and of its parents by the view id
+        $test_name = 'a view is added to the views tab by its id';
+        $msk_tab = new view_list($t->usr1);
+        $added = $msk_tab->add_by_id(views::MATH_CONST_ID, $msg);
+        $t->assert_true($test_name, $added);
+        $test_name = '... but only once, e.g. if two parents have the same view';
+        $added = $msk_tab->add_by_id(views::MATH_CONST_ID, $msg);
+        $t->assert_false($test_name, $added);
+        $test_name = '... and nothing is added for a phrase without a default view';
+        $added = $msk_tab->add_by_id(0, $msg);
+        $t->assert_false($test_name, $added);
+
         $test_name = 'loading the api message creation of the api index file for ';
-        // TODO add this to all db read tests for all API call functions
+        // TODO Prio 2 add this to all db read tests for all API call functions
         $result = json_decode($msk_lst->api_json(), true);
         $class_for_file = $t->class_without_namespace(view_list::class);
         $target = json_decode($t->api_json_expected($class_for_file), true);
-        // TODO prio 1 use jso_contains and activate
+        // TODO Prio 1 use jso_contains and activate
         //$t->assert($test_name . $msk_lst->dsp_id(), $lib->json_is_similar($target, $result), true);
 
         $test_name = 'loading by component list by pattern ';
         $msk_lst = new view_list($t->usr1);
         $pattern = substr(views::START_NAME, 0, -1);
-        $msk_lst->load_names($pattern);
+        $msk_lst->load_names($pattern, $msg);
         $t->assert_contains($test_name, $msk_lst->names(), views::START_NAME);
 
         // test load by view list by ids
-        /* TODO activate
+        /* TODO Prio 1 activate
         $test_name = 'load views by ids';
         $wrd_lst = new view_list($t->usr1);
         $wrd_lst->load_by_ids(array(1,3));
@@ -103,6 +131,9 @@ class view_list_read_tests
         $wrd_lst->load_like('W');
         $t->assert_contains($test_name, $wrd_lst->names(), views::TN_READ);
         */
+
+        $test_name = 'all expected test views are in the database';
+        $t->assert_db_test_id_list($test_name, views::TEST_VIEW_IDS, new view($t->usr1), new view_list($t->usr1));
 
     }
 
