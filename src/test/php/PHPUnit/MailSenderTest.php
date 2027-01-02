@@ -65,6 +65,17 @@ final class MailSenderTest extends TestCase
         $this->assertSame($expected, $url, $test_name);
     }
 
+    public function test_address_safe_positive_and_negative(): void
+    {
+        $this->assertTrue(mail_sender::address_safe('user@example.org'));
+        $this->assertFalse(mail_sender::address_safe(''));
+        $this->assertFalse(mail_sender::address_safe("user@example.org\r\nBcc: evil@example.org"));
+        $this->assertFalse(mail_sender::address_safe("user@example.org\n"));
+        $this->assertFalse(mail_sender::address_safe("user@example.org\0"));
+        $this->assertFalse(mail_sender::address_safe('<user@example.org>'));
+        $this->assertFalse(mail_sender::address_safe('user@example.org>'));
+    }
+
     public function test_smtp_message_uses_crlf_headers_and_body(): void
     {
         $test_name = 'the message uses crlf line ends for the headers and the body';
@@ -90,6 +101,12 @@ final class MailSenderTest extends TestCase
         $sent = new mail_sender()->send($to, self::SUBJECT, self::LINE_1, $msg);
         $this->assertFalse($sent, $test_name);
         $this->assertFalse($msg->is_ok(), $test_name);
+    }
+
+    public function test_smtp_message_normalizes_bare_cr(): void
+    {
+        $raw = mail_sender::smtp_message('from@example.org', 'to@example.org', 'Hello', "line1\rline2\r\nline3\nline4");
+        $this->assertStringContainsString("\r\n\r\nline1\r\nline2\r\nline3\r\nline4\r\n", $raw);
     }
 
 }

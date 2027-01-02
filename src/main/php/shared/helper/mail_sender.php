@@ -87,8 +87,8 @@ class mail_sender
      */
     function send(string $to, string $subject, string $body, Message $msg): bool
     {
-        if (!self::header_safe($to . $subject)) {
-            log_err_msg('mail refused because the address or the subject contains a line break', $msg);
+        if (!self::address_safe($to) or !self::header_safe($subject)) {
+            log_err_msg('mail refused because the address or the subject is invalid', $msg);
             return false;
         }
         $subject_enc = mb_encode_mimeheader($subject, 'UTF-8', 'Q');
@@ -112,37 +112,52 @@ class mail_sender
      */
     private function send_smtp(string $to, string $subject_enc, string $body, Message $msg): bool
     {
+        $result = false;
         $from = self::sender(SIGNUP_MAIL);
-        // a mail without a stream to read it from would let curl upload nothing
-        $stream = fopen('php://temp', 'r+');
-        if ($stream === false) {
-            log_err_msg('the mail cannot be created, because no temporary stream is available', $msg);
-            $result = false;
+        if (!self::address_safe($from)) {
+            log_err_msg('mail refused because the sender address is invalid', $msg);
         } else {
-            fwrite($stream, self::smtp_message($from, $to, $subject_enc, $body));
-            rewind($stream);
-            $curl = curl_init();
-            curl_setopt_array($curl, [
-                CURLOPT_URL => self::smtp_url(SIGNUP_MAIL_HOST, SIGNUP_MAIL_PORT),
-                // never send the password or the mail without tls
-                CURLOPT_USE_SSL => CURLUSESSL_ALL,
-                CURLOPT_USERNAME => SIGNUP_MAIL_USER,
-                CURLOPT_PASSWORD => SIGNUP_MAIL_PW,
-                CURLOPT_MAIL_FROM => '<' . $from . '>',
-                CURLOPT_MAIL_RCPT => ['<' . $to . '>'],
-                CURLOPT_UPLOAD => true,
-                CURLOPT_INFILE => $stream,
-                CURLOPT_TIMEOUT => self::SMTP_TIMEOUT,
-            ]);
-            $result = curl_exec($curl) !== false;
-            if (!$result) {
-                // the receiver is not logged, because the log is shown to the admins
-                log_err_msg('the mail could not be sent via ' . SIGNUP_MAIL_HOST . ': ' . curl_error($curl), $msg);
+            // a mail without a stream to read it from would let curl upload nothing
+            $stream = fopen('php://temp', 'r+');
+            if ($stream === false) {
+                log_err_msg('the mail cannot be created, because no temporary stream is available', $msg);
+            } else {
+                fwrite($stream, self::smtp_message($from, $to, $subject_enc, $body));
+                rewind($stream);
+                $curl = curl_init();
+                curl_setopt_array($curl, [
+                    CURLOPT_URL => self::smtp_url(SIGNUP_MAIL_HOST, SIGNUP_MAIL_PORT),
+                    // never send the password or the mail without tls
+                    CURLOPT_USE_SSL => CURLUSESSL_ALL,
+                    CURLOPT_USERNAME => SIGNUP_MAIL_USER,
+                    CURLOPT_PASSWORD => SIGNUP_MAIL_PW,
+                    CURLOPT_MAIL_FROM => '<' . $from . '>',
+                    CURLOPT_MAIL_RCPT => ['<' . $to . '>'],
+                    CURLOPT_UPLOAD => true,
+                    CURLOPT_INFILE => $stream,
+                    CURLOPT_TIMEOUT => self::SMTP_TIMEOUT,
+                ]);
+                $result = curl_exec($curl) !== false;
+                if (!$result) {
+                    // the receiver is not logged, because the log is shown to the admins
+                    log_err_msg('the mail could not be sent via ' . SIGNUP_MAIL_HOST . ': ' . curl_error($curl), $msg);
+                }
+                curl_close($curl);
+                fclose($stream);
             }
-            curl_close($curl);
-            fclose($stream);
         }
         return $result;
+    }
+
+    /**
+     * @param string $addr an email address used in mail headers and SMTP envelope angle brackets
+     * @return bool false if empty, contains a line break, NUL byte, or angle bracket
+     */
+    static function address_safe(string $addr): bool
+    {
+        return $addr !== ''
+            and self::header_safe($addr)
+            and preg_match('/[\x00<>]/', $addr) !== 1;
     }
 
     /**
@@ -195,7 +210,7 @@ class mail_sender
             'Content-Type: text/plain; charset=UTF-8',
             'Content-Transfer-Encoding: 8bit',
         ];
-        $text = str_replace(self::CRLF, "\n", $body);
+        $text = str_replace([self::CRLF, "\r"], "\n", $body);
         $text = str_replace("\n", self::CRLF, $text);
         return implode(self::CRLF, $header) . self::CRLF . self::CRLF . $text . self::CRLF;
     }
