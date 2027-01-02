@@ -100,7 +100,6 @@ class db_cl
     function verb_id(string $code_id): int
     {
         global $sys;
-        global $sys;
         return $sys->typ_lst->vrb->id($code_id);
     }
 
@@ -581,9 +580,9 @@ function cl_name(string $type, int $id): string
  *
  * @param string $type e.g. phrase_type or formulas_type to select the list of unique code ids
  * @param string $code_id the code id that must be unique within the given type
- * @return type_object the loaded type object
+ * @return type_object|null the loaded type object
  */
-function get_type(string $type, string $code_id): type_object
+function get_type(string $type, string $code_id): ?type_object
 {
     $result = null;
     $db_code_link = new db_cl();

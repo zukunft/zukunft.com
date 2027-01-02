@@ -228,7 +228,7 @@ class element_list extends sandbox_list
             if ($res_elm == null) {
                 if ($chk_elm->frm->id() == $elm->frm->id()
                     and $chk_elm->trm_id() == $elm->trm_id()) {
-                    $res_elm = $elm;
+                    $res_elm = $chk_elm;
                 }
             }
         }
@@ -349,13 +349,13 @@ class element_list extends sandbox_list
         element_list|list_db_write|ListOfIdObjects $lst
     ): element_list|list_db_write|ListOfIdObjects
     {
-        $lst = $this->clone_reset();
+        $result = $this->clone_reset();
         foreach ($this->lst() as $elm) {
-            if (!$lst->get_by_link_id($elm)) {
-                $lst->add($elm);
+            if (!$lst->get_by_link_id($elm) and !$result->get_by_link_id($elm)) {
+                $result->add($elm);
             }
         }
-        return $lst;
+        return $result;
     }
 
     /**
