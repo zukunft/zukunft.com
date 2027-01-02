@@ -165,15 +165,17 @@ class source_list extends sandbox_list_named
         $result = false;
 
         $src_lst = $db_con->get($qp, $msg, 'source list');
-        foreach ($src_lst as $db_row) {
-            $src = new source($this->get_user());
-            $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
-            if ($src->row_mapper_sandbox($db_row, $row_msg)) {
-                if ($this->add($src)) {
-                    $result = true;
+        if (is_array($src_lst)) {
+            foreach ($src_lst as $db_row) {
+                $src = new source($this->get_user());
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                if ($src->row_mapper_sandbox($db_row, $row_msg)) {
+                    if ($this->add($src)) {
+                        $result = true;
+                    }
                 }
+                $msg->merge($row_msg);
             }
-            $msg->merge($row_msg);
         }
 
         return $result;

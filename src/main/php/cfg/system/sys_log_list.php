@@ -179,7 +179,7 @@ class sys_log_list extends list_db_read
         $qp = $this->load_sql($db_con);
         $db_lst = $db_con->get($qp, $msg, 'system log list');
 
-        if (count($db_lst) > 0) {
+        if (is_array($db_lst) and count($db_lst) > 0) {
             foreach ($db_lst as $db_row) {
                 $log = new sys_log();
                 $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
