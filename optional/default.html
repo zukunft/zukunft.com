@@ -22,11 +22,12 @@
 
     <div class="search-section">
         <form action="/http/view.php" method="get" class="search-form">
-            <label for="search-input" class="search-label"></label>
+            <label for="search-input" class="search-label">Search</label>
 
+            <input type="hidden" name="m" value="word_find">
             <input type="text"
                    id="search-input"
-                   name="q"
+                   name="pattern"
                    list="search-suggestions"
                    placeholder="e.g. decision, ranking, global, problem, solution ..."
                    class="standard-input">
@@ -48,9 +49,9 @@
     <div class="cta-section">
         <p>To be able to change data in this version 0.0.3, please</p>
         <div class="auth-links">
-            <a href="/http/view.php?m=60" class="btn">signup</a>
+            <a href="/http/view.php?m=signup" class="btn">signup</a>
             <span>or</span>
-            <a href="/http/view.php?m=61" class="btn">login</a>
+            <a href="/http/view.php?m=login" class="btn">login</a>
         </div>
     </div>
 
@@ -64,9 +65,9 @@
     <p>
         All structured data is available under the
         <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">Creative Commons CC0</a>
-        Licence unless otherwise stated and the
+        License unless otherwise stated and the
         <a href="https://github.com/zukunft/zukunft.com" title="program code">program code</a>
-        under the <a href="https://www.gnu.org/licenses/agpl.html" title="AGPL3">AGPL3</a> Licence.
+        under the <a href="https://www.gnu.org/licenses/agpl.html" title="AGPL3">AGPL3</a> License.
     </p>
 </footer>
 
