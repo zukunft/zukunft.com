@@ -367,6 +367,46 @@ final class CfgPhraseListTest extends TestCase
         $this->assertSame([word_names::PI], $phr_names, $test_name);
     }
 
+    public function test_del(): void
+    {
+        $test_name = 'the phrase is removed from the list';
+        $usr = new user();
+        $msg = new user_message();
+        $wrd_pi = CfgListFixture::list_word($usr, word_names::PI_ID, word_names::PI);
+        $wrd_zh = CfgListFixture::list_word($usr, word_names::ZH_ID, word_names::ZH);
+        $phr_lst = CfgListFixture::phrases_of($usr, $wrd_pi, $wrd_zh);
+        $phr_lst->del($wrd_pi->phrase(), $msg);
+        $phr_names = $phr_lst->names();
+        $this->assertSame([word_names::ZH], $phr_names, $test_name);
+
+        $test_name = '... but a phrase without id removes no other phrase without id';
+        $wrd_new = CfgListFixture::list_word($usr, 0, word_names::CITY);
+        $phr_lst = CfgListFixture::phrases_of($usr, $wrd_new);
+        $phr_lst->del(CfgListFixture::list_word($usr, 0, word_names::PI)->phrase(), $msg);
+        $phr_names = $phr_lst->names();
+        $this->assertSame([word_names::CITY], $phr_names, $test_name);
+    }
+
+    public function test_diff_by_ids(): void
+    {
+        $test_name = 'several phrases are removed by the id including a triple, whose phrase id is negative';
+        $usr = new user();
+        $trp = new triple($usr);
+        $trp->set(triple_names::PI_ID, triple_names::PI_NAME);
+        $wrd_pi = CfgListFixture::list_word($usr, word_names::PI_ID, word_names::PI);
+        $wrd_zh = CfgListFixture::list_word($usr, word_names::ZH_ID, word_names::ZH);
+        $phr_lst = CfgListFixture::phrases_of($usr, $wrd_pi, $wrd_zh);
+        $phr_lst->add($trp->phrase());
+        $phr_lst->diff_by_ids([word_names::PI_ID, $trp->phrase()->id()]);
+        $phr_names = $phr_lst->names();
+        $this->assertSame([word_names::ZH], $phr_names, $test_name);
+
+        $test_name = 'an id that is not in the list removes no phrase';
+        $phr_lst->diff_by_ids([word_names::CITY_ID]);
+        $phr_names = $phr_lst->names();
+        $this->assertSame([word_names::ZH], $phr_names, $test_name);
+    }
+
     public function test_ex_time(): void
     {
         $test_name = 'the list without the time phrases has only the other phrases';

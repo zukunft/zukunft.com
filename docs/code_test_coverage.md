@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-5199 of 7050 public functions have at least 2 unit test calls; the 1638 functions below do not; the 213 functions of the last section are called nowhere
+5203 of 7051 public functions have at least 2 unit test calls; the 1635 functions below do not; the 213 functions of the last section are called nowhere
 
-## 697 functions of main backend have no test at all
+## 696 functions of main backend have no test at all
 
 ```
 \-- application
@@ -593,7 +593,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- reset_db_core - 0 unit test calls
     \-- reset_seq - 0 unit test calls
     \-- resource_file - 0 unit test calls
-    \-- retry_delay - 0 unit test calls
     \-- seq_reset - 0 unit test calls
     \-- set_default_owner - 0 unit test calls
     \-- setup - 0 unit test calls
@@ -842,7 +841,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- has_server - 0 unit test calls
 ```
 
-## 124 functions of frontend have no test at all
+## 123 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -953,7 +952,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- reset_body - 0 unit test calls
     \-- result_explain - 0 unit test calls
     \-- setup_body - 0 unit test calls
-    \-- signup_body - 0 unit test calls
     \-- simple_calculator_input - 0 unit test calls
     \-- simple_calculator_json - 0 unit test calls
     \-- simple_calculator_title - 0 unit test calls
@@ -1011,7 +1009,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- max_val_time - 0 unit test calls shared by 2 classes
 ```
 
-## 649 functions of main backend have incomplete tests
+## 647 functions of main backend have incomplete tests
 
 ```
 \-- application
@@ -1304,7 +1302,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- phrase_list
     \-- are - 2 unit test calls shared by 3 classes
     \-- assume_time - 6 unit test calls shared by 4 classes
-    \-- diff_by_ids - 2 unit test calls shared by 2 classes
     \-- direct_children - 1 unit test calls shared by 3 classes
     \-- foaf_parents - 1 unit test calls shared by 2 classes
     \-- is - 1 unit test calls shared by 3 classes
@@ -1805,7 +1802,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- are - 2 unit test calls shared by 3 classes
     \-- assume_time - 6 unit test calls shared by 4 classes
     \-- children - 8 unit test calls shared by 6 classes
-    \-- diff_by_ids - 2 unit test calls shared by 2 classes
     \-- direct_children - 1 unit test calls shared by 3 classes
     \-- foaf_parents - 1 unit test calls shared by 2 classes
     \-- import_obj - 32 unit test calls shared by 18 classes
@@ -1830,7 +1826,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- send - 1 unit test calls shared by 2 classes
 ```
 
-## 165 functions of frontend have incomplete tests
+## 166 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -1990,6 +1986,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_user - 1 unit test calls shared by 6 classes
 \-- system_page
     \-- about_body - 1 unit test calls shared by 2 classes
+    \-- signup_body - 1 unit test calls
     \-- undo - 2 unit test calls shared by 2 classes
     \-- value_details - 1 unit test calls
 \-- system_time_list

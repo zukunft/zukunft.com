@@ -1748,7 +1748,8 @@ class phrase_list extends sandbox_list_named
     {
         log_debug($phr_to_del->dsp_id());
         $pos_lst = $this->id_pos_lst();
-        if (array_key_exists($phr_to_del->id(), $pos_lst)) {
+        // without an id another phrase that is also not yet saved would be removed
+        if ($phr_to_del->id() != 0 and array_key_exists($phr_to_del->id(), $pos_lst)) {
             $del_pos = $pos_lst[$phr_to_del->id()];
             if ($this->get_by_key($del_pos, $msg)->id() == $phr_to_del->id()) {
                 $this->unset($del_pos);

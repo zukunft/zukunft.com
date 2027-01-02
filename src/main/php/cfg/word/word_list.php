@@ -991,8 +991,10 @@ class word_list extends sandbox_list_named
         $lib = new library();
         foreach ($del_wrd_ids as $del_wrd_id) {
             if ($del_wrd_id > 0) {
-                if (in_array($del_wrd_id, $this->ids())) {
-                    $del_pos = array_search($del_wrd_id, $this->ids());
+                // the key and not the position, which differ after the first word has been removed
+                $pos_lst = $this->id_pos_lst();
+                if (array_key_exists($del_wrd_id, $pos_lst)) {
+                    $del_pos = $pos_lst[$del_wrd_id];
                     log_debug('exclude (' . $this->get_by_key($del_pos, $msg)?->name() . ')');
                     $this->unset($del_pos);
                 }

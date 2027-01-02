@@ -10,6 +10,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_message;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\formula\figure_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -32,6 +33,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 
 /**
  * the private word or value of the owner from the view of the owner and of another user, who may have an own number
@@ -254,6 +256,42 @@ final class CfgPrivateShareTest extends TestCase
         $this->assertSame([], $db_con->word_writes(), $test_name);
     }
 
+    public function test_phrase_data_requested_id(): void
+    {
+        global $db_con;
+        $phd = new phrase_data();
+        $by_name = [url_var::NAME => self::WORD_NAME];
+        $row = $this->word_row(share_types::PRIVATE);
+        $db_con = $this->connection($row, $row, []);
+
+        $test_name = 'the owner selects the private word by the name';
+        $msg = new user_message($this->owner);
+        $this->assertSame(words::MATH_ID, $phd->requested_id($by_name, $msg), $test_name);
+        $this->assertTrue($msg->is_ok(), $test_name);
+
+        $test_name = 'the private word is not found by another user';
+        $msg = new user_message($this->other);
+        $this->assertNull($phd->requested_id($by_name, $msg), $test_name);
+        $private_txt = $msg->all_message_text();
+        $this->assertStringContainsString(self::WORD_NAME, $private_txt, $test_name);
+
+        $test_name = '... with the same message as for a name that no phrase has';
+        $db_con = $this->connection([], [], []);
+        $msg = new user_message($this->other);
+        $this->assertNull($phd->requested_id($by_name, $msg), $test_name);
+        $this->assertSame($private_txt, $msg->all_message_text(), $test_name);
+
+        $test_name = 'the id is used if the request has an id and a name';
+        $msg = new user_message($this->other);
+        $by_id = [url_var::ID => (string)-words::MATH_ID, url_var::NAME => self::WORD_NAME];
+        $this->assertSame(-words::MATH_ID, $phd->requested_id($by_id, $msg), $test_name);
+
+        $test_name = 'a list is neither a name nor an id';
+        $this->assertSame(0, $phd->requested_id([url_var::NAME => [self::WORD_NAME]], $msg), $test_name);
+        $this->assertSame(0, $phd->requested_id([url_var::ID => [(string)words::MATH_ID]], $msg), $test_name);
+        $this->assertTrue($msg->is_ok(), $test_name);
+    }
+
     /**
      * @param user $usr the user who loads the value
      * @param string $share the code id of the share type that the owner has saved
@@ -296,20 +334,30 @@ final class CfgPrivateShareTest extends TestCase
      */
     private function saved_word(user $usr, string $share, int $new_share_id): word
     {
-        global $sys;
         global $db_con;
         $msg = new user_message($usr);
-        $row = array_fill_keys(array_merge(word_db::FLD_NAMES, word_db::FLD_NAMES_USR, word_db::FLD_NAMES_NUM_USR), null);
-        $row[word_fields::FLD_ID] = words::MATH_ID;
-        $row[word_fields::FLD_NAME] = self::WORD_NAME;
-        $row[fields::FLD_SHARE] = $sys->typ_lst->shr_typ->id($share);
-        $row[user_db::FLD_ID] = $this->owner->id();
+        $row = $this->word_row($share);
         $db_con = $this->connection($row, $row, []);
         $wrd = new word($usr);
         $wrd->load_by_id(words::MATH_ID, $msg);
         $wrd->set_share_id($new_share_id);
         $wrd->save($msg);
         return $wrd;
+    }
+
+    /**
+     * @param string $share the code id of the share type that the owner has saved
+     * @return array the database row of the word of the owner
+     */
+    private function word_row(string $share): array
+    {
+        global $sys;
+        $row = array_fill_keys(array_merge(word_db::FLD_NAMES, word_db::FLD_NAMES_USR, word_db::FLD_NAMES_NUM_USR), null);
+        $row[word_fields::FLD_ID] = words::MATH_ID;
+        $row[word_fields::FLD_NAME] = self::WORD_NAME;
+        $row[fields::FLD_SHARE] = $sys->typ_lst->shr_typ->id($share);
+        $row[user_db::FLD_ID] = $this->owner->id();
+        return $row;
     }
 
     /**

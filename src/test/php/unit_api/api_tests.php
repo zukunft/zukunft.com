@@ -306,6 +306,24 @@ class api_tests
         $phd_json = json_decode($phd_txt, true) ?? [];
         $err_txt = $phd_json[json_fields::MSG] ?? '';
         $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_PHRASE_DATA_WALK, $t::TIMEOUT_LIMIT_REST);
+        // the formula editor loads a phrase by its name; the private phrase of another user needs a write, so it is
+        // tested with update_put_write_tests::run_private
+        foreach ([word_names::MATH, triple_names::GLOBAL_PROBLEM] as $name) {
+            $test_name = 'the phrase data api selects a phrase by the name ' . $name;
+            $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, [url_var::NAME => $name]);
+            $phd_json = json_decode($phd_txt, true) ?? [];
+            $sel_name = $phd_json[json_fields::SELECTION][0][json_fields::NAME] ?? '';
+            $t->assert($test_name, $sel_name, $name, $t::TIMEOUT_LIMIT_REST);
+        }
+        $test_name = '... but an unknown name is reported with the name';
+        $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, [url_var::NAME => word_names::TEST_ADD_TO]);
+        $phd_json = json_decode($phd_txt, true) ?? [];
+        $err_txt = $phd_json[json_fields::MSG] ?? '';
+        $t->assert_text_contains($test_name, $err_txt, word_names::TEST_ADD_TO, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... and a list is no name, but is answered with a message';
+        $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, [url_var::NAME => [word_names::MATH]]);
+        $phd_json = json_decode($phd_txt, true) ?? [];
+        $t->assert($test_name, array_keys($phd_json), [json_fields::MSG], $t::TIMEOUT_LIMIT_REST);
         $msg->reset();
         $this->run_calculator_pdf($t, $ts);
         $this->run_session_check($t, $ts);

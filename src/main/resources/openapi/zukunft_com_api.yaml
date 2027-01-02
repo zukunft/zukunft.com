@@ -569,10 +569,16 @@ paths:
       parameters:
         - name: id
           in: query
-          description: the phrase id, negative for a triple
-          required: true
+          description: the phrase id, negative for a triple; required if the name is not given
+          required: false
           schema:
             type: integer
+        - name: k
+          in: query
+          description: the name of the phrase in the language of the request, used if the id is not given
+          required: false
+          schema:
+            type: string
         - name: pw
           in: query
           description: the walk, pwv for the values of the phrase (default) or pwf for the triples on its from side

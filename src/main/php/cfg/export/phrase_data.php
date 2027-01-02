@@ -211,6 +211,34 @@ class phrase_data
      */
 
     /**
+     * the phrase that a request selects by the id or, without an id, by the name in the language of the request,
+     * because the page shows the names in this language
+     *
+     * @param array $url_arr the url vars of the request
+     * @param user_message $msg with the requesting user and the language, to report a name that no phrase has
+     * @return int|null the phrase id, zero if the request names no phrase and null if the named phrase is not found
+     */
+    function requested_id(array $url_arr, user_message $msg): ?int
+    {
+        $id = $url_arr[url_var::ID] ?? '';
+        $name = $url_arr[url_var::NAME] ?? '';
+        $result = is_string($id) ? (int)$id : 0;
+        // a list in the url is no name
+        if ($id === '' and is_string($name) and $name != '') {
+            $phr = new phrase($msg->usr);
+            $phr->load_by_name_in_language($name, $msg);
+            if ($phr->id() != 0 and $phr->is_readable_by($msg->usr)) {
+                $result = $phr->id();
+            } else {
+                // the same message for a private phrase, so that the user does not learn that it exists
+                $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);
+                $result = null;
+            }
+        }
+        return $result;
+    }
+
+    /**
      * all data of one phrase in the import format with the database id of each object
      * and with the names and texts in the language of the request (in_language)
      *
