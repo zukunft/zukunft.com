@@ -56,6 +56,8 @@ class phrase_kinds
 
     // per phrase name the names of the phrases that it is a kind of e.g. stock for LISP
     private array $parents;
+    // memoized ancestor sets per phrase name
+    private array $kinds_cache = [];
 
     /**
      * @param array $parents per phrase name the names of the phrases that it is a kind of (see with_link)
@@ -123,11 +125,19 @@ class phrase_kinds
     {
         $result = false;
         $phrases = $phrase_sets[$key];
+        $phrase_count = count($phrases);
+        $phrase_set = array_flip($phrases);
         foreach ($phrase_sets as $other_key => $other) {
-            $is_fewer = ($other_key !== $key and count($other) < count($phrases));
-            $is_part = array_diff($other, $phrases) == [];
-            if ($is_fewer and $is_part) {
-                $result = true;
+            if (!$result and $other_key !== $key and count($other) < $phrase_count) {
+                $is_part = true;
+                foreach ($other as $item) {
+                    if (!isset($phrase_set[$item])) {
+                        $is_part = false;
+                    }
+                }
+                if ($is_part) {
+                    $result = true;
+                }
             }
         }
         return $result;
@@ -140,18 +150,27 @@ class phrase_kinds
      */
     private function with_kinds(array $names): array
     {
-        $result = $names;
-        $open = $names;
-        while ($open != []) {
-            $name = array_shift($open);
-            foreach ($this->parents[$name] ?? [] as $kind) {
-                if (!in_array($kind, $result, true)) {
-                    $result[] = $kind;
-                    $open[] = $kind;
+        $result = [];
+        foreach ($names as $name) {
+            if (!isset($this->kinds_cache[$name])) {
+                $seen = [$name => true];
+                $open = [$name];
+                $head = 0;
+                while ($head < count($open)) {
+                    $current = $open[$head];
+                    $head++;
+                    foreach ($this->parents[$current] ?? [] as $kind) {
+                        if (!isset($seen[$kind])) {
+                            $seen[$kind] = true;
+                            $open[] = $kind;
+                        }
+                    }
                 }
+                $this->kinds_cache[$name] = $seen;
             }
+            $result += $this->kinds_cache[$name];
         }
-        return $result;
+        return array_keys($result);
     }
 
 }
