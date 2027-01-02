@@ -35,9 +35,9 @@ BEGIN
 END;
 
 PREPARE triple_insert_log_11442004000000000100_user_call FROM
-    'SELECT triple_insert_log_11442004000000000100_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL triple_insert_log_11442004000000000100_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT triple_insert_log_11442004000000000100_user
+CALL triple_insert_log_11442004000000000100_user
        (3,
         1,
         30,

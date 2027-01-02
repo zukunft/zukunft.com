@@ -2702,6 +2702,8 @@ class sql_creator
      */
     function sql_call(sql_par $qp, string $name, sql_par_field_list $par_lst_out): sql_par
     {
+        $call_cmd = ($this->db_type == sql_db::POSTGRES) ? sql::SELECT : sql::CALL;
+
         // create the prepared call sql statement
         $qp->call_name = $name . '_call';
         $qp->call_sql = ' ' . sql::PREPARE . ' ' . $qp->call_name;
@@ -2710,7 +2712,7 @@ class sql_creator
         } else {
             $qp->call_sql .= ' ' . sql::FROM . " '";
         }
-        $qp->call_sql .= sql::SELECT . ' ' . $name;
+        $qp->call_sql .= $call_cmd . ' ' . $name;
         $qp->call_sql .= ' (' . $par_lst_out->par_vars($this) . ')';
         if ($this->db_type == sql_db::POSTGRES) {
             $qp->call_sql .= ';';
@@ -2719,7 +2721,7 @@ class sql_creator
         }
 
         // create a sample call for testing
-        $qp->call = ' ' . sql::SELECT . ' ' . $name . ' (';
+        $qp->call = ' ' . $call_cmd . ' ' . $name . ' (';
         $call_val_str = $par_lst_out->par_sql($this);
         $qp->call .= $call_val_str . ');';
 

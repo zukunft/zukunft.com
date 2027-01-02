@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO db_cache_types ( type_name)
          SELECT                 _type_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_type_id;
+    SELECT LAST_INSERT_ID() INTO @new_type_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_type_name,  _type_name,  @new_type_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE db_cache_types.type_id = @new_type_id;
 
+    SELECT @new_type_id;
+
 END;
 
 PREPARE db_cache_type_insert_log_1111_call FROM
-    'SELECT db_cache_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
+    'CALL db_cache_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
 
-SELECT db_cache_type_insert_log_1111
+CALL db_cache_type_insert_log_1111
        ('system configuration',
         3,
         1,

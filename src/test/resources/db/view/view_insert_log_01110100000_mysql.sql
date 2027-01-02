@@ -14,7 +14,7 @@ BEGIN
     INSERT INTO views ( view_name)
          SELECT        _view_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_view_id;
+    SELECT LAST_INSERT_ID() INTO @new_view_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_view_name,  _view_name,  @new_view_id ;
@@ -34,12 +34,14 @@ BEGIN
            code_id     = _code_id
      WHERE views.view_id = @new_view_id;
 
+    SELECT @new_view_id;
+
 END;
 
 PREPARE view_insert_log_01110100000_call FROM
-    'SELECT view_insert_log_01110100000 (?,?,?,?,?,?,?,?,?)';
+    'CALL view_insert_log_01110100000 (?,?,?,?,?,?,?,?,?)';
 
-SELECT view_insert_log_01110100000
+CALL view_insert_log_01110100000
        ('Start view',
         3,
         1,

@@ -22,9 +22,9 @@ BEGIN
 END;
 
 PREPARE term_view_update_log_000005000_user_call FROM
-    'SELECT term_view_update_log_000005000_user (?,?,?,?,?,?,?,?)';
+    'CALL term_view_update_log_000005000_user (?,?,?,?,?,?,?,?)';
 
-SELECT term_view_update_log_000005000_user
+CALL term_view_update_log_000005000_user
        (3,
         2,
         771,

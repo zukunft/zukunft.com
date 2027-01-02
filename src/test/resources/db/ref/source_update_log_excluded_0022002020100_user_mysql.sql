@@ -46,9 +46,9 @@ BEGIN
 END;
 
 PREPARE source_update_log_excluded_0022002020100_user_call FROM
-    'SELECT source_update_log_excluded_0022002020100_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL source_update_log_excluded_0022002020100_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT source_update_log_excluded_0022002020100_user
+CALL source_update_log_excluded_0022002020100_user
        (3,
         2,
         208,

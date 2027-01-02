@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO position_types ( type_name)
          SELECT                 _type_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_position_type_id;
+    SELECT LAST_INSERT_ID() INTO @new_position_type_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_type_name,  _type_name,  @new_position_type_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE position_types.position_type_id = @new_position_type_id;
 
+    SELECT @new_position_type_id;
+
 END;
 
 PREPARE position_type_insert_log_1111_call FROM
-    'SELECT position_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
+    'CALL position_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
 
-SELECT position_type_insert_log_1111
+CALL position_type_insert_log_1111
        ('below',
         3,
         1,

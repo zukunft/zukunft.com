@@ -34,9 +34,9 @@ BEGIN
 END;
 
 PREPARE ref_delete_log_call FROM
-    'SELECT ref_delete_log (?,?,?,?,?,?,?,?,?,?)';
+    'CALL ref_delete_log (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT ref_delete_log
+CALL ref_delete_log
        (3,
         3,
         36,

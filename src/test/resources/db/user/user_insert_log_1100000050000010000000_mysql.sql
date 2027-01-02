@@ -16,7 +16,7 @@ BEGIN
     INSERT INTO users ( user_name)
          SELECT        _user_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_user_id;
+    SELECT LAST_INSERT_ID() INTO @new_user_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,          new_value,                          row_id)
          SELECT          _user_id,_change_action_id,_field_id_user_name,      _user_name,                         @new_user_id ;
@@ -36,12 +36,14 @@ BEGIN
            created         = _created
      WHERE users.user_id = @new_user_id;
 
+    SELECT @new_user_id;
+
 END;
 
 PREPARE user_insert_log_1100000050000010000000_call FROM
-    'SELECT user_insert_log_1100000050000010000000 (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL user_insert_log_1100000050000010000000 (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT user_insert_log_1100000050000010000000
+CALL user_insert_log_1100000050000010000000
        ('258.257.256.255',
         2,
         1,

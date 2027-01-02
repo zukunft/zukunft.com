@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE formula_link_delete_log_user_call FROM
-    'SELECT formula_link_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL formula_link_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT formula_link_delete_log_user
+CALL formula_link_delete_log_user
        (3,
         3,
         93,

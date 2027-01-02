@@ -32,9 +32,9 @@ BEGIN
 END;
 
 PREPARE value_insert_log_115111_call FROM
-    'SELECT value_insert_log_115111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_insert_log_115111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_insert_log_115111
+CALL value_insert_log_115111
        (3,
         1,
         283,

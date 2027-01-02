@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO sys_log_levels ( level_name)
          SELECT                 _level_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_sys_log_level_id;
+    SELECT LAST_INSERT_ID() INTO @new_sys_log_level_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_level_name, _level_name, @new_sys_log_level_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE sys_log_levels.sys_log_level_id = @new_sys_log_level_id;
 
+    SELECT @new_sys_log_level_id;
+
 END;
 
 PREPARE sys_log_level_insert_log_1111_call FROM
-    'SELECT sys_log_level_insert_log_1111 (?,?,?,?,?,?,?,?)';
+    'CALL sys_log_level_insert_log_1111 (?,?,?,?,?,?,?,?)';
 
-SELECT sys_log_level_insert_log_1111
+CALL sys_log_level_insert_log_1111
        ('Info',
         3,
         1,

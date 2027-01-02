@@ -21,9 +21,9 @@ BEGIN
 END;
 
 PREPARE view_update_log_00010000000_lan_user_call FROM
-    'SELECT view_update_log_00010000000_lan_user (?,?,?,?,?,?,?)';
+    'CALL view_update_log_00010000000_lan_user (?,?,?,?,?,?,?)';
 
-SELECT view_update_log_00010000000_lan_user
+CALL view_update_log_00010000000_lan_user
        (3,
         2,
         722,

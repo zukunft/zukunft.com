@@ -32,9 +32,9 @@ BEGIN
 END;
 
 PREPARE view_relation_update_log_0000420001_call FROM
-    'SELECT view_relation_update_log_0000420001 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL view_relation_update_log_0000420001 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT view_relation_update_log_0000420001
+CALL view_relation_update_log_0000420001
        (3,
         2,
         737,

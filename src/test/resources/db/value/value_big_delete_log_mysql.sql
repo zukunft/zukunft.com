@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE value_big_delete_log_call FROM
-    'SELECT value_big_delete_log (?,?,?,?,?)';
+    'CALL value_big_delete_log (?,?,?,?,?)';
 
-SELECT value_big_delete_log
+CALL value_big_delete_log
        (3,
         3,
         283,

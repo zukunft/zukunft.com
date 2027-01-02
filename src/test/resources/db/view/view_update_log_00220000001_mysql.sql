@@ -30,9 +30,9 @@ BEGIN
 END;
 
 PREPARE view_update_log_00220000001_call FROM
-    'SELECT view_update_log_00220000001 (?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL view_update_log_00220000001 (?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT view_update_log_00220000001
+CALL view_update_log_00220000001
        (3,
         2,
         699,

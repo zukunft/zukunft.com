@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE verb_delete_log_call FROM
-    'SELECT verb_delete_log (?,?,?,?,?)';
+    'CALL verb_delete_log (?,?,?,?,?)';
 
-SELECT verb_delete_log
+CALL verb_delete_log
        (1,
         3,
         140,

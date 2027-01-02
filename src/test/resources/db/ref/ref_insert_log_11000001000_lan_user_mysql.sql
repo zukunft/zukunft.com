@@ -16,9 +16,9 @@ BEGIN
 END;
 
 PREPARE ref_insert_log_11000001000_lan_user_call FROM
-    'SELECT ref_insert_log_11000001000_lan_user (?,?,?,?,?,?)';
+    'CALL ref_insert_log_11000001000_lan_user (?,?,?,?,?,?)';
 
-SELECT ref_insert_log_11000001000_lan_user
+CALL ref_insert_log_11000001000_lan_user
        (3,
         1,
         242,

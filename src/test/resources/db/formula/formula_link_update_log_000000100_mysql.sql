@@ -27,9 +27,9 @@ BEGIN
 END;
 
 PREPARE formula_link_update_log_000000100_call FROM
-    'SELECT formula_link_update_log_000000100 (?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL formula_link_update_log_000000100 (?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT formula_link_update_log_000000100
+CALL formula_link_update_log_000000100
        (3,
         2,
         675,

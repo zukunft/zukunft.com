@@ -20,7 +20,7 @@ BEGIN
     INSERT INTO component_links ( view_id, component_link_type_id, component_id)
          SELECT                  _view_id,_component_link_type_id,_component_id ;
 
-    SELECT LAST_INSERT_ID() AS @new_component_link_id;
+    SELECT LAST_INSERT_ID() INTO @new_component_link_id;
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, new_text_from, new_text_link, new_text_to, new_from_id, new_link_id,            new_to_id,    row_id)
          SELECT               _user_id,_change_action_id,_change_table_id,_new_text_from,_new_text_link,_new_text_to,_view_id,    _component_link_type_id,_component_id,@new_component_link_id ;
@@ -40,12 +40,14 @@ BEGIN
            position_type_id = _position_type_id
      WHERE component_links.component_link_id = @new_component_link_id;
 
+    SELECT @new_component_link_id;
+
 END;
 
 PREPARE component_link_insert_log_01555150000_call FROM
-    'SELECT component_link_insert_log_01555150000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_link_insert_log_01555150000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_link_insert_log_01555150000
+CALL component_link_insert_log_01555150000
        (1,
         1,
         1,

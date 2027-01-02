@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE group_insert_log_user_10_lan_req_call FROM
-    'SELECT group_insert_log_user_10_lan_req (?,?,?,?,?,?,?)';
+    'CALL group_insert_log_user_10_lan_req (?,?,?,?,?,?,?)';
 
-SELECT group_insert_log_user_10_lan_req
+CALL group_insert_log_user_10_lan_req
        (2,
         1,
         254,

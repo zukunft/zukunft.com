@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE group_big_delete_log_user_call FROM
-    'SELECT group_big_delete_log_user (?,?,?,?,?)';
+    'CALL group_big_delete_log_user (?,?,?,?,?)';
 
-SELECT group_big_delete_log_user
+CALL group_big_delete_log_user
        (3,
         3,
         254,

@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE user_delete_log_user_name_call FROM
-    'SELECT user_delete_log_user_name (?,?,?,?,?)';
+    'CALL user_delete_log_user_name (?,?,?,?,?)';
 
-SELECT user_delete_log_user_name
+CALL user_delete_log_user_name
        (1,
         3,
         53,

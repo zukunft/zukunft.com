@@ -46,65 +46,64 @@ BEGIN
     INSERT INTO components ( component_name)
          SELECT             _component_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_component_id;
+    SELECT LAST_INSERT_ID() INTO @new_component_id;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_component_name,          _component_name,                     @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_component_name,          _component_name,                             @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_user_id,                 _user_id,                            @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_user_id,                 _user_id,                                    @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_description,             _description,                        @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_description,             _description,                                @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_usage,                 _usage,                            @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_usage,                   _usage,                                      @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_code_id,                 _code_id,                            @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_code_id,                 _code_id,                                    @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,       new_id,                       row_id)
-         SELECT          _user_id,_change_action_id,_field_id_component_type_id,       _type_name,      _component_type_id, @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                new_id,            row_id)
+         SELECT          _user_id,_change_action_id,_field_id_component_type_id,       _type_name,               _component_type_id,@new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,       new_id,                       row_id)
-         SELECT          _user_id,_change_action_id,_field_id_view_style_id,           _view_style_name,_view_style_id,     @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                new_id,            row_id)
+         SELECT          _user_id,_change_action_id,_field_id_view_style_id,           _view_style_name,         _view_style_id,    @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_ui_msg_code_id,          _ui_msg_code_id,                     @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_ui_msg_code_id,          _ui_msg_code_id,                             @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_ui_msg_code_id_vars,     _ui_msg_code_id_vars,                @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_ui_msg_code_id_vars,     _ui_msg_code_id_vars,                        @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_ui_msg_code_id_exception,_ui_msg_code_id_exception,           @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_ui_msg_code_id_exception,_ui_msg_code_id_exception,                   @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_ui_msg_value_exception,  _ui_msg_value_exception,             @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_ui_msg_value_exception,  _ui_msg_value_exception,                     @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_word_id_row,             _word_id_row,                        @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_word_id_row,             _word_id_row,                                @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_word_id_col,             _word_id_col,                        @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_word_id_col,             _word_id_col,                                @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_word_id_col2,            _word_id_col2,                       @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_word_id_col2,            _word_id_col2,                               @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_formula_id,              _formula_id,                         @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_formula_id,              _formula_id,                                 @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_link_type_id,            _link_type_id,                       @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_link_type_id,            _link_type_id,                               @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_excluded,                _excluded,                           @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_excluded,                _excluded,                                   @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_share_type_id,           _share_type_id,                      @new_component_id ;
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_share_type_id,           _share_type_id,                              @new_component_id ;
 
-    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                     row_id)
-         SELECT          _user_id,_change_action_id,_field_id_protect_id,              _protect_id,                         @new_component_id ;
-
+    INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
+         SELECT          _user_id,_change_action_id,_field_id_protect_id,              _protect_id,                                 @new_component_id ;
 
     UPDATE components
        SET user_id                  = _user_id,
@@ -125,14 +124,16 @@ BEGIN
            excluded                 = _excluded,
            share_type_id            = _share_type_id,
            protect_id               = _protect_id
-      WHERE components.component_id = @new_component_id;
+     WHERE components.component_id = @new_component_id;
+
+    SELECT @new_component_id;
 
 END;
 
 PREPARE component_insert_log_01111155111111111111_call FROM
-    'SELECT component_insert_log_01111155111111111111 (?, ?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+    'CALL component_insert_log_01111155111111111111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_insert_log_01111155111111111111
+CALL component_insert_log_01111155111111111111
        ('Word',
         3,
         1,

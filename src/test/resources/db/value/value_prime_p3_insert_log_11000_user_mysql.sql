@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE value_prime_p3_insert_log_11000_user_call FROM
-    'SELECT value_prime_p3_insert_log_11000_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_prime_p3_insert_log_11000_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_prime_p3_insert_log_11000_user
+CALL value_prime_p3_insert_log_11000_user
        (3,
         1,
         295,

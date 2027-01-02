@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE group_big_update_log_user_01_lan_call FROM
-    'SELECT group_big_update_log_user_01_lan (?,?,?,?,?,?)';
+    'CALL group_big_update_log_user_01_lan (?,?,?,?,?,?)';
 
-SELECT group_big_update_log_user_01_lan
+CALL group_big_update_log_user_01_lan
        (3,
         1,
         255,

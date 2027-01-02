@@ -32,9 +32,9 @@ BEGIN
 END;
 
 PREPARE view_relation_insert_log_11511011_user_call FROM
-    'SELECT view_relation_insert_log_11511011_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL view_relation_insert_log_11511011_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT view_relation_insert_log_11511011_user
+CALL view_relation_insert_log_11511011_user
        (3,
         1,
         750,

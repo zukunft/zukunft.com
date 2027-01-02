@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE formula_update_log_00200000000100000_call FROM
-    'SELECT formula_update_log_00200000000100000 (?,?,?,?,?,?)';
+    'CALL formula_update_log_00200000000100000 (?,?,?,?,?,?)';
 
-SELECT formula_update_log_00200000000100000
+CALL formula_update_log_00200000000100000
        (3,
         2,
         631,

@@ -4099,6 +4099,10 @@ class user extends db_id_object_non_sandbox
             if ($id_fld_new != '') {
                 $sql .= sql::RETURN . ' ' . $id_fld_new . '; ';
             }
+        } elseif ($sc->db_type == sql_db::MYSQL) {
+            if ($id_fld_new != '') {
+                $sql .= sql::SELECT . ' ' . sql::PAR_PREFIX_MYSQL . $id_fld_new . '; ';
+            }
         }
 
         // create the query parameters for the actual change

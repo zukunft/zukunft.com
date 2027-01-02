@@ -26,9 +26,9 @@ BEGIN
 END;
 
 PREPARE component_insert_log_11110050000000000000_user_call FROM
-    'SELECT component_insert_log_11110050000000000000_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_insert_log_11110050000000000000_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_insert_log_11110050000000000000_user (
+CALL component_insert_log_11110050000000000000_user (
                3,
                1,
                150,

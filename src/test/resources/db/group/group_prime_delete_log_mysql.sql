@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE group_prime_delete_log_call FROM
-    'SELECT group_prime_delete_log (?,?,?,?,?)';
+    'CALL group_prime_delete_log (?,?,?,?,?)';
 
-SELECT group_prime_delete_log
+CALL group_prime_delete_log
        (3,
         3,
         250,

@@ -16,7 +16,7 @@ BEGIN
     INSERT INTO sources ( source_name)
          SELECT          _source_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_source_id;
+    SELECT LAST_INSERT_ID() INTO @new_source_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,         new_value,      row_id)
          SELECT          _user_id,_change_action_id,_field_id_source_name,   _source_name,   @new_source_id ;
@@ -40,12 +40,14 @@ BEGIN
            `url`          = _url
      WHERE sources.source_id = @new_source_id;
 
+    SELECT @new_source_id;
+
 END;
 
 PREPARE source_insert_log_0111001010000_call FROM
-    'SELECT source_insert_log_0111001010000 (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL source_insert_log_0111001010000 (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT source_insert_log_0111001010000
+CALL source_insert_log_0111001010000
        ('Federal Statistical Office',
         3,
         1,

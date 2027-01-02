@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE source_delete_log_excluded_user_call FROM
-    'SELECT source_delete_log_excluded_user (?,?,?,?,?)';
+    'CALL source_delete_log_excluded_user (?,?,?,?,?)';
 
-SELECT source_delete_log_excluded_user
+CALL source_delete_log_excluded_user
        (3,
         3,
         208,

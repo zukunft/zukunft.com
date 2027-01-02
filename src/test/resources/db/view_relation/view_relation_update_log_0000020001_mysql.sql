@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE view_relation_update_log_0000020001_call FROM
-    'SELECT view_relation_update_log_0000020001 (?,?,?,?,?,?,?,?,?)';
+    'CALL view_relation_update_log_0000020001 (?,?,?,?,?,?,?,?,?)';
 
-SELECT view_relation_update_log_0000020001
+CALL view_relation_update_log_0000020001
        (3,
         2,
         738,

@@ -24,9 +24,9 @@ BEGIN
     INSERT INTO triples ( from_phrase_id, verb_id, to_phrase_id)
          SELECT          _from_phrase_id,_verb_id,_to_phrase_id ;
 
-    SELECT LAST_INSERT_ID() AS @new_triple_id;
+    SELECT LAST_INSERT_ID() INTO @new_triple_id;
 
-    SELECT LAST_INSERT_ID() AS @new_triple_id;
+    SELECT LAST_INSERT_ID() INTO @new_triple_id;
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, new_text_from, new_text_link, new_text_to, new_from_id,    new_link_id, new_to_id,    row_id)
          SELECT               _user_id,_change_action_id,_change_table_id,_new_text_from,_new_text_link,_new_text_to,_from_phrase_id,_verb_id,    _to_phrase_id,@new_triple_id ;
@@ -54,12 +54,14 @@ BEGIN
            triple_name    = _triple_name
      WHERE triples.triple_id = @new_triple_id;
 
+    SELECT @new_triple_id;
+
 END;
 
 PREPARE triple_insert_log_01551155000000000001_call FROM
-    'SELECT triple_insert_log_01551155000000000001 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL triple_insert_log_01551155000000000001 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT triple_insert_log_01551155000000000001
+CALL triple_insert_log_01551155000000000001
        (2,
         3,
         1,

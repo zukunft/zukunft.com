@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO protection_types ( type_name)
          SELECT                   _type_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_protection_type_id;
+    SELECT LAST_INSERT_ID() INTO @new_protection_type_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_type_name,  _type_name,  @new_protection_type_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE protection_types.protection_type_id = @new_protection_type_id;
 
+    SELECT @new_protection_type_id;
+
 END;
 
 PREPARE protection_type_insert_log_1111_call FROM
-    'SELECT protection_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
+    'CALL protection_type_insert_log_1111 (?,?,?,?,?,?,?,?)';
 
-SELECT protection_type_insert_log_1111
+CALL protection_type_insert_log_1111
        ('no protection',
         3,
         1,

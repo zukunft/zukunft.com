@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE triple_delete_log_user_call FROM
-    'SELECT triple_delete_log_user (?,?,?,?,?)';
+    'CALL triple_delete_log_user (?,?,?,?,?)';
 
-SELECT triple_delete_log_user
+CALL triple_delete_log_user
        (3,
         3,
         175,

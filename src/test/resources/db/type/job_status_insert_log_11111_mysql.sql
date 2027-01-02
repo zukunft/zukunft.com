@@ -15,7 +15,7 @@ BEGIN
     INSERT INTO job_statuum ( status_name)
          SELECT              _status_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_job_status_id;
+    SELECT LAST_INSERT_ID() INTO @new_job_status_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      new_value,   row_id)
          SELECT          _user_id,_change_action_id,_field_id_status_name,_status_name,@new_job_status_id ;
@@ -35,12 +35,14 @@ BEGIN
            priority    = _priority
      WHERE job_statuum.job_status_id = @new_job_status_id;
 
+    SELECT @new_job_status_id;
+
 END;
 
 PREPARE job_status_insert_log_11111_call FROM
-    'SELECT job_status_insert_log_11111 (?,?,?,?,?,?,?,?,?,?)';
+    'CALL job_status_insert_log_11111 (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT job_status_insert_log_11111
+CALL job_status_insert_log_11111
        ('created',
         3,
         1,

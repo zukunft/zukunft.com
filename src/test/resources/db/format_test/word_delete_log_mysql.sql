@@ -22,7 +22,7 @@ BEGIN
 
 END;
 
-SELECT word_delete_log
+CALL word_delete_log
        (3,
         3,
         10,

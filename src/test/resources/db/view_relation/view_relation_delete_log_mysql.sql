@@ -35,9 +35,9 @@ BEGIN
 END;
 
 PREPARE view_relation_delete_log_call FROM
-    'SELECT view_relation_delete_log (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL view_relation_delete_log (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT view_relation_delete_log
+CALL view_relation_delete_log
        (3,
         3,
         100,

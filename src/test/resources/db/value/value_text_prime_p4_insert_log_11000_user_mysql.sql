@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE value_text_prime_p4_insert_log_11000_user_call FROM
-    'SELECT value_text_prime_p4_insert_log_11000_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_text_prime_p4_insert_log_11000_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_text_prime_p4_insert_log_11000_user
+CALL value_text_prime_p4_insert_log_11000_user
        (3,
         1,
         359,

@@ -10,8 +10,8 @@ BEGIN
 END;
 
 PREPARE value_time_series_insert_log_01_user_call FROM
-    'SELECT value_time_series_insert_log_01_user (?,?)';
+    'CALL value_time_series_insert_log_01_user (?,?)';
 
-SELECT value_time_series_insert_log_01_user
+CALL value_time_series_insert_log_01_user
        ('1FajJ2-4LYK3-8jId-I1A-Yz-/.-Z-9-/+A+a+3s+1Ao+/vLC+//ZSB+ZSahL+',
         3);

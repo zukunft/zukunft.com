@@ -35,9 +35,9 @@ BEGIN
 END;
 
 PREPARE result_main_p4_update_log_8000000_call FROM
-    'SELECT result_main_p4_update_log_8000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL result_main_p4_update_log_8000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT result_main_p4_update_log_8000000
+CALL result_main_p4_update_log_8000000
        (2,
         1,
         922,

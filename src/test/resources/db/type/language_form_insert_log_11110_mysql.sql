@@ -13,7 +13,7 @@ BEGIN
     INSERT INTO language_forms ( language_form_name)
          SELECT                 _language_form_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_language_form_id;
+    SELECT LAST_INSERT_ID() INTO @new_language_form_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,             new_value,          row_id)
          SELECT          _user_id,_change_action_id,_field_id_language_form_name,_language_form_name,@new_language_form_id ;
@@ -29,12 +29,14 @@ BEGIN
            description = _description
      WHERE language_forms.language_form_id = @new_language_form_id;
 
+    SELECT @new_language_form_id;
+
 END;
 
 PREPARE language_form_insert_log_11110_call FROM
-    'SELECT language_form_insert_log_11110 (?,?,?,?,?,?,?,?)';
+    'CALL language_form_insert_log_11110 (?,?,?,?,?,?,?,?)';
 
-SELECT language_form_insert_log_11110
+CALL language_form_insert_log_11110
        ('plural',
         3,
         1,

@@ -21,9 +21,9 @@ BEGIN
 END;
 
 PREPARE value_big_update_log_8010000_call FROM
-    'SELECT value_big_update_log_8010000 (?,?,?,?,?,?,?,?)';
+    'CALL value_big_update_log_8010000 (?,?,?,?,?,?,?,?)';
 
-SELECT value_big_update_log_8010000
+CALL value_big_update_log_8010000
        (2,
         1,
         286,

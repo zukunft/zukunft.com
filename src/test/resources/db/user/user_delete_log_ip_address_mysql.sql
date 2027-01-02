@@ -17,9 +17,9 @@ BEGIN
 END;
 
 PREPARE user_delete_log_ip_address_call FROM
-    'SELECT user_delete_log_ip_address (?,?,?,?,?)';
+    'CALL user_delete_log_ip_address (?,?,?,?,?)';
 
-SELECT user_delete_log_ip_address
+CALL user_delete_log_ip_address
        (1,
         3,
         54,

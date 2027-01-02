@@ -16,9 +16,9 @@ BEGIN
 END;
 
 PREPARE component_insert_log_1110000000000000000000_lan_user_call FROM
-    'SELECT component_insert_log_1110000000000000000000_lan_user (?,?,?,?,?,?)';
+    'CALL component_insert_log_1110000000000000000000_lan_user (?,?,?,?,?,?)';
 
-SELECT component_insert_log_1110000000000000000000_lan_user
+CALL component_insert_log_1110000000000000000000_lan_user
        (3,
         1,
         804,

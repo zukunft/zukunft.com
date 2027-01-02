@@ -20,9 +20,9 @@ BEGIN
 END;
 
 PREPARE group_delete_log_user_lan_call FROM
-    'SELECT group_delete_log_user_lan (?,?,?,?,?,?)';
+    'CALL group_delete_log_user_lan (?,?,?,?,?,?)';
 
-SELECT group_delete_log_user_lan
+CALL group_delete_log_user_lan
        (3,
         3,
         254,

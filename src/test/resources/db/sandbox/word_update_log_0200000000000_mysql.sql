@@ -18,9 +18,9 @@ BEGIN
 END;
 
 PREPARE word_update_log_0200000000000_call FROM
-    'SELECT word_update_log_0200000000000 (?,?,?,?,?,?)';
+    'CALL word_update_log_0200000000000 (?,?,?,?,?,?)';
 
-SELECT word_update_log_0200000000000
+CALL word_update_log_0200000000000
        (2,
         2,
         111,

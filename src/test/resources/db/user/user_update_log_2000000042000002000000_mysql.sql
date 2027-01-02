@@ -37,9 +37,9 @@ BEGIN
 END;
 
 PREPARE user_update_log_2000000042000002000000_call FROM
-    'SELECT user_update_log_2000000042000002000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL user_update_log_2000000042000002000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT user_update_log_2000000042000002000000
+CALL user_update_log_2000000042000002000000
        (2,
         2,
         53,

@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE view_insert_log_11110000000_user_call FROM
-    'SELECT view_insert_log_11110000000_user (?,?,?,?,?,?,?)';
+    'CALL view_insert_log_11110000000_user (?,?,?,?,?,?,?)';
 
-SELECT view_insert_log_11110000000_user
+CALL view_insert_log_11110000000_user
        (3,
         1,
         721,

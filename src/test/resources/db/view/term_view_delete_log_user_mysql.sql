@@ -24,9 +24,9 @@ BEGIN
 END;
 
 PREPARE term_view_delete_log_user_call FROM
-    'SELECT term_view_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
+    'CALL term_view_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT term_view_delete_log_user
+CALL term_view_delete_log_user
        (3,
         3,
         104,

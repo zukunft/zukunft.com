@@ -46,7 +46,7 @@ BEGIN
     INSERT INTO components ( component_name)
          SELECT             _component_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_component_id;
+    SELECT LAST_INSERT_ID() INTO @new_component_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,                   new_value,                                   row_id)
          SELECT          _user_id,_change_action_id,_field_id_component_name,          _component_name,                             @new_component_id ;
@@ -126,12 +126,14 @@ BEGIN
            protect_id               = _protect_id
      WHERE components.component_id = @new_component_id;
 
+    SELECT @new_component_id;
+
 END;
 
 PREPARE component_insert_log_0111115511111111001111_call FROM
-    'SELECT component_insert_log_0111115511111111001111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_insert_log_0111115511111111001111 (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_insert_log_0111115511111111001111
+CALL component_insert_log_0111115511111111001111
        ('Word',
         3,
         1,

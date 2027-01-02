@@ -32,9 +32,9 @@ BEGIN
 END;
 
 PREPARE component_update_log_00220040000000000000_call FROM
-    'SELECT component_update_log_00220040000000000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_update_log_00220040000000000000 (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_update_log_00220040000000000000
+CALL component_update_log_00220040000000000000
        (3,
         2,
         51,

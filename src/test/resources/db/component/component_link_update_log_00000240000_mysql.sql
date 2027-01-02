@@ -26,9 +26,9 @@ BEGIN
 END;
 
 PREPARE component_link_update_log_00000240000_call FROM
-    'SELECT component_link_update_log_00000240000 (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_link_update_log_00000240000 (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_link_update_log_00000240000
+CALL component_link_update_log_00000240000
        (3,
         2,
         831,

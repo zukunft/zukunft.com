@@ -19,9 +19,9 @@ BEGIN
 END;
 
 PREPARE component_delete_log_user_call FROM
-    'SELECT component_delete_log_user (?,?,?,?,?)';
+    'CALL component_delete_log_user (?,?,?,?,?)';
 
-SELECT component_delete_log_user
+CALL component_delete_log_user
        (3,
         3,
         804,

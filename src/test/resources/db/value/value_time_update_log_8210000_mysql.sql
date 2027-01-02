@@ -27,9 +27,9 @@ BEGIN
 END;
 
 PREPARE value_time_update_log_8210000_call FROM
-    'SELECT value_time_update_log_8210000 (?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL value_time_update_log_8210000 (?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT value_time_update_log_8210000
+CALL value_time_update_log_8210000
        (2,
         1,
         413,

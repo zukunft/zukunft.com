@@ -34,9 +34,9 @@ BEGIN
 END;
 
 PREPARE component_link_insert_log_110100100_user_call FROM
-    'SELECT component_link_insert_log_110100100_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_link_insert_log_110100100_user (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_link_insert_log_110100100_user
+CALL component_link_insert_log_110100100_user
        (3,
         1,
         110,

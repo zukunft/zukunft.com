@@ -21,9 +21,9 @@ BEGIN
 END;
 
 PREPARE component_update_log_0001000000000000000000_lan_user_call FROM
-    'SELECT component_update_log_0001000000000000000000_lan_user (?,?,?,?,?,?,?)';
+    'CALL component_update_log_0001000000000000000000_lan_user (?,?,?,?,?,?,?)';
 
-SELECT component_update_log_0001000000000000000000_lan_user
+CALL component_update_log_0001000000000000000000_lan_user
        (3,
         2,
         805,

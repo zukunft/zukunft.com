@@ -16,9 +16,9 @@ BEGIN
 END;
 
 PREPARE value_big_insert_log_11000_user_call FROM
-    'SELECT value_big_insert_log_11000_user (?,?,?,?,?,?)';
+    'CALL value_big_insert_log_11000_user (?,?,?,?,?,?)';
 
-SELECT value_big_insert_log_11000_user
+CALL value_big_insert_log_11000_user
        (3,
         1,
         295,

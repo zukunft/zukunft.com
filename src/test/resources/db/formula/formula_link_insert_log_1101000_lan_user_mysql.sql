@@ -16,9 +16,9 @@ BEGIN
 END;
 
 PREPARE formula_link_insert_log_1101000_lan_user_call FROM
-    'SELECT formula_link_insert_log_1101000_lan_user (?,?,?,?,?,?)';
+    'CALL formula_link_insert_log_1101000_lan_user (?,?,?,?,?,?)';
 
-SELECT formula_link_insert_log_1101000_lan_user
+CALL formula_link_insert_log_1101000_lan_user
        (3,
         1,
         683,

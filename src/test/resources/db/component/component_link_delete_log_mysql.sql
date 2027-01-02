@@ -27,9 +27,9 @@ BEGIN
 END;
 
 PREPARE component_link_delete_log_call FROM
-    'SELECT component_link_delete_log (?,?,?,?,?,?,?,?,?,?)';
+    'CALL component_link_delete_log (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT component_link_delete_log
+CALL component_link_delete_log
        (3,
         3,
         110,

@@ -15,7 +15,7 @@ BEGIN
     INSERT INTO user_profiles ( user_profile_name)
          SELECT                _user_profile_name ;
 
-    SELECT LAST_INSERT_ID() AS @new_user_profile_id;
+    SELECT LAST_INSERT_ID() INTO @new_user_profile_id;
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,            new_value,         row_id)
          SELECT          _user_id,_change_action_id,_field_id_user_profile_name,_user_profile_name,@new_user_profile_id ;
@@ -35,12 +35,14 @@ BEGIN
            right_level = _right_level
      WHERE user_profiles.user_profile_id = @new_user_profile_id;
 
+    SELECT @new_user_profile_id;
+
 END;
 
 PREPARE user_profile_insert_log_11111_call FROM
-    'SELECT user_profile_insert_log_11111 (?,?,?,?,?,?,?,?,?,?)';
+    'CALL user_profile_insert_log_11111 (?,?,?,?,?,?,?,?,?,?)';
 
-SELECT user_profile_insert_log_11111
+CALL user_profile_insert_log_11111
        ('ip only',
         3,
         1,
