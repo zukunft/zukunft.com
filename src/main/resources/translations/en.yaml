@@ -541,6 +541,7 @@ messages:
   import_preview_confirm: "Import"
   import_preview_changed: "The values of wikidata have changed since the preview, so nothing is imported; please check the new preview and confirm it again."
   import_preview_show: "Show what would be imported"
+  import_put_no_user: "The user of this request could not be identified, so the json has not been imported."
   import_upload_not_permitted: "Only a logged in user may import a file, so z$VarFileName$z has not been imported; please log in and import it again."
   import_upload_missing: "The file z$VarFileName$z has not been received by the upload, so nothing has been imported; please select the json file and press import again."
   import_upload_no_json: "The file z$VarFileName$z is no json file, so nothing has been imported; please select a file that ends with .json."

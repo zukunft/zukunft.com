@@ -1648,6 +1648,7 @@ messages:
   import_preview_confirm: "Importieren"
   import_preview_changed: "Die Werte von Wikidata haben sich seit der Vorschau geändert, deshalb wird nichts importiert; bitte die neue Vorschau prüfen und nochmals bestätigen."
   import_preview_show: "Zeigen, was importiert würde"
+  import_put_no_user: "Der Benutzer dieser Anfrage konnte nicht ermittelt werden, daher wurde das JSON nicht importiert."
   import_upload_not_permitted: "Nur ein angemeldeter Benutzer darf eine Datei importieren, daher wurde z$VarFileName$z nicht importiert; bitte anmelden und erneut importieren."
   import_upload_missing: "Die Datei z$VarFileName$z ist beim Hochladen nicht angekommen, daher wurde nichts importiert; bitte die JSON-Datei erneut auswählen und importieren."
   import_upload_no_json: "Die Datei z$VarFileName$z ist keine JSON-Datei, daher wurde nichts importiert; bitte eine Datei auswählen, die mit .json endet."
