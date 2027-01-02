@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -238,6 +239,19 @@ final class CfgTermListTest extends TestCase
         $trm_lst->remove($empty_lst);
         $trm_names = $trm_lst->names();
         $this->assertSame([word_names::PI], $trm_names, $test_name);
+    }
+
+    public function test_read_failed(): void
+    {
+        $test_name = 'a failed read loads no term';
+        global $db_con;
+        $db_keep = $db_con ?? null;
+        $db_con = new CfgDbFixture([false]);
+        $trm_lst = new term_list(new user());
+        $is_loaded = $trm_lst->load_like(word_names::ZH, new user_message()); // not reported, only the result is tested
+        $db_con = $db_keep;
+        $this->assertFalse($is_loaded, $test_name);
+        $this->assertTrue($trm_lst->is_empty(), $test_name);
     }
 
 }

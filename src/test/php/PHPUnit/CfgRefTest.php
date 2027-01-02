@@ -72,6 +72,27 @@ final class CfgRefTest extends TestCase
         $ref->set_predicate_id(self::INVALID_TYPE_ID);
         $has_typ = $ref->has_type();
         $this->assertFalse($has_typ, $test_name);
+
+        $test_name = 'a ref without a type id has no type';
+        $ref = new ref(new user());
+        $has_typ = $ref->has_type();
+        $this->assertFalse($has_typ, $test_name);
+    }
+
+    public function test_name(): void
+    {
+        $test_name = 'the name of a ref without type is only the phrase';
+        $wrd = new word(new user());
+        $wrd->set(word_names::MATH_ID, word_names::MATH);
+        $ref = new ref(new user());
+        $ref->set_phrase($wrd->phrase());
+        $name = $ref->name();
+        $this->assertSame('ref of "' . word_names::MATH . '"', $name, $test_name);
+
+        $test_name = '... and with a type also the type name';
+        $ref->set_predicate_id(ref_types::WIKIDATA_ID);
+        $name = $ref->name();
+        $this->assertStringContainsString(ref_types::WIKIDATA_NAME, $name, $test_name);
     }
 
     public function test_type_name(): void
