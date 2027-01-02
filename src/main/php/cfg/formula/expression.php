@@ -878,7 +878,7 @@ class expression extends shared_expression
             // find the first word
             $start = 0;
             $pos = strpos($remaining, chars::TERM_DELIMITER, $start);
-            $end = strpos($remaining, chars::TERM_DELIMITER, $pos + 1);
+            $end = ($pos !== false) ? strpos($remaining, chars::TERM_DELIMITER, $pos + 1) : false;
             while ($end !== False) {
                 // for 12'45'78: pos = 2, end = 5, name = 45, left = 12. right = 78
                 $name = substr($remaining, $pos + 1, $end - $pos - 1);

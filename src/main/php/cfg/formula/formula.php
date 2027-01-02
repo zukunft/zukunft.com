@@ -1181,9 +1181,8 @@ class formula extends formula_map
             preg_match_all('/\b(?:' . $names . ')\s*\(([^()]*)\)/', $num_text, $calls);
             preg_match_all($symbol_pattern, implode(chars::FUNC_ARG_SEPARATOR, $calls[1]), $found);
             $result = $found[0];
-            foreach ($result as $symbol) {
-                $in_list = count(array_keys($result, $symbol));
-                if (substr_count($num_text, $symbol) != $in_list) {
+            foreach (array_count_values($found[0]) as $symbol => $in_list) {
+                if ($result !== null and substr_count($num_text, $symbol) != $in_list) {
                     $result = null;
                 }
             }
