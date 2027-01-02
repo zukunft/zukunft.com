@@ -83,9 +83,13 @@ class system_time_list
     function set_from_json_array(array $json_array, user_message $msg): bool
     {
         foreach ($json_array as $value) {
-            $new = new system_time();
-            $new->api_mapper($value, $msg);
-            $this->add($new);
+            if (is_array($value)) {
+                $new = new system_time();
+                $new->api_mapper($value, $msg);
+                $this->add($new);
+            } else {
+                log_warning('unexpected api message part for a system_time list');
+            }
         }
         return $msg->is_ok();
     }
