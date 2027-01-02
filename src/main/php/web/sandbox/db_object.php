@@ -420,7 +420,8 @@ class db_object extends TextIdObject
             $url_pars = $url_array;
             unset($url_pars[$fld_var]);
             unset($url_pars[url_var::PRE . $fld_var]);
-            $url_pars = array_merge($url_pars, [
+            // array_merge would renumber the keys with only digits e.g. the old value of excluded
+            $url_pars = array_replace($url_pars, [
                 url_var::MASK => html_base::view_for_url($this::VIEW_EDIT),
                 url_var::ID => $this->id(),
                 $fld_var => $new_val,

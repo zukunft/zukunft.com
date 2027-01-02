@@ -21,6 +21,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\component_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
@@ -108,6 +109,23 @@ final class CfgSqlDbTest extends TestCase
     {
         global $sys;
         $sys = $this->sys_keep;
+    }
+
+    public function test_retry_delay(): void
+    {
+        global $cfg;
+        $cfg_keep = $cfg ?? null;
+        $cfg = new class {
+            public function get_by(array $names, int $fallback): int
+            {
+                return in_array(triples::START_DELAY, $names) ? 1 : 5;
+            }
+        };
+        $test_name = 'the delay starts with the start delay, is doubled with each retry and stays below the max delay';
+        $db_con = new sql_db();
+        $delays = [$db_con->retry_delay(), $db_con->retry_delay(), $db_con->retry_delay(), $db_con->retry_delay()];
+        $cfg = $cfg_keep;
+        $this->assertSame([1, 2, 4, 4], $delays, $test_name);
     }
 
     public function test_add_par(): void

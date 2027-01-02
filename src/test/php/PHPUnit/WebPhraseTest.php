@@ -7,16 +7,20 @@ namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 use PHPUnit\Framework\TestCase;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
+use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\ref\ref;
+use Zukunft\ZukunftCom\main\php\web\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
@@ -975,6 +979,35 @@ final class WebPhraseTest extends TestCase
         $phr->url_mapper([url_var::ID => word_names::MATH_ID], $msg);
         $is_ok = $msg->is_ok();
         $this->assertFalse($is_ok, $test_name);
+    }
+
+    public function test_confirm_url_of_refresh(): void
+    {
+        $test_name = 'the wikipedia refresh keeps the exclusion as new and old value, whose url keys are numbers for php';
+        global $ui_sys;
+        $msg = new user_message();
+        $ui_sys = $this->views_cache();
+        $ui_sys->typ_lst_cache->set_ref_types([
+            WebSmallFixture::type_json(ref_types::WIKIDATA_ID, ref_types::WIKIDATA, ref_types::WIKIDATA_NAME)
+            + [json_fields::DESCRIPTION => null],
+        ], $msg);
+        $old = $this->typed_word(word_names::MATH_ID, word_names::MATH);
+        $old->excluded = true;
+        $new = $this->typed_word(word_names::MATH_ID, word_names::MATH);
+        $ref = new ref();
+        $ref->set_id(refs::MATH_ID);
+        $ref->set_predicate_id(ref_types::WIKIDATA_ID);
+        $ref->set_external_key(refs::MATH_KEY);
+        $new->ref_lst = new ref_list();
+        $new->ref_lst->add($ref, $msg);
+        $url = $old->phrase()->confirm_url_of_refresh([url_var::MASK => views::WORD_EDIT_ID], $old, $new, $msg);
+        $this->assertSame(url_var::TRUE, $url[url_var::EXCLUDED] ?? null, $test_name);
+        $this->assertSame(url_var::TRUE, $url[url_var::PRE . url_var::EXCLUDED] ?? null, $test_name);
+
+        $test_name = 'the refresh of a word that is not excluded has no exclusion';
+        $old->excluded = null;
+        $url = $old->phrase()->confirm_url_of_refresh([url_var::MASK => views::WORD_EDIT_ID], $old, $new, $msg);
+        $this->assertArrayNotHasKey(url_var::PRE . url_var::EXCLUDED, $url, $test_name);
     }
 
     /**

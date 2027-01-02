@@ -589,8 +589,7 @@ class system_form extends component
         $triple_rows = url_var::triple_rows($url_array);
         $row_url += url_var::ref_row_url_array($triple_rows, [], url_var::TRIPLE_ROW);
         foreach ($url_array as $key => $val) {
-            $safe_key = (is_string($key) and preg_match('/^[A-Za-z0-9_]+$/D', $key) === 1);
-            if ($safe_key and (is_scalar($val) or $val === null)) {
+            if (url_var::is_url_key($key) and (is_scalar($val) or $val === null)) {
                 if (str_starts_with($key, url_var::BACK)
                     or array_key_exists($key, $link_url)
                     or array_key_exists($key, $row_url)

@@ -579,9 +579,10 @@ class word extends sandbox_code_id
             $result[url_var::DESCRIPTION] = $this->description;
         }
         $this->add_missing_suggestions((string)($url_array[url_var::NAME] ?? ''), $msg);
-        $result = array_merge($result, url_var::ref_row_url_array($this->suggested_ref_rows()));
+        // array_merge would renumber the keys with only digits e.g. the exclusion
+        $result = array_replace($result, url_var::ref_row_url_array($this->suggested_ref_rows()));
         $triple_rows = $this->suggested_triple_rows();
-        return array_merge($result, url_var::ref_row_url_array($triple_rows, [], url_var::TRIPLE_ROW));
+        return array_replace($result,url_var::ref_row_url_array($triple_rows, [], url_var::TRIPLE_ROW));
     }
 
     /**

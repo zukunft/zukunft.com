@@ -290,8 +290,7 @@ class ui_preview extends ui_base
         $skip = [url_var::MASK, url_var::ID, url_var::STEP, url_var::ORIGIN_MASK];
         $hidden = '';
         foreach ($url_array as $key => $val) {
-            $safe_key = (is_string($key) and preg_match('/^[A-Za-z0-9_]+$/D', $key) === 1);
-            if ($safe_key
+            if (url_var::is_url_key($key)
                 and !in_array($key, $skip)
                 and !str_starts_with($key, url_var::LINK)
                 and !str_starts_with($key, url_var::REF_ROW)

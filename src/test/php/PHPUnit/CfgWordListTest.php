@@ -173,6 +173,13 @@ final class CfgWordListTest extends TestCase
         $wrd_names = $wrd_lst->names();
         $this->assertSame([word_names::PI], $wrd_names, $test_name);
 
+        $test_name = 'several words are removed by the id';
+        $wrd_city = CfgListFixture::list_word($usr, word_names::CITY_ID, word_names::CITY);
+        $wrd_lst = CfgListFixture::words_of($usr, $wrd_pi, $wrd_zh, $wrd_city);
+        $wrd_lst->diff_by_ids([word_names::PI_ID, word_names::ZH_ID], $msg);
+        $wrd_names = $wrd_lst->names();
+        $this->assertSame([word_names::CITY], $wrd_names, $test_name);
+
         $test_name = 'an id that is not in the list removes no word';
         $wrd_lst = CfgListFixture::words_of($usr, $wrd_pi, $wrd_zh);
         $wrd_lst->diff_by_ids([word_names::CITY_ID], $msg);
