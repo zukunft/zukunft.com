@@ -197,21 +197,29 @@ class access_log
         $file_id = fileinode($this->path);
         $state = cache_state($this->state_file);
         $new_hours = [];
-        if ($state == []) {
+        $has_valid_state = (
+            array_key_exists(self::STATE_FILE_ID, $state)
+            and array_key_exists(self::STATE_POSITION, $state) and is_int($state[self::STATE_POSITION])
+            and array_key_exists(self::STATE_START, $state) and is_int($state[self::STATE_START])
+            and array_key_exists(self::STATE_HOURS, $state) and is_array($state[self::STATE_HOURS])
+        );
+        if (!$has_valid_state) {
             $this->start = $now;
-            $position = filesize($this->path);
+            $size = filesize($this->path);
+            $position = ($size !== false) ? $size : 0;
         } else {
             $this->start = $state[self::STATE_START];
             $this->hours = $state[self::STATE_HOURS];
             $position = $state[self::STATE_POSITION];
-            if ($state[self::STATE_FILE_ID] != $file_id) {
+            $size = filesize($this->path);
+            if ($file_id !== false and $state[self::STATE_FILE_ID] != $file_id) {
                 // the rest of the log before the rotation
                 $rotated = $this->path . self::ROTATED_EXT;
                 if (is_readable($rotated) and fileinode($rotated) == $state[self::STATE_FILE_ID]) {
                     $this->count_file($rotated, $position, $now, $new_hours);
                 }
                 $position = 0;
-            } elseif (filesize($this->path) < $position) {
+            } elseif ($size !== false and $size < $position) {
                 // the log has been emptied
                 $position = 0;
             }
@@ -219,7 +227,7 @@ class access_log
         }
         $oldest = $now - (self::days() + 1) * self::SECONDS_PER_DAY;
         $state = [
-            self::STATE_FILE_ID => $file_id,
+            self::STATE_FILE_ID => ($file_id !== false) ? $file_id : ($state[self::STATE_FILE_ID] ?? 0),
             self::STATE_POSITION => $position,
             self::STATE_START => $this->start,
             self::STATE_HOURS => array_filter($this->hours, fn(int $hour) => $hour >= $oldest, ARRAY_FILTER_USE_KEY)

@@ -94,9 +94,13 @@ class job_status_report extends job_mail
         $result = 0;
         $now = time();
         $conf = new config();
-        $last_report = self::config_time(config::LAST_STATUS_REPORT, $msg);
-        $last_try = self::config_time(config::LAST_REPORT_TRY, $msg);
-        $is_due = ($this->can_send() and self::is_due($last_report, $last_try, $cfg->report_hour(), $now));
+        $last_report = 0;
+        $is_due = false;
+        if ($this->can_send()) {
+            $last_report = self::config_time(config::LAST_STATUS_REPORT, $msg);
+            $last_try = self::config_time(config::LAST_REPORT_TRY, $msg);
+            $is_due = self::is_due($last_report, $last_try, $cfg->report_hour(), $now);
+        }
         // the try is saved before the work, so that also a report that breaks is not tried again with every run
         if ($is_due and $conf->set(config::LAST_REPORT_TRY, gmdate(DATE_ATOM, $now), $db_con, $msg)) {
             $pod_num = new pod_numbers(self::since($last_report, $now), $now);

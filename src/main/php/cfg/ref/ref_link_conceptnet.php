@@ -75,24 +75,26 @@ class ref_link_conceptnet
      */
     function is_a_names(string $name, user_message $msg): array
     {
-        $url = $this->is_a_url($name);
-        $http = ['header' => self::HTTP_HEADER, 'timeout' => import_wikidata::READ_TIMEOUT];
-        $context = stream_context_create(['http' => $http]);
-        // the @ suppresses the php warning of a failed request, which the user gets as message instead
-        import_wikidata::request_clear();
-        // never interrupted by the note timer of a long import
-        $json = import::without_note_timer(fn() => @file_get_contents($url, false, $context));
         $answer = [];
-        if ($json !== false) {
-            $answer = json_decode($json, true);
-        } else {
-            // the reason for the developer e.g. a http 502, the user gets the message
-            log_warning('the conceptnet request for ' . $name . ' via ' . $url . ' failed with '
-                . import_wikidata::request_failure(), 'ref_link_conceptnet->is_a_names');
-        }
-        if (!is_array($answer) or !array_key_exists(self::CN_EDGES, $answer)) {
-            $msg->add(msg_id::CONCEPTNET_READ_FAILED, [msg_id::VAR_NAME => $name]);
-            $answer = [];
+        if ($name != '') {
+            $url = $this->is_a_url($name);
+            $http = ['header' => self::HTTP_HEADER, 'timeout' => import_wikidata::READ_TIMEOUT];
+            $context = stream_context_create(['http' => $http]);
+            // the @ suppresses the php warning of a failed request, which the user gets as message instead
+            import_wikidata::request_clear();
+            // never interrupted by the note timer of a long import
+            $json = import::without_note_timer(fn() => @file_get_contents($url, false, $context));
+            if ($json !== false) {
+                $answer = json_decode($json, true);
+            } else {
+                // the reason for the developer e.g. a http 502, the user gets the message
+                log_warning('the conceptnet request for ' . $name . ' via ' . $url . ' failed with '
+                    . import_wikidata::request_failure(), 'ref_link_conceptnet->is_a_names');
+            }
+            if (!is_array($answer) or !array_key_exists(self::CN_EDGES, $answer)) {
+                $msg->add(msg_id::CONCEPTNET_READ_FAILED, [msg_id::VAR_NAME => $name]);
+                $answer = [];
+            }
         }
         return $this->names_of_answer($answer, $name);
     }
@@ -112,7 +114,7 @@ class ref_link_conceptnet
      */
     function concept_key(string $name): string
     {
-        return strtolower(str_replace(self::NAME_SPACE, self::CONCEPT_SPACE, $name));
+        return mb_strtolower(str_replace(self::NAME_SPACE, self::CONCEPT_SPACE, $name));
     }
 
     /**
@@ -126,11 +128,13 @@ class ref_link_conceptnet
     {
         $result = [];
         foreach ($answer[self::CN_EDGES] ?? [] as $edge) {
-            $end = $edge[self::CN_END] ?? [];
-            $label = (string)($end[self::CN_LABEL] ?? '');
-            $is_english = (($end[self::CN_LANGUAGE] ?? '') == self::LANGUAGE);
-            if ($is_english and $this->is_new_parent($label, $name, $result)) {
-                $result[] = $label;
+            if (is_array($edge) and is_array($edge[self::CN_END] ?? null)) {
+                $end = $edge[self::CN_END];
+                $label = (string)($end[self::CN_LABEL] ?? '');
+                $is_english = (($end[self::CN_LANGUAGE] ?? '') == self::LANGUAGE);
+                if ($is_english and $this->is_new_parent($label, $name, $result)) {
+                    $result[] = $label;
+                }
             }
         }
         return $result;
