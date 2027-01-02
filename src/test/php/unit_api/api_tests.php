@@ -325,6 +325,8 @@ class api_tests
         $phd_json = json_decode($phd_txt, true) ?? [];
         $t->assert($test_name, array_keys($phd_json), [json_fields::MSG], $t::TIMEOUT_LIMIT_REST);
         $msg->reset();
+        // the session of the run may have expired, e.g. while the pod was asleep during the install of 2027-01-02
+        $t->api_login_renew();
         $this->run_calculator_pdf($t, $ts);
         $this->run_session_check($t, $ts);
         $this->run_own_frontend($t, $ts);

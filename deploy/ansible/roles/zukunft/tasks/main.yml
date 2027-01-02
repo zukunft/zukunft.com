@@ -56,6 +56,13 @@
     # the same for a script that needs no password, which gets no stdin
     zukunft_output_to_log: >-
       bash -c 'set -o pipefail; log="$1"; shift; install -m 0600 /dev/null "$log"; "$@" 2>&1 | tee "$log"' bash
+    # keeps the pod awake while a test script runs, because after a sleep php has removed the session of the tests, e.g.
+    # in the install of 2027-01-02; without the login manager of systemd, e.g. in a container, the script runs anyway
+    # and the line on stderr shows it in the report of the script
+    zukunft_keep_awake: >-
+      bash -c 'if systemd-inhibit --list > /dev/null 2>&1; then
+      exec systemd-inhibit --what=sleep:idle --who=zukunft.com --why="the tests of the install" "$@"; fi;
+      echo "the pod may sleep during the script, because systemd-inhibit cannot be used" >&2; exec "$@"' bash
     # only the processes of this install get the id, with which a test or prod pod allows the tests that write test rows
     # once, like testZukunft of install.sh; the start time of the play, so that both test scripts get the same id
     zukunft_initial_tests_env:
@@ -141,7 +148,7 @@
     # install.sh reads the log in the name of the task to show the progress (outputEnd)
     - name: Run all tests, which recreates the database in dev and takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test.log
       ansible.builtin.command:
-        cmd: "{{ zukunft_run_with_log }} /var/log/zukunft/test.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test.php"
+        cmd: "{{ zukunft_keep_awake }} {{ zukunft_run_with_log }} /var/log/zukunft/test.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test.php"
         stdin: "{{ vault_admin_pw }}"
       environment: "{{ zukunft_initial_tests_env }}"
       async: 14400
@@ -160,7 +167,7 @@
     # minutes in the install of 2027-01-01, whose output was only in the memory of ansible until the end
     - name: Check the installed pod without a change of its database, which takes a few minutes, follow it on the pod with sudo tail -f /var/log/zukunft/test_installation.log
       ansible.builtin.command:
-        cmd: "{{ zukunft_output_to_log }} /var/log/zukunft/test_installation.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php"
+        cmd: "{{ zukunft_keep_awake }} {{ zukunft_output_to_log }} /var/log/zukunft/test_installation.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php"
       async: 14400
       poll: 60
       register: zukunft_installation_run
@@ -172,7 +179,7 @@
     # e.g. the base data of the start page, so only once on a new pod that is tested and never on prod
     - name: Load the full initial setup data, which takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test_full_load.log
       ansible.builtin.command:
-        cmd: "{{ zukunft_run_with_log }} /var/log/zukunft/test_full_load.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_full_load.php"
+        cmd: "{{ zukunft_keep_awake }} {{ zukunft_run_with_log }} /var/log/zukunft/test_full_load.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_full_load.php"
         stdin: "{{ vault_admin_pw }}"
       environment: "{{ zukunft_initial_tests_env }}"
       async: 14400
