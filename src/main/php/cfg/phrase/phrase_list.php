@@ -2150,10 +2150,8 @@ class phrase_list extends sandbox_list_named
         $time_wrds = $wrd_lst->time_lst($msg);
         log_debug('phrase_list->time_useful times ');
         log_debug('phrase_list->time_useful times ' . implode(",", $time_wrds->ids()));
-        foreach ($time_wrds->ids() as $time_id) {
+        foreach ($time_wrds->lst() as $time_wrd) {
             if (is_null($result)) {
-                $time_wrd = new word($this->get_user());
-                $time_wrd->load_by_id($time_id, $msg);
                 // return a phrase not a word because "Q1" can be also a wikidata Qualifier and to differentiate this, "Q1 (Quarter)" should be returned
                 $result = $time_wrd->phrase();
             } else {

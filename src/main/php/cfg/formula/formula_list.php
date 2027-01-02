@@ -126,15 +126,10 @@ class formula_list extends sandbox_list_named
                 }
                 if (is_null($excluded) or $excluded == 0 or $load_all) {
                     $frm_id = $db_row[formula_fields::FLD_ID];
-                    if ($frm_id > 0 and !in_array($frm_id, $this->ids())) {
+                    if ($frm_id > 0 and !$this->has_id($frm_id)) {
                         $frm = new formula($this->get_user());
                         $row_msg = $msg->clone_reset(); // a buffer per row in the language of the request, merged below, see docs/llm/dependent-errors.md
                         if ($frm->row_mapper_sandbox($db_row, $row_msg)) {
-                            // TODO Prio 2 check if this is really needed
-                            if ($frm->name() <> '') {
-                                $name_wrd = new word($this->get_user());
-                                $name_wrd->load_by_name($frm->name(), $row_msg);
-                            }
                             $this->add_obj($frm);
                             $result = true;
                         }
