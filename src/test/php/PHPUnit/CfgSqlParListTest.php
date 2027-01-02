@@ -77,6 +77,31 @@ final class CfgSqlParListTest extends TestCase
         $par_lst->add_by_name(new sql_par(word::class));
         $cnt = count($par_lst->lst);
         $this->assertSame(1, $cnt, $test_name);
+
+        $test_name = 'a missing statement is not added';
+        $par_lst = new sql_par_list();
+        $par_lst->add_by_name(null);
+        $this->assertSame([], $par_lst->lst, $test_name);
+    }
+
+    public function test_numeric_names(): void
+    {
+        $test_name = 'a numeric statement name stays a string';
+        $qp = $this->insert(word_names::YEAR_2019, self::SQL_CALL);
+        $qp->name = word_names::YEAR_2019;
+        $par_lst = new sql_par_list();
+        $par_lst->add_by_name($qp);
+        $names = $par_lst->names();
+        $this->assertSame([word_names::YEAR_2019], $names, $test_name);
+
+        $test_name = 'a numeric object name stays a string';
+        $obj_names = $par_lst->object_names();
+        $this->assertSame([word_names::YEAR_2019], $obj_names, $test_name);
+
+        $test_name = 'a statement with the same numeric name is not added again';
+        $par_lst->add_by_name($qp);
+        $cnt = count($par_lst->lst);
+        $this->assertSame(1, $cnt, $test_name);
     }
 
     /**

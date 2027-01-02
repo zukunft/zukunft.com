@@ -57,6 +57,7 @@ A proper issue ticket should be created for these TODOs notes:
     TODO add a 'min value quality level' filter for values and results (including or excluding own overwrites)
     TODO make 200 years the standard future outlook period because 100 years is usually used by science for forcasts and it is assumend that wrong decisions can potentially be undone within the double period
     TODO add the suggestion of IT-diversity as a protection against AI attacs similar to biodiversity to the long concept paper
+    TODO print sticker with "Freiheit auch den Anderen!"
 
     TODO use only these global vars:
          - $sys to cache execution times, types and system configuration that change rarely

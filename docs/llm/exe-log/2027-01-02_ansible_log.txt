@@ -1,0 +1,1621 @@
+
+install.sh started at Sa 02 Jan 2027 15:10:53 CET
+Get:1 http://security.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Get:4 http://security.debian.org/debian-security trixie-security/main Sources [288 kB]
+Get:5 http://security.debian.org/debian-security trixie-security/main amd64 Packages [333 kB]
+Fetched 664 kB in 0s (1575 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+git is already the newest version (1:2.47.3-0+deb13u1).
+0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
+the checkout of an earlier install is moved to /home/timon/zukunft.com.2027-01-02_151056
+Cloning into '/home/timon/zukunft.com'...
+
+[0;32mInstalling ansible ...[0m
+Reading package lists...
+Building dependency tree...
+Reading state information...
+php-cli is already the newest version (2:8.4+96).
+The following additional packages will be installed:
+  ansible-core ieee-data python-babel-localedata python3-anyio
+  python3-argcomplete python3-babel python3-click python3-decorator
+  python3-dnspython python3-gssapi python3-h11 python3-h2 python3-hpack
+  python3-httpcore python3-httplib2 python3-httpx python3-hyperframe
+  python3-jinja2 python3-jmespath python3-kerberos python3-legacycrypt
+  python3-libcloud python3-linkify-it python3-markdown-it python3-markupsafe
+  python3-mdurl python3-netaddr python3-packaging python3-passlib
+  python3-pygments python3-pyparsing python3-pyspnego python3-requests-ntlm
+  python3-resolvelib python3-rich python3-selinux python3-sniffio
+  python3-uc-micro python3-winrm python3-xmltodict python3-yaml
+Suggested packages:
+  cowsay sshpass python3-trio python3-aioquic python-jinja2-doc ipython3
+  python-netaddr-docs python-pygments-doc ttf-bitstream-vera
+  python-pyparsing-doc
+The following NEW packages will be installed:
+  ansible ansible-core ieee-data python-babel-localedata python3-anyio
+  python3-argcomplete python3-babel python3-click python3-decorator
+  python3-dnspython python3-gssapi python3-h11 python3-h2 python3-hpack
+  python3-httpcore python3-httplib2 python3-httpx python3-hyperframe
+  python3-jinja2 python3-jmespath python3-kerberos python3-legacycrypt
+  python3-libcloud python3-linkify-it python3-markdown-it python3-markupsafe
+  python3-mdurl python3-netaddr python3-packaging python3-passlib
+  python3-pygments python3-pyparsing python3-pyspnego python3-requests-ntlm
+  python3-resolvelib python3-rich python3-selinux python3-sniffio
+  python3-uc-micro python3-winrm python3-xmltodict python3-yaml
+0 upgraded, 42 newly installed, 0 to remove and 3 not upgraded.
+Need to get 0 B/33.2 MB of archives.
+After this operation, 296 MB of additional disk space will be used.
+Selecting previously unselected package python3-markupsafe.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 265334 files and directories currently installed.)
+Preparing to unpack .../00-python3-markupsafe_2.1.5-1+b3_amd64.deb ...
+Unpacking python3-markupsafe (2.1.5-1+b3) ...
+Selecting previously unselected package python3-jinja2.
+Preparing to unpack .../01-python3-jinja2_3.1.6-1_all.deb ...
+Unpacking python3-jinja2 (3.1.6-1) ...
+Selecting previously unselected package python3-packaging.
+Preparing to unpack .../02-python3-packaging_25.0-1_all.deb ...
+Unpacking python3-packaging (25.0-1) ...
+Selecting previously unselected package python3-resolvelib.
+Preparing to unpack .../03-python3-resolvelib_1.1.0-1_all.deb ...
+Unpacking python3-resolvelib (1.1.0-1) ...
+Selecting previously unselected package python3-yaml.
+Preparing to unpack .../04-python3-yaml_6.0.2-1+b2_amd64.deb ...
+Unpacking python3-yaml (6.0.2-1+b2) ...
+Selecting previously unselected package python3-dnspython.
+Preparing to unpack .../05-python3-dnspython_2.7.0-1+deb13u1_all.deb ...
+Unpacking python3-dnspython (2.7.0-1+deb13u1) ...
+Selecting previously unselected package python3-pyparsing.
+Preparing to unpack .../06-python3-pyparsing_3.1.2-1_all.deb ...
+Unpacking python3-pyparsing (3.1.2-1) ...
+Selecting previously unselected package python3-httplib2.
+Preparing to unpack .../07-python3-httplib2_0.22.0-1+deb13u1_all.deb ...
+Unpacking python3-httplib2 (0.22.0-1+deb13u1) ...
+Selecting previously unselected package ieee-data.
+Preparing to unpack .../08-ieee-data_20240722_all.deb ...
+Unpacking ieee-data (20240722) ...
+Selecting previously unselected package python3-netaddr.
+Preparing to unpack .../09-python3-netaddr_1.3.0-1_all.deb ...
+Unpacking python3-netaddr (1.3.0-1) ...
+Selecting previously unselected package ansible-core.
+Preparing to unpack .../10-ansible-core_2.19.11-0+deb13u1_all.deb ...
+Unpacking ansible-core (2.19.11-0+deb13u1) ...
+Selecting previously unselected package ansible.
+Preparing to unpack .../11-ansible_12.0.0+dfsg-0+deb13u1_all.deb ...
+Unpacking ansible (12.0.0+dfsg-0+deb13u1) ...
+Selecting previously unselected package python-babel-localedata.
+Preparing to unpack .../12-python-babel-localedata_2.17.0-1_all.deb ...
+Unpacking python-babel-localedata (2.17.0-1) ...
+Selecting previously unselected package python3-sniffio.
+Preparing to unpack .../13-python3-sniffio_1.3.1-1_all.deb ...
+Unpacking python3-sniffio (1.3.1-1) ...
+Selecting previously unselected package python3-anyio.
+Preparing to unpack .../14-python3-anyio_4.8.0-3_all.deb ...
+Unpacking python3-anyio (4.8.0-3) ...
+Selecting previously unselected package python3-argcomplete.
+Preparing to unpack .../15-python3-argcomplete_3.6.2-1_all.deb ...
+Unpacking python3-argcomplete (3.6.2-1) ...
+Selecting previously unselected package python3-babel.
+Preparing to unpack .../16-python3-babel_2.17.0-1_all.deb ...
+Unpacking python3-babel (2.17.0-1) ...
+Selecting previously unselected package python3-click.
+Preparing to unpack .../17-python3-click_8.2.0+0.really.8.1.8-1_all.deb ...
+Unpacking python3-click (8.2.0+0.really.8.1.8-1) ...
+Selecting previously unselected package python3-decorator.
+Preparing to unpack .../18-python3-decorator_5.2.1-2_all.deb ...
+Unpacking python3-decorator (5.2.1-2) ...
+Selecting previously unselected package python3-gssapi.
+Preparing to unpack .../19-python3-gssapi_1.9.0-1+b2_amd64.deb ...
+Unpacking python3-gssapi (1.9.0-1+b2) ...
+Selecting previously unselected package python3-h11.
+Preparing to unpack .../20-python3-h11_0.14.0-1.1_all.deb ...
+Unpacking python3-h11 (0.14.0-1.1) ...
+Selecting previously unselected package python3-hpack.
+Preparing to unpack .../21-python3-hpack_4.0.0-3_all.deb ...
+Unpacking python3-hpack (4.0.0-3) ...
+Selecting previously unselected package python3-hyperframe.
+Preparing to unpack .../22-python3-hyperframe_6.0.0-1_all.deb ...
+Unpacking python3-hyperframe (6.0.0-1) ...
+Selecting previously unselected package python3-h2.
+Preparing to unpack .../23-python3-h2_4.2.0-1_all.deb ...
+Unpacking python3-h2 (4.2.0-1) ...
+Selecting previously unselected package python3-httpcore.
+Preparing to unpack .../24-python3-httpcore_1.0.7-1_all.deb ...
+Unpacking python3-httpcore (1.0.7-1) ...
+Selecting previously unselected package python3-pygments.
+Preparing to unpack .../25-python3-pygments_2.18.0+dfsg-2+deb13u1_all.deb ...
+Unpacking python3-pygments (2.18.0+dfsg-2+deb13u1) ...
+Selecting previously unselected package python3-mdurl.
+Preparing to unpack .../26-python3-mdurl_0.1.2-1_all.deb ...
+Unpacking python3-mdurl (0.1.2-1) ...
+Selecting previously unselected package python3-uc-micro.
+Preparing to unpack .../27-python3-uc-micro_1.0.3-1_all.deb ...
+Unpacking python3-uc-micro (1.0.3-1) ...
+Selecting previously unselected package python3-linkify-it.
+Preparing to unpack .../28-python3-linkify-it_2.0.3-1_all.deb ...
+Unpacking python3-linkify-it (2.0.3-1) ...
+Selecting previously unselected package python3-markdown-it.
+Preparing to unpack .../29-python3-markdown-it_3.0.0-3_all.deb ...
+Unpacking python3-markdown-it (3.0.0-3) ...
+Selecting previously unselected package python3-rich.
+Preparing to unpack .../30-python3-rich_13.9.4-1_all.deb ...
+Unpacking python3-rich (13.9.4-1) ...
+Selecting previously unselected package python3-httpx.
+Preparing to unpack .../31-python3-httpx_0.28.1-1_all.deb ...
+Unpacking python3-httpx (0.28.1-1) ...
+Selecting previously unselected package python3-jmespath.
+Preparing to unpack .../32-python3-jmespath_1.0.1-1_all.deb ...
+Unpacking python3-jmespath (1.0.1-1) ...
+Selecting previously unselected package python3-kerberos.
+Preparing to unpack .../33-python3-kerberos_1.1.14-3.1+b11_amd64.deb ...
+Unpacking python3-kerberos (1.1.14-3.1+b11) ...
+Selecting previously unselected package python3-legacycrypt.
+Preparing to unpack .../34-python3-legacycrypt_0.3-2_all.deb ...
+Unpacking python3-legacycrypt (0.3-2) ...
+Selecting previously unselected package python3-libcloud.
+Preparing to unpack .../35-python3-libcloud_3.8.0+repack-4_all.deb ...
+Unpacking python3-libcloud (3.8.0+repack-4) ...
+Selecting previously unselected package python3-passlib.
+Preparing to unpack .../36-python3-passlib_1.7.4-6_all.deb ...
+Unpacking python3-passlib (1.7.4-6) ...
+Selecting previously unselected package python3-pyspnego.
+Preparing to unpack .../37-python3-pyspnego_0.10.2-2+deb13u1_all.deb ...
+Unpacking python3-pyspnego (0.10.2-2+deb13u1) ...
+Selecting previously unselected package python3-requests-ntlm.
+Preparing to unpack .../38-python3-requests-ntlm_1.3.0-1_all.deb ...
+Unpacking python3-requests-ntlm (1.3.0-1) ...
+Selecting previously unselected package python3-selinux.
+Preparing to unpack .../39-python3-selinux_3.8.1-1_amd64.deb ...
+Unpacking python3-selinux (3.8.1-1) ...
+Selecting previously unselected package python3-xmltodict.
+Preparing to unpack .../40-python3-xmltodict_0.13.0-1.1~deb13u1_all.deb ...
+Unpacking python3-xmltodict (0.13.0-1.1~deb13u1) ...
+Selecting previously unselected package python3-winrm.
+Preparing to unpack .../41-python3-winrm_0.5.0-2_all.deb ...
+Unpacking python3-winrm (0.5.0-2) ...
+Setting up python3-sniffio (1.3.1-1) ...
+Setting up python3-anyio (4.8.0-3) ...
+Setting up python3-hyperframe (6.0.0-1) ...
+Setting up python3-hpack (4.0.0-3) ...
+Setting up python3-resolvelib (1.1.0-1) ...
+Setting up python3-kerberos (1.1.14-3.1+b11) ...
+Setting up python3-yaml (6.0.2-1+b2) ...
+Setting up python3-libcloud (3.8.0+repack-4) ...
+Setting up python3-click (8.2.0+0.really.8.1.8-1) ...
+Setting up python3-markupsafe (2.1.5-1+b3) ...
+Setting up python3-uc-micro (1.0.3-1) ...
+Setting up python-babel-localedata (2.17.0-1) ...
+Setting up python3-decorator (5.2.1-2) ...
+Setting up python3-xmltodict (0.13.0-1.1~deb13u1) ...
+Setting up python3-jinja2 (3.1.6-1) ...
+Setting up python3-pygments (2.18.0+dfsg-2+deb13u1) ...
+Setting up python3-packaging (25.0-1) ...
+Setting up python3-gssapi (1.9.0-1+b2) ...
+Setting up python3-pyparsing (3.1.2-1) ...
+Setting up python3-jmespath (1.0.1-1) ...
+Setting up python3-mdurl (0.1.2-1) ...
+Setting up python3-h11 (0.14.0-1.1) ...
+Setting up python3-pyspnego (0.10.2-2+deb13u1) ...
+Setting up python3-legacycrypt (0.3-2) ...
+Setting up ieee-data (20240722) ...
+Setting up python3-dnspython (2.7.0-1+deb13u1) ...
+Setting up python3-selinux (3.8.1-1) ...
+Setting up python3-httplib2 (0.22.0-1+deb13u1) ...
+Setting up python3-linkify-it (2.0.3-1) ...
+Setting up python3-h2 (4.2.0-1) ...
+Setting up python3-argcomplete (3.6.2-1) ...
+Setting up python3-httpcore (1.0.7-1) ...
+Setting up python3-requests-ntlm (1.3.0-1) ...
+Setting up python3-passlib (1.7.4-6) ...
+Setting up python3-babel (2.17.0-1) ...
+update-alternatives: using /usr/bin/pybabel-python3 to provide /usr/bin/pybabel (pybabel) in auto mode
+Setting up python3-markdown-it (3.0.0-3) ...
+Setting up python3-netaddr (1.3.0-1) ...
+Setting up python3-winrm (0.5.0-2) ...
+Setting up python3-rich (13.9.4-1) ...
+Setting up ansible-core (2.19.11-0+deb13u1) ...
+Setting up python3-httpx (0.28.1-1) ...
+Setting up ansible (12.0.0+dfsg-0+deb13u1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Starting galaxy collection install process
+Nothing to do. All requested collections are already installed. If you want to reinstall them, consider using `--force`.
+
+[0;32mCreate environment...[0m
+
+[0;32mInstalling zukunft.com with ansible ...[0m
+
+PLAY [Install zukunft.com for the user acceptance tests] ***********************
+
+TASK [Gathering Facts] *********************************************************
+Samstag 02 Januar 2027  15:12:11 +0100 (0:00:00.041)       0:00:00.041 ********
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/bin/python3.13', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.19/reference_appendices/interpreter_discovery.html for more information.
+ok: [localhost]
+
+TASK [zukunft : Check that the branch matches the environment] *****************
+Samstag 02 Januar 2027  15:12:12 +0100 (0:00:00.897)       0:00:00.938 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Show the settings of this install] *****************************
+Samstag 02 Januar 2027  15:12:12 +0100 (0:00:00.047)       0:00:00.986 ********
+ok: [localhost] => {
+    "msg": [
+        "dev pod with the branch develop of https://github.com/zukunft/zukunft.com",
+        "initial install, with the tests, recreates an existing database",
+        "the postgres database zukunft for http://localhost/ in /var/www/html of the web user www-data",
+        "no mariadb is installed and its tasks are skipped, only php-mysql is installed also for postgres, because the unit tests of the check of the installed pod use the classes of mysqli",
+        "the role manages the packages: yes, the database: yes, apache: yes, certbot: no, the job scheduler: yes"
+    ]
+}
+
+TASK [zukunft : Read the installed packages before the first change] ***********
+Samstag 02 Januar 2027  15:12:12 +0100 (0:00:00.053)       0:00:01.040 ********
+ok: [localhost]
+
+TASK [zukunft : Install the packages that zukunft.com needs] *******************
+Samstag 02 Januar 2027  15:12:13 +0100 (0:00:00.397)       0:00:01.437 ********
+changed: [localhost]
+
+TASK [zukunft : Read the PHP version] ******************************************
+Samstag 02 Januar 2027  15:12:15 +0100 (0:00:02.665)       0:00:04.102 ********
+ok: [localhost]
+
+TASK [zukunft : Check PHP 8.4] *************************************************
+Samstag 02 Januar 2027  15:12:16 +0100 (0:00:00.288)       0:00:04.390 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Remember the new packages for the uninstall] *******************
+Samstag 02 Januar 2027  15:12:16 +0100 (0:00:00.055)       0:00:04.446 ********
+ok: [localhost]
+
+TASK [zukunft : Create the folder for the settings of the uninstall] ***********
+Samstag 02 Januar 2027  15:12:16 +0100 (0:00:00.294)       0:00:04.740 ********
+ok: [localhost]
+
+TASK [zukunft : Remember the settings for the uninstall] ***********************
+Samstag 02 Januar 2027  15:12:16 +0100 (0:00:00.407)       0:00:05.148 ********
+changed: [localhost] => (item={'key': 'DB', 'value': 'postgres'})
+changed: [localhost] => (item={'key': 'DATABASE', 'value': 'zukunft'})
+changed: [localhost] => (item={'key': 'DB_USER', 'value': 'zukunft'})
+
+TASK [zukunft : Ensure the postgres service is running] ************************
+Samstag 02 Januar 2027  15:12:17 +0100 (0:00:00.873)       0:00:06.021 ********
+ok: [localhost]
+
+TASK [zukunft : Wait for the postgres socket] **********************************
+Samstag 02 Januar 2027  15:12:18 +0100 (0:00:00.689)       0:00:06.711 ********
+ok: [localhost]
+
+TASK [zukunft : Ensure the zukunft postgres user exists] ***********************
+Samstag 02 Januar 2027  15:12:18 +0100 (0:00:00.454)       0:00:07.165 ********
+changed: [localhost]
+
+TASK [zukunft : Look for an existing zukunft postgres database, which keeps its owner] ***
+Samstag 02 Januar 2027  15:12:19 +0100 (0:00:00.469)       0:00:07.635 ********
+ok: [localhost]
+
+TASK [zukunft : Create the folder for the login of the owner of the tables] ****
+Samstag 02 Januar 2027  15:12:19 +0100 (0:00:00.429)       0:00:08.065 ********
+changed: [localhost]
+
+TASK [zukunft : Create the login of the owner of the tables with a new password] ***
+Samstag 02 Januar 2027  15:12:20 +0100 (0:00:00.274)       0:00:08.339 ********
+skipping: [localhost]
+
+TASK [zukunft : Look for the login of the owner of the tables] *****************
+Samstag 02 Januar 2027  15:12:20 +0100 (0:00:00.042)       0:00:08.382 ********
+ok: [localhost]
+
+TASK [zukunft : Read the login of the owner of the tables] *********************
+Samstag 02 Januar 2027  15:12:20 +0100 (0:00:00.409)       0:00:08.791 ********
+skipping: [localhost]
+
+TASK [zukunft : Ensure the postgres user that owns the tables exists] **********
+Samstag 02 Januar 2027  15:12:20 +0100 (0:00:00.042)       0:00:08.834 ********
+skipping: [localhost]
+
+TASK [zukunft : Ensure the postgres users with less and with more rights exist if the vault has a password for them] ***
+Samstag 02 Januar 2027  15:12:20 +0100 (0:00:00.046)       0:00:08.880 ********
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost]
+
+TASK [zukunft : Ensure the zukunft postgres database exists] *******************
+Samstag 02 Januar 2027  15:12:20 +0100 (0:00:00.052)       0:00:08.933 ********
+changed: [localhost]
+
+TASK [zukunft : Ensure the zukunft mariadb database exists, skipped for postgres] ***
+Samstag 02 Januar 2027  15:12:21 +0100 (0:00:00.510)       0:00:09.444 ********
+skipping: [localhost]
+
+TASK [zukunft : Ensure the zukunft mariadb user exists with all rights on the zukunft database only, skipped for postgres] ***
+Samstag 02 Januar 2027  15:12:21 +0100 (0:00:00.044)       0:00:09.489 ********
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost] => (item=(censored due to no_log))
+skipping: [localhost]
+
+TASK [zukunft : Check that no secret contains a # or a line break, because the .env reads everything from a # as a comment] ***
+Samstag 02 Januar 2027  15:12:21 +0100 (0:00:00.045)       0:00:09.535 ********
+ok: [localhost] => (item=vault_db_password)
+ok: [localhost] => (item=vault_db_cache_password)
+ok: [localhost] => (item=vault_db_read_password)
+ok: [localhost] => (item=vault_db_pod_admin_password)
+ok: [localhost] => (item=vault_server_admin_pw)
+ok: [localhost] => (item=vault_server_admin_2_pw)
+ok: [localhost] => (item=vault_server_admin_3_pw)
+ok: [localhost] => (item=vault_admin_pw)
+ok: [localhost] => (item=vault_co_admin_pw)
+ok: [localhost] => (item=vault_user_pw)
+ok: [localhost] => (item=vault_co_user_pw)
+ok: [localhost] => (item=vault_signup_mail_pw)
+ok: [localhost] => (item=vault_pod_secret)
+
+TASK [zukunft : Check if the program is already cloned] ************************
+Samstag 02 Januar 2027  15:12:21 +0100 (0:00:00.105)       0:00:09.641 ********
+ok: [localhost]
+
+TASK [zukunft : Remove the default page of the Debian apache, because git clones only into an empty folder] ***
+Samstag 02 Januar 2027  15:12:21 +0100 (0:00:00.239)       0:00:09.880 ********
+ok: [localhost]
+
+TASK [zukunft : Create the folder for the settings of the uninstall] ***********
+Samstag 02 Januar 2027  15:12:21 +0100 (0:00:00.248)       0:00:10.129 ********
+ok: [localhost]
+
+TASK [zukunft : Remember the settings for the uninstall] ***********************
+Samstag 02 Januar 2027  15:12:22 +0100 (0:00:00.237)       0:00:10.366 ********
+changed: [localhost] => (item={'key': 'INSTALL_TYPE', 'value': 'ansible'})
+changed: [localhost] => (item={'key': 'WWW_ROOT', 'value': '/var/www/html'})
+changed: [localhost] => (item={'key': 'ZUKUNFT_GIT_DIR', 'value': '/var/lib/zukunft.git'})
+changed: [localhost] => (item={'key': 'ENV_FILE', 'value': '/var/www/.env'})
+
+TASK [zukunft : Clone zukunft.com with the git repository outside the docroot, so that /.git cannot be downloaded] ***
+Samstag 02 Januar 2027  15:12:23 +0100 (0:00:00.953)       0:00:11.320 ********
+changed: [localhost]
+
+TASK [zukunft : Show the commit of the installed program] **********************
+Samstag 02 Januar 2027  15:12:48 +0100 (0:00:25.643)       0:00:36.964 ********
+ok: [localhost] => {
+    "msg": "the branch develop of https://github.com/zukunft/zukunft.com at the commit 5c08675aeb96abd5a54314d4b2ea83326f7b4c17"
+}
+
+TASK [zukunft : Write the .env with the secrets] *******************************
+Samstag 02 Januar 2027  15:12:48 +0100 (0:00:00.046)       0:00:37.010 ********
+changed: [localhost]
+
+TASK [zukunft : Let only root read the copy of a replaced .env] ****************
+Samstag 02 Januar 2027  15:12:49 +0100 (0:00:00.658)       0:00:37.669 ********
+ok: [localhost]
+
+TASK [zukunft : Let the web user write the cache e.g. of the config and the known phrases] ***
+Samstag 02 Januar 2027  15:12:49 +0100 (0:00:00.245)       0:00:37.914 ********
+changed: [localhost]
+
+TASK [zukunft : Let the web user append to the error log of the program] *******
+Samstag 02 Januar 2027  15:12:49 +0100 (0:00:00.248)       0:00:38.162 ********
+changed: [localhost]
+
+TASK [zukunft : Create the log folder of the program for root] *****************
+Samstag 02 Januar 2027  15:12:50 +0100 (0:00:00.314)       0:00:38.476 ********
+ok: [localhost]
+
+TASK [zukunft : Let the web user write the archive of the user sessions] *******
+Samstag 02 Januar 2027  15:12:50 +0100 (0:00:00.237)       0:00:38.713 ********
+changed: [localhost]
+
+TASK [zukunft : Create the server admin state files from their samples, so that the web user can toggle the whitelist] ***
+Samstag 02 Januar 2027  15:12:50 +0100 (0:00:00.240)       0:00:38.954 ********
+changed: [localhost] => (item=state.json)
+changed: [localhost] => (item=ip_whitelist.txt)
+
+TASK [zukunft : Let the web user run exactly the three server admin actions as root] ***
+Samstag 02 Januar 2027  15:12:51 +0100 (0:00:00.465)       0:00:39.420 ********
+changed: [localhost]
+
+TASK [zukunft : Allow git to update the web root as root, which belongs to another user] ***
+Samstag 02 Januar 2027  15:12:51 +0100 (0:00:00.498)       0:00:39.918 ********
+changed: [localhost]
+
+TASK [zukunft : Check the mode of the web application firewall] ****************
+Samstag 02 Januar 2027  15:12:52 +0100 (0:00:00.406)       0:00:40.325 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Install the web application firewall] **************************
+Samstag 02 Januar 2027  15:12:52 +0100 (0:00:00.045)       0:00:40.371 ********
+changed: [localhost]
+
+TASK [zukunft : Add the zukunft.com rules of the web application firewall] *****
+Samstag 02 Januar 2027  15:12:55 +0100 (0:00:02.979)       0:00:43.350 ********
+changed: [localhost]
+
+TASK [zukunft : Switch the web application firewall on or off] *****************
+Samstag 02 Januar 2027  15:12:55 +0100 (0:00:00.488)       0:00:43.839 ********
+ok: [localhost]
+
+TASK [zukunft : Add the zukunft.com rules for the docroot] *********************
+Samstag 02 Januar 2027  15:12:56 +0100 (0:00:00.541)       0:00:44.381 ********
+changed: [localhost]
+
+TASK [zukunft : Enable the zukunft.com rules] **********************************
+Samstag 02 Januar 2027  15:12:56 +0100 (0:00:00.478)       0:00:44.859 ********
+changed: [localhost]
+
+TASK [zukunft : Enable the headers module for the CORS header of the web fonts] ***
+Samstag 02 Januar 2027  15:12:56 +0100 (0:00:00.302)       0:00:45.161 ********
+ok: [localhost]
+
+TASK [zukunft : Activate the apache config before the database is created] *****
+Samstag 02 Januar 2027  15:12:57 +0100 (0:00:00.369)       0:00:45.530 ********
+
+RUNNING HANDLER [zukunft : Reload apache] **************************************
+Samstag 02 Januar 2027  15:12:57 +0100 (0:00:00.038)       0:00:45.569 ********
+changed: [localhost]
+
+TASK [zukunft : Check the settings of the certificate] *************************
+Samstag 02 Januar 2027  15:12:57 +0100 (0:00:00.633)       0:00:46.203 ********
+skipping: [localhost]
+
+TASK [zukunft : Install certbot and its apache plugin] *************************
+Samstag 02 Januar 2027  15:12:57 +0100 (0:00:00.013)       0:00:46.216 ********
+skipping: [localhost]
+
+TASK [zukunft : Set the server name of the default vhost] **********************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.014)       0:00:46.231 ********
+skipping: [localhost]
+
+TASK [zukunft : Activate the server name] **************************************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.013)       0:00:46.244 ********
+skipping: [localhost]
+
+TASK [zukunft : Get the certificate and set up https] **************************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.004)       0:00:46.249 ********
+skipping: [localhost]
+
+TASK [zukunft : Enable the rewrite module] *************************************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.012)       0:00:46.262 ********
+skipping: [localhost]
+
+TASK [zukunft : Redirect http to https in the default vhost] *******************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.012)       0:00:46.274 ********
+skipping: [localhost]
+
+TASK [zukunft : Enable the automatic renewal] **********************************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.012)       0:00:46.287 ********
+skipping: [localhost]
+
+TASK [zukunft : Remember the new packages for the uninstall] *******************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.012)       0:00:46.300 ********
+ok: [localhost]
+
+TASK [zukunft : Count the tables of the zukunft postgres database before the initial install] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.267)       0:00:46.567 ********
+ok: [localhost]
+
+TASK [zukunft : Count the tables of the zukunft mariadb database before the initial install, skipped for postgres] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.270)       0:00:46.838 ********
+skipping: [localhost]
+
+TASK [zukunft : Check that the initial install does not recreate a database with data by mistake] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.014)       0:00:46.852 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Validate postgres role name before DDL] ************************
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.020)       0:00:46.873 ********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [zukunft : Remove all tables of the postgres database that is to be recreated] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.024)       0:00:46.897 ********
+changed: [localhost]
+
+TASK [zukunft : Remove the mariadb database that is to be recreated, skipped for postgres] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.268)       0:00:47.166 ********
+skipping: [localhost]
+
+TASK [zukunft : Create the empty mariadb database again, skipped for postgres] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.013)       0:00:47.180 ********
+skipping: [localhost]
+
+TASK [zukunft : Create the database tables and the initial users, which the db check fills with the system data] ***
+Samstag 02 Januar 2027  15:12:58 +0100 (0:00:00.012)       0:00:47.193 ********
+changed: [localhost]
+
+TASK [zukunft : Blank the one-time login passwords and the setup flag in the .env] ***
+Samstag 02 Januar 2027  15:27:05 +0100 (0:14:06.154)       0:14:53.348 ********
+changed: [localhost]
+
+TASK [zukunft : Switch the database setup off in the .env] *********************
+Samstag 02 Januar 2027  15:27:05 +0100 (0:00:00.366)       0:14:53.715 ********
+ok: [localhost]
+
+TASK [zukunft : Keep the .env readable for the web user only] ******************
+Samstag 02 Januar 2027  15:27:05 +0100 (0:00:00.230)       0:14:53.945 ********
+ok: [localhost]
+
+TASK [zukunft : Run all tests, which recreates the database in dev and takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test.log] ***
+Samstag 02 Januar 2027  15:27:05 +0100 (0:00:00.245)       0:14:54.191 ********
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC POLL on localhost: jid=j456002297982.440230 started=True finished=False
+ASYNC OK on localhost: jid=None
+changed: [localhost]
+
+TASK [zukunft : Check the installed pod without a change of its database, which takes a few minutes, follow it on the pod with sudo tail -f /var/log/zukunft/test_installation.log] ***
+Samstag 02 Januar 2027  15:51:12 +0100 (0:24:06.671)       0:39:00.863 ********
+ASYNC POLL on localhost: jid=j456909130271.471447 started=True finished=False
+ASYNC POLL on localhost: jid=j456909130271.471447 started=True finished=False
+ASYNC OK on localhost: jid=j456909130271.471447
+ok: [localhost]
+
+TASK [zukunft : Load the full initial setup data, which takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test_full_load.log] ***
+Samstag 02 Januar 2027  15:54:13 +0100 (0:03:01.197)       0:42:02.061 ********
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC POLL on localhost: jid=j118148790453.484897 started=True finished=False
+ASYNC OK on localhost: jid=None
+changed: [localhost]
+
+TASK [zukunft : Show the end of the output of the tests if one of the scripts has stopped with an error] ***
+Samstag 02 Januar 2027  16:12:18 +0100 (0:18:04.422)       1:00:06.483 ********
+skipping: [localhost]
+
+TASK [zukunft : Show from where the users and the data of 0.0.2 are imported] ***
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.013)       1:00:06.497 ********
+ok: [localhost] => {
+    "msg": "0 json files of 0.0.2 in /home/timon, the csv with the passwords is missing"
+}
+
+TASK [zukunft : Create the temporary folder for the files of 0.0.2] ************
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.027)       1:00:06.525 ********
+skipping: [localhost]
+
+TASK [zukunft : Let only root and the web user read the temporary folder] ******
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.023)       1:00:06.548 ********
+skipping: [localhost]
+
+TASK [zukunft : Copy the json files of 0.0.2] **********************************
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.025)       1:00:06.574 ********
+skipping: [localhost]
+
+TASK [zukunft : Import the users and the data of 0.0.2] ************************
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.021)       1:00:06.595 ********
+skipping: [localhost]
+
+TASK [zukunft : Show the result of the import of 0.0.2, which never names a hash] ***
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.022)       1:00:06.618 ********
+skipping: [localhost]
+
+TASK [zukunft : Remove the temporary folder with the personal data] ************
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.026)       1:00:06.644 ********
+skipping: [localhost]
+
+TASK [zukunft : Write the pages of the pinned views with the ids of this pod] ***
+Samstag 02 Januar 2027  16:12:18 +0100 (0:00:00.017)       1:00:06.662 ********
+changed: [localhost]
+
+TASK [zukunft : Read the systemd units of the backend job scheduler] ***********
+Samstag 02 Januar 2027  16:12:21 +0100 (0:00:03.132)       1:00:09.794 ********
+ok: [localhost] => (item=zukunft-jobs.service)
+ok: [localhost] => (item=zukunft-jobs.timer)
+
+TASK [zukunft : Install the units with the web root and the web user of this pod] ***
+Samstag 02 Januar 2027  16:12:22 +0100 (0:00:00.588)       1:00:10.383 ********
+changed: [localhost] => (item=zukunft-jobs.service)
+changed: [localhost] => (item=zukunft-jobs.timer)
+
+TASK [zukunft : Activate the new units] ****************************************
+Samstag 02 Januar 2027  16:12:23 +0100 (0:00:00.890)       1:00:11.273 ********
+
+RUNNING HANDLER [zukunft : Reload systemd] *************************************
+Samstag 02 Januar 2027  16:12:23 +0100 (0:00:00.004)       1:00:11.278 ********
+ok: [localhost]
+
+TASK [zukunft : Enable and start the backend job timer] ************************
+Samstag 02 Januar 2027  16:12:23 +0100 (0:00:00.634)       1:00:11.912 ********
+changed: [localhost]
+
+TASK [zukunft : Check the pages of the pod by http without a form] *************
+Samstag 02 Januar 2027  16:12:24 +0100 (0:00:00.764)       1:00:12.677 ********
+ok: [localhost]
+
+TASK [zukunft : Check that the timer executes a new job, which takes up to five minutes] ***
+Samstag 02 Januar 2027  16:19:58 +0100 (0:07:33.749)       1:07:46.427 ********
+ok: [localhost]
+
+TASK [zukunft : Show the report of each script of the install, the complete output of the tests is on the pod in /var/log/zukunft/] ***
+Samstag 02 Januar 2027  16:20:18 +0100 (0:00:20.496)       1:08:06.923 ********
+ok: [localhost] => (item=/var/www/html/test/reset_db.php) => {
+    "msg": [
+        "the output is only in this report",
+        "exit code 0, started 2027-01-02 15:12:59.189701, ended 2027-01-02 15:27:05.096439, took 0:14:05.906738",
+        "error texts: 0, timeouts: 115, lines of the output: 2526, lines on stderr: 0",
+        "the summary of the script:",
+        "504.4783 seconds for testing zukunft.com",
+        "import: 265.2304 sec",
+        "db_read: 253.4066 sec",
+        "db_write: 188.6758 sec",
+        "url to html: 65.4702 sec",
+        "    table numbers: 48.1886 sec",
+        "    table html: 6.7777 sec",
+        "    table results: 4.3514 sec",
+        "    table own columns: 3.0416 sec",
+        "    result check missing operands: 1.0041 sec",
+        "    others below 0.5 sec: 2.1067 sec",
+        "",
+        "not_specified: 32.5341 sec",
+        "api_wait: 13.5443 sec",
+        "    db_read: 4.5873 sec",
+        "    transfer: 4.3258 sec",
+        "    api list response: 3.1212 sec",
+        "    fast api response: 2.5341 sec",
+        "    db_map: 0.8412 sec",
+        "    others below 0.5 sec: -1.8652 sec",
+        "",
+        "sql_create: 9.6773 sec",
+        "localhost view: 6.1829 sec",
+        "db_map: 4.7776 sec",
+        "db_check: 2.8533 sec",
+        "db_setup: 1.1439 sec",
+        "load page: 0.0731 sec",
+        "test diff: 0.0422 sec",
+        "load_sys_config: 0.0237 sec",
+        "write_config_cache: 0.017 sec",
+        "db_open: 0.0091 sec",
+        "load_types: 0.009 sec",
+        "load_user_data: 0.0006 sec",
+        "INIT: 0.0002 sec",
+        "load_config_cache: 0.0001 sec",
+        "measured 843.6713 / unmeasured -339.193",
+        "9637 test cases at 14:27:05 2027-01-02",
+        "114 timeouts",
+        "0 test errors",
+        "0 internal errors"
+    ]
+}
+ok: [localhost] => (item=/var/www/html/test/test.php) => {
+    "msg": [
+        "the output is in /var/log/zukunft/test.log on the pod",
+        "exit code 0, started 2027-01-02 15:27:06.522478, ended 2027-01-02 15:50:56.034124, took 0:23:49.511646",
+        "error texts: 0, timeouts: 482, lines of the output: 4232, lines on stderr: 0",
+        "the summary of the script:",
+        "1429.071 seconds for testing zukunft.com",
+        "db_read: 397.7577 sec",
+        "api_wait: 293.4988 sec",
+        "    db_read: 108.4559 sec",
+        "    transfer: 79.5877 sec",
+        "    api list response: 51.1663 sec",
+        "    fast api response: 47.4918 sec",
+        "    db_map: 16.6077 sec",
+        "    api_ctrl: 9.305 sec",
+        "    load_related: 2.6346 sec",
+        "    sql_create: 2.144 sec",
+        "    map_json: 1.6162 sec",
+        "    load_types: 1.2579 sec",
+        "    phrase_data_values: 1.1024 sec",
+        "    db_open: 0.898 sec",
+        "    phrase_data_phrases: 0.8283 sec",
+        "    api_cache: 0.7985 sec",
+        "    load_sys_config: 0.5671 sec",
+        "    db_write: 0.5146 sec",
+        "    others below 0.5 sec: -31.4772 sec",
+        "",
+        "not_specified: 249.5455 sec",
+        "    rest: 219.9455 sec",
+        "    calculator copies: 14.066 sec",
+        "    result check calculation: 2.7738 sec",
+        "    result check expression: 2.7068 sec",
+        "    calculator detail tables: 2.245 sec",
+        "    result check missing operands: 2.1495 sec",
+        "    calculator result check: 1.8468 sec",
+        "    table html: 1.002 sec",
+        "    pdf setup: 0.5544 sec",
+        "    table charts: 0.5326 sec",
+        "    others below 0.5 sec: 1.7232 sec",
+        "",
+        "import: 142.4967 sec",
+        "url to html: 125.4358 sec",
+        "    table numbers: 71.3652 sec",
+        "    table html: 13.5705 sec",
+        "    result check missing operands: 9.8109 sec",
+        "    result check calculation: 6.4827 sec",
+        "    table results: 6.2644 sec",
+        "    result check expression: 5.9068 sec",
+        "    table own columns: 4.2401 sec",
+        "    rest: 1.7083 sec",
+        "    table result check: 1.6192 sec",
+        "    values_related: 0.7122 sec",
+        "    values_by_triple: 0.6596 sec",
+        "    table definitions: 0.5104 sec",
+        "    others below 0.5 sec: 2.5854 sec",
+        "",
+        "db_write: 113.4508 sec",
+        "localhost view: 66.3488 sec",
+        "sql_create: 12.5022 sec",
+        "db_map: 11.5472 sec",
+        "load_frontend: 4.7538 sec",
+        "load_config: 2.975 sec",
+        "url to action: 2.7707 sec",
+        "load page: 2.3985 sec",
+        "db_setup: 0.5134 sec",
+        "phrase_data_phrases: 0.4703 sec",
+        "phrase_data_values: 0.363 sec",
+        "phrase_data_walk: 0.1072 sec",
+        "test diff: 0.0934 sec",
+        "write_config_cache: 0.0518 sec",
+        "load_sys_config: 0.0434 sec",
+        "load_user_data: 0.0366 sec",
+        "phrase_data_export: 0.028 sec",
+        "load_config_cache: 0.0261 sec",
+        "db_open: 0.0173 sec",
+        "load_types: 0.0162 sec",
+        "db_check: 0.0005 sec",
+        "INIT: 0.0001 sec",
+        "load_related: 0.0001 sec",
+        "phrase_data_results: 0 sec",
+        "measured 1427.2489 / unmeasured 1.8221",
+        "18280 test cases at 14:50:56 2027-01-02",
+        "481 timeouts",
+        "0 test errors",
+        "0 internal errors"
+    ]
+}
+ok: [localhost] => (item=/var/www/html/test/test_installation.php) => {
+    "msg": [
+        "the output is in /var/log/zukunft/test_installation.log on the pod",
+        "exit code 0, started 2027-01-02 15:51:13.055044, ended 2027-01-02 15:53:15.948345, took 0:02:02.893301",
+        "error texts: 0, timeouts: 143, lines of the output: 1365, lines on stderr: 0",
+        "the summary of the script:",
+        "122.4701 seconds for testing zukunft.com",
+        "url to html: 64.7955 sec",
+        "    table numbers: 48.4802 sec",
+        "    table html: 6.3106 sec",
+        "    table results: 3.9594 sec",
+        "    table own columns: 2.9168 sec",
+        "    result check missing operands: 1.0035 sec",
+        "    others below 0.5 sec: 2.125 sec",
+        "",
+        "not_specified: 31.6418 sec",
+        "    rest: 31.6381 sec",
+        "    others below 0.5 sec: 0.0037 sec",
+        "",
+        "api_wait: 9.8962 sec",
+        "    db_read: 3.752 sec",
+        "    transfer: 2.8284 sec",
+        "    api list response: 2.4378 sec",
+        "    fast api response: 1.8194 sec",
+        "    db_map: 0.8088 sec",
+        "    others below 0.5 sec: -1.7501 sec",
+        "",
+        "db_read: 9.1837 sec",
+        "import: 5.7653 sec",
+        "db_map: 0.7665 sec",
+        "sql_create: 0.2335 sec",
+        "load page: 0.0595 sec",
+        "test diff: 0.0447 sec",
+        "load_user_data: 0.0379 sec",
+        "db_open: 0.0173 sec",
+        "load_types: 0.0163 sec",
+        "load_config_cache: 0.0063 sec",
+        "load_sys_config: 0.0055 sec",
+        "db_check: 0.0005 sec",
+        "load_related: 0.0001 sec",
+        "INIT: 0.0001 sec",
+        "measured 122.4707 / unmeasured -0.0006",
+        "9983 test cases at 14:53:15 2027-01-02",
+        "142 timeouts",
+        "0 test errors",
+        "0 internal errors"
+    ]
+}
+ok: [localhost] => (item=/var/www/html/test/test_full_load.php) => {
+    "msg": [
+        "the output is in /var/log/zukunft/test_full_load.log on the pod",
+        "exit code 0, started 2027-01-02 15:54:14.257064, ended 2027-01-02 16:11:20.619038, took 0:17:06.361974",
+        "error texts: 0, timeouts: 307, lines of the output: 2656, lines on stderr: 0",
+        "the summary of the script:",
+        "588.9064 seconds for testing zukunft.com",
+        "api_wait: 211.7756 sec",
+        "    db_read: 91.559 sec",
+        "    transfer: 57.7128 sec",
+        "    api list response: 40.1984 sec",
+        "    fast api response: 39.5711 sec",
+        "    db_map: 13.4921 sec",
+        "    api_ctrl: 8.7038 sec",
+        "    load_related: 2.363 sec",
+        "    sql_create: 1.5485 sec",
+        "    map_json: 1.511 sec",
+        "    load_types: 1.0223 sec",
+        "    db_open: 0.7332 sec",
+        "    api_cache: 0.6503 sec",
+        "    load_sys_config: 0.5444 sec",
+        "    others below 0.5 sec: -47.8344 sec",
+        "",
+        "not_specified: 154.9425 sec",
+        "    rest: 126.1557 sec",
+        "    calculator copies: 13.841 sec",
+        "    result check calculation: 2.6042 sec",
+        "    result check expression: 2.4948 sec",
+        "    calculator detail tables: 2.2928 sec",
+        "    result check missing operands: 2.2369 sec",
+        "    calculator result check: 1.2505 sec",
+        "    table html: 1.1787 sec",
+        "    table charts: 0.6644 sec",
+        "    pdf setup: 0.551 sec",
+        "    others below 0.5 sec: 1.6724 sec",
+        "",
+        "url to html: 95.5538 sec",
+        "    table numbers: 48.1841 sec",
+        "    table html: 11.0382 sec",
+        "    result check missing operands: 9.0579 sec",
+        "    result check calculation: 6.6308 sec",
+        "    result check expression: 6.0753 sec",
+        "    table results: 4.3922 sec",
+        "    table own columns: 3.094 sec",
+        "    table result check: 1.5819 sec",
+        "    rest: 1.5337 sec",
+        "    values_related: 0.6717 sec",
+        "    values_by_triple: 0.6559 sec",
+        "    others below 0.5 sec: 2.6379 sec",
+        "",
+        "db_read: 59.1672 sec",
+        "localhost view: 38.4378 sec",
+        "db_write: 8.0023 sec",
+        "import: 6.4322 sec",
+        "load_frontend: 4.2697 sec",
+        "db_map: 3.1164 sec",
+        "url to action: 2.8232 sec",
+        "load page: 2.4205 sec",
+        "sql_create: 1.6985 sec",
+        "test diff: 0.0625 sec",
+        "load_types: 0.0106 sec",
+        "db_open: 0.009 sec",
+        "load_config_cache: 0.0031 sec",
+        "load_sys_config: 0.0024 sec",
+        "db_check: 0.0003 sec",
+        "load_user_data: 0.0001 sec",
+        "INIT: 0.0001 sec",
+        "measured 588.7278 / unmeasured 0.1786",
+        "14841 test cases at 15:04:03 2027-01-02",
+        "304 timeouts",
+        "0 test errors",
+        "0 internal errors",
+        "589.1583 Load the full initial setup data",
+        "589.1916 import math.json (360 kBytes)",
+        "590.1968 import math.json 15.4% 1.005s / 6.542s  check 205 triples (207088.7 triples per sec)",
+        "592.1177 import math.json 33.7% 2.926s / 8.68s  load 102 formulas (78211.9 formulas per sec vs. 4000)",
+        "594.1096 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 5 sec, running import of sql element_list_by_frm_id with 644, 1",
+        "595.6927 import math.json 100% 6.501s / 6.501s  check 360148 formulas (108432.9 formulas per sec vs. 5)",
+        "595.6928 import math.json done: 360148 byte",
+        "595.6945 import physics.json (503 kBytes)",
+        "596.7039 import physics.json 37.2% 7.512s / 20.185s  prepare 2 triples (631.5 triples per sec)",
+        "598.0841 import physics.json 42.9% 8.893s / 20.745s  save 217 refs (400.9 refs per sec vs. 300)",
+        "599.2864 import physics.json 44.6% 10.095s / 22.638s  load 111 formulas (142288.4 formulas per sec vs. 4000)",
+        "600.3142 import physics.json 56.1% 11.123s / 19.819s  check 111 formulas (159.5 formulas per sec vs. 50)",
+        "602.3056 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 13.1 sec, running db_read of sql phrase_list_by_ids with 1, {1271}",
+        "602.9203 import physics.json 100% 13.729s / 13.729s  check 502770 formulas (152262.4 formulas per sec vs. 5)",
+        "602.9203 import physics.json done: 502770 byte",
+        "602.9225 import chemistry.json (183 kBytes)",
+        "604.4767 import chemistry.json 60.6% 15.285s / 25.216s  check 166 triples (284.1 triples per sec vs. 300)",
+        "605.4706 import chemistry.json done: 183152 byte",
+        "605.4713 import biology.json (183 kBytes)",
+        "606.8022 import biology.json 59.2% 17.611s / 29.749s  check 160 triples (435 triples per sec vs. 300)",
+        "607.7745 import biology.json done: 182978 byte",
+        "607.7752 import engineering.json (145 kBytes)",
+        "608.8100 import engineering.json 60.6% 19.619s / 32.36s  check 127 triples (490.4 triples per sec vs. 300)",
+        "609.6347 import engineering.json done: 144983 byte",
+        "609.6354 import economics.json (214 kBytes)",
+        "610.9092 import economics.json 62.6% 21.718s / 34.715s  check 217 triples (405.7 triples per sec vs. 300)",
+        "612.3906 import economics.json 100% 23.199s / 23.199s  check 213884 formulas (216429 formulas per sec vs. 5)",
+        "612.3907 import economics.json done: 213884 byte",
+        "612.3916 import geology.json (226 kBytes)",
+        "613.4126 import geology.json 58.9% 24.221s / 41.157s  load 2 triples (3905.3 triples per sec vs. 6000)",
+        "614.4868 import geology.json 66.7% 25.295s / 37.94s  save 239 refs (430.7 refs per sec vs. 300)",
+        "615.0834 import geology.json done: 225929 byte",
+        "615.0843 import meteorology.json (209 kBytes)",
+        "616.4427 import meteorology.json 59.6% 27.251s / 45.705s  check 172 triples (325 triples per sec vs. 300)",
+        "617.2056 import meteorology.json done: 209248 byte",
+        "617.2082 import sociology.json (219 kBytes)",
+        "618.6106 import sociology.json 62% 29.419s / 47.415s  check 187 triples (394.4 triples per sec vs. 300)",
+        "619.8280 import sociology.json 100% 30.637s / 30.637s  check 218982 formulas (540751.1 formulas per sec vs. 5)",
+        "619.8280 import sociology.json done: 218982 byte",
+        "619.8297 import psychology.json (227 kBytes)",
+        "620.8335 import psychology.json 58% 31.642s / 54.56s  prepare 2 triples (315 triples per sec)",
+        "621.8706 import psychology.json 64.7% 32.679s / 50.475s  load 5 formulas (10945.5 formulas per sec vs. 4000)",
+        "622.1470 import psychology.json done: 226754 byte",
+        "622.1489 import accounting.json (216 kBytes)",
+        "623.5845 import accounting.json 61.2% 34.393s / 56.167s  check 164 triples (182.1 triples per sec vs. 300)",
+        "624.5095 import accounting.json done: 216134 byte",
+        "624.5113 import country-ISO-3166.json (261 kBytes)",
+        "626.5014 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 37.3 sec, running import of sql word_insert_log_1110000000000_lan_user",
+        "626.8834 import country-ISO-3166.json 62.6% 37.692s / 60.259s  check 507 words (243.9 words per sec vs. 340)",
+        "628.0283 import country-ISO-3166.json 76.4% 38.837s / 50.815s  check 766 triples (4958.6 triples per sec vs. 300)",
+        "628.0853 import country-ISO-3166.json done: 260792 byte",
+        "628.0884 import democracy_index_table.json (100 kBytes)",
+        "630.1480 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 41 sec, running db_read of sql value_list_by_ids_prime_r2672 with 1, 5266, 751",
+        "632.3516 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 43.2 sec, running db_read of sql value_list_t_by_ids_prime_r2672 with 1, 5266, 751",
+        "634.3550 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 45.2 sec, running db_read of sql value_list_t_by_ids_prime_r2672 with 1, 5266, 751",
+        "636.3851 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 47.2 sec, running db_read of sql value_list_i_by_ids_prime_r2672 with 1, 5266, 751",
+        "638.3885 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 49.2 sec, running db_read of sql value_list_i_by_ids_prime_r2672 with 1, 5266, 751",
+        "640.4044 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 51.2 sec, running db_read of sql value_list_g_by_ids_prime_r2672 with 1, 5266, 751",
+        "640.6476 import democracy_index_table.json 59.7% 51.456s / 86.141s  save 1 values (183.1 values per sec vs. 300) e.g. Democracy Index,CAN,2023: 8.69 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5266,751,-12828,) for user 1 (zukunft.com system)",
+        "641.6492 import democracy_index_table.json 59.8% 52.458s / 87.79s  save 418 values (415.1 values per sec vs. 300) e.g. Democracy Index,BLR,2022: 1.99 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5240,541,-12828,) for user 1 (zukunft.com system)",
+        "642.6499 import democracy_index_table.json 59.8% 53.458s / 89.439s  save 855 values (425.9 values per sec vs. 300) e.g. Democracy Index,BRA,2017: 6.86 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5254,481,-12828,) for user 1 (zukunft.com system)",
+        "643.6537 import democracy_index_table.json 59.8% 54.462s / 91.092s  save 1308 values (434.3 values per sec vs. 300) e.g. Democracy Index,FJI,2012: 3.67 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5308,708,-12828,) for user 1 (zukunft.com system)",
+        "644.6559 import democracy_index_table.json 59.8% 55.464s / 92.742s  save 1617 values (402.9 values per sec vs. 300) e.g. Democracy Index,TLS,2023: 7.06 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5487,751,-12828,) for user 1 (zukunft.com system)",
+        "645.6561 import democracy_index_table.json 59.8% 56.465s / 94.389s  save 1962 values (391.3 values per sec vs. 300) e.g. Democracy Index,YEM,2014: 2.79 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5522,478,-12828,) for user 1 (zukunft.com system)",
+        "646.6569 import democracy_index_table.json 59.8% 57.466s / 96.038s  save 2274 values (378.1 values per sec vs. 300) e.g. Democracy Index,GMB,2022: 4.47 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5318,541,-12828,) for user 1 (zukunft.com system)",
+        "647.6585 import democracy_index_table.json 59.9% 58.467s / 97.687s  save 2602 values (370.9 values per sec vs. 300) e.g. Democracy Index,TZA,2014: 5.77 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = 5485,478,-12828,) for user 1 (zukunft.com system)",
+        "647.8398 import democracy_index_table.json done: 100338 byte",
+        "647.8416 import wind_investment.json (52 kBytes)",
+        "648.8716 import wind_investment.json 68% 59.68s / 87.813s  check 188 formulas (4380717.5 formulas per sec)",
+        "649.3302 import wind_investment.json done: 51619 byte",
+        "649.3308 import conformity_mri_berns.json (229 kBytes)",
+        "650.7690 import conformity_mri_berns.json 60.6% 61.578s / 101.59s  check 110 triples (156.8 triples per sec vs. 300)",
+        "651.7761 import conformity_mri_berns.json 60.9% 62.585s / 102.756s  save 65 values (68.8 values per sec vs. 300) e.g. F statistic,conformity vs independence,reaction time,study,social conformity,fMRI,year,2005: 2.65 (group_id 1xo-1xV-1x4-1wx-/e+4n+qb+/Kk+) for user 1 (zukunft.com system)",
+        "653.0244 import conformity_mri_berns.json 100% 63.833s / 63.833s  check 229385 formulas (641803.2 formulas per sec vs. 5)",
+        "653.0245 import conformity_mri_berns.json done: 229385 byte",
+        "653.0273 import fermi_estimates.json (23 kBytes)",
+        "653.8483 import fermi_estimates.json done: 22734 byte",
+        "653.8494 import portfolio_split_calc.json (12 kBytes)",
+        "655.1377 import portfolio_split_calc.json 100% 2.111s / 2.111s  check 12143 formulas (17512.8 formulas per sec vs. 5)",
+        "655.1377 import portfolio_split_calc.json done: 12143 byte",
+        "655.1381 import portfolio_instruments.json (24 kBytes)",
+        "655.8812 import portfolio_instruments.json done: 24209 byte",
+        "655.8816 import portfolio_report.json (23 kBytes)",
+        "656.7184 import portfolio_report.json done: 22592 byte",
+        "656.7189 import portfolio_split_parameters_sample.json (3 kBytes)",
+        "656.7707 import portfolio_split_parameters_sample.json done: 2740 byte",
+        "656.7710 import true_costs_burger.json (16 kBytes)",
+        "657.2429 import true_costs_burger.json done: 15528 byte",
+        "657.2433 import travel_scoring.json (426 kBytes)",
+        "658.2446 import travel_scoring.json 36.4% 5.218s / 14.325s  save 2 values (104.1 values per sec vs. 300) e.g. Iceland,Electoral process and pluralism,Democracy Index,2019: 10 (group_id 2/3-16Q-06+um+) for user 3 (zukunft.com system test)",
+        "659.2516 import travel_scoring.json 39% 6.225s / 15.974s  save 103 values (100.4 values per sec vs. 300) e.g. Sierra Leone,Electoral process and pluralism,Democracy Index,2019: 6.58 (group_id 2/3-16Q-06+vh+) for user 3 (zukunft.com system test)",
+        "660.2554 import travel_scoring.json 41% 7.228s / 17.618s  save 207 values (102 values per sec vs. 300) e.g. South Africa,Functioning of government,Democracy Index,2019: 7.5 (group_id 2.j-16Q-5e-06+) for user 3 (zukunft.com system test)",
+        "661.2555 import travel_scoring.json 42.7% 8.229s / 19.257s  save 305 values (100.7 values per sec vs. 300) e.g. Oman,Functioning of government,Democracy Index,2019: 3.93 (group_id 2.j-16Q-06+w6+) for user 3 (zukunft.com system test)",
+        "662.2639 import travel_scoring.json 44.2% 9.237s / 20.908s  save 403 values (99.8 values per sec vs. 300) e.g. Sri Lanka,Political participation,Democracy Index,2019: 5.56 (group_id 2.k-16Q-06+vD+) for user 3 (zukunft.com system test)",
+        "663.2701 import travel_scoring.json 45.4% 10.243s / 22.557s  save 503 values (99.7 values per sec vs. 300) e.g. Iceland,Political culture,Democracy Index,2019: 10 (group_id 2.l-16Q-06+um+) for user 3 (zukunft.com system test)",
+        "664.2730 import travel_scoring.json 46.5% 11.246s / 24.199s  save 599 values (99 values per sec vs. 300) e.g. Zambia,Political culture,Democracy Index,2019: 6.88 (group_id 2.l-16Q-06+vc+) for user 3 (zukunft.com system test)",
+        "665.2767 import travel_scoring.json 47.4% 12.25s / 25.844s  save 696 values (98.7 values per sec vs. 300) e.g. Israel,Civil liberties,Democracy Index,2019: 5.88 (group_id 2.m-16Q-06+uu+) for user 3 (zukunft.com system test)",
+        "666.2815 import travel_scoring.json 48.2% 13.254s / 27.49s  save 794 values (98.6 values per sec vs. 300) e.g. Togo,Civil liberties,Democracy Index,2019: 3.24 (group_id 2.m-16Q-06+w.+) for user 3 (zukunft.com system test)",
+        "667.2879 import travel_scoring.json 48.9% 14.261s / 29.138s  save 888 values (98 values per sec vs. 300) e.g. Tunisia,Trend,Democracy Index,2019: 0.31 (group_id 16Q-06+v5+/M7+) for user 3 (zukunft.com system test)",
+        "668.2895 import travel_scoring.json 49.6% 15.263s / 30.779s  save 955 values (94.9 values per sec vs. 300) e.g. Mozambique,Trend,Democracy Index,2019: -0.2 (group_id 16Q-06+vv+/M7+) for user 3 (zukunft.com system test)",
+        "669.2998 import travel_scoring.json 50.2% 16.273s / 32.434s  save 1018 values (91.9 values per sec vs. 300) e.g. Austria,Used Score,Democracy Index,2019: 8.29 (group_id 2.r-16Q-06+Rp+) for user 3 (zukunft.com system test)",
+        "670.3002 import travel_scoring.json 50.7% 17.273s / 34.072s  save 1106 values (91.6 values per sec vs. 300) e.g. Bolivia,Used Score,Democracy Index,2019: 4.84 (group_id 2.r-16Q-06+Rn+) for user 3 (zukunft.com system test)",
+        "671.3069 import travel_scoring.json 51.2% 18.28s / 35.722s  save 1201 values (91.8 values per sec vs. 300) e.g. Spain,Score,Global Peace Index,2019: 1.699 (group_id 2/2-06+Xd+sx+) for user 3 (zukunft.com system test)",
+        "672.3071 import travel_scoring.json 51.6% 19.28s / 37.36s  save 1292 values (91.8 values per sec vs. 300) e.g. Honduras,Score,Global Peace Index,2019: 2.341 (group_id 2/2-06+sx+vU+) for user 3 (zukunft.com system test)",
+        "673.3087 import travel_scoring.json 52% 20.282s / 39.001s  save 1369 values (90.8 values per sec vs. 300) e.g. Colombia,gross domestic product,per capita,current prices,$,2019: 6508 (group_id 2.s-2.q-Dn-06+6V+v0+) for user 3 (zukunft.com system test)",
+        "674.3163 import travel_scoring.json 52.4% 21.289s / 40.651s  save 1444 values (89.7 values per sec vs. 300) e.g. Mexico,gross domestic product,per capita,current prices,$,2019: 10118 (group_id 2.s-2.q-Dn-06+6V+UU+) for user 3 (zukunft.com system test)",
+        "675.3215 import travel_scoring.json 52.7% 22.294s / 42.298s  save 1523 values (89.1 values per sec vs. 300) e.g. Yemen,gross domestic product,per capita,current prices,$,2019: 943 (group_id 2.s-2.q-Dn-06+6V+wN+) for user 3 (zukunft.com system test)",
+        "675.6576 import travel_scoring.json done: 425745 byte",
+        "675.6615 import travel_scoring_value_list.json (327 kBytes)",
+        "676.6607 import travel_scoring_value_list.json 100% 23.634s / 23.634s  count 8909 values (9773.5 values per sec vs. 700) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2024,Bhutan: 3989 (group_id .+.+.+.+.+.+) for user 3 (zukunft.com system test)",
+        "678.6505 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 89.5 sec, running db_map of sql phrase_list_by_ids_fast with 3, {-12828,136,3645,3824}",
+        "680.6506 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 91.5 sec, running db_read of sql phrase_list_by_ids_fast with 3, {-12828,136,2247,5641}",
+        "683.1364 progress Load the full initial setup data after \"the changed verb is the last used verb of the user\", 94 sec, running db_read of sql value_list_i_by_ids_r9228 with 3, 163417 chars",
+        "683.7003 import travel_scoring_value_list.json 57.6% 30.673s / 53.252s  prepare 1507 values (233.9 values per sec)",
+        "684.7028 import travel_scoring_value_list.json 57.7% 31.676s / 54.862s  save 30 values (29.9 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2019,South Korea: 9.17 (group_id 2/3-16Q-06+7u+) for user 3 (zukunft.com system test)",
+        "685.7081 import travel_scoring_value_list.json 57.9% 32.681s / 56.476s  save 62 values (30.9 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2019,Ghana: 8.33 (group_id 2/3-16Q-06+Rm+) for user 3 (zukunft.com system test)",
+        "686.7243 import travel_scoring_value_list.json 58% 33.697s / 58.108s  save 94 values (31.1 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2019,Malawi: 6.08 (group_id 2/3-16Q-06+vR+) for user 3 (zukunft.com system test)",
+        "687.7406 import travel_scoring_value_list.json 58.1% 34.714s / 59.739s  save 126 values (31.2 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2019,Angola: 2.25 (group_id 2/3-16Q-06+vu+) for user 3 (zukunft.com system test)",
+        "688.7430 import travel_scoring_value_list.json 58.2% 35.716s / 61.349s  save 158 values (31.3 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2019,Iran: null (group_id 2/3-16Q-06+wH+) for user 3 (zukunft.com system test)",
+        "689.7558 import travel_scoring_value_list.json 58.3% 36.729s / 62.975s  save 188 values (31 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2019,United Kingdom: 7.5 (group_id 2.j-16Q-06+LR+) for user 3 (zukunft.com system test)",
+        "690.7946 import travel_scoring_value_list.json 58.4% 37.768s / 64.643s  save 212 values (29.9 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2019,Latvia: 6.07 (group_id 2.j-16Q-06+Wr+) for user 3 (zukunft.com system test)",
+        "691.8286 import travel_scoring_value_list.json 58.5% 38.802s / 66.303s  save 234 values (28.8 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2019,Dominican Republic: 5.36 (group_id 2.j-16Q-06+v6+) for user 3 (zukunft.com system test)",
+        "692.8308 import travel_scoring_value_list.json 58.6% 39.804s / 67.913s  save 262 values (28.7 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2019,Liberia: 3.07 (group_id 2.j-16Q-06+vS+) for user 3 (zukunft.com system test)",
+        "693.8489 import travel_scoring_value_list.json 58.7% 40.822s / 69.547s  save 294 values (29 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2019,Mozambique: 2.14 (group_id 2.j-16Q-06+vv+) for user 3 (zukunft.com system test)",
+        "694.8548 import travel_scoring_value_list.json 58.8% 41.828s / 71.163s  save 326 values (29.2 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2019,Eritrea: 2.14 (group_id 2.j-16Q-06+wI+) for user 3 (zukunft.com system test)",
+        "695.8771 import travel_scoring_value_list.json 58.9% 42.85s / 72.804s  save 351 values (28.8 values per sec vs. 300) e.g. Political participation,Democracy Index,2019,Switzerland: 7.78 (group_id 2.k-16Q-06+2U+) for user 3 (zukunft.com system test)",
+        "696.9043 import travel_scoring_value_list.json 58.9% 43.877s / 74.454s  save 381 values (28.9 values per sec vs. 300) e.g. Political participation,Democracy Index,2019,South Africa: 8.33 (group_id 2.k-16Q-5e-06+) for user 3 (zukunft.com system test)",
+        "697.9217 import travel_scoring_value_list.json 59% 44.895s / 76.087s  save 413 values (29 values per sec vs. 300) e.g. Political participation,Democracy Index,2019,Guyana: 6.11 (group_id 2.k-16Q-06+vG+) for user 3 (zukunft.com system test)",
+        "698.9402 import travel_scoring_value_list.json 59.1% 45.913s / 77.723s  save 444 values (29.1 values per sec vs. 300) e.g. Political participation,Democracy Index,2019,Sierra Leone: 3.33 (group_id 2.k-16Q-06+vh+) for user 3 (zukunft.com system test)",
+        "699.9438 import travel_scoring_value_list.json 59.1% 46.917s / 79.334s  save 471 values (29 values per sec vs. 300) e.g. Political participation,Democracy Index,2019,Zimbabwe: 4.44 (group_id 2.k-16Q-06+Ro+) for user 3 (zukunft.com system test)",
+        "700.9623 import travel_scoring_value_list.json 59.2% 47.935s / 80.97s  save 503 values (29.1 values per sec vs. 300) e.g. Political participation,Democracy Index,2019,Turkmenistan: 2.22 (group_id 2.k-16Q-06+wR+) for user 3 (zukunft.com system test)",
+        "701.9808 import travel_scoring_value_list.json 59.3% 48.954s / 82.605s  save 535 values (29.3 values per sec vs. 300) e.g. Political culture,Democracy Index,2019,Estonia: 6.88 (group_id 2.l-16Q-06+WH+) for user 3 (zukunft.com system test)",
+        "703.0091 import travel_scoring_value_list.json 59.3% 49.982s / 84.256s  save 567 values (29.4 values per sec vs. 300) e.g. Political culture,Democracy Index,2019,Croatia: 5 (group_id 2.l-16Q-06+W0+) for user 3 (zukunft.com system test)",
+        "704.0256 import travel_scoring_value_list.json 59.4% 50.999s / 85.888s  save 598 values (29.4 values per sec vs. 300) e.g. Political culture,Democracy Index,2019,Honduras: 4.38 (group_id 2.l-16Q-06+vU+) for user 3 (zukunft.com system test)",
+        "705.0304 import travel_scoring_value_list.json 59.4% 52.003s / 87.502s  save 628 values (29.4 values per sec vs. 300) e.g. Political culture,Democracy Index,2019,Mozambique: 5 (group_id 2.l-16Q-06+vv+) for user 3 (zukunft.com system test)",
+        "706.0582 import travel_scoring_value_list.json 59.5% 53.031s / 89.152s  save 660 values (29.5 values per sec vs. 300) e.g. Political culture,Democracy Index,2019,Eritrea: 6.88 (group_id 2.l-16Q-06+wI+) for user 3 (zukunft.com system test)",
+        "707.0817 import travel_scoring_value_list.json 59.5% 54.055s / 90.796s  save 685 values (29.3 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2019,Switzerland: 9.12 (group_id 2.m-16Q-06+2U+) for user 3 (zukunft.com system test)",
+        "708.1076 import travel_scoring_value_list.json 59.6% 55.081s / 92.443s  save 708 values (29 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2019,Belgium: 8.53 (group_id 2.m-16Q-06+Vt+) for user 3 (zukunft.com system test)",
+        "709.1096 import travel_scoring_value_list.json 59.6% 56.083s / 94.052s  save 736 values (29 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2019,Lesotho: 6.76 (group_id 2.m-16Q-06+v7+) for user 3 (zukunft.com system test)",
+        "710.1206 import travel_scoring_value_list.json 59.7% 57.094s / 95.675s  save 767 values (29 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2019,Nepal: 5.59 (group_id 2.m-16Q-06+vW+) for user 3 (zukunft.com system test)",
+        "711.1295 import travel_scoring_value_list.json 59.7% 58.103s / 97.295s  save 796 values (29 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2019,Gabon: 3.82 (group_id 2.m-16Q-06+vw+) for user 3 (zukunft.com system test)",
+        "712.1570 import travel_scoring_value_list.json 59.8% 59.13s / 98.945s  save 824 values (29 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2019,Bahrain: 2.06 (group_id 2.m-16Q-06+wF+) for user 3 (zukunft.com system test)",
+        "713.1776 import travel_scoring_value_list.json 59.8% 60.151s / 100.584s  save 852 values (28.9 values per sec vs. 300) e.g. Trend,Democracy Index,2019,Switzerland: null (group_id 16Q-06+2U+/M7+) for user 3 (zukunft.com system test)",
+        "714.1800 import travel_scoring_value_list.json 59.8% 61.153s / 102.193s  save 873 values (28.6 values per sec vs. 300) e.g. Trend,Democracy Index,2019,Taiwan: null (group_id 16Q-06+7j+/M7+) for user 3 (zukunft.com system test)",
+        "715.2259 import travel_scoring_value_list.json 59.9% 62.199s / 103.873s  save 899 values (28.5 values per sec vs. 300) e.g. Trend,Democracy Index,2019,Poland: -0.05 (group_id 16Q-06+XB+/M7+) for user 3 (zukunft.com system test)",
+        "716.2695 import travel_scoring_value_list.json 59.9% 63.243s / 105.549s  save 923 values (28.3 values per sec vs. 300) e.g. Trend,Democracy Index,2019,Fiji: null (group_id 16Q-06+vL+/M7+) for user 3 (zukunft.com system test)",
+        "717.2747 import travel_scoring_value_list.json 60% 64.248s / 107.163s  save 951 values (28.3 values per sec vs. 300) e.g. Trend,Democracy Index,2019,Nigeria: -0.32 (group_id 16Q-06+KE+/M7+) for user 3 (zukunft.com system test)",
+        "718.2848 import travel_scoring_value_list.json 60% 65.258s / 108.784s  save 982 values (28.4 values per sec vs. 300) e.g. Trend,Democracy Index,2019,Venezuela: -0.28 (group_id 16Q-06+LT+/M7+) for user 3 (zukunft.com system test)",
+        "719.3135 import travel_scoring_value_list.json 60% 66.286s / 110.436s  save 1013 values (28.4 values per sec vs. 300) e.g. Used Score,Democracy Index,2019,New Zealand: 9.26 (group_id 2.r-16Q-06+7i+) for user 3 (zukunft.com system test)",
+        "720.3450 import travel_scoring_value_list.json 60.1% 67.318s / 112.093s  save 1044 values (28.5 values per sec vs. 300) e.g. Used Score,Democracy Index,2019,Italy: 7.52 (group_id 2.r-16Q-06+Pj+) for user 3 (zukunft.com system test)",
+        "721.3484 import travel_scoring_value_list.json 60.1% 68.321s / 113.704s  save 1074 values (28.5 values per sec vs. 300) e.g. Used Score,Democracy Index,2019,Namibia: 6.43 (group_id 2.r-16Q-06+v9+) for user 3 (zukunft.com system test)",
+        "722.3793 import travel_scoring_value_list.json 60.1% 69.352s / 115.359s  save 1105 values (28.6 values per sec vs. 300) e.g. Used Score,Democracy Index,2019,Morocco: 5.1 (group_id 2.r-16Q-06+va+) for user 3 (zukunft.com system test)",
+        "723.3835 import travel_scoring_value_list.json 60.1% 70.357s / 116.972s  save 1135 values (28.6 values per sec vs. 300) e.g. Used Score,Democracy Index,2019,Togo: 3.3 (group_id 2.r-16Q-06+w.+) for user 3 (zukunft.com system test)",
+        "724.3912 import travel_scoring_value_list.json 60.2% 71.364s / 118.59s  save 1165 values (28.6 values per sec vs. 300) e.g. Used Score,Democracy Index,2019,Libya: 2.02 (group_id 2.r-16Q-06+wL+) for user 3 (zukunft.com system test)",
+        "725.3935 import travel_scoring_value_list.json 60.2% 72.367s / 120.199s  save 1195 values (28.7 values per sec vs. 300) e.g. Score,Global Peace Index,2019,Sweden: 1.533 (group_id 2/2-06+Xj+sx+) for user 3 (zukunft.com system test)",
+        "726.3967 import travel_scoring_value_list.json 60.2% 73.37s / 121.81s  save 1225 values (28.7 values per sec vs. 300) e.g. Score,Global Peace Index,2019,Zambia: 1.805 (group_id 2/2-06+sx+vc+) for user 3 (zukunft.com system test)",
+        "727.4220 import travel_scoring_value_list.json 60.3% 74.395s / 123.456s  save 1256 values (28.7 values per sec vs. 300) e.g. Score,Global Peace Index,2019,Peru: 2.016 (group_id 2/2-06+sx+to+) for user 3 (zukunft.com system test)",
+        "728.4379 import travel_scoring_value_list.json 60.3% 75.411s / 125.087s  save 1286 values (28.7 values per sec vs. 300) e.g. Score,Global Peace Index,2019,China: 2.217 (group_id 2/2-06+K9+sx+) for user 3 (zukunft.com system test)",
+        "729.4576 import travel_scoring_value_list.json 60.3% 76.431s / 126.725s  save 1316 values (28.8 values per sec vs. 300) e.g. Score,Global Peace Index,2019,Mexico: 2.6 (group_id 2/2-06+UU+sx+) for user 3 (zukunft.com system test)",
+        "730.4606 import travel_scoring_value_list.json 60.3% 77.434s / 128.335s  save 1360 values (29.1 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2019,Bolivia: 3670 (group_id 2/6-2/5-2.q-06+6V+Rn+) for user 3 (zukunft.com system test)",
+        "731.4717 import travel_scoring_value_list.json 60.4% 78.445s / 129.959s  save 1438 values (30.1 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2019,Libya: 5019 (group_id 2/6-2/5-2.q-06+6V+wL+) for user 3 (zukunft.com system test)",
+        "732.4784 import travel_scoring_value_list.json 60.4% 79.451s / 131.575s  save 1520 values (31.2 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2019,Uganda: 770 (group_id 2/6-2/5-2.q-06+6V+vd+) for user 3 (zukunft.com system test)",
+        "733.4883 import travel_scoring_value_list.json 60.4% 80.461s / 133.197s  save 1612 values (32.4 values per sec vs. 300) e.g. International Law,acceptance of international jurisdictions,2019,Gabon: null (group_id 2/4-2/.-06+vw+) for user 3 (zukunft.com system test)",
+        "734.4920 import travel_scoring_value_list.json 60.4% 81.465s / 134.809s  save 1673 values (32.9 values per sec vs. 300) e.g. Score,Democracy Index,2019,Germany: 8.68 (group_id 16Q-06+5Q+sx+) for user 3 (zukunft.com system test)",
+        "735.4924 import travel_scoring_value_list.json 60.5% 82.465s / 136.415s  save 1706 values (32.9 values per sec vs. 300) e.g. Score,Democracy Index,2019,Panama: 7.05 (group_id 16Q-06+sx+v1+) for user 3 (zukunft.com system test)",
+        "736.5188 import travel_scoring_value_list.json 60.5% 83.492s / 138.063s  save 1739 values (32.9 values per sec vs. 300) e.g. Score,Democracy Index,2019,Albania: 5.89 (group_id 16Q-06+sx+vK+) for user 3 (zukunft.com system test)",
+        "737.5366 import travel_scoring_value_list.json 60.5% 84.51s / 139.697s  save 1771 values (32.9 values per sec vs. 300) e.g. Score,Democracy Index,2019,Ivory Coast: 4.05 (group_id 16Q-06+sx+vm+) for user 3 (zukunft.com system test)",
+        "738.5443 import travel_scoring_value_list.json 60.5% 85.517s / 141.315s  save 1804 values (32.9 values per sec vs. 300) e.g. Score,Democracy Index,2019,Djibouti: 2.77 (group_id 16Q-06+sx+wA+) for user 3 (zukunft.com system test)",
+        "739.5500 import travel_scoring_value_list.json 60.5% 86.523s / 142.93s  save 1858 values (33.3 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2020,Czech Republic: 9.58 (group_id 2/3-16Q-07+ux+) for user 3 (zukunft.com system test)",
+        "740.5588 import travel_scoring_value_list.json 60.6% 87.532s / 144.55s  save 1951 values (34.3 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2020,Russia: 2.17 (group_id 2/3-16Q-07+xC+) for user 3 (zukunft.com system test)",
+        "741.5700 import travel_scoring_value_list.json 60.6% 88.543s / 146.174s  save 2038 values (35.2 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2020,Timor-Leste: 5.93 (group_id 2.j-16Q-07+uz+) for user 3 (zukunft.com system test)",
+        "742.5751 import travel_scoring_value_list.json 60.6% 89.548s / 147.788s  save 2125 values (36.1 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2020,Rwanda: 4.29 (group_id 2.j-16Q-07+w1+) for user 3 (zukunft.com system test)",
+        "743.5810 import travel_scoring_value_list.json 60.6% 90.554s / 149.403s  save 2202 values (36.8 values per sec vs. 300) e.g. Political participation,Democracy Index,2020,Trinidad and Tobago: 6.11 (group_id 2.k-16Q-07+v/+) for user 3 (zukunft.com system test)",
+        "744.5825 import travel_scoring_value_list.json 60.6% 91.555s / 151.011s  save 2292 values (37.6 values per sec vs. 300) e.g. Political participation,Democracy Index,2020,Rwanda: 2.78 (group_id 2.k-16Q-07+w1+) for user 3 (zukunft.com system test)",
+        "745.5891 import travel_scoring_value_list.json 60.6% 92.562s / 152.627s  save 2376 values (38.4 values per sec vs. 300) e.g. Political culture,Democracy Index,2020,Argentina: 5.63 (group_id 2.l-16Q-07+v2+) for user 3 (zukunft.com system test)",
+        "746.5907 import travel_scoring_value_list.json 60.7% 93.564s / 154.235s  save 2446 values (38.9 values per sec vs. 300) e.g. Political culture,Democracy Index,2020,Iraq: 5 (group_id 2.l-16Q-07+vt+) for user 3 (zukunft.com system test)",
+        "747.6022 import travel_scoring_value_list.json 60.7% 94.575s / 155.86s  save 2531 values (39.6 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2020,Belgium: 8.24 (group_id 2.m-16Q-07+Vt+) for user 3 (zukunft.com system test)",
+        "748.6106 import travel_scoring_value_list.json 60.7% 95.584s / 157.479s  save 2608 values (40.2 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2020,Palestine: 3.53 (group_id 2.m-16Q-07+vs+) for user 3 (zukunft.com system test)",
+        "749.6107 import travel_scoring_value_list.json 60.7% 96.584s / 159.085s  save 2678 values (40.6 values per sec vs. 300) e.g. Score,Democracy Index,2020,United Kingdom: 8.54 (group_id 16Q-07+LR+sx+) for user 3 (zukunft.com system test)",
+        "750.6161 import travel_scoring_value_list.json 60.7% 97.589s / 160.699s  save 2759 values (41.2 values per sec vs. 300) e.g. Score,Democracy Index,2020,Guatemala: 4.97 (group_id 16Q-07+sx+vX+) for user 3 (zukunft.com system test)",
+        "751.6209 import travel_scoring_value_list.json 60.7% 98.594s / 162.313s  save 2840 values (41.8 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2021,Netherlands: 9.58 (group_id 2/3-16Q-9k+Ov+) for user 3 (zukunft.com system test)",
+        "752.6284 import travel_scoring_value_list.json 60.8% 99.601s / 163.93s  save 2912 values (42.2 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2021,Madagascar: 7.92 (group_id 2/3-16Q-9k+vP+) for user 3 (zukunft.com system test)",
+        "753.6368 import travel_scoring_value_list.json 60.8% 100.61s / 165.549s  save 2987 values (42.7 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2021,Equatorial Guinea: null (group_id 2/3-16Q-9k+wQ+) for user 3 (zukunft.com system test)",
+        "754.6414 import travel_scoring_value_list.json 60.8% 101.614s / 167.163s  save 3067 values (43.2 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2021,Peru: 5.36 (group_id 2.j-16Q-9k+to+) for user 3 (zukunft.com system test)",
+        "755.6629 import travel_scoring_value_list.json 60.8% 102.636s / 168.803s  save 3145 values (43.7 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2021,Burundi: null (group_id 2.j-16Q-9k+wJ+) for user 3 (zukunft.com system test)",
+        "756.6668 import travel_scoring_value_list.json 60.8% 103.64s / 170.415s  save 3216 values (44.1 values per sec vs. 300) e.g. Political participation,Democracy Index,2021,Bulgaria: 7.22 (group_id 2.k-16Q-9k+Vy+) for user 3 (zukunft.com system test)",
+        "757.6702 import travel_scoring_value_list.json 60.8% 104.643s / 172.026s  save 3297 values (44.6 values per sec vs. 300) e.g. Political participation,Democracy Index,2021,Cambodia: 3.89 (group_id 2.k-16Q-9k+vz+) for user 3 (zukunft.com system test)",
+        "758.6784 import travel_scoring_value_list.json 60.8% 105.651s / 173.645s  save 3380 values (45.1 values per sec vs. 300) e.g. Political culture,Democracy Index,2021,Argentina: 5 (group_id 2.l-16Q-9k+v2+) for user 3 (zukunft.com system test)",
+        "759.6902 import travel_scoring_value_list.json 60.9% 106.663s / 175.27s  save 3463 values (45.6 values per sec vs. 300) e.g. Political culture,Democracy Index,2021,Zimbabwe: 5 (group_id 2.l-16Q-9k+Ro+) for user 3 (zukunft.com system test)",
+        "760.6954 import travel_scoring_value_list.json 60.9% 107.668s / 176.884s  save 3542 values (46 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2021,Slovakia: 7.94 (group_id 2.m-16Q-9k+XT+) for user 3 (zukunft.com system test)",
+        "761.7019 import travel_scoring_value_list.json 60.9% 108.675s / 178.5s  save 3621 values (46.4 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2021,Russia: 4.12 (group_id 2.m-16Q-9k+xC+) for user 3 (zukunft.com system test)",
+        "762.7054 import travel_scoring_value_list.json 60.9% 109.678s / 180.111s  save 3699 values (46.8 values per sec vs. 300) e.g. Score,Democracy Index,2021,Slovenia: 7.54 (group_id 16Q-9k+XZ+sx+) for user 3 (zukunft.com system test)",
+        "763.7120 import travel_scoring_value_list.json 60.9% 110.685s / 181.727s  save 3777 values (47.2 values per sec vs. 300) e.g. Score,Democracy Index,2021,Algeria: 3.77 (group_id 16Q-9k+sx+vo+) for user 3 (zukunft.com system test)",
+        "764.7234 import travel_scoring_value_list.json 60.9% 111.696s / 183.351s  save 3844 values (47.4 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2022,Luxembourg: 10 (group_id 2/3-16Q-6R+uo+) for user 3 (zukunft.com system test)",
+        "765.7367 import travel_scoring_value_list.json 60.9% 112.71s / 184.978s  save 3916 values (47.7 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2022,Tunisia: 6.17 (group_id 2/3-16Q-6R+v5+) for user 3 (zukunft.com system test)",
+        "766.7482 import travel_scoring_value_list.json 60.9% 113.721s / 186.603s  save 3994 values (48.1 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2022,Syria: null (group_id 2/3-16Q-6R+wT+) for user 3 (zukunft.com system test)",
+        "767.7512 import travel_scoring_value_list.json 61% 114.724s / 188.213s  save 4065 values (48.4 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2022,Guyana: 6.07 (group_id 2.j-16Q-6R+vG+) for user 3 (zukunft.com system test)",
+        "768.7636 import travel_scoring_value_list.json 61% 115.737s / 189.839s  save 4129 values (48.5 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2022,Egypt: 3.21 (group_id 2.j-16Q-6R+KI+) for user 3 (zukunft.com system test)",
+        "769.7672 import travel_scoring_value_list.json 61% 116.74s / 191.45s  save 4176 values (48.5 values per sec vs. 300) e.g. Political participation,Democracy Index,2022,Uruguay: 7.78 (group_id 2.k-16Q-6R+up+) for user 3 (zukunft.com system test)",
+        "770.7733 import travel_scoring_value_list.json 61% 117.746s / 193.066s  save 4246 values (48.8 values per sec vs. 300) e.g. Political participation,Democracy Index,2022,Ecuador: 6.67 (group_id 2.k-16Q-6R+vB+) for user 3 (zukunft.com system test)",
+        "771.7753 import travel_scoring_value_list.json 61% 118.748s / 194.675s  save 4313 values (49 values per sec vs. 300) e.g. Political participation,Democracy Index,2022,Burundi: 3.89 (group_id 2.k-16Q-6R+wJ+) for user 3 (zukunft.com system test)",
+        "772.7869 import travel_scoring_value_list.json 61% 119.76s / 196.299s  save 4389 values (49.3 values per sec vs. 300) e.g. Political culture,Democracy Index,2022,Bulgaria: 4.38 (group_id 2.l-16Q-6R+Vy+) for user 3 (zukunft.com system test)",
+        "773.7984 import travel_scoring_value_list.json 61% 120.771s / 197.923s  save 4466 values (49.6 values per sec vs. 300) e.g. Political culture,Democracy Index,2022,Azerbaijan: 5 (group_id 2.l-16Q-6R+wC+) for user 3 (zukunft.com system test)",
+        "774.8031 import travel_scoring_value_list.json 61% 121.776s / 199.536s  save 4526 values (49.7 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2022,Estonia: 8.82 (group_id 2.m-16Q-6R+WH+) for user 3 (zukunft.com system test)",
+        "775.8058 import travel_scoring_value_list.json 61% 122.779s / 201.146s  save 4600 values (49.9 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2022,Nepal: 5.29 (group_id 2.m-16Q-6R+vW+) for user 3 (zukunft.com system test)",
+        "776.8166 import travel_scoring_value_list.json 61% 123.79s / 202.77s  save 4675 values (50.2 values per sec vs. 300) e.g. Score,Democracy Index,2022,Netherlands: 9 (group_id 16Q-6R+Ov+sx+) for user 3 (zukunft.com system test)",
+        "777.8257 import travel_scoring_value_list.json 61.1% 124.799s / 204.39s  save 4748 values (50.4 values per sec vs. 300) e.g. Score,Democracy Index,2022,Armenia: 5.63 (group_id 16Q-6R+sx+vQ+) for user 3 (zukunft.com system test)",
+        "778.8361 import travel_scoring_value_list.json 61.1% 125.809s / 206.012s  save 4823 values (50.7 values per sec vs. 300) e.g. Score,Democracy Index,2022,Tajikistan: 1.94 (group_id 16Q-6R+sx+wP+) for user 3 (zukunft.com system test)",
+        "779.8483 import travel_scoring_value_list.json 61.1% 126.821s / 207.637s  save 4894 values (50.9 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2023,Dominican Republic: 9.17 (group_id 2/3-16Q-9j+v6+) for user 3 (zukunft.com system test)",
+        "780.8520 import travel_scoring_value_list.json 61.1% 127.825s / 209.249s  save 4965 values (51.1 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2023,Eswatini: 0.92 (group_id 2/3-16Q-9j+w3+) for user 3 (zukunft.com system test)",
+        "781.8661 import travel_scoring_value_list.json 61.1% 128.839s / 210.877s  save 5037 values (51.3 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2023,Cyprus: 5.36 (group_id 2.j-16Q-9j+uy+) for user 3 (zukunft.com system test)",
+        "782.8711 import travel_scoring_value_list.json 61.1% 129.844s / 212.491s  save 5106 values (51.5 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2023,Bolivia: 4.29 (group_id 2.j-16Q-9j+Rn+) for user 3 (zukunft.com system test)",
+        "783.8822 import travel_scoring_value_list.json 61.1% 130.855s / 214.115s  save 5175 values (51.7 values per sec vs. 300) e.g. Political participation,Democracy Index,2023,Switzerland: 8.33 (group_id 2.k-16Q-2U+9j+) for user 3 (zukunft.com system test)",
+        "784.8933 import travel_scoring_value_list.json 61.1% 131.866s / 215.738s  save 5234 values (51.7 values per sec vs. 300) e.g. Political participation,Democracy Index,2023,Guyana: 6.11 (group_id 2.k-16Q-9j+vG+) for user 3 (zukunft.com system test)",
+        "785.9045 import travel_scoring_value_list.json 61.1% 132.877s / 217.362s  save 5287 values (51.7 values per sec vs. 300) e.g. Political participation,Democracy Index,2023,Kazakhstan: 5 (group_id 2.k-16Q-9j+YH+) for user 3 (zukunft.com system test)",
+        "786.9074 import travel_scoring_value_list.json 61.1% 133.88s / 218.972s  save 5352 values (51.9 values per sec vs. 300) e.g. Political culture,Democracy Index,2023,Austria: 6.88 (group_id 2.l-16Q-9j+Rp+) for user 3 (zukunft.com system test)",
+        "787.9195 import travel_scoring_value_list.json 61.1% 134.893s / 220.598s  save 5418 values (52 values per sec vs. 300) e.g. Political culture,Democracy Index,2023,Armenia: 3.13 (group_id 2.l-16Q-9j+vQ+) for user 3 (zukunft.com system test)",
+        "788.9239 import travel_scoring_value_list.json 61.2% 135.897s / 222.21s  save 5486 values (52.1 values per sec vs. 300) e.g. Political culture,Democracy Index,2023,Eritrea: 6.88 (group_id 2.l-16Q-9j+wI+) for user 3 (zukunft.com system test)",
+        "789.9357 import travel_scoring_value_list.json 61.2% 136.909s / 223.835s  save 5548 values (52.2 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2023,South Africa: 7.35 (group_id 2.m-16Q-5e-9j+) for user 3 (zukunft.com system test)",
+        "790.9424 import travel_scoring_value_list.json 61.2% 137.915s / 225.451s  save 5619 values (52.4 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2023,Pakistan: 4.12 (group_id 2.m-16Q-9j+KG+) for user 3 (zukunft.com system test)",
+        "791.9523 import travel_scoring_value_list.json 61.2% 138.925s / 227.073s  save 5690 values (52.6 values per sec vs. 300) e.g. Score,Democracy Index,2023,South Korea: 8.09 (group_id 16Q-7u+9j+sx+) for user 3 (zukunft.com system test)",
+        "792.9620 import travel_scoring_value_list.json 61.2% 139.935s / 228.694s  save 5759 values (52.7 values per sec vs. 300) e.g. Score,Democracy Index,2023,Ukraine: 5.06 (group_id 16Q-9j+sx+vJ+) for user 3 (zukunft.com system test)",
+        "793.9661 import travel_scoring_value_list.json 61.2% 140.939s / 230.307s  save 5822 values (52.8 values per sec vs. 300) e.g. Score,Democracy Index,2023,Yemen: 1.95 (group_id 16Q-9j+sx+wN+) for user 3 (zukunft.com system test)",
+        "794.9687 import travel_scoring_value_list.json 61.2% 141.942s / 231.917s  save 5889 values (52.9 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2024,Argentina: 9.17 (group_id 2/3-16Q-3p+v2+) for user 3 (zukunft.com system test)",
+        "795.9732 import travel_scoring_value_list.json 61.2% 142.946s / 233.529s  save 5948 values (53 values per sec vs. 300) e.g. Electoral process and pluralism,Democracy Index,2024,Mozambique: 1.67 (group_id 2/3-16Q-3p+vv+) for user 3 (zukunft.com system test)",
+        "796.9799 import travel_scoring_value_list.json 61.2% 143.953s / 235.146s  save 6015 values (53.1 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2024,Germany: 8.21 (group_id 2.j-16Q-3p+5Q+) for user 3 (zukunft.com system test)",
+        "797.9810 import travel_scoring_value_list.json 61.2% 144.954s / 236.753s  save 6068 values (53.1 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2024,Albania: 5.71 (group_id 2.j-16Q-3p+vK+) for user 3 (zukunft.com system test)",
+        "798.9814 import travel_scoring_value_list.json 61.2% 145.954s / 238.36s  save 6123 values (53.1 values per sec vs. 300) e.g. Functioning of government,Democracy Index,2024,Togo: 2.14 (group_id 2.j-16Q-3p+w.+) for user 3 (zukunft.com system test)",
+        "799.9889 import travel_scoring_value_list.json 61.2% 146.962s / 239.977s  save 6176 values (53.1 values per sec vs. 300) e.g. Political participation,Democracy Index,2024,Denmark: 8.33 (group_id 2.k-16Q-3p+UV+) for user 3 (zukunft.com system test)",
+        "800.9904 import travel_scoring_value_list.json 61.2% 147.963s / 241.586s  save 6234 values (53.2 values per sec vs. 300) e.g. Political participation,Democracy Index,2024,Ghana: 6.11 (group_id 2.k-16Q-3p+Rm+) for user 3 (zukunft.com system test)",
+        "801.9981 import travel_scoring_value_list.json 61.3% 148.971s / 243.204s  save 6289 values (53.2 values per sec vs. 300) e.g. Political participation,Democracy Index,2024,Oman: 2.78 (group_id 2.k-16Q-3p+w6+) for user 3 (zukunft.com system test)",
+        "803.0053 import travel_scoring_value_list.json 61.3% 149.978s / 244.821s  save 6353 values (53.3 values per sec vs. 300) e.g. Political culture,Democracy Index,2024,United Kingdom: 6.88 (group_id 2.l-16Q-3p+LR+) for user 3 (zukunft.com system test)",
+        "804.0092 import travel_scoring_value_list.json 61.3% 150.982s / 246.433s  save 6411 values (53.3 values per sec vs. 300) e.g. Political culture,Democracy Index,2024,Paraguay: 1.88 (group_id 2.l-16Q-3p+vE+) for user 3 (zukunft.com system test)",
+        "805.0164 import travel_scoring_value_list.json 61.3% 151.989s / 248.05s  save 6473 values (53.4 values per sec vs. 300) e.g. Political culture,Democracy Index,2024,Burkina Faso: 3.75 (group_id 2.l-16Q-3p+vn+) for user 3 (zukunft.com system test)",
+        "806.0263 import travel_scoring_value_list.json 61.3% 152.999s / 249.672s  save 6540 values (53.5 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2024,Cape Verde: 8.53 (group_id 2.m-16Q-3p+uw+) for user 3 (zukunft.com system test)",
+        "807.0367 import travel_scoring_value_list.json 61.3% 154.01s / 251.294s  save 6605 values (53.6 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2024,Sierra Leone: 5 (group_id 2.m-16Q-3p+vh+) for user 3 (zukunft.com system test)",
+        "808.0432 import travel_scoring_value_list.json 61.3% 155.016s / 252.91s  save 6670 values (53.6 values per sec vs. 300) e.g. Civil liberties,Democracy Index,2024,Afghanistan: null (group_id 2.m-16Q-3p+w7+) for user 3 (zukunft.com system test)",
+        "809.0575 import travel_scoring_value_list.json 61.3% 156.031s / 254.539s  save 6733 values (53.7 values per sec vs. 300) e.g. Score,Democracy Index,2024,Thailand: 6.27 (group_id 16Q-3p+sx+vC+) for user 3 (zukunft.com system test)",
+        "810.0707 import travel_scoring_value_list.json 61.3% 157.044s / 256.166s  save 6792 values (53.7 values per sec vs. 300) e.g. Score,Democracy Index,2024,Zimbabwe: 2.98 (group_id 16Q-3p+Ro+sx+) for user 3 (zukunft.com system test)",
+        "811.0720 import travel_scoring_value_list.json 61.3% 158.045s / 257.774s  save 6845 values (53.7 values per sec vs. 300) e.g. Score,Democracy Index,2025,Switzerland: 9.32 (group_id 16Q-2U+9i+sx+) for user 3 (zukunft.com system test)",
+        "812.0855 import travel_scoring_value_list.json 61.3% 159.058s / 259.401s  save 6906 values (53.8 values per sec vs. 300) e.g. Score,Democracy Index,2025,Romania: 6.11 (group_id 16Q-9i+XN+sx+) for user 3 (zukunft.com system test)",
+        "813.0997 import travel_scoring_value_list.json 61.3% 160.073s / 261.03s  save 6963 values (53.8 values per sec vs. 300) e.g. Score,Democracy Index,2025,Haiti: 2.81 (group_id 16Q-9i+sx+vi+) for user 3 (zukunft.com system test)",
+        "814.1071 import travel_scoring_value_list.json 61.3% 161.08s / 262.647s  save 7010 values (53.8 values per sec vs. 300) e.g. Score,Global Peace Index,2020,Canada: 1.298 (group_id 2/2-07+QG+sx+) for user 3 (zukunft.com system test)",
+        "815.1086 import travel_scoring_value_list.json 61.3% 162.082s / 264.255s  save 7069 values (53.8 values per sec vs. 300) e.g. Score,Global Peace Index,2020,Vietnam: 1.92 (group_id 2/2-07+KJ+sx+) for user 3 (zukunft.com system test)",
+        "816.1181 import travel_scoring_value_list.json 61.3% 163.091s / 265.876s  save 7123 values (53.8 values per sec vs. 300) e.g. Score,Global Peace Index,2020,Honduras: 2.288 (group_id 2/2-07+sx+vU+) for user 3 (zukunft.com system test)",
+        "817.1242 import travel_scoring_value_list.json 61.3% 164.097s / 267.492s  save 7175 values (53.8 values per sec vs. 300) e.g. Score,Global Peace Index,2021,Ireland: 1.326 (group_id 2/2-9k+sx+un+) for user 3 (zukunft.com system test)",
+        "818.1244 import travel_scoring_value_list.json 61.4% 165.097s / 269.098s  save 7240 values (53.9 values per sec vs. 300) e.g. Score,Global Peace Index,2021,Oman: 1.982 (group_id 2/2-9k+sx+w6+) for user 3 (zukunft.com system test)",
+        "819.1254 import travel_scoring_value_list.json 61.4% 166.098s / 270.705s  save 7301 values (53.9 values per sec vs. 300) e.g. Score,Global Peace Index,2021,Burkina Faso: 2.527 (group_id 2/2-9k+sx+vn+) for user 3 (zukunft.com system test)",
+        "820.1379 import travel_scoring_value_list.json 61.4% 167.111s / 272.331s  save 7364 values (54 values per sec vs. 300) e.g. Score,Global Peace Index,2022,United Kingdom: 1.667 (group_id 2/2-6R+LR+sx+) for user 3 (zukunft.com system test)",
+        "821.1526 import travel_scoring_value_list.json 61.4% 168.126s / 273.96s  save 7424 values (54 values per sec vs. 300) e.g. Score,Global Peace Index,2022,Papua New Guinea: 2.046 (group_id 2/2-6R+sx+vH+) for user 3 (zukunft.com system test)",
+        "822.1607 import travel_scoring_value_list.json 61.4% 169.134s / 275.579s  save 7486 values (54.1 values per sec vs. 300) e.g. Score,Global Peace Index,2022,Somalia: 3.125 (group_id 2/2-6R+sx+xA+) for user 3 (zukunft.com system test)",
+        "823.1782 import travel_scoring_value_list.json 61.4% 170.151s / 277.213s  save 7550 values (54.1 values per sec vs. 300) e.g. Score,Global Peace Index,2023,Moldova: 1.873 (group_id 2/2-9j+sx+vN+) for user 3 (zukunft.com system test)",
+        "824.1837 import travel_scoring_value_list.json 61.4% 171.157s / 278.827s  save 7612 values (54.2 values per sec vs. 300) e.g. Score,Global Peace Index,2023,Saudi Arabia: 2.26 (group_id 2/2-9j+sx+wO+) for user 3 (zukunft.com system test)",
+        "825.1923 import travel_scoring_value_list.json 61.4% 172.165s / 280.447s  save 7675 values (54.2 values per sec vs. 300) e.g. Score,Global Peace Index,2024,Australia: 1.536 (group_id 2/2-3p+KH+sx+) for user 3 (zukunft.com system test)",
+        "826.2079 import travel_scoring_value_list.json 61.4% 173.181s / 282.078s  save 7739 values (54.3 values per sec vs. 300) e.g. Score,Global Peace Index,2024,Turkmenistan: 2.079 (group_id 2/2-3p+sx+wR+) for user 3 (zukunft.com system test)",
+        "827.2177 import travel_scoring_value_list.json 61.4% 174.191s / 283.699s  save 7801 values (54.4 values per sec vs. 300) e.g. Score,Global Peace Index,2024,Palestine: 2.872 (group_id 2/2-3p+sx+vs+) for user 3 (zukunft.com system test)",
+        "828.2322 import travel_scoring_value_list.json 61.4% 175.205s / 285.328s  save 7864 values (54.4 values per sec vs. 300) e.g. Score,Global Peace Index,2025,Greece: 1.764 (group_id 2/2-9i+Wc+sx+) for user 3 (zukunft.com system test)",
+        "829.2381 import travel_scoring_value_list.json 61.4% 176.211s / 286.943s  save 7925 values (54.5 values per sec vs. 300) e.g. Score,Global Peace Index,2025,Guyana: 2.149 (group_id 2/2-9i+sx+vG+) for user 3 (zukunft.com system test)",
+        "830.2396 import travel_scoring_value_list.json 61.4% 177.213s / 288.551s  save 7985 values (54.5 values per sec vs. 300) e.g. Score,Global Peace Index,2026,Switzerland: 1.363 (group_id 2/2-2U+9h+sx+) for user 3 (zukunft.com system test)",
+        "831.2491 import travel_scoring_value_list.json 61.4% 178.222s / 290.172s  save 8046 values (54.5 values per sec vs. 300) e.g. Score,Global Peace Index,2026,Paraguay: 1.882 (group_id 2/2-9h+sx+vE+) for user 3 (zukunft.com system test)",
+        "832.2533 import travel_scoring_value_list.json 61.4% 179.226s / 291.785s  save 8106 values (54.6 values per sec vs. 300) e.g. Score,Global Peace Index,2026,Brazil: 2.333 (group_id 2/2-9h+KC+sx+) for user 3 (zukunft.com system test)",
+        "833.2657 import travel_scoring_value_list.json 61.4% 180.239s / 293.41s  save 8167 values (54.6 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2020,Bosnia and Herzegovina: 5811 (group_id 2/6-2/5-2.q-07+6V+vg+) for user 3 (zukunft.com system test)",
+        "834.2756 import travel_scoring_value_list.json 61.4% 181.249s / 295.032s  save 8222 values (54.6 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2020,Indonesia: 3919 (group_id 2/6-2/5-2.q-07+6V+KD+) for user 3 (zukunft.com system test)",
+        "835.2908 import travel_scoring_value_list.json 61.4% 182.264s / 296.662s  save 8282 values (54.6 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2020,Puerto Rico: 31427 (group_id 2/6-2/5-2.q-07+6V+wy+) for user 3 (zukunft.com system test)",
+        "836.2987 import travel_scoring_value_list.json 61.4% 183.272s / 298.28s  save 8343 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2021,Australia: 64411 (group_id 2/6-2/5-2.q-6V+9k+KH+) for user 3 (zukunft.com system test)",
+        "837.3063 import travel_scoring_value_list.json 61.4% 184.279s / 299.898s  save 8405 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2021,Haiti: 1765 (group_id 2/6-2/5-2.q-6V+9k+vi+) for user 3 (zukunft.com system test)",
+        "838.3159 import travel_scoring_value_list.json 61.5% 185.289s / 301.52s  save 8466 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2021,Paraguay: 6392 (group_id 2/6-2/5-2.q-6V+9k+vE+) for user 3 (zukunft.com system test)",
+        "839.3174 import travel_scoring_value_list.json 61.5% 186.29s / 303.128s  save 8520 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2021,Yemen: 611 (group_id 2/6-2/5-2.q-6V+9k+wN+) for user 3 (zukunft.com system test)",
+        "840.3313 import travel_scoring_value_list.json 61.5% 187.304s / 304.756s  save 8580 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2022,Fiji: 5460 (group_id 2/6-2/5-2.q-6R+6V+vL+) for user 3 (zukunft.com system test)",
+        "841.3470 import travel_scoring_value_list.json 61.5% 188.32s / 306.387s  save 8641 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2022,Netherlands: 59541 (group_id 2/6-2/5-2.q-6R+6V+Ov+) for user 3 (zukunft.com system test)",
+        "842.3474 import travel_scoring_value_list.json 61.5% 189.32s / 307.993s  save 8698 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2022,Uganda: 1079 (group_id 2/6-2/5-2.q-6R+6V+vd+) for user 3 (zukunft.com system test)",
+        "843.3573 import travel_scoring_value_list.json 61.5% 190.33s / 309.615s  save 8747 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2023,Colombia: 7027 (group_id 2/6-2/5-2.q-6V+9j+v0+) for user 3 (zukunft.com system test)",
+        "844.3595 import travel_scoring_value_list.json 61.5% 191.333s / 311.224s  save 8807 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2023,Lithuania: 27996 (group_id 2/6-2/5-2.q-6V+9j+Ww+) for user 3 (zukunft.com system test)",
+        "845.3761 import travel_scoring_value_list.json 61.5% 192.349s / 312.856s  save 8866 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2023,South Korea: 35658 (group_id 2/6-2/5-2.q-6V+7u+9j+) for user 3 (zukunft.com system test)",
+        "846.3874 import travel_scoring_value_list.json 61.5% 193.36s / 314.48s  save 8925 values (54.9 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2024,Cambodia: 2613 (group_id 2/6-2/5-2.q-3p+6V+vz+) for user 3 (zukunft.com system test)",
+        "847.4009 import travel_scoring_value_list.json 61.5% 194.374s / 316.107s  save 8963 values (54.8 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2024,Haiti: 2041 (group_id 2/6-2/5-2.q-3p+6V+vi+) for user 3 (zukunft.com system test)",
+        "848.4110 import travel_scoring_value_list.json 61.5% 195.384s / 317.729s  save 9005 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2024,Montenegro: 13259 (group_id 2/6-2/5-2.q-3p+6V+vO+) for user 3 (zukunft.com system test)",
+        "849.4111 import travel_scoring_value_list.json 61.5% 196.384s / 319.335s  save 9064 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2024,Ukraine: 5713 (group_id 2/6-2/5-2.q-3p+6V+vJ+) for user 3 (zukunft.com system test)",
+        "850.4193 import travel_scoring_value_list.json 61.5% 197.392s / 320.954s  save 9122 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2025,Georgia: 9705 (group_id 2/6-2/5-2.q-6V+9i+vT+) for user 3 (zukunft.com system test)",
+        "851.4220 import travel_scoring_value_list.json 61.5% 198.395s / 322.564s  save 9178 values (54.7 values per sec vs. 300) e.g. gross domestic product per capita,In nominal per capita,current prices,$,2025,Palau: 20041 (group_id 2/6-2/5-2.q-6V+9i+wx+) for user 3 (zukunft.com system test)",
+        "852.5773 import travel_scoring_value_list.json 61.6% 199.55s / 323.89s  load 1 components (406.3 components per sec vs. 4000)",
+        "852.6052 import travel_scoring_value_list.json done: 327033 byte",
+        "852.6205 import ABB_2013.json (6 kBytes)",
+        "852.9943 import ABB_2013.json done: 5711 byte",
+        "852.9946 import ABB_2017.json (17 kBytes)",
+        "853.6381 import ABB_2017.json done: 17047 byte",
+        "853.6385 import ABB_2019.json (35 kBytes)",
+        "854.6755 import ABB_2019.json 60.5% 201.648s / 333.111s  save 36 values (49.6 values per sec vs. 300) e.g. ABB,2017,USD,million,total cost of sales: -17350 (group_id 2/A-1V+5V+6T+8r+) for user 3 (zukunft.com system test)",
+        "855.6790 import ABB_2019.json 60.5% 202.652s / 334.767s  save 53 values (30.7 values per sec vs. 300) e.g. ABB,2016,USD,million,total cost of sales: -17396 (group_id 2/A-1V+5U+6T+8r+) for user 3 (zukunft.com system test)",
+        "856.3159 import ABB_2019.json done: 34742 byte",
+        "856.3163 import NESN_2019.json (40 kBytes)",
+        "857.3251 import NESN_2019.json 65.1% 204.298s / 313.755s  save 35 values (48.4 values per sec vs. 300) e.g. Nestlé,2018,CHF,million,total amount of dividend: 7230 (group_id 20J-1V+5W+6g+9/+) for user 3 (zukunft.com system test)",
+        "858.3256 import NESN_2019.json 65.1% 205.299s / 315.29s  save 84 values (48.7 values per sec vs. 300) e.g. Nestlé,2015,CHF,million,sales: 88785 (group_id 1V+5T+6g+8t+9/+) for user 3 (zukunft.com system test)",
+        "859.1849 import NESN_2019.json done: 39726 byte",
+        "859.1854 import real_estate.json (1 kBytes)",
+        "859.2255 import real_estate.json done: 857 byte",
+        "859.2258 import Ultimatum_game.json (1 kBytes)",
+        "859.2783 import Ultimatum_game.json done: 1029 byte",
+        "859.2786 import COVID-19.json (27 kBytes)",
+        "860.2659 import COVID-19.json done: 27244 byte",
+        "860.2663 import personal_climate_gas_emissions_timon.json (4 kBytes)",
+        "860.4452 import personal_climate_gas_emissions_timon.json done: 3921 byte",
+        "860.4456 import pro_contra_npp_ch.json (44 kBytes)",
+        "861.4485 import pro_contra_npp_ch.json 75.7% 208.421s / 275.347s  save 29 values (82.8 values per sec vs. 300) e.g. decommissioning cost adder,upper bound estimate,CHF per kWh,assumed: 0.0288 (group_id 22N-22C-jo-4K+) for user 3 (zukunft.com system test)",
+        "862.2079 import pro_contra_npp_ch.json done: 44209 byte",
+        "862.2084 import pro_contra_npp_ch_republic.json (43 kBytes)",
+        "863.2217 import pro_contra_npp_ch_republic.json 85% 210.195s / 247.215s  save 21 values (50.1 values per sec vs. 300) e.g. nuclear power,carbon price,upper bound estimate,EUR per tonne CO2,assumed: 50 (group_id 22C-21v-J.-G5-4K+) for user 3 (zukunft.com system test)",
+        "863.6948 import pro_contra_npp_ch_republic.json done: 42979 byte",
+        "863.6954 import THOMY_test.json (3 kBytes)",
+        "863.8177 import THOMY_test.json done: 3457 byte",
+        "863.8185 import base_test_data.json (4 kBytes)",
+        "863.9106 import base_test_data.json done: 4236 byte",
+        "863.9109 import BusLineMeilenUster.json (1 kBytes)",
+        "864.0019 import BusLineMeilenUster.json done: 826 byte",
+        "864.0023 import car_costs.json (13 kBytes)",
+        "864.9439 import car_costs.json done: 12517 byte",
+        "864.9461 import CBAM_blueberry_packed.json (3 kBytes)",
+        "865.2249 import CBAM_blueberry_packed.json done: 3342 byte",
+        "865.2252 import costs_electricity_wiki_de.json (32 kBytes)",
+        "866.2355 import costs_electricity_wiki_de.json 69.5% 213.209s / 306.837s  save 38 values (48 values per sec vs. 300) e.g. offshore wind,capital cost,2022,USD per MWh,assumed: 115.8 (group_id 23w-226-zR-4K+6R+) for user 3 (zukunft.com system test)",
+        "867.1073 import costs_electricity_wiki_de.json done: 32153 byte",
+        "867.1077 import costs_electricity_wiki_en.json (15 kBytes)",
+        "867.8255 import costs_electricity_wiki_en.json done: 14974 byte",
+        "867.8260 import electricity_prices.json (6 kBytes)",
+        "868.2475 import electricity_prices.json done: 5723 byte",
+        "868.2478 import fermi_polarisation_us.json (10 kBytes)",
+        "868.5358 import fermi_polarisation_us.json done: 9525 byte",
+        "868.5366 import references.json (0 kBytes)",
+        "868.5475 import references.json done: 368 byte",
+        "868.5478 import work.json (2 kBytes)",
+        "868.5821 import work.json done: 1616 byte",
+        "868.5827 import ai_mediated_communication.json (12 kBytes)",
+        "868.7989 import ai_mediated_communication.json done: 12369 byte",
+        "868.7997 import almende.json (13 kBytes)",
+        "869.0604 import almende.json done: 13097 byte",
+        "869.0607 import anser_trush_vs_fear.json (61 kBytes)",
+        "870.0794 import anser_trush_vs_fear.json 73.1% 217.052s / 296.772s  save 34 values (57.9 values per sec vs. 300) e.g. traceable knowledge system,contraindication,irreducible uncertainty,assumed,direction: 1 (group_id 26x-266-4K+Z8+/PF+) for user 3 (zukunft.com system test)",
+        "871.1351 import anser_trush_vs_fear.json 100% 218.108s / 218.108s  check 61341 formulas (618480.2 formulas per sec vs. 5)",
+        "871.1351 import anser_trush_vs_fear.json done: 61341 byte",
+        "871.1356 import carbon_leakage_effect.json (26 kBytes)",
+        "872.1375 import carbon_leakage_effect.json 74.1% 219.11s / 295.636s  save 38 values (65.3 values per sec vs. 300) e.g. tipping point with partial abatement,tipping import increase,share,assumed: 0.36 (group_id 27p-27k-4C+4K+) for user 3 (zukunft.com system test)",
+        "873.2517 import carbon_leakage_effect.json 82.4% 220.225s / 267.184s  save 1 results (121.3 results per sec vs. 210) e.g. tipping point with partial abatement,shift-exceeds-abatement,assumed: null (group_id 27p-27U-4K+) for user 3 (zukunft.com system test)",
+        "873.2616 import carbon_leakage_effect.json done: 25907 byte",
+        "873.2621 import CBAM_setup.json (11 kBytes)",
+        "873.9750 import CBAM_setup.json done: 10673 byte",
+        "873.9753 import CBAM_ prerequisite.json (8 kBytes)",
+        "874.2525 import CBAM_ prerequisite.json done: 7560 byte",
+        "874.2529 import CBAM_alu.json (15 kBytes)",
+        "875.2840 import CBAM_alu.json 88.6% 222.257s / 250.863s  save 22 values (29.2 values per sec vs. 300) e.g. CO2-eq burden,aluminium recycling,hydropower electricity,EUR/t,specific electricity demand,confidence: 0.5 (group_id 28f-28c-28b-28Z-Jl-4O+) for user 3 (zukunft.com system test)",
+        "875.3714 import CBAM_alu.json done: 15369 byte",
+        "875.3718 import CBAM_costs.json (12 kBytes)",
+        "875.9998 import CBAM_costs.json done: 11761 byte",
+        "876.0002 import co2_waste_kezo.json (22 kBytes)",
+        "876.8930 import co2_waste_kezo.json done: 22107 byte",
+        "876.8934 import eu_banking.json (22 kBytes)",
+        "877.5869 import eu_banking.json done: 21730 byte",
+        "877.5873 import eu_software_sovereignty.json (81 kBytes)",
+        "878.6035 import eu_software_sovereignty.json 77.8% 225.577s / 289.98s  save 10 values (58.1 values per sec vs. 300) e.g. desktop operating system,market share,non-US control,2031,maximum,confidence,assumed: 0.2 (group_id 2A/-29y-24-4K+4O+Il+Y9+) for user 3 (zukunft.com system test)",
+        "879.6104 import eu_software_sovereignty.json 77.8% 226.583s / 291.273s  save 66 values (56 values per sec vs. 300) e.g. backup software,market share,non-US control,2026,percent,assumed: 0.3 (group_id 2AD-29y-24-1X+4K+9h+) for user 3 (zukunft.com system test)",
+        "880.6227 import eu_software_sovereignty.json 77.8% 227.596s / 292.573s  save 117 values (53.4 values per sec vs. 300) e.g. search software,market share,non-US control,2031,likely,percent,assumed: 0.1 (group_id 2AO-29y-24-1X+4K+Y9+/Qm+) for user 3 (zukunft.com system test)",
+        "881.0247 import eu_software_sovereignty.json done: 81294 byte",
+        "881.0253 import GDU_sample.json (11 kBytes)",
+        "881.2895 import GDU_sample.json done: 10638 byte",
+        "881.2899 import heat_and_climate_politics.json (17 kBytes)",
+        "881.2948 import heat_and_climate_politics.json done: 16609 byte",
+        "881.2951 import incentive_and_trust.json (24 kBytes)",
+        "881.7212 import incentive_and_trust.json done: 23706 byte",
+        "881.7216 import internet_solution_problem_matrix.json (24 kBytes)",
+        "882.7316 import internet_solution_problem_matrix.json 72.4% 229.705s / 317.073s  save 39 values (58.2 values per sec vs. 300) e.g. heise heatwave thread 2026-06,thread by solaire,constructive orientation,assumed: -0.2 (group_id 2C6-2Bt-2Be-4K+) for user 3 (zukunft.com system test)",
+        "883.4144 import internet_solution_problem_matrix.json done: 24273 byte",
+        "883.4149 import methane_climate_metrics.json (3 kBytes)",
+        "883.7521 import methane_climate_metrics.json done: 3360 byte",
+        "883.7525 import npp_ch_cost_calc.json (25 kBytes)",
+        "884.8201 import npp_ch_cost_calc.json 84.4% 231.793s / 274.481s  save 1 results (71 results per sec vs. 210) e.g. nuclear reactor,accident probability over lifetime,median value: 0.01 (group_id 2CV-2CP-22m-) for user 3 (zukunft.com system test)",
+        "884.8214 import npp_ch_cost_calc.json done: 25331 byte",
+        "884.8220 import power_devolution_paradox.json (8 kBytes)",
+        "885.0519 import power_devolution_paradox.json done: 7727 byte",
+        "885.0524 import true_costs_climate_change.json (8 kBytes)",
+        "885.4682 import true_costs_climate_change.json done: 8138 byte",
+        "885.4685 import fixed_generated_name.json (0 kBytes)",
+        "885.4938 import fixed_generated_name.json done: 360 byte",
+        "885.4940 import fixed_name.json (0 kBytes)",
+        "885.5161 import fixed_name.json done: 358 byte",
+        "885.5163 import generated_name.json (0 kBytes)",
+        "885.5403 import generated_name.json done: 329 byte",
+        "885.5405 import republik_test_init_de.json (6 kBytes)",
+        "885.6930 import republik_test_init_de.json done: 5896 byte",
+        "885.6933 import republik_test_init_en.json (7 kBytes)",
+        "885.8731 import republik_test_init_en.json done: 7049 byte",
+        "885.8734 import v_dem_sample.json (40 kBytes)",
+        "885.9971 import v_dem_sample.json done: 39988 byte",
+        "885.9974 import wtw_sample.json (19 kBytes)",
+        "887.0027 import wtw_sample.json 73.6% 233.976s / 317.859s  save 38 values (47.4 values per sec vs. 300) e.g. global average affective polarization,world,polarization index value,1975,confidence: 0.5 (group_id 2E7-2Dy-2Z+4O+/NZ+) for user 3 (zukunft.com system test)",
+        "887.4991 import wtw_sample.json done: 19460 byte",
+        "887.5000 import currency.json (57 kBytes)",
+        "888.4993 import currency.json 67.6% 235.472s / 348.077s  save 91 values (135.8 values per sec vs. 300) e.g. Philippine peso,proportion of daily volume,April 2019: 0.3 (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4 = -487,-514,-541,) for user 3 (zukunft.com system test)",
+        "888.7409 import currency.json done: 57122 byte",
+        "888.7416 import import_Q4917.json (5 kBytes)",
+        "888.8562 import import_Q4917.json done: 5025 byte",
+        "888.8570 import climate_mitigation_vs_damage_costs.json (38 kBytes)",
+        "889.8713 import climate_mitigation_vs_damage_costs.json 77.8% 236.844s / 304.36s  save 36 values (49.7 values per sec vs. 300) e.g. climate damage,insured share,Europe,percent,EU,maximum: 0.2 (group_id 2F/-2EL-1X+Gs+Il+/Qa+) for user 3 (zukunft.com system test)",
+        "890.9450 import climate_mitigation_vs_damage_costs.json 85.1% 237.918s / 279.42s  save 1 results (74.7 results per sec vs. 210) e.g. benefit cost ratio,world,Stern Review: 5 (group_id 2Es-2Z+/Tx+) for user 3 (zukunft.com system test)",
+        "891.0017 import climate_mitigation_vs_damage_costs.json done: 38236 byte",
+        "891.0022 import sample_json.json (4 kBytes)",
+        "891.2284 import sample_json.json done: 4097 byte",
+        "891.2287 import ai_demand.json (44 kBytes)",
+        "892.2347 import ai_demand.json 76.5% 239.208s / 312.612s  save 26 values (55 values per sec vs. 300) e.g. world,shell lifetime,year,likely,assumed: 25 (group_id 2FI-/e+2Z+4K+/Qm+) for user 3 (zukunft.com system test)",
+        "893.0904 import ai_demand.json done: 43984 byte",
+        "893.0909 import car_color_interest_rate_correlation.json (59 kBytes)",
+        "894.0945 import car_color_interest_rate_correlation.json 91.1% 241.068s / 264.57s  save 19 values (56.7 values per sec vs. 300) e.g. chromatic car color share,United States,1980,assumed,confidence: 0.55 (group_id 2Gl-4K+4O+G.+Pl+) for user 3 (zukunft.com system test)",
+        "895.0974 import car_color_interest_rate_correlation.json 91.1% 242.07s / 265.67s  save 91 values (68 values per sec vs. 300) e.g. negative interest rate period Switzerland,Swiss Confederation bond yield 10 years,annual average,2020,percent: -0.5 (group_id 2Gv-2Gn-2Fd-07+1X+) for user 3 (zukunft.com system test)",
+        "895.2859 import car_color_interest_rate_correlation.json done: 59465 byte",
+        "895.2872 import democratization_of_internet_attention.json (71 kBytes)",
+        "896.2889 import democratization_of_internet_attention.json 66.7% 243.262s / 364.873s  save 51 values (105.6 values per sec vs. 300) e.g. fee rule,effort per platform,USD,year,assumed: 30000 (group_id 2IM-2IB-/e+4K+6T+) for user 3 (zukunft.com system test)",
+        "897.2934 import democratization_of_internet_attention.json 66.7% 244.266s / 366.377s  save 104 values (69.9 values per sec vs. 300) e.g. reset rule,low adoption,effort,USD,year: 100000 (group_id 2I6-2Hy-/e+2y+6T+) for user 3 (zukunft.com system test)",
+        "898.2998 import democratization_of_internet_attention.json 70.4% 245.273s / 348.354s  save 3 results (119.1 results per sec vs. 210) e.g. heavy commenter,doubling count,month: 6 (group_id 2I2-2Hn-/d+) for user 3 (zukunft.com system test)",
+        "898.6762 import democratization_of_internet_attention.json done: 71281 byte",
+        "898.6770 import inner_conflicts.json (43 kBytes)",
+        "899.3263 import inner_conflicts.json done: 43319 byte",
+        "899.3268 import left_right_data.json (19 kBytes)",
+        "899.8461 import left_right_data.json done: 19204 byte",
+        "899.8465 import swiss_livestock_without_import.json (18 kBytes)",
+        "900.7646 import swiss_livestock_without_import.json done: 17996 byte",
+        "900.7650 import why_ask_why.json (34 kBytes)",
+        "901.7215 import why_ask_why.json done: 34376 byte",
+        "901.7227 import attention_distribution_wealth_politics_comments.json (104 kBytes)",
+        "902.7464 import attention_distribution_wealth_politics_comments.json 98% 249.719s / 254.854s  save 7 values (68.9 values per sec vs. 300) e.g. social class legibility,accuracy,percent,minimum: 53 (group_id 2MA-1X+Io+OM+) for user 3 (zukunft.com system test)",
+        "903.3673 import attention_distribution_wealth_politics_comments.json done: 103507 byte",
+        "903.3682 import attention_scarcity_vs_freedom_of_expression.json (41 kBytes)",
+        "904.1091 import attention_scarcity_vs_freedom_of_expression.json done: 41238 byte",
+        "904.1095 import moderation_latency_vs_spread.json (68 kBytes)",
+        "905.1282 import moderation_latency_vs_spread.json 82.4% 252.101s / 305.973s  save 13 values (38.7 values per sec vs. 300) e.g. US election,2020 to 2021,X (platform),simulation,combined intervention,modest,engagement reduction,median,percent: 0.533 (group_id 2Sa-2SP-2Ry-2Rq-2Mp-1X+Dx+/Yt+/Yy+) for user 3 (zukunft.com system test)",
+        "906.1734 import moderation_latency_vs_spread.json 82.4% 253.146s / 307.241s  save 48 values (34.7 values per sec vs. 300) e.g. Russian invasion of Ukraine,X (platform),2022 to 2023,misinformation,post,count: 500 (group_id 2Sl-2Rz-2Rq-Dn+GF+/Ei+) for user 3 (zukunft.com system test)",
+        "906.9625 import moderation_latency_vs_spread.json done: 67870 byte",
+        "906.9630 import ostracism.json (39 kBytes)",
+        "908.0376 import ostracism.json 74.9% 255.011s / 340.58s  load 6 formulas (17697.5 formulas per sec vs. 4000)",
+        "908.7480 import ostracism.json done: 38952 byte",
+        "908.7485 import cumulative_anthropogenic_co2_since_1850.json (46 kBytes)",
+        "909.7602 import cumulative_anthropogenic_co2_since_1850.json 87.4% 256.733s / 293.795s  save 62 values (121.6 values per sec vs. 300) e.g. emission removal asymmetry CO2,pulse 200 GtC,year 100,percent: 7 (group_id 2VM-2V1-2UE-1X+) for user 3 (zukunft.com system test)",
+        "910.3098 import cumulative_anthropogenic_co2_since_1850.json done: 45580 byte",
+        "910.3104 import ch_banking_and_tax.json (105 kBytes)",
+        "911.3152 import ch_banking_and_tax.json 66.9% 258.288s / 385.951s  save 13 values (29.1 values per sec vs. 300) e.g. Switzerland,Wehropfer,declared holdings,partnership,savings deposit,1940,billion,CHF: 0.1 (group_id 2WM-2WG-1W+2U+6g+/Te+/al+/au+) for user 3 (zukunft.com system test)",
+        "912.3423 import ch_banking_and_tax.json 66.9% 259.315s / 387.483s  save 53 values (36 values per sec vs. 300) e.g. Switzerland,average yield,1958,confidence,percent: 0.6 (group_id 2WB-1X+2U+4O+/ay+) for user 3 (zukunft.com system test)",
+        "913.3535 import ch_banking_and_tax.json 66.9% 260.326s / 388.99s  save 90 values (36.2 values per sec vs. 300) e.g. Switzerland,income tax evasion rate,1990,percent: 0.351 (group_id 2WW-1X+2U+Pm+) for user 3 (zukunft.com system test)",
+        "914.3703 import ch_banking_and_tax.json 66.9% 261.343s / 390.507s  save 131 values (37.4 values per sec vs. 300) e.g. Switzerland,unclaimed withholding tax,2009,million,CHF: 4350 (group_id 2Wb-1V+2U+6g+QM+) for user 3 (zukunft.com system test)",
+        "915.3848 import ch_banking_and_tax.json 66.9% 262.358s / 392.019s  save 168 values (37.2 values per sec vs. 300) e.g. Switzerland,lost wealth tax,2009,million,CHF: 533 (group_id 2WE-1V+2U+6g+QM+) for user 3 (zukunft.com system test)",
+        "916.9972 import ch_banking_and_tax.json 71.5% 263.97s / 369.34s  save 1 results (34.9 results per sec vs. 210) e.g. Switzerland,Wehropfer,undeclared share of target holdings,stock,1940,percent,calculated: 0.1899 (group_id 2Wh-1X+2U+4c+QB+/Te+/au+) for user 3 (zukunft.com system test)",
+        "917.2468 import ch_banking_and_tax.json done: 104829 byte",
+        "917.2475 import ch_news_adverb_market.json (75 kBytes)",
+        "918.2500 import ch_news_adverb_market.json 67% 265.223s / 395.662s  save 25 values (35.9 values per sec vs. 300) e.g. NZZ core,advertising revenue,2021,million,CHF: 77.5 (group_id 2Wt-2Wo-1V+6g+9k+) for user 3 (zukunft.com system test)",
+        "919.2629 import ch_news_adverb_market.json 67% 266.236s / 397.171s  save 72 values (42.1 values per sec vs. 300) e.g. NZZ core,EBIT,2022,million,CHF: 30.182 (group_id 2Wt-1V+6R+6g+/bH+) for user 3 (zukunft.com system test)",
+        "920.2677 import ch_news_adverb_market.json 67% 267.241s / 398.668s  save 120 values (44.2 values per sec vs. 300) e.g. Germany,daily newspaper,net advertising revenue,2015,million,EUR,calculated: 2649 (group_id 2X7-2Wy-1V+3l+4c+5Q+5T+) for user 3 (zukunft.com system test)",
+        "921.1554 import ch_news_adverb_market.json done: 74543 byte",
+        "921.1560 import backfire_effect.json (33 kBytes)",
+        "922.1722 import backfire_effect.json 86% 269.145s / 312.814s  save 28 values (43.8 values per sec vs. 300) e.g. Dehghani 2009 (study),anger,sacred value,Cohen-d: 4.65 (group_id 2Xo-2XM-/bc+/bd+) for user 3 (zukunft.com system test)",
+        "922.8693 import backfire_effect.json done: 33233 byte",
+        "922.8698 import tax_effects.json (77 kBytes)",
+        "923.8758 import tax_effects.json 83.4% 270.849s / 324.667s  save 19 values (38 values per sec vs. 300) e.g. federal receipts,United States,1944,GDP,percent,official statistics: 0.1949 (group_id 2Yp-2J-1X+3n+G.+/Tf+) for user 3 (zukunft.com system test)",
+        "924.8862 import tax_effects.json 83.4% 271.859s / 325.877s  save 60 values (39.7 values per sec vs. 300) e.g. spillover wage change,college graduate share,high school graduate,United States,percent,peer reviewed by quality journal: 0.016 (group_id 2Zp-2Zo-2Zm-38-1X+G.+) for user 3 (zukunft.com system test)",
+        "925.9209 import tax_effects.json 86.1% 272.894s / 317.054s  save 1 results (119.9 results per sec vs. 210) e.g. revenue-maximizing tax rate,top percentile,United States,percent,peer reviewed by quality journal: 0.7273 (group_id 2ZW-2Yj-38-1X+G.+) for user 3 (zukunft.com system test)",
+        "925.9457 import tax_effects.json done: 76540 byte",
+        "925.9463 import ai_value_per_capita.json (71 kBytes)",
+        "926.9580 import ai_value_per_capita.json 77.3% 273.931s / 354.173s  save 26 values (44.4 values per sec vs. 300) e.g. internet use,person,million,2025: 6000 (group_id 2aL-1V+2P+9i+) for user 3 (zukunft.com system test)",
+        "927.9756 import ai_value_per_capita.json 77.3% 274.949s / 355.488s  save 67 values (41.8 values per sec vs. 300) e.g. content generation AI,text,value share,confidence,percent,assumed: 0.3 (group_id 2as-2ag-1X+4K+4O+BR+) for user 3 (zukunft.com system test)",
+        "929.0122 import ai_value_per_capita.json 77.4% 275.985s / 356.415s  load 14 formulas (8313.8 formulas per sec vs. 4000)",
+        "930.5551 import ai_value_per_capita.json 86.1% 277.528s / 322.387s  save 1 results (127.1 results per sec vs. 210) e.g. world,cumulative GDP,trillion,USD,2027 to 2076: 12000.4928 (group_id 2aC-2a4-2Z+3h+6T+) for user 3 (zukunft.com system test)",
+        "930.8208 import ai_value_per_capita.json done: 70696 byte",
+        "930.8222 import overstimulation_to_populism_evidence_chain.json (52 kBytes)",
+        "931.8347 import overstimulation_to_populism_evidence_chain.json 81.7% 278.808s / 341.288s  save 29 values (50.3 values per sec vs. 300) e.g. democracy decline to populist vote step,confidence,percent,assumed: 0.5 (group_id 2bq-1X+4K+4O+) for user 3 (zukunft.com system test)",
+        "932.2581 import overstimulation_to_populism_evidence_chain.json done: 52055 byte",
+        "932.2587 import carbon_leakage_evidence.json (26 kBytes)",
+        "933.2843 import carbon_leakage_evidence.json 81.1% 280.257s / 345.434s  save 29 values (38.3 values per sec vs. 300) e.g. CBAM revenue,European Union,2030,ex-ante model,billion,EUR: 2.1 (group_id 2cQ-2cC-FR-1W+3l+9d+) for user 3 (zukunft.com system test)",
+        "933.5531 import carbon_leakage_evidence.json done: 26295 byte",
+        "933.5548 import remaining_carbon_budget_global_de_ch.json (36 kBytes)",
+        "934.5740 import remaining_carbon_budget_global_de_ch.json 73.5% 281.547s / 382.805s  save 25 values (33.8 values per sec vs. 300) e.g. European Union,remaining carbon budget,1.75 °C warming limit,67 % likelihood,start of 2022,per capita allocation,gigatonne CO2: 39.5 (group_id 0sd-0sW-0sS-0sQ-0sO-0s6-FR-) for user 3 (zukunft.com system test)",
+        "936.0077 import remaining_carbon_budget_global_de_ch.json 80.5% 282.981s / 351.62s  save 1 results (126.7 results per sec vs. 210) e.g. Germany,population share,2024,percent: 0.010192 (group_id 2EW-1X+3p+5Q+) for user 3 (zukunft.com system test)",
+        "936.0939 import remaining_carbon_budget_global_de_ch.json done: 36128 byte",
+        "936.0944 import ai_coding_assistant_productivity_evidence.json (25 kBytes)",
+        "937.1238 import ai_coding_assistant_productivity_evidence.json 74.5% 284.097s / 381.498s  save 32 values (40.2 values per sec vs. 300) e.g. code churn,2024,extrapolated,percent: 0.071 (group_id 2d9-1X+3p+4Z+) for user 3 (zukunft.com system test)",
+        "937.4251 import ai_coding_assistant_productivity_evidence.json done: 24845 byte",
+        "937.4262 import climate_damage_attribution_by_wealth.json (25 kBytes)",
+        "938.4984 import climate_damage_attribution_by_wealth.json 71.5% 285.471s / 399.381s  check 161 formulas (2778942.2 formulas per sec)",
+        "939.4207 import climate_damage_attribution_by_wealth.json done: 24603 byte",
+        "939.4212 import cognitive_bias_effect_sizes_and_replication.json (24 kBytes)",
+        "940.4350 import cognitive_bias_effect_sizes_and_replication.json 91.3% 287.408s / 314.777s  save 28 values (36.2 values per sec vs. 300) e.g. hindsight bias,replication,2025,Brazil,participant,count: 431 (group_id 2dn-9i+Dn+KC+Nv+nP+) for user 3 (zukunft.com system test)",
+        "940.8122 import cognitive_bias_effect_sizes_and_replication.json done: 23725 byte",
+        "940.8126 import delphi_and_crowd_forecasting_accuracy.json (23 kBytes)",
+        "941.8139 import delphi_and_crowd_forecasting_accuracy.json 78.9% 288.787s / 366.077s  save 29 values (38.7 values per sec vs. 300) e.g. knowledge to avoid wrong decisions,share,confidence,percent,assumed: 0.2 (group_id 2eP-1X+4C+4K+4O+) for user 3 (zukunft.com system test)",
+        "942.2093 import delphi_and_crowd_forecasting_accuracy.json done: 22830 byte",
+        "942.2097 import misinformation_interventions_effect_sizes.json (30 kBytes)",
+        "943.2343 import misinformation_interventions_effect_sizes.json 77.6% 290.207s / 373.775s  save 27 values (37.9 values per sec vs. 300) e.g. Maertens 2025 (study),prebunking,video,technique recognition,immediate effect size,Cohen-d: 0.295 (group_id 2f1-2eo-2ea-MM+/XU+/bc+) for user 3 (zukunft.com system test)",
+        "943.9110 import misinformation_interventions_effect_sizes.json done: 30173 byte",
+        "943.9115 import own_forum_comments_moderation_stats.json (28 kBytes)",
+        "944.9127 import own_forum_comments_moderation_stats.json 75.6% 291.886s / 386.194s  save 29 values (40.4 values per sec vs. 300) e.g. shared ignore list,troll comment reduction,percent,assumed: 0.3 (group_id 2fg-2fe-1X+4K+) for user 3 (zukunft.com system test)",
+        "945.7823 import own_forum_comments_moderation_stats.json done: 27596 byte",
+        "945.7827 import press_code_online_coverage.json (38 kBytes)",
+        "946.8025 import press_code_online_coverage.json 75.1% 293.775s / 391.281s  save 17 values (25.1 values per sec vs. 300) e.g. German Press Council,print complaint share,2025,percent: 0.21 (group_id 2gC-2g8-1X+9i+) for user 3 (zukunft.com system test)",
+        "947.8144 import press_code_online_coverage.json 75.1% 294.787s / 392.629s  save 51 values (30.2 values per sec vs. 300) e.g. Facebook (platform),illegal content,takedown delay,mean,2024,day: 31 (group_id 2SL-2S/-2Rs-/b+3p+Kk+) for user 3 (zukunft.com system test)",
+        "949.1412 import press_code_online_coverage.json 83.2% 296.114s / 356.026s  save 1 results (120.2 results per sec vs. 210) e.g. German Press Council,reprimand per complaint,2022,percent: 0.027697634 (group_id 2g8-2fq-1X+6R+) for user 3 (zukunft.com system test)",
+        "949.3132 import press_code_online_coverage.json done: 38078 byte",
+        "949.3137 import solar_energy_vs_human_energy_use.json (30 kBytes)",
+        "950.3146 import solar_energy_vs_human_energy_use.json 69.6% 297.288s / 426.909s  check 168 formulas (3488332 formulas per sec)",
+        "951.1516 import solar_energy_vs_human_energy_use.json done: 30390 byte",
+        "951.1521 import lidar.json (30 kBytes)",
+        "952.1700 import lidar.json 73.9% 299.143s / 404.56s  save 28 values (36.9 values per sec vs. 300) e.g. lidar effectiveness,minimum,percent,assumed: 0.03 (group_id 2h/-1X+4K+Io+) for user 3 (zukunft.com system test)",
+        "952.9790 import lidar.json done: 29559 byte",
+        "952.9691 db write import of the 0.0.2 sample",
+        "952.9697 timeout: in switch from previous test, took 363.811 of max 3 sec, section db_read: 262.6589 sec, import: 55.4772 sec, db_write: 39.3131 sec, sql_create: 3.1666 sec, db_map: 2.3201 sec, not_specified: 0.4017 sec -> measured 363.3376 / unmeasured 0.4735",
+        "952.9806 import zukunft_v0.0.2_sample_users.json (1 kBytes)",
+        "953.0006 import zukunft_v0.0.2_sample_users.json done: 754 byte",
+        "953.5893 import zukunft_v0.0.2_sample_data_timon.json (483 kBytes)",
+        "955.5792 progress db write import of the 0.0.2 sample after \"the user timon of the 0.0.2 sample exists\", 2.6 sec, running db_read of sql phrase_list_by_ids_fast with 11, {-12828,136,3645,3830}",
+        "957.5796 progress db write import of the 0.0.2 sample after \"the user timon of the 0.0.2 sample exists\", 4.6 sec, running db_read of sql phrase_list_by_ids_fast with 11, {-16434,-12828,136,2287}",
+        "959.1792 import zukunft_v0.0.2_sample_data_timon.json 32% 5.59s / 17.458s  prepare 1661 values (356.5 values per sec)",
+        "960.2021 import zukunft_v0.0.2_sample_data_timon.json 34.4% 6.613s / 19.2s  save 49 values (47.9 values per sec vs. 300) e.g. EUR,million,Daimler,other operating income (reported),2016: 2350 (group_id 1V+3l+5U+tv+xZ+) for user 11 (timon)",
+        "961.2244 import zukunft_v0.0.2_sample_data_timon.json 36.5% 7.635s / 20.941s  save 81 values (39.6 values per sec vs. 300) e.g. EUR,Danone,million,financial expense,2016: -214 (group_id AT-1V+3l+5U+9.+) for user 11 (timon)",
+        "962.2489 import zukunft_v0.0.2_sample_data_timon.json 38.2% 8.66s / 22.685s  save 113 values (36.8 values per sec vs. 300) e.g. Nestlé,CHF,million,income taxes,2015: -3305 (group_id 9W-1V+5T+6g+9/+) for user 11 (timon)",
+        "963.2667 import zukunft_v0.0.2_sample_data_timon.json 39.6% 9.678s / 24.418s  save 153 values (37.4 values per sec vs. 300) e.g. Nestlé,CHF,million,non-controlling interests,2019: 827 (group_id Ar-06+1V+6g+9/+) for user 11 (timon)",
+        "964.2743 import zukunft_v0.0.2_sample_data_timon.json 40.9% 10.685s / 26.133s  save 184 values (36.1 values per sec vs. 300) e.g. Nestlé,CHF,million,non-current assets,2017: 101326 (group_id 1V+5V+6g+9/+xW+) for user 11 (timon)",
+        "965.2834 import zukunft_v0.0.2_sample_data_timon.json 42% 11.694s / 27.851s  save 221 values (36.2 values per sec vs. 300) e.g. Nestlé,CHF,million,current liabilities,2015: 33321 (group_id 1V+5T+6g+9/+xU+) for user 11 (timon)",
+        "966.2956 import zukunft_v0.0.2_sample_data_timon.json 43% 12.707s / 29.575s  save 256 values (36 values per sec vs. 300) e.g. Nestlé,CHF,million,non-current liabilities,2013: 23386 (group_id 1V+5R+6g+9/+xT+) for user 11 (timon)",
+        "967.3210 import zukunft_v0.0.2_sample_data_timon.json 43.8% 13.732s / 31.321s  save 289 values (35.5 values per sec vs. 300) e.g. France,Democracy Index,Electoral process and pluralism,2019: 9.58 (group_id 2/3-16Q-06+SS+) for user 11 (timon)",
+        "968.3362 import zukunft_v0.0.2_sample_data_timon.json 44.6% 14.747s / 33.049s  save 318 values (34.7 values per sec vs. 300) e.g. Democracy Index,Electoral process and pluralism,Suriname,2019: 9.17 (group_id 2/3-16Q-06+v3+) for user 11 (timon)",
+        "969.3389 import zukunft_v0.0.2_sample_data_timon.json 45.3% 15.75s / 34.756s  save 348 values (34.3 values per sec vs. 300) e.g. Democracy Index,Electoral process and pluralism,Albania,2019: 7 (group_id 2/3-16Q-06+vK+) for user 11 (timon)",
+        "970.3431 import zukunft_v0.0.2_sample_data_timon.json 45.9% 16.754s / 36.466s  save 376 values (33.7 values per sec vs. 300) e.g. Democracy Index,Electoral process and pluralism,Gambia,2019: 4 (group_id 2/3-16Q-06+vk+) for user 11 (timon)",
+        "971.3520 import zukunft_v0.0.2_sample_data_timon.json 46.5% 17.763s / 38.184s  save 395 values (32.4 values per sec vs. 300) e.g. Democracy Index,Electoral process and pluralism,Togo,2019: 3.17 (group_id 2/3-16Q-06+w.+) for user 11 (timon)",
+        "972.3699 import zukunft_v0.0.2_sample_data_timon.json 47.1% 18.781s / 39.917s  save 412 values (31.2 values per sec vs. 300) e.g. Democracy Index,Electoral process and pluralism,Cuba,2019: null (group_id 2/3-16Q-06+w9+) for user 11 (timon)",
+        "973.4005 import zukunft_v0.0.2_sample_data_timon.json 47.5% 19.811s / 41.672s  save 433 values (30.4 values per sec vs. 300) e.g. Democracy Index,Electoral process and pluralism,Syria,2019: null (group_id 2/3-16Q-06+wT+) for user 11 (timon)",
+        "974.4197 import zukunft_v0.0.2_sample_data_timon.json 48% 20.831s / 43.407s  save 460 values (30.2 values per sec vs. 300) e.g. Japan,Democracy Index,Functioning of government,2019: 8.21 (group_id 2.j-16Q-06+KB+) for user 11 (timon)",
+        "975.4444 import zukunft_v0.0.2_sample_data_timon.json 48.4% 21.855s / 45.151s  save 486 values (29.9 values per sec vs. 300) e.g. Democracy Index,Functioning of government,Jamaica,2019: 7.14 (group_id 2.j-16Q-06+v4+) for user 11 (timon)",
+        "976.4762 import zukunft_v0.0.2_sample_data_timon.json 48.8% 22.887s / 46.908s  save 512 values (29.6 values per sec vs. 300) e.g. Democracy Index,Functioning of government,Singapore,2019: 7.86 (group_id 2.j-16Q-06+7h+) for user 11 (timon)",
+        "977.5040 import zukunft_v0.0.2_sample_data_timon.json 49.1% 23.915s / 48.658s  save 539 values (29.4 values per sec vs. 300) e.g. Democracy Index,Functioning of government,Sierra Leone,2019: 2.86 (group_id 2.j-16Q-06+vh+) for user 11 (timon)",
+        "978.5212 import zukunft_v0.0.2_sample_data_timon.json 49.5% 24.932s / 50.39s  save 569 values (29.4 values per sec vs. 300) e.g. Democracy Index,Functioning of government,Guinea,2019: 0.43 (group_id 2.j-16Q-06+w4+) for user 11 (timon)",
+        "979.5524 import zukunft_v0.0.2_sample_data_timon.json 49.8% 25.963s / 52.146s  save 599 values (29.4 values per sec vs. 300) e.g. Democracy Index,Functioning of government,Chad,2019: null (group_id 2.j-16Q-06+wS+) for user 11 (timon)",
+        "980.5843 import zukunft_v0.0.2_sample_data_timon.json 50.1% 26.995s / 53.902s  save 629 values (29.4 values per sec vs. 300) e.g. Democracy Index,Political participation,Malta,2019: 6.11 (group_id 2.k-16Q-06+ut+) for user 11 (timon)",
+        "981.5947 import zukunft_v0.0.2_sample_data_timon.json 50.3% 28.006s / 55.623s  save 656 values (29.3 values per sec vs. 300) e.g. Democracy Index,Political participation,Tunisia,2019: 7.22 (group_id 2.k-16Q-06+v5+) for user 11 (timon)",
+        "982.6259 import zukunft_v0.0.2_sample_data_timon.json 50.6% 29.037s / 57.379s  save 684 values (29.2 values per sec vs. 300) e.g. Democracy Index,Political participation,Fiji,2019: 6.11 (group_id 2.k-16Q-06+vL+) for user 11 (timon)",
+        "983.6330 import zukunft_v0.0.2_sample_data_timon.json 50.8% 30.044s / 59.093s  save 713 values (29.2 values per sec vs. 300) e.g. Democracy Index,Political participation,Turkey,2019: 5 (group_id 2.k-16Q-06+vl+) for user 11 (timon)",
+        "984.6334 import zukunft_v0.0.2_sample_data_timon.json 51.1% 31.044s / 60.797s  save 742 values (29.2 values per sec vs. 300) e.g. Democracy Index,Political participation,Kazakhstan,2019: 4.44 (group_id 2.k-16Q-06+YH+) for user 11 (timon)",
+        "985.6447 import zukunft_v0.0.2_sample_data_timon.json 51.3% 32.056s / 62.518s  save 771 values (29.1 values per sec vs. 300) e.g. Democracy Index,Political culture,Norway,2019: 10 (group_id 2.l-16Q-06+X5+) for user 11 (timon)",
+        "986.6479 import zukunft_v0.0.2_sample_data_timon.json 51.5% 33.059s / 64.226s  save 800 values (29.1 values per sec vs. 300) e.g. Democracy Index,Political culture,Cape Verde,2019: 6.88 (group_id 2.l-16Q-06+uw+) for user 11 (timon)",
+        "987.6550 import zukunft_v0.0.2_sample_data_timon.json 51.7% 34.066s / 65.941s  save 829 values (29.1 values per sec vs. 300) e.g. Democracy Index,Political culture,Croatia,2019: 5 (group_id 2.l-16Q-06+W0+) for user 11 (timon)",
+        "988.6587 import zukunft_v0.0.2_sample_data_timon.json 51.8% 35.07s / 67.65s  save 858 values (29.1 values per sec vs. 300) e.g. Democracy Index,Political culture,Liberia,2019: 5.63 (group_id 2.l-16Q-06+vS+) for user 11 (timon)",
+        "989.6664 import zukunft_v0.0.2_sample_data_timon.json 52% 36.077s / 69.366s  save 887 values (29.1 values per sec vs. 300) e.g. Democracy Index,Political culture,Palestine,2019: 4.38 (group_id 2.l-16Q-06+vs+) for user 11 (timon)",
+        "990.6876 import zukunft_v0.0.2_sample_data_timon.json 52.2% 37.099s / 71.104s  save 914 values (29 values per sec vs. 300) e.g. Democracy Index,Political culture,Djibouti,2019: 5.63 (group_id 2.l-16Q-06+wA+) for user 11 (timon)",
+        "991.7044 import zukunft_v0.0.2_sample_data_timon.json 52.3% 38.115s / 72.835s  save 941 values (28.9 values per sec vs. 300) e.g. Democracy Index,Civil liberties,New Zealand,2019: 10 (group_id 2.m-16Q-06+7i+) for user 11 (timon)",
+        "992.7360 import zukunft_v0.0.2_sample_data_timon.json 52.5% 39.147s / 74.592s  save 965 values (28.8 values per sec vs. 300) e.g. Democracy Index,Civil liberties,Israel,2019: 5.88 (group_id 2.m-16Q-06+uu+) for user 11 (timon)",
+        "993.7552 import zukunft_v0.0.2_sample_data_timon.json 52.6% 40.166s / 76.327s  save 991 values (28.7 values per sec vs. 300) e.g. Philippines,Democracy Index,Civil liberties,2019: 7.06 (group_id 2.m-16Q-06+xD+) for user 11 (timon)",
+        "994.7707 import zukunft_v0.0.2_sample_data_timon.json 52.8% 41.182s / 78.056s  save 1019 values (28.6 values per sec vs. 300) e.g. Democracy Index,Civil liberties,Senegal,2019: 6.18 (group_id 2.m-16Q-06+vM+) for user 11 (timon)",
+        "995.7726 import zukunft_v0.0.2_sample_data_timon.json 52.9% 42.184s / 79.762s  save 1046 values (28.6 values per sec vs. 300) e.g. Democracy Index,Civil liberties,Nigeria,2019: 4.41 (group_id 2.m-16Q-06+KE+) for user 11 (timon)",
+        "996.7885 import zukunft_v0.0.2_sample_data_timon.json 53% 43.199s / 81.492s  save 1066 values (28.3 values per sec vs. 300) e.g. Democracy Index,Civil liberties,Rwanda,2019: 2.94 (group_id 2.m-16Q-06+w1+) for user 11 (timon)",
+        "997.8056 import zukunft_v0.0.2_sample_data_timon.json 53.1% 44.217s / 83.223s  save 1090 values (28.2 values per sec vs. 300) e.g. Democracy Index,Civil liberties,China,2019: 1.18 (group_id 2.m-16Q-06+K9+) for user 11 (timon)",
+        "998.8060 import zukunft_v0.0.2_sample_data_timon.json 53.2% 45.217s / 84.927s  save 1117 values (28.2 values per sec vs. 300) e.g. Germany,Democracy Index,Trend,2019: null (group_id 16Q-06+5Q+/M7+) for user 11 (timon)",
+        "999.8352 import zukunft_v0.0.2_sample_data_timon.json 53.4% 46.246s / 86.679s  save 1143 values (28.1 values per sec vs. 300) e.g. Greece,Democracy Index,Trend,2019: 0.14 (group_id 16Q-06+Wc+/M7+) for user 11 (timon)",
+        "1000.8535 import zukunft_v0.0.2_sample_data_timon.json 53.5% 47.264s / 88.413s  save 1168 values (28 values per sec vs. 300) e.g. Democracy Index,Trend,Indonesia,2019: 0.09 (group_id 16Q-06+KD+/M7+) for user 11 (timon)",
+        "1001.8599 import zukunft_v0.0.2_sample_data_timon.json 53.6% 48.271s / 90.126s  save 1195 values (28 values per sec vs. 300) e.g. Democracy Index,Trend,Bhutan,2019: null (group_id 16Q-06+vV+/M7+) for user 11 (timon)",
+        "1002.8625 import zukunft_v0.0.2_sample_data_timon.json 53.7% 49.274s / 91.833s  save 1222 values (28 values per sec vs. 300) e.g. Democracy Index,Trend,Iraq,2019: -0.32 (group_id 16Q-06+vt+/M7+) for user 11 (timon)",
+        "1003.9008 import zukunft_v0.0.2_sample_data_timon.json 53.8% 50.312s / 93.601s  save 1250 values (28 values per sec vs. 300) e.g. Democracy Index,Trend,Azerbaijan,2019: 0.1 (group_id 16Q-06+wC+/M7+) for user 11 (timon)",
+        "1004.9136 import zukunft_v0.0.2_sample_data_timon.json 53.8% 51.325s / 95.325s  save 1272 values (27.8 values per sec vs. 300) e.g. Democracy Index,Score,Norway,2019: 9.87 (group_id 16Q-06+X5+sx+) for user 11 (timon)",
+        "1005.9190 import zukunft_v0.0.2_sample_data_timon.json 53.9% 52.33s / 97.037s  save 1301 values (27.8 values per sec vs. 300) e.g. Democracy Index,Score,Cape Verde,2019: 7.78 (group_id 16Q-06+sx+uw+) for user 11 (timon)",
+        "1006.9292 import zukunft_v0.0.2_sample_data_timon.json 54% 53.34s / 98.757s  save 1334 values (27.9 values per sec vs. 300) e.g. Democracy Index,Score,Romania,2019: 6.49 (group_id 16Q-06+XN+sx+) for user 11 (timon)",
+        "1007.9356 import zukunft_v0.0.2_sample_data_timon.json 54.1% 54.347s / 100.471s  save 1366 values (28 values per sec vs. 300) e.g. Democracy Index,Score,Tanzania,2019: 5.16 (group_id 16Q-06+sx+vZ+) for user 11 (timon)",
+        "1008.9494 import zukunft_v0.0.2_sample_data_timon.json 54.2% 55.36s / 102.197s  save 1399 values (28.1 values per sec vs. 300) e.g. Democracy Index,Score,Qatar,2019: 3.19 (group_id 16Q-06+sx+w0+) for user 11 (timon)",
+        "1009.9645 import zukunft_v0.0.2_sample_data_timon.json 54.2% 56.375s / 103.925s  save 1432 values (28.2 values per sec vs. 300) e.g. Democracy Index,Score,Equatorial Guinea,2019: 1.92 (group_id 16Q-06+sx+wQ+) for user 11 (timon)",
+        "1010.9920 import zukunft_v0.0.2_sample_data_timon.json 54.3% 57.403s / 105.674s  save 1462 values (28.2 values per sec vs. 300) e.g. Germany,Score,Global Peace Index,2019: 1.547 (group_id 2/2-06+5Q+sx+) for user 11 (timon)",
+        "1011.9995 import zukunft_v0.0.2_sample_data_timon.json 54.4% 58.41s / 107.39s  save 1488 values (28.2 values per sec vs. 300) e.g. Score,Cyprus,Global Peace Index,2019: 1.805 (group_id 2/2-06+sx+uy+) for user 11 (timon)",
+        "1013.0107 import zukunft_v0.0.2_sample_data_timon.json 54.5% 59.422s / 109.111s  save 1515 values (28.1 values per sec vs. 300) e.g. Score,Argentina,Global Peace Index,2019: 1.989 (group_id 2/2-06+sx+v2+) for user 11 (timon)",
+        "1014.0537 import zukunft_v0.0.2_sample_data_timon.json 54.5% 60.465s / 110.887s  save 1542 values (28.1 values per sec vs. 300) e.g. Score,Uzbekistan,Global Peace Index,2019: 2.166 (group_id 2/2-06+sx+wM+) for user 11 (timon)",
+        "1015.0553 import zukunft_v0.0.2_sample_data_timon.json 54.6% 61.466s / 112.592s  save 1566 values (28 values per sec vs. 300) e.g. Score,Niger,Global Peace Index,2019: 2.394 (group_id 2/2-06+sx+w/+) for user 11 (timon)",
+        "1016.0808 import zukunft_v0.0.2_sample_data_timon.json 54.7% 62.492s / 114.338s  save 1593 values (28 values per sec vs. 300) e.g. Score,Pakistan,Global Peace Index,2019: 3.072 (group_id 2/2-06+KG+sx+) for user 11 (timon)",
+        "1017.1047 import zukunft_v0.0.2_sample_data_timon.json 54.7% 63.516s / 116.082s  save 1624 values (28 values per sec vs. 300) e.g. Bolivia,gross domestic product,per capita,current prices,$,2019: 3670 (group_id Dn-06+6V+Rn+wd+we+) for user 11 (timon)",
+        "1018.1239 import zukunft_v0.0.2_sample_data_timon.json 54.8% 64.535s / 117.817s  save 1656 values (28.1 values per sec vs. 300) e.g. El Salvador,gross domestic product,per capita,current prices,$,2019: 4008 (group_id Dn-06+6V+vF+wd+we+) for user 11 (timon)",
+        "1020.1521 progress db write import of the 0.0.2 sample after \"the user timon of the 0.0.2 sample exists\", 67.2 sec, running import of sql formula_by_id with 11, 558",
+        "1022.1521 progress db write import of the 0.0.2 sample after \"the user timon of the 0.0.2 sample exists\", 69.2 sec, running db_read of sql formula_by_id with 11, 564",
+        "1024.1684 progress db write import of the 0.0.2 sample after \"the user timon of the 0.0.2 sample exists\", 71.2 sec, running import of sql formula_by_id with 11, 569",
+        "1024.2046 import zukunft_v0.0.2_sample_data_timon.json 100% 70.616s / 70.616s  check 205686 formulas (38773.4 formulas per sec vs. 5)",
+        "1024.2046 import zukunft_v0.0.2_sample_data_timon.json done: 205686 byte",
+        "1024.1971 timeout: ... and imports its data zukunft_v0.0.2_sample_data_timon.json as this user, took 71.2061 of max 53.86 sec, section db_read: 63.7861 sec, import: 3.1649 sec, db_map: 1.9183 sec, db_write: 1.526 sec, sql_create: 0.5422 sec, not_specified: 0.1848 sec, test diff: 0 sec -> measured 71.1223",
+        "1024.3027 import zukunft_v0.0.2_sample_data_heang.json (4 kBytes)",
+        "1025.1553 import zukunft_v0.0.2_sample_data_heang.json done: 2613 byte",
+        "1025.1944 import zukunft_v0.0.2_sample_data_linus.json (4 kBytes)",
+        "1025.8287 import zukunft_v0.0.2_sample_data_linus.json done: 1952 byte",
+        "1025.8384 import zukunft_v0.0.2_sample_data_justus.json (2 kBytes)",
+        "1026.1836 import zukunft_v0.0.2_sample_data_justus.json done: 879 byte",
+        "0 internal errors"
+    ]
+}
+ok: [localhost] => (item=/var/www/html/bin/pod_check.php) => {
+    "msg": [
+        "the output is only in this report",
+        "exit code 0, started 2027-01-02 16:12:24.695816, ended 2027-01-02 16:19:58.183297, took 0:07:33.487481",
+        "error texts: 0, timeouts: 0, lines of the output: 426, lines on stderr: 0",
+        "no summary, the last lines of the output:",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 2.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 3.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 4.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 5.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 6.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 7.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 8.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 9.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 10.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 11.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 12.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 13.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 14.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 15.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 16.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 17.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 18.2 sec",
+        "progress checking http://localhost/http/view.php?m=16&id=-5599, 19.2 sec",
+        "394 pages checked of http://localhost/",
+        "0 test errors"
+    ]
+}
+ok: [localhost] => (item=/var/www/html/bin/job_check.php) => {
+    "msg": [
+        "the output is only in this report",
+        "exit code 0, started 2027-01-02 16:19:58.432895, ended 2027-01-02 16:20:18.661937, took 0:00:20.229042",
+        "error texts: 0, timeouts: 0, lines of the output: 5, lines on stderr: 0",
+        "no summary, the last lines of the output:",
+        "check the job scheduler with the job db_cleanup (517) for user 1 (zukunft.com system)",
+        "progress waiting for the job scheduler, 10 sec",
+        "progress waiting for the job scheduler, 20 sec",
+        "the job scheduler has executed the job after 20 sec",
+        "0 test errors"
+    ]
+}
+
+TASK [zukunft : Show the errors of the scripts, the complete output of the tests is on the pod in /var/log/zukunft/] ***
+Samstag 02 Januar 2027  16:20:19 +0100 (0:00:00.296)       1:08:07.219 ********
+skipping: [localhost]
+
+TASK [zukunft : Show the result of the install] ********************************
+Samstag 02 Januar 2027  16:20:19 +0100 (0:00:00.059)       1:08:07.278 ********
+ok: [localhost] => {
+    "msg": "zukunft.com installation finished successfully"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=63   changed=27   unreachable=0    failed=0    skipped=24   rescued=0    ignored=0
+
+
+TASKS RECAP ********************************************************************
+Samstag 02 Januar 2027  16:20:19 +0100 (0:00:00.063)       1:08:07.342 ********
+===============================================================================
+zukunft : Run all tests, which recreates the database in dev and takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test.log  1446.67s
+zukunft : Load the full initial setup data, which takes about an hour, follow it on the pod with sudo tail -f /var/log/zukunft/test_full_load.log  1084.42s
+zukunft : Create the database tables and the initial users, which the db check fills with the system data - 846.15s
+zukunft : Check the pages of the pod by http without a form ----------- 453.75s
+zukunft : Check the installed pod without a change of its database, which takes a few minutes, follow it on the pod with sudo tail -f /var/log/zukunft/test_installation.log - 181.20s
+zukunft : Clone zukunft.com with the git repository outside the docroot, so that /.git cannot be downloaded -- 25.64s
+zukunft : Check that the timer executes a new job, which takes up to five minutes -- 20.50s
+zukunft : Write the pages of the pinned views with the ids of this pod --- 3.13s
+zukunft : Install the web application firewall -------------------------- 2.98s
+zukunft : Install the packages that zukunft.com needs ------------------- 2.67s
+zukunft : Remember the settings for the uninstall ----------------------- 0.95s
+Gathering Facts --------------------------------------------------------- 0.90s
+zukunft : Install the units with the web root and the web user of this pod --- 0.89s
+zukunft : Remember the settings for the uninstall ----------------------- 0.87s
+zukunft : Enable and start the backend job timer ------------------------ 0.76s
+zukunft : Ensure the postgres service is running ------------------------ 0.69s
+zukunft : Write the .env with the secrets ------------------------------- 0.66s
+zukunft : Reload systemd ------------------------------------------------ 0.63s
+zukunft : Reload apache ------------------------------------------------- 0.63s
+zukunft : Read the systemd units of the backend job scheduler ----------- 0.59s
+
+[0;32mzukunft.com installation finished successfully[0m

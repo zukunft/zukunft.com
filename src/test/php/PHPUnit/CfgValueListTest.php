@@ -104,6 +104,58 @@ final class CfgValueListTest extends TestCase
         $this->assertFalse($has_val, $test_name);
     }
 
+    public function test_add_and_id_lst(): void
+    {
+        $test_name = 'a value whose id is the position of another value is added';
+        $usr = new user();
+        $wrd_pi = CfgListFixture::list_word($usr, word_names::PI_ID, word_names::PI);
+        $wrd_zh = CfgListFixture::list_word($usr, word_names::ZH_ID, word_names::ZH);
+        // the id 1 is also the position of the second value
+        $wrd_math = CfgListFixture::list_word($usr, word_names::MATH_ID, word_names::MATH);
+        $val_lst = new value_list($usr);
+        $val_lst->add($this->value_of($usr, values::PI_LONG, $wrd_pi));
+        $val_lst->add($this->value_of($usr, values::PI_LONG, $wrd_zh));
+        $added = $val_lst->add($this->value_of($usr, values::PI_LONG, $wrd_math));
+        $this->assertTrue($added, $test_name);
+
+        $test_name = 'a second value with the same id is not added';
+        $added = $val_lst->add($this->value_of($usr, values::SPEED_OF_LIGHT, $wrd_math));
+        $this->assertFalse($added, $test_name);
+
+        $test_name = 'the id list has the ids of the values';
+        $ids = $val_lst->id_lst();
+        $this->assertSame([word_names::PI_ID, word_names::ZH_ID, word_names::MATH_ID], $ids, $test_name);
+
+        $test_name = 'an empty list has no ids';
+        $empty_lst = new value_list($usr);
+        $ids = $empty_lst->id_lst();
+        $this->assertSame([], $ids, $test_name);
+    }
+
+    public function test_add_without_id(): void
+    {
+        $test_name = 'a value without id is refused and not reported as added';
+        $usr = new user();
+        $wrd_no_id = CfgListFixture::list_word($usr, 0, word_names::PI);
+        $val = $this->value_of($usr, values::PI_LONG, $wrd_no_id);
+        $val_lst = new value_list($usr);
+        $added = $val_lst->add($val);
+        $this->assertFalse($added, $test_name);
+
+        $test_name = '... also if duplicates are allowed';
+        $added = $val_lst->add($val, true);
+        $this->assertFalse($added, $test_name);
+
+        $test_name = '... and if it is added by the group name';
+        $added = $val_lst->add_by_group($val);
+        $this->assertFalse($added, $test_name);
+
+        $test_name = 'a value with an id is added by the group name';
+        $wrd_pi = CfgListFixture::list_word($usr, word_names::PI_ID, word_names::PI);
+        $added = $val_lst->add_by_group($this->value_of($usr, values::PI_LONG, $wrd_pi));
+        $this->assertTrue($added, $test_name);
+    }
+
     public function test_filter_by_time_and_time_list(): void
     {
         $test_name = 'only the value of the given time remains';

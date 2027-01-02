@@ -86,7 +86,8 @@ class sql_par_list
                 $seen[$sql_par->name] = true;
             }
         }
-        return array_keys($seen);
+        // array_keys returns a numeric name e.g. "2019" as int
+        return array_map('strval', array_keys($seen));
     }
 
     /**
@@ -100,7 +101,7 @@ class sql_par_list
                 $seen[$sql_par->obj_name] = true;
             }
         }
-        return array_keys($seen);
+        return array_map('strval', array_keys($seen));
     }
 
     /**

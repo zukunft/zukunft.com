@@ -5832,7 +5832,7 @@
     \-- is_translatable
         \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is checked
     \-- id_lst
-        \-- sandbox_value_list - @return array with the sorted value ids
+        \-- sandbox_value_list - @return array with the value ids in the order of the list
     \-- is_readable
         \-- access_log - @return bool true if the user of this process has the right to read the log
     \-- limit

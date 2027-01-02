@@ -57,6 +57,25 @@ final class CfgSandboxListNamedTest extends TestCase
         $this->assertSame([msg_id::ADDED_OBJECT_ID_MISSING], $msg_ids, $test_name);
     }
 
+    public function test_add_obj_without_id(): void
+    {
+        $test_name = 'a word without id is found by its name';
+        $usr = new user();
+        $msg = new user_message();
+        $wrd_zh = CfgListFixture::list_word($usr, 0, word_names::ZH);
+        $wrd_lst = CfgListFixture::words_of($usr);
+        $wrd_lst->add_obj($wrd_zh);
+        $wrd = $wrd_lst->get_by_name(word_names::ZH, $msg);
+        $this->assertSame($wrd_zh, $wrd, $test_name);
+
+        $test_name = '... also if the name index has been created before';
+        $wrd_city = CfgListFixture::list_word($usr, 0, word_names::CITY);
+        $wrd_lst->name_pos_lst();
+        $wrd_lst->add_obj($wrd_city);
+        $wrd = $wrd_lst->get_by_name(word_names::CITY, $msg);
+        $this->assertSame($wrd_city, $wrd, $test_name);
+    }
+
     public function test_code_id_list(): void
     {
         $test_name = 'the code id of each source by its id';
