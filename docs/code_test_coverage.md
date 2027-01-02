@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-5203 of 7051 public functions have at least 2 unit test calls; the 1635 functions below do not; the 213 functions of the last section are called nowhere
+5204 of 7052 public functions have at least 2 unit test calls; the 1635 functions below do not; the 213 functions of the last section are called nowhere
 
 ## 696 functions of main backend have no test at all
 
