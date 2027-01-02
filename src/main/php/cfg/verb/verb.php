@@ -734,10 +734,10 @@ class verb extends type_object
         global $db_con;
         global $sys;
 
-        $this->import_mapper($in_ex_json, $msg, $dto);
-
         // reset all parameters of this verb object but keep the user
         $this->reset(true);
+
+        $this->import_mapper($in_ex_json, $msg, $dto);
 
         // the verb file uses the db field names e.g. "name_reverse", which the mapper does not read
         if (array_key_exists(json_fields::NAME, $in_ex_json)) {

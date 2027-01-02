@@ -426,7 +426,7 @@ class formula_map extends sandbox_code_id
         // TODO Prio 2 decide if either it should be named expression or user text or if expression is used for im and export and user text for api
         if (key_exists(json_fields::EXPRESSION, $in_ex_json)) {
             if ($in_ex_json[json_fields::EXPRESSION] <> '') {
-                $this->usr_text = $in_ex_json[json_fields::EXPRESSION];
+                $this->set_user_text_unconverted($in_ex_json[json_fields::EXPRESSION]);
             }
         }
 
@@ -2115,7 +2115,7 @@ class formula_map extends sandbox_code_id
             $frm_lnk_lst->del_without_log($usr_msg_del);
         }
         // TODO Prio 2 review
-        if ($this->get_user()->id() != $msg->usr->id()) {
+        if ($this->get_user() !== null and $msg->usr !== null and $this->get_user()->id() != $msg->usr->id()) {
             $frm_lnk_lst = new formula_link_list($msg->usr);
             if ($frm_lnk_lst->load_by_frm_id($this->id(), $msg)) {
                 $frm_lnk_lst->del_without_log($usr_msg_del);
@@ -2137,8 +2137,7 @@ class formula_map extends sandbox_code_id
             $imp = new import();
             $res_lst = new result_list($this->get_user());
             $res_lst->load_by_frm($this, $msg);
-            $res_lst->db_delete_no_log($msg, $imp, result::class);
-            $usr_msg_del->merge($msg);
+            $res_lst->db_delete_no_log($usr_msg_del, $imp, result::class);
         }
 
         // and the corresponding word if possible
