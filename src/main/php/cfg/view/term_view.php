@@ -278,7 +278,7 @@ class term_view extends sandbox_link
                 log_warning('view id missing for ' . $this->dsp_id());
             }
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
     /**
@@ -370,7 +370,7 @@ class term_view extends sandbox_link
             }
         } else {
             $msg->add_info_with_vars(msg_id::VIEW_CREATED, [
-                msg_id::VAR_VIEW_NAME => $in_ex_json[json_fields::NAME]
+                msg_id::VAR_VIEW_NAME => $in_ex_json[json_fields::NAME] ?? ''
             ]);
             $msk = new view($msg->usr);
             $msk->import_mapper($in_ex_json, $msg, $dto);
@@ -405,7 +405,7 @@ class term_view extends sandbox_link
             }
         } else {
             $msg->add_info_with_vars(msg_id::TERM_CREATED, [
-                msg_id::VAR_TERM_NAME => $in_ex_json[json_fields::NAME]
+                msg_id::VAR_TERM_NAME => $in_ex_json[json_fields::NAME] ?? ''
             ]);
             $trm = new term($msg->usr);
             //$phr->import_mapper($in_ex_json, $usr_msg, $dto);
@@ -414,10 +414,10 @@ class term_view extends sandbox_link
 
         if (array_key_exists(json_fields::PREDICATE, $in_ex_json)) {
             global $sys;
-            $this->predicate_id = $sys->typ_lst->msk_lnk_typ->id($in_ex_json[json_fields::PREDICATE]);;
+            $this->predicate_id = $sys->typ_lst->msk_lnk_typ->id($in_ex_json[json_fields::PREDICATE]);
         }
         if (array_key_exists(json_fields::DESCRIPTION, $in_ex_json)) {
-            $this->description = $in_ex_json[json_fields::DESCRIPTION];;
+            $this->description = $in_ex_json[json_fields::DESCRIPTION];
         }
         // priority is the json name of the order_nbr db field
         if (array_key_exists(json_fields::PRIORITY, $in_ex_json)) {
@@ -703,13 +703,13 @@ class term_view extends sandbox_link
     function fill(term_view|sandbox|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->description === null and $obj->description != null) {
+        if ($this->description === null and $obj->description !== null) {
             $this->description = $obj->description;
         }
-        if ($this->order_nbr === null and $obj->order_nbr != null) {
+        if ($this->order_nbr === null and $obj->order_nbr !== null) {
             $this->order_nbr = $obj->order_nbr;
         }
-        if ($this->get_style_id() === null and $obj->get_style_id() != null) {
+        if ($this->get_style_id() === null and $obj->get_style_id() !== null) {
             $this->set_style_by_id($obj->get_style_id());
         }
         return $msg;

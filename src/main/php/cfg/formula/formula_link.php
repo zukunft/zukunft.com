@@ -296,7 +296,7 @@ class formula_link extends sandbox_link
                 log_warning('formula id missing for ' . $this->dsp_id());
             }
         }
-        return $msg->is_ok();
+        return ($result and $msg->is_ok());
     }
 
     /**
@@ -391,7 +391,7 @@ class formula_link extends sandbox_link
             }
         } else {
             $msg->add_info_with_vars(msg_id::FORMULA_CREATED, [
-                msg_id::VAR_FORMULA_NAME => $in_ex_json[json_fields::NAME]
+                msg_id::VAR_FORMULA_NAME => $in_ex_json[json_fields::NAME] ?? ''
             ]);
             $frm = new formula($msg->usr);
             $frm->import_mapper($in_ex_json, $msg, $dto);
@@ -426,7 +426,7 @@ class formula_link extends sandbox_link
             }
         } else {
             $msg->add_info_with_vars(msg_id::PHRASE_CREATED, [
-                msg_id::VAR_PHRASE_NAME => $in_ex_json[json_fields::NAME]
+                msg_id::VAR_PHRASE_NAME => $in_ex_json[json_fields::NAME] ?? ''
             ]);
             $phr = new phrase($msg->usr);
             //$phr->import_mapper($in_ex_json, $usr_msg, $dto);
@@ -435,7 +435,7 @@ class formula_link extends sandbox_link
 
         if (array_key_exists(json_fields::PREDICATE, $in_ex_json)) {
             global $sys;
-            $this->predicate_id = $sys->typ_lst->frm_lnk_typ->id($in_ex_json[json_fields::PREDICATE]);;
+            $this->predicate_id = $sys->typ_lst->frm_lnk_typ->id($in_ex_json[json_fields::PREDICATE]);
         }
 
         if (array_key_exists(json_fields::PRIORITY, $in_ex_json)) {
@@ -994,10 +994,10 @@ class formula_link extends sandbox_link
     function fill(formula_link|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->order_nbr === null and $obj->order_nbr != null) {
+        if ($this->order_nbr === null and $obj->order_nbr !== null) {
             $this->order_nbr = $obj->order_nbr;
         }
-        if ($this->description === null and $obj->description != null) {
+        if ($this->description === null and $obj->description !== null) {
             $this->description = $obj->description;
         }
         return $msg;
