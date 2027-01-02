@@ -227,7 +227,7 @@ class sandbox_list_named extends sandbox_list
             if ($this->is_empty()) {
                 $added = $this->add_and_report($to_add, $allow_duplicates, $msg);
             } else {
-                if (!in_array($to_add->id(), $this->ids())) {
+                if (!$this->has_id($to_add->id())) {
                     if ($to_add->id() != 0) {
                         $added = $this->add_and_report($to_add, $allow_duplicates, $msg);
                     }
@@ -269,7 +269,7 @@ class sandbox_list_named extends sandbox_list
         Message                                                     $msg = new Message()
     ): bool
     {
-        if (!in_array($to_add->name(), array_keys($this->name_pos_lst())) or $allow_duplicates) {
+        if (!array_key_exists($to_add->name(), $this->name_pos_lst()) or $allow_duplicates) {
             // if a sandbox object has a name, but not (yet) an id, add it nevertheless to the list
             if ($to_add->id() == null) {
                 $this->set_hash_dirty();
@@ -433,7 +433,7 @@ class sandbox_list_named extends sandbox_list
         $result = array();
         if ($this->lst_name_dirty) {
             foreach ($this->lst() as $key => $obj) {
-                if (!in_array($obj->name(), array_keys($result))) {
+                if (!array_key_exists($obj->name(), $result)) {
                     $result[$obj->name()] = $key;
                 }
             }
