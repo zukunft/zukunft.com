@@ -50,6 +50,23 @@ Once per test pod:
 
 The postgres version of test must not be older than the one of prod.
 
+## automatic update of the test pod
+
+Switched off until test.zukunft.com is live: without the timer of step 4 the script never runs, and without step 5 the
+pull request to `master` does not wait for it.
+
+Every five minutes `script/test_release.sh` looks for a new commit in `release`, installs and checks it and sends the
+result to GitHub as the check `test.zukunft.com`. To switch it on, as root on the test pod:
+
+1. on GitHub create a fine-grained token only for this repository with only "Commit statuses: Read and write"
+2. write `GITHUB_STATUS_TOKEN=...` to `/etc/zukunft/github_status.env` with the mode 0600
+3. copy `deploy/systemd/zukunft-release.*` to `/etc/systemd/system/`
+4. run `systemctl daemon-reload` and `systemctl enable --now zukunft-release.timer`
+5. after the first result select `test.zukunft.com` in the required status checks of `master` on GitHub
+
+To switch it off, first remove the check of step 5 and then run `systemctl disable --now zukunft-release.timer`.
+The result is in `journalctl -u zukunft-release`. To repeat a check, delete `/var/lib/zukunft/tested_release`.
+
 ## testing
 
 The recommended steps to test any code changes are

@@ -20,10 +20,10 @@ jobs:
     with:
       full_test: true
 
-  next-pull-request:
-    name: Pull request to the next branch
+  pull-request-to-release:
+    name: Pull request to release
     needs: full-test
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref_name == 'develop'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -31,12 +31,29 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      FROM: ${{ github.ref_name }}
-      TO: ${{ github.ref_name == 'develop' && 'release' || 'master' }}
     steps:
       - name: Create the pull request if none is open
         run: |
-          open=$(gh pr list --head "$FROM" --base "$TO" --json number --jq length)
+          open=$(gh pr list --head develop --base release --json number --jq length)
           if [ "$open" -eq 0 ]; then
-            gh pr create --head "$FROM" --base "$TO" --title "$FROM to $TO" --body "The full test of $GITHUB_SHA is fine."
+            gh pr create --head develop --base release --title "develop to release" --body "The full test of $GITHUB_SHA is fine."
+          fi
+
+  # at once and not after the full test, whose check on this commit blocks only the merge
+  pull-request-to-master:
+    name: Pull request to master
+    if: github.event_name == 'push' && github.ref_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the pull request if none is open
+        run: |
+          open=$(gh pr list --head release --base master --json number --jq length)
+          if [ "$open" -eq 0 ]; then
+            gh pr create --head release --base master --title "release to master" --body "The merge is possible after the tests of $GITHUB_SHA."
           fi
