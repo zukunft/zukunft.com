@@ -4545,7 +4545,8 @@ class coding_rule_tests
      * positive (test fires when it should): a new unexplained '$msg = new user_message()' in cfg/
      *     adds a line to the report, so the generated markdown no longer matches the committed doc
      * negative (test tolerates good code): a creation with a comment above it counts as explained,
-     *     and the entry points (http/, api/) are outside the scanned trees
+     *     and the entry points (http/, api/) are outside the scanned trees; a moved line number is
+     *     ignored and can be refreshed with bin/code_user_message_exceptions.php
      *
      * @param test_cleanup $t the test harness used for the assertion
      * @return void
@@ -4555,8 +4556,26 @@ class coding_rule_tests
         // scanning the whole source tree takes clearly longer than a normal unit function,
         // so a generous timeout is used to avoid a false timeout as the codebase grows
         $test_name = 'check that the docs with the user_message creations is updated';
-        $md_txt = new code_user_message_exceptions()->md();
-        $t->assert_file($test_name, $md_txt, test_files::DOCS_MSG_EXCEPTIONS, '', '', $t::TIMEOUT_LIMIT_LONG);
+        $rpt = new code_user_message_exceptions();
+        $md_txt = $rpt->md();
+        $md_file = $t->path_file(test_files::DOCS_MSG_EXCEPTIONS);
+        $actual = $rpt->without_line_numbers($md_txt);
+        $expected = $rpt->without_line_numbers($md_file);
+        $t->assert($test_name, $actual, $expected, $t::TIMEOUT_LIMIT_LONG);
+        // the auto update also refreshes the line numbers, which are no reason for an error
+        if ($md_txt != $md_file and test_files::AUTO_UPDATE_TEST_FILES) {
+            $t->update_path_file(test_files::DOCS_MSG_EXCEPTIONS, $md_txt);
+            $t->step('updated ' . test_files::DOCS_MSG_EXCEPTIONS);
+        }
+
+        $test_name = 'a creation that only moved to another line is no difference of the report';
+        $row = 'frontend: /value/value.php:604 - $msg = new user_message();';
+        $moved = 'frontend: /value/value.php:607 - $msg = new user_message();';
+        $t->assert($test_name, $rpt->without_line_numbers($moved), $rpt->without_line_numbers($row));
+
+        $test_name = '... but a creation in another file is';
+        $other = 'frontend: /value/figure.php:604 - $msg = new user_message();';
+        $t->assert_not($test_name, $rpt->without_line_numbers($other), $rpt->without_line_numbers($row));
     }
 
     /**
