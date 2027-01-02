@@ -527,6 +527,12 @@ class language_ui_tests
             . url_var::ADD . url_var::NO_CACHE . url_var::EQ . url_var::NO_CACHE_ON;
         $t->step('pod cache warm-up from ' . $cac_url);
         $t->pod_page($cac_url);
+        // the insert limit of the system log is shared with a pod in the same folder, so the entries of an import
+        // before would suppress the warnings of the page
+        $log_start = time();
+        if (!\sys_log_throttle_reset()) {
+            $t->step('the insert limit of the system log cannot be reset');
+        }
         $t->step($name . ' in German fetch from ' . $url);
         $page = $t->link_to_pod($t->pod_page($url), THIS_URL);
         // the token of the form, the time and the guest of the phrase data differ with each call of the pod
@@ -544,6 +550,11 @@ class language_ui_tests
             // negative: the English label is replaced, also in the json data of the page
             $test_name = '... but not the label in English';
             $t->assert_text_not_contains($test_name, $page, $label);
+            // negative: else a page with a missing translation would pass
+            $test_name = '... and all warnings of the page are written to the system log';
+            $suppressed = \sys_log_suppressed($log_start);
+            $t->assert($test_name, $suppressed, 0);
+            $t->step($name . ' in German: ' . $t->missing_facts($log_id_before, $suppressed, $msg_adm));
             $test_name = '... and every name of the page has a German translation';
             $missing = $t->open_missing_since($log_id_before, $msg_adm);
             $log_texts = implode(', ', array_column($missing, 'log_text'));

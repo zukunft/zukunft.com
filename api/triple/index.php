@@ -83,7 +83,7 @@ if ($db_con->is_open()) {
         $trp = new triple($load_usr);
         if ($trp_id > 0) {
             $trp->load_by_id($trp_id, $msg);
-            if ($trp->is_readable_by($usr)) {
+            if ($trp->is_readable_by($load_usr)) {
                 // the refresh icon of a wikipedia reference asks for the description of the wikipedia page
                 new ref_link_wikipedia()->refresh_from_url($trp, $_GET, $msg);
                 // a failed refresh is answered with its message only (see controller::get_json)
@@ -95,7 +95,7 @@ if ($db_con->is_open()) {
             }
         } elseif ($trp_name != '') {
             $trp->load_by_name($trp_name, $msg);
-            if ($trp->is_readable_by($usr)) {
+            if ($trp->is_readable_by($load_usr)) {
                 $result = $trp->api_json($typ_lst, $msg, $load_usr);
             } else {
                 $msg->add_message_text('triple id or name is missing');

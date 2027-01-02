@@ -1,5 +1,96 @@
 # pending - list of planned llm prompts with prio 1
 
+## show the changes only to users who may read the object
+
+`api/changeLogList` and `api/changeLogLinkList` send the changes of any user or object without a read check, e.g. the
+numbers of a private value, and the user page names the standard value (`change_log_list::load_changed_objects`).
+Decided: only who may read the object sees its changes, the entries of all other objects are dropped.
+
+- llm: by object: send no changes if the user may not read the object; of a private value of another user with an own
+  number, never the numbers of the owner (see "A private object is hidden, an own number is not" in `architecture.md`)
+- llm: by user: drop the entries of the objects that the requesting user may not read, before the list is cut to the
+  limit, and name neither the standard value nor the values of other users of a private value
+- llm: the deprecated call by word id in `api/changeLogList` hands over the field name as the message parameter of
+  `change_log_list::load_by_fld_of_wrd`
+- llm: replace the comment "the change log is public" in `api/changeLogList`
+- llm: PHPUnit tests for the owner, another user, an admin and a deleted object
+
+## the load of time values by phrase
+
+`value_list::load_sql_by_phr` with `value_types::TIME` selects `time_value` twice for the tables with user rows and once
+for the standard tables, so the parts of the union do not match; to be fixed before time values are loaded by phrase, and
+`CfgValueListTest::test_load_sql_share_type` can then include the time values.
+
+## open issues of the install log
+
+from `docs/llm/exe-log/2026-12-30_install_log.txt`, which ends with "installation finished successfully"; the tasks do not
+depend on each other; the non-critical ones are in "small points of the install" of `docs/llm/pending_prio_2.md`
+
+| run | errors | timeouts | open task |
+|---|---|---|---|
+| `reset_db.php` | 0 | 103 | |
+| `test.php`, first run | 0 | 506 | 4 |
+| `test.php`, second run | 0 | 547 | 4 |
+| `test_installation.php` | 0 | 171 | |
+| `test_full_load.php` | 0 | 315 | |
+| `pod_check.php` | 0 of 394 pages | | |
+| `job_check.php` | 0, job executed after 20 sec | | 5 |
+
+### 4. tests skipped without the admin login
+
+- llm, with the next install log: check that "the admin user is missing in the env file" is only in the output of
+  `test_installation.php`, which gets no password, and that `test.php` tests the login, the user api, the calculator pdf,
+  the session check and the json api import
+
+#### Questions to the developer
+
+- `test.php` recreates the database in dev, so after the install only the admin has a password, but the last message of
+  `install.sh` also shows the ones of `CO_ADMIN_USER`, `USER_NAME` and `CO_USER_NAME`; how should they get it?
+    - a: `install.sh` and the role hand all four passwords to the process of the tests like `ADMIN_PW` (recommended) -> A like ADMIN_PW
+    - b: the last message names only the login of the admin
+
+### 5. job runner
+
+from `docs/llm/exe-log/2026-12-30_jobs.txt`, install of 2026-12-29 21:41
+
+- two `value_update` jobs (266 and 267) of the value "PV capacity" fail: 6 results "use each other" and the other 122
+  results of the chain give "0/0 numbers instead of one"
+    - cause: the loop is not real, and its error was in the message of the calculation, with which
+      `expression::element_from_symbol` creates no operand, so each result after it had no number
+    - llm, with the journal of the next install: check that it has no "use each other", no "numbers instead of one" and no
+      job with "failed"
+
+### 6. test run and new log
+
+- developer: run `test/test_part.php` and `test/test.php`, merge to `develop`, then run the install again and save its log
+  and its journal of the jobs
+- developer: switch off the automatic sleep of the computer during the install; the log has gaps of about 3.2 hours and 59
+  minutes that are most likely a sleep
+- llm: check the new log, which must have no "PHP Warning", and add each remaining error with its cause to this section
+
+### ansible log
+
+- developer: run `script/install.sh ansible` on a new debian 13 vm, once on this server and once with `--host`; the
+  terminal must show the running test or import, and `install.log`, `test.log` and `test_full_load.log` no password
+- llm, with this log: replace "about an hour" by the measured time in `tasks/main.yml` and `defaults/main.yml` of the role,
+  `deploy/ansible/README.md` and `downloadProgram` of `script/install.sh`
+
+### 7. tests on an installed pod
+
+Target: `test.php` runs on a test or prod pod only once, as part of the initial `install.sh`, and is refused after it; a
+live pod is checked with `test_installation.php`, `test_unit.php`, `pod_check.php` and `job_check.php`
+(`docs/test_overview.md`)
+
+- developer: run the install of a new test pod, then start `test/test.php` by hand, which must be refused
+- a test or prod pod that has been installed without the row `initial_tests` in its `config` table refuses a start by
+  hand, but would allow one run with `INITIAL_TESTS_ID` set by hand
+- `test_installation.php` expects the rows of the setup, so on a live pod it may report the data of users as errors, e.g.
+  `job_read_tests` and `sys_log_read_tests`; llm: separate the checks that are only valid directly after the setup
+- `test_unit.php` writes no test row on a live pod, but a login session and its run time in `system_times`; llm: check if
+  both writes can be skipped
+- the plan of `deploy_to_prod.php` in `pending_prio_2.md` deletes all test scripts, but a live prod pod needs those of the
+  check
+
 ## check of the copy of the prod database
 
 - developer: run `script/copy_prod_db.sh` once on the test pod, whose copy is used only if `bin/pod_check.php` finds no
@@ -42,77 +133,12 @@ vm (`docs/deployment.md`, "new pod")
 from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=dev`, `DB=postgres` and
 `POD_NAME=dev.zukunft.com`
 
-| run | errors | tasks |
-|---|---|---|
-| `reset_db.php` | 18 | 1 |
-| `test.php`, first and second run | 9 and 8 | 2, 3, 4 |
-| `test_full_load.php` | 15: 13 imports, 2 pages | 5, 6, 2 |
-| `test_installation.php` | 47 | 1; the others by its run after the full load, so check them in the next log |
-| `pod_check.php` | 0 of 392 pages | |
-
-#### 1. page tests without the phrases of the pod
-
-- cause: the pages of `system_view_ui_tests` get the phrase data (e.g. of "math const") by the api of the pod, so the
-  selection lists of 15 views, e.g. "add ref" and "export_json", have the phrases that the database has at this moment
-- llm: give these pages a fixed phrase list of the test resources and no api request; check with a test that a page of a
-  unit test sends no request
-- developer: renew the pages, which get much smaller, because each has now about 17'500 phrases
-- this solves the 18 errors of the reset and the same views of `test_installation.php`
-
-#### 2. user ids in the expected pages
-
-- `signup_confirm_wf36`: the id of the new user is replaced in every id field, so the view id 14 and the list size 20
-  change if the user has the same number; llm: replace it only in the user fields like `login_write_url_tests`
-- `word_default` (CHF) and `formula_default` (increase): the link to the user of a change (`ue=`) has the id of the pod,
-  which depends on the number of users of the `.env`; llm: compare it by the user name like
-  `test_db_load::csv_env_neutral`
-
-#### 3. name of the pod and files of the pod
-
-- `dsp_header`: the title has the name of the pod; llm: use `POD_NAME` in `system_views_read_tests::run_web_frontend`
-- wikidata: the web user may not write to `src/test/resources/import/wikidata`, because the program belongs to root;
-  llm: skip the write and its two checks in `wikidata_write_tests` with `test_base::can_write`, not a wider permission
-
-#### 4. log entries of the setup
-
-- `sys_log_list` fails only in the first `test.php`: `reset_db.php` sets up the database twice and `log_msg` writes each
-  text only once per process, so the new database probably has no entry of the setup
-- llm: empty `$sys->log_msg_lst` when the database is recreated, with a test for the entries after a second setup
-
-#### 5. full load: a triple without a name
-
-- 6 files fail with "already exists": `ABB_2013`, `ABB_2017`, `ABB_2019`, `pro_contra_npp_ch`,
-  `pro_contra_npp_ch_republic`, `climate_damage_attribution_by_wealth`, e.g. "gram" per "kWh"
-- all these triples have no name, but another description than the triple in the database, which belongs to another
-  user; the same link with a name is imported without error
-- llm: reproduce it with an import test, then use the existing triple in `triple_list::rename_link_conflicts` and save
-  the description for the user; no change of the json files
-
-#### 6. full load: data of the import files
-
-- "South Sudan" (`country-ISO-3166`, `travel_scoring`, `travel_scoring_value_list`) and "sauce hollandaise"
-  (`THOMY_test`) are words of the 0.0.2 sample, but triples of these files; llm: let `import_v002_file` create the
-  triples "south" of "Sudan" and "sauce" kind of "hollandaise"
-- `true_costs_climate_change`: "total cost" is "cost" of "total", but "kind of" in `economics.json`; llm: use "kind of"
-- `v_dem_sample` and `wtw_sample`: llm: remove the system verbs "is a" and "kind of" from the list of new verbs
-- not counted as an error, but in the summary of the import: five source types of `v_dem`, e.g. "meta-analysis", are not
-  found, and the word "percent" already exists, so words like "Afghanistan" are not saved; llm: name the file in this
-  summary, find the cause and count it as an error
+the open errors are in "open issues of the install log" at the top of this file
 
 #### names of the 0.0.2 data
 
 - developer: check the names of the real 0.0.2 data that are not in the sample and add each proper name without an "is a"
   triple to `import_v002_file::PROPER_NAMES`
-
-#### smaller points
-
-- llm: remove the first run of `test.php` as soon as a new pod has no error in it (the TODO in `testZukunft`); the
-  second run takes more than two hours
-- `pod_check.php` waits up to 40 sec for a page with a calculator, e.g. `view.php?m=16&id=-4823`; llm: measure what
-  takes the time before anything is changed
-- the login of the web tests requests `http://localhost//http/view.php` and stops after one second; llm: remove the
-  double slash and allow more time
-- developer: after the tasks 1 to 6 run the install again; llm: check the new log
 
 ### test the install
 
@@ -136,6 +162,16 @@ from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=d
 - llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
   what it finds
 
+## an empty id in the url of a link object
+
+an empty or text id in the url, e.g. of a form without a selected view, stops the page with a php type error for the view
+and the term of `term_view`, the two views of `view_relation` and the link type of `sandbox_link`; `component`,
+`component_link`, `word` and `triple` drop a text id without a message
+
+- llm: use `db_object::has_number` in `url_mapper` of these classes like in `formula_link::url_mapper`, instead of the
+  two copies of `int_or_null`; test: for each class an empty id is ignored, a text id is reported and a normal id is
+  still used
+
 ## security
 
 ### block attacks with the WAF
@@ -146,10 +182,148 @@ from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=d
 
 the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
 
+## the functions of the coverage report without a sensible PHPUnit test
+
+The fourth and fifth wave of `docs/llm/dev-log/2026-12-30_phpunit_missing_tests.md` gave each function of
+`docs/code_test_coverage.md` either a PHPUnit test or a reason; the reason and the test that runs the function today
+are per function in `docs/llm/dev-log/2026-12-30_phpunit_missing_tests_reasons.tsv`:
+
+| reason | functions | run by a test today |
+|---|---|---|
+| a sql helper of `test_base` or of the unit test class compares its sql with the fixture | 465 | 465 |
+| reads the database | 446 | 339 |
+| writes the database | 160 | 113 |
+| calls the api of a running pod | 110 | 25 |
+| entry point, session or superglobal | 35 | 11 |
+| html of a whole page that only its snapshot can check | 14 | 13 |
+| reads or writes the files of the installation | 19 | 9 |
+| wikidata, wikipedia or mail | 8 | 7 |
+| sql builder without fixture | 19 | 0 |
+| needs a version, a db user or the mail host of `env.php` | 9 | |
+| dummy, placeholder or stub | 44 | |
+| has both blocks, listed because another class of the same name lacks them | 32 | |
+| inside a comment, without caller, without class, of an interface or other | 45 | |
+| suspected bug, see the dev-log | 94 | 31 |
+
+### 1. count the test calls per class
+
+- llm: `code_test_coverage` counts a call for the class of its object instead of for the name, because 1599 of the 2466
+  entries before the fourth wave were names of several classes, e.g. `default_id` with 91 of 92 calls listed all 46
+  classes; the class of `$wrd->` follows from the suggested var names and the `use` lines of the test file
+- llm: a `$t->assert_*` call counts for the source functions that the helper calls; alone, without the class per call,
+  this adds only 56 functions
+- llm: skip a function inside `/* */` (e.g. `sandbox::fix_user_overwrites_after_rename`, `sandbox::chk_owner`), count
+  the calls of a function without class (`log_err`, `log_debug`, `btn_add`), list no interface function
+  (`job_exe::execute`) and take only the class name of `class job_cache_refresh implements job_exe`
+- llm: a `$test_name` line for the 24 sql fixture calls outside a block, e.g. in `user_tests`, `user_log_tests` and
+  `ref_list_tests`
+
+### 2. name the test of a function that PHPUnit cannot test
+
+- llm: a docblock line `@tested_by <test file>` (e.g. `@tested_by unit_read/phrase_list_read_tests.php`) above each
+  function that a db, api, helper or snapshot test runs; `code_test_coverage` lists it as tested by that file if the
+  file calls the function or a `test_base` helper that calls it, and reports a line whose file does not
+- llm: `@tested_by none: <reason>` for a function that only a running pod can test, listed in a section of its own, so
+  that the gap stays visible
+
+#### Questions to the developer
+
+- the name of the docblock line:
+    - a: `@tested_by` (recommended)
+    - b: the phpDocumentor tag `@used-by`, which PhpStorm links, but which also names non-test callers
+
+### 3. the env consts in the PHPUnit bootstrap
+
+- llm: `bootstrap.php` defines `SYSTEM_PAGE_VERSION` and `SYSTEM_MINOR_VERSION` from `version.txt` like `env.php`,
+  and `sys_log_list::get_html_footer` and `ui_list::calculation_detail_json` get their tests; the db users, the mail
+  host and `ENVIRONMENT` stay undefined, because they are values of the installation
+
+#### can be deleted after next full test.php
+
+- `THIS_URL`, `POD_NAME`, `POSTGRES`, `MYSQL` and `TEST_PATH` in `bootstrap.php` and the tests of the functions that
+  need them (fifth wave of the dev-log)
+
+## long server processes as jobs
+
+the requests that need more than the 30 seconds of `max_execution_time` raise the limit with `set_time_limit`, so a
+server process and the user wait for up to an hour, and a request of a big phrase by anybody keeps a process for 10
+minutes (`docs/llm/dev-log/2026-12-31_phrase_data_time_limit.md`):
+
+| request | limit | set in |
+|---|---|---|
+| the data of a calculator page (`api/phraseData`) | 600 s | `phrase_data::MAX_TIME_SEC` |
+| a page, e.g. the server page of a calculator, which calculates the page for each sensitivity cell | 600 s | `frontend::MAX_PAGE_TIME_SEC` in `http/view.php` |
+| the pdf report of a calculator page | 600 s | `calculator_report::MAX_TIME_SEC` in `frontend::report_watch` |
+| the import of a json file | 3600 s | `import::MAX_IMPORT_TIME_SEC` in `import::put_json` |
+| the pdf of the calculator editor (`http/calculator_pdf.php`), which also locks the session of the user | 30 s | none |
+
+- llm: these requests save a job (`job_types`, executed by `job_runner::run_job`) like the page refresh
+  (`frontend::request_page_refresh`) and answer at once with the id of the job; the page shows the step of the job
+  (like the status lines of `api_status`) until the job has written its result, e.g. the api answer to
+  `db_cache_page` or the pdf to a file of the user, and then shows or offers it; afterwards each `set_time_limit`
+  above is removed
+- llm: a change of the data of a phrase queues a job that creates its phraseData answer again, so that a page finds it
+  in `db_cache_page`
+- test: the request of a big phrase answers within `TIMEOUT_LIMIT_PAGE` with the id of its job, and the result of the
+  job is the same as the direct `phrase_data->export_json`; a second request of the same phrase while the job runs
+  adds no second job
+
+#### Questions to the developer
+
+- the start of a job: `zukunft-jobs.timer` starts `bin/job_runner.php` once a minute (`deploy/systemd/README.md`) and
+  a run stops after `job_runner::RUN_BUDGET_SEC` (50 s), so a user waits up to a minute for the start and a big job
+  continues in the next minutes:
+    - a: a runner that waits for new jobs, e.g. a service with postgres `LISTEN`/`NOTIFY` (recommended)
+    - b: the minutely timer as today
+
 
 
 
 # after release
+
+## run the unit tests by ci
+
+Target: ci runs the unit tests of `src/test/php/unit/` with each push and names the failed group; `test.php` still runs
+all relevant tests, also those of `src/test/php/PHPUnit/` (`phpunit_tests`).
+
+Checked on 2026-12-29 in a copy without network and database, not yet with PHPUnit itself: with the preparation of
+`all_unit_tests::run_unit` (test users, type lists of the csv files, frontend test cache) and an empty config 65 of the 66
+groups ran to the end, 57 of them without an error, in about 80 sec. `word_tests` was not checked, because its `run` needs
+a second parameter.
+
+The groups of `unit/` are not copied: they stay in `unit/` and PHPUnit starts them.
+
+### steps
+
+1. llm: add one PHPUnit test `UnitGroupsTest` with a data provider that has one row per group; it calls `run` of the
+   group and fails with the error texts if the group has reported an error. `test_base::$error_counter` is private, so it
+   needs a function to read it
+2. llm: move the preparation of `run_unit` into one function that both use, and give it a config without a database, e.g.
+   `test_values::config_empty`
+3. llm: add the groups in the order of the table, each step with an error free `vendor/bin/phpunit` and `test_unit.php`
+4. llm: add an own test suite `groups` in `phpunit.xml.dist` and an own step in `ci.yml`, so that the fast suite
+   `standalone` stays separate; `phpunit_suite` starts only `standalone`, because `test.php` runs the groups itself
+
+| step | groups | why |
+|---|---|---|
+| a | `lib`, `math`, `expression`, `formula_calc`, `json_key_scan`, `wikidata`, `wikipedia`, `pod_check`, `test_processes`, `change_link_validation`, `permission`, `pinned_pages` | mainly functions without sql files; no error, about 1 sec |
+| b | the objects without an error, e.g. `verb`, `triple`, `phrase`, `group`, `source`, `ref`, `value`, `formula`, `element`, `result`, `figure`, `term` and `component` with their lists and links; also `type`, `language`, `job`, `config`, `sql`, `db_cache`, `db_setup`, `change_log`, `sandbox` | compare the sql and api files; no error, about 8 sec |
+| c | `word`, `base_object`, `horizontal`, `source_list`, `sys_log`, `system`, `user`, `view`, `import` | `word` needs the type lists as a parameter; the others had 1 to 9 errors each, e.g. by the empty config, a missing view relation type or the order of the groups; find the cause first |
+| d | `coding_rule`, `install_steps`, `server_admin` | no error, but 13, 16 and 1 sec; they start bash and git, and `coding_rule` writes generated docs |
+
+Not for PHPUnit: `unit_read`, `unit_write`, `unit_write_workflow` and `unit_api`, because they need a database or the api
+of a pod; `unit_ui` and `unit_workflow` are not yet checked.
+
+### to be solved first
+
+- `AUTO_UPDATE_TEST_FILES = true` with an incomplete preparation overwrites the expected files with wrong results (423
+  files in the check), so `UnitGroupsTest` must stop if the switch is on
+- `log_err` tries to write to the database: without one this most likely caused about 17 sec of the preparation, and on
+  the computer of a developer it would write to the real database; the bootstrap needs a switch for the text log only
+- ci has no `.env`, so the bootstrap must set the environment without a secret, and ci needs the php extensions, e.g. yaml
+  and pgsql
+- the groups share the global vars, so they run in one process and in the order of `run_unit`
+- `test_base` measures the time of each test, and a timeout must not fail ci, because its computers are slower
 
 ## global problem table
 

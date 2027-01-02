@@ -70,7 +70,7 @@ if ($db_con->is_open()) {
             $val->load_objects($msg);
             // do not disclose another user's private value behind a figure id (idor); the same
             // neutral message as a missing id, so the response does not confirm it exists
-            if ($val->is_readable_by($usr)) {
+            if ($val->reduce_to_readable($usr, $msg)) {
                 $fig = $val->figure();
                 $result = $fig->api_json([], $msg);
             } else {

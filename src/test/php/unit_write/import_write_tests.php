@@ -327,6 +327,10 @@ class import_write_tests
         }
         $this->del_types_cache_test_phrases($t, $msg);
 
+        $t->subheader($ts . 'triple without a name of another user');
+        $this->assert_import_unnamed_triple($t);
+        $this->del_types_cache_test_phrases($t, $msg);
+
         $t->subheader($ts . 'types cache clear');
 
         // a symbol triple is part of the system phrases of the cached types api message, so its
@@ -731,10 +735,10 @@ class import_write_tests
         $ts = 'db write import via the json api ';
         $t->subheader($ts . 'calculator file');
         // a run of selected tests has no admin session yet, so it is opened and closed here
-        $own_login = false;
-        if ($t->api_session_token() == '') {
-            $own_login = $t->api_login();
-        }
+        $own_login = $t->api_session_token() == '';
+        // the session of a full run may have expired, e.g. during the test of 11.7 hours of the install of 2026-12-31,
+        // after which the json api refused these imports as of a user without login
+        $t->api_login_renew();
         if ($t->api_session_token() == '') {
             // the admin login may time out during a full run (see test_base::login_admin_cookie)
             $t->dsp_warning('the json api import tests are skipped, because the admin login has not been possible');
@@ -1069,6 +1073,52 @@ class import_write_tests
         if ($db_con !== null) {
             $db_con->usr_req = $prev_usr_req;
         }
+    }
+
+    /**
+     * test that a user can import another description for a triple without a given name that another user has added,
+     * like the full load does it e.g. for "gram" per "kWh"
+     *
+     * @param test_cleanup $t the test object with the second test user
+     */
+    private function assert_import_unnamed_triple(test_cleanup $t): void
+    {
+        global $db_con;
+
+        $prev_usr_req = $db_con->usr_req;
+        $json = json_decode(file_get_contents(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON), true);
+        unset($json[json_fields::TRIPLES][0][json_fields::NAME]);
+        $json[json_fields::TRIPLES][0][json_fields::DESCRIPTION] = triple_names::SYSTEM_TEST_ADD_COM;
+        $std_json = json_encode($json);
+        $other = triple_names::SYSTEM_TEST_ADD_COM . self::OTHER_USER_EXT;
+        $json[json_fields::TRIPLES][0][json_fields::DESCRIPTION] = $other;
+        $name = word_names::TEST_ADD . ' (' . word_names::TEST_ADD_TO . ')';
+
+        $test_name = 'import a triple without a name';
+        $msg = new user_message($t->usr1);
+        $imported = $this->import_as($std_json, $msg);
+        $t->assert_true($test_name . ' ' . $msg->all_message_text(), $imported);
+        $trp = new triple($t->usr1);
+        $trp->load_by_name($name, $msg);
+        $t->assert_greater_zero($test_name, $trp->id(), test_base::TIMEOUT_LIMIT_DB);
+
+        $db_con->usr_req = $t->usr2;
+        $test_name = 'another user imports another description for it';
+        $msg_other = new user_message($t->usr2);
+        $imported = $this->import_as(json_encode($json), $msg_other);
+        $t->assert_true($test_name . ' ' . $msg_other->all_message_text(), $imported);
+        $test_name = '... which this user sees';
+        $trp_other = new triple($t->usr2);
+        $trp_other->load_by_id($trp->id(), $msg_other);
+        $t->assert($test_name, $trp_other->description, $other, test_base::TIMEOUT_LIMIT_DB);
+        $test_name = '... but not the owner';
+        $trp->load_by_id($trp->id(), $msg);
+        $t->assert($test_name, $trp->description, triple_names::SYSTEM_TEST_ADD_COM, test_base::TIMEOUT_LIMIT_DB);
+
+        // cleanup: the import of the standard removes the row of the second user, so that the owner can delete it
+        $this->import_as($std_json, $msg_other);
+        $db_con->usr_req = $prev_usr_req;
+        $trp->del($msg);
     }
 
     /**

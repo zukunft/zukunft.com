@@ -56,7 +56,12 @@ enum table_forms: string
      */
     static function by_url(array $url_array): table_forms
     {
-        return self::tryFrom($url_array[url_var::DISPLAY_LIST_AS] ?? '') ?? self::TABLE;
+        $form = $url_array[url_var::DISPLAY_LIST_AS] ?? '';
+        $result = self::TABLE;
+        if (is_string($form)) {
+            $result = self::tryFrom($form) ?? self::TABLE;
+        }
+        return $result;
     }
 
     /**

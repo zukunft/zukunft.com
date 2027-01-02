@@ -142,11 +142,13 @@ class api_tests
     const string HTTP_FORBIDDEN = '403';
     // the status of a change that is not part of the session (controller::not_permitted)
     const string HTTP_UNAUTHORIZED = '401';
-    // the status of the web server of the developer pod for a delete with the headers of the own frontend, which it
-    // sends before php (see docs/llm/pending_prio_2.md "the 405 of a delete with the pod headers")
-    const string HTTP_METHOD_NOT_ALLOWED = '405';
-    // the id of a delete that passes the session check and then ends without a change, because no word has the id 0
-    const int NO_ID = 0;
+    // the path of a change without id, the start of one with an id and the path of a delete that passes the session check
+    // and then ends without a change, because no word has the id 0
+    const string WORD_PATH = url_var::API_PATH . rest_ctrl::WORD . '/';
+    const string WORD_ID_PATH = self::WORD_PATH . url_var::PAR . url_var::ID . url_var::EQ;
+    const string DELETE_NO_ID = self::WORD_ID_PATH . '0';
+    // the id of a word that no database has
+    const int UNKNOWN_WORD_ID = 2147483647;
     const string PDF_START = '%PDF-';
     const string WRONG_TOKEN = 'system_test_wrong_token';
     // a dummy pod secret that is not the pod secret of the .env (see server_guard::from_own_frontend)
@@ -208,6 +210,13 @@ class api_tests
         $t->assert_api_get_by_text(source::class, sources::SIB);
         $t->assert_api_get(ref::class, refs::PI_ID);
         $t->assert_api_get(job::class);
+        $t->assert_api_get_job_not_permitted();
+        // negative: another user gets only the message
+        $test_name = 'the job api does not send a job to a user who is neither the owner nor an admin';
+        $job_url = THIS_URL . url_var::API_PATH . new library()->class_to_api_route(job::class);
+        $job_par = [url_var::ID => 1, url_var::USER => users::SYSTEM_TEST_NORMAL_ID];
+        $job_json = json_decode($t->api_call_timed(rest_ctrl::GET, $job_url, $job_par), true) ?? [];
+        $t->assert($test_name, array_keys($job_json), [json_fields::MSG], $t::TIMEOUT_LIMIT_REST);
         $t->assert_api_get(phrase_type::class);
         $t->assert_api_get(language::class);
         $t->assert_api_get(language_form::class);
@@ -249,7 +258,7 @@ class api_tests
         $by_code_id = $t->assert_result_api_get_list(
             phrase_list::class, triples::SYSTEM_SORT_ORDER_CODE_ID, url_var::CODE_ID, $both_par);
         $t->assert_contains($test_name, array_column($by_code_id ?? [], json_fields::NAME),
-            [triples::SYSTEM_SORT_ORDER_DEFAULT]);
+            [triples::SYSTEM_SORT_ORDER_DEFAULT], $t::TIMEOUT_LIMIT_REST);
         // sorted, because the two answers are two database reads
         $test_name = '... the same as of the name';
         $by_name = $t->assert_result_api_get_list(
@@ -258,12 +267,12 @@ class api_tests
         sort($code_id_names);
         $name_names = array_column($by_name ?? [], json_fields::NAME);
         sort($name_names);
-        $t->assert($test_name, $code_id_names, $name_names);
+        $t->assert($test_name, $code_id_names, $name_names, $t::TIMEOUT_LIMIT_REST);
         // negative: the name is no code id
         $test_name = '... but none of the name as code id';
         $by_name_as_code_id = $t->assert_result_api_get_list(
             phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::CODE_ID, $both_par);
-        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), []);
+        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), [], $t::TIMEOUT_LIMIT_REST);
         $t->assert_api_get_list(term_list::class, [word_names::MATH_ID, triple_names::MATH_CONST_ID * -1, verbs::NOT_SET_ID * 2, formula_names::SCALE_TO_SEC_ID * -2]);
         $t->assert_api_get_list(formula_list::class, [formula_names::SCALE_TO_SEC_ID]);
         // the phrases assigned to a formula e.g. "minute" of "scale minute to sec" for the formula page
@@ -296,7 +305,25 @@ class api_tests
         $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, $phd_par);
         $phd_json = json_decode($phd_txt, true) ?? [];
         $err_txt = $phd_json[json_fields::MSG] ?? '';
-        $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_PHRASE_DATA_WALK);
+        $t->assert_text_contains($test_name, $err_txt, self::UNKNOWN_PHRASE_DATA_WALK, $t::TIMEOUT_LIMIT_REST);
+        // the formula editor loads a phrase by its name; the private phrase of another user needs a write, so it is
+        // tested with update_put_write_tests::run_private
+        foreach ([word_names::MATH, triple_names::GLOBAL_PROBLEM] as $name) {
+            $test_name = 'the phrase data api selects a phrase by the name ' . $name;
+            $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, [url_var::NAME => $name]);
+            $phd_json = json_decode($phd_txt, true) ?? [];
+            $sel_name = $phd_json[json_fields::SELECTION][0][json_fields::NAME] ?? '';
+            $t->assert($test_name, $sel_name, $name, $t::TIMEOUT_LIMIT_REST);
+        }
+        $test_name = '... but an unknown name is reported with the name';
+        $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, [url_var::NAME => word_names::TEST_ADD_TO]);
+        $phd_json = json_decode($phd_txt, true) ?? [];
+        $err_txt = $phd_json[json_fields::MSG] ?? '';
+        $t->assert_text_contains($test_name, $err_txt, word_names::TEST_ADD_TO, $t::TIMEOUT_LIMIT_REST);
+        $test_name = '... and a list is no name, but is answered with a message';
+        $phd_txt = $t->api_call_timed(rest_ctrl::GET, $phd_url, [url_var::NAME => [word_names::MATH]]);
+        $phd_json = json_decode($phd_txt, true) ?? [];
+        $t->assert($test_name, array_keys($phd_json), [json_fields::MSG], $t::TIMEOUT_LIMIT_REST);
         $msg->reset();
         $this->run_calculator_pdf($t, $ts);
         $this->run_session_check($t, $ts);
@@ -532,7 +559,8 @@ class api_tests
             $url = THIS_URL . api::CALCULATOR_PDF_SCRIPT;
             $pv_json = file_get_contents(test_files::PHRASE_DATA_PV_INSTALL);
             $test_name = 'the pdf of the calculator editor is created from the posted data of the page';
-            [$status, $answer] = $t->post_with_session($url, $pv_json, $token);
+            // curl waits as long as the assert allows the pdf, so that the pdf is complete before the requests below
+            [$status, $answer] = $t->post_with_session($url, $pv_json, $token, $t::TIMEOUT_LIMIT_IMPORT);
             $t->assert($test_name, $status, self::HTTP_OK, $t::TIMEOUT_LIMIT_IMPORT);
             $t->assert_text_starts($test_name, $answer, self::PDF_START);
             // negative: a request without the token of the session could come from another site
@@ -568,7 +596,7 @@ class api_tests
             $t->dsp_warning('the session check tests are skipped, because the admin login has not been possible');
         } else {
             // the delete of the id 0 changes nothing also if it passes the session check
-            $url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
+            $url = THIS_URL . self::DELETE_NO_ID;
             $refused_txt = msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text();
             $test_name = 'an api change without a session is refused';
             [$status] = $t->delete_with_session($url, '', false);
@@ -588,6 +616,26 @@ class api_tests
             [$status, $answer] = $t->delete_with_session($url, $token);
             $t->assert_text_not_contains($test_name, $answer, $refused_txt);
             $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing');
+            // negative: a delete without a number as id is refused with a message and not with an empty answer
+            $test_name = '... but a delete without an id is refused';
+            [$status, $answer] = $t->delete_with_session(THIS_URL . self::WORD_PATH, $token);
+            $t->assert($test_name, $status, self::HTTP_BAD_REQUEST);
+            $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing');
+            $test_name = '... and also with a text as id';
+            $txt_url = THIS_URL . self::WORD_ID_PATH . word_names::MATH;
+            [$status, $answer] = $t->delete_with_session($txt_url, $token);
+            $t->assert($test_name, $status, self::HTTP_BAD_REQUEST);
+            $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing');
+            // the update reads the id from the url too; without a name in the body no word can be added by mistake
+            $test_name = 'the update of a word that does not exist names the id of the url';
+            $answer = $t->api_call_timed(rest_ctrl::PUT, THIS_URL . self::WORD_ID_PATH . self::UNKNOWN_WORD_ID, []);
+            $t->assert_text_contains($test_name, $answer, (string)self::UNKNOWN_WORD_ID, $t::TIMEOUT_LIMIT_REST);
+            $test_name = '... but an update without an id is refused';
+            $answer = $t->api_call_timed(rest_ctrl::PUT, THIS_URL . self::WORD_PATH, []);
+            $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing', $t::TIMEOUT_LIMIT_REST);
+            $test_name = '... and also with a text as id';
+            $answer = $t->api_call_timed(rest_ctrl::PUT, $txt_url, []);
+            $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing', $t::TIMEOUT_LIMIT_REST);
         }
     }
 
@@ -619,7 +667,7 @@ class api_tests
         $usr_url = $html->url_api($lib->class_to_api_route(user::class))
             . url_var::PAR . url_var::ID . url_var::EQ . users::SYSTEM_TEST_ID;
         // the delete of the id 0 changes nothing also if it passes the session check (see run_session_check)
-        $del_url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
+        $del_url = THIS_URL . self::DELETE_NO_ID;
         // negative: without the pod secret of the .env a call cannot name the visitor
         $test_name = 'a call with another pod secret does not act for the visitor that it names';
         // the headers for the user url are also those of the delete url, because both are on this pod
@@ -628,9 +676,7 @@ class api_tests
         $t->assert_text_not_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
         $test_name = '... and its change is refused without session';
         [$status] = $t->delete_with_session($del_url, '', false, $headers);
-        // the refusal of the api or, until reviewed, of the web server of the developer pod
-        $refused_lst = [self::HTTP_UNAUTHORIZED, self::HTTP_METHOD_NOT_ALLOWED];
-        $t->assert_contains($test_name, $refused_lst, $status, $t::TIMEOUT_LIMIT_REST);
+        $t->assert($test_name, $status, self::HTTP_UNAUTHORIZED, $t::TIMEOUT_LIMIT_REST);
         if (POD_SECRET == '') {
             $t->dsp_warning('the api calls of the own frontend as the visitor are not tested, because the .env of this pod has no ' . ENV_POD_SECRET);
         } else {
@@ -640,8 +686,8 @@ class api_tests
             $t->assert_text_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
             $test_name = '... and its change passes the session check, which the frontend has done for the visitor';
             [, $answer] = $t->delete_with_session($del_url, '', false, $headers);
-            $refused_txt = msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text();
-            $t->assert_text_not_contains($test_name, $answer, $refused_txt, $t::TIMEOUT_LIMIT_REST);
+            // the message of the api after the check, so that an answer of the web server does not pass
+            $t->assert_text_contains($test_name, $answer, rest_ctrl::WORD . ' id is missing', $t::TIMEOUT_LIMIT_REST);
         }
     }
 

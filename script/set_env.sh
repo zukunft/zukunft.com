@@ -40,7 +40,7 @@ PW_LEN=20
 # the vars of the role (deploy/ansible/roles/zukunft/templates/env.j2) and the key of the .env of each, without the
 # database and the secrets
 ROLE_VAR_KEYS=(zukunft_env=ENV zukunft_branch=BRANCH zukunft_www_root=WWW_ROOT zukunft_git_dir=ZUKUNFT_GIT_DIR
-    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
+    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_parent_url=PARENT_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
     zukunft_cache=CACHE zukunft_cache_time=CACHE_TIME zukunft_web_user=WEB_USER
     zukunft_server_admin_ip=SERVER_ADMIN_IP zukunft_server_admin_user=SERVER_ADMIN_USER
     zukunft_server_admin_2_user=SERVER_ADMIN_2_USER zukunft_server_admin_2_ip_from=SERVER_ADMIN_2_IP_FROM
@@ -336,16 +336,13 @@ writeVault() {
     appendYamlVars "$env_file" "$vault_file" "!unsafe " "" "${VAULT_KEYS[@]}"
 }
 
-# $1 the .env, $2 the vars file; the install of a new pod, which recreates an existing database only in dev
-# like install.sh, with the tests and the full load except on prod like install.sh
+# $1 the .env, $2 the vars file; the install of a new pod like by install.sh: with the tests and recreating an existing
+# database only in dev
 writeAnsibleVars() {
-    local env_file="$1" vars_file="$2" prefix db="postgres" run_tests=true reset_db=false
+    local env_file="$1" vars_file="$2" prefix db="postgres" reset_db=false
     prefix=$(dbPrefix "$env_file")
     if [[ "$prefix" == "MYSQL_" ]]; then
         db="mariadb"
-    fi
-    if [[ "$(envValue "$env_file" ENV)" == "prod" ]]; then
-        run_tests=false
     fi
     if [[ "$(envValue "$env_file" ENV)" == "dev" ]]; then
         reset_db=true
@@ -355,7 +352,7 @@ writeAnsibleVars() {
         echo "zukunft_db: $db"
         echo "zukunft_initial_install: true"
         echo "zukunft_reset_existing_db: $reset_db"
-        echo "zukunft_run_tests: $run_tests"
+        echo "zukunft_run_tests: true"
     } > "$vars_file"
     appendYamlVars "$env_file" "$vars_file" "" "" "${ROLE_VAR_KEYS[@]}"
     appendYamlVars "$env_file" "$vars_file" "" "$prefix" "${ROLE_DB_KEYS[@]}"

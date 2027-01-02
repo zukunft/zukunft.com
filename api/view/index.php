@@ -76,7 +76,7 @@ if ($db_con->is_open()) {
         $msk = new view($load_usr);
         if ($dsp_id > 0) {
             $msk->load_by_id($dsp_id, $msg);
-            if ($msk->is_readable_by($usr)) {
+            if ($msk->is_readable_by($load_usr)) {
                 if ($cmp_lvl > 0) {
                     $msk->load_components($msg);
                 }
@@ -86,7 +86,7 @@ if ($db_con->is_open()) {
             }
         } elseif ($dsp_name != '') {
             $msk->load_by_name($dsp_name, $msg);
-            if ($msk->is_readable_by($usr)) {
+            if ($msk->is_readable_by($load_usr)) {
                 if ($cmp_lvl > 0) {
                     $msk->load_components($msg);
                 }

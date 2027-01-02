@@ -82,9 +82,13 @@ $msg_ui = new user_message_ui();  // frontend entry point
 // TODO Prio 3 llm: add other actions or maybe use $_REQUEST ?
 // TODO Prio 2 llm: norm the url_array based on static function and const e.g. convert mask_id=login to m=61 but do not convert mask_id that does not have a const
 $url_array = empty($_POST) ? $_GET : array_merge($_GET, $_POST);
+if (array_key_exists(url_var::SESSION_TOKEN, $url_array) and !is_string($url_array[url_var::SESSION_TOKEN])) {
+    $url_array[url_var::SESSION_TOKEN] = '';
+}
 // the json file of the import view, read only here, because a method never reads a superglobal
 $upload = $_FILES[url_var::IMPORT_FILE] ?? [];
-$is_uploaded = is_uploaded_file($upload[rest_ctrl::UPLOAD_TMP_NAME] ?? '');
+$tmp_name = $upload[rest_ctrl::UPLOAD_TMP_NAME] ?? '';
+$is_uploaded = (is_string($tmp_name) and is_uploaded_file($tmp_name));
 if (!empty($_POST)) {
     // redact the unhashed password before logging so a login post never leaks it into the log
     log_debug('view $_POST array: ' . library::dsp_array(url_var::without_secrets($_POST), true));
@@ -304,6 +308,8 @@ if ($db_con->is_open()) {
                     }
                     $page_html = $ui->report_end_html($url_array, $msg_ui);
                 } else {
+                    // the page of a big calculator takes longer than the php limit of a request, like the report
+                    set_time_limit(frontend::MAX_PAGE_TIME_SEC);
                     // a download sends no page, so the header of the file must be the first output
                     if (!$loading_sent and !$is_csv and !$is_export) {
                         $ui->send_loading_start($msg_ui, $start_time);

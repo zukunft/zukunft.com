@@ -343,6 +343,29 @@ class formula_ui_tests
         $t->assert($test_name, $frm_no_typ->type_id($msg) ?? '', '');
         $msg->reset();
 
+        $t->subheader($ts . 'rejected url values');
+        $frm_url = [
+            url_var::ID => formula_names::SCALE_TO_SEC_ID,
+            url_var::NAME => formula_names::SCALE_TO_SEC
+        ];
+        $test_name = 'an empty view id in the url is not reported';
+        $frm_rej = new formula();
+        $frm_rej->url_mapper($frm_url + [url_var::VIEW => ''], $msg);
+        $t->assert_true($test_name, $msg->is_ok());
+        // negative: a text is no id, so it is not used and the user is told
+        $test_name = 'a text as the view id in the url is not used';
+        $frm_rej = new formula();
+        $frm_rej->url_mapper($frm_url + [url_var::VIEW => word_names::MATH], $msg);
+        $t->assert_null($test_name, $frm_rej->view_id());
+        $test_name = '... but reported';
+        $t->assert_msg_false($test_name, $msg, word_names::MATH);
+        $test_name = 'a list as the expression in the url is not used';
+        $frm_rej = new formula();
+        $frm_rej->url_mapper($frm_url + [url_var::USER_EXPRESSION => [word_names::MATH]], $msg);
+        $t->assert($test_name, $frm_rej->get_usr_text(), '');
+        $test_name = '... but reported with the field name';
+        $t->assert_msg_false($test_name, $msg, "'" . url_var::USER_EXPRESSION . "'");
+
         // the confirm view reads the value before the change only from the '8'-prefixed url vars,
         // so the type selector must also post the opening type, because otherwise the confirm view
         // shows 'not set' as the old type even if the formula has always had a type (see url_var::PRE)
@@ -448,6 +471,35 @@ class formula_ui_tests
         $url_html = $sfm->title_link($lnk_url, $msg);
         $t->assert_text_contains($test_name, $url_html, formula_names::SCALE_TO_SEC);
         $t->assert_text_contains($test_name . ' and the phrase', $url_html, word_names::MINUTE);
+
+        // negative: the name is no id, so no phrase is linked and the user is told
+        $msg->reset();
+        $test_name = 'a phrase name instead of the phrase id in the url of a formula link is not used';
+        $lnk_rej = new formula_link_ui();
+        $lnk_rej->url_mapper([url_var::ID => test_const::LINK_ID, url_var::PHRASE => word_names::MINUTE], $msg);
+        $t->assert($test_name, $lnk_rej->phrase()->id(), 0);
+        $test_name = '... but reported';
+        $t->assert_msg_false($test_name, $msg, word_names::MINUTE);
+        $test_name = 'the phrase id of an api message is used';
+        $lnk_api = new formula_link_ui();
+        $lnk_api->api_mapper([
+            json_fields::ID => test_const::LINK_ID,
+            json_fields::PHRASE_ID => word_names::MINUTE_ID
+        ], $msg);
+        $t->assert($test_name, $lnk_api->phrase()->id(), word_names::MINUTE_ID);
+        $msg->reset();
+        $test_name = '... but a phrase name instead of the id is reported';
+        $lnk_api->api_mapper([
+            json_fields::ID => test_const::LINK_ID,
+            json_fields::PHRASE_ID => word_names::MINUTE
+        ], $msg);
+        $t->assert_msg_false($test_name, $msg, word_names::MINUTE);
+        $test_name = '... and also a phrase name instead of the phrase object';
+        $lnk_api->api_mapper([
+            json_fields::ID => test_const::LINK_ID,
+            json_fields::PHRASE => word_names::MINUTE
+        ], $msg);
+        $t->assert_msg_false($test_name, $msg, "'" . json_fields::PHRASE . "'");
 
         // a fresh formula link of an add form has no share and protection and no linked objects
         // with names, so no empty subtitle brackets are shown

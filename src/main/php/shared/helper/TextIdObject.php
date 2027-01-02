@@ -108,6 +108,20 @@ class TextIdObject
 
 
     /*
+     * set and get
+     */
+
+    /**
+     * the id as a function to match IdObject and CombineObject::id()
+     * @return int|string the database id which is not 0 if the object has been saved
+     */
+    function id(): int|string
+    {
+        return $this->id;
+    }
+
+
+    /*
      * modify
      */
 

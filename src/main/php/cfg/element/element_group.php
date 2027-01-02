@@ -214,16 +214,13 @@ class element_group extends list_db_write
         if (isset($val_time_phr)) {
             if ($val_time_phr->id() == 0) {
                 // switched off because it is not working for "this"
-                log_err('No time found for "' . $frm_elm->obj->name . '".', 'element_group->figures');
+                log_err('No time found for "' . ($frm_elm->obj?->name() ?? '') . '".', 'element_group->figures');
             } else {
                 log_debug('get predefined time result');
                 if (isset($frm_elm->obj)) {
                     $val_time = $frm_elm->obj->special_time_phr($val_time_phr, $msg);
-                    if ($val_time->id() > 0) {
+                    if ($val_time !== null and $val_time->id() > 0) {
                         $val_time_phr = $val_time;
-                        if ($val_time_phr->id() == 0) {
-                            $val_time_phr->load_by_name($val_time_phr->name(), $msg);
-                        }
                         if ($val_time_phr->name() == '') {
                             $val_time_phr->load_by_id($val_time_phr->id(), $msg);
                         }
@@ -559,7 +556,7 @@ class element_group extends list_db_write
     private function prior_row_figures(user_message $msg): figure_list
     {
         $fig_lst = new figure_list($this->usr);
-        $names = array_map(fn($elm) => $elm->obj->name(), $this->lst());
+        $names = array_map(fn($elm) => $elm->obj?->name() ?? '', $this->lst());
         $ctx = $this->phr_lst->names();
         $pri = new prior_operand($this->prior_names($msg));
         [$sel_names, $sel_ctx] = $pri->select($names, $ctx);
@@ -659,13 +656,15 @@ class element_group extends list_db_write
     {
         $result = array();
         foreach ($this->lst() as $frm_elm) {
-            // use only valid ids
-            if ($frm_elm->id() <> 0) {
-                $result[] = $frm_elm->id();
-            } else {
-                if ($frm_elm->obj != null) {
-                    if ($frm_elm->obj->id() <> 0) {
-                        $result[] = $frm_elm->obj->id();
+            if ($limit === null or count($result) < $limit) {
+                // use only valid ids
+                if ($frm_elm->id() <> 0) {
+                    $result[] = $frm_elm->id();
+                } else {
+                    if ($frm_elm->obj != null) {
+                        if ($frm_elm->obj->id() <> 0) {
+                            $result[] = $frm_elm->obj->id();
+                        }
                     }
                 }
             }
@@ -683,7 +682,7 @@ class element_group extends list_db_write
 
         foreach ($this->lst() as $frm_elm) {
             // display the formula element name
-            $result[] .= $frm_elm->name();
+            $result[] = $frm_elm->name();
         }
 
         return $result;

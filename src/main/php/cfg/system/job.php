@@ -196,6 +196,7 @@ class job extends db_object_seq_id_user
 
     // in memory only fields
     public ?object $obj = null;             // the updated object
+    public bool $has_rest = false;          // true if the time was over before all row ids are done
 
     // for calculation request a simple phrase list is used
     // not phrase groups and time because the phrase group and time splitting should only be used to save to the database
@@ -271,10 +272,11 @@ class job extends db_object_seq_id_user
             if (array_key_exists(job_db::FLD_TIME_REQUEST, $db_row)) {
                 $this->request_time = $lib->get_datetime($db_row[job_db::FLD_TIME_REQUEST], $this->dsp_id());
             }
-            if (array_key_exists(job_db::FLD_TIME_START, $db_row)) {
+            // a job that has not been started or completed has no time
+            if (($db_row[job_db::FLD_TIME_START] ?? null) !== null) {
                 $this->start_time = $lib->get_datetime($db_row[job_db::FLD_TIME_START], $this->dsp_id());
             }
-            if (array_key_exists(job_db::FLD_TIME_END, $db_row)) {
+            if (($db_row[job_db::FLD_TIME_END] ?? null) !== null) {
                 $this->end_time = $lib->get_datetime($db_row[job_db::FLD_TIME_END], $this->dsp_id());
             }
             $this->parameter = $db_row[job_db::FLD_PARAMETER];
@@ -409,6 +411,28 @@ class job extends db_object_seq_id_user
     {
         global $sys;
         $this->set_status_id($sys->typ_lst->job_sta->id($code_id), new user_message($usr_req)); // not reported: only for the permission check
+    }
+
+    /**
+     * start a job that the caller executes itself e.g. the import of the setup, so that the job runner never starts it
+     * @param user $usr_req the user who executes the job, who must have the right to change the status
+     * @return void
+     */
+    function set_working(user $usr_req): void
+    {
+        $this->set_status(job_statuum::STATUS_WORKING, $usr_req);
+        $this->start_time = new DateTime();
+    }
+
+    /**
+     * complete a job that the caller has executed itself
+     * @param user $usr_req the user who has executed the job, who must have the right to change the status
+     * @return void
+     */
+    function set_done(user $usr_req): void
+    {
+        $this->set_status(job_statuum::STATUS_DONE, $usr_req);
+        $this->end_time = new DateTime();
     }
 
     function type_code_id(): string
@@ -573,7 +597,7 @@ class job extends db_object_seq_id_user
         $vars[json_fields::TYPE] = $this->type_id($msg);
         $vars[json_fields::STATUS] = $this->status_id();
         // TODO Prio 3 use time zone?
-        $vars[json_fields::TIME_REQUEST] = $this->request_time->format(DateTimeInterface::ATOM);
+        $vars[json_fields::TIME_REQUEST] = $this->request_time?->format(DateTimeInterface::ATOM);
         if ($this->start_time != null) {
             $vars[json_fields::TIME_START] = $this->start_time->format(DateTimeInterface::ATOM);
         }
@@ -662,19 +686,29 @@ class job extends db_object_seq_id_user
      * update the chain of results that depend on one value (value_base::update_depending)
      *
      * @param user_message $msg to report why a result cannot be updated
-     * @return bool true if the job has been completed without a problem
+     * @param float|null $run_until the unix time after which no other value is started, null to run to the end
+     * @return bool true if the values of this run have been calculated without a problem
      */
-    function exe_val_upd(user_message $msg): bool
+    function exe_val_upd(user_message $msg, ?float $run_until = null): bool
     {
         $std_changed = false;
         if ($this->row_ids != []) {
-            // the values of an import, each with its own chain (value_list::save_recalc_job)
-            foreach ($this->row_ids as $row_id) {
-                $val = $this->value_of_row($row_id, $msg);
-                if ($val !== null and $val->update_depending($msg)) {
+            // the values of an import, each with its own chain (value_list::save_recalc_job);
+            // at least one per run, so that a job always gets to its end
+            $rest = $this->row_ids;
+            do {
+                // a message per value, so that the problem of one value does not stop the next values
+                $val_msg = $msg->clone_reset();
+                $val = $this->value_of_row(array_shift($rest), $val_msg);
+                if ($val !== null and $val->update_depending($val_msg)) {
                     $std_changed = true;
                 }
+                $msg->merge($val_msg);
+            } while ($rest != [] and !self::is_time_over($run_until));
+            if ($rest != [] and !$msg->is_ok()) {
+                $rest = $this->move_rest($rest, $msg);
             }
+            $this->keep_rest($rest);
         } else {
             if (!isset($this->obj)) {
                 $this->obj = $this->value_of_row($this->row_id, $msg);
@@ -685,11 +719,71 @@ class job extends db_object_seq_id_user
         }
         $this->drop_cached_data($std_changed);
 
-        $this->end_time = new DateTime();
+        if (!$this->has_rest) {
+            $this->end_time = new DateTime();
+        }
         $this->save($msg);
 
         log_debug('done with ' . $msg->all_message_text());
         return $msg->is_ok();
+    }
+
+    /**
+     * @param float|null $run_until the unix time at which the time budget of the run is spent, null without a budget
+     * @return bool true if no other value should be started in this run
+     */
+    static function is_time_over(?float $run_until): bool
+    {
+        return ($run_until !== null and microtime(true) >= $run_until);
+    }
+
+    /**
+     * move the values that are not yet calculated to an own job, so that this job with an error ends as failed and is
+     * counted e.g. by the status report
+     *
+     * @param array $rest the row ids that this run has not calculated
+     * @param user_message $msg to report that the other job cannot be saved
+     * @return array the row ids that stay in this job: none or all if the other job cannot be saved
+     */
+    private function move_rest(array $rest, user_message $msg): array
+    {
+        $result = $rest;
+        $job_msg = new user_message($msg->usr); // a buffer, because after an error the job would not be saved
+        if ($this->rest_job($rest)->save($job_msg)) {
+            $this->row_ids = array_slice($this->row_ids, 0, -count($rest));
+            $result = [];
+        }
+        $msg->merge($job_msg);
+        return $result;
+    }
+
+    /**
+     * @param array $rest the row ids that this run has not calculated
+     * @return job a new job for these rows with the start of this job, so that it follows the waiting jobs
+     */
+    function rest_job(array $rest): job
+    {
+        $job = new job($this->owner ?? $this->get_user(), $this->request_time);
+        $job->type_id = $this->type_id;
+        $job->priority = $this->priority;
+        $job->start_time = $this->start_time;
+        $job->row_ids = $rest;
+        return $job;
+    }
+
+    /**
+     * keep the values that are not yet calculated for the next run; a completed job keeps its last values, because a
+     * job without a row cannot be saved
+     *
+     * @param array $rest the row ids that this run has not calculated
+     * @return void
+     */
+    function keep_rest(array $rest): void
+    {
+        $this->has_rest = ($rest != []);
+        if ($this->has_rest) {
+            $this->row_ids = $rest;
+        }
     }
 
     /**
@@ -844,9 +938,10 @@ class job extends db_object_seq_id_user
 
     /**
      * execute this job by dispatching it to the handler of its job type
+     * @param float|null $run_until the unix time after which a job of many values stops, null to run to the end
      * @return user_message the result of the execution so the caller (job_runner) can mark the job done or failed
      */
-    function exe(): user_message
+    function exe(?float $run_until = null): user_message
     {
         $usr_req = $this->owner ?? $this->get_user();
         $msg = new user_message($usr_req); // one message per job, because a job is its own request (bin/job_runner.php)
@@ -856,7 +951,7 @@ class job extends db_object_seq_id_user
 
         $code_id = $this->type_code_id();
         if ($code_id == job_types::VALUE_UPDATE) {
-            $this->exe_val_upd($msg);
+            $this->exe_val_upd($msg, $run_until);
         } elseif ($code_id == job_types::CACHE_REFRESH) {
             // the handlers are included here (not at the top) to avoid a circular include with job
             include_once paths::MODEL_SYSTEM . 'job_cache_refresh.php';

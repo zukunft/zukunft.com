@@ -1645,8 +1645,8 @@ class user_tests
         // only the hash of the password is stored, which the login compares with the typed password
         $test_name = 'the hash of a set password matches the password';
         $usr_pw = $t_usr->user_add();
-        $usr_pw->set_password(users::TEST_USER_PASSWORD, $msg);
-        $pw_ok = password_verify(users::TEST_USER_PASSWORD, $usr_pw->get_password());
+        $usr_pw->set_password(test_users::run_password(), $msg);
+        $pw_ok = password_verify(test_users::run_password(), $usr_pw->get_password());
         $t->assert_true($test_name, $pw_ok);
         $msg->reset();
 

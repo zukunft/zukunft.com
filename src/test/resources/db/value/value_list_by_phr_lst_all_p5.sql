@@ -10,9 +10,9 @@ PREPARE value_list_by_phr_lst_all_p5 (bigint, bigint, bigint, bigint, bigint, te
                source_id,
                now() AS last_update,
                0 AS excluded,
+               0 AS share_type_id,
                0 AS protect_id,
-               0 AS change_user_id,
-               0 AS share_type_id
+               0 AS change_user_id
           FROM values_standard_prime
          WHERE ( phrase_id_1 = $1
             OR   phrase_id_2 = $1
@@ -46,9 +46,9 @@ PREPARE value_list_by_phr_lst_all_p5 (bigint, bigint, bigint, bigint, bigint, te
                source_id,
                now() AS last_update,
                0 AS excluded,
+               0 AS share_type_id,
                0 AS protect_id,
-               0 AS change_user_id,
-               0 AS share_type_id
+               0 AS change_user_id
           FROM values_standard
          WHERE ( group_id ~ $6 )
 
@@ -63,9 +63,9 @@ PREPARE value_list_by_phr_lst_all_p5 (bigint, bigint, bigint, bigint, bigint, te
                CASE WHEN (u.source_id     IS     NULL) THEN s.source_id     ELSE u.source_id     END AS source_id,
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
+               CASE WHEN (u.share_type_id IS     NULL) THEN s.share_type_id ELSE u.share_type_id END AS share_type_id,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
-               u.user_id AS change_user_id,
-               u.share_type_id
+               u.user_id AS change_user_id
           FROM values s
      LEFT JOIN user_values u ON s.group_id = u.group_id
                             AND u.user_id = $7
@@ -82,9 +82,9 @@ PREPARE value_list_by_phr_lst_all_p5 (bigint, bigint, bigint, bigint, bigint, te
                CASE WHEN (u.source_id     IS     NULL) THEN s.source_id     ELSE u.source_id     END AS source_id,
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
+               CASE WHEN (u.share_type_id IS     NULL) THEN s.share_type_id ELSE u.share_type_id END AS share_type_id,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
-               u.user_id AS change_user_id,
-               u.share_type_id
+               u.user_id AS change_user_id
           FROM values_prime s
      LEFT JOIN user_values_prime u ON s.phrase_id_1 = u.phrase_id_1
                                   AND s.phrase_id_2 = u.phrase_id_2
@@ -123,9 +123,9 @@ PREPARE value_list_by_phr_lst_all_p5 (bigint, bigint, bigint, bigint, bigint, te
                CASE WHEN (u.source_id     IS     NULL) THEN s.source_id     ELSE u.source_id     END AS source_id,
                CASE WHEN (u.last_update   IS     NULL) THEN s.last_update   ELSE u.last_update   END AS last_update,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,
+               CASE WHEN (u.share_type_id IS     NULL) THEN s.share_type_id ELSE u.share_type_id END AS share_type_id,
                CASE WHEN (u.protect_id    IS     NULL) THEN s.protect_id    ELSE u.protect_id    END AS protect_id,
-               u.user_id AS change_user_id,
-               u.share_type_id
+               u.user_id AS change_user_id
           FROM values_big s
      LEFT JOIN user_values_big u ON s.group_id = u.group_id
                                 AND u.user_id = $7

@@ -120,6 +120,63 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    put:
+      tags:
+        - word
+      summary: Update an existing word
+      description: Update an existing word by Id
+      operationId: updateWord
+      parameters:
+        - name: id
+          in: query
+          description: ID of word to update
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Update an existent word in the database
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Word'
+        required: true
+      responses:
+        '200':
+          description: Successful updates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        '400':
+          description: ID missing or invalid, word not found or change not possible
+    delete:
+      tags:
+        - word
+      summary: exclude or delete word for the requesting user
+      description: deletes a single word based on the ID supplied
+      operationId: deleteWord
+      parameters:
+        - name: id
+          in: query
+          description: ID of word to delete
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: word deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Id'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /word/{id}:
     get:
       tags:
@@ -148,66 +205,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Word'
-        default:
-          description: unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-    put:
-      tags:
-        - word
-      summary: Update an existing word
-      description: Update an existing word by Id
-      operationId: updateWord
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to update
-          required: true
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        description: Update an existent word in the database
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Word'
-        required: true
-      responses:
-        '200':
-          description: Successful updates
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Word'
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/Word'
-        '400':
-          description: Invalid ID supplied
-        '404':
-          description: Word not found
-        '405':
-          description: Validation exception
-    delete:
-      tags:
-        - word
-      summary: exclude or delete word for the requesting user
-      description: deletes a single word based on the ID supplied
-      operationId: deleteWord
-      parameters:
-        - name: id
-          in: path
-          description: ID of word to delete
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '204':
-          description: word deleted
         default:
           description: unexpected error
           content:
@@ -572,10 +569,16 @@ paths:
       parameters:
         - name: id
           in: query
-          description: the phrase id, negative for a triple
-          required: true
+          description: the phrase id, negative for a triple; required if the name is not given
+          required: false
           schema:
             type: integer
+        - name: k
+          in: query
+          description: the name of the phrase in the language of the request, used if the id is not given
+          required: false
+          schema:
+            type: string
         - name: pw
           in: query
           description: the walk, pwv for the values of the phrase (default) or pwf for the triples on its from side
@@ -1491,6 +1494,7 @@ paths:
           the json contains the complete business logic of on business case including the self consistency check
           but everything just for one user, so the import should not change data of other user 
           if not explicitly requested
+          a json with a top level field that the import does not read is refused and nothing is imported
         required: true
         content:
           application/json:
@@ -1548,19 +1552,18 @@ paths:
                 type: string
                 description: Error message
   /job:
-    post:
+    put:
       tags:
         - job
-      description: request to start a job process
-      operationId: JobAdd
+      description: change the priority of a job or cancel it
+      operationId: JobUpdate
       responses:
         "200":
-          description: Ok
+          description: the updated batch job
           content:
             application/json:
               schema:
-                type: string
-                example: ""
+                $ref: '#/components/schemas/Job'
         "500":
           description: internal server error
           content:
@@ -1569,12 +1572,30 @@ paths:
                 type: string
                 description: Error message
       requestBody:
-        description: the batch job that should be added
+        description: 'job update action e.g. {"id": 1, "action": "ajc"}'
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Job'
+              type: object
+              required:
+                - id
+                - action
+              properties:
+                id:
+                  type: integer
+                  format: int64
+                action:
+                  type: string
+                  enum:
+                    - aju
+                    - ajd
+                    - ajc
+                  description: 'action code from url_var: aju (increase priority, admin only), ajd (reduce priority), ajc (cancel the job)'
+                  example: ajc
+                user_id:
+                  type: integer
+                  format: int64
   /job/{id}:
     get:
       tags:
@@ -1584,7 +1605,7 @@ paths:
       parameters:
         - name: id
           in: path
-          description: ID of reference to fetch
+          description: ID of job to fetch
           required: true
           schema:
             type: integer
@@ -2280,7 +2301,7 @@ paths:
   /figure/:
     get:
       tags:
-        - value
+        - figure
       summary: get a figure (value or result) by query parameters
       operationId: getFigure
       responses:

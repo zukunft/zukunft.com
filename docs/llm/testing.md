@@ -23,11 +23,24 @@ The negative test asserts the *reported* outcome (the `user_message`/`msg_id`,
 the empty result, the `false` return), never merely "no exception was thrown" —
 silent failure is itself a defect ("Best guess" principle).
 
+### PHPUnit is the preferred way of testing
+
+A new test is a PHPUnit test in `src/test/php/PHPUnit/` whenever it needs no database and no api of a pod,
+because PHPUnit needs no deployment: ci runs it for each pull request and each push to `develop`, `release` and
+`master`, and an LLM can run it and report the result.
+
+- A function that mixes a decision with a database or api call gets its decision in a function of its own, which
+  PHPUnit tests e.g. `controller::body_to_json`.
+- A new case of a topic that has a group in `src/test/php/unit/` is a PHPUnit test too; the existing groups stay.
+- The other tiers are for what PHPUnit cannot test: `unit_read` and `unit_write` for the database, `unit_ui` and
+  `unit_workflow` for the page snapshots.
+
+How to run it: "The PHPUnit tests run with `phpunit.xml.dist`" below.
+
 ### Functions that cannot be unit-tested need a db read or db write test
 
-Some functions can't be exercised by a pure unit test in
-`src/test/php/unit/` because they reach beyond their parameters — hit the DB,
-trigger a REST roundtrip, depend on the seeded type cache. **Skipping isn't an
+Some functions can't be exercised by a PHPUnit test because they reach beyond
+their parameters — hit the DB or trigger a REST roundtrip. **Skipping isn't an
 option**; the test lives one tier up:
 
 - **DB read test** in `src/test/php/unit_read/<topic>_read_tests.php` — for
@@ -47,8 +60,7 @@ The positive/negative discipline carries over:
   reported outcome, never on "no exception was thrown".
 
 Pick the tier by what the function does: read-only → `unit_read`; mutating →
-`unit_write`; pure (no DB, no REST, no global cache lookup) → keep it in
-`src/test/php/unit/`. Functions touching both (e.g. a `save()` that first loads
+`unit_write`; pure (no DB, no REST) → PHPUnit. Functions touching both (e.g. a `save()` that first loads
 to merge) belong in `unit_write` because the write side dominates cleanup needs.
 
 ## No ad-hoc database writes — only the standard interface and the `/test` scripts
@@ -251,6 +263,25 @@ internet; the parsing of an answer and the comparison are unit tested offline wi
 So the target is to keep the number of changes low: every change has to be
 covered by the selected tests and confirmed by a `test_part.php` run, and a short
 list of changes keeps both the selected run and the next full run short.
+
+## The PHPUnit tests run with `phpunit.xml.dist`
+
+The db-free PHPUnit tests in `src/test/php/PHPUnit/` need the bootstrap that `phpunit.xml.dist` names
+(`src/test/php/PHPUnit/bootstrap.php`), because it defines `ROOT_PATH` for `paths`; a run without it, e.g. with
+`--no-configuration`, ends with `Undefined constant "...\cfg\const\ROOT_PATH"`.
+
+- Once per checkout: `composer install` in the repo root, because git ignores `vendor/`; without PHPUnit in it a run
+  from PhpStorm ends with `Class "PHPUnit_TextUI_ResultPrinter" not found`.
+- CLI: `php8.4 vendor/bin/phpunit` from the repo root, which reads `phpunit.xml.dist` by itself.
+- PhpStorm: Settings → PHP → Test Frameworks → "Path to script" `vendor/autoload.php` and "Default configuration file"
+  `phpunit.xml.dist`; without the second each run from the editor gets `--no-configuration`.
+- Other IDEs and CI: pass `--configuration phpunit.xml.dist` or set it as the default configuration.
+- So a test file needs no own `require` of the bootstrap.
+- `test.php` and `test_unit.php` run the whole suite in a process of its own (`phpunit_tests`): each test case is one
+  test line; without PHPUnit, e.g. on a pod without the dev dependencies, they write a warning.
+- So a PHPUnit test counts in `docs/code_test_coverage.md` like a unit test: each case is one block of
+  `$test_name = '...';`, the calls and the `$this->assert...` lines without an empty line, and each assert gets
+  `$test_name` as its message.
 
 ## The test log shows a new line every two seconds
 
@@ -877,6 +908,13 @@ edit the file:
 An LLM patching the generated line by hand masks the signal, and the next run
 overwrites the edit anyway.
 
+### A silent update only if requested and documented
+
+An update by `AUTO_UPDATE_TEST_FILES` without a reported error is acceptable only for an internal file
+that is no code, and only if the developer has explicitly requested it and the file is listed here:
+
+- `docs/code_user_message_exceptions.md`: only if nothing but the line numbers has moved
+
 ### `type_lists.json` and `ui_config.json` are for the test run, never a source of a pod
 
 The main use of `src/test/resources/api/type_lists/type_lists.json` is the prepared frontend
@@ -1008,7 +1046,9 @@ copy instead and names the reason (via `import_wikidata::request_failure`) in a 
 The refresh workflows are then skipped with one step line, because their backend reads the live
 page too and every step would fail as a follow-up; their cleanups still run. The same way the
 `wikidata_import` workflow (`workflows::WF_WIKIDATA_IMPORT`) is skipped with a step line that names
-the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. Without a copy, e.g.
+the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. The add of Bremen
+(`word_write_url_tests::add_word_with_suggestions`) then checks the info for the user instead of the suggestions,
+because the word can be added without them. Without a copy, e.g.
 before the first run with network, the failed read is an error that names the reason. An
 unreadable page never updates the expected import json of the last run
 (`test_files::IMPORT_WIKIPEDIA_REFRESH_*`). The hand made `summary_Geneva.json` and
@@ -1114,7 +1154,8 @@ Both flags are in `src/test/php/const/files.php`.
    it is not the run to find the errors of one change.
 6. Once all errors are fixed, do the final run with the full `test/test.php`, which must be error
    free and also shows that no test case is volatile; `AUTO_UPDATE_TEST_FILES` may still be `true`,
-   because each update of an expected file is reported as an error. If it is fine, set
+   because each update of an expected file is reported as an error (except the files listed in
+   *A silent update only if requested and documented*). If it is fine, set
    `AUTO_UPDATE_TEST_FILES` to `false`, do a final code review, which an LLM may support, and
    commit with a matching commit message.
 
@@ -1460,7 +1501,9 @@ no var. The test needs no database, so it is the fast check of a ranking change;
 the `views_by_id/start_page/` snapshots keep the few full pages with the frame,
 and the details page there is the only one fetched from the pod. A snapshot of a
 selection that the menus no longer offer is reported as orphaned like the
-`views_by_id` ones.
+`views_by_id` ones. `start_page_dlc_3_dlv_1_dla_table_color.html` is the page of
+a user in the color mode, next to its hand made targets `…_color_sample.html`
+and `…_color_de_sample.html`, which the cleanup keeps like every `_sample.html`.
 
 ## Every machine-checkable coding rule has a coded test
 

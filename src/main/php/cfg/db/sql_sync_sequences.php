@@ -101,25 +101,28 @@ class sql_sync_sequences
             }
 
             // Get max value
-            $max_sql = "SELECT MAX(`$column`) AS max_val FROM `$table`";
+            $tbl_id = '`' . str_replace('`', '``', $table) . '`';
+            $col_id = '`' . str_replace('`', '``', $column) . '`';
+            $max_sql = "SELECT MAX(" . $col_id . ") AS max_val FROM " . $tbl_id;
             $max_result = mysqli_query($db_con->mysql, $max_sql);
-            $max_row = mysqli_fetch_assoc($max_result);
-            $max_val = $max_row['max_val'] ?? 0;
+            $max_row = ($max_result !== false) ? mysqli_fetch_assoc($max_result) : null;
+            $max_val = (int)($max_row['max_val'] ?? 0);
 
-            // Get current AUTO_INCREMENT value
-            $status_sql = "SHOW TABLE STATUS LIKE '$table'";
+            // Get current AUTO_INCREMENT value (WHERE Name = avoids LIKE '_' wildcard matching)
+            $status_sql = "SHOW TABLE STATUS WHERE Name = '" . mysqli_real_escape_string($db_con->mysql, $table) . "'";
             $status_result = mysqli_query($db_con->mysql, $status_sql);
-            $status_row = mysqli_fetch_assoc($status_result);
-            $auto_increment = $status_row['Auto_increment'] ?? 0;
+            $status_row = ($status_result !== false) ? mysqli_fetch_assoc($status_result) : null;
+            $auto_increment = (int)($status_row['Auto_increment'] ?? 0);
 
             // Compare and update
-            if ($max_val + 1 > $auto_increment) {
-                $set_ai_sql = "ALTER TABLE `$table` AUTO_INCREMENT = " . ($max_val + 1);
+            $next_ai = $max_val + 1;
+            if ($next_ai > $auto_increment) {
+                $set_ai_sql = "ALTER TABLE " . $tbl_id . " AUTO_INCREMENT = " . $next_ai;
                 mysqli_query($db_con->mysql, $set_ai_sql);
-                $log_txt->echo_log("→ Updated AUTO_INCREMENT for '$table' to " . ($max_val + 1));
+                $log_txt->echo_log("→ Updated AUTO_INCREMENT for '$table' to " . $next_ai);
             } else {
                 if ($debug > 0) {
-                    $log_txt->echo_log("→ AUTO_INCREMENT for '$table' is already up to date ($auto_increment >= $max_val + 1)");
+                    $log_txt->echo_log("→ AUTO_INCREMENT for '$table' is already up to date ($auto_increment >= $next_ai)");
                 }
             }
         }
@@ -159,7 +162,7 @@ class sql_sync_sequences
                 $sql = "
                     SELECT TABLE_NAME, COLUMN_NAME
                     FROM INFORMATION_SCHEMA.COLUMNS
-                    WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "'
+                    WHERE TABLE_SCHEMA = '" . mysqli_real_escape_string($db_con->mysql, SQL_DB_NAME_MYSQL) . "'
                     AND EXTRA = 'auto_increment';
                 ";
                 $result = mysqli_query($db_con->mysql, $sql);

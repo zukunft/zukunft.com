@@ -1195,16 +1195,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     function findCalcEqual(text) {
+        let result = -1;
         let inQuotes = false;
         for (let i = 0; i < text.length; i++) {
             const ch = text[i];
             if (ch === '"') {
                 inQuotes = !inQuotes;
-            } else if (!inQuotes && ch === CHAR_CALC) {
-                return i;
+            } else if (result < 0 && !inQuotes && ch === CHAR_CALC) {
+                result = i;
             }
         }
-        return -1;
+        return result;
     }
 
     function calculation(res) {
@@ -3093,32 +3094,29 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const tokenInput = event.target.querySelector('input[name="token"]');
             if (tokenInput === null) {
                 caseProblem(TEXTS[TXT.case_failed]);
-                return;
+            } else {
+                const token = tokenInput.value;
+                fetch(CASE_ROUTE, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': token}),
+                    body: JSON.stringify(caseMessage(name))
+                }).then(function (response) {
+                    return apiStatus.answerText(response, caseStatus).then(JSON.parse).catch(() => ({}));
+                }).then(function (json) {
+                    const id = json.body?.triples?.[0]?.id;
+                    if (id) {
+                        const url = new URL(location.href);
+                        // the phrase id of a triple is negative
+                        url.searchParams.set(ID_VAR, String(-id));
+                        location.assign(url.toString());
+                    } else {
+                        caseProblem(json.message || TEXTS[TXT.case_failed]);
+                    }
+                }).catch(function (error) {
+                    caseProblem(error.message);
+                });
             }
-            const token = tokenInput.value;
-            fetch(CASE_ROUTE, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': token}),
-                body: JSON.stringify(caseMessage(name))
-            }).then(function (response) {
-                if (!response.ok) {
-                    throw new Error(TEXTS[TXT.case_failed]);
-                }
-                return apiStatus.answerText(response, caseStatus).then(JSON.parse);
-            }).then(function (json) {
-                const id = json.body?.triples?.[0]?.id;
-                if (id) {
-                    const url = new URL(location.href);
-                    // the phrase id of a triple is negative
-                    url.searchParams.set(ID_VAR, String(-id));
-                    location.assign(url.toString());
-                } else {
-                    caseProblem(json.message || TEXTS[TXT.case_failed]);
-                }
-            }).catch(function (error) {
-                caseProblem(error.message);
-            });
         }
     }
 
@@ -3507,7 +3505,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }
         }
         const title = report ? titleAttr(buttonHint(item, KW.report)) : '';
-        const link = report ? '<a href="' + esc(settings.report) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
+        const link = report ? '<a href="' + esc(safeUrl(settings.report)) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
         const frame = report ? '<iframe name="' + STYLE.reportFrame + '" class="' + STYLE.reportFrame + '" title="' + esc(report) + '"></iframe>' : '';
         // the copy buttons in one line on the right (ui_list::calculator_buttons)
         const copyRow = copyHtml === '' ? '' : block('div', copyHtml, STYLE.copyActions);

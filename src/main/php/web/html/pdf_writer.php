@@ -5,7 +5,7 @@
     web/html/pdf_writer.php - a minimal writer for a pdf with text, tables and one jpeg image
     -----------------------
 
-    the suggested var name is $pdf
+    $pdf is the suggested var name
     embeds the glyphs that the pdf uses of a TrueType font with the Identity-H encoding (pdf_font),
     so that any char of the font can be shown e.g. the CO₂ of a page; DejaVu Sans by default or Noto Sans,
     whose missing chars e.g. the ≈ are shown in DejaVu Sans; a table is scaled down to the page width,
@@ -197,7 +197,7 @@ class pdf_writer
     {
         // only a jpeg start, because php raises a notice for a short text
         $info = str_starts_with($data, self::JPEG_START) ? getimagesizefromstring($data) : false;
-        $is_jpeg = $info !== false;
+        $is_jpeg = ($info !== false and $info[0] > 0 and $info[1] > 0);
         if ($is_jpeg) {
             $this->img_data = $data;
             $this->img_width = $info[0];
@@ -241,7 +241,7 @@ class pdf_writer
     {
         $width = $this->width - 2 * self::MARGIN;
         $line = '';
-        foreach (preg_split('/\s+/u', trim($text)) as $word) {
+        foreach ($this->words($text) as $word) {
             $next = $line == '' ? $word : $line . ' ' . $word;
             if ($line != '' and $this->text_width($next, $size, $bold) > $width) {
                 $this->text_line($line, $size, $bold);
@@ -465,7 +465,7 @@ class pdf_writer
         if ($this->text_width($text, $size, false) > $width) {
             $result = '';
             $fits = true;
-            foreach (preg_split('/\s+/u', trim($text)) as $word) {
+            foreach ($this->words($text) as $word) {
                 $next = $result == '' ? $word : $result . ' ' . $word;
                 $fits = ($fits and $this->text_width($next . self::FOOTER_CUT, $size, false) <= $width);
                 if ($fits) {
@@ -475,6 +475,16 @@ class pdf_writer
             $result .= self::FOOTER_CUT;
         }
         return $result;
+    }
+
+    /**
+     * @param string $text the text in utf-8
+     * @return array the words of the text, an invalid byte replaced by a question mark (see codes), because else
+     *               preg_split refuses the complete text
+     */
+    private function words(string $text): array
+    {
+        return preg_split('/\s+/u', trim(mb_scrub($text, pdf_font::TEXT_ENCODING)));
     }
 
     /**

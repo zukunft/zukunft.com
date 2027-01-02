@@ -55,7 +55,26 @@ class mail_sender
     const int SMTP_TIMEOUT = 30;
     // the line end that a mail protocol expects
     const string CRLF = "\r\n";
+    // the part of the smtp host of .env.example that is replaced by the name of a real server
+    const string HOST_PLACEHOLDER = 'your-server-name';
 
+
+    /**
+     * @return bool false if the smtp host of the .env has never been set, so that a mail can never be sent
+     */
+    function has_server(): bool
+    {
+        return !self::is_placeholder(SIGNUP_MAIL_HOST);
+    }
+
+    /**
+     * @param string $host the smtp server of the .env, empty for the local sendmail
+     * @return bool true if the host is the one of .env.example
+     */
+    static function is_placeholder(string $host): bool
+    {
+        return str_contains($host, self::HOST_PLACEHOLDER);
+    }
 
     /**
      * send a plain text mail via the smtp account of the .env or, without a smtp host, via php mail()

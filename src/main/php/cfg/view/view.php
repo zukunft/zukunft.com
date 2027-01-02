@@ -714,9 +714,11 @@ class view extends sandbox_code_id
      */
     function components(user_message $msg): component_list
     {
-        $ids = $this->cmp_lnk_lst->cmp_ids();
         $cmp_lst = new component_list($this->get_user());
-        $cmp_lst->load_by_ids($ids, $msg);
+        if ($this->cmp_lnk_lst != null) {
+            $ids = $this->cmp_lnk_lst->cmp_ids();
+            $cmp_lst->load_by_ids($ids, $msg);
+        }
         return $cmp_lst;
     }
 

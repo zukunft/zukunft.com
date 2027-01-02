@@ -41,6 +41,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
+include_once paths::SHARED_TYPES . 'share_types.php';
 include_once paths::SHARED . 'group_id_url.php';
 include_once paths::SHARED . 'json_fields.php';
 
@@ -73,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -709,6 +711,7 @@ class value_write_tests
         $msg->reset();
 
         $this->run_del_owner_change($t);
+        $this->run_private($t);
 
         // cleanup - the values of this test first, because a test word that a value uses is only excluded and not
         // deleted by the word cleanup below (see word::used_by_data)
@@ -769,6 +772,74 @@ class value_write_tests
         $val_left->del($usr2_msg);
         $val_gone = new value($t->usr_system);
         $val_gone->load_by_id($val_id, $chk_msg);
+        $t->assert_false($test_name, $val_gone->is_saved());
+        $test_name = '... and if it is added again, it is not removed for the first user';
+        $val_again = $t_db->test_value([word_names::TEST_ADD, word_names::INHABITANTS, word_names::YEAR_2020], self::NUMBER_ADD);
+        $val_chk = new value($t->usr1);
+        $val_chk->load_by_id($val_id, $chk_msg);
+        $t->assert_false($test_name, $val_chk->is_excluded() === true);
+        $val_again->del($msg);
+        $t->cleanup_change_log_of_deleted([$val]);
+    }
+
+    /**
+     * the share type that the owner has saved hides the value from another user, who does not get it by the delete
+     * public to run it also alone from the selected tests
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_private(test_cleanup $t): void
+    {
+        global $sys;
+
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
+        // a user without admin or test profile, because these may read every object (see sandbox_multi::is_readable_by)
+        $msg_normal = new user_message($t->usr_normal);
+        $t->subheader('db write private value');
+
+        $t_db->test_word($msg, word_names::TEST_ADD);
+        $val = $t_db->test_value([word_names::TEST_ADD, word_names::INHABITANTS, word_names::YEAR_2020], self::NUMBER_ADD);
+        $val_id = $val->id();
+        $t->test_val_ids[] = $val_id;
+        $val_normal = new value($t->usr_normal);
+        $val_normal->load_by_id($val_id, $msg_normal);
+        $test_name = 'a value without share type is readable by another user';
+        $t->assert_true($test_name, $val_normal->is_readable_by($t->usr_normal));
+        $val_normal->set_number(self::NUMBER_CHANGED);
+        $val_normal->save($msg_normal);
+
+        // private again at the end, so that the delete below is the delete of a private value
+        foreach ([share_types::PRIVATE, share_types::PUBLIC, share_types::PRIVATE] as $share) {
+            $val->set_share_id($sys->typ_lst->shr_typ->id($share));
+            $val->save($msg);
+            $test_name = 'only a public value of the owner is readable by another user: ' . $share;
+            $val_normal = new value($t->usr_normal);
+            $val_normal->load_by_id($val_id, $msg_normal);
+            $t->assert($test_name, $val_normal->is_readable_by($t->usr_normal), $share == share_types::PUBLIC);
+        }
+        $test_name = '... but the other user still sees the own number';
+        $t->assert_true($test_name, $val_normal->reduce_to_readable($t->usr_normal, $msg_normal));
+        $t->assert($test_name, $val_normal->number(), self::NUMBER_CHANGED);
+        $test_name = '... and can save the same number as the owner';
+        $val_same = new value($t->usr_normal, self::NUMBER_ADD, $val->grp());
+        $val_same->save($msg_normal);
+        $t->assert_msg($test_name, $msg_normal, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $val_normal = new value($t->usr_normal);
+        $val_normal->load_by_id($val_id, $msg_normal);
+        $val_normal->reduce_to_readable($t->usr_normal, $msg_normal);
+        $t->assert($test_name, $val_normal->number(), self::NUMBER_ADD);
+        $test_name = '... and the owner reads the value';
+        $val_own = new value($t->usr1);
+        $val_own->load_by_id($val_id, $msg);
+        $t->assert_true($test_name, $val_own->is_readable_by($t->usr1));
+
+        $test_name = 'the delete by the owner removes the private value with the user row of the other user';
+        $val_own->del($msg);
+        $t->assert_msg($test_name, $msg, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $val_gone = new value($t->usr_system);
+        $val_gone->load_by_id($val_id, $msg);
         $t->assert_false($test_name, $val_gone->is_saved());
         $t->cleanup_change_log_of_deleted([$val]);
     }

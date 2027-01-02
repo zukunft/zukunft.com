@@ -115,7 +115,7 @@ class job_critical_check extends job_mail
     function execute(user_message $msg): int
     {
         $result = 0;
-        if ($this->has_receiver()) {
+        if ($this->can_send()) {
             $now = time();
             $pod_num = new pod_numbers($now - self::period(), $now);
             $pod_num->load(pod_numbers::CRITICAL, $msg);
@@ -136,7 +136,7 @@ class job_critical_check extends job_mail
     function execute_without_db(msg_id $reason, user_message $msg): int
     {
         $result = 0;
-        if ($this->has_receiver()) {
+        if ($this->can_send()) {
             $now = time();
             $pod_num = new pod_numbers($now - self::period(), $now);
             $pod_num->add($reason, 1);

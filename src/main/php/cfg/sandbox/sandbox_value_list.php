@@ -975,13 +975,14 @@ class sandbox_value_list extends sandbox_list
      * user could read it by listing the id. shared by value_list and result_list
      *
      * @param user|null $usr the user who has requested to read the list
+     * @param user_message $msg to report a failed read of an own number, because its value is missing in the list
      * @return sandbox_value_list this list with only the entries readable by the given user
      */
-    function filter_readable_by(?user $usr): sandbox_value_list
+    function filter_readable_by(?user $usr, user_message $msg): sandbox_value_list
     {
         $result = array();
         foreach ($this->lst() as $val) {
-            if ($val->is_readable_by($usr)) {
+            if ($val->reduce_to_readable($usr, $msg)) {
                 $result[] = $val;
             }
         }

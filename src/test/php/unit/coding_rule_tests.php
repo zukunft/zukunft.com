@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_LOG . 'change_field.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -61,6 +62,7 @@ include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'language_codes.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_ENUM . 'source_types.php';
 include_once paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'markdown.php';
@@ -84,6 +86,8 @@ include_once test_paths::UTILS . 'test_object_overview.php';
 include_once test_paths::UTILS . 'test_timing.php';
 include_once test_paths::UTILS . 'wikidata_ref_check.php';
 include_once test_paths::UNIT_WORKFLOW . 'url_test_base.php';
+include_once test_paths::UNIT_WORKFLOW . 'ref_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'signup_url_tests.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'word_names.php';
@@ -92,6 +96,7 @@ include_once test_paths::CONST . 'triple_names.php';
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as files_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
@@ -103,11 +108,13 @@ use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\source_types;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -136,6 +143,8 @@ use Zukunft\ZukunftCom\test\php\utils\test_timing;
 use Zukunft\ZukunftCom\test\php\utils\wikidata_ref_check;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\unit_workflow\ref_url_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\signup_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\url_test_base;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -187,6 +196,8 @@ class coding_rule_tests
     const string TRL_NAME_DE_OTHER = 'Prozentsatz';
     // the English description of the word "percent", which each main language needs a translation of
     const string TRL_DESCRIPTION = 'a number of hundredths';
+    // a kind of evidence, which is no source type
+    const string SOURCE_TYPE_UNKNOWN = 'meta-analysis';
     // word names for the tests of the joined word checks of json_validation
     const string WORD_HYPHEN = 'smoke-free';
     const string WORD_HYPHEN_PROPER = 'Guinea-Bissau';
@@ -669,6 +680,7 @@ class coding_rule_tests
         $this->json_mandatory_value_tests($t);
         $this->json_value_number_type_tests($t);
         $this->json_source_link_tests($t);
+        $this->json_source_type_tests($t);
         $this->json_translation_tests($t);
         $this->json_view_component_defined_tests($t);
         $this->json_section_covered_tests($t);
@@ -826,6 +838,31 @@ class coding_rule_tests
         $test_name = '... but the same number of a view field is kept';
         $content = 'view.php?m=' . $vrb_id . '&9m=' . $vrb_id . '&amp;dm=' . $vrb_id;
         $t->assert($test_name, $wf->normalize_url_id($content, $vrb_id, verbs::TEST_ADD_ID), $content);
+
+        // the id of the user that the signup adds can be the same number as the id of a view or a list size
+        $sgn = new signup_url_tests();
+        $fields = '?m=85&amp;9id=%1$s&ue=%1$s&amp;u=%1$s" <input name="u" value="%1$s"> "user_to_edit": "%1$s"';
+        $test_name = 'the id of a new user is replaced in the user fields';
+        $result = $sgn->normalize_id(sprintf($fields, 14), 14, users::TEST_SIGNUP_ID);
+        $t->assert($test_name, $result, sprintf($fields, users::TEST_SIGNUP_ID));
+        // negative: also not a part of another user id
+        $test_name = '... but not in a view id, a list size or another user id';
+        $content = '?m=85&amp;id=14&amp;dls=14&amp;u=142" <input name="m" value="14">';
+        $t->assert($test_name, $sgn->normalize_id($content, 14, users::TEST_SIGNUP_ID), $content);
+
+        // the id of the reference that a confirmed row adds can be the same number as the id of a triple of the page
+        $ref_wf = new ref_url_tests();
+        $links = 'view.php?m=' . views::JOB_ASYNC_ID . '&amp;id=%1$s" view.php?m=' . views::REF_EDIT_ID . '&amp;id=%1$s"';
+        $test_name = 'the id of an added reference is replaced in the links to the reference';
+        $result = $ref_wf->normalize_id(sprintf($links, 1030), 1030, refs::SYSTEM_TEST_ROW_ADD_ID);
+        $t->assert($test_name, $result, sprintf($links, refs::SYSTEM_TEST_ROW_ADD_ID));
+        // negative: also not a part of another reference id
+        $test_name = '... but not in the link to a triple or to another reference';
+        $content = 'view.php?m=' . views::TRIPLE_ID . '&amp;id=1030" view.php?m=' . views::REF_EDIT_ID . '&amp;id=10301"';
+        $t->assert($test_name, $ref_wf->normalize_id($content, 1030, refs::SYSTEM_TEST_ROW_ADD_ID), $content);
+        $test_name = '... and the id of the object of a reference workflow is still replaced in each object field';
+        $result = $ref_wf->normalize_id('id=1030&9id=1030', 1030, refs::SYSTEM_TEST_ADD_ID);
+        $t->assert($test_name, $result, 'id=' . refs::SYSTEM_TEST_ADD_ID . '&9id=' . refs::SYSTEM_TEST_ADD_ID);
 
         // the group id of a new value is built from the db ids of its test words, so the add value workflows
         // map it to the group id of the fixed test ids (value_url_tests::set_value_norm_id)
@@ -1594,6 +1631,53 @@ class coding_rule_tests
         }
         // reads all json files of the main data
         $t->assert($test_name, implode(', ', $chk->source_link_conflicts($json_by_file)), '', $t::TIMEOUT_LIMIT_LONG);
+    }
+
+    /**
+     * verify that each source type of the import files exists, because the import would only drop an unknown type;
+     * the kind of evidence e.g. "meta-analysis" is no source type and belongs to the description of the source
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_source_type_tests(test_cleanup $t): void
+    {
+        $chk = new json_validation();
+        $names = [];
+        foreach (json_validation::SCAN_PATHS as $sec => $path) {
+            foreach ($chk->json_file_list($path) as $file_path) {
+                $json = json_decode(file_get_contents($file_path), true);
+                foreach ($this->unknown_source_types(is_array($json) ? $json : []) as $name) {
+                    $names[] = $sec . ': ' . basename($file_path) . ' - ' . $name;
+                }
+            }
+        }
+        $test_name = 'every source type of an import json exists';
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
+        $test_name = 'a source type can be named by its code id or by its name';
+        $sources = [
+            [json_fields::TYPE_NAME => source_types::XBRL],
+            [json_fields::TYPE_NAME => source_types::XBRL_NAME]
+        ];
+        $t->assert($test_name, $this->unknown_source_types([json_fields::SOURCES => $sources]), []);
+        // negative: a source without a type is valid, but not a type that does not exist
+        $test_name = '... but an unknown source type is reported';
+        $sources = [[json_fields::NAME => sources::WIKIDATA], [json_fields::TYPE_NAME => self::SOURCE_TYPE_UNKNOWN]];
+        $t->assert($test_name, $this->unknown_source_types([json_fields::SOURCES => $sources]),
+            [self::SOURCE_TYPE_UNKNOWN]);
+    }
+
+    /**
+     * @param array $json_array the decoded json file
+     * @return array the source types of the file that source::set_type does not find
+     */
+    private function unknown_source_types(array $json_array): array
+    {
+        global $sys;
+        $typ_lst = $sys->typ_lst->src_typ;
+        $types = array_column($json_array[json_fields::SOURCES] ?? [], json_fields::TYPE_NAME);
+        return array_values(array_filter($types,
+            fn(?string $typ) => $typ != null and !$typ_lst->has_code_id($typ) and !$typ_lst->has_name($typ)));
     }
 
     /**
@@ -2576,6 +2660,13 @@ class coding_rule_tests
 
         $test_name = 'every import section has a mapper class in ' . json_validation::class;
         $t->assert($test_name, implode(', ', $names), '');
+
+        // the json of a user is refused if a field is not in this list, only the direct import reads "refs"
+        $test_name = 'a user may send every field that the import reads';
+        $read_lst = array_merge(json_validation::TOP_LEVEL_FIELDS, array_keys(json_validation::SECTION_MAPPER));
+        $t->assert($test_name, array_values(array_diff($read_lst, import::FIELDS)), [json_fields::REFS]);
+        $test_name = '... and no other field';
+        $t->assert($test_name, array_values(array_diff(import::FIELDS, $read_lst)), []);
     }
 
     /**
@@ -4454,7 +4545,8 @@ class coding_rule_tests
      * positive (test fires when it should): a new unexplained '$msg = new user_message()' in cfg/
      *     adds a line to the report, so the generated markdown no longer matches the committed doc
      * negative (test tolerates good code): a creation with a comment above it counts as explained,
-     *     and the entry points (http/, api/) are outside the scanned trees
+     *     and the entry points (http/, api/) are outside the scanned trees; a moved line number is
+     *     ignored and can be refreshed with bin/code_user_message_exceptions.php
      *
      * @param test_cleanup $t the test harness used for the assertion
      * @return void
@@ -4465,7 +4557,26 @@ class coding_rule_tests
         // so a generous timeout is used to avoid a false timeout as the codebase grows
         $test_name = 'check that the docs with the user_message creations is updated';
         $md_txt = new code_user_message_exceptions()->md();
-        $t->assert_file($test_name, $md_txt, test_files::DOCS_MSG_EXCEPTIONS, '', '', $t::TIMEOUT_LIMIT_LONG);
+        $md_file = $t->path_file(test_files::DOCS_MSG_EXCEPTIONS);
+        $actual = code_user_message_exceptions::without_line_numbers($md_txt);
+        $expected = code_user_message_exceptions::without_line_numbers($md_file);
+        $t->assert($test_name, $actual, $expected, $t::TIMEOUT_LIMIT_LONG);
+        // the auto update also refreshes the line numbers, which are no reason for an error
+        if ($md_txt != $md_file and test_files::AUTO_UPDATE_TEST_FILES) {
+            $t->update_path_file(test_files::DOCS_MSG_EXCEPTIONS, $md_txt);
+            $t->step('updated ' . test_files::DOCS_MSG_EXCEPTIONS);
+        }
+
+        $test_name = 'a creation that only moved to another line is no difference of the report';
+        $row = 'frontend: /value/value.php - $msg = new user_message();';
+        $moved = 'frontend: /value/value.php:607 - $msg = new user_message();';
+        $result = code_user_message_exceptions::without_line_numbers($moved);
+        $t->assert($test_name, $result, $row);
+
+        $test_name = '... but a creation in another file is';
+        $other = 'frontend: /value/figure.php:607 - $msg = new user_message();';
+        $result = code_user_message_exceptions::without_line_numbers($other);
+        $t->assert_not($test_name, $result, $row);
     }
 
     /**

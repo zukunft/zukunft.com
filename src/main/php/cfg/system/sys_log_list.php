@@ -73,6 +73,8 @@ class sys_log_list extends list_db_read
     const string DSP_ALL = 'all';
     const string DSP_MY = 'my';
     const string DSP_OTHER = 'other';
+    // the most entries of one api answer, which the admin dashboard requests (web sys_log_list::ADMIN_READ_SIZE)
+    const int MAX_SIZE = 1000;
 
     private ?user $usr = null;      // the user who wants to see the errors
     public ?string $dsp_type = '';  //
@@ -117,6 +119,8 @@ class sys_log_list extends list_db_read
     {
         global $sys;
         $qp = new sql_par(self::class);
+        // before the first parameter, because it resets the parameters
+        $db_con->set_class(sys_log::class);
 
         $sql_where = '';
         $sql_status = '(' . sql_db::STD_TBL . '.' . sys_log_status::FLD_ID . ' <> ' . $sys->typ_lst->sys_log_sta->id(sys_log_statuum::CLOSED);
@@ -141,7 +145,6 @@ class sys_log_list extends list_db_read
         }
 
         if ($sql_where <> '') {
-            $db_con->set_class(sys_log::class);
             $db_con->set_name($qp->name);
             $db_con->set_usr($this->get_user()->id);
             $db_con->set_fields(sys_log_db::FLD_NAMES);
@@ -176,7 +179,7 @@ class sys_log_list extends list_db_read
         $qp = $this->load_sql($db_con);
         $db_lst = $db_con->get($qp, $msg, 'system log list');
 
-        if (count($db_lst) > 0) {
+        if (is_array($db_lst) and count($db_lst) > 0) {
             foreach ($db_lst as $db_row) {
                 $log = new sys_log();
                 $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md

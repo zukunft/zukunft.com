@@ -51,6 +51,7 @@ include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'triples.php';
@@ -89,6 +90,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
@@ -125,6 +127,9 @@ use ReflectionMethod;
 
 class import_tests
 {
+
+    // a source type that the pod does not have
+    const string TV_SOURCE_TYPE_UNKNOWN = 'unknown source type';
 
     // the old user rows of the 0.0.2 sample tests: two public users, a misspelled public email and a private email
     const int V002_TIMON_ID = 4;
@@ -499,6 +504,26 @@ class import_tests
         $t->assert_true($test_name, $imp->body_refused($body_ok . ' ', $limit_mb, $body_msg));
         $test_name = '... and tells the user the limit';
         $t->assert_msg_false($test_name, $body_msg, 'import limit of ' . $limit_mb . ' MB');
+        // a field that the import does not read would be lost without a message
+        $fld_msg = new user_message($t->usr_normal);
+        $fld_json = array_fill_keys(import::FIELDS, []);
+        $test_name = 'a user may send a json with all fields of the import';
+        $t->assert_false($test_name, $imp->fields_refused($fld_json, $fld_msg));
+        $test_name = '... without a message';
+        $t->assert_msg($test_name, $fld_msg);
+        $test_name = '... but not with a field that the import does not read';
+        $fld_json[json_fields::TYPE_NAME] = '';
+        $fld_json[json_fields::USER_ID] = 0;
+        $t->assert_true($test_name, $imp->fields_refused($fld_json, $fld_msg));
+        $test_name = '... and the message names each of these fields';
+        $t->assert_text_contains($test_name, $fld_msg->all_message_text(), '"' . json_fields::TYPE_NAME . '"');
+        $t->assert_text_contains($test_name, $fld_msg->all_message_text(), '"' . json_fields::USER_ID . '"');
+        $test_name = '... and nothing of the json is imported';
+        $fld_msg = new user_message($t->usr_normal);
+        ob_start(); // the import writes its progress for the console
+        $done = $imp->put_json(json_encode($fld_json), $fld_msg, true);
+        ob_end_clean();
+        $t->assert_false($test_name, $done);
 
         // the names of an import file are in the default language, whatever the language of the request
         $t->subheader($ts . 'language');
@@ -2604,6 +2629,22 @@ class import_tests
         $grp_id = $upd->db_id(self::TV_GROUP_ID_KEY);
         $t->assert_same($test_name, $grp_id, self::TV_GROUP_ID_KEY);
 
+        $t->subheader($ts . 'warning of a file');
+        $test_name = 'the warning of an imported file is reported with the name of the file';
+        $file = test_files::IMPORT_VERSION_NEWER_TEST;
+        $imp_msg = new user_message($t->usr1);
+        $src_typ = [msg_id::VAR_NAME => self::TV_SOURCE_TYPE_UNKNOWN];
+        $imp_msg->add_with_severity(msg_id::SOURCE_TYPE_NOT_FOUND, $src_typ, msg_id::WARNING);
+        $t->assert_text_contains($test_name, $t->import_warning_text($file, $imp_msg), $file);
+        $test_name = '... and with the warning';
+        $t->assert_text_contains($test_name, $t->import_warning_text($file, $imp_msg), self::TV_SOURCE_TYPE_UNKNOWN);
+        // negative: import_file::json_file reports a failed file itself
+        $test_name = '... but not a failed file';
+        $imp_msg->set_not_ok();
+        $t->assert($test_name, $t->import_warning_text($file, $imp_msg), '');
+        $test_name = '... nor a correct file';
+        $t->assert($test_name, $t->import_warning_text($file, new user_message($t->usr1)), '');
+
         $t->subheader($ts . 'v0.0.2 sample');
         $this->v002_sample_user_tests($t);
         $this->v002_sample_owner_tests($t);
@@ -2653,6 +2694,19 @@ class import_tests
         $test_name = '... and adds no triple that the database does not have';
         $triples = $ivn->converted(self::V002_NAMES)[json_fields::TRIPLES];
         $t->assert($test_name, count($triples), count(self::V002_NAMES[json_fields::TRIPLES]));
+        // e.g. the country json, which is loaded later, has "South Sudan" as a triple
+        $test_name = 'a word of 0.0.2 that is a triple in a later loaded file is added as this triple';
+        $json = [json_fields::WORDS => [[json_fields::NAME => 'Sauce Hollandaise']]];
+        $new_json = $ivn->converted($json);
+        $trp = [json_fields::NAME => 'sauce hollandaise'] + import_v002_file::NEW_TRIPLES['sauce hollandaise'];
+        $t->assert($test_name, $new_json[json_fields::TRIPLES], [$trp]);
+        $test_name = '... with its parts as words';
+        $wrd_names = array_column($new_json[json_fields::WORDS], json_fields::NAME);
+        $t->assert($test_name, $wrd_names, [$trp[json_fields::EX_FROM], $trp[json_fields::EX_TO]]);
+        // negative: e.g. a database with the 0.0.2 data of a previous import
+        $test_name = '... but not if the database has already the word';
+        $db = [json_fields::WORDS => ['sauce hollandaise']] + import_v002_file::NO_NAMES;
+        $t->assert_false($test_name, array_key_exists(json_fields::TRIPLES, $ivn->converted($json, $db)));
     }
 
     /**

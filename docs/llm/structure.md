@@ -470,6 +470,40 @@ the caller that produces the wrong input is fixed.
   $upd_row = [$col_names[0] => $id];
   ```
 
+### An error message is always as specific as possible
+
+Each error case has its own report (`log_err`, `$msg->add`, ...) with its own text, which
+names exactly the object, the place and the cause of this case. Two cases are never merged
+into one condition with a shared or composed text, also not to keep the single return of
+the function: the specific message wins over the single return, because a shared report
+hides in the log line and its trace which case has happened, and a composed text names
+only one of the causes or a vaguer one.
+
+- **Wrong** — the two caches that a page needs share one condition and one report:
+
+  ```php
+  $no_view_cache = ($this->dto?->typ_lst_cache == null);
+  if ($no_view_cache or $dto->typ_lst_cache == null) {
+      $msg_ui->set_not_ok();
+      $missing = $no_view_cache ? 'frontend view cache not loaded' : 'request cache without types given';
+      return log_err($missing . ' before url_to_html for view "' . $view . '"', 'frontend->url_to_html');
+  }
+  ```
+
+- **Right** — each missing cache has its own branch and its own text (`frontend::render_url`):
+
+  ```php
+  if ($this->dto?->typ_lst_cache == null) {
+      $msg_ui->set_not_ok();
+      return log_err('frontend view cache not loaded before url_to_html for view "' . $view . '"',
+          'frontend->url_to_html');
+  } elseif ($dto->typ_lst_cache == null) {
+      $msg_ui->set_not_ok();
+      return log_err('request cache without types given to url_to_html for view "' . $view . '"',
+          'frontend->url_to_html');
+  }
+  ```
+
 ### Take `$msg` when the error is the user's to see
 
 The rule above covers functions that *already* carry `$msg`. A function that can
