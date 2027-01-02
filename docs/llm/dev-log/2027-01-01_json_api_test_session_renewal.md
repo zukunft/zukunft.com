@@ -47,6 +47,46 @@ the json api: diff: //-Unknown element "type"////+This request is not permitted,
   with `CHANGE_BLOCKED_SESSION_TOKEN`, so it would not reach the new reasons
 - not changed: the wikidata import of the frontend still adds `REQUEST_NOT_PERMITTED` after `put_permitted`
 
+### Follow-up request of 2027-01-02: the calculator pdf and the session check
+
+"see /docs/llm/coding.md and try to fix '... ERROR the pdf of the calculator editor is created from the posted data of
+the page: diff: number 403 != 200 ... Please log in to create the PDF. ... ERROR an api change within the session and
+with its token passes the session check: ... This change request was blocked because it did not carry the security
+token of your session, e.g. because the session has expired. ... ERROR the update of a word that does not exist names
+the id of the url: ... This pod does not allow changes without a login. ... zukunft.com installation finished with 13
+error(s)'. some error might be fixed already because the branch might have been missing some updates."
+
+- the 13 errors are all from `api_tests::run_calculator_pdf` and `run_session_check`, the two other tests with the
+  session of the run; the json api tests, which renew it, passed; the branch has not changed the two tests since the
+  installed commit 995642087
+- the pod was asleep, no test was slow: ansible polls every 60 s, but printed 23 polls during the 3:21 h of `test.php`
+  and 2 during the 29 min of `test_installation.php`; in the log of 2026-12-31 every parallel test process stopped
+  logging for about 41980 s, also the progress lines that come every 2 s
+- `api_tests::run` renews the session before the two tests, like `run_api_json`
+
+### Follow-up request of 2027-01-02: keep the pod awake during the tests
+
+"yes, add systemd-inhibit to the three test tasks"
+
+- the new role var `zukunft_keep_awake` runs the script by `systemd-inhibit --what=sleep:idle`, if `systemd-inhibit
+  --list` reaches the login manager of systemd; else, e.g. in a container, it runs the script without it and writes a
+  line on stderr, which the report of the script shows, so that the tests never stay away because of the lock
+- a var of its own and not a part of `zukunft_run_with_log` and `zukunft_output_to_log`, whose unit tests would else
+  depend on the systemd of the machine that runs them
+- not changed: the same three tests of `script/install.sh` without ansible (reported to the developer)
+
+### Follow-up request of 2027-01-02: keep the pod awake also in install.sh
+
+"yes, add systemd-inhibit to install.sh too"
+
+- `keepAwake` holds the lock in the background, because `runPhp` and `withAdminLogin` are functions, which
+  `systemd-inhibit` cannot start; `tail --pid` ends the lock with the process of the calling shell: the subshell of
+  the pipe of `runAndCountErrors`, or for the first run of `test.php` in dev the install, also after a stop
+- `"$@"` is the last command of `keepAwake` and not guarded by `||`: the ERR trap then names the failed command of the
+  test and counts it once; a first version with `|| exit_code=$?` and a kill of the lock after it named
+  `return "$exit_code"` as the failed command
+- not changed: the tests in docker (`docker compose exec`), because a docker install is another installer (rule 6)
+
 ## Changes
 
 | file | change | reason |
@@ -77,3 +117,20 @@ Every refused api/json PUT: the answer names the reason instead of the text with
 
 | file | change | reason |
 |---|---|---|
+| `src/test/php/unit_api/api_tests.php` | `run` renews the admin session before `run_calculator_pdf` and `run_session_check` | the 13 errors of the install of 2027-01-02 |
+| `src/test/php/utils/test_base.php`, `src/test/php/unit_write/import_write_tests.php` | the docblock of `api_login_renew` and the comment in `run_api_json` name the sleep of the pod as the cause | there was no long test |
+| `deploy/ansible/roles/zukunft/tasks/main.yml` | + var `zukunft_keep_awake`, used by the tasks of `test.php`, `test_installation.php` and `test_full_load.php` | the pod slept during the install of 2027-01-02 |
+| `src/test/php/unit/install_steps_tests.php` | `run_tests_login`: the three tasks keep the pod awake, with the password and the exit code of the script, and without a working `systemd-inhibit` the script runs and says so | a positive and a negative test |
+| `deploy/ansible/README.md` | one sentence on `systemd-inhibit` in "tests" | the behaviour of the role |
+| `script/install.sh` | + `keepAwake`, used by the two runs of `test.php`, by `test_installation.php` and by `test_full_load.php` | the same sleep without ansible |
+| `src/test/php/unit/install_steps_tests.php` | `INSTALL_SCRIPT_PATTERN` also with `keepAwake`, `keepAwake` and a `systemd-inhibit` stub in the functions and stubs of `run_install`, + the test that install.sh keeps the pod awake and its negative test | the php steps of install.sh, a positive and a negative test |
+| `docs/install.md` | one sentence on `systemd-inhibit` | the behaviour of both installs |
+
+## Lessons learned by llm
+
+- a fix for a test that has lost the session of the run belongs in every test that uses this session; the blast
+  radius named the two other tests, but left them unchanged
+- a gap that every parallel process shows at the same time, also in its progress lines, is a sleep of the pod, not a
+  slow test
+- in install.sh a wrapper of a command keeps the command as its last line: a command after it changes what the ERR
+  trap names, and a `||` hides the failed command within the functions that the wrapper calls

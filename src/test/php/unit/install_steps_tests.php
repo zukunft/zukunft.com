@@ -113,8 +113,8 @@ class install_steps_tests
     // a call of a script of the program at the start of a line of install.sh e.g. runPhp "$WWW_ROOT/test/test.php",
     // the same call whose errors are counted (runAndCountErrors) or "$WWW_ROOT/script/server_admin.sh"
     // update-pinned-pages, so that a comment or the path of the sudoers entry is no step
-    const string INSTALL_SCRIPT_PATTERN
-        = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?(?:php |runPhp )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
+    const string INSTALL_SCRIPT_PATTERN = '/^\s*(?:runAndCountErrors )?(?:withAdminLogin )?(?:keepAwake )?'
+        . '(?:php |runPhp )?"\$WWW_ROOT\/([^"]+)"( [a-z-]+)?/m';
     // a php script of the program that runs as root: in install.sh without runPhp, in the container without the user
     // www-data and in the role without runuser, because root would follow a link of the web user e.g. in its cache
     const array ROOT_PHP_PATTERNS = [
@@ -243,7 +243,7 @@ class install_steps_tests
     // the functions of install.sh that stop an install, run with commands that change nothing outside the temp folder;
     // git and the php script end with the given exit code
     const string INSTALL_STOP_STUBS = 'source ' . self::SET_ENV . "\n"
-        . 'sleep() { :; }; systemctl() { :; }; install() { echo "install $*"; }' . "\n"
+        . 'sleep() { :; }; systemctl() { :; }; install() { echo "install $*"; }; systemd-inhibit() { :; }' . "\n"
         . 'git() { return "$SAMPLE_EXIT"; }; runPhp() { return "$SAMPLE_EXIT"; }' . "\n"
         . 'ERRORS=0; ENV=dev; CURRENT_DIR=$PWD; WWW_ROOT=$PWD/html; ZUKUNFT_GIT_DIR=$PWD/html.git' . "\n"
         . 'APACHE_DEFAULT_PAGE=$PWD/default.html; DEFAULT_WWW_ROOT=$WWW_ROOT; DEFAULT_GIT_DIR=$ZUKUNFT_GIT_DIR' . "\n"
@@ -261,7 +261,7 @@ class install_steps_tests
         'showProgress', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
         'removeExistingPod', 'restoreEnv', 'cloneCheckout', 'hasProgram', 'hasGitDir', 'isInstalled', 'wwwRootFiles',
         'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall', self::INSTALL_DATA_V002, self::INSTALL_LOAD,
-        self::INSTALL_TEST, 'withAdminLogin', 'errorReason', 'outputEnd', 'installCollections'];
+        self::INSTALL_TEST, 'withAdminLogin', 'keepAwake', 'errorReason', 'outputEnd', 'installCollections'];
     // the setup, the tests and the full load with a php that only names its script and the password that it gets;
     // without the password of the developer, which the .env gives to the process of this test
     const string TESTS_LOGIN_CALL = 'unset ADMIN_PW; ENV=%s; IMPORT_DIR=; '
@@ -650,6 +650,29 @@ class install_steps_tests
     const string ROLE_INSTALLATION_LOG = '/var/log/zukunft/test_installation.log';
     const array ROLE_INSTALLATION_LOGS = [self::ROLE_INSTALLATION_LOG, self::ROLE_INSTALLATION_LOG];
     const string SAMPLE_TEST_OUTPUT_NO_LOGIN = "warning\n";
+    // the var of the role that keeps the pod awake, the start of the command of each task that uses it, the scripts of
+    // these tasks, a systemd-inhibit that names its sleep option and whose list of the locks ends with the given exit
+    // code, and the output of the sample test with and without a working systemd-inhibit
+    const string ROLE_KEEP_AWAKE = 'zukunft_keep_awake';
+    const string ROLE_KEEP_AWAKE_CALL = '{{ ' . self::ROLE_KEEP_AWAKE . ' }} ';
+    const array ROLE_AWAKE_STEPS = [self::TEST_STEP, self::INSTALLATION_CHECK_STEP, self::FULL_LOAD_STEP];
+    const string INHIBIT_FOLDER = 'inhibit';
+    const string INHIBIT_STUB_FILE = self::INHIBIT_FOLDER . DIRECTORY_SEPARATOR . 'systemd-inhibit';
+    const string INHIBIT_STUB = "#!/bin/bash\n" . '[[ "$1" == --list ]] && exit "$LIST_EXIT"' . "\n"
+        . 'while [[ "$1" == --* ]]; do [[ "$1" == --what=* ]] && echo "$1"; shift; done; exec "$@"' . "\n";
+    const string INHIBIT_CALL = 'LIST_EXIT=%d PATH="$PWD/' . self::INHIBIT_FOLDER . ':$PATH" ';
+    const string SAMPLE_AWAKE_OUTPUT = "--what=sleep:idle\n" . self::SAMPLE_TEST_OUTPUT;
+    const string SAMPLE_AWAKE_MISSING_OUTPUT =
+        "the pod may sleep during the script, because systemd-inhibit cannot be used\n" . self::SAMPLE_TEST_OUTPUT;
+    // keepAwake of install.sh with a systemd-inhibit whose list of the locks ends with the given exit code and whose
+    // lock writes its sleep option to a file, and a test that waits for the lock and ends with an error
+    const string INSTALL_AWAKE_CALL = 'rm -f inhibit.txt; LIST_EXIT=%d; systemd-inhibit() { '
+        . '[[ "$1" == --list ]] && return "$LIST_EXIT"; echo "$1" > inhibit.txt; }; '
+        . 'runPhp() { wait; cat inhibit.txt 2> /dev/null; echo "$1"; return 3; }; '
+        . 'keepAwake runPhp test.php; echo "exit $?"';
+    const string INSTALL_AWAKE_OUTPUT = "--what=sleep:idle\ntest.php\nexit 3\n";
+    const string INSTALL_AWAKE_MISSING_OUTPUT =
+        "the pod may sleep during runPhp test.php, because systemd-inhibit cannot be used\ntest.php\nexit 3\n";
     // an install with a log: a step, a command with more output than showLogEnd repeats, a question, a php script with
     // errors, a failed command with a password and the last message
     const string INSTALL_LOG = 'log' . DIRECTORY_SEPARATOR . 'install.log';
@@ -2288,6 +2311,34 @@ class install_steps_tests
         // negative: a password on stdin never reaches the script
         $test_name = '... but never gives a password to the script';
         $t->assert($test_name, $output, self::SAMPLE_TEST_OUTPUT_NO_LOGIN);
+        // e.g. after the sleep of the pod in the install of 2027-01-02 php had removed the session of the tests
+        $test_name = 'the role keeps the pod awake while a test script runs';
+        $awake_tasks = array_filter($tasks,
+            fn(array $task) => str_starts_with($this->task_command($task), self::ROLE_KEEP_AWAKE_CALL));
+        $awake_steps = $this->tasks_steps($awake_tasks, dirname(test_files::ANSIBLE_MAIN_TASKS));
+        $t->assert($test_name, $awake_steps, self::ROLE_AWAKE_STEPS);
+        $test_name = '... with the password and the exit code of the script';
+        mkdir($folder . self::INHIBIT_FOLDER);
+        file_put_contents($folder . self::INHIBIT_STUB_FILE, self::INHIBIT_STUB);
+        chmod($folder . self::INHIBIT_STUB_FILE, 0700);
+        $awake_run = $role_vars[self::ROLE_KEEP_AWAKE] . ' ' . $run . ' ' . self::ROLE_TEST_LOG . self::SAMPLE_TEST_RUN;
+        $code = sprintf(self::INHIBIT_CALL, 0) . $awake_run;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $t->assert($test_name, $output, self::SAMPLE_AWAKE_OUTPUT);
+        // negative: e.g. in a container without the login manager of systemd
+        $test_name = '... but runs the script also if the pod cannot be kept awake, which it says';
+        $code = sprintf(self::INHIBIT_CALL, 1) . $awake_run;
+        [$exit_code, $output] = $this->run_bash($folder, ['-c', $code], self::SAMPLE_ADMIN_PW . "\n");
+        $t->assert($test_name, $exit_code, self::SAMPLE_TEST_EXIT);
+        $t->assert($test_name, $output, self::SAMPLE_AWAKE_MISSING_OUTPUT);
+        $test_name = 'install.sh keeps the pod awake while a test runs and keeps its exit code';
+        [, $output] = $this->run_install($folder, sprintf(self::INSTALL_AWAKE_CALL, 0));
+        $t->assert($test_name, $output, self::INSTALL_AWAKE_OUTPUT);
+        // negative: e.g. in a container without the login manager of systemd
+        $test_name = '... but runs the test also if the pod cannot be kept awake, which it says';
+        [, $output] = $this->run_install($folder, sprintf(self::INSTALL_AWAKE_CALL, 1));
+        $t->assert($test_name, $output, self::INSTALL_AWAKE_MISSING_OUTPUT);
 
         $test_name = 'the program uses the password of its process if the .env has none';
         copy(ROOT_PATH . VERSION_FILE, $folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR . VERSION_FILE);

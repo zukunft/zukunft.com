@@ -51,7 +51,10 @@ errors in its last message, a failed command with its line in the script and its
 10 seconds it updates one line with the time since the last message and the last line of the output; ansible writes the
 output of a script only at its end, so until then this line has the name of the task or, for `test/test.php` and
 `test/test_full_load.php`, the last line of their log on the pod. The complete output is in
-`/var/log/zukunft/install.log`, which only root can read and which a further install continues.
+`/var/log/zukunft/install.log`, which only root can read and which a further install continues. Both keep the pod
+awake with `systemd-inhibit` while `test/test.php`, `test/test_installation.php` and `test/test_full_load.php` run,
+because after a sleep php has removed the session of the web tests; without it, e.g. in a container, the log says that
+the pod may sleep.
 
 Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
 `config` table, which the setup writes. On a test or prod pod `script/install.sh` stops if the database exists, and the

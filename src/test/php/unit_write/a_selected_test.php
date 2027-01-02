@@ -442,7 +442,8 @@ class a_selected_test extends all_unit_tests
         // and the role writes the pages of the pinned views in every initial install
         // and the copy of the prod database to test and the rules of the web application firewall
         // and only the process of the tests gets the password of the admin for the login of the web tests
-        //new install_steps_tests()->run($this);
+        // and the role and install.sh keep the pod awake while a test script runs (install of 2027-01-02)
+        new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
@@ -890,6 +891,7 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_web_frontend($this);
             // the new api formulaLinkList with its fixture formula_link_list_by_formula
             // and the system formulas of api/typeLists ordered by their id
+            // and the session renewed before the calculator pdf and the session check (install of 2027-01-02)
             new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
