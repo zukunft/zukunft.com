@@ -736,8 +736,8 @@ class import_write_tests
         $t->subheader($ts . 'calculator file');
         // a run of selected tests has no admin session yet, so it is opened and closed here
         $own_login = $t->api_session_token() == '';
-        // the session of a full run may have expired, e.g. during the test of 11.7 hours of the install of 2026-12-31,
-        // after which the json api refused these imports as of a user without login
+        // the session of a full run may have expired, e.g. while the pod was asleep for 11.7 hours during the install
+        // of 2026-12-31, after which the json api refused these imports as of a user without login
         $t->api_login_renew();
         if ($t->api_session_token() == '') {
             // the admin login may time out during a full run (see test_base::login_admin_cookie)

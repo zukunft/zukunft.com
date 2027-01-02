@@ -4960,6 +4960,8 @@ Added on 2026-12-25:
 - `db/setup/mysql/db_create_database.sql` changes the table `config` instead of creating the database
 - the trigger on `users` protects only the profile, so the user of the pod can change the password and the email of an
   admin
+- `sandbox::changer` and `sandbox_multi::changer` return 0 also after a failed read, so e.g. `hand_over` and
+  `used_by_someone_else` assume that no other user has changed the object
 
 ## a switch for the user row of a new ip
 
