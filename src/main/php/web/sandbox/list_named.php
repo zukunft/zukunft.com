@@ -82,7 +82,7 @@ class list_named extends ListBase
      */
     function name_tip(?int $limit = null): string
     {
-        return '"' . implode('","', $this->names(false, $limit)) . '"';
+        return '"' . implode('","', $this->names($limit)) . '"';
     }
 
     /**
@@ -94,7 +94,7 @@ class list_named extends ListBase
         $result = [];
         $pos = 0;
         foreach ($this->lst() as $sbx) {
-            if ($pos <= $limit or $limit == null) {
+            if ($limit === null or $pos < $limit) {
                 $result[] = $sbx->name_tip();
                 $pos++;
             }

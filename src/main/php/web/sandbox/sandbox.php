@@ -203,17 +203,17 @@ class sandbox extends db_object
     {
         parent::url_mapper($url_array, $msg, $dto);
         if (array_key_exists(url_var::SHARE, $url_array)) {
-            $this->share_id = $url_array[url_var::SHARE];
+            $this->share_id = is_numeric($url_array[url_var::SHARE]) ? (int)$url_array[url_var::SHARE] : null;
         } else {
             $this->share_id = null;
         }
         if (array_key_exists(url_var::PROTECTION, $url_array)) {
-            $this->protection_id = $url_array[url_var::PROTECTION];
+            $this->protection_id = is_numeric($url_array[url_var::PROTECTION]) ? (int)$url_array[url_var::PROTECTION] : null;
         } else {
             $this->protection_id = null;
         }
         if (array_key_exists(url_var::EXCLUDED, $url_array)) {
-            $this->excluded = $url_array[url_var::EXCLUDED];
+            $this->excluded = filter_var($url_array[url_var::EXCLUDED], FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE);
         } else {
             $this->excluded = null;
         }

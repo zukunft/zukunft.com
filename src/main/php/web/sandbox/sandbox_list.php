@@ -99,7 +99,7 @@ class sandbox_list extends ListBase
         $result = [];
         $pos = 0;
         foreach ($this->lst() as $sbx_obj) {
-            if ($pos <= $limit or $limit == null) {
+            if ($limit === null or $pos < $limit) {
                 $result[] = $sbx_obj->name();
                 $pos++;
             }

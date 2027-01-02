@@ -443,18 +443,18 @@ class db_object_multi extends db_object_key
      */
     function dsp_id(): string
     {
-        if ($this->id() != 0) {
-            $id_fields = $this->id_field();
+        $id_fields = $this->id_field();
+        $fld_name = is_array($id_fields) ? implode(', ', $id_fields) : $id_fields;
+        if ($this->is_id_set()) {
             if (is_array($id_fields)) {
-                $fld_ui = ' (' . implode(', ', $id_fields);
-                $fld_ui .= ' = ' . $this->id() . ')';
-                return $fld_ui;
+                $result = ' (' . $fld_name . ' = ' . $this->id() . ')';
             } else {
-                return ' (' . $id_fields . ' ' . $this->id() . ')';
+                $result = ' (' . $fld_name . ' ' . $this->id() . ')';
             }
         } else {
-            return ' (' . $this->id_field() . ' no set)';
+            $result = ' (' . $fld_name . ' no set)';
         }
+        return $result;
     }
 
 }

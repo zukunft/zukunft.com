@@ -178,7 +178,7 @@ class db_object_seq_id_user extends db_object_seq_id
                         if ($usr->load_by_id($db_usr_id, $msg)) {
                             $this->set_user($usr);
                         } else {
-                            log_err_msg('db user id ' . $obj_usr_id . ' not found', $msg);
+                            log_err_msg('db user id ' . $db_usr_id . ' not found', $msg);
                         }
                     }
                 }
@@ -348,7 +348,7 @@ class db_object_seq_id_user extends db_object_seq_id
     function fill(CombineObject|db_object_seq_id_user|db_object_seq_id $obj, user $usr_req): user_message
     {
         $msg = parent::fill($obj, $usr_req);
-        if ($this->get_user_id() === null and $obj->get_user_id() != null) {
+        if ($this->get_user_id() === 0 and $obj->get_user_id() != 0) {
             $this->set_user($obj->get_user());
         }
         return $msg;
