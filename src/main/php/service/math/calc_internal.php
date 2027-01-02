@@ -866,8 +866,9 @@ class calc_internal
                 log_debug("right_part " . $right_part);
 
                 // ... and something needs to be calculated e.g. also the min function of "(min(1;2)) * 3"
-                // or a number needs its brackets removed e.g. a value in "(-3) ^ 2"
-                $is_num = is_numeric(trim($inner_part));
+                // or a number needs its brackets removed e.g. a value in "(-3) ^ 2" or "((2))"
+                $inner_trimmed = trim($inner_part);
+                $is_num = (is_numeric($inner_trimmed) or $this->has_bracket($inner_trimmed));
                 if ($this->has_operator($inner_part) or $this->has_function_pos($inner_part) or $is_num) {
 
                     // calculate the inner part
