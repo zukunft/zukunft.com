@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\ref_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
@@ -110,6 +111,25 @@ final class WebDbObjectTest extends TestCase
         $wrd = new word();
         $url = $wrd->obj_url(views::WORD_ADD_DETAIL);
         $this->assertSame(self::URL_WORD_ADD, $url, $test_name);
+    }
+
+    public function test_field_change_confirm_url(): void
+    {
+        $test_name = 'the link to undo an exclusion keeps the old value, whose url key is a number for php';
+        $wrd = new word();
+        $wrd->set_id(word_names::PI_ID);
+        $url_arr = [url_var::CONFIG_PART => word_names::PI];
+        $url = $wrd->field_change_confirm_url(fields::FLD_EXCLUDED, url_var::FALSE, url_var::TRUE, $url_arr);
+        parse_str((string)parse_url($url, PHP_URL_QUERY), $pars);
+        $this->assertSame(url_var::FALSE, $pars[url_var::EXCLUDED] ?? null, $test_name);
+        $this->assertSame(url_var::TRUE, $pars[url_var::PRE . url_var::EXCLUDED] ?? null, $test_name);
+
+        $test_name = '... and the other number keys of the url';
+        $this->assertSame(word_names::PI, $pars[url_var::CONFIG_PART] ?? null, $test_name);
+
+        $test_name = 'a field without url var has no link';
+        $url = $wrd->field_change_confirm_url('', url_var::FALSE, url_var::TRUE, $url_arr);
+        $this->assertSame('', $url, $test_name);
     }
 
     public function test_plural_name(): void

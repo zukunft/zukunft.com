@@ -7,7 +7,9 @@
 #
 # Removes only what the install has written to /var/lib/zukunft: the packages that were not installed before and the
 # program of the pod, also after a stopped install. The database, its users and the .env are kept; --with-data removes
-# them too after the name of the database has been typed in. A second start with --with-data removes the kept data.
+# them too after the name of the database has been typed in and, outside docker, after a dump of each database to
+# /var/backups/zukunft.
+# A second start with --with-data removes the kept data. The reinstall of install.sh gives the answer itself.
 # Needs no other file, so it can be downloaded like install.sh.
 #
 # This file is part of zukunft.com - calc with words, GNU AGPL v3.
@@ -31,6 +33,8 @@ CONFIG_FILES=("$APACHE_CONF" /etc/modsecurity/zukunft.conf /etc/sudoers.d/zukunf
 
 # the databases and the users of the database server itself
 SERVER_NAMES=" postgres template0 template1 mysql sys information_schema performance_schema root mariadb.sys "
+# the dumps of the removed databases, which are never removed, because they are the only copy of the data of the users
+BACKUP_DIR="/var/backups/zukunft"
 
 WITH_DATA=false
 ERRORS=0
@@ -39,6 +43,7 @@ REMOVE=()
 KEPT=()
 
 main() {
+    addSbinPath
     parseArguments "$@"
     readPod
     planPackages
@@ -62,6 +67,18 @@ main() {
 stop() {
     echo -e "${RED}$1${NC}"
     exit 1
+}
+
+# the sbin folders of root in the path, because e.g. su without "-" on Debian keeps the path of the user, in which
+# runuser, a2disconf and apache2ctl are not found, so that the database was not removed; the same function as in
+# install.sh
+addSbinPath() {
+    local folder
+    for folder in /usr/local/sbin /usr/sbin /sbin; do
+        if [[ ":$PATH:" != *":$folder:"* ]]; then
+            PATH="$PATH:$folder"
+        fi
+    done
 }
 
 # $1 the message of an error after which the uninstall goes on
@@ -223,7 +240,13 @@ showPlan() {
         echo "- ${#REMOVE[@]} packages: ${REMOVE[*]}"
     fi
     if [[ "$WITH_DATA" == true ]]; then
-        echo -e "${RED}- the database $DATABASE and, if they exist, ${DATABASE}_old and the users of the pod with all data"
+        echo -e "${RED}- the database $DATABASE and, if they exist, ${DATABASE}_old and the users of the pod with all"
+        # the volume of docker without a dump, because its container is stopped before (see removeDatabase)
+        if [[ "$INSTALL_TYPE" == "docker" ]]; then
+            echo "  data, in docker with its volume and without a dump"
+        else
+            echo "  data, after a dump of each database to $BACKUP_DIR"
+        fi
         echo -e "- the passwords in $ENV_FILE and $DB_SETUP_ENV${NC}"
     fi
     echo
@@ -233,11 +256,20 @@ confirm() {
     local expected="yes" answer=""
     if [[ "$WITH_DATA" == true ]]; then
         expected="$DATABASE"
-        echo "All data of the pod is lost without a backup. Type the name of the database to remove it:"
+        if [[ "$INSTALL_TYPE" == "docker" ]]; then
+            echo "All data of the pod is lost without a backup."
+        else
+            echo "Each database is saved to $BACKUP_DIR before it is removed."
+        fi
+        echo "Type the name of the database to remove it:"
     else
         echo "Type yes to continue:"
     fi
     read -r answer || answer=""
+    # e.g. the reinstall of install.sh gives the answer, which the terminal else does not show
+    if [[ ! -t 0 ]]; then
+        echo "$answer"
+    fi
     if [[ "$answer" != "$expected" ]]; then
         stop "Nothing is changed."
     fi
@@ -282,6 +314,10 @@ removeDatabase() {
         DOCKER_VOLUME=""
     else
         for name in "$DATABASE" "${DATABASE}_old"; do
+            # names its error itself
+            if ! dumpDatabase "$name"; then
+                return
+            fi
             sql="DROP DATABASE IF EXISTS $name"
             if [[ "$DB" != "MySQL" ]]; then
                 # also with an open connection e.g. of apache
@@ -310,6 +346,39 @@ removeDatabase() {
     fi
     rm -f "$DB_SETUP_ENV"
     DATABASE=""
+}
+
+# $1 the name of a database of the pod; saves it to BACKUP_DIR before it is removed, e.g. by a reinstall, because the
+# data of the users is else lost; only root may read the dump, because it has the data and the password hashes of the
+# users; a database that does not exist needs no dump; false if the database is not saved, after its error is shown
+dumpDatabase() {
+    local name="$1" exists file kept="so it, its users and $ENV_FILE are kept"
+    local sql="SELECT 1 FROM pg_database WHERE datname = '$name'"
+    local dump=(runuser -u postgres -- pg_dump --format=custom "$name") extension=".dump"
+    if [[ "$DB" == "MySQL" ]]; then
+        sql="SELECT 1 FROM information_schema.schemata WHERE schema_name = '$name'"
+        dump=(mariadb-dump --single-transaction "$name")
+        extension=".sql"
+    fi
+    if ! exists=$(runSql "$sql"); then
+        showError "the database server cannot say whether the database $name exists, $kept"
+        return 1
+    fi
+    if [[ -z "$exists" ]]; then
+        return 0
+    fi
+    if ! install -d -m 0700 "$BACKUP_DIR"; then
+        showError "$BACKUP_DIR for the dump of the database $name cannot be created, $kept"
+        return 1
+    fi
+    file="$BACKUP_DIR/${name}_$(date +%Y-%m-%d_%H%M%S)$extension"
+    # in a subshell, whose mask gives the dump that the shell of root writes the mode 0600
+    if ! (umask 077; "${dump[@]}" > "$file"); then
+        rm -f "$file"
+        showError "the database $name cannot be saved to $file, $kept"
+        return 1
+    fi
+    echo "Saved the database $name to $file"
 }
 
 removeProgram() {
@@ -366,7 +435,8 @@ removeConfig() {
 
 removePackages() {
     if [[ "$WITH_DATA" == true && -n "$DATABASE" ]]; then
-        showError "the packages are kept, because the database is not removed"
+        # no error of its own, because the database that is not removed is counted already
+        echo "the packages are kept, because the database is not removed"
     # never purge, because it would remove the databases of a postgres server and all settings of the admin
     elif [[ "${#REMOVE[@]}" -gt 0 ]] && ! apt-get remove -y "${REMOVE[@]}"; then
         showError "not all packages are removed"
@@ -422,8 +492,10 @@ showResult() {
     if [[ "${#KEPT[@]}" -gt 0 ]]; then
         echo "Kept: ${#KEPT[@]} packages that the database server or sudo needs, see $PACKAGES_FILE"
     fi
-    # e.g. the copies of a replaced .env, the files of the import of 0.0.2 and the certificates of certbot
-    for file in "$ENV_FILE" "$DB_SETUP_ENV" "${ENV_FILE:-/.env}".[0-9]* "$STATE_DIR"/import_* /etc/letsencrypt/live; do
+    # e.g. the copies of a replaced .env, the dumps of the removed databases, the files of the import of 0.0.2 and the
+    # certificates of certbot
+    for file in "$ENV_FILE" "$DB_SETUP_ENV" "${ENV_FILE:-/.env}".[0-9]* "$BACKUP_DIR"/* "$STATE_DIR"/import_* \
+        /etc/letsencrypt/live; do
         if [[ -n "$file" && -e "$file" ]]; then
             echo "Kept: $file"
         fi

@@ -41,6 +41,11 @@ database with utf8mb4 and a user with all rights on this database only (for `loc
 after `mariadb.service`. The role creates the database and the user as the MariaDB root of
 Debian via `zukunft_mariadb_socket`; the program itself connects with `zukunft_db_user`.
 
+With postgres no MariaDB is installed and `install.sh` asks for no `MYSQL_*` key. The log shows
+the tasks of MariaDB only as skipped, and their names end with "skipped for postgres". Only
+`php-mysql` is installed also for postgres, because the unit tests of the check of the installed
+pod use the classes of mysqli.
+
 Set a `zukunft_manage_*` setting to false for a part that the provider manages itself:
 
 | setting | part | what the provider must do instead |
@@ -149,7 +154,8 @@ import.
 With `zukunft_initial_install`, also on prod, `test/test_installation.php` checks the installed pod without a change of
 its database: the pinned ids and the rows with a code id, the unit tests and the database read tests that need no test
 row. It runs before the full load, the import of 0.0.2 and the start of the job scheduler and not in a later run,
-because it expects the rows of the setup. Every run ends
+because it expects the rows of the setup. While it runs, its output is written on the pod to
+`/var/log/zukunft/test_installation.log`, which only root can read. Every run ends
 with `bin/pod_check.php` of `zukunft_this_url`, which calls the pages of the pod by http GET without a form and names
 each wrong page: the views by their code id and by their id, the start pages and the short urls of the pinned views.
 With `zukunft_manage_jobs` the last step is `bin/job_check.php`, which creates a job and waits up to five minutes until
@@ -160,7 +166,13 @@ The run ends with the result of the install: "zukunft.com installation finished 
 error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php`,
 `test_full_load.php`, `test_installation.php`, `pod_check.php` and `job_check.php`, or, if a task fails, "stopped with x
 error(s)" with the name of the failed task, e.g. the check of the installed pod if the admin is missing. A script that has
-stopped or that ends without this summary is one error. The task before the result shows the lines with ERROR.
+stopped or that ends without this summary is one error. The task before the result shows the lines with ERROR, each
+error with its diff, its actual and its expected value in one line.
+
+Before it, the log has a report of each script that has run: where its complete output is, its exit code, its start,
+its end and its duration, how many error texts, timeouts and lines it has written, and its summary with the times by
+section, the test cases, the timeouts and the errors, or for a script without a summary the last lines of its output.
+The start of the log shows the settings of the install and the commit of the program that is installed.
 
 ## later runs
 

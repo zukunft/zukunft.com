@@ -8,11 +8,12 @@
     # the php scripts end with the exit code 0 also after an error, so the errors that their summary names
     # e.g. "3 test errors" are counted; unit/install_steps_tests.php checks the pattern
     zukunft_summary_pattern: '^([0-9]+) (?:test|internal) errors$'
+    # in the order of the install, so that the report of the scripts (report.yml) shows them in this order
     zukunft_summary_runs:
       - "{{ zukunft_reset_db_run | default({}) }}"
       - "{{ zukunft_test_run | default({}) }}"
-      - "{{ zukunft_full_load_run | default({}) }}"
       - "{{ zukunft_installation_run | default({}) }}"
+      - "{{ zukunft_full_load_run | default({}) }}"
       - "{{ zukunft_pod_check_run | default({}) }}"
       - "{{ zukunft_job_check_run | default({}) }}"
     # the import of 0.0.2 has only an exit code
@@ -25,14 +26,36 @@
     zukunft_php_no_summary: "{{ zukunft_summary_runs | selectattr('rc', 'defined') | selectattr('rc', 'equalto', 0) | rejectattr('stdout', 'search', zukunft_summary_pattern, multiline=True) }}"
     zukunft_php_stopped: "{{ zukunft_php_failed + zukunft_php_no_summary }}"
     zukunft_php_errors: "{{ zukunft_php_found | flatten | map('int') | sum + zukunft_php_stopped | length }}"
+    # an error of a test with its values, each line after the seconds since the start of the script e.g.
+    # "42251.8770 ERROR the pdf ...:" and "42251.8770 actual: 403,", or an internal error of the summary without them;
+    # as vars without quotes, so that no escape of yaml and jinja changes them, and unit/install_steps_tests.php
+    # checks them with the lines of a test
+    zukunft_error_pattern: '^(?:[0-9.]+ )?ERROR.*(?:\n(?:[0-9.]+ )?(?:diff|actual|expected): .*)*'
+    # the line break of an error with the seconds of the next line, so that each error is one line of the log
+    zukunft_error_line_break: '\s*\n(?:[0-9.]+ )?'
+    # the seconds since the start of the script before a line of a test e.g. "42251.8770 "
+    zukunft_line_seconds: '^[0-9.]+ '
+    # a test that has taken longer than expected, which is no error, but a reason of a long run
+    zukunft_timeout_pattern: '^[0-9.]+ timeout: '
+    # the summary at the end of the output of a test script from its time to the texts of its internal errors, with
+    # the times by section, the test cases, the timeouts and the errors (test_base::dsp_result)
+    zukunft_summary_block: '^[0-9.]+ seconds for testing zukunft[.]com$[\s\S]*'
     # each error with its values as one line, and only the name of a stopped script, because its result has the stdin
-    zukunft_php_error_texts: "{{ zukunft_php_outputs | map('regex_findall', '^ERROR.*(?:\\n(?:diff|actual|expected): .*)*', multiline=True) | flatten | map('regex_replace', '\\s*\\n', ' ') }}"
+    zukunft_php_error_texts: "{{ zukunft_php_outputs | map('regex_findall', zukunft_error_pattern, multiline=True) | flatten | map('regex_replace', zukunft_error_line_break, ' ') | map('regex_replace', zukunft_line_seconds, '') }}"
     zukunft_php_stopped_texts: "{{ zukunft_php_stopped | map(attribute='cmd') | map('join', ' ') | map('regex_search', '\\S+\\.php') | map('regex_replace', '^', 'ERROR stopped or without a summary of its errors: ') }}"
+    # never an empty list if errors are counted, e.g. if a script writes its errors in a form that the pattern misses
+    zukunft_php_error_lines: "{{ zukunft_php_error_texts + zukunft_php_stopped_texts if zukunft_php_error_texts + zukunft_php_stopped_texts else [zukunft_php_errors ~ ' errors are counted in the summaries, but the output has no line of them, see the report of each script above'] }}"
+    # the position in zukunft_php_runs of each script that has run, so that the report never loops over a result, which
+    # for a test has the stdin with the password
+    zukunft_php_ran: "{{ range(zukunft_php_runs | length) | zip(zukunft_php_runs | map(attribute='rc', default='')) | rejectattr('1', 'equalto', '') | map(attribute='0') | list }}"
     # writes the output of a script to the log given as the first parameter, which only root can read, while it runs, and
     # gives the password of the admin by stdin only to the script; pipefail keeps the exit code of the script
     zukunft_run_with_log: >-
       bash -c 'set -o pipefail; log="$1"; shift; install -m 0600 /dev/null "$log"; IFS= read -r pw;
       ADMIN_PW="$pw" "$@" 2>&1 | tee "$log"' bash
+    # the same for a script that needs no password, which gets no stdin
+    zukunft_output_to_log: >-
+      bash -c 'set -o pipefail; log="$1"; shift; install -m 0600 /dev/null "$log"; "$@" 2>&1 | tee "$log"' bash
     # only the processes of this install get the id, with which a test or prod pod allows the tests that write test rows
     # once, like testZukunft of install.sh; the start time of the play, so that both test scripts get the same id
     zukunft_initial_tests_env:
@@ -45,6 +68,18 @@
           - not (zukunft_env != 'dev' and zukunft_reset_existing_db | bool)
           - zukunft_db in ['postgres', 'mariadb']
         fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, only a dev database is ever recreated and the database must be postgres or mariadb"
+      tags: [zukunft]
+
+    # so that the log names the settings on which the steps and the result of the install depend; without a secret
+    - name: Show the settings of this install
+      ansible.builtin.debug:
+        msg:
+          - "{{ zukunft_env }} pod with the branch {{ zukunft_branch }} of {{ zukunft_repo }}"
+          - "{{ 'initial install' if zukunft_initial_install | bool else 'update of an installed pod' }}, {{ 'with' if zukunft_run_tests | bool else 'without' }} the tests, {{ 'recreates' if zukunft_reset_existing_db | bool else 'keeps' }} an existing database"
+          - "the {{ zukunft_db }} database {{ zukunft_db_name }} for {{ zukunft_this_url }} in {{ zukunft_www_root }} of the web user {{ zukunft_web_user }}"
+          # the log shows the skipped tasks of the other database, which would else look like an install of it
+          - "{{ 'no mariadb is installed and its tasks are skipped, only php-mysql is installed also for postgres, because the unit tests of the check of the installed pod use the classes of mysqli' if zukunft_db == 'postgres' else 'no postgres is installed and its tasks are skipped' }}"
+          - "the role manages the packages: {{ zukunft_manage_packages | bool | ternary('yes', 'no') }}, the database: {{ zukunft_manage_database | bool | ternary('yes', 'no') }}, apache: {{ zukunft_manage_apache | bool | ternary('yes', 'no') }}, certbot: {{ zukunft_manage_certbot | bool | ternary('yes', 'no') }}, the job scheduler: {{ zukunft_manage_jobs | bool | ternary('yes', 'no') }}"
       tags: [zukunft]
 
     # script/uninstall.sh removes only the packages that were not installed before
@@ -121,8 +156,13 @@
     # database: the pinned ids, the rows with a code id, the unit tests and the db read tests without test rows;
     # before the full load, the import of 0.0.2 and the start of the scheduler and not in a later run, because it expects
     # the rows of the setup and a job that is not yet executed; its errors are counted in the result of the install
-    - name: Check the installed pod without a change of its database
-      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php
+    # with a log on the pod and async like the tests, because it can also take long, e.g. 7.5 hours instead of about two
+    # minutes in the install of 2027-01-01, whose output was only in the memory of ansible until the end
+    - name: Check the installed pod without a change of its database, which takes a few minutes, follow it on the pod with sudo tail -f /var/log/zukunft/test_installation.log
+      ansible.builtin.command:
+        cmd: "{{ zukunft_output_to_log }} /var/log/zukunft/test_installation.log runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php"
+      async: 14400
+      poll: 60
       register: zukunft_installation_run
       changed_when: false
       when: zukunft_initial_install | bool
@@ -191,10 +231,14 @@
       when: zukunft_manage_jobs | bool
       tags: [zukunft, zukunft_check]
 
-    # because ansible does not show the output of a script
+    # because ansible does not show the output of a script; before the errors, so that they stay the last lines
+    - name: Show the report of each script
+      ansible.builtin.import_tasks: report.yml
+      tags: [always]
+
     - name: Show the errors of the scripts, the complete output of the tests is on the pod in /var/log/zukunft/
       ansible.builtin.debug:
-        msg: "{{ zukunft_php_error_texts + zukunft_php_stopped_texts }}"
+        msg: "{{ zukunft_php_error_lines }}"
       when: zukunft_php_errors | int > 0
       tags: [always]
 
@@ -211,9 +255,13 @@
       ansible.builtin.import_tasks: remember_packages.yml
       tags: [always]
 
+    - name: Show the report of each script that has run before the stop
+      ansible.builtin.import_tasks: report.yml
+      tags: [always]
+
     - name: Show the errors of the scripts before the stop, the complete output of the tests is on the pod in /var/log/zukunft/
       ansible.builtin.debug:
-        msg: "{{ zukunft_php_error_texts + zukunft_php_stopped_texts }}"
+        msg: "{{ zukunft_php_error_lines }}"
       when: zukunft_php_errors | int > 0
       tags: [always]
 

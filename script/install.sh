@@ -78,6 +78,7 @@ PACKAGES_BEFORE=""
 # ------------------------------------------
 main() {
     rootCheck
+    addSbinPath
 
     # Set current directory
     CURRENT_DIR=$(pwd)
@@ -151,6 +152,18 @@ rootCheck() {
         echo "Sorry must be in root to run this script"
         exit 65
     fi
+}
+
+# the sbin folders of root in the path, because e.g. su without "-" on Debian keeps the path of the user, in which
+# runuser, a2disconf and apache2ctl are not found, so that the database was not removed; the same function as in
+# uninstall.sh
+addSbinPath() {
+    local folder
+    for folder in /usr/local/sbin /usr/sbin /sbin; do
+        if [[ ":$PATH:" != *":$folder:"* ]]; then
+            PATH="$PATH:$folder"
+        fi
+    done
 }
 
 displayIntro() {
@@ -655,8 +668,8 @@ stopAfterFailedUpgrade() {
     fi
 }
 
-# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh asks for the name of the
-# database before it removes the data
+# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh saves the database
+# before it removes the data
 removeExistingPod() {
     local database="" is_dev=false answer
     if [[ -n "$TARGET_HOST" ]]; then
@@ -716,15 +729,19 @@ copyEnv() {
     fi
 }
 
-# $1 the name of the database, empty if the install has stopped before
+# $1 the name of the database, empty if the install has stopped before; gives the answer to the question of
+# uninstall.sh, also the name of the database, because the admin has confirmed the reinstall already and the new pod
+# uses the same database; by stdin, because an uninstall.sh of an older pod knows no parameter for it
 runUninstall() {
-    local parameters=()
+    local parameters=() answer="yes"
+    local stopped="uninstall.sh has stopped with the error above, so the pod is not reinstalled"
     if [[ -n "$1" ]]; then
         parameters=(--with-data)
+        answer="$1"
     fi
-    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}"; then
+    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}" <<< "$answer"; then
         restoreEnv
-        stopInstall "the pod is not or not completely removed, see the message above, so it is not reinstalled"
+        stopInstall "$stopped; start install.sh again after the cause is fixed"
     fi
 }
 
@@ -1155,7 +1172,8 @@ installAndConfigureApache() {
 installAndConfigurePhp() {
     show "\n${GREEN}Installing PHP ...${NC}"
 
-    # the php packages of the ansible role (zukunft_packages)
+    # the php packages of the ansible role (zukunft_packages); php-mysql also for postgres, because the unit tests of
+    # the check of the installed pod use the classes of mysqli, but no mariadb
     aptGet install -y libapache2-mod-php php-cli php-pgsql php-mysql php-yaml php-curl php-xml php-mbstring php-zip
     rememberPackages
 

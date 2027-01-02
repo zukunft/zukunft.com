@@ -677,7 +677,38 @@ class import
      */
     function put_permitted(user_message $msg): bool
     {
-        return ($msg->usr !== null and $msg->usr->id() > 0 and !$msg->usr->is_blocked());
+        return $this->put_refusal($msg) === null;
+    }
+
+    /**
+     * public, because it decides if api/json PUT imports the json of the requesting user, so it is unit tested
+     * @param user_message $msg with the requesting user and to name why the json is refused
+     * @return bool true if the requesting user may not import (see put_permitted), which $msg explains
+     */
+    function put_refused(user_message $msg): bool
+    {
+        $reason = $this->put_refusal($msg);
+        if ($reason !== null) {
+            $msg->add($reason, []);
+        }
+        return $reason !== null;
+    }
+
+    /**
+     * @param user_message $msg with the requesting user
+     * @return msg_id|null why the requesting user may not import, null if the user may
+     */
+    private function put_refusal(user_message $msg): ?msg_id
+    {
+        $reason = null;
+        if ($msg->usr === null or $msg->usr->id() <= 0) {
+            // e.g. the ip of the request is blocked, which user::ip_check has added to $msg already
+            $reason = msg_id::IMPORT_PUT_NO_USER;
+        } elseif ($msg->usr->is_blocked()) {
+            // e.g. the session of the login has expired, so the request is one of a user without login
+            $reason = msg_id::CHANGE_BLOCKED_FOR_IP_USER;
+        }
+        return $reason;
     }
 
     /**

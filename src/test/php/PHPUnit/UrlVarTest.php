@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Zukunft\ZukunftCom\test\php\PHPUnit;
 
 use PHPUnit\Framework\TestCase;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -18,6 +19,8 @@ final class UrlVarTest extends TestCase
     private const string SECRET_VALUE = 'super-secret-value';
     // a url var name that url_var does not know
     private const string VAR_UNKNOWN = '__unknown__';
+    // a url key that would end the html attribute and add a script
+    private const string KEY_QUOTE = '"><script>';
     // the row number of a reference or triple row var that is split
     private const string ROW = '2';
     // the rows of the reference and triple row cases: a new row, a new row with an empty field,
@@ -85,6 +88,44 @@ final class UrlVarTest extends TestCase
             url_var::MASK => views::RESULT_ID,
             url_var::ID => 1,
         ], $rest, $test_name);
+    }
+
+    public function test_back_par_refused(): void
+    {
+        $test_name = 'a back var with a list or with a quote in the key is no hidden field';
+        $url = [
+            url_var::MASK => views::RESULT_ID,
+            url_var::BACK . url_var::MASK => [views::TABLE_ID],
+            url_var::BACK . self::KEY_QUOTE => '',
+            url_var::BACK . url_var::CONFIG_PART => words::CHF_ID,
+        ];
+        $back = url_var::back_par($url);
+        // the key has only digits, so php converts it to a number
+        $this->assertSame([(int)(url_var::BACK . url_var::CONFIG_PART) => words::CHF_ID], $back, $test_name);
+
+        $test_name = '... and does not stay in the url of the page';
+        $rest = url_var::without_back($url);
+        $this->assertSame([url_var::MASK => views::RESULT_ID], $rest, $test_name);
+    }
+
+    public function test_is_url_key(): void
+    {
+        $test_name = 'the key of an url var is accepted, also if php has converted it to a number';
+        foreach ([url_var::MASK, (int)url_var::EXCLUDED, url_var::UNLINK_PHRASE] as $key) {
+            $this->assertTrue(url_var::is_url_key($key), $test_name);
+        }
+
+        $test_name = '... but not a key that can end the html attribute';
+        foreach ([self::KEY_QUOTE, '', url_var::MASK . "\n"] as $key) {
+            $this->assertFalse(url_var::is_url_key($key), $test_name);
+        }
+    }
+
+    public function test_name_of_formula_editor(): void
+    {
+        $test_name = 'the formula editor requests a phrase by the url var that the api reads';
+        $script = file_get_contents(paths::SCRIPT_RES . 'formula_editor.js');
+        $this->assertStringContainsString("API_PHRASE_DATA + '?" . url_var::NAME . "='", $script, $test_name);
     }
 
     public function test_split_prefix_and_split_ref_row(): void

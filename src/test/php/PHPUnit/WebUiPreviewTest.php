@@ -8,10 +8,13 @@ use PHPUnit\Framework\TestCase;
 use Zukunft\ZukunftCom\main\php\cfg\helper\system_object;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_preview;
 use Zukunft\ZukunftCom\main\php\web\const\icons;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -37,6 +40,8 @@ final class WebUiPreviewTest extends TestCase
     ];
 
     private mixed $prev_ui_sys = null;
+    // a url key that would end the html attribute and add a script
+    private const string KEY_QUOTE = '"><script>';
     private mixed $prev_sys = null;
     private mixed $prev_mtr = null;
 
@@ -64,6 +69,35 @@ final class WebUiPreviewTest extends TestCase
         $ui_sys = $this->prev_ui_sys;
         $sys = $this->prev_sys;
         $mtr = $this->prev_mtr;
+    }
+
+    public function test_popup_changes(): void
+    {
+        $test_name = 'the confirm form keeps the exclusion, whose url key is a number for php';
+        $msg = new user_message();
+        $html = new html_base();
+        $url = [
+            url_var::MASK => views::WORD_EDIT_ID,
+            url_var::NAME => word_names::ZH,
+            url_var::EXCLUDED => url_var::TRUE,
+            self::KEY_QUOTE => '',
+            url_var::DESCRIPTION => [triple_names::CITY_ZH_COM],
+        ];
+        $pop_html = new ui_preview()->popup_changes($msg, $url, null, true);
+        $field = $html->form_hidden(url_var::EXCLUDED, url_var::TRUE);
+        $this->assertStringContainsString($field, $pop_html, $test_name);
+
+        $test_name = '... and a field with a text as url key';
+        $field = $html->form_hidden(url_var::NAME, word_names::ZH);
+        $this->assertStringContainsString($field, $pop_html, $test_name);
+
+        $test_name = '... but not a list';
+        $list_name = html_base::NAME . '="' . url_var::DESCRIPTION . '"';
+        $this->assertStringNotContainsString($list_name, $pop_html, $test_name);
+
+        $test_name = '... but not a key that is no url var';
+        $this->assertStringNotContainsString(htmlspecialchars(self::KEY_QUOTE), $pop_html, $test_name);
+        $this->assertStringNotContainsString(self::KEY_QUOTE, $pop_html, $test_name);
     }
 
     public function test_user_overwrites_table(): void

@@ -3520,8 +3520,8 @@ class frontend
             // no database row, so the following page cannot show the object by its id (an add has
             // none and a test render never loads by id); the posted field values are kept in the
             // url instead, so that the page shows the object as it would have been written rather
-            // than an empty object
-            $back_url = array_merge($this->url_object_values($url_array), $back_url);
+            // than an empty object; array_merge would renumber the keys with only digits e.g. the exclusion
+            $back_url = array_replace($this->url_object_values($url_array), $back_url);
         }
         return $back_url;
     }

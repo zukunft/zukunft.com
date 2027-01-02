@@ -2555,7 +2555,8 @@ class html_base
      */
     static function url_par_from_back_part(array $url_array): array
     {
-        $back_vars = url_var::prefixed_vars($url_array, url_var::BACK);
+        // back_par drops e.g. a list, which is no valid back target
+        $back_vars = url_var::prefixed_vars(url_var::back_par($url_array), url_var::BACK);
         return array_map(fn($val) => rawurldecode((string)$val), $back_vars);
     }
 
@@ -3082,7 +3083,7 @@ class html_base
             $form = ' ' . self::FORM . '="' . $form_name . '"';
         }
         return '<' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_HIDDEN .
-            '" ' . self::NAME . '="' . $name .
+            '" ' . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) .
             '" ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"' . $form . '>';
     }
 
@@ -3148,10 +3149,11 @@ class html_base
         $id = '';
         if ($label != '') {
             // the label is linked to the field by the id (like form_field), so a click on the label focuses the field
-            $id = $this->field_id($name, $label);
+            $id = htmlspecialchars($this->field_id($name, $label), ENT_QUOTES);
             $txt .= $this->label($label, $id) . $this->br();
         }
-        $txt .= '<' . self::INPUT . ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name . '"';
+        $txt .= '<' . self::INPUT . ' ' . self::TYPE . '="' . $type . '" '
+            . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) . '"';
         if ($value != '') {
             $txt .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"';
         }
@@ -3927,7 +3929,8 @@ class html_base
      */
     function input_checkbox(string $name, bool $checked, string $form_name, string $value = '1'): string
     {
-        $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
         $form = ' ' . html_names::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         $state = $checked ? ' checked' : '';
         return '<' . self::INPUT . $attr . $form . $state . '>';
@@ -4086,9 +4089,10 @@ class html_base
     {
         $name = '';
         if ($url_id != '') {
-            $name = ' name="' . $url_id . '"';
+            $name = ' name="' . htmlspecialchars($url_id, ENT_QUOTES) . '"';
         }
-        $id = $this->form_field_id($url_id, $msg_id) . $id_ext;
+        // the id may contain a part of the url id
+        $id = htmlspecialchars($this->form_field_id($url_id, $msg_id) . $id_ext, ENT_QUOTES);
         if ($value != '') {
             // escape the value so a name/description with " < > & cannot break out of the
             // attribute; the browser decodes it back so the resubmitted value is unchanged
@@ -4137,7 +4141,8 @@ class html_base
         string $type = self::INPUT_NUMERIC
     ): string
     {
-        $attr = ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
         foreach (['value' => $value, 'min' => $min, 'max' => $max, 'step' => $step] as $key => $num) {
             if ($num !== null) {
                 // only the shown number gets the decimals e.g. 0.90 for a share
